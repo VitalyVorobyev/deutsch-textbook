@@ -107,6 +107,14 @@ Course content: articles, items, probes, vocabulary, readings and their language
   entry. The legacy name Jonas recurs beside the cast (Lena's brother or friend, Mira's helper)
   while Timo speaks through the voice catalogued as `jonas`. A conversion that meets Jonas renames
   him too. First step: none of its own; each conversion clears its topic's pair.
+- **CON-13 · Cast names in places the validator does not read.** The cast check reads speakers
+  and reading texts; exercise prompts, articles and vocabulary examples are outside it
+  (`packages/content/src/characters.ts`). There a cast name is sometimes somebody else: Timo
+  travelling from Köln to Hamburg with a sister Katrin (`grep -rln Katrin content`), Frau Kern on
+  the ground floor (`content/topics/a2/wohnen-umzug.mdx`), Lena on a platform in München
+  (`content/topics/b1/reisen-probleme.mdx`). First step: list each cast name's occurrences in
+  those three kinds of file, then rename the ones that contradict a record when their topic is
+  converted (CON-10).
 - **CON-7 · A Krimi serial, B1–B2, extensive**
   ([ADR 0016](../adrs/0016-lessons-are-tasks-and-a-cast-carries-them.md)). *Ein Fall für den Hof*
   is the B1 crime serial cast from the characters: six episodes, hung on topics from

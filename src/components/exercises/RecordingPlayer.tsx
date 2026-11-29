@@ -282,11 +282,11 @@ export function RecordingPlayer({ script, maxReplays, revealed, lang, budget, ch
               ▶
             </span>
             <span className="sr-only">{pick(lang, UI.replayTurn)}: </span>
-            <SpeakerLabel name={turn.speaker} /> {turn.text}
+            <SpeakerLabel name={turn.speaker} recording={script.id} /> {turn.text}
           </button>
         ) : (
           <p key={i} lang="de">
-            <SpeakerLabel name={turn.speaker} /> {turn.text}
+            <SpeakerLabel name={turn.speaker} recording={script.id} /> {turn.text}
           </p>
         ),
       )}

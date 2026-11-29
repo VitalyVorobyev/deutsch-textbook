@@ -30,7 +30,7 @@ after this queue, cast from the character records
 - **TON-6 · Recast from the character records.** Each cast member speaks through one roster voice
   that speaks nobody else, and the other roster voices speak the walk-on roles. No new voice is
   designed ([ADR 0018](../adrs/0018-the-twelve-roster-voices-are-the-whole-pool.md)). Every
-  level-owned recording (checkpoints, placements, Prüfung sets) is cast that way. 33 topic
+  level-owned recording (checkpoints, placements, Prüfung sets) is cast that way. 37 topic
   recordings still break the rule and wait in `recast_pending` (`data/speaker-registry.yaml`).
   Each recast re-synthesises the recording and removes its entry, and the ceiling in
   `tests/characters.test.ts` drops with it. A recast revises the scene still held in the engine
@@ -40,6 +40,18 @@ after this queue, cast from the character records
   recasting only when its conversion is far off. At least one third of each level's recorded
   listening time stays with walk-on voices (`bun run listening:inventory`; today A1 59%, A2 85%,
   B1 61%). First step: none until CON-10's order is set; then recast the topics it leaves for last.
+
+- **TON-7 · Rename the two cast voice ids at the recast**
+  ([ADR 0026](../adrs/0026-a-cast-voice-is-shown-under-its-characters-name.md)): `jonas` → `timo`,
+  `anna-keller` → `frau-kern`. The id is part of every scene hash, so it moves in the change that
+  recasts the last recording still using it (TON-6), together with the cast records' `voice`, the
+  two designed sidecars' `character` label in the engine store and `voice-designs.yaml`. The
+  legacy speaker Jonas, and item ids that contain *jonas*, are a different thing and stay.
+- **TON-8 · Two cast voices are younger than their people.** Frau Kern is 70 and speaks through a
+  voice designed as a woman "around forty"; Mira turns 30 and her design says "early twenties"
+  (`apps/tonwerk/engine/evaluation/voice-designs.yaml`). ADR 0018 designs no new voice, so this
+  is the owner's judgement from listening. First step: the Hörprobe of
+  `ls-gesellschaft-zusammenleben-aufgabe-01`.
 
 ## Open defects
 

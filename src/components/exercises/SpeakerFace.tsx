@@ -13,12 +13,15 @@ export function SpeakerFace({
   name,
   size,
   placeholder = false,
+  recording,
 }: {
   name: string;
   size: number;
   placeholder?: boolean;
+  /** the recording the name speaks in: a cast member's namesake there gets no face */
+  recording?: string;
 }) {
-  const src = castPortrait(name);
+  const src = castPortrait(name, recording);
   const box = { width: size, height: size };
   if (!src)
     return placeholder ? (
@@ -43,13 +46,13 @@ export function SpeakerFace({
 }
 
 /** A transcript line's speaker: the portrait where there is one, then the name. */
-export function SpeakerLabel({ name }: { name: string }) {
-  const face = castPortrait(name) !== undefined;
+export function SpeakerLabel({ name, recording }: { name: string; recording?: string }) {
+  const face = castPortrait(name, recording) !== undefined;
   return (
     <>
       {face && (
         <>
-          <SpeakerFace name={name} size={20} />{' '}
+          <SpeakerFace name={name} size={20} recording={recording} />{' '}
         </>
       )}
       <strong>{name}:</strong>

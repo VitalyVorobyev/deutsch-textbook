@@ -12,8 +12,9 @@
  *    or a legacy name;
  * 3. every place a cast member's name occurs has been checked against the record, or waits in
  *    `continuity_pending`;
- * 4. a cast member's voice speaks only that person, and that person speaks only in that voice,
- *    or the recording waits in `recast_pending`;
+ * 4. a cast member's voice speaks only that person, and that person speaks only in that voice
+ *    (a recording that records no roster voice gives them none), or the recording waits in
+ *    `recast_pending`;
  * 5. every portrait and scene a record names is a file under `public/characters/<id>/`, and an
  *    episode that opens with a scene names one a record lists, of a person read against it.
  *
@@ -157,6 +158,21 @@ export function readingOccurrences(root: string, names: readonly string[]): Occu
 export function castPortraits(root: string): Record<string, string> {
   return Object.fromEntries(
     loadCast(root).cast.flatMap(({ data }) => (data.portrait ? [[data.name, data.portrait]] : [])),
+  );
+}
+
+/**
+ * The recordings in which a cast member's name names somebody else, by that name: the `listening:`
+ * refs of `continuity_pending`. A portrait there would put the cast member's face on a stranger.
+ */
+export function castNamesakes(root: string): Record<string, string[]> {
+  return Object.fromEntries(
+    loadSpeakerRegistry(root).continuity_pending.flatMap(({ name, refs }) => {
+      const recordings = refs
+        .filter((ref) => ref.startsWith('listening:'))
+        .map((ref) => ref.slice('listening:'.length));
+      return recordings.length ? [[name, recordings]] : [];
+    }),
   );
 }
 
@@ -353,6 +369,18 @@ export function characterProblems(root: string): string[] {
         (person && person.data.voice !== character)
       )
         breaking.add(recording);
+    }
+  // A recording made before the roster records no roster voice at all, so the loop above never
+  // sees it: a cast member's name speaking there speaks in a voice that is not theirs.
+  const casts = recordingCasts(root);
+  for (const { data } of cast)
+    for (const ref of speakers.get(data.name) ?? []) {
+      if (!ref.startsWith('listening:')) continue;
+      const recording = ref.slice('listening:'.length).split('/').pop()!;
+      const own = casts
+        .get(recording)
+        ?.some((voice) => voice.role === data.name && voice.character === data.voice);
+      if (!own) breaking.add(recording);
     }
   for (const recording of breaking)
     if (!recast.has(recording))

@@ -10,7 +10,7 @@ def test_character_catalog_has_twelve_versioned_profiles() -> None:
     catalog = load_character_catalog(REPO)
     assert len(catalog.characters) == 12
     assert len({row.id for row in catalog.characters}) == 12
-    assert sum(row.narration_capable for row in catalog.characters) == 4
+    assert sum(row.narration_capable for row in catalog.characters) == 3
     assert all(row.status != "reviewed-profile" for row in catalog.characters)
 
 

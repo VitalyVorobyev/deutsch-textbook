@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { progressWriter } from './src/integrations/progress-writer';
 import { audioBundle } from './src/integrations/audio-bundle';
 import { pwa } from './src/integrations/pwa';
-import { castPortraits } from '@da/content/characters';
+import { castNamesakes, castPortraits } from '@da/content/characters';
 import { repoRoot } from '@da/content/repo-root';
 
 // Astro prefixes redirect *sources* with the base but emits destinations
@@ -49,6 +49,10 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     // The cast's portraits by speaker name, read from content/characters/ (src/lib/cast.ts).
-    define: { __CAST_PORTRAITS__: JSON.stringify(castPortraits(repoRoot())) },
+    define: {
+      __CAST_PORTRAITS__: JSON.stringify(castPortraits(repoRoot())),
+      // The recordings where a cast name names somebody else, so no portrait is shown there.
+      __CAST_NAMESAKES__: JSON.stringify(castNamesakes(repoRoot())),
+    },
   },
 });

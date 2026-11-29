@@ -64,8 +64,9 @@ export function AudioComprehension(props: Props) {
   // A "Wer sagt das?" item shows the portrait beside each cast member it offers (ADR 0016). Every
   // option gets the same disc, and a face fills one before the answer only when every option has
   // one: a lone faceless option would stand out, and here the odd one out is often the answer.
-  const faces = item.rung === 'who' && item.options.some((option) => castPortrait(option));
-  const facesBeforeAnswer = item.options.every((option) => castPortrait(option));
+  const heard = itemScript(item, recording)?.id;
+  const faces = item.rung === 'who' && item.options.some((option) => castPortrait(option, heard));
+  const facesBeforeAnswer = item.options.every((option) => castPortrait(option, heard));
   const script = sharedRecording ? null : itemScript(item, recording);
   const checked = chosen !== null;
   const correct = chosen === item.correct;
@@ -95,6 +96,7 @@ export function AudioComprehension(props: Props) {
                 name={checked || facesBeforeAnswer ? item.options[index]! : ''}
                 size={32}
                 placeholder
+                recording={heard}
               />
             )}
             {item.options[index]}
