@@ -11,9 +11,15 @@ items:
     focus: wenig-ein-paar
     instruction: {en: "The number is disappointingly low. Translate into German.", ru: "Количество оценивается как недостаточное. Переведите на немецкий.", uk: "Кількість оцінюється як недостатня. Перекладіть німецькою."}
     prompt_en: "There are only a few chairs in the waiting room."
-    prompt_ru: "В приёмной только несколько стульев, и этого мало."
-    prompt_uk: "У приймальні лише кілька стільців, і цього мало."
+    prompt_ru: "В приёмной стоит лишь немного стульев."
+    prompt_uk: "У приймальні стоїть лише кілька стільців."
     answer: "Im Wartezimmer stehen nur wenige Stühle."
+    accept:
+      - "Im Wartezimmer gibt es nur wenige Stühle."
+      - "Im Wartezimmer sind nur wenige Stühle."
+      - "Es gibt nur wenige Stühle im Wartezimmer."
+      - "Es stehen nur wenige Stühle im Wartezimmer."
+    revision: 2
     key_tokens: ["Wartezimmer", "nur", "wenige", "Stühle"]
     explain: {en: "Countable plural Stühle plus an explicit low evaluation selects wenige, not neutral ein paar.", ru: "Счётное Plural Stühle и явная оценка недостатка требуют wenige, а не нейтрального ein paar.", uk: "Злічуваний Plural Stühle й явна оцінка нестачі потребують wenige, а не нейтрального ein paar."}
   - id: translate-fragen
@@ -48,8 +54,14 @@ items:
     prompt_ru: "На кухне мало места."
     prompt_uk: "На кухні мало місця."
     answer: "In der Küche ist wenig Platz."
-    key_tokens: ["Küche", "ist", "wenig", "Platz"]
-    explain: {en: "Platz is measured as an uncountable amount of room in this meaning and stays singular with wenig.", ru: "Platz в значении свободного пространства измеряется как неисчисляемое количество и остаётся в Singular с wenig.", uk: "Platz у значенні вільного простору вимірюється як незлічувана величина й лишається в Singular із wenig."}
+    accept:
+      - "In der Küche gibt es wenig Platz."
+      - "Es ist wenig Platz in der Küche."
+      - "Es gibt wenig Platz in der Küche."
+      - "Es gibt in der Küche wenig Platz."
+    key_tokens: ["wenig", "Platz"]
+    revision: 2
+    explain: {en: "Platz is measured as an uncountable amount of room in this meaning and stays singular with wenig. The form wenige belongs to a plural noun: wenige Stühle, but wenig Platz.", ru: "Platz в значении свободного пространства измеряется как неисчисляемое количество и остаётся в Singular с wenig. Форма wenige стоит только при Plural: wenige Stühle, но wenig Platz.", uk: "Platz у значенні вільного простору вимірюється як незлічувана величина й лишається в Singular із wenig. Форма wenige стоїть лише при Plural: wenige Stühle, але wenig Platz."}
   - id: write-vorrat
     outcomes: [produkte-vergleichen]
     type: write

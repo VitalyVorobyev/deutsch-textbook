@@ -33,6 +33,16 @@ GitHub Release notes.
   Learning, Established and Strong count now opens on hover, on keyboard focus and on tap, in the
   desktop app and on a phone too. It did not open at all in the desktop app.
 
+- **Several translation tasks no longer reject correct German.** *In der Küche gibt es wenig
+  Platz*, *Welchen Zug nehmen Sie?*, *Dieser Zug verspätet sich* and their like now count. Three
+  tasks that wanted one particular word say so (*Use brauchen*, *Use schnell*), and one that
+  needed a word above its level has a simpler sentence.
+
+- **A polite «Вы» is written with a capital in Russian and Ukrainian tasks**, so a sentence that
+  wants *Sie* no longer reads like one that wants *ihr*.
+
+- **Doktor and Arzt, denn and weil are told apart on their cards.**
+
 - **Clearer word cards for look-alikes.** *abfahren*, *losfahren* and *verreisen* each say how they
   differ from the other two, and *der Bon*, *die Quittung* and *der Beleg* likewise.
 
