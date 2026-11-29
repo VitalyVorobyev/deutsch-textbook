@@ -1,0 +1,106 @@
+# Delayed probe family 3 of 4 — ONE competence: opening a sentence with the pronoun that
+# points back at a noun, cold — in the gender of the German noun and not of its
+# translation. Three parallel translate variants, each two short sentences about one
+# thing, served in authoring order across the 2/7/21 delays — one retention curve over
+# one choice.
+#
+# Translate, because the error lives in the learner's own language: «счёт» is masculine
+# and «встреча» feminine, "it" is neuter for every thing, and only a prompt in that
+# language sets the trap. key_tokens pin the pronoun that opens the second sentence and
+# the demonstrative that may stand in for it. The error replaces one word with another
+# and adds none, so the tag owes no focus_evidence.
+#
+# The instruction hands over the noun with its article in all three variants. That makes
+# the item determinate — «встреча» is as much das Treffen as der Termin — and it is not a
+# giveaway: knowing that a noun is masculine has never stopped anybody writing es.
+#
+# One form and one register across the three: a personal pronoun for a thing, at the head
+# of the second sentence, in a plain statement. The three genders take turns, so no
+# variant is answered by the one before it. No connector and no da-word: those are other
+# choices of the same tag and would make the family measure three things.
+#
+# Content fresh against the practice union: the practised nouns are die Nachricht (the
+# cloze), der Brief and die Antwort (the two translates). This family uses die Rechnung,
+# der Termin and das Zimmer.
+#
+# arming: the three practice items in which the learner supplies a pronoun for a noun.
+# The connector items are left out: they drill a different choice, on another outcome.
+topic: sprache-verstaendigung
+role: probe
+title:
+  en: "Delayed check — the pronoun that points back"
+  ru: "Отложенная проверка — местоимение, которое отсылает назад"
+  uk: "Відкладена перевірка — займенник, що відсилає назад"
+  de: "Kontrolle mit Abstand — das Pronomen, das zurückzeigt"
+arming:
+  - b2/sprache-verstaendigung::cloze-verweis-pronomen
+  - b2/sprache-verstaendigung::uebersetzen-verweis-brief
+  - b2/sprache-verstaendigung-produktion::uebersetzen-verweis-antwort
+items:
+  - id: variant-a
+    outcomes: [aeusserung-wiedergeben]
+    type: translate
+    focus: textverweis
+    instruction:
+      en: "Two sentences, one text. Take die Rechnung for the bill."
+      ru: "Две фразы — один текст. Для счёта возьмите die Rechnung."
+      uk: "Два речення — один текст. Для рахунку візьміть die Rechnung."
+      de: "Zwei Sätze, ein Text. Nimm die Rechnung."
+    prompt_en: "The bill is on the table. It is very high."
+    prompt_ru: "Счёт лежит на столе. Он очень высокий."
+    prompt_uk: "Рахунок лежить на столі. Він дуже високий."
+    answer: "Die Rechnung liegt auf dem Tisch. Sie ist sehr hoch."
+    accept:
+      - "Die Rechnung ist auf dem Tisch. Sie ist sehr hoch."
+      - "Die Rechnung liegt auf dem Tisch. Diese ist sehr hoch."
+      - "Die Rechnung ist auf dem Tisch. Diese ist sehr hoch."
+    key_tokens: ["Sie", "Diese"]
+    explain:
+      en: "Graded is the word that opens the second sentence. It stands for die Rechnung, and the pronoun copies the gender of that noun: feminine, so sie — not the es that “it” suggests."
+      ru: "Оценивается слово, которым открывается вторая фраза. Оно заменяет die Rechnung, а местоимение повторяет род этого существительного: женский, значит, sie — а не er, как подсказывает русское «счёт»."
+      uk: "Оцінюється слово, яким відкривається друге речення. Воно заміняє die Rechnung, а займенник повторює рід цього іменника: жіночий, отже, sie — а не er, як підказує українське «рахунок»."
+      de: "Bewertet wird das Wort, das den zweiten Satz eröffnet. Es steht für die Rechnung, und das Pronomen übernimmt das Genus dieses Nomens: feminin, also sie."
+
+  - id: variant-b
+    outcomes: [aeusserung-wiedergeben]
+    type: translate
+    focus: textverweis
+    instruction:
+      en: "Two sentences, one text. Take der Termin for the appointment."
+      ru: "Две фразы — один текст. Для встречи возьмите der Termin."
+      uk: "Два речення — один текст. Для зустрічі візьміть der Termin."
+      de: "Zwei Sätze, ein Text. Nimm der Termin."
+    prompt_en: "The appointment is on Monday. It lasts one hour."
+    prompt_ru: "Встреча в понедельник. Она длится один час."
+    prompt_uk: "Зустріч у понеділок. Вона триває одну годину."
+    answer: "Der Termin ist am Montag. Er dauert eine Stunde."
+    accept:
+      - "Der Termin ist am Montag. Dieser dauert eine Stunde."
+    key_tokens: ["Er", "Dieser"]
+    explain:
+      en: "Graded is the word that opens the second sentence. It stands for der Termin, and the pronoun copies the gender of that noun: masculine, so er — not the es that “it” suggests."
+      ru: "Оценивается слово, которым открывается вторая фраза. Оно заменяет der Termin, а местоимение повторяет род этого существительного: мужской, значит, er — а не sie, как подсказывает русское «встреча»."
+      uk: "Оцінюється слово, яким відкривається друге речення. Воно заміняє der Termin, а займенник повторює рід цього іменника: чоловічий, отже, er — а не sie, як підказує українське «зустріч»."
+      de: "Bewertet wird das Wort, das den zweiten Satz eröffnet. Es steht für der Termin, und das Pronomen übernimmt das Genus dieses Nomens: maskulin, also er."
+
+  - id: variant-c
+    outcomes: [aeusserung-wiedergeben]
+    type: translate
+    focus: textverweis
+    instruction:
+      en: "Two sentences, one text. Take das Zimmer for the room."
+      ru: "Две фразы — один текст. Для комнаты возьмите das Zimmer."
+      uk: "Два речення — один текст. Для кімнати візьміть das Zimmer."
+      de: "Zwei Sätze, ein Text. Nimm das Zimmer."
+    prompt_en: "The room is small. It is very bright."
+    prompt_ru: "Комната маленькая. Она очень светлая."
+    prompt_uk: "Кімната маленька. Вона дуже світла."
+    answer: "Das Zimmer ist klein. Es ist sehr hell."
+    accept:
+      - "Das Zimmer ist klein. Dieses ist sehr hell."
+    key_tokens: ["Es", "Dieses"]
+    explain:
+      en: "Graded is the word that opens the second sentence. It stands for das Zimmer, and the pronoun copies the gender of that noun: neuter, so es. Here English and German agree; with der Termin or die Rechnung they would not."
+      ru: "Оценивается слово, которым открывается вторая фраза. Оно заменяет das Zimmer, а местоимение повторяет род этого существительного: средний, значит, es — а не sie, как подсказывает русское «комната»."
+      uk: "Оцінюється слово, яким відкривається друге речення. Воно заміняє das Zimmer, а займенник повторює рід цього іменника: середній, отже, es — а не sie, як підказує українське «кімната»."
+      de: "Bewertet wird das Wort, das den zweiten Satz eröffnet. Es steht für das Zimmer, und das Pronomen übernimmt das Genus dieses Nomens: neutral, also es."

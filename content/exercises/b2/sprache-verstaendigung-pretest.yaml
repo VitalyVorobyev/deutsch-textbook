@@ -1,0 +1,70 @@
+# Diagnostic generation, not practice: three guesses before the article, one per taught
+# point (the verb form a newspaper uses for somebody else's words, what sollen says about
+# a claim, which person a demonstrative picks out). No focus tags — a pretest is never
+# weakness evidence — and the first item is a cloze with its three candidates named, so it
+# is a determinate choice and not a guess at the author's verb. None of these surfaces
+# returns in a probe family.
+topic: sprache-verstaendigung
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — drei Vermutungen"
+items:
+  - id: pre-cloze-zeitung-sei
+    outcomes: [aeusserung-wiedergeben]
+    type: cloze
+    instruction:
+      en: "ist, sei or war? The club says: „Der Platz ist bis Freitag geschlossen.“ Fill in the form a newspaper uses to show that it is only passing this on."
+      ru: "ist, sei или war? Клуб сообщает: „Der Platz ist bis Freitag geschlossen.“ Впишите форму, которой газета показывает, что лишь пересказывает это."
+      uk: "ist, sei чи war? Клуб повідомляє: „Der Platz ist bis Freitag geschlossen.“ Впишіть форму, якою газета показує, що лише переказує це."
+      de: "ist, sei oder war? Der Verein teilt mit: „Der Platz ist bis Freitag geschlossen.“ Ergänze die Form, mit der eine Zeitung zeigt, dass sie das nur weitergibt."
+    text: "In der Zeitung steht: Der Verein teilt mit, der Platz {{sei}} bis Freitag geschlossen."
+    translation:
+      en: "The newspaper says: the club announces that the pitch is closed until Friday."
+      ru: "В газете написано: клуб сообщает, что поле закрыто до пятницы."
+      uk: "У газеті написано: клуб повідомляє, що поле зачинене до п'ятниці."
+    explain:
+      en: "sei is the Konjunktiv I of sein, and its whole job is to label words as somebody else's. ist would also be understood, and it is what people say; a newspaper writes sei. war would change the time — German does not shift the tense back in a report. The chapter shows how to build this form for any verb."
+      ru: "sei — это Konjunktiv I от sein, и вся его работа — помечать слова как чужие. ist тоже поймут, так и говорят; газета пишет sei. war изменило бы время: в пересказе немецкий время не сдвигает. Как строить эту форму от любого глагола, показывает раздел."
+      uk: "sei — це Konjunktiv I від sein, і вся його робота — позначати слова як чужі. ist теж зрозуміють, так і кажуть; газета пише sei. war змінило б час: у переказі німецька час не зсуває. Як будувати цю форму від будь-якого дієслова, показує розділ."
+      de: "sei ist der Konjunktiv I von sein, und seine ganze Aufgabe ist es, Worte als fremde Worte zu markieren. ist würde man auch verstehen, und so spricht man; eine Zeitung schreibt sei. war würde die Zeit ändern: Im Bericht wird die Zeit nicht verschoben. Wie man diese Form von jedem Verb bildet, zeigt das Kapitel."
+
+  - id: pre-mc-soll-gekauft
+    outcomes: [wissen-abgleichen]
+    type: mc
+    prompt: "„Unser Nachbar soll ein Haus am Meer gekauft haben.“ Was weiß die Person, die das sagt?"
+    options:
+      - "Sie hat es nur gehört und weiß nicht, ob es stimmt."
+      - "Sie weiß es sicher, denn sie war beim Kauf dabei."
+      - "Sie weiß, dass der Nachbar ein Haus kaufen muss."
+    correct: 0
+    translation:
+      en: "“Our neighbour is said to have bought a house by the sea.” What does the person saying this know?"
+      ru: "«Говорят, наш сосед купил дом у моря». Что знает тот, кто это говорит?"
+      uk: "«Кажуть, наш сусід купив будинок біля моря». Що знає той, хто це каже?"
+    explain:
+      en: "Here sollen is not an instruction. With gekauft haben it passes on what people are saying: the speaker has heard it, names no source and does not vouch for it. The chapter sets this use beside the sollen you know and shows where the past goes."
+      ru: "Здесь sollen — не поручение. С gekauft haben он передаёт то, что говорят люди: говорящий это слышал, источник не называет и за сказанное не ручается. Раздел ставит это значение рядом со знакомым sollen и показывает, куда уходит прошедшее время."
+      uk: "Тут sollen — не доручення. Із gekauft haben воно передає те, що кажуть люди: мовець це чув, джерела не називає й за сказане не ручається. Розділ ставить це значення поряд зі знайомим sollen і показує, куди переходить минулий час."
+      de: "Hier ist sollen kein Auftrag. Mit gekauft haben gibt es weiter, was man erzählt: Die Person hat es gehört, nennt keine Quelle und steht nicht dafür ein. Das Kapitel stellt diese Bedeutung neben das bekannte sollen und zeigt, wohin die Vergangenheit geht."
+
+  - id: pre-mc-dieser
+    outcomes: [missverstaendnis-klaeren]
+    type: mc
+    prompt: "„Der Chef sprach lange mit dem neuen Kollegen. Dieser kam gerade aus dem Urlaub.“ Wer kam aus dem Urlaub?"
+    options:
+      - "Der Chef."
+      - "Der neue Kollege."
+      - "Beide zusammen."
+    correct: 1
+    translation:
+      en: "“The boss talked to the new colleague for a long time. The latter had just come back from holiday.” Who had come back from holiday?"
+      ru: "«Начальник долго говорил с новым коллегой. Тот как раз вернулся из отпуска». Кто вернулся из отпуска?"
+      uk: "«Начальник довго розмовляв із новим колегою. Той саме повернувся з відпустки». Хто повернувся з відпустки?"
+    explain:
+      en: "dieser points at the noun mentioned last — here dem neuen Kollegen. With er a reader would more likely think of the subject, the boss. Small words like this one decide who a sentence is about, and the chapter sorts them by what they point at."
+      ru: "dieser указывает на существительное, названное последним, — здесь это dem neuen Kollegen. С er читатель скорее подумал бы о подлежащем, то есть о начальнике. Такие короткие слова решают, о ком идёт речь, и раздел раскладывает их по тому, на что они указывают."
+      uk: "dieser вказує на іменник, названий останнім, — тут це dem neuen Kollegen. З er читач радше подумав би про підмет, тобто про начальника. Такі короткі слова вирішують, про кого йдеться, і розділ розкладає їх за тим, на що вони вказують."
+      de: "dieser zeigt auf das zuletzt genannte Nomen — hier dem neuen Kollegen. Bei er würde man eher an das Subjekt denken, also an den Chef. Solche kleinen Wörter entscheiden, von wem ein Satz handelt, und das Kapitel ordnet sie danach, worauf sie zeigen."

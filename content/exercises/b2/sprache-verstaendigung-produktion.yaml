@@ -1,0 +1,292 @@
+# B2.1 production half: the transfer set. Fresh contexts, none a rehearsal of a
+# primary-practice sentence — a police report and a house notice for the Konjunktiv I, a
+# reported question and a reported request for the B1 tag this unit deepens, a present-tense
+# rumour and a named source for sollen, a pronoun and four connectors for the text, the
+# Redemittel in a dialogue, and one open written task.
+# Tag notes. The two `indirekte-rede` items are the live runtime channel of the `deepens`
+# edge to informationen-vermitteln: they grade what that tag grades at B1 — ob opening a
+# reported yes/no question, sollen carrying a reported request — and accept the indicative
+# beside the Konjunktiv I, because the mood is not that tag's business. The model answer
+# shows the written form. The write task stays untagged: unverified production never feeds
+# the weakness signal.
+# Outcome discipline continues the primary set's: reports and the pronouns that tie them
+# on aeusserung-wiedergeben, hearsay and sources on wissen-abgleichen, the correcting
+# connector and the Redemittel on missverstaendnis-klaeren.
+# Written work only: the spoken task of this unit is its own set (-sprechen).
+topic: sprache-verstaendigung
+role: practice
+stage: transfer
+activity: application
+title:
+  en: "Production — reports, rumours and one notice that sets things straight"
+  ru: "Продукция — пересказы, слухи и одно объявление, которое всё проясняет"
+  uk: "Продукція — перекази, чутки й одне оголошення, що все прояснює"
+  de: "Produktion — Berichte, Gerüchte und eine Mitteilung, die etwas richtigstellt"
+items:
+  - id: uebersetzen-konjunktiv1-fahrer
+    outcomes: [aeusserung-wiedergeben]
+    type: translate
+    focus: konjunktiv1-form
+    instruction:
+      en: "A sentence from a police report: put the driver's statement into the Konjunktiv I. Take der Radfahrer for the cyclist."
+      ru: "Фраза из полицейского протокола: передайте слова водителя в Konjunktiv I. Для велосипедиста возьмите der Radfahrer."
+      uk: "Речення з поліцейського протоколу: передайте слова водія в Konjunktiv I. Для велосипедиста візьміть der Radfahrer."
+      de: "Ein Satz aus einem Polizeibericht: Gib die Aussage des Fahrers im Konjunktiv I wieder. Nimm der Radfahrer."
+    prompt_en: "The driver said he had not seen the cyclist."
+    prompt_ru: "Водитель сказал, что не видел велосипедиста."
+    prompt_uk: "Водій сказав, що не бачив велосипедиста."
+    answer: "Der Fahrer sagte, er habe den Radfahrer nicht gesehen."
+    accept:
+      - "Der Fahrer sagte, dass er den Radfahrer nicht gesehen habe."
+      - "Der Fahrer hat gesagt, er habe den Radfahrer nicht gesehen."
+      - "Der Fahrer hat gesagt, dass er den Radfahrer nicht gesehen habe."
+    key_tokens: ["habe"]
+    explain:
+      en: "Graded is habe. Whatever the driver's own tense was — sah, habe gesehen — the Konjunktiv I has one past form: habe plus the Partizip II. German does not shift the tense back after sagte, so there is no hatte here; and hat would be the driver's sentence in everyday speech, with no mark that the report only passes it on."
+      ru: "Оценивается habe. В каком бы времени ни говорил сам водитель — sah, habe gesehen, — у Konjunktiv I одна форма прошедшего: habe плюс Partizip II. Время после sagte не сдвигается, так что hatte здесь нет; а hat дало бы обычную разговорную фразу без пометки, что протокол лишь пересказывает."
+      uk: "Оцінюється habe. У якому б часі не говорив сам водій — sah, habe gesehen, — у Konjunktiv I одна форма минулого: habe плюс Partizip II. Час після sagte не зсувається, тож hatte тут немає; а hat дало б звичайну розмовну фразу без позначки, що протокол лише переказує."
+      de: "Bewertet wird habe. Gleich, in welcher Zeit der Fahrer selbst sprach — sah, habe gesehen —, der Konjunktiv I hat eine Vergangenheitsform: habe plus Partizip II. Nach sagte wird die Zeit nicht verschoben, also kein hatte; und mit hat wäre es ein Alltagssatz ohne Zeichen, dass der Bericht nur weitergibt."
+
+  - id: uebersetzen-ersatz-bewohner
+    outcomes: [aeusserung-wiedergeben]
+    type: translate
+    focus: konjunktiv1-form
+    instruction:
+      en: "A sentence for a written notice. In the plural the Konjunktiv I looks like the indicative here — use the form that replaces it."
+      ru: "Фраза для письменного объявления. Во множественном числе Konjunktiv I здесь совпадает с индикативом — возьмите форму, которая его заменяет."
+      uk: "Речення для письмового оголошення. У множині Konjunktiv I тут збігається з індикативом — візьміть форму, яка його заміняє."
+      de: "Ein Satz für eine schriftliche Mitteilung. Im Plural sieht der Konjunktiv I hier aus wie der Indikativ — nimm die Form, die ihn ersetzt."
+    prompt_en: "The residents say they cannot sleep at night."
+    prompt_ru: "Жильцы говорят, что не могут спать по ночам."
+    prompt_uk: "Мешканці кажуть, що не можуть спати вночі."
+    answer: "Die Bewohner sagen, sie könnten nachts nicht schlafen."
+    accept:
+      - "Die Bewohner sagen, dass sie nachts nicht schlafen könnten."
+      - "Die Bewohner sagen, sie könnten in der Nacht nicht schlafen."
+      - "Die Bewohner sagen, dass sie in der Nacht nicht schlafen könnten."
+    key_tokens: ["könnten"]
+    explain:
+      en: "Graded is könnten. The Konjunktiv I of sie können is können again, so on paper nobody could tell a report from a fact. The Konjunktiv II takes its place and means nothing unreal here: könnten simply shows that these are the residents' words."
+      ru: "Оценивается könnten. Konjunktiv I от sie können — снова können, и на бумаге пересказ не отличить от факта. Его место занимает Konjunktiv II, и ничего «нереального» он здесь не значит: könnten лишь показывает, что это слова жильцов."
+      uk: "Оцінюється könnten. Konjunktiv I від sie können — знову können, і на папері переказ не відрізнити від факту. Його місце займає Konjunktiv II, і нічого «нереального» він тут не означає: könnten лише показує, що це слова мешканців."
+      de: "Bewertet wird könnten. Der Konjunktiv I von sie können heißt wieder können, und auf dem Papier wäre der Bericht nicht von einer Tatsache zu unterscheiden. Der Konjunktiv II tritt an seine Stelle und bedeutet hier nichts Irreales: könnten zeigt nur, dass es die Worte der Bewohner sind."
+
+  - id: uebersetzen-frage-berichten
+    outcomes: [aeusserung-wiedergeben]
+    type: translate
+    focus: indirekte-rede
+    instruction:
+      en: "The teacher asked him: „Hast du die Aufgabe verstanden?“ Report her question in one sentence."
+      ru: "Учительница спросила его: „Hast du die Aufgabe verstanden?“ Перескажите её вопрос одним предложением."
+      uk: "Учителька спитала його: „Hast du die Aufgabe verstanden?“ Перекажіть її запитання одним реченням."
+      de: "Die Lehrerin fragte ihn: „Hast du die Aufgabe verstanden?“ Gib ihre Frage in einem Satz wieder."
+    prompt_en: "The teacher asked whether he had understood the task."
+    prompt_ru: "Учительница спросила, понял ли он задание."
+    prompt_uk: "Учителька спитала, чи зрозумів він завдання."
+    answer: "Die Lehrerin fragte, ob er die Aufgabe verstanden habe."
+    accept:
+      # The mood is not what this tag grades: the indicative and the Konjunktiv II are
+      # correct German here, and so is hat gefragt.
+      - "Die Lehrerin fragte, ob er die Aufgabe verstanden hat."
+      - "Die Lehrerin fragte, ob er die Aufgabe verstanden hätte."
+      - "Die Lehrerin hat gefragt, ob er die Aufgabe verstanden habe."
+      - "Die Lehrerin hat gefragt, ob er die Aufgabe verstanden hat."
+      - "Die Lehrerin hat gefragt, ob er die Aufgabe verstanden hätte."
+    key_tokens: ["ob"]
+    explain:
+      en: "Graded is ob: a yes/no question has no question word of its own, so the report borrows one, and it is ob, never wenn. The tense stays where the teacher put it — a Perfekt, so verstanden habe in writing. In conversation verstanden hat is just as good; the Konjunktiv I is what a written report adds."
+      ru: "Оценивается ob: у общего вопроса нет своего вопросительного слова, и пересказ берёт его взаймы — это ob, а не wenn. Время остаётся тем, в котором спрашивала учительница: перфект, на письме — verstanden habe. В разговоре verstanden hat ничуть не хуже; Konjunktiv I — это то, что добавляет письменный пересказ."
+      uk: "Оцінюється ob: загальне запитання не має власного питального слова, і переказ бере його в борг — це ob, а не wenn. Час лишається тим, у якому питала вчителька: перфект, на письмі — verstanden habe. У розмові verstanden hat нічим не гірше; Konjunktiv I — це те, що додає письмовий переказ."
+      de: "Bewertet wird ob: Eine Ja/Nein-Frage hat kein eigenes Fragewort, also leiht sich der Bericht eines, und das ist ob, nie wenn. Die Zeit bleibt, wie die Lehrerin sie gesetzt hat: Perfekt, geschrieben also verstanden habe. Im Gespräch ist verstanden hat genauso gut; der Konjunktiv I ist das, was ein schriftlicher Bericht dazutut."
+
+  - id: uebersetzen-bitte-berichten
+    outcomes: [aeusserung-wiedergeben]
+    type: translate
+    focus: indirekte-rede
+    instruction:
+      en: "The boss said to you: „Rufen Sie bitte den Kunden an.“ Report her request with sagen and sollen."
+      ru: "Начальница сказала вам: „Rufen Sie bitte den Kunden an.“ Перескажите её просьбу через sagen и sollen."
+      uk: "Начальниця сказала вам: „Rufen Sie bitte den Kunden an.“ Перекажіть її прохання через sagen і sollen."
+      de: "Die Chefin hat zu dir gesagt: „Rufen Sie bitte den Kunden an.“ Gib ihre Bitte mit sagen und sollen wieder."
+    prompt_en: "The boss said I should call the customer."
+    prompt_ru: "Начальница сказала, чтобы я позвонил клиенту."
+    prompt_uk: "Начальниця сказала, щоб я зателефонував клієнтові."
+    answer: "Die Chefin sagte, ich solle den Kunden anrufen."
+    accept:
+      # soll and sollte are the spoken forms of the same report, and the mood is not graded.
+      - "Die Chefin sagte, ich soll den Kunden anrufen."
+      - "Die Chefin sagte, ich sollte den Kunden anrufen."
+      - "Die Chefin sagte, dass ich den Kunden anrufen solle."
+      - "Die Chefin sagte, dass ich den Kunden anrufen soll."
+      - "Die Chefin sagte, dass ich den Kunden anrufen sollte."
+      - "Die Chefin hat gesagt, ich solle den Kunden anrufen."
+      - "Die Chefin hat gesagt, ich soll den Kunden anrufen."
+      - "Die Chefin hat gesagt, ich sollte den Kunden anrufen."
+      - "Die Chefin hat gesagt, dass ich den Kunden anrufen solle."
+      - "Die Chefin hat gesagt, dass ich den Kunden anrufen soll."
+      - "Die Chefin hat gesagt, dass ich den Kunden anrufen sollte."
+    key_tokens: ["solle", "soll", "sollte"]
+    explain:
+      en: "Graded is the form of sollen: an imperative cannot be reported as it stands, so the request travels inside sollen. In writing it is solle — with a modal the Konjunktiv I can be told from the indicative even for ich. Spoken German says ich soll or ich sollte, and both are accepted."
+      ru: "Оценивается форма sollen: императив нельзя пересказать как есть, поэтому просьба едет внутри sollen. На письме это solle: у модальных глаголов Konjunktiv I отличим от индикатива даже в форме ich. В разговоре говорят ich soll или ich sollte — оба варианта принимаются."
+      uk: "Оцінюється форма sollen: імператив не можна переказати як є, тому прохання їде всередині sollen. На письмі це solle: у модальних дієслів Konjunktiv I відрізняється від індикатива навіть у формі ich. У розмові кажуть ich soll або ich sollte — обидва варіанти приймаються."
+      de: "Bewertet wird die Form von sollen: Ein Imperativ lässt sich nicht einfach wiedergeben, also reist die Bitte in sollen. Geschrieben heißt es solle — bei Modalverben ist der Konjunktiv I auch in der ich-Form zu erkennen. Im Gespräch sagt man ich soll oder ich sollte, und beides wird akzeptiert."
+
+  - id: uebersetzen-sollen-lehrer
+    outcomes: [wissen-abgleichen]
+    type: translate
+    focus: sollen-hoerensagen
+    instruction:
+      en: "You have not met him yet and only pass on what people say. Use sollen."
+      ru: "Вы с ним ещё не знакомы и лишь передаёте то, что говорят. Используйте sollen."
+      uk: "Ви з ним іще не знайомі й лише передаєте те, що кажуть. Використайте sollen."
+      de: "Du kennst ihn noch nicht und gibst nur weiter, was man erzählt. Nimm sollen."
+    prompt_en: "The new teacher is said to be very strict."
+    prompt_ru: "Говорят, новый учитель очень строгий."
+    prompt_uk: "Кажуть, новий учитель дуже суворий."
+    answer: "Der neue Lehrer soll sehr streng sein."
+    key_tokens: ["soll", "sein"]
+    explain:
+      en: "Graded are soll and the infinitive sein at the end. For something that is the case now, sollen takes a plain infinitive: soll … sein. Out of context the same words could be an instruction — somebody wants him to be strict — and it is the situation, a teacher nobody has met yet, that makes it hearsay."
+      ru: "Оцениваются soll и инфинитив sein в конце. О том, что происходит сейчас, sollen говорит с простым инфинитивом: soll … sein. Вне контекста те же слова могли бы быть поручением — кто-то хочет, чтобы он был строгим; слухом их делает ситуация: учителя ещё никто не видел."
+      uk: "Оцінюються soll та інфінітив sein у кінці. Про те, що відбувається зараз, sollen говорить із простим інфінітивом: soll … sein. Поза контекстом ті самі слова могли б бути дорученням — хтось хоче, щоб він був суворим; чуткою їх робить ситуація: учителя ще ніхто не бачив."
+      de: "Bewertet werden soll und der Infinitiv sein am Ende. Für etwas, das jetzt gilt, steht sollen mit dem einfachen Infinitiv: soll … sein. Ohne Zusammenhang könnten dieselben Wörter ein Auftrag sein — jemand will, dass er streng ist; erst die Situation, ein Lehrer, den noch niemand kennt, macht daraus etwas Gehörtes."
+
+  - id: uebersetzen-laut-zeitung
+    outcomes: [wissen-abgleichen]
+    type: translate
+    focus: sollen-hoerensagen
+    instruction:
+      en: "This time you know the source. Name it with laut."
+      ru: "На этот раз источник вам известен. Назовите его через laut."
+      uk: "Цього разу джерело вам відоме. Назвіть його через laut."
+      de: "Diesmal kennst du die Quelle. Nenn sie mit laut."
+    prompt_en: "According to the newspaper, the bridge has been closed since Monday."
+    prompt_ru: "По сообщению газеты, мост закрыт с понедельника."
+    prompt_uk: "За повідомленням газети, міст закритий із понеділка."
+    answer: "Laut Zeitung ist die Brücke seit Montag geschlossen."
+    accept:
+      - "Laut der Zeitung ist die Brücke seit Montag geschlossen."
+      - "Die Brücke ist laut Zeitung seit Montag geschlossen."
+      - "Die Brücke ist laut der Zeitung seit Montag geschlossen."
+      # gesperrt is the other everyday word for a closed bridge.
+      - "Laut Zeitung ist die Brücke seit Montag gesperrt."
+      - "Laut der Zeitung ist die Brücke seit Montag gesperrt."
+      - "Die Brücke ist laut Zeitung seit Montag gesperrt."
+      - "Die Brücke ist laut der Zeitung seit Montag gesperrt."
+    key_tokens: ["Laut", "ist"]
+    explain:
+      en: "Graded are laut and the plain indicative ist. laut stands in front of its noun, with or without the article, and when it opens the sentence the verb follows at once. The source is on the table, so one marker is enough: soll … sein on top of laut would point to a second source nobody has named."
+      ru: "Оцениваются laut и обычный индикатив ist. laut стоит перед существительным, с артиклем или без, и если открывает фразу, глагол идёт сразу за ним. Источник назван, и одной пометки достаточно: soll … sein поверх laut указало бы на второй источник, которого никто не называл."
+      uk: "Оцінюються laut і звичайний індикатив ist. laut стоїть перед іменником, з артиклем чи без, і якщо відкриває речення, дієслово йде одразу за ним. Джерело названо, й однієї позначки досить: soll … sein поверх laut указало б на друге джерело, якого ніхто не називав."
+      de: "Bewertet werden laut und der normale Indikativ ist. laut steht vor seinem Nomen, mit oder ohne Artikel, und am Satzanfang folgt das Verb sofort. Die Quelle ist genannt, also genügt ein Signal: soll … sein zusätzlich zu laut zeigte auf eine zweite Quelle, die niemand genannt hat."
+
+  - id: uebersetzen-verweis-antwort
+    outcomes: [aeusserung-wiedergeben]
+    type: translate
+    focus: textverweis
+    instruction:
+      en: "Two sentences, one text. Take die Antwort for the answer."
+      ru: "Две фразы — один текст. Для ответа возьмите die Antwort."
+      uk: "Два речення — один текст. Для відповіді візьміть die Antwort."
+      de: "Zwei Sätze, ein Text. Nimm die Antwort."
+    prompt_en: "The answer came late. It was very short."
+    prompt_ru: "Ответ пришёл поздно. Он был очень коротким."
+    prompt_uk: "Відповідь прийшла пізно. Вона була дуже короткою."
+    answer: "Die Antwort kam spät. Sie war sehr kurz."
+    accept:
+      - "Die Antwort ist spät gekommen. Sie war sehr kurz."
+      - "Die Antwort kam spät. Diese war sehr kurz."
+      - "Die Antwort ist spät gekommen. Diese war sehr kurz."
+    key_tokens: ["Sie", "Diese"]
+    explain:
+      en: "Graded is the word that opens the second sentence. It stands for die Antwort, a feminine noun, so it is sie. “It” is one word for every thing in English and German has three; the noun's article tells you which."
+      ru: "Оценивается слово, которым открывается вторая фраза. Оно заменяет die Antwort — существительное женского рода, значит, sie. По-русски «ответ» мужского рода, и рука пишет er, но род берётся у немецкого слова, а не у его перевода."
+      uk: "Оцінюється слово, яким відкривається друге речення. Воно заміняє die Antwort — іменник жіночого роду, отже, sie. Тут рід в українській і німецькій збігся, але правило інше: рід береться в німецького слова, а не в його перекладу."
+      de: "Bewertet wird das Wort, das den zweiten Satz eröffnet. Es steht für die Antwort, ein feminines Nomen, also sie. Das Genus kommt vom deutschen Nomen und seinem Artikel, nicht von der Übersetzung."
+
+  - id: cloze-verweis-konnektoren
+    outcomes: [missverstaendnis-klaeren]
+    type: cloze
+    focus: textverweis
+    instruction:
+      en: "A notice that sets a rumour straight. Fill in allerdings, außerdem, dabei and deshalb, each once — decide by how each sentence relates to the one before it."
+      ru: "Объявление, которое опровергает слух. Вставьте allerdings, außerdem, dabei и deshalb, каждое по одному разу, — решайте по тому, как фраза относится к предыдущей."
+      uk: "Оголошення, що спростовує чутку. Вставте allerdings, außerdem, dabei й deshalb, кожне по одному разу, — вирішуйте за тим, як речення стосується попереднього."
+      de: "Eine Mitteilung, die ein Gerücht richtigstellt. Setz allerdings, außerdem, dabei und deshalb ein, jedes einmal — entscheide danach, wie sich ein Satz auf den Satz davor bezieht."
+    text: "Der Kurs sollte im Mai beginnen. Die Lehrerin ist {{allerdings}} krank geworden, {{deshalb}} beginnt er erst im Juni. Viele haben gehört, der Kurs falle ganz aus. {{Dabei}} wird er nur verschoben. {{Außerdem}} gibt es ab Juni einen zweiten Kurs am Abend."
+    translation:
+      en: "The course was supposed to begin in May. However, the teacher has fallen ill, so it will only begin in June. Many people have heard that the course is cancelled altogether. Yet it is only being postponed. What is more, from June there will be a second course in the evening."
+      ru: "Курс должен был начаться в мае. Однако учительница заболела, поэтому он начнётся только в июне. Многие слышали, будто курс отменяется совсем. А ведь его всего лишь переносят. Кроме того, с июня будет второй курс, вечерний."
+      uk: "Курс мав розпочатися у травні. Проте вчителька захворіла, тому він почнеться лише в червні. Багато хто чув, нібито курс скасовують зовсім. А його ж лише переносять. Крім того, з червня буде другий курс, вечірній."
+    explain:
+      en: "Four relations, four words. allerdings restricts the plan just stated; deshalb draws the consequence; dabei sets the fact against what people have heard; außerdem adds a further point. Swap any two and the notice says something else — deshalb in the third gap would make the postponement a result of the rumour."
+      ru: "Четыре отношения — четыре слова. allerdings ограничивает только что названный план; deshalb выводит следствие; dabei противопоставляет факт тому, что люди слышали; außerdem добавляет ещё один пункт. Поменяйте любые два — и объявление скажет другое: deshalb в третьем пропуске сделало бы перенос следствием слуха."
+      uk: "Чотири відношення — чотири слова. allerdings обмежує щойно названий план; deshalb виводить наслідок; dabei протиставляє факт тому, що люди чули; außerdem додає ще один пункт. Поміняйте будь-які два — й оголошення скаже інше: deshalb у третьому пропуску зробило б перенесення наслідком чутки."
+      de: "Vier Beziehungen, vier Wörter. allerdings schränkt den gerade genannten Plan ein; deshalb zieht die Folge; dabei stellt die Tatsache gegen das, was man gehört hat; außerdem fügt einen weiteren Punkt hinzu. Wer zwei vertauscht, sagt etwas anderes: deshalb in der dritten Lücke machte die Verschiebung zur Folge des Gerüchts."
+
+  - id: cloze-redemittel-klaeren
+    outcomes: [missverstaendnis-klaeren, wissen-abgleichen]
+    type: cloze
+    instruction:
+      en: "Two colleagues in the break. Complete the lines that ask for the source and clear the matter up; the translation shows what each one says."
+      ru: "Двое коллег на перерыве. Допишите реплики, которыми спрашивают об источнике и проясняют дело; перевод показывает, что говорит каждая."
+      uk: "Двоє колег на перерві. Допишіть репліки, якими питають про джерело і з'ясовують справу; переклад показує, що каже кожна."
+      de: "Zwei Kollegen in der Pause. Ergänze die Sätze, mit denen man nach der Quelle fragt und die Sache klärt; die Übersetzung zeigt, was jeder Satz sagt."
+    text: "„Stimmt es, dass du kündigst?“ — „Wer sagt das? Von {{wem}} hast du das?“ — „Von der Chefin. Sie sagt, du hast genug von der Arbeit.“ — „Das stimmt {{so}} nicht. Da hat sie mich falsch {{verstanden}}. So war das nicht {{gemeint}}.“"
+    translation:
+      en: "“Is it true that you are handing in your notice?” — “Who says so? Who did you get that from?” — “From the boss. She says you have had enough of the work.” — “That is not quite right. She misunderstood me there. That is not how it was meant.”"
+      ru: "«Правда, что ты увольняешься?» — «Кто это говорит? От кого ты это слышал?» — «От начальницы. Она говорит, что с тебя хватит этой работы». — «Это не совсем так. Тут она меня неправильно поняла. Я не это имел в виду»."
+      uk: "«Це правда, що ти звільняєшся?» — «Хто це каже? Від кого ти це чув?» — «Від начальниці. Вона каже, що з тебе досить цієї роботи». — «Це не зовсім так. Тут вона мене неправильно зрозуміла. Я не це мав на увазі»."
+    explain:
+      en: "Source, correction, meaning — in that order. Von wem asks who is behind it; von takes the dative, so wem and not wen. Das stimmt so nicht grants that something was said and denies only the version going round. falsch verstanden names the misunderstanding without blame, and So war das nicht gemeint says the words were not meant that way."
+      ru: "Источник, поправка, смысл — именно в таком порядке. Von wem спрашивает, кто за этим стоит; von требует Dativ, поэтому wem, а не wen. Das stimmt so nicht признаёт, что что-то было сказано, и отрицает только ту версию, которая пошла гулять. falsch verstanden называет недоразумение без упрёка, а So war das nicht gemeint сообщает, что слова значили другое."
+      uk: "Джерело, поправка, зміст — саме в такому порядку. Von wem питає, хто за цим стоїть; von вимагає Dativ, тому wem, а не wen. Das stimmt so nicht визнає, що щось було сказано, і заперечує лише ту версію, яка пішла між людей. falsch verstanden називає непорозуміння без докору, а So war das nicht gemeint повідомляє, що слова означали інше."
+      de: "Quelle, Korrektur, Bedeutung — in dieser Reihenfolge. Von wem fragt, wer dahintersteht; von verlangt den Dativ, also wem und nicht wen. Das stimmt so nicht räumt ein, dass etwas gesagt wurde, und bestreitet nur die Version, die im Umlauf ist. falsch verstanden nennt das Missverständnis ohne Vorwurf, und So war das nicht gemeint sagt, dass die Worte anders gemeint waren."
+
+  - id: schreiben-richtigstellung
+    outcomes: [aeusserung-wiedergeben]
+    type: write
+    instruction:
+      en: "Write the message yourself — the list shows what to check it against."
+      ru: "Напишите сообщение сами — список подскажет, что в нём проверить."
+      uk: "Напишіть повідомлення самі — список підкаже, що в ньому перевірити."
+      de: "Schreib die Mitteilung selbst — die Liste zeigt, woran du sie prüfen kannst."
+    prompt:
+      en: "A rumour is going round your company: the canteen is said to be closing for good. You have asked the canteen manager, and she told you it is only being renovated for two weeks in August. Write a short message for the notice board: say what people are saying, report what the manager told you, and set the matter straight."
+      ru: "По вашей фирме ходит слух: столовую будто бы закрывают навсегда. Вы спросили заведующую столовой, и она сказала, что в августе там всего лишь две недели будет ремонт. Напишите короткое сообщение для доски объявлений: скажите, что говорят люди, перескажите слова заведующей и проясните дело."
+      uk: "Вашою фірмою ходить чутка: їдальню нібито закривають назавжди. Ви спитали завідувачку їдальні, і вона сказала, що в серпні там лише два тижні триватиме ремонт. Напишіть коротке повідомлення для дошки оголошень: скажіть, що кажуть люди, перекажіть слова завідувачки й з'ясуйте справу."
+      de: "In deiner Firma geht ein Gerücht um: Die Kantine soll für immer schließen. Du hast die Leiterin der Kantine gefragt, und sie hat dir gesagt, dass die Kantine im August nur zwei Wochen renoviert wird. Schreib eine kurze Mitteilung für das Schwarze Brett: Sag, was erzählt wird, gib wieder, was die Leiterin gesagt hat, und stell die Sache richtig."
+    goal:
+      en: "A notice that passes a rumour on without vouching for it, reports a named person's words as her words, and corrects the story in sentences that hang together — the writing this unit asks of you."
+      ru: "Объявление, которое передаёт слух, не ручаясь за него, пересказывает слова названного человека как чужие и поправляет историю связными фразами, — то самое письмо, которого ждёт этот раздел."
+      uk: "Оголошення, яке передає чутку, не ручаючись за неї, переказує слова названої людини як чужі й виправляє історію зв'язними реченнями, — те саме письмо, якого чекає цей розділ."
+      de: "Eine Mitteilung, die ein Gerücht weitergibt, ohne dafür einzustehen, die Worte einer genannten Person als ihre Worte wiedergibt und die Geschichte in zusammenhängenden Sätzen richtigstellt — das Schreiben dieser Einheit."
+    requirements:
+      - en: "Pass the rumour on with sollen, and keep the modal in the present: Die Kantine soll für immer schließen — or, for something already past, soll … geschlossen haben."
+        ru: "Передайте слух через sollen и оставьте модальный глагол в настоящем: Die Kantine soll für immer schließen — а о том, что уже произошло, soll … geschlossen haben."
+        uk: "Передайте чутку через sollen і лишіть модальне дієслово в теперішньому: Die Kantine soll für immer schließen — а про те, що вже сталося, soll … geschlossen haben."
+        de: "Gib das Gerücht mit sollen weiter und lass das Modalverb im Präsens: Die Kantine soll für immer schließen — oder für etwas Vergangenes soll … geschlossen haben."
+      - en: "Report the manager's words in the Konjunktiv I: Die Leiterin sagt, die Kantine werde nur renoviert; sie bleibe zwei Wochen geschlossen."
+        ru: "Перескажите слова заведующей в Konjunktiv I: Die Leiterin sagt, die Kantine werde nur renoviert; sie bleibe zwei Wochen geschlossen."
+        uk: "Перекажіть слова завідувачки в Konjunktiv I: Die Leiterin sagt, die Kantine werde nur renoviert; sie bleibe zwei Wochen geschlossen."
+        de: "Gib die Worte der Leiterin im Konjunktiv I wieder: Die Leiterin sagt, die Kantine werde nur renoviert; sie bleibe zwei Wochen geschlossen."
+      - en: "Tie the sentences together: a pronoun in the gender of its noun (die Kantine → sie), das for the whole claim (Das stimmt so nicht), and at least one connector that names the relation — dabei, deshalb, allerdings or außerdem."
+        ru: "Свяжите фразы между собой: местоимение в роде своего существительного (die Kantine → sie), das для всего утверждения (Das stimmt so nicht) и хотя бы один коннектор, называющий отношение, — dabei, deshalb, allerdings или außerdem."
+        uk: "Зв'яжіть речення між собою: займенник у роді свого іменника (die Kantine → sie), das для всього твердження (Das stimmt so nicht) і принаймні один конектор, що називає відношення, — dabei, deshalb, allerdings або außerdem."
+        de: "Verbinde die Sätze: ein Pronomen im Genus seines Nomens (die Kantine → sie), das für die ganze Behauptung (Das stimmt so nicht) und mindestens ein Konnektor, der die Beziehung nennt — dabei, deshalb, allerdings oder außerdem."
+      - en: "Name a source once with laut or zufolge, and keep that verb in the plain indicative: Laut Chefin bleibt die Kantine."
+        ru: "Один раз назовите источник через laut или zufolge и оставьте глагол в обычном индикативе: Laut Chefin bleibt die Kantine."
+        uk: "Один раз назвіть джерело через laut або zufolge й лишіть дієслово у звичайному індикативі: Laut Chefin bleibt die Kantine."
+        de: "Nenn einmal eine Quelle mit laut oder zufolge und lass das Verb im normalen Indikativ: Laut Chefin bleibt die Kantine."
+    min_words: 60
+    model_answer: "Liebe Kolleginnen und Kollegen, seit einigen Tagen wird in der Firma viel geredet: Die Kantine soll für immer schließen. Das stimmt so nicht. Ich habe gestern die Leiterin der Kantine gefragt. Sie sagt, davon wisse sie nichts. Die Kantine werde im August renoviert und bleibe deshalb zwei Wochen geschlossen. Danach öffne sie wieder wie immer. Laut Chefin bekommt sie außerdem eine neue Küche. Viele haben also nur einen Teil gehört. Dabei genügt eine Frage an der richtigen Stelle. Viele Grüße"
+    model_translation:
+      en: "Dear colleagues, for some days there has been a lot of talk in the company: the canteen is said to be closing for good. That is not quite right. Yesterday I asked the canteen manager. She says she knows nothing of the kind. The canteen is to be renovated in August and will therefore stay closed for two weeks. After that it will open again as usual. According to the boss it is also getting a new kitchen. So many people have heard only part of the story — when one question in the right place is enough. Best wishes"
+      ru: "Дорогие коллеги, уже несколько дней в фирме много говорят: столовую будто бы закрывают навсегда. Это не совсем так. Вчера я спросил заведующую столовой. Она говорит, что ничего об этом не знает. В августе в столовой будет ремонт, и поэтому она на две недели закроется. Потом откроется, как обычно. По словам начальницы, там к тому же будет новая кухня. Выходит, многие услышали только часть. А ведь достаточно одного вопроса по нужному адресу. Всего доброго"
+      uk: "Дорогі колеги, уже кілька днів у фірмі багато говорять: їдальню нібито закривають назавжди. Це не зовсім так. Учора я спитав завідувачку їдальні. Вона каже, що нічого про це не знає. У серпні в їдальні буде ремонт, і тому вона на два тижні зачиниться. Потім відчиниться, як завжди. За словами начальниці, там до того ж буде нова кухня. Виходить, багато хто почув лише частину. А досить же одного запитання за потрібною адресою. На все добре"
+    explain:
+      en: "Compare your draft with the model's moves, not its words. The rumour comes first and stays unvouched for: soll … schließen. Das stimmt so nicht rejects the version, not the people. The manager's words stand in the Konjunktiv I — wisse, werde, bleibe, öffne — so no reader takes them for the writer's own claim, while the boss's statement after laut is a plain bekommt. And the text hangs together through small words: sie for die Kantine, deshalb, außerdem, dabei."
+      ru: "Сверяйте черновик с ходами образца, а не со словами. Сначала идёт слух, и за него никто не ручается: soll … schließen. Das stimmt so nicht отвергает версию, а не людей. Слова заведующей стоят в Konjunktiv I — wisse, werde, bleibe, öffne, — и читатель не примет их за утверждение автора, а слова начальницы после laut — это обычное bekommt. Текст же держится на коротких словах: sie вместо die Kantine, deshalb, außerdem, dabei."
+      uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Спершу йде чутка, і за неї ніхто не ручається: soll … schließen. Das stimmt so nicht відкидає версію, а не людей. Слова завідувачки стоять у Konjunktiv I — wisse, werde, bleibe, öffne, — і читач не сприйме їх за твердження автора, а слова начальниці після laut — це звичайне bekommt. Текст же тримається на коротких словах: sie замість die Kantine, deshalb, außerdem, dabei."
+      de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Zuerst kommt das Gerücht, und niemand steht dafür ein: soll … schließen. Das stimmt so nicht weist die Version zurück, nicht die Leute. Die Worte der Leiterin stehen im Konjunktiv I — wisse, werde, bleibe, öffne —, damit niemand sie für die Behauptung des Schreibers hält, während nach laut ein normales bekommt steht. Und der Text hängt durch kleine Wörter zusammen: sie für die Kantine, deshalb, außerdem, dabei."

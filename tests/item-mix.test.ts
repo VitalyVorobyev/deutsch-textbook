@@ -18,7 +18,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
 
-const LEVELS = ['a1', 'a2', 'b1'] as const;
+const LEVELS = ['a1', 'a2', 'b1', 'b2'] as const;
 const MAX_SELECTION_PERCENT = 45;
 const SELECTION = new Set(['mc', 'match', 'order']);
 

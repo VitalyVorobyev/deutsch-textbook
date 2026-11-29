@@ -1,0 +1,138 @@
+# Delayed probe family 4 of 4, for the topic's listening outcome — ONE competence:
+# following a short exchange in which a third person's statement is passed on and then
+# set straight, cold, with no transcript, and keeping apart what is only being said from
+# what turns out to be the case. Three parallel audio-comprehension variants, each on its
+# own recording, served in authoring order across the 2/7/21 delays — one retention curve
+# over one skill.
+#
+# Each variant is a different everyday rumour (a boss said to be moving away, a house said
+# to be sold, a teacher said to have resigned), spoken by two walk-on voices, never the
+# cast. Each has the same four moves — the claim with sollen, the question about the
+# source, the named source reported in the Konjunktiv, the correction from somebody who
+# asked — and each asks the same thing: what is really true. The four options are built
+# from the recording's own words: the unsourced claim, the reported detail, the corrected
+# fact, and a mix of two things that were said. So a learner who catches a keyword and not
+# whose words they are picks a wrong option.
+#
+# No focus tag: the competence is comprehension of a whole exchange, and no single
+# confusion owns a wrong pick. A false tag is worse than none.
+#
+# Content fresh against the task set and the practice union: no football club, no knee, no
+# idiom, no canteen, and none of the three rumours is told anywhere else in the topic.
+#
+# arming: the two detail items of the task set, in which the learner sorts out whose
+# words a claim is and what is true once it has been corrected. The gist item is left out:
+# naming the topic of a conversation is not following a correction through it.
+topic: sprache-verstaendigung
+role: probe
+title:
+  en: "Delayed check — what people say and what is true"
+  ru: "Отложенная проверка — что говорят и что верно на самом деле"
+  uk: "Відкладена перевірка — що кажуть і що правда насправді"
+  de: "Kontrolle mit Abstand — was man erzählt und was stimmt"
+arming:
+  - b2/sprache-verstaendigung-aufgabe::aufgabe-was-hat-lena-erzaehlt
+  - b2/sprache-verstaendigung-aufgabe::aufgabe-was-stimmt
+items:
+  - id: variant-a
+    outcomes: [weitergegebenes-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "One person passes on what they have heard, and the other knows more. Listen and choose what is really true."
+      ru: "Один пересказывает услышанное, другой знает больше. Прослушайте и выберите, что верно на самом деле."
+      uk: "Один переказує почуте, другий знає більше. Прослухайте й оберіть, що правда насправді."
+      de: "Eine Person gibt weiter, was sie gehört hat, und die andere weiß mehr. Hör zu und wähle, was wirklich stimmt."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kollege", text: "Hast du schon gehört? Die Chefin soll nach Hamburg gehen." }
+        - { speaker: "Mitarbeiterin", text: "Nach Hamburg? Wer sagt das denn?" }
+        - { speaker: "Kollege", text: "Der Kollege aus dem Lager. Er meint, sie habe sich dort schon eine Wohnung angesehen." }
+        - { speaker: "Mitarbeiterin", text: "Da habe ich etwas anderes gehört. Ich habe gestern mit ihr gesprochen. Die Wohnung ist für ihre Tochter, die studiert ab Oktober in Hamburg." }
+        - { speaker: "Kollege", text: "Ach so, für die Tochter! Und die Chefin bleibt hier?" }
+        - { speaker: "Mitarbeiterin", text: "Ja, natürlich. Sie hilft nur beim Umzug." }
+    recording: ls-probe-sprache-verstaendigung-hoeren-01
+    question: "Was stimmt wirklich?"
+    options:
+      - "Die Chefin zieht nach Hamburg und verlässt die Firma."
+      - "Die Tochter der Chefin zieht nach Hamburg, und die Chefin bleibt."
+      - "Die Chefin hat für sich selbst eine Wohnung in Hamburg angesehen."
+      - "Die Tochter der Chefin fängt im Oktober in der Firma an."
+    correct: 1
+    translation:
+      en: "What is really true?"
+      ru: "Что верно на самом деле?"
+      uk: "Що правда насправді?"
+    explain:
+      en: "That the boss is going to Hamburg is only passed on: „Die Chefin soll nach Hamburg gehen.“ The flat is reported too, as a colleague's words: „Er meint, sie habe sich … eine Wohnung angesehen.“ The woman has asked the boss herself: the flat is for the daughter, who will study there from October, and the boss stays. October is when the daughter starts at university, not at the company."
+      ru: "Что начальница едет в Гамбург, только пересказывают: „Die Chefin soll nach Hamburg gehen.“ Квартира тоже передана как слова коллеги: „Er meint, sie habe sich … eine Wohnung angesehen.“ Сотрудница спросила саму начальницу: квартира — для дочери, которая с октября учится там, а начальница остаётся. Октябрь — это начало учёбы дочери, а не её работы в фирме."
+      uk: "Що начальниця їде до Гамбурга, лише переказують: „Die Chefin soll nach Hamburg gehen.“ Квартиру теж передано як слова колеги: „Er meint, sie habe sich … eine Wohnung angesehen.“ Працівниця спитала саму начальницю: квартира — для доньки, яка з жовтня навчається там, а начальниця лишається. Жовтень — це початок навчання доньки, а не її роботи у фірмі."
+      de: "Dass die Chefin nach Hamburg geht, wird nur weitergegeben: „Die Chefin soll nach Hamburg gehen.“ Auch die Wohnung ist nur berichtet, als Worte eines Kollegen: „Er meint, sie habe sich … eine Wohnung angesehen.“ Die Mitarbeiterin hat die Chefin selbst gefragt: Die Wohnung ist für die Tochter, die ab Oktober dort studiert, und die Chefin bleibt. Im Oktober beginnt die Tochter das Studium, nicht die Arbeit in der Firma."
+
+  - id: variant-b
+    outcomes: [weitergegebenes-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "One person passes on what they have heard, and the other knows more. Listen and choose what is really true."
+      ru: "Один пересказывает услышанное, другой знает больше. Прослушайте и выберите, что верно на самом деле."
+      uk: "Один переказує почуте, другий знає більше. Прослухайте й оберіть, що правда насправді."
+      de: "Eine Person gibt weiter, was sie gehört hat, und die andere weiß mehr. Hör zu und wähle, was wirklich stimmt."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mieterin", text: "Sagen Sie, stimmt es, dass unser Haus verkauft wird? Es soll schon einen Käufer geben." }
+        - { speaker: "Nachbar", text: "Einen Käufer? Von wem haben Sie das?" }
+        - { speaker: "Mieterin", text: "Von der Frau aus dem dritten Stock. Sie sagt, alle Mieter müssten bis zum Sommer ausziehen." }
+        - { speaker: "Nachbar", text: "Nein, das stimmt so nicht. Ich habe gestern die Verwaltung angerufen. Verkauft wird nur die Garage hinter dem Haus. In den Wohnungen ändert sich nichts." }
+        - { speaker: "Mieterin", text: "Nur die Garage? Da bin ich aber froh." }
+    recording: ls-probe-sprache-verstaendigung-hoeren-02
+    question: "Was stimmt wirklich?"
+    options:
+      - "Das ganze Haus wird verkauft, und es gibt schon einen Käufer."
+      - "Alle Mieter müssen bis zum Sommer ausziehen."
+      - "Die Garage wird verkauft, und deshalb müssen einige Mieter ausziehen."
+      - "Nur die Garage wird verkauft, und für die Mieter ändert sich nichts."
+    correct: 3
+    translation:
+      en: "What is really true?"
+      ru: "Что верно на самом деле?"
+      uk: "Що правда насправді?"
+    explain:
+      en: "The sale of the house and the buyer are only passed on: „Es soll schon einen Käufer geben.“ That everybody has to move out is what the woman from the third floor says: „Sie sagt, alle Mieter müssten … ausziehen.“ The neighbour has asked the management: only the garage is being sold, and „in den Wohnungen ändert sich nichts“ — so nobody has to move out, not even some."
+      ru: "О продаже дома и о покупателе только пересказывают: „Es soll schon einen Käufer geben.“ Что всем придётся съехать, говорит женщина с третьего этажа: „Sie sagt, alle Mieter müssten … ausziehen.“ Сосед спросил управляющую компанию: продаётся только гараж, а „in den Wohnungen ändert sich nichts“ — значит, съезжать не придётся никому, даже некоторым."
+      uk: "Про продаж будинку й про покупця лише переказують: „Es soll schon einen Käufer geben.“ Що всім доведеться виїхати, каже жінка з третього поверху: „Sie sagt, alle Mieter müssten … ausziehen.“ Сусід спитав управителя: продається лише гараж, а „in den Wohnungen ändert sich nichts“ — отже, виїжджати не доведеться нікому, навіть декому."
+      de: "Der Verkauf des Hauses und der Käufer werden nur weitergegeben: „Es soll schon einen Käufer geben.“ Dass alle ausziehen müssen, sagt die Frau aus dem dritten Stock: „Sie sagt, alle Mieter müssten … ausziehen.“ Der Nachbar hat die Verwaltung gefragt: Verkauft wird nur die Garage, und „in den Wohnungen ändert sich nichts“ — ausziehen muss also niemand, auch nicht einige."
+
+  - id: variant-c
+    outcomes: [weitergegebenes-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "One person passes on what they have heard, and the other knows more. Listen and choose what is really true."
+      ru: "Один пересказывает услышанное, другой знает больше. Прослушайте и выберите, что верно на самом деле."
+      uk: "Один переказує почуте, другий знає більше. Прослухайте й оберіть, що правда насправді."
+      de: "Eine Person gibt weiter, was sie gehört hat, und die andere weiß mehr. Hör zu und wähle, was wirklich stimmt."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Sag mal, fällt der Deutschkurs am Abend jetzt aus? Die Lehrerin soll gekündigt haben." }
+        - { speaker: "Frau", text: "Gekündigt? Wer erzählt denn so etwas?" }
+        - { speaker: "Mann", text: "Einer aus dem Kurs. Er sagt, sie habe eine Stelle in Berlin bekommen." }
+        - { speaker: "Frau", text: "Das mit Berlin stimmt, aber anders. Sie fährt nur für eine Woche hin, zu einer Fortbildung. Danach geht der Kurs normal weiter." }
+        - { speaker: "Mann", text: "Ach so. Gut, dass ich gefragt habe." }
+    recording: ls-probe-sprache-verstaendigung-hoeren-03
+    question: "Was stimmt wirklich?"
+    options:
+      - "Die Lehrerin hat gekündigt, und der Kurs fällt aus."
+      - "Die Lehrerin hat eine neue Stelle in Berlin bekommen."
+      - "Die Lehrerin ist eine Woche auf einer Fortbildung, und danach geht der Kurs weiter."
+      - "Die Lehrerin zieht nach Berlin und macht dort eine Fortbildung."
+    correct: 2
+    translation:
+      en: "What is really true?"
+      ru: "Что верно на самом деле?"
+      uk: "Що правда насправді?"
+    explain:
+      en: "That the teacher has resigned is only passed on: „Die Lehrerin soll gekündigt haben.“ The job in Berlin is what somebody from the course says: „Er sagt, sie habe eine Stelle … bekommen.“ The woman knows it differently: Berlin is right, but only for a week of training — „Sie fährt nur für eine Woche hin“ — and then the course goes on. Nobody is moving."
+      ru: "Что учительница уволилась, только пересказывают: „Die Lehrerin soll gekündigt haben.“ О месте в Берлине говорит кто-то из группы: „Er sagt, sie habe eine Stelle … bekommen.“ Женщина знает другое: Берлин — правда, но всего на неделю, на курсы повышения квалификации — „Sie fährt nur für eine Woche hin“, — а потом занятия продолжатся. Никто никуда не переезжает."
+      uk: "Що вчителька звільнилася, лише переказують: „Die Lehrerin soll gekündigt haben.“ Про місце в Берліні каже хтось із групи: „Er sagt, sie habe eine Stelle … bekommen.“ Жінка знає інше: Берлін — правда, але лише на тиждень, на курси підвищення кваліфікації — „Sie fährt nur für eine Woche hin“, — а потім заняття триватимуть. Ніхто нікуди не переїжджає."
+      de: "Dass die Lehrerin gekündigt hat, wird nur weitergegeben: „Die Lehrerin soll gekündigt haben.“ Die Stelle in Berlin behauptet jemand aus dem Kurs: „Er sagt, sie habe eine Stelle … bekommen.“ Die Frau weiß es anders: Berlin stimmt, aber nur für eine Woche Fortbildung — „Sie fährt nur für eine Woche hin“ —, und danach geht der Kurs weiter. Umziehen wird niemand."
