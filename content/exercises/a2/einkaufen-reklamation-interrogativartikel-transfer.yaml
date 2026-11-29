@@ -14,19 +14,23 @@ items:
     prompt_ru: "На каком автобусе мы едем?"
     prompt_uk: "Яким автобусом ми їдемо?"
     answer: "Welchen Bus nehmen wir?"
-    key_tokens: ["Welchen", "Bus", "nehmen"]
-    explain: {en: "nehmen takes der Bus as an accusative object, so the masculine ending is -en: welchen Bus.", ru: "nehmen требует der Bus как дополнение в Akkusativ, поэтому окончание мужского рода — -en: welchen Bus.", uk: "nehmen потребує der Bus як додаток в Akkusativ, тому закінчення чоловічого роду — -en: welchen Bus."}
+    accept: ["Mit welchem Bus fahren wir?"]
+    key_tokens: ["Welchen", "welchem", "Bus"]
+    revision: 2
+    explain: {en: "nehmen takes der Bus as an accusative object, so the masculine ending is -en: welchen Bus. With mit the same question needs the dative: Mit welchem Bus fahren wir?", ru: "nehmen требует der Bus как дополнение в Akkusativ, поэтому окончание мужского рода — -en: welchen Bus. С mit тот же вопрос требует Dativ: Mit welchem Bus fahren wir?", uk: "nehmen потребує der Bus як додаток в Akkusativ, тому закінчення чоловічого роду — -en: welchen Bus. Із mit те саме запитання потребує Dativ: Mit welchem Bus fahren wir?"}
   - id: translate-mit-welchem-zug
     outcomes: [produkt-mit-welch-bestimmen]
     type: translate
     focus: interrogativartikel
     instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
     prompt_en: "Which train are you travelling on?"
-    prompt_ru: "На каком поезде вы едете?"
-    prompt_uk: "Яким потягом ви їдете?"
+    prompt_ru: "На каком поезде Вы едете?"
+    prompt_uk: "Яким потягом Ви їдете?"
     answer: "Mit welchem Zug fahren Sie?"
-    key_tokens: ["Mit", "welchem", "Zug"]
-    explain: {en: "mit governs the dative; masculine der Zug therefore takes welchem. The case comes from mit, not from the English or Russian question form.", ru: "mit требует Dativ; мужской der Zug поэтому получает welchem. Падеж задаёт mit, а не форма вопроса в переводе.", uk: "mit потребує Dativ; чоловічий der Zug тому має welchem. Відмінок задає mit, а не форма запитання в перекладі."}
+    accept: ["Welchen Zug nehmen Sie?"]
+    key_tokens: ["welchem", "Welchen", "Zug"]
+    revision: 2
+    explain: {en: "mit governs the dative; masculine der Zug therefore takes welchem. The case comes from mit, not from the English or Russian question form. With nehmen the train is an accusative object: Welchen Zug nehmen Sie?", ru: "mit требует Dativ; мужской der Zug поэтому получает welchem. Падеж задаёт mit, а не форма вопроса в переводе. С nehmen поезд — дополнение в Akkusativ: Welchen Zug nehmen Sie?", uk: "mit потребує Dativ; чоловічий der Zug тому має welchem. Відмінок задає mit, а не форма запитання в перекладі. Із nehmen потяг — додаток в Akkusativ: Welchen Zug nehmen Sie?"}
   - id: write-auswahl
     outcomes: [produkt-mit-welch-bestimmen]
     type: write

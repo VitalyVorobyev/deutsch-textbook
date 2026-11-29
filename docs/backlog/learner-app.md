@@ -105,6 +105,11 @@ Triaged from `feedback.md`, which holds only raw capture.
   (`find public/lid -name '*.png' -exec du -k {} + | sort -n | tail -3`); every other LiD picture
   is under 330 KB. It is an official bank picture, so first step: check whether the LiD generator
   may re-encode a picture without changing what it shows.
+- **F-23 · A miss on a `translate` reads the same whether the taught form or a word beside it was
+  wrong.** The grader already knows the difference (`gradeTranslation` returns `wrong` with or
+  without `focus`, `packages/grading/src/production.ts`), and the learner reads both as "wrong".
+  First step: show a miss without `focus` as *the structure is right, one word differs*, and
+  check on the logged attempts how often that wording would have been true.
 
 ### Ruled, no change
 
@@ -123,3 +128,7 @@ Recorded so they are not re-triaged.
   (`content/vocab/kultur-freizeit.yaml`); the *Bescheid geben* card names it as the informal sibling.
 - "Fortschritt konnte nicht geladen werden" is a local IndexedDB read, never the network
   ([ADR 0006](../adrs/0006-local-first-durable-learner-state.md)).
+- *Es ist wenige Platz* stays wrong: *wenig* without an ending before a singular amount is the
+  point `wenig-ein-paar` grades. *müssen nicht mitbringen* is correct German and stays outside an
+  item that asks for *brauchen* by name. *Ich nehme den ICE* stays outside an item that asks for
+  *schnell*.

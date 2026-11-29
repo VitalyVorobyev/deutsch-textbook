@@ -18,8 +18,16 @@ items:
     prompt_en: "This train is late."
     prompt_ru: "Этот поезд опаздывает."
     prompt_uk: "Цей потяг запізнюється."
-    answer: "Dieser Zug ist spät."
+    answer: "Dieser Zug kommt zu spät."
+    accept:
+      - "Dieser Zug ist spät."
+      - "Dieser Zug kommt spät."
+      - "Dieser Zug ist zu spät."
+      - "Dieser Zug hat Verspätung."
+      - "Dieser Zug ist verspätet."
+      - "Dieser Zug verspätet sich."
     key_tokens: ["Dieser", "Zug"]
+    revision: 2
     explain: {en: "der Zug → dieser Zug. The -er ending carries masculine nominative.", ru: "der Zug → dieser Zug. Окончание -er показывает мужской род в именительном падеже.", uk: "der Zug → dieser Zug. Закінчення -er показує чоловічий рід у називному відмінку."}
   - id: variant-b
     outcomes: [artikel-demonstrativ-verwenden]

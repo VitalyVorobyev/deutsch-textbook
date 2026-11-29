@@ -9,31 +9,38 @@ items:
     outcomes: [pflicht-aufheben]
     type: translate
     focus: nicht-brauchen-zu
-    instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
+    instruction: {en: "Translate into German. Use brauchen.", ru: "Переведите на немецкий. Используйте brauchen.", uk: "Перекладіть німецькою. Вживайте brauchen."}
     prompt_en: "You do not need to bring your passport tomorrow."
-    prompt_ru: "Завтра вам не нужно приносить паспорт."
-    prompt_uk: "Завтра вам не потрібно приносити паспорт."
+    prompt_ru: "Завтра Вам не нужно приносить паспорт."
+    prompt_uk: "Завтра Вам не потрібно приносити паспорт."
     answer: "Sie brauchen morgen Ihren Pass nicht mitzubringen."
-    accept: ["Morgen brauchen Sie Ihren Pass nicht mitzubringen."]
+    accept:
+      - "Morgen brauchen Sie Ihren Pass nicht mitzubringen."
+      - "Sie brauchen Ihren Pass morgen nicht mitzubringen."
+      - "Sie brauchen morgen den Pass nicht mitzubringen."
+      - "Morgen brauchen Sie den Pass nicht mitzubringen."
+      - "Sie brauchen den Pass morgen nicht mitzubringen."
     key_tokens: ["brauchen", "Pass", "nicht", "mitzubringen"]
+    revision: 2
     explain: {en: "The obligation is removed, so nicht brauchen zu is appropriate. mitbringen is separable and becomes mitzubringen.", ru: "Обязанность снимается, поэтому подходит nicht brauchen zu. Отделяемый mitbringen превращается в mitzubringen.", uk: "Обов'язок знімається, тому пасує nicht brauchen zu. Відокремлюване mitbringen перетворюється на mitzubringen."}
   - id: translate-online
     outcomes: [pflicht-aufheben]
     type: translate
     focus: nicht-brauchen-zu
-    instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
+    instruction: {en: "Translate into German. Use brauchen.", ru: "Переведите на немецкий. Используйте brauchen.", uk: "Перекладіть німецькою. Вживайте brauchen."}
     prompt_en: "We don't need to fill out the application online."
     prompt_ru: "Нам не нужно заполнять заявление онлайн."
     prompt_uk: "Нам не потрібно заповнювати заяву онлайн."
     answer: "Wir brauchen den Antrag nicht online auszufüllen."
     accept: ["Wir brauchen den Antrag online nicht auszufüllen."]
     key_tokens: ["brauchen", "Antrag", "nicht", "auszufüllen"]
+    revision: 2
     explain: {en: "brauchen is finite and the bracket closes with the separable zu-infinitive auszufüllen. The statement permits online completion but does not require it.", ru: "brauchen — спрягаемая форма, рамку закрывает отделяемый zu-Infinitiv auszufüllen. Онлайн-заполнение разрешено, но не обязательно.", uk: "brauchen — відмінювана форма, рамку закриває відокремлюваний zu-Infinitiv auszufüllen. Онлайн-заповнення дозволене, але не обов'язкове."}
   - id: translate-ticket
     outcomes: [pflicht-aufheben]
     type: translate
     focus: nicht-brauchen-zu
-    instruction: {en: "Translate the optional action into German.", ru: "Переведите необязательное действие на немецкий.", uk: "Перекладіть необов'язкову дію німецькою."}
+    instruction: {en: "Translate the optional action into German. Use brauchen.", ru: "Переведите необязательное действие на немецкий. Используйте brauchen.", uk: "Перекладіть необов'язкову дію німецькою. Вживайте brauchen."}
     prompt_en: "You do not need to print the ticket."
     prompt_ru: "Вам не нужно распечатывать билет."
     prompt_uk: "Вам не потрібно роздруковувати квиток."
