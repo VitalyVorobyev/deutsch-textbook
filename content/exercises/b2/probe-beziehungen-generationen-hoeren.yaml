@@ -1,0 +1,146 @@
+# Delayed probe family 3 of 3, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, what a modal particle adds to a line in a short everyday
+# exchange. Three parallel audio-comprehension variants, each on its own recording, served
+# in authoring order across the 2/7/21 delays — one retention curve over one skill.
+#
+# Each variant is a different small family matter (a son who arrives early, a brother who
+# never comes to the family party, a friend who is late), spoken by two walk-on voices,
+# never the cast. Each dialogue holds exactly one modal particle — ja in an exclamation,
+# eben, wohl — so the question has one target, and each asks the same thing: what the
+# speaker shows with it. The four options are the attitudes the article sorts the
+# particles by (surprise, acceptance, assumption) and the particle's own homonym or a
+# reading the scene's facts invite, so a learner who catches the facts and not the tone
+# picks a wrong option. In variant a the answer-word ja stands at the door before the
+# particle does; in variant b eben beside "früher" invites the time word.
+#
+# Tagged modalpartikel: unlike a gist question, a wrong pick here is exactly the confusion
+# the tag names.
+#
+# Content fresh against the task set and the practice union: no daughter in München, no
+# sister, no bread, and none of the three lines is said anywhere else in the topic.
+#
+# arming: the two detail items of the task set in which the learner says what a particle
+# signals in a heard line. The gist item and the why item are left out: following a
+# conversation is not hearing a particle.
+topic: beziehungen-generationen
+role: probe
+title:
+  en: "Delayed check — what the small word adds"
+  ru: "Отложенная проверка — что добавляет короткое слово"
+  uk: "Відкладена перевірка — що додає коротке слово"
+  de: "Kontrolle mit Abstand — was das kleine Wort hinzufügt"
+arming:
+  - b2/beziehungen-generationen-aufgabe::aufgabe-partikel-doch
+  - b2/beziehungen-generationen-aufgabe::aufgabe-partikel-wohl
+items:
+  - id: variant-a
+    outcomes: [partikeln-verstehen]
+    type: audio-comprehension
+    focus: modalpartikel
+    instruction:
+      en: "A short exchange. Listen for the line in the question and for how it is said, then choose what the speaker shows."
+      ru: "Короткий разговор. Найдите на слух реплику из вопроса, послушайте, как она сказана, и выберите, что показывает говорящий."
+      uk: "Коротка розмова. Знайдіть на слух репліку із запитання, послухайте, як її сказано, і оберіть, що показує мовець."
+      de: "Ein kurzes Gespräch. Hör auf den Satz aus der Frage und darauf, wie er gesagt wird, und wähle, was die Person zeigt."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mutter", text: "Ja, bitte? … Du bist ja schon da!" }
+        - { speaker: "Mann", text: "Hallo, Mama. Der Zug war heute pünktlich." }
+        - { speaker: "Mutter", text: "Ich habe dich erst um sechs erwartet. Der Kuchen ist noch im Ofen." }
+        - { speaker: "Mann", text: "Macht nichts. Ich kann warten." }
+        - { speaker: "Mutter", text: "Und wo ist dein Koffer?" }
+        - { speaker: "Mann", text: "Ich habe nur den Rucksack. Ich bleibe bis Sonntag." }
+        - { speaker: "Mutter", text: "Nur bis Sonntag? Na, komm erst rein." }
+    recording: ls-probe-beziehungen-generationen-hoeren-01
+    question: "Die Mutter sagt: „Du bist ja schon da!“ Was zeigt sie mit „ja“?"
+    options:
+      - "Sie erinnert ihren Sohn an etwas, was er weiß."
+      - "Sie ist überrascht: Er ist früher da, als sie erwartet hat."
+      - "Sie vermutet es, ist aber nicht sicher."
+      - "Sie ärgert sich, dass er zu spät kommt."
+    correct: 1
+    translation:
+      en: "The mother says: “Du bist ja schon da!” What does she show with ja?"
+      ru: "Мать говорит: „Du bist ja schon da!“ Что она показывает словом ja?"
+      uk: "Мати каже: „Du bist ja schon da!“ Що вона показує словом ja?"
+    explain:
+      en: "In an exclamation the unstressed ja is surprise, and the next lines say why: „Ich habe dich erst um sechs erwartet. Der Kuchen ist noch im Ofen.“ He is early, not late. The first ja — „Ja, bitte?“ — is the other word: stressed, alone, what you say when you open a door. A reminder would be doch, and a guess would be wohl."
+      ru: "В восклицании безударное ja означает удивление, и следующие реплики объясняют почему: „Ich habe dich erst um sechs erwartet. Der Kuchen ist noch im Ofen.“ Сын приехал раньше, а не позже. Первое ja — „Ja, bitte?“ — другое слово: ударное, самостоятельное, так говорят, открывая дверь. Напоминанием было бы doch, догадкой — wohl."
+      uk: "У вигуку ненаголошене ja означає подив, і наступні репліки пояснюють чому: „Ich habe dich erst um sechs erwartet. Der Kuchen ist noch im Ofen.“ Син приїхав раніше, а не пізніше. Перше ja — „Ja, bitte?“ — інше слово: наголошене, самостійне, так кажуть, відчиняючи двері. Нагадуванням було б doch, здогадом — wohl."
+      de: "Im Ausruf zeigt das unbetonte ja Überraschung, und die nächsten Sätze sagen, warum: „Ich habe dich erst um sechs erwartet. Der Kuchen ist noch im Ofen.“ Er ist zu früh, nicht zu spät. Das erste ja — „Ja, bitte?“ — ist das andere Wort: betont und allein, so meldet man sich an der Tür. Eine Erinnerung wäre doch, eine Vermutung wohl."
+
+  - id: variant-b
+    outcomes: [partikeln-verstehen]
+    type: audio-comprehension
+    focus: modalpartikel
+    instruction:
+      en: "A short exchange. Listen for the line in the question and for how it is said, then choose what the speaker shows."
+      ru: "Короткий разговор. Найдите на слух реплику из вопроса, послушайте, как она сказана, и выберите, что показывает говорящий."
+      uk: "Коротка розмова. Знайдіть на слух репліку із запитання, послухайте, як її сказано, і оберіть, що показує мовець."
+      de: "Ein kurzes Gespräch. Hör auf den Satz aus der Frage und darauf, wie er gesagt wird, und wähle, was die Person zeigt."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Nachbar", text: "Am Samstag war unser Familienfest. Vierzig Leute!" }
+        - { speaker: "Frau", text: "Schön! War Ihr Bruder auch da?" }
+        - { speaker: "Nachbar", text: "Nein. Er hat am Freitag abgesagt, wie jedes Jahr." }
+        - { speaker: "Frau", text: "Ärgert Sie das nicht?" }
+        - { speaker: "Nachbar", text: "Früher hat es mich geärgert. Aber er ist eben so. Er mag keine großen Feste." }
+        - { speaker: "Frau", text: "Und Ihre Mutter?" }
+        - { speaker: "Nachbar", text: "Die war traurig. Aber er besucht sie nächste Woche allein." }
+        - { speaker: "Frau", text: "Na, das ist schön." }
+    recording: ls-probe-beziehungen-generationen-hoeren-02
+    question: "Der Nachbar sagt über seinen Bruder: „Er ist eben so.“ Was zeigt er mit „eben“?"
+    options:
+      - "Er ist überrascht, dass der Bruder abgesagt hat."
+      - "Er vermutet nur, dass der Bruder so ist."
+      - "Er nimmt es hin: So ist der Bruder, und das kann man nicht ändern."
+      - "Der Bruder war gerade, vor einem Moment, so."
+    correct: 2
+    translation:
+      en: "The neighbour says about his brother: “Er ist eben so.” What does he show with eben?"
+      ru: "Сосед говорит о брате: „Er ist eben so.“ Что он показывает словом eben?"
+      uk: "Сусід каже про брата: „Er ist eben so.“ Що він показує словом eben?"
+    explain:
+      en: "eben shrugs: that is how the brother is, and the neighbour has stopped fighting it — „Früher hat es mich geärgert“, he says, so it no longer does. Nothing surprises him, since the brother cancels „wie jedes Jahr“. The time word eben, a moment ago, would need one single event; this sentence describes a character. A guess would be wohl."
+      ru: "eben разводит руками: такой уж у него брат, и сосед перестал с этим бороться — „Früher hat es mich geärgert“, говорит он, то есть теперь уже не злит. Удивляться нечему: брат отказывается „wie jedes Jahr“. Слову времени eben, «только что», нужно отдельное событие, а эта фраза описывает характер. Догадкой было бы wohl."
+      uk: "eben розводить руками: такий уже в нього брат, і сусід перестав із цим боротися — „Früher hat es mich geärgert“, каже він, тобто тепер уже не дратує. Дивуватися нема чому: брат відмовляється „wie jedes Jahr“. Слову часу eben, «щойно», потрібна окрема подія, а це речення описує вдачу. Здогадом було б wohl."
+      de: "eben nimmt etwas hin: So ist der Bruder, und der Nachbar kämpft nicht mehr dagegen — „Früher hat es mich geärgert“, sagt er, jetzt also nicht mehr. Überrascht ist er nicht, denn der Bruder sagt „wie jedes Jahr“ ab. Das Zeitwort eben, vor einem Moment, braucht ein einzelnes Ereignis; dieser Satz beschreibt einen Charakter. Eine Vermutung wäre wohl."
+
+  - id: variant-c
+    outcomes: [partikeln-verstehen]
+    type: audio-comprehension
+    focus: modalpartikel
+    instruction:
+      en: "A short exchange. Listen for the line in the question and for how it is said, then choose what the speaker shows."
+      ru: "Короткий разговор. Найдите на слух реплику из вопроса, послушайте, как она сказана, и выберите, что показывает говорящий."
+      uk: "Коротка розмова. Знайдіть на слух репліку із запитання, послухайте, як її сказано, і оберіть, що показує мовець."
+      de: "Ein kurzes Gespräch. Hör auf den Satz aus der Frage und darauf, wie er gesagt wird, und wähle, was die Person zeigt."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Es ist schon halb acht. Wo bleibt dein Freund?" }
+        - { speaker: "Kollege", text: "Er wird wohl noch kommen. Um sieben hat er geschrieben, dass er losfährt." }
+        - { speaker: "Frau", text: "Mit dem Auto?" }
+        - { speaker: "Kollege", text: "Nein, mit dem Bus. Sein Auto ist in der Werkstatt." }
+        - { speaker: "Frau", text: "Der Film fängt um acht an." }
+        - { speaker: "Kollege", text: "Ich weiß. Ich rufe ihn an. … Er geht nicht ran." }
+        - { speaker: "Frau", text: "Gut, wir warten noch fünf Minuten." }
+    recording: ls-probe-beziehungen-generationen-hoeren-03
+    question: "Der Kollege sagt: „Er wird wohl noch kommen.“ Was zeigt er mit „wohl“?"
+    options:
+      - "Er vermutet es, weiß es aber nicht sicher."
+      - "Er weiß es sicher, weil der Freund geschrieben hat."
+      - "Er ist überrascht, dass der Freund fehlt."
+      - "Er findet, daran kann man nichts ändern."
+    correct: 0
+    translation:
+      en: "The colleague says: “Er wird wohl noch kommen.” What does he show with wohl?"
+      ru: "Коллега говорит: „Er wird wohl noch kommen.“ Что он показывает словом wohl?"
+      uk: "Колега каже: „Er wird wohl noch kommen.“ Що він показує словом wohl?"
+    explain:
+      en: "wohl turns the statement into an assumption. The message at seven is his reason for it, not proof: the friend wrote that he was setting off, not that he would arrive, and a minute later he does not answer the phone. Without wohl — Er wird noch kommen — the colleague would be vouching for it. Accepting something unchangeable would be eben."
+      ru: "wohl превращает утверждение в предположение. Сообщение в семь — его основание, но не доказательство: друг написал, что выезжает, а не что приедет, и минуту спустя не берёт трубку. Без wohl — Er wird noch kommen — коллега ручался бы за свои слова. Смирение с тем, чего не изменить, передало бы eben."
+      uk: "wohl робить із твердження припущення. Повідомлення о сьомій — його підстава, але не доказ: друг написав, що виїжджає, а не що приїде, і за хвилину не бере слухавку. Без wohl — Er wird noch kommen — колега ручався б за свої слова. Примирення з тим, чого не змінити, передало б eben."
+      de: "wohl macht aus der Aussage eine Vermutung. Die Nachricht um sieben ist sein Grund dafür, kein Beweis: Der Freund hat geschrieben, dass er losfährt, nicht, dass er ankommt, und kurz danach geht er nicht ans Telefon. Ohne wohl — Er wird noch kommen — würde der Kollege dafür einstehen. Etwas hinnehmen würde man mit eben."

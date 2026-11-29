@@ -861,6 +861,25 @@ units:
         item_types: [audio-comprehension]
         questions: 3
         context_sound: "Rand eines Fußballplatzes am Abend, leise"
+  # Written in the task shape like the unit before it: the one recording is the scene its task
+  # set (beziehungen-generationen-aufgabe) is built on. The window is the script's 232 words at
+  # the pace of the B2.1 scene (2.2 words a second) with room on both sides.
+  - unit: beziehungen-generationen
+    level: B2
+    artifacts:
+      - id: ls-beziehungen-generationen-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "An Frau Kerns Wohnungstür: Mira bringt das Brot, und Frau Kern erzählt von ihrer Tochter in München, die nur noch selten anruft — Mira erzählt von ihrer Schwester und rät ihr, es der Tochter zu sagen"
+        outcomes: [partikeln-verstehen]
+        required_vocabulary: [Roggenbrot, Tochter, "weh tun", Streit, Ahnung, Vertrauen, beleidigt, enttäuscht, vermissen]
+        grammar_target: "Modalpartikeln im Gespräch (doch, ja, eben, halt, wohl, eigentlich, mal); Nomen mit Präposition (Angst vor, Ahnung von, Vertrauen zu); Gefühle mit dass-Satz (Es tut mir weh, dass …)"
+        duration_seconds: { min: 85, max: 125 }
+        speakers: { min: 2, max: 2 }
+        register: "höflich-vertraut, Sie, eine ältere Nachbarin und eine junge Frau an der Wohnungstür"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "ruhiges Treppenhaus am Nachmittag"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2123,3 +2142,42 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "ruhige Straße vor einem Gebäude"
+  - collection: probe-beziehungen-generationen-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-beziehungen-generationen-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "An der Wohnungstür: Ein Sohn kommt früher als erwartet bei seiner Mutter an, und sie ist überrascht"
+        outcomes: [partikeln-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, du, Mutter und erwachsener Sohn"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiger Hausflur"
+      - id: ls-probe-beziehungen-generationen-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Im Treppenhaus: Ein Nachbar erzählt vom Familienfest, zu dem sein Bruder wie jedes Jahr nicht gekommen ist, und nimmt es hin"
+        outcomes: [partikeln-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Treppenhaus"
+      - id: ls-probe-beziehungen-generationen-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Vor dem Kino: Zwei Kollegen warten auf einen Freund, der sich verspätet, und einer vermutet, dass er noch kommt"
+        outcomes: [partikeln-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, du, unter Kollegen"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhige Straße am Abend"

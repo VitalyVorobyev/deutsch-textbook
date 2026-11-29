@@ -55,9 +55,6 @@ Course content: articles, items, probes, vocabulary, readings and their language
 - **C6-2 · `tatsächlich` stress.** `content/vocab/meinung-medien.yaml` has initial `ˈtaːtzɛçlɪç`; a
   review argued for `taːtˈzɛçlɪç`. Settle against Duden's primary entry, then apply to other
   `-lich` adjectives built on a compound.
-- **CON-2 · One Sprachhandlung has no outcome** — Gefühle ausdrücken
-  (`bun scripts/handlungen.ts B1 --unclaimed-only`). The B2 contract gives it to B2.2
-  `beziehungen-generationen` ([units](../curriculum/b1-b2.md#units)). Closed by that unit.
 - **CON-3 · B1 competences that do not survive the delay.** Seven B1 rows retain 0–20% at 21–30
   days: adjektiv-nomen, irreale-bedingung, lassen-verwendung, partizip-adjektiv,
   relativ-praeposition, passiv-modal, praeteritum-vollverben (`bun run progress:audit --profile
@@ -127,9 +124,9 @@ Course content: articles, items, probes, vocabulary, readings and their language
   - **A B2 serial** waits on the first B2 units (CON-11): the same rule holds, each episode on a topic
     of its own, recycling one the learner has met.
   - **Narration** of the serial belongs to the narration plan (TON-5), not here.
-- **CON-11 · Author B2.2 `beziehungen-generationen`** ([contract](../curriculum/b1-b2.md#units)),
-  the second B2 unit; the other eleven follow in path order, one per PR. B2.1
-  `sprache-verstaendigung` is the structural model: its sets, its three probe families and its
+- **CON-11 · Author B2.3 `gesundheit-lebensstil`** ([contract](../curriculum/b1-b2.md#units)),
+  the third B2 unit; the other ten follow in path order, one per PR. B2.2
+  `beziehungen-generationen` is the structural model: its sets, its probe families and its
   listening probe family, and a scene in which two cast members talk to each other. First step:
   the `ship-topic` skill, with a story beat for the owner to choose before any prose, and the
   unit's inventory rows claiming the entries its contract names (`bun scripts/structures.ts B2`).

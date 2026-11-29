@@ -141,6 +141,9 @@ export const focusIntroducedBy: Record<string, string> = {
   'konjunktiv1-form': 'sprache-verstaendigung',
   'sollen-hoerensagen': 'sprache-verstaendigung',
   textverweis: 'sprache-verstaendigung',
+  'adjektiv-nach-mengenwort': 'beziehungen-generationen',
+  'nomen-praeposition': 'beziehungen-generationen',
+  modalpartikel: 'beziehungen-generationen',
 };
 
 /**

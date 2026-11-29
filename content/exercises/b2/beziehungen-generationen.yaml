@@ -1,0 +1,359 @@
+# B2.2 primary practice. Three new tags, blocked and in the article's order:
+# adjektiv-nach-mengenwort (alle carries the signal like an article word, the viele group
+# runs parallel to its adjective), nomen-praeposition (the preposition a noun of feeling
+# brings, and the case behind it), modalpartikel (what the speaker shows with the particle;
+# doch, ja and mal placed in one's own sentence). Two recycled tags carry the deepens edges:
+# adjektiv-nullartikel opens the set, because the signal on the adjective is the half of
+# the system the quantifiers are then measured against, and verb-praeposition-b1 sets the
+# verb's frame beside the noun's. Two untagged clozes close the set on the Redemittel of a
+# summary and of saying what one feels.
+# Outcome discipline, because a probe family arms on items of its own outcome:
+# `diskussion-zusammenfassen` holds every quantifier item — a summary is where "viele
+# jüngere, alle älteren" is said — and the summary frame; `beziehung-beschreiben` holds the
+# signal on the adjective and every preposition item; `gefuehle-ausdruecken` holds the
+# written particle items and the feeling frames. The listening outcome `partikeln-verstehen`
+# is carried by the recording task alone.
+# No item hinges on a preposition the article calls variable (Interesse an/für, Streit
+# um/über, Vertrauen zu/in, Kontakt zu/mit) or on manche, beide or sämtliche.
+# Nothing here is set at Frau Kern's door: the scene belongs to the article and the task
+# set, and these sentences are parallel to them, never copies.
+# This set is the primaryPractice — its item list never grows after shipping.
+topic: beziehungen-generationen
+role: practice
+stage: geruest
+activity: core
+title:
+  en: "Practice — adjectives after quantity words, nouns with a preposition, particles"
+  ru: "Практика — прилагательные после слов количества, существительные с предлогом, частицы"
+  uk: "Практика — прикметники після слів кількості, іменники з прийменником, частки"
+  de: "Übung — Adjektive nach Mengenwörtern, Nomen mit Präposition, Partikeln"
+items:
+  - id: cloze-signal-am-adjektiv
+    outcomes: [beziehung-beschreiben]
+    type: cloze
+    focus: adjektiv-nullartikel
+    instruction:
+      en: "Fill in groß and echt with their endings. No article word stands in front, so the adjective carries the signal."
+      ru: "Впишите groß и echt с окончаниями. Артиклевого слова впереди нет, поэтому показатель падежа несёт прилагательное."
+      uk: "Впишіть groß і echt із закінченнями. Артиклевого слова попереду немає, тому показник відмінка несе прикметник."
+      de: "Ergänze groß und echt mit ihren Endungen. Davor steht kein Artikelwort, also trägt das Adjektiv das Signal."
+    text: "Meine Großmutter hatte {{großen}} Respekt vor ihrem Vater und hörte ihm immer mit {{echtem}} Interesse zu. (groß · echt)"
+    translation:
+      en: "My grandmother had great respect for her father and always listened to him with genuine interest."
+      ru: "Моя бабушка очень уважала своего отца и всегда слушала его с неподдельным интересом."
+      uk: "Моя бабуся дуже поважала свого батька й завжди слухала його зі щирим інтересом."
+    explain:
+      en: "Ask the one question: is there an article word whose ending shows the case? There is none, twice. der Respekt is the object of hatte, so the adjective takes the -n of den: großen. das Interesse stands after mit, in the dative, so the adjective takes the -m of dem: echtem."
+      ru: "Задаём единственный вопрос: есть ли артиклевое слово, по окончанию которого виден падеж? Его нет оба раза. der Respekt — дополнение при hatte, и прилагательное берёт -n от den: großen. das Interesse стоит после mit, в дативе, и прилагательное берёт -m от dem: echtem."
+      uk: "Ставимо єдине запитання: чи є артиклеве слово, із закінчення якого видно відмінок? Його немає обидва рази. der Respekt — додаток при hatte, і прикметник бере -n від den: großen. das Interesse стоїть після mit, у давальному, і прикметник бере -m від dem: echtem."
+      de: "Die eine Frage: Gibt es ein Artikelwort, dessen Endung den Kasus zeigt? Zweimal nein. der Respekt ist das Objekt von hatte, also übernimmt das Adjektiv das -n von den: großen. das Interesse steht nach mit im Dativ, also übernimmt das Adjektiv das -m von dem: echtem."
+
+  - id: table-mengenwort-endung
+    outcomes: [diskussion-zusammenfassen]
+    type: table
+    focus: adjektiv-nach-mengenwort
+    title: "Mengenwort + Adjektiv im Nominativ Plural"
+    instruction:
+      en: "Each group is the subject of a sentence, so it is nominative plural. Write the adjective with its ending."
+      ru: "Каждая группа — подлежащее, то есть номинатив множественного числа. Впишите прилагательное с окончанием."
+      uk: "Кожна група — підмет, тобто називний множини. Впишіть прикметник із закінченням."
+      de: "Jede Gruppe ist das Subjekt eines Satzes, steht also im Nominativ Plural. Schreib das Adjektiv mit seiner Endung."
+    columns: ["Adjektiv"]
+    rows:
+      - label: "die + alt → die … Freunde"
+        cells:
+          - { answer: "alten", given: true }
+      - label: "alle + alt → alle … Freunde"
+        cells:
+          - { answer: "alten" }
+      - label: "viele + alt → viele … Freunde"
+        cells:
+          - { answer: "alte" }
+      - label: "wenige + gut → wenige … Freunde"
+        cells:
+          - { answer: "gute" }
+      - label: "alle + gut → alle … Freunde"
+        cells:
+          - { answer: "guten" }
+      - label: "mehrere + neu → mehrere … Nachbarn"
+        cells:
+          - { answer: "neue" }
+    explain:
+      en: "alle behaves like die: it is an article word, it carries the plural signal, and the adjective drops back to -en. viele, wenige and mehrere are adjectives themselves, and adjectives in a row share one ending: -e, -e. So the first question after a quantity word is which of the two groups it belongs to."
+      ru: "alle ведёт себя как die: это артиклевое слово, показатель множественного числа у него, а прилагательному остаётся -en. viele, wenige и mehrere сами являются прилагательными, а у прилагательных, стоящих подряд, окончание общее: -e, -e. Поэтому после слова количества первым делом выясняем, к какой из двух групп оно относится."
+      uk: "alle поводиться як die: це артиклеве слово, показник множини має воно, а прикметникові лишається -en. viele, wenige й mehrere самі є прикметниками, а прикметники, що стоять поряд, мають спільне закінчення: -e, -e. Тому після слова кількості найперше з'ясовуємо, до якої з двох груп воно належить."
+      de: "alle verhält sich wie die: Es ist ein Artikelwort, trägt das Pluralsignal, und das Adjektiv hat nur noch -en. viele, wenige und mehrere sind selbst Adjektive, und Adjektive hintereinander haben dieselbe Endung: -e, -e. Die erste Frage nach einem Mengenwort ist also, zu welcher der beiden Gruppen es gehört."
+
+  - id: mc-mengenwort-richtig
+    outcomes: [diskussion-zusammenfassen]
+    type: mc
+    focus: adjektiv-nach-mengenwort
+    prompt: "In welchem Satz stimmt die Endung des Adjektivs?"
+    options:
+      - "Viele jungen Eltern haben abends keine Zeit."
+      - "Alle junge Eltern haben abends keine Zeit."
+      - "Einige junge Eltern haben abends keine Zeit."
+    correct: 2
+    translation:
+      en: "In which sentence is the adjective ending right? (Many / all / some young parents have no time in the evening.)"
+      ru: "В какой фразе окончание прилагательного верное? (Многие / все / некоторые молодые родители вечером заняты.)"
+      uk: "У якому реченні закінчення прикметника правильне? (Багато хто / усі / деякі молоді батьки ввечері не мають часу.)"
+    explain:
+      en: "einige is one of the words that are adjectives themselves, so it and junge end alike: einige junge Eltern. viele belongs to the same group — viele junge Eltern, not jungen. alle is the other kind: an article word with the signal, and after it the adjective is jungen."
+      ru: "einige — одно из слов, которые сами являются прилагательными, поэтому у него и у junge окончания одинаковые: einige junge Eltern. viele из той же группы — viele junge Eltern, а не jungen. alle устроено иначе: это артиклевое слово с показателем, и после него прилагательное имеет вид jungen."
+      uk: "einige — одне зі слів, що самі є прикметниками, тому воно й junge мають однакові закінчення: einige junge Eltern. viele з тієї самої групи — viele junge Eltern, а не jungen. alle влаштоване інакше: це артиклеве слово з показником, і після нього прикметник має форму jungen."
+      de: "einige gehört zu den Wörtern, die selbst Adjektive sind, also haben einige und junge dieselbe Endung: einige junge Eltern. viele gehört zur selben Gruppe — viele junge Eltern, nicht jungen. alle ist die andere Art: ein Artikelwort mit Signal, und danach heißt das Adjektiv jungen."
+
+  - id: uebersetzen-alle-neuen
+    outcomes: [diskussion-zusammenfassen]
+    type: translate
+    focus: adjektiv-nach-mengenwort
+    instruction:
+      en: "One sentence from a summary. Take alle and neu."
+      ru: "Фраза из краткого изложения. Возьмите alle и neu."
+      uk: "Речення зі стислого переказу. Візьміть alle й neu."
+      de: "Ein Satz aus einer Zusammenfassung. Nimm alle und neu."
+    prompt_en: "All new neighbours are friendly."
+    prompt_ru: "Все новые соседи приветливы."
+    prompt_uk: "Усі нові сусіди привітні."
+    answer: "Alle neuen Nachbarn sind freundlich."
+    accept:
+      - "Alle neuen Nachbarn sind nett."
+    key_tokens: ["neuen"]
+    explain:
+      en: "Graded is neuen. alle counts as an article word and already shows the plural, so the adjective after it has -en, exactly as in die neuen Nachbarn. English builds “all new” and “many new” the same way; German does not, and neue would be right only after viele, einige, wenige or mehrere."
+      ru: "Оценивается neuen. alle — артиклевое слово и само показывает множественное число, поэтому прилагательное после него получает -en, как в die neuen Nachbarn. По-русски «все новые» и «многие новые» согласуются одинаково, в немецком — нет: neue было бы верно только после viele, einige, wenige или mehrere."
+      uk: "Оцінюється neuen. alle — артиклеве слово й саме показує множину, тому прикметник після нього дістає -en, як у die neuen Nachbarn. Українською «усі нові» й «деякі нові» узгоджуються однаково, у німецькій — ні: neue було б правильно лише після viele, einige, wenige чи mehrere."
+      de: "Bewertet wird neuen. alle zählt als Artikelwort und zeigt den Plural schon, also hat das Adjektiv danach -en, genau wie in die neuen Nachbarn. neue wäre nur nach viele, einige, wenige oder mehrere richtig."
+
+  - id: match-nomen-praeposition
+    outcomes: [beziehung-beschreiben]
+    type: match
+    focus: nomen-praeposition
+    instruction:
+      en: "Each noun brings its own preposition. Match the noun to the preposition and case it takes."
+      ru: "У каждого существительного свой предлог. Соедините существительное с предлогом и падежом, которых оно требует."
+      uk: "Кожен іменник має свій прийменник. З'єднайте іменник із прийменником і відмінком, яких він вимагає."
+      de: "Jedes Nomen bringt seine eigene Präposition mit. Ordne dem Nomen die Präposition und den Kasus zu."
+    pairs:
+      - left: "die Angst"
+        right: "vor + Dativ"
+      - left: "die Sehnsucht"
+        right: "nach + Dativ"
+      - left: "der Stolz"
+        right: "auf + Akkusativ"
+      - left: "die Erinnerung"
+        right: "an + Akkusativ"
+      - left: "das Verständnis"
+        right: "für + Akkusativ"
+    explain:
+      en: "The preposition belongs to the noun, so English is no guide: fear of is Angst vor, longing for is Sehnsucht nach, pride in is Stolz auf, memory of is Erinnerung an. The word family helps where there is one — sich erinnern an, stolz auf, sich sehnen nach. verstehen has no preposition at all, and still its noun needs one: Verständnis für."
+      ru: "Предлог принадлежит существительному, и русское управление его не подсказывает: «тоска по» — Sehnsucht nach, «гордость за» — Stolz auf, «воспоминание о» — Erinnerung an, «понимание» с родительным — Verständnis für. Совпадает только «страх перед» — Angst vor. Там, где есть родственное слово, оно помогает: sich erinnern an, stolz auf, sich sehnen nach."
+      uk: "Прийменник належить іменникові, й українське керування його не підказує: «туга за» — Sehnsucht nach, «гордість за» — Stolz auf, «спогад про» — Erinnerung an, «розуміння» з родовим — Verständnis für. Збігається лише «страх перед» — Angst vor. Де є споріднене слово, воно допомагає: sich erinnern an, stolz auf, sich sehnen nach."
+      de: "Die Präposition gehört zum Nomen: Angst vor, Sehnsucht nach, Stolz auf, Erinnerung an, Verständnis für. Die Wortfamilie hilft, wo es eine gibt — sich erinnern an, stolz auf, sich sehnen nach. verstehen hat gar keine Präposition, und sein Nomen braucht trotzdem eine: Verständnis für."
+
+  - id: cloze-nomen-praeposition-eltern
+    outcomes: [beziehung-beschreiben]
+    type: cloze
+    focus: nomen-praeposition
+    instruction:
+      en: "Three nouns, three prepositions. Fill in the preposition each noun takes; the article after the gap already shows the case."
+      ru: "Три существительных — три предлога. Впишите предлог, которого требует каждое из них; артикль после пропуска уже показывает падеж."
+      uk: "Три іменники — три прийменники. Впишіть прийменник, якого вимагає кожен із них; артикль після пропуску вже показує відмінок."
+      de: "Drei Nomen, drei Präpositionen. Ergänze die Präposition, die jedes Nomen verlangt; der Artikel nach der Lücke zeigt den Kasus schon."
+    text: "Meine Eltern haben keine Angst {{vor}} dem Alter. Aber ihr Wunsch {{nach}} mehr Besuch ist groß, und nur aus Rücksicht {{auf}} unsere Arbeit sagen sie es nicht."
+    translation:
+      en: "My parents have no fear of old age. But their wish for more visits is great, and it is only out of consideration for our work that they do not say so."
+      ru: "Мои родители не боятся старости. Но им очень хочется, чтобы к ним приезжали чаще, и молчат они об этом только из уважения к нашей работе."
+      uk: "Мої батьки не бояться старості. Але їм дуже хочеться, щоб до них приїздили частіше, і мовчать вони про це лише з огляду на нашу роботу."
+    explain:
+      en: "Angst vor with the dative, Wunsch nach with the dative, Rücksicht auf with the accusative. None of them is the English of or for. Wunsch nach is one of the cases where the verb gives no help: sich etwas wünschen has a plain object, and the noun needs nach."
+      ru: "Angst vor с дативом, Wunsch nach с дативом, Rücksicht auf с аккузативом. У Wunsch nach глагол не помогает: sich etwas wünschen обходится прямым дополнением, а существительному нужен nach. По-русски все три раза иначе: «бояться чего-то», «желание чего-то», «из уважения к»."
+      uk: "Angst vor із давальним, Wunsch nach із давальним, Rücksicht auf зі знахідним. У Wunsch nach дієслово не допомагає: sich etwas wünschen обходиться прямим додатком, а іменникові потрібен nach. Українською всі три рази інакше: «боятися чогось», «бажання чогось», «з огляду на»."
+      de: "Angst vor mit Dativ, Wunsch nach mit Dativ, Rücksicht auf mit Akkusativ. Bei Wunsch nach hilft das Verb nicht: sich etwas wünschen hat ein einfaches Objekt, das Nomen braucht nach."
+
+  - id: uebersetzen-sehnsucht-nach
+    outcomes: [beziehung-beschreiben]
+    type: translate
+    focus: nomen-praeposition
+    instruction:
+      en: "Take die Sehnsucht for the longing."
+      ru: "Для слова «тоска» возьмите die Sehnsucht."
+      uk: "Для слова «туга» візьміть die Sehnsucht."
+      de: "Nimm die Sehnsucht."
+    prompt_en: "Her longing for her family is great."
+    prompt_ru: "Её тоска по семье велика."
+    prompt_uk: "Її туга за родиною велика."
+    answer: "Ihre Sehnsucht nach ihrer Familie ist groß."
+    accept:
+      # «по семье» / «за родиною» carry no possessive, and die Familie is as natural.
+      - "Ihre Sehnsucht nach der Familie ist groß."
+    key_tokens: ["nach"]
+    explain:
+      en: "Graded is nach. die Sehnsucht takes nach with the dative, like the verb sich sehnen nach. English for suggests für, and für is wrong here: the noun chooses its preposition, and this one chose nach."
+      ru: "Оценивается nach. die Sehnsucht требует nach с дативом, как и глагол sich sehnen nach. Русское «по» подсказывает что угодно, только не nach; предлог выбирает само существительное, и ни für, ни zu здесь не подходят."
+      uk: "Оцінюється nach. die Sehnsucht вимагає nach із давальним, як і дієслово sich sehnen nach. Українське «за» підказує що завгодно, тільки не nach; прийменник обирає сам іменник, і ні für, ні zu тут не годяться."
+      de: "Bewertet wird nach. die Sehnsucht verlangt nach mit Dativ, wie das Verb sich sehnen nach. für oder zu sind hier falsch: Das Nomen bestimmt seine Präposition."
+
+  - id: cloze-verb-praeposition-familie
+    outcomes: [beziehung-beschreiben]
+    type: cloze
+    focus: verb-praeposition-b1
+    instruction:
+      en: "This time the preposition belongs to a verb: sich sehnen, sich erinnern, sich interessieren. Fill in the three prepositions."
+      ru: "На этот раз предлог принадлежит глаголу: sich sehnen, sich erinnern, sich interessieren. Впишите три предлога."
+      uk: "Цього разу прийменник належить дієслову: sich sehnen, sich erinnern, sich interessieren. Впишіть три прийменники."
+      de: "Diesmal gehört die Präposition zu einem Verb: sich sehnen, sich erinnern, sich interessieren. Ergänze die drei Präpositionen."
+    text: "Meine Mutter sehnt sich {{nach}} ihrer Schwester und erinnert sich gern {{an}} die Sommer bei ihr. Mein Bruder interessiert sich mehr {{für}} seine Arbeit."
+    translation:
+      en: "My mother longs for her sister and likes to remember the summers at her place. My brother is more interested in his work."
+      ru: "Мама тоскует по сестре и любит вспоминать, как проводила у неё лето. Брата больше интересует работа."
+      uk: "Мама тужить за сестрою й любить згадувати, як проводила в неї літо. Брата більше цікавить робота."
+    explain:
+      en: "sich sehnen nach with the dative, sich erinnern an with the accusative, sich interessieren für with the accusative. Two of the three hand their preposition on to the noun: die Sehnsucht nach, die Erinnerung an. The third does not — the noun is usually das Interesse an, with the dative."
+      ru: "sich sehnen nach с дативом, sich erinnern an с аккузативом, sich interessieren für с аккузативом. Два глагола из трёх передают свой предлог существительному: die Sehnsucht nach, die Erinnerung an. Третий — нет: существительное обычно звучит как das Interesse an, с дативом."
+      uk: "sich sehnen nach із давальним, sich erinnern an зі знахідним, sich interessieren für зі знахідним. Два дієслова з трьох передають свій прийменник іменникові: die Sehnsucht nach, die Erinnerung an. Третє — ні: іменник зазвичай звучить як das Interesse an, з давальним."
+      de: "sich sehnen nach mit Dativ, sich erinnern an mit Akkusativ, sich interessieren für mit Akkusativ. Zwei der drei geben ihre Präposition an das Nomen weiter: die Sehnsucht nach, die Erinnerung an. Das dritte nicht — das Nomen heißt meistens das Interesse an, mit Dativ."
+
+  - id: mc-partikel-doch
+    outcomes: [gefuehle-ausdruecken]
+    type: mc
+    focus: modalpartikel
+    prompt: "„Wir haben doch am Montag darüber gesprochen.“ Was zeigt die Sprecherin mit „doch“?"
+    options:
+      - "Sie ist nicht sicher, ob das Gespräch am Montag war."
+      - "Das weißt du, und du solltest daran denken."
+      - "Sie ist überrascht, dass das Gespräch schon am Montag war."
+    correct: 1
+    translation:
+      en: "“We talked about it on Monday, remember.” What does the speaker show with doch?"
+      ru: "«Мы же говорили об этом в понедельник». Что говорящая показывает словом doch?"
+      uk: "«Ми ж говорили про це в понеділок». Що та, хто говорить, показує словом doch?"
+    explain:
+      en: "Unstressed doch in a statement reminds the listener of something they know and seem to have forgotten, which is why it can sound like a mild protest. Uncertainty would be wohl: Wir haben wohl am Montag darüber gesprochen. Surprise needs ja in an exclamation."
+      ru: "Безударное doch в утверждении напоминает собеседнику о том, что он знает, но будто забыл, — отсюда лёгкий оттенок возражения, как в русском «же». Неуверенность передало бы wohl: Wir haben wohl am Montag darüber gesprochen. Для удивления нужно ja в восклицании."
+      uk: "Ненаголошене doch у твердженні нагадує співрозмовникові про те, що він знає, але ніби забув, — звідси легкий відтінок заперечення, як в українському «ж». Непевність передало б wohl: Wir haben wohl am Montag darüber gesprochen. Для подиву потрібне ja у вигуку."
+      de: "Das unbetonte doch in einer Aussage erinnert an etwas, was der andere weiß und anscheinend vergessen hat; deshalb klingt es leicht nach Widerspruch. Unsicherheit zeigt wohl: Wir haben wohl am Montag darüber gesprochen. Überraschung braucht ja in einem Ausruf."
+
+  - id: match-partikel-signal
+    outcomes: [gefuehle-ausdruecken]
+    type: match
+    focus: modalpartikel
+    instruction:
+      en: "One particle in each line. Match the line to what the speaker shows with it."
+      ru: "В каждой реплике одна частица. Соедините реплику с тем, что говорящий ею показывает."
+      uk: "У кожній репліці одна частка. З'єднайте репліку з тим, що мовець нею показує."
+      de: "In jedem Satz steht eine Partikel. Ordne dem Satz zu, was der Sprecher damit zeigt."
+    pairs:
+      - left: "Du hast ja neue Möbel!"
+        right:
+          en: "this surprises me"
+          ru: "меня это удивляет"
+          uk: "мене це дивує"
+      - left: "Frag ihn nicht so früh. Er arbeitet ja nachts."
+        right:
+          en: "a reason we both know"
+          ru: "причина, известная нам обоим"
+          uk: "причина, відома нам обом"
+      - left: "Er hat wohl den Bus verpasst."
+        right:
+          en: "I assume so, but I am not sure"
+          ru: "я так предполагаю, но не уверен"
+          uk: "я так припускаю, але не певен"
+      - left: "Kinder sind eben laut."
+        right:
+          en: "that is how it is; nothing to be done"
+          ru: "так уж есть, ничего не поделаешь"
+          uk: "так уже є, нічого не вдієш"
+      - left: "Was macht dein Bruder eigentlich?"
+        right:
+          en: "a new question, asked with friendly interest"
+          ru: "новый вопрос, заданный с дружеским интересом"
+          uk: "нове запитання, поставлене з дружнім інтересом"
+    explain:
+      en: "None of these words adds a fact; each tells you how the sentence is meant. ja in an exclamation is surprise, and ja in a plain statement marks common ground. wohl turns a statement into a guess. eben shrugs: it is so. eigentlich in a question opens a new subject without sounding like an interrogation."
+      ru: "Ни одно из этих слов не сообщает факта: каждое показывает, как задумана фраза. ja в восклицании — удивление, а в обычном утверждении — «это нам обоим известно», близко к русскому «ведь». wohl превращает утверждение в догадку. eben разводит руками: так уж есть. eigentlich в вопросе открывает новую тему и не звучит как допрос."
+      uk: "Жодне з цих слів не повідомляє факту: кожне показує, як задумано речення. ja у вигуку — подив, а у звичайному твердженні — «це нам обом відомо», близько до українського «адже». wohl робить із твердження здогад. eben розводить руками: так уже є. eigentlich у запитанні відкриває нову тему й не звучить як допит."
+      de: "Keines dieser Wörter nennt eine Tatsache; jedes zeigt, wie der Satz gemeint ist. ja im Ausruf ist Überraschung, ja in der Aussage zeigt, dass beide es wissen. wohl macht aus der Aussage eine Vermutung. eben nimmt etwas hin: So ist es. eigentlich in der Frage beginnt ein neues Thema und klingt interessiert, nicht streng."
+
+  - id: cloze-partikel-doch-ja-mal
+    outcomes: [gefuehle-ausdruecken]
+    type: cloze
+    focus: modalpartikel
+    instruction:
+      en: "doch, ja or mal? One particle in each gap: soften the request, give a reason the other person can see for herself, and turn the last line into friendly advice."
+      ru: "doch, ja или mal? В каждый пропуск — одна частица: смягчите просьбу, назовите причину, которую собеседница видит и сама, и превратите последнюю реплику в дружеский совет."
+      uk: "doch, ja чи mal? У кожен пропуск — одна частка: пом'якшіть прохання, назвіть причину, яку співрозмовниця бачить і сама, і зробіть з останньої репліки дружню пораду."
+      de: "doch, ja oder mal? Je eine Partikel: Mach die Bitte freundlicher, nenn einen Grund, den die andere selbst sieht, und mach aus dem letzten Satz einen freundlichen Rat."
+    text: "„Kannst du {{mal}} kurz kommen? Ich brauche Hilfe.“ — „Jetzt? Ich koche {{ja|doch}} gerade, das siehst du.“ — „Dann ruf {{doch}} einfach mal deinen Bruder an!“"
+    translation:
+      en: "“Can you come over for a second? I need help.” — “Now? I'm cooking, as you can see.” — “Then why don't you just ring your brother!”"
+      ru: "«Можешь подойти на минутку? Мне нужна помощь». — «Сейчас? Я ведь готовлю, ты же видишь». — «Тогда просто возьми и позвони брату!»"
+      uk: "«Можеш підійти на хвилинку? Мені потрібна допомога». — «Зараз? Я ж готую, ти ж бачиш». — «Тоді просто візьми й подзвони братові!»"
+    explain:
+      en: "mal takes the edge off a request: Kannst du mal kommen? ja presents the reason as something both can see — Ich koche ja gerade; doch fits there too and sounds a little more like a protest. In the piece of advice mal is already there, and the particle in front of it is doch: the order is doch mal. Unstressed ja cannot stand in a request."
+      ru: "mal смягчает просьбу: Kannst du mal kommen? ja подаёт причину как очевидную для обоих — Ich koche ja gerade; doch здесь тоже возможно и звучит чуть более возражающе. В совете mal уже стоит, и перед ним ставится doch: порядок только doch mal. Безударное ja в побуждении не употребляется."
+      uk: "mal пом'якшує прохання: Kannst du mal kommen? ja подає причину як очевидну для обох — Ich koche ja gerade; doch тут теж можливе і звучить трохи більш заперечливо. У пораді mal уже стоїть, і перед ним ставиться doch: порядок лише doch mal. Ненаголошене ja у спонуканні не вживається."
+      de: "mal macht die Bitte freundlicher: Kannst du mal kommen? ja nennt den Grund als etwas, was beide sehen — Ich koche ja gerade; doch passt dort auch und klingt etwas mehr nach Widerspruch. Im Rat steht mal schon, und davor steht doch: Die Reihenfolge ist doch mal. Das unbetonte ja steht nicht in einer Aufforderung."
+
+  - id: uebersetzen-partikel-ja
+    outcomes: [gefuehle-ausdruecken]
+    type: translate
+    focus: modalpartikel
+    instruction:
+      en: "You are excusing a friend who rarely visits, with a reason your listener knows too. Mark it with ja."
+      ru: "Вы оправдываете друга, который редко приезжает, и называете причину, известную и собеседнику. Обозначьте это частицей ja."
+      uk: "Ви виправдовуєте друга, який рідко приїздить, і називаєте причину, відому й співрозмовникові. Позначте це часткою ja."
+      de: "Du entschuldigst einen Freund, der selten zu Besuch kommt, mit einem Grund, den auch dein Gegenüber kennt. Zeig das mit ja."
+    prompt_en: "He lives far away, as you know."
+    prompt_ru: "Он ведь живёт далеко."
+    prompt_uk: "Він же живе далеко."
+    answer: "Er wohnt ja weit weg."
+    accept:
+      - "Er lebt ja weit weg."
+      - "Er wohnt ja weit entfernt."
+      - "Er lebt ja weit entfernt."
+    key_tokens: ["ja"]
+    explain:
+      en: "Graded is ja and where it stands: after the verb, before the news. It does the work of “as you know” in two letters. At the head of the sentence — Ja, er wohnt weit weg — it would be the answer word, and the shared knowledge would be gone."
+      ru: "Оценивается ja и его место: после глагола, перед тем, что в предложении ново. Русское «ведь» легко встаёт в начало фразы, немецкая частица — нет: Ja, er wohnt weit weg — это уже «да» в ответ на вопрос, и смысл «мы оба это знаем» пропадает."
+      uk: "Оцінюється ja і його місце: після дієслова, перед тим, що в реченні нове. Українське «адже» охоче відкриває речення, німецька частка — ні: Ja, er wohnt weit weg — це вже «так» у відповідь на запитання, і зміст «ми обоє це знаємо» зникає."
+      de: "Bewertet werden ja und seine Stellung: nach dem Verb, vor der neuen Information. Am Satzanfang — Ja, er wohnt weit weg — wäre es das Antwortwort, und das gemeinsame Wissen wäre nicht mehr markiert."
+
+  - id: cloze-redemittel-zusammenfassung
+    outcomes: [diskussion-zusammenfassen]
+    type: cloze
+    instruction:
+      en: "The frame of a summary. Fill in anderen, einen, einig, um and umstritten, each once."
+      ru: "Каркас краткого изложения. Вставьте anderen, einen, einig, um и umstritten, каждое по одному разу."
+      uk: "Каркас стислого переказу. Вставте anderen, einen, einig, um та umstritten, кожне по одному разу."
+      de: "Das Gerüst einer Zusammenfassung. Setz anderen, einen, einig, um und umstritten ein, jedes einmal."
+    text: "In der Diskussion ging es {{um}} die Frage, ob Freunde wichtiger sind als die Familie. Die {{einen}} meinen, Freunde könne man sich aussuchen, die {{anderen}} halten die Familie für wichtiger. {{Einig}} waren sich alle darin, dass man beides braucht. {{Umstritten}} blieb, wer im Alter wirklich hilft."
+    translation:
+      en: "The discussion was about the question of whether friends are more important than family. Some think that friends are something you can choose; others consider the family more important. Everyone agreed that you need both. It remained disputed who really helps in old age."
+      ru: "В дискуссии речь шла о том, важнее ли друзья, чем семья. Одни считают, что друзей можно выбирать, другие ставят семью выше. Все сошлись на том, что нужно и то и другое. Спорным осталось, кто на самом деле помогает в старости."
+      uk: "У дискусії йшлося про те, чи друзі важливіші за родину. Одні вважають, що друзів можна обирати, інші ставлять родину вище. Усі зійшлися на тому, що потрібне і те, і те. Спірним лишилося, хто насправді допомагає в старості."
+    explain:
+      en: "Four moves make a summary: the topic (es ging um + accusative), the two camps (die einen …, die anderen …), the common ground (Einig waren sich alle darin, dass …) and the open question (Umstritten blieb, wer / ob …). Nobody is quoted by name, and that is what separates a summary from a retelling."
+      ru: "Краткое изложение складывается из четырёх ходов: тема (es ging um + аккузатив), две стороны (die einen …, die anderen …), общее мнение (Einig waren sich alle darin, dass …) и открытый вопрос (Umstritten blieb, wer / ob …). По именам никого не цитируют — этим изложение и отличается от пересказа."
+      uk: "Стислий переказ складається з чотирьох ходів: тема (es ging um + знахідний), дві сторони (die einen …, die anderen …), спільна думка (Einig waren sich alle darin, dass …) і відкрите питання (Umstritten blieb, wer / ob …). На ім'я нікого не цитують — цим підсумок і відрізняється від переказу."
+      de: "Vier Züge ergeben eine Zusammenfassung: das Thema (es ging um + Akkusativ), die beiden Seiten (die einen …, die anderen …), das Gemeinsame (Einig waren sich alle darin, dass …) und die offene Frage (Umstritten blieb, wer / ob …). Niemand wird mit Namen zitiert, und das unterscheidet die Zusammenfassung von der Nacherzählung."
+
+  - id: cloze-redemittel-gefuehle
+    outcomes: [gefuehle-ausdruecken]
+    type: cloze
+    instruction:
+      en: "A message to a brother who has moved away. Fill in fehlst, froh, vermisse and weh, each once."
+      ru: "Сообщение брату, который переехал. Вставьте fehlst, froh, vermisse и weh, каждое по одному разу."
+      uk: "Повідомлення братові, який переїхав. Вставте fehlst, froh, vermisse й weh, кожне по одному разу."
+      de: "Eine Nachricht an einen Bruder, der weggezogen ist. Setz fehlst, froh, vermisse und weh ein, jedes einmal."
+    text: "Ich bin {{froh}}, dass es dir in der neuen Stadt gut geht. Aber es tut mir {{weh}}, dass du dich so selten meldest. Ich {{vermisse}} dich, und auch unseren Eltern {{fehlst}} du."
+    translation:
+      en: "I am glad that you are doing well in the new city. But it hurts me that you get in touch so rarely. I miss you, and our parents miss you too."
+      ru: "Я рад, что тебе хорошо в новом городе. Но мне больно, что ты так редко даёшь о себе знать. Я скучаю по тебе, и родителям тебя тоже не хватает."
+      uk: "Я радий, що тобі добре в новому місті. Але мені болить, що ти так рідко озиваєшся. Я сумую за тобою, і батькам тебе теж бракує."
+    explain:
+      en: "Each feeling comes with its reason in a dass-clause: Ich bin froh, dass …; Es tut mir weh, dass … The sentence stays about the speaker, which is gentler than Du meldest dich nie. Missing somebody has two frames that run in opposite directions: Ich vermisse dich — the person who misses is the subject — and Du fehlst mir, where the missed person is the subject and the one who feels it stands in the dative."
+      ru: "У каждого чувства своя причина в придаточном с dass: Ich bin froh, dass …; Es tut mir weh, dass … Фраза остаётся высказыванием о говорящем, и это мягче, чем Du meldest dich nie. Для «скучаю» есть две рамки с зеркальным управлением: Ich vermisse dich, где подлежащее — тот, кто скучает, и Du fehlst mir, где подлежащее — тот, кого не хватает, а скучающий стоит в дативе, как в русском «мне тебя не хватает»."
+      uk: "Кожне почуття має свою причину в підрядному з dass: Ich bin froh, dass …; Es tut mir weh, dass … Речення лишається висловлюванням про мовця, і це м'якше, ніж Du meldest dich nie. Для «сумую» є дві рамки з дзеркальним керуванням: Ich vermisse dich, де підмет — той, хто сумує, і Du fehlst mir, де підмет — той, кого бракує, а той, хто сумує, стоїть у давальному, як в українському «мені тебе бракує»."
+      de: "Jedes Gefühl hat seinen Grund im dass-Satz: Ich bin froh, dass …; Es tut mir weh, dass … Der Satz sagt etwas über den Sprecher, und das ist freundlicher als Du meldest dich nie. Für das Vermissen gibt es zwei Rahmen mit umgekehrter Richtung: Ich vermisse dich — wer vermisst, ist Subjekt — und Du fehlst mir, wo die fehlende Person Subjekt ist und die andere im Dativ steht."
