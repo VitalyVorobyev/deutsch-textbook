@@ -270,8 +270,9 @@ lists the ids that have no folder yet, skips a file that does not follow the nam
 and skips a character the prompt file has no prompt for.
 
 Figuren shows the portrait on its card and the further images under it. A voice that speaks a cast
-member under another name shows that person too: the `jonas` card shows Timo, the `anna-keller`
-card Frau Kern.
+member carries that person's name and shows them too: the card of the voice `jonas` is headed
+Timo, the card of `anna-keller` Frau Kern. The id underneath is the older label; it is part of
+every published scene's hash, so it changes only when a recording is re-rendered.
 
 The import never edits a character record. It says what to add to `content/characters/<id>.yaml`:
 a `portrait:` line, which shows the face beside the person's name in listening transcripts and

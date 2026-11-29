@@ -33,6 +33,10 @@ GitHub Release notes.
   Learning, Established and Strong count now opens on hover, on keyboard focus and on tap, in the
   desktop app and on a phone too. It did not open at all in the desktop app.
 
+- **A portrait appears only beside the person it shows.** A few older recordings use the name
+  Lena, Mira, Timo or Frau Kern for somebody else; their transcripts no longer show the
+  character's face there.
+
 - **Several translation tasks no longer reject correct German.** *In der Küche gibt es wenig
   Platz*, *Welchen Zug nehmen Sie?*, *Dieser Zug verspätet sich* and their like now count. Three
   tasks that wanted one particular word say so (*Use brauchen*, *Use schnell*), and one that

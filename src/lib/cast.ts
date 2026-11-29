@@ -11,12 +11,34 @@
 import { withBase } from './url';
 
 declare const __CAST_PORTRAITS__: Readonly<Record<string, string>> | undefined;
+declare const __CAST_NAMESAKES__: Readonly<Record<string, readonly string[]>> | undefined;
 
 const PORTRAITS: Readonly<Record<string, string>> =
   typeof __CAST_PORTRAITS__ === 'undefined' ? {} : __CAST_PORTRAITS__;
 
-/** The portrait URL of the cast member a speaker name names, or undefined for anyone else. */
-export function castPortrait(name: string): string | undefined {
-  const path = PORTRAITS[name];
+const NAMESAKES: Readonly<Record<string, readonly string[]>> =
+  typeof __CAST_NAMESAKES__ === 'undefined' ? {} : __CAST_NAMESAKES__;
+
+/**
+ * The portrait path for a speaker name in a recording. A name is not a person: some recordings
+ * give a cast member's name to somebody else (`continuity_pending` in the speaker registry), and
+ * there the name gets no face.
+ */
+export function portraitFor(
+  portraits: Readonly<Record<string, string>>,
+  namesakes: Readonly<Record<string, readonly string[]>>,
+  name: string,
+  recording?: string,
+): string | undefined {
+  if (recording && namesakes[name]?.includes(recording)) return undefined;
+  return portraits[name];
+}
+
+/**
+ * The portrait URL of the cast member a speaker name names in `recording`, or undefined for
+ * anyone else, including a namesake of a cast member.
+ */
+export function castPortrait(name: string, recording?: string): string | undefined {
+  const path = portraitFor(PORTRAITS, NAMESAKES, name, recording);
   return path ? withBase(path) : undefined;
 }

@@ -93,11 +93,9 @@ Triaged from `feedback.md`, which holds only raw capture.
   no recovery; `bun run progress:audit --profile vitaly`). First step: `--item` on the drill's
   items to see whether the errors are the conjunction, the tense or the verb position, before
   writing anything.
-- **F-19 · Ten roster voices have no images**: amir, anna-keller, david, emil-wagner, herr-wu,
-  jonas, klara, noa, paul, so-yeon-park. Prompts are in
-  `data/prompts/2026-11-21-character-images.md`; `bun run characters:import` brings a folder in.
-  Six scenes open no episode (lena-2, mira-1, mira-2, timo-1, timo-3, frau-kern-2); each
-  record's `description` says why.
+- **F-19 · Six scenes open no episode** (lena-2, mira-1, mira-2, timo-1, timo-3, frau-kern-2);
+  each record's `description` says why. The ten walk-on voices get no portraits
+  ([ADR 0026](../adrs/0026-a-cast-voice-is-shown-under-its-characters-name.md)).
 - **F-21 · The three Timo scene originals carry a thin white border on three edges** that
   survives into the served files (`public/characters/timo/timo-1.webp`, `-2`, `-3`). First step:
   regenerate or crop the originals in `assets/images/timo/` and re-run the import.
