@@ -19,7 +19,7 @@ import { repoRoot } from '@da/content/repo-root';
 
 const args = process.argv.slice(2);
 const longOnly = args.includes('--long-only');
-const level = args.find((a) => /^(A1|A2|B1)$/i.test(a));
+const level = args.find((a) => /^(A1|A2|B1|B2)$/i.test(a));
 
 const decks = glossShapeReport(repoRoot(), level);
 if (decks.length === 0) {

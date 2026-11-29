@@ -172,7 +172,7 @@ export function audioBundle(): AstroIntegration {
         const root = repoRoot();
         server.middlewares.use((req, res, next) => {
           const path = (req.url ?? '').split('?')[0] ?? '';
-          const readingMatch = /^\/audio\/readings\/(a1|a2|b1)\/([a-z0-9-]+)\.mp3$/.exec(path);
+          const readingMatch = /^\/audio\/readings\/(a1|a2|b1|b2)\/([a-z0-9-]+)\.mp3$/.exec(path);
           if (readingMatch) {
             const rec = reviewedReadingAudio(root).find(
               (row) => row.level.toLowerCase() === readingMatch[1] && row.id === readingMatch[2],

@@ -145,12 +145,12 @@ describe('authorship provenance', () => {
       expect(result.error.issues.some((issue) => issue.path.includes('tools'))).toBe(true);
   });
 
-  test('every future B1 topic needs a record even while it is a draft', () => {
+  test('every future B1 or B2 topic needs a record even while it is a draft', () => {
     const manifest = authorshipManifestSchema.parse(
       YAML.parse(readFileSync(resolve(root, 'data/authorship-provenance.yaml'), 'utf8')),
     );
-    expect(topicAuthorshipProblems(manifest, ['future-b1-topic'])).toContain(
-      'data/authorship-provenance.yaml: B1.4+ topic "future-b1-topic" has no authorship record',
+    expect(topicAuthorshipProblems(manifest, ['future-b2-topic'])).toContain(
+      'data/authorship-provenance.yaml: topic "future-b2-topic" has no authorship record (every topic from B1.4 on needs one)',
     );
   });
 

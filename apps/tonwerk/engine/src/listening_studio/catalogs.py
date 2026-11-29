@@ -107,7 +107,7 @@ class NarrationProfile(BaseModel):
     label: str
     description: str
     allowed_kinds: list[Literal["intensive", "extensive"]] = Field(min_length=1)
-    pace_by_level: dict[Literal["A1", "A2", "B1"], float]
+    pace_by_level: dict[Literal["A1", "A2", "B1", "B2"], float]
     paragraph_pause_ms: int = Field(ge=250, le=2000)
     instruction: str = Field(min_length=1)
 

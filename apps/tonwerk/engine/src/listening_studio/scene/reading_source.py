@@ -27,7 +27,7 @@ def spoken_paragraph(text: str) -> str:
 
 class ReadingSource(BaseModel):
     id: str
-    level: Literal["A1", "A2", "B1"]
+    level: Literal["A1", "A2", "B1", "B2"]
     topic: str
     title_de: str
     kind: Literal["intensive", "extensive"] = "intensive"
@@ -47,7 +47,7 @@ def load_reading_sources(repo: Path) -> list[ReadingSource]:
         raw = yaml.safe_load(path.read_text())
         paragraphs = [spoken_paragraph(str(row)) for row in raw["text"]]
         identifier = str(path.relative_to(root).with_suffix(""))
-        level = cast(Literal["A1", "A2", "B1"], path.parent.name.upper())
+        level = cast(Literal["A1", "A2", "B1", "B2"], path.parent.name.upper())
         canonical = json.dumps(paragraphs, ensure_ascii=False, separators=(",", ":"))
         sources.append(
             ReadingSource(
