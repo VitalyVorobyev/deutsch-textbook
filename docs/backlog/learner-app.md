@@ -96,9 +96,6 @@ Triaged from `feedback.md`, which holds only raw capture.
 - **F-19 · Six scenes open no episode** (lena-2, mira-1, mira-2, timo-1, timo-3, frau-kern-2);
   each record's `description` says why. The ten walk-on voices get no portraits
   ([ADR 0026](../adrs/0026-a-cast-voice-is-shown-under-its-characters-name.md)).
-- **F-21 · The three Timo scene originals carry a thin white border on three edges** that
-  survives into the served files (`public/characters/timo/timo-1.webp`, `-2`, `-3`). First step:
-  regenerate or crop the originals in `assets/images/timo/` and re-run the import.
 - **F-22 · `public/lid/general-130.png` is 1.6 MB**, the largest image the site serves
   (`find public/lid -name '*.png' -exec du -k {} + | sort -n | tail -3`); every other LiD picture
   is under 330 KB. It is an official bank picture, so first step: check whether the LiD generator

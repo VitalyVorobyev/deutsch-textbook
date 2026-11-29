@@ -13,6 +13,14 @@ GitHub Release notes.
 
 ### Changed
 
+- **B2.2 Beziehungen & Generationen, the second B2 unit.** It teaches the adjective endings as one
+  system, including after *alle* and *viele*, the preposition a noun brings (*die Angst vor*, *die
+  Sehnsucht nach*), and what *doch, ja, eben, halt, wohl* and *eigentlich* add to a sentence. In
+  its listening task Mira brings Frau Kern her bread, and Frau Kern says what hurts: her daughter
+  rarely calls. The unit has an article, a reading, a word deck and four recordings.
+
+- **Timo's three pictures no longer have a white edge.**
+
 - **Mira, Timo and Frau Kern have faces.** Like Lena, each now has a portrait beside their name
   where they speak, and four more episodes of the serials open with a picture of them: Mira's
   party, Timo at the Roland, Frau Kern at her window and at the meeting in the courtyard.
