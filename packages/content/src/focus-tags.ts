@@ -138,6 +138,9 @@ export const focusIntroducedBy: Record<string, string> = {
   'angaben-reihenfolge': 'informationen-vermitteln',
   'pronomen-stellung': 'informationen-vermitteln',
   'partizip-adjektiv': 'informationen-vermitteln',
+  'konjunktiv1-form': 'sprache-verstaendigung',
+  'sollen-hoerensagen': 'sprache-verstaendigung',
+  textverweis: 'sprache-verstaendigung',
 };
 
 /**

@@ -3,10 +3,9 @@
 An AI-assisted, human-directed and edited German learning system by Vitaly Vorobyev:
 wiki-like textbook + interactive exercises + FSRS flashcards. A1, A2 and B1 are authored and their
 denominators closed: Wortliste 673/673 · 1449/1449 · 3416/3416, internal grammar 28/28 · 46/46 ·
-32/32, DTZ structures 93/93 · 300/300 · 164/164, Themen 70/70 and Sprachhandlungen 38/41 (the
-three left — interkulturelle Begegnung, Wissensdivergenz, Gefühle ausdrücken — want a topic of
-their own). The learner (Vitaly) aims at B2, which is open: thirteen units contracted in
-`docs/curriculum/b1-b2.md`, none authored, its structures held against three syllabi in counts (ADR 0024, 0025). Explanations are bilingual **EN + RU**, with an
+32/32, DTZ structures 93/93 · 300/300 · 164/164, Themen 70/70 and Sprachhandlungen 40/41 (Gefühle
+ausdrücken is left; two were delivered by the first B2 unit, and this one is owed by B2.2). The learner (Vitaly) aims at B2, which is open: thirteen units contracted in
+`docs/curriculum/b1-b2.md`, the first authored (`sprache-verstaendigung`), its structures held against three syllabi in counts (ADR 0024, 0025). Explanations are bilingual **EN + RU**, with an
 optional **UK** half and, from B1 onward, an optional German-medium half. The repo is both the
 knowledge base (`content/`) and the Astro site that renders it.
 

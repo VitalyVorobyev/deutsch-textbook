@@ -1,0 +1,107 @@
+# Delayed probe family 2 of 4 — ONE competence: passing on a past event one has only heard
+# of, cold — soll in the present, the past in the perfect infinitive at the end. Three
+# parallel translate variants, each one sentence of everyday talk, served in authoring
+# order across the 2/7/21 delays — one retention curve over one construction.
+#
+# Translate, because the construction has two ends and both must be produced: the modal
+# that stays in the present and the infinitive of haben behind the Partizip II. key_tokens
+# pin exactly those two. The signature error replaces a word (sollte for soll) or drops the
+# infinitive (hat … gewonnen); neither adds one, so the tag owes no focus_evidence and is
+# not listed under the insertion errors.
+#
+# The instruction names the situation — heard, no source — and that a modal verb carries
+# it, never the verb itself. Without that the prompt would also be rendered with angeblich
+# or with Man sagt, dass …, which are correct German and bypass the construction.
+#
+# One form and one register across the three: a haben-verb in the perfect infinitive, said
+# about a third person. No present-tense hearsay (soll … sein) and no laut or zufolge.
+#
+# Content fresh against the practice union: the practised sentences are a baker who closed
+# his shop, a coach who signed a contract and a colleague who worked in Vienna; the
+# pretest has a neighbour who bought a house. This family has won money, lived in Spain
+# and written a book.
+#
+# arming: the three practice items on the past form. The present-tense translate and the
+# two laut/zufolge items are left out: they drill a different form.
+topic: sprache-verstaendigung
+role: probe
+title:
+  en: "Delayed check — passing on what you have only heard"
+  ru: "Отложенная проверка — передать то, что только слышал"
+  uk: "Відкладена перевірка — передати те, що лише чув"
+  de: "Kontrolle mit Abstand — weitergeben, was man nur gehört hat"
+arming:
+  - b2/sprache-verstaendigung::mc-sollen-bedeutung
+  - b2/sprache-verstaendigung::cloze-sollen-vergangenheit
+  - b2/sprache-verstaendigung::uebersetzen-sollen-vertrag
+items:
+  - id: variant-a
+    outcomes: [wissen-abgleichen]
+    type: translate
+    focus: sollen-hoerensagen
+    instruction:
+      en: "You have only heard this and name no source. Pass it on with the modal verb that marks hearsay."
+      ru: "Вы это только слышали и источник не называете. Передайте это модальным глаголом, который помечает слух."
+      uk: "Ви це лише чули й джерела не називаєте. Передайте це модальним дієсловом, яке позначає чутку."
+      de: "Du hast das nur gehört und nennst keine Quelle. Gib es mit dem Modalverb weiter, das Gehörtes markiert."
+    prompt_en: "The neighbour is said to have won a lot of money."
+    prompt_ru: "Говорят, соседка выиграла много денег."
+    prompt_uk: "Кажуть, сусідка виграла багато грошей."
+    answer: "Die Nachbarin soll viel Geld gewonnen haben."
+    accept:
+      # "The neighbour" does not say whether it is a man or a woman.
+      - "Der Nachbar soll viel Geld gewonnen haben."
+    key_tokens: ["soll", "haben"]
+    explain:
+      en: "Graded are soll and haben. People are saying it now, so the modal stays in the present; the winning is past, and the past goes into the infinitive at the end: gewonnen haben. sollte would turn the rumour into something she was supposed to do."
+      ru: "Оцениваются soll и haben. Говорят об этом сейчас, поэтому модальный глагол остаётся в настоящем; выигрыш в прошлом, и прошедшее уходит в инфинитив в конце: gewonnen haben. С sollte слух превратился бы в то, что ей следовало сделать."
+      uk: "Оцінюються soll і haben. Кажуть про це зараз, тому модальне дієслово лишається в теперішньому; виграш у минулому, і минуле переходить в інфінітив у кінці: gewonnen haben. Із sollte чутка стала б тим, що їй слід було зробити."
+      de: "Bewertet werden soll und haben. Man erzählt es jetzt, also bleibt das Modalverb im Präsens; der Gewinn ist vergangen, und die Vergangenheit geht in den Infinitiv am Ende: gewonnen haben. Mit sollte würde aus dem Gerücht ein Auftrag."
+
+  - id: variant-b
+    outcomes: [wissen-abgleichen]
+    type: translate
+    focus: sollen-hoerensagen
+    instruction:
+      en: "You have only heard this and name no source. Pass it on with the modal verb that marks hearsay."
+      ru: "Вы это только слышали и источник не называете. Передайте это модальным глаголом, который помечает слух."
+      uk: "Ви це лише чули й джерела не називаєте. Передайте це модальним дієсловом, яке позначає чутку."
+      de: "Du hast das nur gehört und nennst keine Quelle. Gib es mit dem Modalverb weiter, das Gehörtes markiert."
+    prompt_en: "The new colleague is said to have lived in Spain for a long time."
+    prompt_ru: "Говорят, новый коллега долго жил в Испании."
+    prompt_uk: "Кажуть, новий колега довго жив в Іспанії."
+    answer: "Der neue Kollege soll lange in Spanien gelebt haben."
+    accept:
+      - "Der neue Kollege soll lange in Spanien gewohnt haben."
+      # "The new colleague" does not say whether it is a man or a woman.
+      - "Die neue Kollegin soll lange in Spanien gelebt haben."
+      - "Die neue Kollegin soll lange in Spanien gewohnt haben."
+    key_tokens: ["soll", "haben"]
+    explain:
+      en: "Graded are soll and haben. People are saying it now, so the modal stays in the present; the years in Spain are past, and the past goes into the infinitive at the end: gelebt haben. sollte would turn the rumour into something he was supposed to do."
+      ru: "Оцениваются soll и haben. Говорят об этом сейчас, поэтому модальный глагол остаётся в настоящем; годы в Испании в прошлом, и прошедшее уходит в инфинитив в конце: gelebt haben. С sollte слух превратился бы в то, что ему следовало сделать."
+      uk: "Оцінюються soll і haben. Кажуть про це зараз, тому модальне дієслово лишається в теперішньому; роки в Іспанії в минулому, і минуле переходить в інфінітив у кінці: gelebt haben. Із sollte чутка стала б тим, що йому слід було зробити."
+      de: "Bewertet werden soll und haben. Man erzählt es jetzt, also bleibt das Modalverb im Präsens; die Jahre in Spanien sind vergangen, und die Vergangenheit geht in den Infinitiv am Ende: gelebt haben. Mit sollte würde aus dem Gerücht ein Auftrag."
+
+  - id: variant-c
+    outcomes: [wissen-abgleichen]
+    type: translate
+    focus: sollen-hoerensagen
+    instruction:
+      en: "You have only heard this and name no source. Pass it on with the modal verb that marks hearsay."
+      ru: "Вы это только слышали и источник не называете. Передайте это модальным глаголом, который помечает слух."
+      uk: "Ви це лише чули й джерела не називаєте. Передайте це модальним дієсловом, яке позначає чутку."
+      de: "Du hast das nur gehört und nennst keine Quelle. Gib es mit dem Modalverb weiter, das Gehörtes markiert."
+    prompt_en: "The mayor is said to have written a book."
+    prompt_ru: "Говорят, мэр написал книгу."
+    prompt_uk: "Кажуть, мер написав книжку."
+    answer: "Der Bürgermeister soll ein Buch geschrieben haben."
+    accept:
+      # "The mayor" does not say whether it is a man or a woman.
+      - "Die Bürgermeisterin soll ein Buch geschrieben haben."
+    key_tokens: ["soll", "haben"]
+    explain:
+      en: "Graded are soll and haben. People are saying it now, so the modal stays in the present; the writing is past, and the past goes into the infinitive at the end: geschrieben haben. sollte would turn the rumour into something he was supposed to do."
+      ru: "Оцениваются soll и haben. Говорят об этом сейчас, поэтому модальный глагол остаётся в настоящем; книга написана в прошлом, и прошедшее уходит в инфинитив в конце: geschrieben haben. С sollte слух превратился бы в то, что ему следовало сделать."
+      uk: "Оцінюються soll і haben. Кажуть про це зараз, тому модальне дієслово лишається в теперішньому; книжку написано в минулому, і минуле переходить в інфінітив у кінці: geschrieben haben. Із sollte чутка стала б тим, що йому слід було зробити."
+      de: "Bewertet werden soll und haben. Man erzählt es jetzt, also bleibt das Modalverb im Präsens; das Schreiben ist vergangen, und die Vergangenheit geht in den Infinitiv am Ende: geschrieben haben. Mit sollte würde aus dem Gerücht ein Auftrag."

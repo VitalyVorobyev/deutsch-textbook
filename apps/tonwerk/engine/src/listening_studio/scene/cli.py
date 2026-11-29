@@ -489,7 +489,7 @@ def qa_command(
 @json_verb
 def regenerate_corpus(
     repo: Path = typer.Option(Path.cwd()),
-    level: str | None = typer.Option(None, "--level", help="A1, A2 or B1; default all three"),
+    level: str | None = typer.Option(None, "--level", help="A1, A2, B1 or B2; default every level"),
     only: list[str] = typer.Option(
         [], "--only", help="one artifact id, repeatable — the whole wave restricted to it"
     ),
@@ -691,7 +691,7 @@ def publish_command(
 @json_verb
 def publish_checked_command(
     repo: Path = typer.Option(Path.cwd()),
-    level: str | None = typer.Option(None, "--level", help="A1, A2 or B1; default every level"),
+    level: str | None = typer.Option(None, "--level", help="A1, A2, B1 or B2; default every level"),
     dry_run: bool = typer.Option(False, "--dry-run"),
     yes: bool = typer.Option(False, "--yes"),
     json_output: bool = typer.Option(False, "--json"),

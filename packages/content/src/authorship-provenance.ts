@@ -81,7 +81,7 @@ export const LEGACY_TOPIC_IDS = new Set([
  */
 export function topicAuthorshipProblems(
   manifest: AuthorshipManifest,
-  b1TopicIds: readonly string[] = [],
+  recordedTopicIds: readonly string[] = [],
 ): string[] {
   const problems: string[] = [];
   const seen = new Set<string>();
@@ -105,10 +105,10 @@ export function topicAuthorshipProblems(
     if (!seen.has(topic))
       problems.push(`data/authorship-provenance.yaml: missing B1 record "${topic}"`);
   }
-  for (const topic of b1TopicIds) {
+  for (const topic of recordedTopicIds) {
     if (!seen.has(topic))
       problems.push(
-        `data/authorship-provenance.yaml: B1.4+ topic "${topic}" has no authorship record`,
+        `data/authorship-provenance.yaml: topic "${topic}" has no authorship record (every topic from B1.4 on needs one)`,
       );
   }
   return problems;
@@ -382,7 +382,7 @@ function formatZod(prefix: string, error: z.ZodError): string[] {
 
 export function authorshipProvenanceProblems(
   root: string,
-  b1TopicIds: readonly string[] = [],
+  recordedTopicIds: readonly string[] = [],
 ): string[] {
   const problems: string[] = [];
   const authorshipPath = join(root, 'data/authorship-provenance.yaml');
@@ -394,7 +394,7 @@ export function authorshipProvenanceProblems(
   if (!authorshipResult.success) {
     problems.push(...formatZod('data/authorship-provenance.yaml', authorshipResult.error));
   } else {
-    problems.push(...topicAuthorshipProblems(authorshipResult.data, b1TopicIds));
+    problems.push(...topicAuthorshipProblems(authorshipResult.data, recordedTopicIds));
   }
 
   const assetResult = assetProvenanceManifestSchema.safeParse(

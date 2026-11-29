@@ -261,7 +261,9 @@ for (const file of manifestFiles(ROOT)) {
 
 for (const problem of authorshipProvenanceProblems(
   ROOT,
-  [...topics].filter(([, topic]) => topic.data.level === 'B1').map(([id]) => id),
+  [...topics]
+    .filter(([, topic]) => topic.data.level === 'B1' || topic.data.level === 'B2')
+    .map(([id]) => id),
 )) {
   errors.push(problem);
 }
@@ -2683,14 +2685,15 @@ for (const { file, article, data, body } of topics.values())
   for (const { article, body } of topics.values())
     for (const p of sieheProblems(body, targets)) fail(article, p);
 }
-// Every B1 article is German-first (ADR 0005): German body, each section closed by <Translation>
-// and <Erklaerung>. Until a file uses the fold, germanFirstTopicProblems never sees it — so the
-// level itself is the trigger, and a new B1 article written in <Bilingual> halves fails here.
+// Every article from B1 on is German-first (ADR 0005): German body, each section closed by
+// <Translation> and <Erklaerung>. Until a file uses the fold, germanFirstTopicProblems never sees
+// it — so the level itself is the trigger, and a new B1 or B2 article written in <Bilingual>
+// halves fails here.
 for (const { article, data, body } of topics.values())
-  if (data.level === 'B1' && !isGermanFirst(body))
+  if ((data.level === 'B1' || data.level === 'B2') && !isGermanFirst(body))
     fail(
       article,
-      'a B1 article is German-first (ADR 0005): German body, each section closed by <Translation> then <Erklaerung> — not <Bilingual> halves',
+      `a ${data.level} article is German-first (ADR 0005): German body, each section closed by <Translation> then <Erklaerung> — not <Bilingual> halves`,
     );
 for (const { file, data, body } of discoveries.values())
   checkMdxLangDiscipline(file, data, body, fail);

@@ -33,6 +33,13 @@ GitHub Release notes.
   Learning, Established and Strong count now opens on hover, on keyboard focus and on tap, in the
   desktop app and on a phone too. It did not open at all in the desktop app.
 
+- **B2 has its first unit: Sprache & Verständigung.** Reporting what someone said with the
+  Konjunktiv I (*Sie sagt, sie habe …*), passing a rumour on with *sollen* (*Sie soll gekündigt
+  haben*), and the small words that tie sentences into a text. It comes with a reading, a word
+  deck of 40, practice and delayed checks, and a listening task: after training, Timo asks Mira
+  whether she is really leaving the club. It is the first scene in which two of the characters
+  talk to each other without Lena.
+
 - **A portrait appears only beside the person it shows.** A few older recordings use the name
   Lena, Mira, Timo or Frau Kern for somebody else; their transcripts no longer show the
   character's face there.

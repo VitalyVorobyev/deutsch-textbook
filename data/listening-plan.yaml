@@ -843,6 +843,24 @@ units:
         register: "beruflich-informell, Besprechung"
         item_types: [audio-comprehension]
         context_sound: "leiser Besprechungsraum"
+  # The unit was written in the task shape from the start, so its one recording is the scene
+  # its task set (sprache-verstaendigung-aufgabe) is built on, and no collection repeats it.
+  - unit: sprache-verstaendigung
+    level: B2
+    artifacts:
+      - id: ls-sprache-verstaendigung-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Nach dem Training beim SV Nord: Timo fragt Mira, ob sie wirklich aufhört — Lena hat einen Satz weitererzählt, in der Kabine wird noch mehr geredet, und Mira stellt es richtig"
+        outcomes: [weitergegebenes-verstehen]
+        required_vocabulary: [Gerücht, Redewendung, "die Nase voll haben", Vorstand, Kabine, austreten, pausieren]
+        grammar_target: "Weitergabe mit Konjunktiv (du hättest, das sei) und mit sollen (Du sollst … gesprochen haben); Wissensdivergenz und Klärung (Von wem hast du das? Da habe ich etwas anderes gehört. So war das nicht gemeint.)"
+        duration_seconds: { min: 75, max: 105 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, du, zwei Vereinskollegen nach dem Training"
+        item_types: [audio-comprehension]
+        questions: 3
+        context_sound: "Rand eines Fußballplatzes am Abend, leise"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2066,3 +2084,42 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "Treppenhaus am Tag, fernes Straßengeräusch"
+  - collection: probe-sprache-verstaendigung-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-sprache-verstaendigung-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "In der Firma: Ein Kollege erzählt, die Chefin gehe nach Hamburg, und eine Mitarbeiterin, die mit ihr gesprochen hat, stellt es richtig"
+        outcomes: [weitergegebenes-verstehen]
+        duration_seconds: { min: 25, max: 40 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, du, unter Kollegen"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Büro"
+      - id: ls-probe-sprache-verstaendigung-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Im Treppenhaus: Eine Mieterin hat gehört, das Haus werde verkauft, und ein Nachbar, der die Verwaltung angerufen hat, stellt es richtig"
+        outcomes: [weitergegebenes-verstehen]
+        duration_seconds: { min: 25, max: 40 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Treppenhaus"
+      - id: ls-probe-sprache-verstaendigung-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Vor der Sprachschule: Ein Mann hat gehört, die Lehrerin habe gekündigt, und eine Frau aus dem Kurs stellt es richtig"
+        outcomes: [weitergegebenes-verstehen]
+        duration_seconds: { min: 25, max: 40 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, du, zwei Kursteilnehmer"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhige Straße vor einem Gebäude"
