@@ -55,10 +55,9 @@ Course content: articles, items, probes, vocabulary, readings and their language
 - **C6-2 · `tatsächlich` stress.** `content/vocab/meinung-medien.yaml` has initial `ˈtaːtzɛçlɪç`; a
   review argued for `taːtˈzɛçlɪç`. Settle against Duden's primary entry, then apply to other
   `-lich` adjectives built on a compound.
-- **CON-2 · Three Sprachhandlungen have no outcome** — interkulturelle Begegnung, Wissensdivergenz, Gefühle
-  ausdrücken (`bun scripts/handlungen.ts B1 --unclaimed-only`). The B2 contract gives them their
-  outcomes: the first two in B2.1 `sprache-verstaendigung`, the third in B2.2
-  `beziehungen-generationen` ([units](../curriculum/b1-b2.md#units)). Closed by those units.
+- **CON-2 · One Sprachhandlung has no outcome** — Gefühle ausdrücken
+  (`bun scripts/handlungen.ts B1 --unclaimed-only`). The B2 contract gives it to B2.2
+  `beziehungen-generationen` ([units](../curriculum/b1-b2.md#units)). Closed by that unit.
 - **CON-3 · B1 competences that do not survive the delay.** Seven B1 rows retain 0–20% at 21–30
   days: adjektiv-nomen, irreale-bedingung, lassen-verwendung, partizip-adjektiv,
   relativ-praeposition, passiv-modal, praeteritum-vollverben (`bun run progress:audit --profile
@@ -128,13 +127,22 @@ Course content: articles, items, probes, vocabulary, readings and their language
   - **A B2 serial** waits on the first B2 units (CON-11): the same rule holds, each episode on a topic
     of its own, recycling one the learner has met.
   - **Narration** of the serial belongs to the narration plan (TON-5), not here.
-- **CON-11 · Author B2.1 `sprache-verstaendigung`** ([contract](../curriculum/b1-b2.md#units)), the
-  first B2 unit: Konjunktiv I produced in reported speech, *sollen* for a passed-on claim, and
-  the reference words that make a text. It is the first unit authored in the task shape from the start, and the first under
-  `content/topics/b2/`, so it also proves the level's plumbing: the B2 group and unit in
-  `content/atlas.yaml`, the first B2 inventory rows and focus tags, a B2 deck. First step: the
-  `ship-topic` skill, with the unit's inventory rows claiming the entries its contract names in all three
-  syllabi (`bun scripts/structures.ts B2`). The other twelve units follow in path order, one per PR.
+- **CON-11 · Author B2.2 `beziehungen-generationen`** ([contract](../curriculum/b1-b2.md#units)),
+  the second B2 unit; the other eleven follow in path order, one per PR. B2.1
+  `sprache-verstaendigung` is the structural model: its sets, its three probe families and its
+  listening probe family, and a scene in which two cast members talk to each other. First step:
+  the `ship-topic` skill, with a story beat for the owner to choose before any prose, and the
+  unit's inventory rows claiming the entries its contract names (`bun scripts/structures.ts B2`).
+- **CON-14 · A unit authored as tasks has no place for its scene in the listening plan.** The
+  validator wants every atlas unit's first artifact to be `ls-<unit>-01`
+  (`scripts/validate.ts`, the units-row check), so B2.1's task set plays
+  `ls-sprache-verstaendigung-01` from the units row and has no `-aufgabe` collection; the
+  collection checks (`serves`, `questions`, speaker count) therefore do not run on it. First
+  step: let a units row name a task set's recording as its collection, before B2.2.
+- **CON-15 · The B2.1 reading runs 268 words** against the validator's "keep these concise"
+  warning (`bun run validate`), and three of its four questions carry the writing outcome
+  `aeusserung-wiedergeben`. First step: decide what an intensive reading is at B2 — a longer
+  text is what the level asks for — and set the warning's bound per level.
 - **CON-12 · Transcribe the B2 Sprachhandlungen** from the BAMF goal catalogue for the
   Berufssprachkurse (held locally as `docs/GeotheInstitute/bamf_lernzielkatalog_bsk.pdf`, 248
   pages, [ADR 0024](../adrs/0024-b2-denominators-are-compiled-from-free-sources.md)). It becomes

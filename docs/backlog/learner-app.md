@@ -108,6 +108,10 @@ Triaged from `feedback.md`, which holds only raw capture.
   without `focus`, `packages/grading/src/production.ts`), and the learner reads both as "wrong".
   First step: show a miss without `focus` as *the structure is right, one word differs*, and
   check on the logged attempts how often that wording would have been true.
+- **F-24 · `/about` says nothing of B2** (`src/pages/about.astro`, the level list). A B2 unit is
+  live, and the page still reads as a course that ends at B1. ADR 0024 allows Themen and unit
+  counts there and no structural percentage. First step: a B2 card with units authored and
+  Themen claimed.
 
 ### Ruled, no change
 

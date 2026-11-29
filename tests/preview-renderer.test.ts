@@ -87,7 +87,7 @@ describe('safe editorial article preview', () => {
     }
     expect(totals.en).toEqual({ complete: 58, partial: 0, unsupported: 0 });
     expect(totals.ru).toEqual({ complete: 58, partial: 0, unsupported: 0 });
-    expect(totals.uk).toEqual({ complete: 57, partial: 0, unsupported: 0 });
+    expect(totals.uk).toEqual({ complete: 58, partial: 0, unsupported: 0 });
     expect(totals.de).toEqual({ complete: 21, partial: 0, unsupported: 37 });
   });
 });
