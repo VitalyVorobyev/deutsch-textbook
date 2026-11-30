@@ -899,6 +899,25 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "ruhiger Innenhof am späten Nachmittag"
+  # Written in the task shape like the three units before it: the one recording is the scene
+  # its task set (gesellschaft-engagement-aufgabe) is built on. The window is the script's 241
+  # words at the pace of the B2.1 scene (2.2 words a second) with room on both sides.
+  - unit: gesellschaft-engagement
+    level: B2
+    artifacts:
+      - id: ls-gesellschaft-engagement-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Am frühen Abend im Hof: Timo wartet auf Lena, und Frau Kern erklärt ihm am Fahrraddach das Projekt des Hauses — alte Kinderräder werden für die Grundschule am Park repariert, vierzehn sind fertig, das rote wird noch repariert, und am Ende bietet Timo seine Hilfe für den Samstag an"
+        outcomes: [vorgang-oder-zustand-verstehen]
+        required_vocabulary: [Kinderrad, Grundschule, Schulfest, Helfer, Ersatzteil, Reifen, Schlauch, Werkzeug, übergeben, verteilen]
+        grammar_target: "Passiv in drei Zeiten (werden repariert, wurden repariert, sind repariert worden); Vorgang gegen Zustand (wird noch repariert, ist schon repariert); Passiv ohne Subjekt und mit Dativ (wird gearbeitet, Den Kindern wird geholfen); Relativsatz mit deren und mit Präposition (deren Eltern, in der ich arbeite); Beispiele mit zum Beispiel und unter anderem"
+        duration_seconds: { min: 90, max: 125 }
+        speakers: { min: 2, max: 2 }
+        register: "höflich, Sie, eine ältere Nachbarin und ein junger Mann, die sich zum ersten Mal sprechen"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "ruhiger Innenhof am frühen Abend"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2239,3 +2258,42 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "ruhiges Restaurant am Abend"
+  - collection: probe-gesellschaft-engagement-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-gesellschaft-engagement-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Vor einem Nachbarschaftsfest: Eine Frau fragt, wie weit der Saal ist — er ist schon geputzt, die Getränke wurden gestern geliefert, und die Kuchen werden gerade noch gebacken"
+        outcomes: [vorgang-oder-zustand-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "leerer Saal vor einem Fest"
+      - id: ls-probe-gesellschaft-engagement-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "In einer Ausgabestelle für Familien: Die Pakete mit Lebensmitteln sind gepackt und der Wagen ist bestellt, aber die Winterjacken werden gerade noch gewaschen"
+        outcomes: [vorgang-oder-zustand-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie, unter Kollegen"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiger Lagerraum"
+      - id: ls-probe-gesellschaft-engagement-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Im Treppenhaus vor dem Flohmarkt: Die Plakate sind gedruckt und die Tische bestellt, aber aufgehängt werden die Plakate gerade erst"
+        outcomes: [vorgang-oder-zustand-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "informell-höflich, unter Nachbarn"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Treppenhaus"

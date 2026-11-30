@@ -1,0 +1,133 @@
+# Delayed probe family 5 of 6 — ONE competence: building the passive of a verb that takes
+# the dative, cold: the dative stays a dative, the sentence has no subject, and its verb
+# stands in the singular. Three parallel translate variants, each one plain statement about
+# what is done for a group of people. Served in authoring order across the 2/7/21 delays —
+# one retention curve over one decision.
+#
+# Translate rather than cloze: a gap for wird would leave the dative printed, and the
+# dative is half of what the tag grades. Every variant has a plural dative, so the number
+# of the verb is at stake each time.
+#
+# Each variant declares focus_evidence. The prompt languages say it actively («клиентам
+# отвечают»), so Man antwortet den Kunden is correct German that the instruction merely did
+# not ask for; it is wrong and unattributed. `failed` is the plural werden or the people in
+# the nominative, which are the tag's two errors; `retained` is the dative noun with wird.
+# The errors change a form and add no word, so the tag is not in `insertionErrors`.
+#
+# The instruction names the passive, the verb and the noun in all three. The noun is
+# accepted with and without its article: a bare «клиентам» fixes none.
+#
+# One form and one register across the three: dative plural + wird + Partizip II, present
+# tense, a statement. No impersonal passive without any object (Hier wird gearbeitet) —
+# there no case can go wrong, and it would make three variants measure two things.
+#
+# Content fresh against the practice union: the practised pairs are Kindern and geholfen,
+# Nachbarn and geholfen, Helfern and gedankt, Eltern and geantwortet, Trainern and gedankt.
+# This family uses Siegern and gratuliert, Besuchern and geholfen, Kunden and geantwortet.
+#
+# arming: the four practice items in which the learner builds or chooses a passive without a
+# subject.
+topic: gesellschaft-engagement
+role: probe
+title:
+  en: "Delayed check — the dative stays, the verb is singular"
+  ru: "Отложенная проверка — датив остаётся, глагол в единственном числе"
+  uk: "Відкладена перевірка — датив лишається, дієслово в однині"
+  de: "Kontrolle mit Abstand — der Dativ bleibt, das Verb steht im Singular"
+arming:
+  - b2/gesellschaft-engagement::mc-den-kindern-wird-geholfen
+  - b2/gesellschaft-engagement::table-passiv-ohne-subjekt
+  - b2/gesellschaft-engagement-produktion::uebersetzen-kindern-wird-geholfen
+  - b2/gesellschaft-engagement-produktion::cloze-wird-oder-werden
+items:
+  - id: variant-a
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: passiv-subjektlos
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})werden(?!\\p{L})"
+        - "(?<!\\p{L})die Sieger(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})Siegern(?!\\p{L})"
+        - "(?<!\\p{L})wird(?!\\p{L})"
+    instruction:
+      en: "After a club's competition. Say what is done, not who does it: the passive with gratulieren. The winners are die Sieger."
+      ru: "После соревнований в клубе. Скажите, что делается, а не кто это делает: пассив с gratulieren. «Победители» — die Sieger."
+      uk: "Після змагань у клубі. Скажіть, що робиться, а не хто це робить: пасив із gratulieren. «Переможці» — die Sieger."
+      de: "Nach einem Wettkampf im Verein. Sag, was getan wird, nicht wer es tut: Passiv mit gratulieren. Nimm die Sieger."
+    prompt_en: "The winners are congratulated."
+    prompt_ru: "Победителей поздравляют."
+    prompt_uk: "Переможців вітають."
+    answer: "Den Siegern wird gratuliert."
+    accept:
+      - "Es wird den Siegern gratuliert."
+      - "Siegern wird gratuliert."
+    key_tokens: ["Den", "Siegern", "wird"]
+    explain:
+      en: "gratulieren takes the dative, and a dative stays a dative in the passive: den Siegern, not die Sieger. The sentence then has no subject, and a verb without a subject is singular: wird, even beside the plural Siegern. English makes the winners the subject, and German cannot follow."
+      ru: "gratulieren требует датива, а датив в пассиве остаётся дативом: den Siegern, а не die Sieger. По-русски здесь винительный падеж — «победителей поздравляют», — и он подсказывает неверную форму. Подлежащего в предложении нет, а глагол без подлежащего стоит в единственном числе: wird, даже рядом с множественным Siegern."
+      uk: "gratulieren вимагає датива, а датив у пасиві лишається дативом: den Siegern, а не die Sieger. Українською тут знахідний відмінок — «переможців вітають», — і він підказує неправильну форму. Підмета в реченні немає, а дієслово без підмета стоїть в однині: wird, навіть поряд із множинним Siegern."
+      de: "gratulieren hat ein Dativobjekt, und ein Dativ bleibt im Passiv ein Dativ: den Siegern, nicht die Sieger. Der Satz hat dann kein Subjekt, und ein Verb ohne Subjekt steht im Singular: wird, auch neben dem Plural Siegern."
+
+  - id: variant-b
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: passiv-subjektlos
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})werden(?!\\p{L})"
+        - "(?<!\\p{L})die Besucher(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})Besuchern(?!\\p{L})"
+        - "(?<!\\p{L})wird(?!\\p{L})"
+    instruction:
+      en: "A museum presents its service. Say what is done, not who does it: the passive with helfen. Use die Besucher and der Eingang."
+      ru: "Музей рассказывает о своих услугах. Скажите, что делается, а не кто это делает: пассив с helfen. Используйте die Besucher и der Eingang."
+      uk: "Музей розповідає про свої послуги. Скажіть, що робиться, а не хто це робить: пасив із helfen. Використайте die Besucher і der Eingang."
+      de: "Ein Museum stellt seinen Service vor. Sag, was getan wird, nicht wer es tut: Passiv mit helfen. Nimm die Besucher und der Eingang."
+    prompt_en: "The visitors are helped at the entrance."
+    prompt_ru: "Посетителям помогают у входа."
+    prompt_uk: "Відвідувачам допомагають біля входу."
+    answer: "Den Besuchern wird am Eingang geholfen."
+    accept:
+      - "Am Eingang wird den Besuchern geholfen."
+      - "Es wird den Besuchern am Eingang geholfen."
+      - "Besuchern wird am Eingang geholfen."
+      - "Am Eingang wird Besuchern geholfen."
+    key_tokens: ["Den", "Besuchern", "wird"]
+    explain:
+      en: "helfen takes the dative, and a dative stays a dative in the passive: den Besuchern, not die Besucher. The sentence then has no subject, and a verb without a subject is singular: wird, even beside the plural Besuchern. English makes the visitors the subject, and German cannot follow."
+      ru: "helfen требует датива, а датив в пассиве остаётся дативом: den Besuchern, а не die Besucher. Падеж русский язык подсказывает верно — «посетителям помогают», — но не число: «помогают» стоит во множественном, а немецкий глагол без подлежащего — всегда в единственном. Поэтому wird, а не werden."
+      uk: "helfen вимагає датива, а датив у пасиві лишається дативом: den Besuchern, а не die Besucher. Відмінок українська мова підказує правильно — «відвідувачам допомагають», — але не число: «допомагають» стоїть у множині, а німецьке дієслово без підмета — завжди в однині. Тому wird, а не werden."
+      de: "helfen hat ein Dativobjekt, und ein Dativ bleibt im Passiv ein Dativ: den Besuchern, nicht die Besucher. Der Satz hat dann kein Subjekt, und ein Verb ohne Subjekt steht im Singular: wird, auch neben dem Plural Besuchern."
+
+  - id: variant-c
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: passiv-subjektlos
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})werden(?!\\p{L})"
+        - "(?<!\\p{L})die Kunden(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})Kunden(?!\\p{L})"
+        - "(?<!\\p{L})wird(?!\\p{L})"
+    instruction:
+      en: "A small shop presents its service. Say what is done, not who does it: the passive with antworten. Use die Kunden and sofort."
+      ru: "Небольшой магазин рассказывает о своём сервисе. Скажите, что делается, а не кто это делает: пассив с antworten. Используйте die Kunden и sofort."
+      uk: "Невелика крамниця розповідає про свій сервіс. Скажіть, що робиться, а не хто це робить: пасив із antworten. Використайте die Kunden і sofort."
+      de: "Ein kleines Geschäft stellt seinen Service vor. Sag, was getan wird, nicht wer es tut: Passiv mit antworten. Nimm die Kunden und sofort."
+    prompt_en: "The customers are answered at once."
+    prompt_ru: "Клиентам отвечают сразу."
+    prompt_uk: "Клієнтам відповідають одразу."
+    answer: "Den Kunden wird sofort geantwortet."
+    accept:
+      - "Es wird den Kunden sofort geantwortet."
+      - "Kunden wird sofort geantwortet."
+    key_tokens: ["Den", "Kunden", "wird"]
+    explain:
+      en: "antworten takes the dative, and a dative stays a dative in the passive: den Kunden, not die Kunden. The sentence then has no subject, and a verb without a subject is singular: wird, even beside the plural Kunden. English makes the customers the subject, and German cannot follow."
+      ru: "antworten требует датива, а датив в пассиве остаётся дативом: den Kunden, а не die Kunden. Падеж русский язык подсказывает верно — «клиентам отвечают», — но не число: «отвечают» стоит во множественном, а немецкий глагол без подлежащего — всегда в единственном. Поэтому wird, а не werden."
+      uk: "antworten вимагає датива, а датив у пасиві лишається дативом: den Kunden, а не die Kunden. Відмінок українська мова підказує правильно — «клієнтам відповідають», — але не число: «відповідають» стоїть у множині, а німецьке дієслово без підмета — завжди в однині. Тому wird, а не werden."
+      de: "antworten hat ein Dativobjekt, und ein Dativ bleibt im Passiv ein Dativ: den Kunden, nicht die Kunden. Der Satz hat dann kein Subjekt, und ein Verb ohne Subjekt steht im Singular: wird, auch neben dem Plural Kunden."

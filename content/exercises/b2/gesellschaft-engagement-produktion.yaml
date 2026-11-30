@@ -1,0 +1,299 @@
+# B2.4 production half: the transfer set. Fresh contexts, none a rehearsal of a
+# primary-practice sentence and none in the courtyard — a library where volunteers read with
+# children, a sports club and its hall, a course, and the notice for a club's summer party
+# that the write task summarises.
+# Tag notes. The dative-passive translation carries `focus_evidence`: the prompt languages
+# say it actively («детям помогают»), so Man hilft den Kindern is correct German that the
+# instruction merely did not ask for and stays unattributed; the predicates fail the plural
+# verb and the nominative, which are the tag's two errors. The state-passive translation
+# pins both auxiliaries and, like its three probe siblings, declares predicates so that
+# aber man putzt sie noch — the active half the Russian prompt suggests — stays uncharged.
+# The von item accepts wurde and ist … worden alike and pins the preposition alone: the case
+# behind it is another tag's; its predicates fail a passive that names the doer without
+# von and leave the active sentence alone. `verbzweit` is recycled on the one item whose
+# decision is that tag's — the verb straight after a fronted Zum Beispiel — and a sentence
+# that does not open with it is wrong and unattributed.
+# The two frame clozes and the write task stay untagged: a frame chosen from a list names no
+# single confusion, and unverified production never feeds the weakness signal.
+# Written work only: the spoken task of this unit is its own set (-sprechen).
+topic: gesellschaft-engagement
+role: practice
+stage: transfer
+activity: application
+title:
+  en: "Production — saying what is done, for whom and with which examples, and one summary"
+  ru: "Продукция — сказать, что делается, для кого и с какими примерами, и одно изложение"
+  uk: "Продукція — сказати, що робиться, для кого і з якими прикладами, і один переказ"
+  de: "Produktion — sagen, was gemacht wird, für wen und mit welchen Beispielen, und eine Zusammenfassung"
+items:
+  - id: uebersetzen-kindern-wird-geholfen
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: passiv-subjektlos
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})werden(?!\\p{L})"
+        - "(?<!\\p{L})die Kinder(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})Kindern(?!\\p{L})"
+        - "(?<!\\p{L})wird(?!\\p{L})"
+    instruction:
+      en: "A library presents its reading afternoons. Say what is done for the children, not who does it: the passive with helfen. With reading is beim Lesen."
+      ru: "Библиотека рассказывает о своих читательских встречах. Скажите, что делается для детей, а не кто это делает: пассив с helfen. «С чтением» — beim Lesen."
+      uk: "Бібліотека розповідає про свої читацькі зустрічі. Скажіть, що робиться для дітей, а не хто це робить: пасив із helfen. «Із читанням» — beim Lesen."
+      de: "Eine Bibliothek stellt ihre Lesenachmittage vor. Sag, was für die Kinder getan wird, nicht wer es tut: Passiv mit helfen. Nimm beim Lesen."
+    prompt_en: "The children are helped with reading."
+    prompt_ru: "Детям помогают с чтением."
+    prompt_uk: "Дітям допомагають із читанням."
+    answer: "Den Kindern wird beim Lesen geholfen."
+    accept:
+      - "Beim Lesen wird den Kindern geholfen."
+      # The placeholder es is correct wherever nothing else takes position 1.
+      - "Es wird den Kindern beim Lesen geholfen."
+      # A bare «детям» / «дітям» fixes no article.
+      - "Kindern wird beim Lesen geholfen."
+      - "Beim Lesen wird Kindern geholfen."
+    key_tokens: ["Den", "Kindern", "wird"]
+    explain:
+      en: "Graded are the dative den Kindern and the singular wird. The children are helped has a subject, and the German copy — Die Kinder werden geholfen — is wrong: helfen takes the dative, the dative survives the passive, and the sentence has no subject at all. A verb without a subject is singular, so wird stands beside the plural Kindern."
+      ru: "Оцениваются датив den Kindern и единственное число wird. Падеж русский язык подсказывает верно: «детям помогают» — дательный, и в немецком датив сохраняется, а подлежащего в предложении нет. Внимания требует число: «помогают» стоит во множественном, а немецкий глагол без подлежащего — всегда в единственном. Поэтому wird, а не werden, и не Die Kinder werden geholfen."
+      uk: "Оцінюються датив den Kindern і однина wird. Відмінок українська мова підказує правильно: «дітям допомагають» — давальний, і в німецькій датив зберігається, а підмета в реченні немає. Уваги потребує число: «допомагають» стоїть у множині, а німецьке дієслово без підмета — завжди в однині. Тому wird, а не werden, і не Die Kinder werden geholfen."
+      de: "Bewertet werden der Dativ den Kindern und der Singular wird. helfen hat ein Dativobjekt, der Dativ bleibt im Passiv, und der Satz hat kein Subjekt. Ein Verb ohne Subjekt steht im Singular, also wird, auch neben dem Plural Kindern — nicht Die Kinder werden geholfen."
+
+  - id: cloze-wird-oder-werden
+    outcomes: [beteiligung-zusammenfassen]
+    type: cloze
+    focus: passiv-subjektlos
+    instruction:
+      en: "From the newsletter of a sports club. Fill in werden in the tense in brackets. Singular or plural? Look for a subject first: a dative is none."
+      ru: "Из информационного письма спортивного клуба. Впишите werden во времени, указанном в скобках. Единственное или множественное число? Сначала найдите подлежащее: датив им не бывает."
+      uk: "З інформаційного листа спортивного клубу. Впишіть werden у часі, указаному в дужках. Однина чи множина? Спершу знайдіть підмет: датив ним не буває."
+      de: "Aus dem Rundbrief eines Sportvereins. Ergänze werden in der Zeit in Klammern. Singular oder Plural? Such zuerst ein Subjekt: Ein Dativ ist keins."
+    text: "Im Verein {{wird}} jeden Mittwoch ab sechs Uhr trainiert. (Präsens) Den Eltern {{wird}} bei Fragen sofort geantwortet. (Präsens) Den Trainern {{wurde}} beim Sommerfest herzlich gedankt. (Präteritum) Die neuen Bälle {{wurden}} vom Verein bezahlt. (Präteritum)"
+    translation:
+      en: "The club trains every Wednesday from six o'clock. Parents' questions are answered at once. The coaches were warmly thanked at the summer party. The new balls were paid for by the club."
+      ru: "В клубе тренируются каждую среду с шести часов. Родителям на вопросы отвечают сразу. Тренеров на летнем празднике сердечно поблагодарили. Новые мячи оплатил клуб."
+      uk: "У клубі тренуються щосереди з шостої години. Батькам на запитання відповідають одразу. Тренерам на літньому святі щиро подякували. Нові м'ячі оплатив клуб."
+    explain:
+      en: "The first three sentences have no subject: trainieren has no object here, and antworten and danken take the dative, which stays a dative. A verb without a subject is singular — wird, wurde — even beside den Eltern and den Trainern. The last sentence is different: bezahlen has an accusative object, die neuen Bälle becomes the subject, and the verb agrees with it: wurden."
+      ru: "В первых трёх предложениях подлежащего нет: у trainieren здесь нет дополнения, а antworten и danken требуют датива, который дативом и остаётся. Глагол без подлежащего стоит в единственном числе — wird, wurde — даже рядом с den Eltern и den Trainern. Последнее предложение устроено иначе: у bezahlen есть дополнение в аккузативе, die neuen Bälle становится подлежащим, и глагол согласуется с ним: wurden. Русские «отвечают» и «поблагодарили» стоят во множественном числе — в немецкий это число не переносится."
+      uk: "У перших трьох реченнях підмета немає: trainieren тут не має додатка, а antworten і danken вимагають датива, який дативом і лишається. Дієслово без підмета стоїть в однині — wird, wurde — навіть поряд із den Eltern і den Trainern. Останнє речення побудоване інакше: bezahlen має додаток в акузативі, die neuen Bälle стає підметом, і дієслово узгоджується з ним: wurden. Українські «відповідають» і «подякували» стоять у множині — у німецьку це число не переноситься."
+      de: "Die ersten drei Sätze haben kein Subjekt: trainieren hat hier kein Objekt, und antworten und danken haben ein Dativobjekt, das ein Dativ bleibt. Ein Verb ohne Subjekt steht im Singular — wird, wurde —, auch neben den Eltern und den Trainern. Der letzte Satz ist anders: bezahlen hat ein Akkusativobjekt, die neuen Bälle wird zum Subjekt, und das Verb richtet sich danach: wurden."
+
+  - id: uebersetzen-halle-bezahlt
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: zustandspassiv
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:wird|werden)(?!\\p{L}).*(?<!\\p{L})(?:bezahlt)(?!\\p{L})"
+        - "(?<!\\p{L})(?:bezahlt)(?!\\p{L})(?!.*(?<!\\p{L})(?:wird|werden)(?!\\p{L})).*(?<!\\p{L})(?:ist|sind)(?!\\p{L}).*(?<!\\p{L})(?:geputzt)(?!\\p{L})"
+        - "^(?!.*(?<!\\p{L})(?:ist|sind)(?!\\p{L}).*(?<!\\p{L})(?:bezahlt)(?!\\p{L})).*(?<!\\p{L})(?:bezahlt)(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})(?:ist)(?!\\p{L}).*(?<!\\p{L})(?:bezahlt)(?!\\p{L}).*(?<!\\p{L})(?:wird)(?!\\p{L}).*(?<!\\p{L})(?:geputzt)(?!\\p{L})"
+    instruction:
+      en: "Before the club's party: one thing is done, the other is still going on. Use bezahlen and putzen; the hall is die Halle."
+      ru: "Перед праздником клуба: одно уже сделано, другое ещё продолжается. Используйте bezahlen и putzen; «зал» — die Halle."
+      uk: "Перед святом клубу: одне вже зроблено, інше ще триває. Використайте bezahlen і putzen; «зал» — die Halle."
+      de: "Vor dem Fest des Vereins: Das eine ist fertig, das andere läuft noch. Nimm bezahlen, putzen und die Halle."
+    prompt_en: "The hall is already paid for, but it is still being cleaned."
+    prompt_ru: "Зал уже оплачен, но его ещё убирают."
+    prompt_uk: "Зал уже оплачений, але його ще прибирають."
+    answer: "Die Halle ist schon bezahlt, aber sie wird noch geputzt."
+    accept:
+      - "Die Halle ist bereits bezahlt, aber sie wird noch geputzt."
+      - "Die Halle ist schon bezahlt, wird aber noch geputzt."
+      - "Die Halle ist bereits bezahlt, wird aber noch geputzt."
+    key_tokens: ["ist", "wird"]
+    explain:
+      en: "Graded are ist and wird. Paying is over and its result stands: ist bezahlt, a state. Cleaning is under way: wird geputzt, a process. Where English has is being, German always has werden; where is can be replaced by is done, German has sein. ist geputzt in the second half would mean the hall is clean already."
+      ru: "Оцениваются ist и wird. Оплата позади, её результат налицо: ist bezahlt, состояние. Уборка идёт: wird geputzt, процесс. Русский вид подсказывает форму: «оплачен» — краткое причастие совершенного вида, значит sein; «убирают» — несовершенный вид, значит werden. ist geputzt во второй половине значило бы, что зал уже чистый."
+      uk: "Оцінюються ist і wird. Оплата позаду, її результат є: ist bezahlt, стан. Прибирання триває: wird geputzt, процес. Український вид підказує форму: «оплачений» — дієприкметник доконаного виду, отже sein; «прибирають» — недоконаний вид, отже werden. ist geputzt у другій половині означало б, що зал уже чистий."
+      de: "Bewertet werden ist und wird. Das Bezahlen ist vorbei, und sein Ergebnis steht: ist bezahlt, ein Zustand. Das Putzen läuft noch: wird geputzt, ein Vorgang. ist geputzt in der zweiten Hälfte hieße, dass die Halle schon sauber ist."
+
+  - id: uebersetzen-von-der-bibliothek
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: passiv-von-durch
+    focus_evidence:
+      failed:
+        - "^(?!.*(?<!\\p{L})(?:von)(?!\\p{L})).*(?<!\\p{L})(?:wurden|worden)(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})(?:von)(?!\\p{L})"
+    instruction:
+      en: "A passive sentence that names who did it. English by is von or durch: decide whether the library acts itself. Use einladen."
+      ru: "Пассивное предложение, которое называет деятеля. Русский творительный падеж — это von или durch: решите, действует ли библиотека сама. Используйте einladen."
+      uk: "Пасивне речення, яке називає діяча. Український орудний відмінок — це von або durch: вирішіть, чи діє бібліотека сама. Використайте einladen."
+      de: "Ein Passivsatz, der den Täter nennt. von oder durch? Entscheide, ob die Bibliothek selbst handelt. Nimm einladen."
+    prompt_en: "The children were invited by the library."
+    prompt_ru: "Дети были приглашены библиотекой."
+    prompt_uk: "Діти були запрошені бібліотекою."
+    answer: "Die Kinder wurden von der Bibliothek eingeladen."
+    accept:
+      # The Perfekt reports the same event in the spoken register; the item names no tense.
+      - "Die Kinder sind von der Bibliothek eingeladen worden."
+    key_tokens: ["von"]
+    explain:
+      en: "Graded is von. A library that invites is an institution that decides and acts, so it is the agent: von with the dative, von der Bibliothek. durch would make the library a mere channel through which somebody else's invitation arrived. wurden … eingeladen and sind … eingeladen worden are both accepted: they report the same event."
+      ru: "Оценивается von. Библиотека, которая приглашает, — организация, которая сама решает и действует, то есть деятель: von с дативом, von der Bibliothek. durch превратило бы библиотеку в посредника, через которого пришло чужое приглашение. В русском деятель стоит в творительном падеже без предлога, а в немецком предлог обязателен. Принимаются и wurden … eingeladen, и sind … eingeladen worden: это одно и то же событие."
+      uk: "Оцінюється von. Бібліотека, яка запрошує, — організація, що сама вирішує й діє, тобто діяч: von із дативом, von der Bibliothek. durch перетворило б бібліотеку на посередника, через якого надійшло чуже запрошення. В українській діяч стоїть в орудному відмінку без прийменника, а в німецькій прийменник обов'язковий. Приймаються і wurden … eingeladen, і sind … eingeladen worden: це та сама подія."
+      de: "Bewertet wird von. Eine Bibliothek, die einlädt, ist eine Institution, die entscheidet und handelt, also der Täter: von mit Dativ, von der Bibliothek. Mit durch wäre die Bibliothek nur der Weg, auf dem die Einladung eines anderen ankam. wurden … eingeladen und sind … eingeladen worden werden beide akzeptiert: Sie berichten dasselbe."
+
+  - id: uebersetzen-trainer-dessen-tochter
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: relativ-genitiv
+    instruction:
+      en: "A relative clause with dessen or deren. Use der Trainer, die Tochter and die Mannschaft."
+      ru: "Придаточное с dessen или deren. Используйте der Trainer, die Tochter и die Mannschaft."
+      uk: "Підрядне з dessen або deren. Використайте der Trainer, die Tochter і die Mannschaft."
+      de: "Ein Relativsatz mit dessen oder deren. Nimm der Trainer, die Tochter und die Mannschaft."
+    prompt_en: "That is the coach whose daughter plays in our team."
+    prompt_ru: "Это тренер, дочь которого играет в нашей команде."
+    prompt_uk: "Це тренер, дочка якого грає в нашій команді."
+    answer: "Das ist der Trainer, dessen Tochter in unserer Mannschaft spielt."
+    accept:
+      - "Das ist der Trainer, dessen Tochter in unserem Team spielt."
+    key_tokens: ["dessen"]
+    explain:
+      en: "Graded is dessen. The owner is der Trainer, masculine, so dessen — Tochter is feminine, but the noun after the pronoun decides nothing. dessen stands before its noun, the noun has no article, and the verb closes the clause: dessen Tochter … spielt."
+      ru: "Оценивается dessen. Владелец — der Trainer, мужской род, поэтому dessen; Tochter женского рода, но существительное после местоимения ничего не решает. Русское «чья дочь» согласуется с дочерью и толкает к deren — смотрите назад, на тренера. dessen стоит перед существительным, артикля у существительного нет, а глагол закрывает придаточное: dessen Tochter … spielt."
+      uk: "Оцінюється dessen. Власник — der Trainer, чоловічий рід, тому dessen; Tochter жіночого роду, але іменник після займенника нічого не вирішує. Українське «чия дочка» узгоджується з дочкою і штовхає до deren — дивіться назад, на тренера. dessen стоїть перед іменником, артикля іменник не має, а дієслово закриває підрядне: dessen Tochter … spielt."
+      de: "Bewertet wird dessen. Der Besitzer ist der Trainer, maskulin, also dessen — Tochter ist feminin, aber das Nomen nach dem Pronomen entscheidet nichts. dessen steht vor seinem Nomen, das Nomen hat keinen Artikel, und das Verb schließt den Relativsatz: dessen Tochter … spielt."
+
+  - id: uebersetzen-kurs-an-dem
+    outcomes: [beteiligung-zusammenfassen]
+    type: translate
+    focus: relativ-praeposition
+    instruction:
+      en: "A relative clause with a preposition. Use teilnehmen, stattfinden and der Kurs."
+      ru: "Придаточное с предлогом. Используйте teilnehmen, stattfinden и der Kurs."
+      uk: "Підрядне з прийменником. Використайте teilnehmen, stattfinden і der Kurs."
+      de: "Ein Relativsatz mit Präposition. Nimm teilnehmen, stattfinden und der Kurs."
+    prompt_en: "The course that many children take part in takes place on Wednesdays."
+    prompt_ru: "Курс, в котором участвуют многие дети, проходит по средам."
+    prompt_uk: "Курс, у якому беруть участь багато дітей, відбувається щосереди."
+    answer: "Der Kurs, an dem viele Kinder teilnehmen, findet mittwochs statt."
+    accept:
+      - "Der Kurs, an dem viele Kinder teilnehmen, findet jeden Mittwoch statt."
+      - "Der Kurs, an dem viele Kinder teilnehmen, findet am Mittwoch statt."
+      - "Der Kurs, an dem viele Kinder teilnehmen, findet immer mittwochs statt."
+    key_tokens: ["an", "dem"]
+    explain:
+      en: "Graded is the pair an dem. You take part in a course, but the German verb decides: teilnehmen asks for an, with the dative. der Kurs is masculine, so an dem. The pair opens the relative clause, and teilnehmen stands unseparated at its end. The preposition can neither stay behind nor be dropped."
+      ru: "Оценивается пара an dem. По-русски участвуют «в» курсе, но решает немецкий глагол: teilnehmen требует an с дативом. der Kurs мужского рода — получается an dem. Пара открывает придаточное, как русское «в котором», а teilnehmen стоит в его конце слитно. Ни оставить предлог в конце, ни опустить его нельзя."
+      uk: "Оцінюється пара an dem. Українською участь беруть «у» курсі, але вирішує німецьке дієслово: teilnehmen вимагає an із дативом. der Kurs чоловічого роду — виходить an dem. Пара відкриває підрядне, як українське «у якому», а teilnehmen стоїть у його кінці разом. Ні залишити прийменник у кінці, ні пропустити його не можна."
+      de: "Bewertet wird das Paar an dem. teilnehmen verlangt an mit Dativ, und der Kurs ist maskulin: an dem. Das Paar eröffnet den Relativsatz, und teilnehmen steht ungetrennt an seinem Ende. Die Präposition kann weder hinten stehen bleiben noch wegfallen."
+
+  - id: cloze-beispiele-sportverein
+    outcomes: [beispiele-geben]
+    type: cloze
+    instruction:
+      en: "A sports club presents itself. Fill in zum Beispiel, unter anderem, etwa and Ein Beispiel dafür, each once. One of them stands before a number, and one is the subject of its sentence."
+      ru: "Спортивный клуб рассказывает о себе. Вставьте zum Beispiel, unter anderem, etwa и Ein Beispiel dafür, каждое по одному разу. Одно из них стоит перед числом, а одно служит подлежащим своего предложения."
+      uk: "Спортивний клуб розповідає про себе. Вставте zum Beispiel, unter anderem, etwa й Ein Beispiel dafür, кожне по одному разу. Одне з них стоїть перед числом, а одне є підметом свого речення."
+      de: "Ein Sportverein stellt sich vor. Setz zum Beispiel, unter anderem, etwa und Ein Beispiel dafür ein, jedes einmal. Eines steht vor einer Zahl, und eines ist das Subjekt seines Satzes."
+    text: "Im Verein kann man viele Sportarten kennenlernen, {{zum Beispiel|unter anderem|beispielsweise}} Fußball, Schwimmen und Tennis. Für das Sommerfest brauchen wir {{etwa|ungefähr}} dreißig Helfer. Die Mitglieder kümmern sich {{unter anderem|zum Beispiel|beispielsweise}} um den Sportplatz, aber auch um vieles mehr. Der Verein tut viel für die Nachbarschaft. {{Ein Beispiel dafür}} ist der kostenlose Schwimmkurs für Kinder."
+    translation:
+      en: "In the club you can get to know many sports, for example football, swimming and tennis. For the summer party we need about thirty helpers. The members look after the sports ground, among other things, but a great deal more besides. The club does a lot for the neighbourhood. One example of this is the free swimming course for children."
+      ru: "В клубе можно познакомиться со многими видами спорта, например с футболом, плаванием и теннисом. Для летнего праздника нам нужно примерно тридцать помощников. Члены клуба заботятся, в частности, о спортивной площадке, но и о многом другом. Клуб много делает для жителей района. Один из примеров — бесплатный курс плавания для детей."
+      uk: "У клубі можна познайомитися з багатьма видами спорту, наприклад із футболом, плаванням і тенісом. Для літнього свята нам потрібно приблизно тридцять помічників. Члени клубу дбають, зокрема, про спортивний майданчик, але й про багато іншого. Клуб багато робить для мешканців району. Один із прикладів — безкоштовний курс плавання для дітей."
+    explain:
+      en: "An example needs a statement to hang on, and each time the statement comes first. zum Beispiel opens a list of examples. Before a number, etwa is not for example but about: etwa dreißig Helfer. unter anderem says that the list is not complete, which aber auch um vieles mehr confirms. Ein Beispiel dafür ist … announces the example in a sentence of its own, where the phrase is the subject. zum Beispiel and unter anderem are both accepted in the first and third gap."
+      ru: "Примеру нужно утверждение, на которое он опирается, и каждый раз утверждение идёт первым. zum Beispiel открывает перечень примеров. Перед числом etwa значит не «например», а «примерно»: etwa dreißig Helfer. unter anderem сообщает, что перечень не полон, и aber auch um vieles mehr это подтверждает. Ein Beispiel dafür ist … объявляет пример отдельным предложением, где это сочетание служит подлежащим. В первом и третьем пропуске принимаются и zum Beispiel, и unter anderem."
+      uk: "Прикладові потрібне твердження, на яке він спирається, і щоразу твердження йде першим. zum Beispiel відкриває перелік прикладів. Перед числом etwa означає не «наприклад», а «приблизно»: etwa dreißig Helfer. unter anderem повідомляє, що перелік не повний, і aber auch um vieles mehr це підтверджує. Ein Beispiel dafür ist … оголошує приклад окремим реченням, де це сполучення є підметом. У першому й третьому пропуску приймаються і zum Beispiel, і unter anderem."
+      de: "Ein Beispiel braucht eine Aussage, zu der es gehört, und die Aussage steht jedes Mal zuerst. zum Beispiel eröffnet eine Liste von Beispielen. Vor einer Zahl heißt etwa nicht zum Beispiel, sondern ungefähr: etwa dreißig Helfer. unter anderem zeigt, dass die Liste nicht vollständig ist, und aber auch um vieles mehr bestätigt das. Ein Beispiel dafür ist … kündigt das Beispiel in einem eigenen Satz an und ist dort das Subjekt. In der ersten und dritten Lücke werden zum Beispiel und unter anderem beide akzeptiert."
+
+  - id: uebersetzen-zum-beispiel-buch
+    outcomes: [beispiele-geben]
+    type: translate
+    focus: verbzweit
+    focus_evidence:
+      failed:
+        - "^(?:zum beispiel|beispielsweise) (?!bekommt(?!\\p{L}))"
+      retained:
+        - "^(?:zum beispiel|beispielsweise) bekommt(?!\\p{L})"
+    instruction:
+      en: "The statement was: the library does a lot for children. Support it with an example and begin with Zum Beispiel. Use bekommen."
+      ru: "Утверждение было таким: библиотека много делает для детей. Подкрепите его примером и начните с Zum Beispiel. Используйте bekommen."
+      uk: "Твердження було таке: бібліотека багато робить для дітей. Підкріпіть його прикладом і почніть із Zum Beispiel. Використайте bekommen."
+      de: "Die Aussage war: Die Bibliothek tut viel für Kinder. Stütz sie mit einem Beispiel und beginn mit Zum Beispiel. Nimm bekommen."
+    prompt_en: "For example, every child gets a book."
+    prompt_ru: "Например, каждый ребёнок получает книгу."
+    prompt_uk: "Наприклад, кожна дитина отримує книжку."
+    answer: "Zum Beispiel bekommt jedes Kind ein Buch."
+    accept:
+      # The written twin of zum Beispiel opens the sentence in the same way.
+      - "Beispielsweise bekommt jedes Kind ein Buch."
+    key_tokens: ["bekommt", "Kind"]
+    explain:
+      en: "Graded is the verb straight after Zum Beispiel. English sets for example off with a comma and starts again with the subject. In German Zum Beispiel fills position 1 like any other element, so there is no comma, the verb follows at once and the subject comes third: Zum Beispiel bekommt jedes Kind …"
+      ru: "Оценивается глагол сразу после Zum Beispiel. В русском «например» — вводное слово: оно отделяется запятой, и дальше порядок слов свободный. В немецком Zum Beispiel занимает первое место как обычный член предложения, поэтому запятой нет, глагол идёт сразу, а подлежащее — третьим: Zum Beispiel bekommt jedes Kind …"
+      uk: "Оцінюється дієслово одразу після Zum Beispiel. В українській «наприклад» — вставне слово: воно відокремлюється комою, і далі порядок слів вільний. У німецькій Zum Beispiel займає перше місце як звичайний член речення, тому коми немає, дієслово йде одразу, а підмет — третім: Zum Beispiel bekommt jedes Kind …"
+      de: "Bewertet wird das Verb direkt nach Zum Beispiel. Zum Beispiel steht auf Position 1 wie jedes andere Satzglied; also folgt kein Komma, das Verb kommt sofort, und das Subjekt steht an dritter Stelle: Zum Beispiel bekommt jedes Kind …"
+
+  - id: cloze-redemittel-mitmachen
+    outcomes: [beteiligung-zusammenfassen]
+    type: cloze
+    instruction:
+      en: "A library tells people how to take part. Fill in Gesucht, Mitmachen, wird and wendet, each once."
+      ru: "Библиотека сообщает, как можно принять участие. Вставьте Gesucht, Mitmachen, wird и wendet, каждое по одному разу."
+      uk: "Бібліотека повідомляє, як можна долучитися. Вставте Gesucht, Mitmachen, wird і wendet, кожне по одному разу."
+      de: "Eine Bibliothek informiert, wie man mitmachen kann. Setz Gesucht, Mitmachen, wird und wendet ein, jedes einmal."
+    text: "{{Gesucht}} werden Freiwillige, die Kindern vorlesen möchten. {{Mitmachen}} kann jeder, der einmal in der Woche eine Stunde Zeit hat. Vorgelesen {{wird}} dienstags und donnerstags in der Stadtbibliothek. Wer Interesse hat, {{wendet}} sich an die Leiterin der Bibliothek."
+    translation:
+      en: "Volunteers who would like to read to children are wanted. Anyone who has an hour to spare once a week can join in. The reading takes place on Tuesdays and Thursdays in the city library. Anyone interested should contact the director of the library."
+      ru: "Требуются добровольцы, которые хотели бы читать детям вслух. Присоединиться может каждый, у кого раз в неделю есть свободный час. Читают по вторникам и четвергам в городской библиотеке. Желающие могут обратиться к заведующей библиотекой."
+      uk: "Потрібні добровольці, які хотіли б читати дітям уголос. Долучитися може кожен, хто раз на тиждень має вільну годину. Читають у вівторок і четвер у міській бібліотеці. Охочі можуть звернутися до завідувачки бібліотеки."
+    explain:
+      en: "Information about taking part answers three questions, and German likes to put the answer first. Who is wanted: Gesucht werden … — the participle opens the sentence and werden agrees with the plural Freiwillige. Who can join: Mitmachen kann jeder, der … When and where: Vorgelesen wird dienstags … — a passive with no subject, so wird is singular. And whom to turn to: sich wenden an + accusative."
+      ru: "Сведения об участии отвечают на три вопроса, и немецкий любит ставить ответ первым. Кто нужен: Gesucht werden … — причастие открывает предложение, а werden согласуется с множественным Freiwillige. Кто может присоединиться: Mitmachen kann jeder, der … Когда и где: Vorgelesen wird dienstags … — пассив без подлежащего, поэтому wird стоит в единственном числе. И к кому обратиться: sich wenden an + аккузатив."
+      uk: "Відомості про участь відповідають на три запитання, і німецька любить ставити відповідь першою. Хто потрібен: Gesucht werden … — дієприкметник відкриває речення, а werden узгоджується з множинним Freiwillige. Хто може долучитися: Mitmachen kann jeder, der … Коли й де: Vorgelesen wird dienstags … — пасив без підмета, тому wird стоїть в однині. І до кого звернутися: sich wenden an + акузатив."
+      de: "Informationen über die Beteiligung beantworten drei Fragen, und das Deutsche stellt die Antwort gern an den Anfang. Wer gesucht wird: Gesucht werden … — das Partizip eröffnet den Satz, und werden richtet sich nach dem Plural Freiwillige. Wer mitmachen kann: Mitmachen kann jeder, der … Wann und wo: Vorgelesen wird dienstags … — ein Passiv ohne Subjekt, also wird im Singular. Und an wen man sich wendet: sich wenden an + Akkusativ."
+
+  - id: schreiben-aushang-zusammenfassen
+    outcomes: [beteiligung-zusammenfassen]
+    type: write
+    instruction:
+      en: "Write the summary yourself — the list shows what to check it against."
+      ru: "Напишите изложение сами — список подскажет, что в нём проверить."
+      uk: "Напишіть переказ самі — список підкаже, що в ньому перевірити."
+      de: "Schreib die Zusammenfassung selbst — die Liste zeigt, woran du sie prüfen kannst."
+    prompt:
+      en: "On the noticeboard of your sports club hangs this notice: „Sommerfest — wir brauchen euch! Unser Verein feiert am Samstag, dem zwölften Juli, von vierzehn bis zwanzig Uhr auf dem Sportplatz. Für die Vorbereitung ab zehn Uhr, für den Kuchenstand und für die Spiele mit den Kindern suchen wir noch etwa fünfzehn Helfer. Wer nicht den ganzen Tag Zeit hat, kann auch nur zwei Stunden übernehmen. Kuchen und Salate nehmen wir gern als Spende. Tragt euch bitte bis zum fünften Juli in die Liste im Büro ein oder sprecht mit der Trainerin der Kindergruppe.“ A friend from the club has not seen it and asks how she can take part. Summarise the notice for her in German."
+      ru: "На доске объявлений вашего спортивного клуба висит такое объявление: „Sommerfest — wir brauchen euch! Unser Verein feiert am Samstag, dem zwölften Juli, von vierzehn bis zwanzig Uhr auf dem Sportplatz. Für die Vorbereitung ab zehn Uhr, für den Kuchenstand und für die Spiele mit den Kindern suchen wir noch etwa fünfzehn Helfer. Wer nicht den ganzen Tag Zeit hat, kann auch nur zwei Stunden übernehmen. Kuchen und Salate nehmen wir gern als Spende. Tragt euch bitte bis zum fünften Juli in die Liste im Büro ein oder sprecht mit der Trainerin der Kindergruppe.“ Знакомая из клуба его не видела и спрашивает, как она может поучаствовать. Кратко изложите ей объявление по-немецки."
+      uk: "На дошці оголошень вашого спортивного клубу висить таке оголошення: „Sommerfest — wir brauchen euch! Unser Verein feiert am Samstag, dem zwölften Juli, von vierzehn bis zwanzig Uhr auf dem Sportplatz. Für die Vorbereitung ab zehn Uhr, für den Kuchenstand und für die Spiele mit den Kindern suchen wir noch etwa fünfzehn Helfer. Wer nicht den ganzen Tag Zeit hat, kann auch nur zwei Stunden übernehmen. Kuchen und Salate nehmen wir gern als Spende. Tragt euch bitte bis zum fünften Juli in die Liste im Büro ein oder sprecht mit der Trainerin der Kindergruppe.“ Знайома з клубу його не бачила й питає, як вона може долучитися. Стисло перекажіть їй оголошення німецькою."
+      de: "Am Schwarzen Brett deines Sportvereins hängt dieser Aushang: „Sommerfest — wir brauchen euch! Unser Verein feiert am Samstag, dem zwölften Juli, von vierzehn bis zwanzig Uhr auf dem Sportplatz. Für die Vorbereitung ab zehn Uhr, für den Kuchenstand und für die Spiele mit den Kindern suchen wir noch etwa fünfzehn Helfer. Wer nicht den ganzen Tag Zeit hat, kann auch nur zwei Stunden übernehmen. Kuchen und Salate nehmen wir gern als Spende. Tragt euch bitte bis zum fünften Juli in die Liste im Büro ein oder sprecht mit der Trainerin der Kindergruppe.“ Eine Bekannte aus dem Verein hat ihn nicht gesehen und fragt, wie sie mitmachen kann. Fass den Aushang für sie zusammen."
+    goal:
+      en: "A summary that keeps what somebody needs in order to take part — who is wanted and for what, when and where, how to sign up — and drops the rest: the writing this unit asks of you."
+      ru: "Изложение, в котором осталось то, что нужно человеку, чтобы поучаствовать, — кто требуется и для чего, когда и где, как записаться, — а остальное убрано: то самое письмо, которого ждёт этот раздел."
+      uk: "Переказ, у якому лишилося те, що потрібно людині, щоб долучитися, — хто потрібен і для чого, коли й де, як записатися, — а решту прибрано: те саме письмо, якого чекає цей розділ."
+      de: "Eine Zusammenfassung, die behält, was jemand zum Mitmachen braucht — wer gesucht wird und wofür, wann und wo, wie man sich meldet —, und den Rest weglässt: das Schreiben dieser Einheit."
+    requirements:
+      - en: "Open with what the notice is about: In dem Aushang geht es um …"
+        ru: "Начните с того, о чём объявление: In dem Aushang geht es um …"
+        uk: "Почніть із того, про що оголошення: In dem Aushang geht es um …"
+        de: "Beginn damit, worum es im Aushang geht: In dem Aushang geht es um …"
+      - en: "Say who is wanted, and when and where, with the verb or participle in front: Gesucht werden …, Gefeiert wird am …"
+        ru: "Скажите, кто требуется, когда и где, поставив вперёд причастие: Gesucht werden …, Gefeiert wird am …"
+        uk: "Скажіть, хто потрібен, коли й де, поставивши наперед дієприкметник: Gesucht werden …, Gefeiert wird am …"
+        de: "Sag, wer gesucht wird und wann und wo, mit dem Partizip am Anfang: Gesucht werden …, Gefeiert wird am …"
+      - en: "Name the tasks as examples, with zum Beispiel or unter anderem, instead of copying the whole list."
+        ru: "Назовите задачи как примеры, с zum Beispiel или unter anderem, а не переписывайте весь перечень."
+        uk: "Назвіть завдання як приклади, із zum Beispiel або unter anderem, а не переписуйте весь перелік."
+        de: "Nenn die Aufgaben als Beispiele, mit zum Beispiel oder unter anderem, statt die ganze Liste abzuschreiben."
+      - en: "End with how to sign up and by when: Wer mitmachen will, …"
+        ru: "Закончите тем, как и до какого числа записаться: Wer mitmachen will, …"
+        uk: "Закінчіть тим, як і до якого числа записатися: Wer mitmachen will, …"
+        de: "Schließ damit, wie und bis wann man sich meldet: Wer mitmachen will, …"
+    min_words: 50
+    model_answer: "In dem Aushang geht es um das Sommerfest unseres Vereins. Gefeiert wird am Samstag, dem zwölften Juli, von vierzehn bis zwanzig Uhr auf dem Sportplatz. Gesucht werden noch etwa fünfzehn Helfer, unter anderem für die Vorbereitung ab zehn Uhr und für die Spiele mit den Kindern. Man muss nicht den ganzen Tag bleiben, zwei Stunden reichen auch. Außerdem werden Kuchen und Salate gebraucht. Wer mitmachen will, trägt sich bis zum fünften Juli in die Liste im Büro ein oder spricht mit der Trainerin der Kindergruppe."
+    model_translation:
+      en: "The notice is about our club's summer party. It takes place on Saturday the twelfth of July, from two to eight in the evening, on the sports ground. About fifteen more helpers are wanted, among other things for the preparations from ten o'clock and for the games with the children. You do not have to stay all day; two hours are enough. Cakes and salads are needed as well. Anyone who wants to take part puts their name on the list in the office by the fifth of July or speaks to the coach of the children's group."
+      ru: "В объявлении речь идёт о летнем празднике нашего клуба. Он пройдёт в субботу, двенадцатого июля, с двух часов дня до восьми вечера на спортивной площадке. Требуется ещё примерно пятнадцать помощников — в частности, для подготовки с десяти часов и для игр с детьми. Оставаться на весь день не обязательно, хватит и двух часов. Кроме того, нужны пироги и салаты. Кто хочет поучаствовать, до пятого июля записывается в список в офисе или обращается к тренеру детской группы."
+      uk: "В оголошенні йдеться про літнє свято нашого клубу. Воно відбудеться в суботу, дванадцятого липня, з другої години дня до восьмої вечора на спортивному майданчику. Потрібно ще приблизно п'ятнадцять помічників — зокрема, для підготовки з десятої години та для ігор із дітьми. Лишатися на весь день не обов'язково, досить і двох годин. Крім того, потрібні пироги й салати. Хто хоче долучитися, до п'ятого липня записується у список в офісі або звертається до тренерки дитячої групи."
+    explain:
+      en: "Compare your draft with the model's moves, not its words. It opens with the subject: In dem Aushang geht es um …. The three things a helper needs follow in the order of the questions she would ask. When and where: Gefeiert wird am …, a passive without a subject. Who is wanted: Gesucht werden … Helfer, with the plural verb, because Helfer is the subject. The tasks are not copied out: unter anderem picks two and says there are more. Außerdem werden Kuchen und Salate gebraucht turns the club's wir nehmen gern into a plain fact. And the last sentence says how to sign up, with Wer mitmachen will, …. The exclamation and the wir of the notice are gone: a summary reports."
+      ru: "Сверяйте черновик с ходами образца, а не со словами. Он начинается с темы: In dem Aushang geht es um …. Дальше идут три вещи, нужные помощнику, в том порядке, в каком о них спросили бы. Когда и где: Gefeiert wird am … — пассив без подлежащего. Кто нужен: Gesucht werden … Helfer, с глаголом во множественном числе, потому что Helfer — подлежащее. Задачи не переписаны: unter anderem выбирает две и сообщает, что есть и другие. Außerdem werden Kuchen und Salate gebraucht превращает wir nehmen gern из объявления в простой факт. Последняя фраза объясняет, как записаться: Wer mitmachen will, …. Восклицания и wir из объявления исчезли: изложение сообщает, а не зовёт."
+      uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Він починається з теми: In dem Aushang geht es um …. Далі йдуть три речі, потрібні помічникові, у тому порядку, у якому про них спитали б. Коли й де: Gefeiert wird am … — пасив без підмета. Хто потрібен: Gesucht werden … Helfer, з дієсловом у множині, бо Helfer — підмет. Завдання не переписано: unter anderem обирає два й повідомляє, що є й інші. Außerdem werden Kuchen und Salate gebraucht перетворює wir nehmen gern з оголошення на простий факт. Останнє речення пояснює, як записатися: Wer mitmachen will, …. Оклику та wir з оголошення вже немає: переказ повідомляє, а не кличе."
+      de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Es beginnt mit dem Thema: In dem Aushang geht es um …. Dann folgen die drei Dinge, die eine Helferin braucht, in der Reihenfolge ihrer Fragen. Wann und wo: Gefeiert wird am …, ein Passiv ohne Subjekt. Wer gesucht wird: Gesucht werden … Helfer, mit dem Verb im Plural, weil Helfer das Subjekt ist. Die Aufgaben werden nicht abgeschrieben: unter anderem wählt zwei aus und sagt, dass es mehr gibt. Außerdem werden Kuchen und Salate gebraucht macht aus dem wir nehmen gern des Vereins eine einfache Tatsache. Und der letzte Satz sagt, wie man sich meldet: Wer mitmachen will, …. Der Ausruf und das wir des Aushangs sind weg: Eine Zusammenfassung berichtet."

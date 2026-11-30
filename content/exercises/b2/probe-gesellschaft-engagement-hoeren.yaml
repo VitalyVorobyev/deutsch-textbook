@@ -1,0 +1,143 @@
+# Delayed probe family 4 of 6, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, whether something is still being done or is already done, in
+# a short everyday exchange. Three parallel audio-comprehension variants, each on its own
+# recording, served in authoring order across the 2/7/21 delays — one retention curve over
+# one skill.
+#
+# Each variant is a different small preparation in a neighbourhood (a hall before a party,
+# parcels for families, posters for a flea market), spoken by two walk-on voices, never the
+# cast. Each dialogue holds one werden-passive in the present (werden gerade noch gebacken,
+# gewaschen, aufgehängt) between two finished things — a state with sein and an event with
+# wurde or a second state — so the question has one target and a learner who hears only
+# "a participle" has three candidates. The question never quotes the line: it asks what is
+# not finished yet or what is happening now, and the options say it without the passive
+# form that was heard.
+#
+# Tagged zustandspassiv: unlike a gist question, a wrong pick here is exactly the confusion
+# the tag names — a sein-form taken for work in progress, or a werden-form taken for a
+# result.
+#
+# Content fresh against the task set and the practice union: no bikes, no courtyard, and
+# none of the three werden-lines is said anywhere else in the topic.
+#
+# arming: the two detail items of the task set in which the learner says what is still in
+# work and what is done. The gist item and the früher/jetzt item are left out: following a
+# conversation and hearing a past tense are not telling a process from a state.
+topic: gesellschaft-engagement
+role: probe
+title:
+  en: "Delayed check — still in work, or done?"
+  ru: "Отложенная проверка — ещё в работе или уже готово?"
+  uk: "Відкладена перевірка — ще в роботі чи вже готово?"
+  de: "Kontrolle mit Abstand — noch in Arbeit oder schon fertig?"
+arming:
+  - b2/gesellschaft-engagement-aufgabe::aufgabe-rot-und-blau
+  - b2/gesellschaft-engagement-aufgabe::aufgabe-fuenf-raeder
+items:
+  - id: variant-a
+    outcomes: [vorgang-oder-zustand-verstehen]
+    type: audio-comprehension
+    focus: zustandspassiv
+    instruction:
+      en: "A short exchange. Listen for what is finished and what is still being done, then choose the answer."
+      ru: "Короткий разговор. Расслышите, что уже готово, а что ещё делают, и выберите ответ."
+      uk: "Коротка розмова. Розчуйте, що вже готове, а що ще роблять, і оберіть відповідь."
+      de: "Ein kurzes Gespräch. Hör heraus, was schon fertig ist und was noch gemacht wird, und wähle die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Wie weit sind Sie mit dem Saal für das Fest heute Abend?" }
+        - { speaker: "Mann", text: "Der Saal ist schon geputzt, und die Stühle stehen an ihrem Platz." }
+        - { speaker: "Frau", text: "Sind die Kuchen auch schon gebacken?" }
+        - { speaker: "Mann", text: "Die Kuchen werden gerade noch gebacken, in der Küche riecht es schon gut." }
+        - { speaker: "Frau", text: "Dann wurden die Getränke hoffentlich pünktlich geliefert." }
+        - { speaker: "Mann", text: "Die wurden schon gestern geliefert und stehen im Keller." }
+    recording: ls-probe-gesellschaft-engagement-hoeren-01
+    question: "Was ist für das Fest noch nicht fertig?"
+    options:
+      - "Der Saal: Dort putzt noch jemand."
+      - "Die Getränke: Sie sind noch nicht da."
+      - "Die Kuchen: Sie sind noch im Ofen."
+      - "Nichts: Alles ist schon vorbereitet."
+    correct: 2
+    translation:
+      en: "What is not ready for the party yet?"
+      ru: "Что к празднику ещё не готово?"
+      uk: "Що до свята ще не готове?"
+    explain:
+      en: "„Die Kuchen werden gerade noch gebacken …“ werden with gerade noch is the process: the baking is going on. The hall is the opposite case — „Der Saal ist schon geputzt“, sein and schon, a finished state. And the drinks are an event in the past: „Die wurden schon gestern geliefert“. Three participles, and only the one behind werden in the present is still work in progress."
+      ru: "„Die Kuchen werden gerade noch gebacken …“ werden с gerade noch — это процесс: пироги ещё пекут. С залом всё наоборот — „Der Saal ist schon geputzt“: sein и schon, готовое состояние, зал «убран». А напитки — событие в прошлом: „Die wurden schon gestern geliefert“. Причастий три, но работа продолжается только там, где перед причастием стоит werden в настоящем времени."
+      uk: "„Die Kuchen werden gerade noch gebacken …“ werden із gerade noch — це процес: пироги ще печуть. Із залом усе навпаки — „Der Saal ist schon geputzt“: sein і schon, готовий стан, зал «прибраний». А напої — подія в минулому: „Die wurden schon gestern geliefert“. Дієприкметників три, але робота триває лише там, де перед дієприкметником стоїть werden у теперішньому часі."
+      de: "„Die Kuchen werden gerade noch gebacken …“ werden mit gerade noch ist der Vorgang: Das Backen läuft. Beim Saal ist es umgekehrt — „Der Saal ist schon geputzt“, sein und schon, ein fertiger Zustand. Und die Getränke sind ein Ereignis der Vergangenheit: „Die wurden schon gestern geliefert“. Drei Partizipien, und nur das hinter werden im Präsens ist noch in Arbeit."
+
+  - id: variant-b
+    outcomes: [vorgang-oder-zustand-verstehen]
+    type: audio-comprehension
+    focus: zustandspassiv
+    instruction:
+      en: "A short exchange. Listen for what is finished and what is still being done, then choose the answer."
+      ru: "Короткий разговор. Расслышите, что уже готово, а что ещё делают, и выберите ответ."
+      uk: "Коротка розмова. Розчуйте, що вже готове, а що ще роблять, і оберіть відповідь."
+      de: "Ein kurzes Gespräch. Hör heraus, was schon fertig ist und was noch gemacht wird, und wähle die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kollege", text: "Sind die Pakete für die Familien schon gepackt?" }
+        - { speaker: "Mitarbeiterin", text: "Die Pakete mit Lebensmitteln sind gepackt und stehen neben der Tür." }
+        - { speaker: "Kollege", text: "Und was ist mit den Winterjacken von gestern?" }
+        - { speaker: "Mitarbeiterin", text: "Die Jacken werden gerade noch gewaschen, deshalb fehlen sie in den Paketen." }
+        - { speaker: "Kollege", text: "Der Wagen für morgen wurde aber hoffentlich schon bestellt." }
+        - { speaker: "Mitarbeiterin", text: "Der Wagen ist für neun Uhr bestellt, darum müssen Sie sich nicht kümmern." }
+    recording: ls-probe-gesellschaft-engagement-hoeren-02
+    question: "Welche Arbeit ist noch nicht abgeschlossen?"
+    options:
+      - "Das Waschen der Winterjacken."
+      - "Das Packen der Pakete mit Lebensmitteln."
+      - "Die Bestellung des Wagens."
+      - "Keine: Alles ist erledigt."
+    correct: 0
+    translation:
+      en: "Which piece of work is not finished yet?"
+      ru: "Какая работа ещё не закончена?"
+      uk: "Яка робота ще не закінчена?"
+    explain:
+      en: "„Die Jacken werden gerade noch gewaschen …“ werden with gerade noch is the process: the washing is going on, and that is why the jackets are missing from the parcels. The parcels themselves are done — „sind gepackt“ — and so is the van: „Der Wagen ist für neun Uhr bestellt“. Both have sein, the form for a result that is there."
+      ru: "„Die Jacken werden gerade noch gewaschen …“ werden с gerade noch — это процесс: куртки ещё стирают, поэтому в посылках их нет. Сами посылки готовы — „sind gepackt“, «упакованы», — и машина тоже: „Der Wagen ist für neun Uhr bestellt“, «заказана». В обоих случаях стоит sein — форма для результата, который уже есть."
+      uk: "„Die Jacken werden gerade noch gewaschen …“ werden із gerade noch — це процес: куртки ще перуть, тому в пакунках їх немає. Самі пакунки готові — „sind gepackt“, «запаковані», — і машина теж: „Der Wagen ist für neun Uhr bestellt“, «замовлена». В обох випадках стоїть sein — форма для результату, який уже є."
+      de: "„Die Jacken werden gerade noch gewaschen …“ werden mit gerade noch ist der Vorgang: Das Waschen läuft, und deshalb fehlen die Jacken in den Paketen. Die Pakete selbst sind fertig — „sind gepackt“ —, und der Wagen auch: „Der Wagen ist für neun Uhr bestellt“. Beide haben sein, die Form für ein Ergebnis, das da ist."
+
+  - id: variant-c
+    outcomes: [vorgang-oder-zustand-verstehen]
+    type: audio-comprehension
+    focus: zustandspassiv
+    instruction:
+      en: "A short exchange. Listen for what is finished and what is still being done, then choose the answer."
+      ru: "Короткий разговор. Расслышите, что уже готово, а что ещё делают, и выберите ответ."
+      uk: "Коротка розмова. Розчуйте, що вже готове, а що ще роблять, і оберіть відповідь."
+      de: "Ein kurzes Gespräch. Hör heraus, was schon fertig ist und was noch gemacht wird, und wähle die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Nachbar", text: "Sind die Plakate für den Flohmarkt schon gedruckt?" }
+        - { speaker: "Mieterin", text: "Die Plakate sind gedruckt, ich habe sie heute Morgen abgeholt." }
+        - { speaker: "Nachbar", text: "Dann hängen sie bestimmt schon in allen Häusern." }
+        - { speaker: "Mieterin", text: "Sie werden gerade erst aufgehängt, mein Sohn geht von Haus zu Haus." }
+        - { speaker: "Nachbar", text: "Und wurden die Tische bei der Hausverwaltung bestellt?" }
+        - { speaker: "Mieterin", text: "Die Tische sind bestellt und werden am Freitag gebracht." }
+    recording: ls-probe-gesellschaft-engagement-hoeren-03
+    question: "Was geschieht im Moment mit den Plakaten?"
+    options:
+      - "Sie sind noch nicht gedruckt."
+      - "Sie hängen schon in allen Häusern."
+      - "Sie kommen erst am Freitag."
+      - "Jemand bringt sie gerade in die Häuser."
+    correct: 3
+    translation:
+      en: "What is happening to the posters at the moment?"
+      ru: "Что сейчас происходит с плакатами?"
+      uk: "Що зараз відбувається з плакатами?"
+    explain:
+      en: "„Sie werden gerade erst aufgehängt, mein Sohn geht von Haus zu Haus.“ werden with gerade erst is the process, and it corrects the neighbour, who assumed the result: „Dann hängen sie bestimmt schon in allen Häusern.“ The printing is over — „Die Plakate sind gedruckt“, a state. And Friday belongs to the tables, which „sind bestellt und werden am Freitag gebracht“."
+      ru: "„Sie werden gerade erst aufgehängt, mein Sohn geht von Haus zu Haus.“ werden с gerade erst — это процесс, и он поправляет соседа, который предположил готовый результат: „Dann hängen sie bestimmt schon in allen Häusern.“ Печать позади — „Die Plakate sind gedruckt“, состояние: плакаты «напечатаны». А пятница относится к столам, которые „sind bestellt und werden am Freitag gebracht“."
+      uk: "„Sie werden gerade erst aufgehängt, mein Sohn geht von Haus zu Haus.“ werden із gerade erst — це процес, і він виправляє сусіда, який припустив готовий результат: „Dann hängen sie bestimmt schon in allen Häusern.“ Друк позаду — „Die Plakate sind gedruckt“, стан: плакати «надруковані». А п'ятниця стосується столів, які „sind bestellt und werden am Freitag gebracht“."
+      de: "„Sie werden gerade erst aufgehängt, mein Sohn geht von Haus zu Haus.“ werden mit gerade erst ist der Vorgang, und er korrigiert den Nachbarn, der das Ergebnis vermutet hat: „Dann hängen sie bestimmt schon in allen Häusern.“ Das Drucken ist vorbei — „Die Plakate sind gedruckt“, ein Zustand. Und der Freitag gehört zu den Tischen: Sie „sind bestellt und werden am Freitag gebracht“."

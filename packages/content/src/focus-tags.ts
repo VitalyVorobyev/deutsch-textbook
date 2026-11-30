@@ -147,6 +147,10 @@ export const focusIntroducedBy: Record<string, string> = {
   'kausal-nominal': 'gesundheit-lebensstil',
   'je-desto-nomen': 'gesundheit-lebensstil',
   negationswort: 'gesundheit-lebensstil',
+  'passiv-von-durch': 'gesellschaft-engagement',
+  'passiv-subjektlos': 'gesellschaft-engagement',
+  zustandspassiv: 'gesellschaft-engagement',
+  'relativ-genitiv': 'gesellschaft-engagement',
 };
 
 /**
