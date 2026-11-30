@@ -1,0 +1,128 @@
+# Delayed probe family 1 of 4 — ONE competence: packing a cause into a noun group behind
+# wegen, cold: the preposition takes a noun, never a clause, and in a written sentence the
+# noun group stands in the genitive. Three parallel translate variants, each one sentence
+# with the cause in front. Served in authoring order across the 2/7/21 delays — one
+# retention curve over one decision.
+#
+# Translate rather than cloze: the learner has to choose the noun form against the clause
+# that the prompt's "because of" sits next to, and a gap would hand over the choice. The
+# pins are the article words of the group and the masculine or neuter noun's own -s, so a
+# clause after wegen, a dative and a missing -s are each a miss the tag owns. The error
+# puts a clause where a noun belongs and adds no single word in a fixed slot, so the tag
+# owes no focus_evidence.
+#
+# The instruction names wegen, the written register and the noun in all three variants. The
+# noun has to be handed over — «температура» is as much die Temperatur as das Fieber — and
+# the register has to be said, because wegen with the dative is ordinary spoken German and
+# the item grades the case. aufgrund is accepted throughout: the same form in a more
+# official voice. Where the Russian and Ukrainian prompts leave the determiner open, both
+# the article and the possessive are accepted and pinned.
+#
+# One form and one register across the three: wegen + genitive group, in a plain statement
+# about somebody's health. One plural, one neuter, one feminine. No dank, aus or vor.
+#
+# Content fresh against the practice union: the practised nouns are Schlafmangel, Lärm,
+# Müdigkeit, Arbeitszeiten, Wetter, Essen, Hilfe and Training. This family uses Schmerzen,
+# Fieber and Erkältung.
+#
+# arming: the seven practice items in which the learner chooses or builds the form a cause
+# takes, the task set's form item included.
+topic: gesundheit-lebensstil
+role: probe
+title:
+  en: "Delayed check — the cause as a noun"
+  ru: "Отложенная проверка — причина в виде существительного"
+  uk: "Відкладена перевірка — причина у вигляді іменника"
+  de: "Kontrolle mit Abstand — der Grund als Nomen"
+arming:
+  - b2/gesundheit-lebensstil::cloze-ein-grund-drei-formen
+  - b2/gesundheit-lebensstil::mc-deshalb-richtung
+  - b2/gesundheit-lebensstil::cloze-wegen-dank-aus-vor
+  - b2/gesundheit-lebensstil::uebersetzen-wegen-schlafmangel
+  - b2/gesundheit-lebensstil-produktion::uebersetzen-dank-training
+  - b2/gesundheit-lebensstil-produktion::cloze-aus-oder-vor
+  - b2/gesundheit-lebensstil-aufgabe::aufgabe-form-wegen-weil
+items:
+  - id: variant-a
+    outcomes: [ursachen-folgen-erklaeren]
+    type: translate
+    focus: kausal-nominal
+    instruction:
+      en: "A sentence for a written report: name the cause as a noun group with wegen, not as a weil-clause. Take die Schmerzen."
+      ru: "Фраза для письменного отчёта: назовите причину группой существительного с wegen, а не придаточным с weil. Возьмите die Schmerzen."
+      uk: "Речення для письмового звіту: назвіть причину іменниковою групою з wegen, а не підрядним із weil. Візьміть die Schmerzen."
+      de: "Ein Satz für einen schriftlichen Bericht: Nenn den Grund als Nomengruppe mit wegen, nicht als weil-Satz. Nimm die Schmerzen."
+    prompt_en: "Because of the pain he cannot work."
+    prompt_ru: "Из-за болей он не может работать."
+    prompt_uk: "Через болі він не може працювати."
+    answer: "Wegen der Schmerzen kann er nicht arbeiten."
+    accept:
+      - "Er kann wegen der Schmerzen nicht arbeiten."
+      - "Wegen seiner Schmerzen kann er nicht arbeiten."
+      - "Er kann wegen seiner Schmerzen nicht arbeiten."
+      - "Aufgrund der Schmerzen kann er nicht arbeiten."
+      - "Er kann aufgrund der Schmerzen nicht arbeiten."
+      - "Aufgrund seiner Schmerzen kann er nicht arbeiten."
+      - "Er kann aufgrund seiner Schmerzen nicht arbeiten."
+    key_tokens: ["der", "seiner"]
+    explain:
+      en: "wegen is a preposition: it takes a noun group and never a clause, and in writing the group stands in the genitive. In the plural that is der — wegen der Schmerzen — while the spoken dative would be den Schmerzen. A clause needs weil: Weil er Schmerzen hat, …"
+      ru: "wegen — предлог: он требует группы существительного и никогда не вводит предложение, а на письме эта группа стоит в генитиве. Во множественном числе это der — wegen der Schmerzen, — тогда как разговорный датив дал бы den Schmerzen. Придаточному нужен союз weil: Weil er Schmerzen hat, …"
+      uk: "wegen — прийменник: він вимагає іменникової групи й ніколи не вводить речення, а на письмі ця група стоїть у генітиві. У множині це der — wegen der Schmerzen, — тоді як розмовний датив дав би den Schmerzen. Підрядному потрібен сполучник weil: Weil er Schmerzen hat, …"
+      de: "wegen ist eine Präposition: Sie verlangt eine Nomengruppe und nie einen Satz, und geschrieben steht die Gruppe im Genitiv. Im Plural heißt das der — wegen der Schmerzen —, der gesprochene Dativ wäre den Schmerzen. Ein Nebensatz braucht weil: Weil er Schmerzen hat, …"
+
+  - id: variant-b
+    outcomes: [ursachen-folgen-erklaeren]
+    type: translate
+    focus: kausal-nominal
+    instruction:
+      en: "A sentence for a written report: name the cause as a noun group with wegen, not as a weil-clause. Take das Fieber."
+      ru: "Фраза для письменного отчёта: назовите причину группой существительного с wegen, а не придаточным с weil. Возьмите das Fieber."
+      uk: "Речення для письмового звіту: назвіть причину іменниковою групою з wegen, а не підрядним із weil. Візьміть das Fieber."
+      de: "Ein Satz für einen schriftlichen Bericht: Nenn den Grund als Nomengruppe mit wegen, nicht als weil-Satz. Nimm das Fieber."
+    prompt_en: "Because of the fever the child is staying at home."
+    prompt_ru: "Из-за температуры ребёнок остаётся дома."
+    prompt_uk: "Через температуру дитина лишається вдома."
+    answer: "Wegen des Fiebers bleibt das Kind zu Hause."
+    accept:
+      - "Das Kind bleibt wegen des Fiebers zu Hause."
+      - "Aufgrund des Fiebers bleibt das Kind zu Hause."
+      - "Das Kind bleibt aufgrund des Fiebers zu Hause."
+      - "Wegen des Fiebers bleibt das Kind zuhause."
+      - "Das Kind bleibt wegen des Fiebers zuhause."
+      - "Aufgrund des Fiebers bleibt das Kind zuhause."
+      - "Das Kind bleibt aufgrund des Fiebers zuhause."
+    key_tokens: ["des", "Fiebers"]
+    explain:
+      en: "wegen takes a noun group and never a clause, and in writing the group stands in the genitive: des Fiebers, with -s on the neuter noun itself. wegen dem Fieber is what you hear in conversation. A clause needs weil: Weil das Kind Fieber hat, …"
+      ru: "wegen требует группы существительного и никогда не вводит предложение, а на письме эта группа стоит в генитиве: des Fiebers, с -s у самого слова среднего рода. wegen dem Fieber — то, что можно услышать в разговоре. Придаточному нужен союз weil: Weil das Kind Fieber hat, …"
+      uk: "wegen вимагає іменникової групи й ніколи не вводить речення, а на письмі ця група стоїть у генітиві: des Fiebers, з -s у самого слова середнього роду. wegen dem Fieber — те, що можна почути в розмові. Підрядному потрібен сполучник weil: Weil das Kind Fieber hat, …"
+      de: "wegen verlangt eine Nomengruppe und nie einen Satz, und geschrieben steht die Gruppe im Genitiv: des Fiebers, mit -s am neutralen Nomen selbst. wegen dem Fieber hört man im Gespräch. Ein Nebensatz braucht weil: Weil das Kind Fieber hat, …"
+
+  - id: variant-c
+    outcomes: [ursachen-folgen-erklaeren]
+    type: translate
+    focus: kausal-nominal
+    instruction:
+      en: "A sentence for a written report: name the cause as a noun group with wegen, not as a weil-clause. Take die Erkältung."
+      ru: "Фраза для письменного отчёта: назовите причину группой существительного с wegen, а не придаточным с weil. Возьмите die Erkältung."
+      uk: "Речення для письмового звіту: назвіть причину іменниковою групою з wegen, а не підрядним із weil. Візьміть die Erkältung."
+      de: "Ein Satz für einen schriftlichen Bericht: Nenn den Grund als Nomengruppe mit wegen, nicht als weil-Satz. Nimm die Erkältung."
+    prompt_en: "Because of her cold she is not going swimming."
+    prompt_ru: "Из-за простуды она не идёт плавать."
+    prompt_uk: "Через застуду вона не йде плавати."
+    answer: "Wegen ihrer Erkältung geht sie nicht schwimmen."
+    accept:
+      - "Sie geht wegen ihrer Erkältung nicht schwimmen."
+      - "Wegen der Erkältung geht sie nicht schwimmen."
+      - "Sie geht wegen der Erkältung nicht schwimmen."
+      - "Aufgrund ihrer Erkältung geht sie nicht schwimmen."
+      - "Sie geht aufgrund ihrer Erkältung nicht schwimmen."
+      - "Aufgrund der Erkältung geht sie nicht schwimmen."
+      - "Sie geht aufgrund der Erkältung nicht schwimmen."
+    key_tokens: ["ihrer", "der"]
+    explain:
+      en: "wegen takes a noun group and never a clause: wegen ihrer Erkältung. The feminine genitive ends in -er on the article word — ihrer, der — and the noun itself adds nothing. A clause needs weil: Weil sie erkältet ist, …"
+      ru: "wegen требует группы существительного и никогда не вводит предложение: wegen ihrer Erkältung. В генитиве женского рода артиклевое слово оканчивается на -er — ihrer, der, — а само существительное не меняется. Придаточному нужен союз weil: Weil sie erkältet ist, …"
+      uk: "wegen вимагає іменникової групи й ніколи не вводить речення: wegen ihrer Erkältung. У генітиві жіночого роду артиклеве слово закінчується на -er — ihrer, der, — а сам іменник не змінюється. Підрядному потрібен сполучник weil: Weil sie erkältet ist, …"
+      de: "wegen verlangt eine Nomengruppe und nie einen Satz: wegen ihrer Erkältung. Im Genitiv feminin endet das Artikelwort auf -er — ihrer, der —, und das Nomen selbst bekommt nichts. Ein Nebensatz braucht weil: Weil sie erkältet ist, …"

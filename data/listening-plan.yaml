@@ -880,6 +880,25 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "ruhiges Treppenhaus am Nachmittag"
+  # Written in the task shape like the two units before it: the one recording is the scene its
+  # task set (gesundheit-lebensstil-aufgabe) is built on. The window is the script's 248 words
+  # at the pace of the B2.1 scene (2.2 words a second) with room on both sides.
+  - unit: gesundheit-lebensstil
+    level: B2
+    artifacts:
+      - id: ls-gesundheit-lebensstil-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Auf der Bank im Hof nach einer Frühschicht: Lena hat kaum geschlafen, Timo gibt dem späten Kaffee die Schuld und sie ihrem unregelmäßigen Rhythmus — den Schlafkurs ihrer Krankenkasse bezweifelt sie, er findet ihn keineswegs teuer, und am Ende meldet sie sich an"
+        outcomes: [verneinung-verstehen]
+        required_vocabulary: [Frühschicht, Wecker, Rhythmus, Schlafmangel, Krankenkasse, Schlafkurs, bezweifeln, kaum, keineswegs, weder]
+        grammar_target: "Verneinung in Stufen (kaum, keineswegs, weder … noch, nicht … sondern); ein Grund in drei Formen (weil, da, deshalb, wegen + Genitiv); je … desto und je … umso; taktvoller Rat (An deiner Stelle würde ich …)"
+        duration_seconds: { min: 90, max: 125 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, du, zwei Freunde auf einer Bank im Hof"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "ruhiger Innenhof am späten Nachmittag"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2181,3 +2200,42 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "ruhige Straße am Abend"
+  - collection: probe-gesundheit-lebensstil-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-gesundheit-lebensstil-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Im Pausenraum: Eine Kollegin erzählt von ihrer ersten Woche in der Nachtschicht, in der sie tagsüber kaum geschlafen hat"
+        outcomes: [verneinung-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, du, unter Kollegen"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiger Pausenraum"
+      - id: ls-probe-gesundheit-lebensstil-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Im Treppenhaus: Ein Nachbar vermutet, dass das Schwimmbad teuer geworden ist, und die Nachbarin widerspricht — es sei keineswegs teuer"
+        outcomes: [verneinung-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Treppenhaus"
+      - id: ls-probe-gesundheit-lebensstil-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Im Restaurant am Abend: Der Kellner bietet Kaffee an, und die Frau trinkt abends weder Kaffee noch schwarzen Tee"
+        outcomes: [verneinung-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "höflich, Sie, Kellner und Gast"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Restaurant am Abend"

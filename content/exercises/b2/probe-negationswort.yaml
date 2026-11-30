@@ -1,0 +1,129 @@
+# Delayed probe family 3 of 4 — ONE competence: letting a negation word negate alone, cold.
+# nie and kaum in front of a bare noun, where the reflex is kein: nie frisches Obst, kaum
+# Energie, kaum Vorteile. Three parallel translate variants, each one judgement on an offer
+# or a habit. Served in authoring order across the 2/7/21 delays — one retention curve over
+# one decision.
+#
+# The unit teaches two negation points, and this family takes this one. The position of
+# nicht is A1's tag (nicht-position) with a probe family of its own there, and a second
+# form here would make three variants measure two things.
+#
+# The signature error ADDS a word (nie kein, kaum keine), and a pin sees only what is
+# missing or moved. Each variant therefore declares focus_evidence: `failed` is a second
+# negative on either side of the negation word, `retained` is the negation word present. A
+# rendering without the negation word is wrong and unattributed — fast keine Energie is
+# correct German that the instruction merely did not ask for. The tag has no single site
+# for the added word, so it is not in `insertionErrors` and these predicates are checked by
+# hand, as the registry says of indefinitpronomen.
+#
+# The instruction names the negation word in every variant: «почти нет» is as much fast
+# kein as kaum. nie and niemals are both accepted.
+#
+# One form and one register across the three: negation word + bare noun as the object, in
+# a plain statement. No weder … noch and no keineswegs — those negate adjectives and whole
+# statements, where no kein is tempting.
+#
+# Content fresh against the practice union: the practised sentences are nie Lust auf Sport,
+# kaum Zeit, weder teuer noch kompliziert and the course that is weder kostenlos noch in
+# der Nähe. The match item's canteen has weder Obst noch Salat; variant a's canteen has nie
+# frisches Obst, another word and another form.
+#
+# arming: the five written practice items on a negation word. The two listening items of
+# the task set arm the listening family instead.
+topic: gesundheit-lebensstil
+role: probe
+title:
+  en: "Delayed check — one negative is enough"
+  ru: "Отложенная проверка — одного отрицания достаточно"
+  uk: "Відкладена перевірка — одного заперечення досить"
+  de: "Kontrolle mit Abstand — eine Verneinung genügt"
+arming:
+  - b2/gesundheit-lebensstil::match-verneinung-stufen
+  - b2/gesundheit-lebensstil::cloze-negationswort-wahl
+  - b2/gesundheit-lebensstil::uebersetzen-nie-lust
+  - b2/gesundheit-lebensstil-produktion::uebersetzen-kaum-zeit
+  - b2/gesundheit-lebensstil-produktion::uebersetzen-weder-teuer
+items:
+  - id: variant-a
+    outcomes: [gesundheitsangebot-bewerten]
+    type: translate
+    focus: negationswort
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:nie|niemals)(?!\\p{L}).*(?<!\\p{L})(?:kein\\p{L}*|nicht)(?!\\p{L})"
+        - "(?<!\\p{L})(?:kein\\p{L}*|nicht)(?!\\p{L}).*(?<!\\p{L})(?:nie|niemals)(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})(?:nie|niemals)(?!\\p{L})"
+    instruction:
+      en: "A complaint about the canteen. Use es gibt and nie. Fresh fruit is frisches Obst."
+      ru: "Жалоба на столовую. Используйте es gibt и nie. «Свежие фрукты» — frisches Obst."
+      uk: "Скарга на їдальню. Використайте es gibt і nie. «Свіжі фрукти» — frisches Obst."
+      de: "Eine Klage über die Kantine. Nimm es gibt, nie und frisches Obst."
+    prompt_en: "In the canteen there is never any fresh fruit."
+    prompt_ru: "В столовой никогда нет свежих фруктов."
+    prompt_uk: "У їдальні ніколи немає свіжих фруктів."
+    answer: "In der Kantine gibt es nie frisches Obst."
+    accept:
+      - "Es gibt in der Kantine nie frisches Obst."
+      - "In der Kantine gibt es niemals frisches Obst."
+      - "Es gibt in der Kantine niemals frisches Obst."
+    key_tokens: ["nie", "niemals"]
+    explain:
+      en: "nie negates by itself, so the noun group stays as it would be in a positive sentence: nie frisches Obst. A kein beside it — nie kein frisches Obst — would be a second negative, and standard German allows one per statement."
+      ru: "nie отрицает само, поэтому группа существительного остаётся такой же, как в утвердительном предложении: nie frisches Obst. В русском отрицаний два — «никогда нет», — но в немецком kein рядом с nie лишнее: nie kein frisches Obst было бы вторым отрицанием, а литературный немецкий допускает одно на высказывание."
+      uk: "nie заперечує саме, тому іменникова група лишається такою самою, як у стверджувальному реченні: nie frisches Obst. В українській заперечень два — «ніколи немає», — але в німецькій kein поряд із nie зайве: nie kein frisches Obst було б другим запереченням, а літературна німецька допускає одне на висловлювання."
+      de: "nie verneint allein, also bleibt die Nomengruppe, wie sie im positiven Satz wäre: nie frisches Obst. Ein kein daneben — nie kein frisches Obst — wäre eine zweite Verneinung, und das Standarddeutsche erlaubt eine pro Aussage."
+
+  - id: variant-b
+    outcomes: [gesundheitsangebot-bewerten]
+    type: translate
+    focus: negationswort
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})kaum(?!\\p{L}).*(?<!\\p{L})(?:kein\\p{L}*|nicht)(?!\\p{L})"
+        - "(?<!\\p{L})(?:kein\\p{L}*|nicht)(?!\\p{L}).*(?<!\\p{L})kaum(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})kaum(?!\\p{L})"
+    instruction:
+      en: "An objection to an evening course. Use kaum and die Energie."
+      ru: "Возражение против вечернего курса. Используйте kaum и die Energie."
+      uk: "Заперечення проти вечірнього курсу. Використайте kaum і die Energie."
+      de: "Ein Einwand gegen einen Abendkurs. Nimm kaum und die Energie."
+    prompt_en: "After work I have hardly any energy."
+    prompt_ru: "После работы у меня почти нет энергии."
+    prompt_uk: "Після роботи в мене майже немає енергії."
+    answer: "Nach der Arbeit habe ich kaum Energie."
+    accept:
+      - "Ich habe nach der Arbeit kaum Energie."
+    key_tokens: ["kaum"]
+    explain:
+      en: "kaum is almost none, and it restricts by itself: kaum Energie. A kein beside it — kaum keine Energie — would be a second negative, and standard German allows one per statement."
+      ru: "kaum значит «почти нет» и ограничивает само: kaum Energie. Русское «почти нет» содержит отрицание, но в немецком kein рядом с kaum лишнее: kaum keine Energie было бы вторым отрицанием, а литературный немецкий допускает одно на высказывание."
+      uk: "kaum означає «майже немає» й обмежує саме: kaum Energie. Українське «майже немає» містить заперечення, але в німецькій kein поряд із kaum зайве: kaum keine Energie було б другим запереченням, а літературна німецька допускає одне на висловлювання."
+      de: "kaum heißt fast keine und schränkt allein ein: kaum Energie. Ein kein daneben — kaum keine Energie — wäre eine zweite Verneinung, und das Standarddeutsche erlaubt eine pro Aussage."
+
+  - id: variant-c
+    outcomes: [gesundheitsangebot-bewerten]
+    type: translate
+    focus: negationswort
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})kaum(?!\\p{L}).*(?<!\\p{L})(?:kein\\p{L}*|nicht)(?!\\p{L})"
+        - "(?<!\\p{L})(?:kein\\p{L}*|nicht)(?!\\p{L}).*(?<!\\p{L})kaum(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})kaum(?!\\p{L})"
+    instruction:
+      en: "A judgement on a company programme. Use kaum and Vorteile bringen."
+      ru: "Оценка программы фирмы. Используйте kaum и Vorteile bringen."
+      uk: "Оцінка програми фірми. Використайте kaum і Vorteile bringen."
+      de: "Ein Urteil über ein Programm der Firma. Nimm kaum und Vorteile bringen."
+    prompt_en: "The programme brings hardly any advantages."
+    prompt_ru: "Программа почти не даёт преимуществ."
+    prompt_uk: "Програма майже не дає переваг."
+    answer: "Das Programm bringt kaum Vorteile."
+    key_tokens: ["kaum"]
+    explain:
+      en: "kaum is almost none, and it restricts by itself: kaum Vorteile. A kein beside it — kaum keine Vorteile — would be a second negative, and standard German allows one per statement."
+      ru: "kaum значит «почти нет» и ограничивает само: kaum Vorteile. Русское «почти не» содержит отрицание, но в немецком kein рядом с kaum лишнее: kaum keine Vorteile было бы вторым отрицанием, а литературный немецкий допускает одно на высказывание."
+      uk: "kaum означає «майже немає» й обмежує саме: kaum Vorteile. Українське «майже не» містить заперечення, але в німецькій kein поряд із kaum зайве: kaum keine Vorteile було б другим запереченням, а літературна німецька допускає одне на висловлювання."
+      de: "kaum heißt fast keine und schränkt allein ein: kaum Vorteile. Ein kein daneben — kaum keine Vorteile — wäre eine zweite Verneinung, und das Standarddeutsche erlaubt eine pro Aussage."

@@ -1,0 +1,142 @@
+# Delayed probe family 4 of 4, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, how strongly something is denied or restricted in a short
+# everyday exchange. Three parallel audio-comprehension variants, each on its own recording,
+# served in authoring order across the 2/7/21 delays — one retention curve over one skill.
+#
+# Each variant is a different small matter of health and habit (a first week of night
+# shifts, swimming before work, a drink after dinner), spoken by two walk-on voices, never
+# the cast. Each dialogue holds exactly one of the unit's negation words — kaum, keineswegs,
+# weder … noch — and one plain nicht beside it as the competing degree, so the question has
+# one target and a learner who hears only "something negative" has two candidates. The
+# question never quotes the line: it asks for the fact, and the options are the degrees —
+# all of it, a little of it, one half of it — together with what the other speaker assumed
+# or what the plain nicht is said about.
+#
+# Tagged negationswort: unlike a gist question, a wrong pick here is exactly the confusion
+# the tag names — kaum taken for gar nicht, keineswegs taken for a mild nicht, weder … noch
+# taken for one member only.
+#
+# Content fresh against the task set and the practice union: no Lena, no sleep course, no
+# coffee after twelve, and none of the three lines is said anywhere else in the topic.
+#
+# arming: the two detail items of the task set in which the learner says how much a
+# negation word leaves. The gist item and the nicht … sondern item are left out: following
+# a conversation and hearing which cause was replaced are not reading a degree.
+topic: gesundheit-lebensstil
+role: probe
+title:
+  en: "Delayed check — how much is denied"
+  ru: "Отложенная проверка — насколько сильно отрицание"
+  uk: "Відкладена перевірка — наскільки сильне заперечення"
+  de: "Kontrolle mit Abstand — wie stark verneint wird"
+arming:
+  - b2/gesundheit-lebensstil-aufgabe::aufgabe-wie-viel-geschlafen
+  - b2/gesundheit-lebensstil-aufgabe::aufgabe-weder-lust-noch-zeit
+items:
+  - id: variant-a
+    outcomes: [verneinung-verstehen]
+    type: audio-comprehension
+    focus: negationswort
+    instruction:
+      en: "A short exchange. Listen for how much is denied — all of it, most of it, or only a part — then choose the answer."
+      ru: "Короткий разговор. Расслышите, насколько сильно отрицание — полностью, почти полностью или только отчасти, — и выберите ответ."
+      uk: "Коротка розмова. Розчуйте, наскільки сильне заперечення — повністю, майже повністю чи лише частково, — і оберіть відповідь."
+      de: "Ein kurzes Gespräch. Hör heraus, wie stark verneint wird — ganz, fast ganz oder nur zum Teil —, und wähle die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kollege", text: "Wie war deine erste Woche in der Nachtschicht?" }
+        - { speaker: "Frau", text: "Die Arbeit war in Ordnung, aber tagsüber habe ich kaum geschlafen." }
+        - { speaker: "Kollege", text: "Lag das am Lärm in deiner Straße?" }
+        - { speaker: "Frau", text: "Laut war es nicht, aber in meinem Schlafzimmer ist es zu hell." }
+        - { speaker: "Kollege", text: "Dann kauf dir dunkle Vorhänge, das hat bei mir geholfen." }
+        - { speaker: "Frau", text: "Die Vorhänge habe ich gestern bestellt, und nächste Woche schlafe ich hoffentlich besser." }
+    recording: ls-probe-gesundheit-lebensstil-hoeren-01
+    question: "Wie hat die Frau in ihrer ersten Woche tagsüber geschlafen?"
+    options:
+      - "Gar nicht, weil es in ihrer Straße zu laut war."
+      - "Gut, seit sie dunkle Vorhänge hat."
+      - "Sehr wenig, fast gar nicht."
+      - "Normal; anstrengend war nur die Arbeit."
+    correct: 2
+    translation:
+      en: "How did the woman sleep during the day in her first week?"
+      ru: "Как женщина спала днём в свою первую неделю?"
+      uk: "Як жінка спала вдень у свій перший тиждень?"
+    explain:
+      en: "„… tagsüber habe ich kaum geschlafen.“ kaum is almost not: a little is left, so gar nicht goes too far — and the noise is ruled out as well: „Laut war es nicht.“ That plain nicht is about the street, not about her sleep. The curtains were only ordered yesterday, and the work was the part that was fine: „Die Arbeit war in Ordnung.“"
+      ru: "„… tagsüber habe ich kaum geschlafen.“ kaum значит «почти не»: немного сна всё же было, поэтому gar nicht — уже слишком. Шум тоже исключён: „Laut war es nicht.“ Это простое nicht относится к улице, а не ко сну. Шторы она заказала только вчера, а работа как раз была в порядке: „Die Arbeit war in Ordnung.“"
+      uk: "„… tagsüber habe ich kaum geschlafen.“ kaum означає «майже не»: трохи сну все ж було, тому gar nicht — уже занадто. Шум теж виключено: „Laut war es nicht.“ Це просте nicht стосується вулиці, а не сну. Штори вона замовила лише вчора, а робота якраз була в порядку: „Die Arbeit war in Ordnung.“"
+      de: "„… tagsüber habe ich kaum geschlafen.“ kaum heißt fast nicht: Ein bisschen bleibt, also geht gar nicht zu weit — und der Lärm scheidet auch aus: „Laut war es nicht.“ Dieses einfache nicht betrifft die Straße, nicht ihren Schlaf. Die Vorhänge hat sie erst gestern bestellt, und in Ordnung war gerade die Arbeit: „Die Arbeit war in Ordnung.“"
+
+  - id: variant-b
+    outcomes: [verneinung-verstehen]
+    type: audio-comprehension
+    focus: negationswort
+    instruction:
+      en: "A short exchange. Listen for how much is denied — all of it, most of it, or only a part — then choose the answer."
+      ru: "Короткий разговор. Расслышите, насколько сильно отрицание — полностью, почти полностью или только отчасти, — и выберите ответ."
+      uk: "Коротка розмова. Розчуйте, наскільки сильне заперечення — повністю, майже повністю чи лише частково, — і оберіть відповідь."
+      de: "Ein kurzes Gespräch. Hör heraus, wie stark verneint wird — ganz, fast ganz oder nur zum Teil —, und wähle die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Nachbar", text: "Ich habe gehört, dass Sie jetzt morgens schwimmen gehen." }
+        - { speaker: "Frau", text: "Das stimmt, ich gehe seit einem Monat dreimal in der Woche vor der Arbeit." }
+        - { speaker: "Nachbar", text: "Das Schwimmbad ist doch bestimmt teuer geworden." }
+        - { speaker: "Frau", text: "Das ist keineswegs teuer, die Monatskarte kostet zwanzig Euro." }
+        - { speaker: "Nachbar", text: "Ist das Wasser so früh am Morgen nicht sehr kalt?" }
+        - { speaker: "Frau", text: "Besonders warm ist es nicht, aber nach zwei Bahnen merkt man das nicht mehr." }
+    recording: ls-probe-gesundheit-lebensstil-hoeren-02
+    question: "Wie findet die Frau den Preis des Schwimmbads?"
+    options:
+      - "Überhaupt nicht teuer."
+      - "Ein bisschen teuer, aber noch in Ordnung."
+      - "Teuer, seit die Preise gestiegen sind."
+      - "Nicht besonders billig, aber das merkt sie nicht mehr."
+    correct: 0
+    translation:
+      en: "What does the woman think of the price of the swimming pool?"
+      ru: "Что женщина думает о цене бассейна?"
+      uk: "Що жінка думає про ціну басейну?"
+    explain:
+      en: "„Das ist keineswegs teuer.“ keineswegs is stronger than nicht: it rejects what the neighbour has just assumed — „bestimmt teuer geworden“ — completely, and the twenty euros are her proof. The mild denial in the scene is about something else: „Besonders warm ist es nicht“ is said of the water, and what she no longer notices is the cold."
+      ru: "„Das ist keineswegs teuer.“ keineswegs сильнее, чем nicht: оно полностью отвергает то, что сосед только что предположил, — „bestimmt teuer geworden“, — а двадцать евро служат доказательством. Мягкое отрицание в сцене относится к другому: „Besonders warm ist es nicht“ сказано о воде, и перестаёт она замечать именно холод."
+      uk: "„Das ist keineswegs teuer.“ keineswegs сильніше за nicht: воно цілком відкидає те, що сусід щойно припустив, — „bestimmt teuer geworden“, — а двадцять євро правлять за доказ. М'яке заперечення в сцені стосується іншого: „Besonders warm ist es nicht“ сказано про воду, і перестає вона помічати саме холод."
+      de: "„Das ist keineswegs teuer.“ keineswegs ist stärker als nicht: Es weist ganz zurück, was der Nachbar gerade angenommen hat — „bestimmt teuer geworden“ —, und die zwanzig Euro sind der Beweis. Die schwache Verneinung der Szene betrifft etwas anderes: „Besonders warm ist es nicht“ sagt sie über das Wasser, und was sie nicht mehr merkt, ist die Kälte."
+
+  - id: variant-c
+    outcomes: [verneinung-verstehen]
+    type: audio-comprehension
+    focus: negationswort
+    instruction:
+      en: "A short exchange. Listen for how much is denied — all of it, most of it, or only a part — then choose the answer."
+      ru: "Короткий разговор. Расслышите, насколько сильно отрицание — полностью, почти полностью или только отчасти, — и выберите ответ."
+      uk: "Коротка розмова. Розчуйте, наскільки сильне заперечення — повністю, майже повністю чи лише частково, — і оберіть відповідь."
+      de: "Ein kurzes Gespräch. Hör heraus, wie stark verneint wird — ganz, fast ganz oder nur zum Teil —, und wähle die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kellner", text: "Möchten Sie nach dem Essen noch einen Kaffee?" }
+        - { speaker: "Frau", text: "Abends trinke ich weder Kaffee noch schwarzen Tee, sonst liege ich lange wach." }
+        - { speaker: "Kellner", text: "Wir haben auch Kräutertee und heiße Schokolade." }
+        - { speaker: "Frau", text: "Die Schokolade ist mir zu süß, aber einen Kräutertee nehme ich gern." }
+        - { speaker: "Kellner", text: "Möchten Sie den Tee mit Honig?" }
+        - { speaker: "Frau", text: "Honig brauche ich nicht, ich versuche gerade, weniger Zucker zu essen." }
+    recording: ls-probe-gesundheit-lebensstil-hoeren-03
+    question: "Was trinkt die Frau abends nicht?"
+    options:
+      - "Nur Kaffee; schwarzen Tee trinkt sie gern."
+      - "Gar keinen Tee, auch keinen Kräutertee."
+      - "Kaffee und schwarzen Tee — beides nicht."
+      - "Kaffee schon, aber keinen schwarzen Tee."
+    correct: 2
+    translation:
+      en: "What does the woman not drink in the evening?"
+      ru: "Чего женщина не пьёт по вечерам?"
+      uk: "Чого жінка не п'є вечорами?"
+    explain:
+      en: "„Abends trinke ich weder Kaffee noch schwarzen Tee.“ weder … noch removes both members, not one of them. Tea as such is not ruled out: „einen Kräutertee nehme ich gern“. The plain nicht of the scene belongs to the honey — „Honig brauche ich nicht“ — and has nothing to do with what she drinks."
+      ru: "„Abends trinke ich weder Kaffee noch schwarzen Tee.“ weder … noch убирает оба члена, а не один из них. Чай как таковой не исключён: „einen Kräutertee nehme ich gern“. Простое nicht в этой сцене относится к мёду — „Honig brauche ich nicht“ — и с напитками никак не связано."
+      uk: "„Abends trinke ich weder Kaffee noch schwarzen Tee.“ weder … noch прибирає обидва члени, а не один із них. Чай як такий не виключено: „einen Kräutertee nehme ich gern“. Просте nicht у цій сцені стосується меду — „Honig brauche ich nicht“ — і з напоями ніяк не пов'язане."
+      de: "„Abends trinke ich weder Kaffee noch schwarzen Tee.“ weder … noch verneint beide Teile, nicht nur einen. Tee an sich ist nicht ausgeschlossen: „einen Kräutertee nehme ich gern“. Das einfache nicht der Szene gehört zum Honig — „Honig brauche ich nicht“ — und hat mit ihren Getränken nichts zu tun."
