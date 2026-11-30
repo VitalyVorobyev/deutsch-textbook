@@ -1,0 +1,1789 @@
+{
+  "claims": {
+    "consent_sha256": [],
+    "model_license_is_training_data_provenance": false,
+    "reference_audio_used": true,
+    "voice_cloning_used": false
+  },
+  "cleared_by": "automatic-qa",
+  "contextual_sources": [],
+  "created_at": "2026-11-30T12:23:57.792787+00:00",
+  "dependency_lock_sha256": "dd773583725f2485a0ebe172f6ec3bf3d1879619c55f0f4e8dc58cb56948d316",
+  "dry_audio_sha256": "7dd1c8c17075de92982dd0c4a2d42ee02ad3e03091b3c0c8a59be2745c6ebc85",
+  "generation_brief": {
+    "status": "not-retained"
+  },
+  "id": "ls-probe-gesellschaft-engagement-hoeren-03",
+  "kind": "dialogue",
+  "level": "B2",
+  "master_audio_sha256": "395c5bb29785ebe300b246849fc67bb119c444eaafcc49984cd63c8cd87df93b",
+  "model_lock_sha256": "6036a81fc798178d1cd183975d55ea469cf6b5f6db7fcbd5d768444230e2ba70",
+  "models": {
+    "qwen_tts_designed": {
+      "adapter_code": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "capability": "voice-clone",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "purpose": "the roster's speech: every character clones its designed synthetic reference, stored in app data by digest; it refuses a reference that is not there",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "training_data_provenance": "vendor-documented; not independently verified. Like the 0.6B Base, the licence says nothing about whose voices it was trained on."
+    },
+    "stable_audio_sfx": {
+      "adapter_code": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+      "files": [
+        "MLX/dit_sm-sfx_f16.npz",
+        "MLX/same_s_decoder_f32.npz",
+        "MLX/same_s_encoder_f32.npz",
+        "MLX/t5gemma_f16.npz",
+        "LICENSE.md",
+        "LICENSE_GEMMA.md",
+        "NOTICE",
+        "README.md"
+      ],
+      "id": "stabilityai/stable-audio-3-optimized",
+      "license": "Stability AI Community License",
+      "license_condition": "Free for research, non-commercial and limited commercial use; the licence terminates for a licensee generating more than USD $1,000,000 in annual revenue, who must then obtain an enterprise licence from Stability AI. Commercial users must register at https://stability.ai/community-license. The bundled T5Gemma text encoder is redistributed under the Gemma Terms of Use (LICENSE_GEMMA.md).",
+      "original_id": "stabilityai/stable-audio-3-small-sfx",
+      "original_revision": "ae12755283df9d62ca39a9b050a39a0b607b8c20",
+      "purpose": "context sound and ambience for scene renders; never speech",
+      "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+      "training_data_provenance": "vendor-documented, not independently verified: Stability's model card states 1,278,902 recordings — 806,284 licensed from AudioSparx and 472,618 from Freesound under CC0, CC-BY or CC-Sampling+, with music screened by a content-detection service and identified copyrighted material removed. That is Stability's claim about their corpus; nothing in this repository checks it."
+    }
+  },
+  "published_audio_bitrate": "128k",
+  "published_audio_sha256": "936f710293e5fa4415596d36e0de175b390ee2dfbbdbe19acf8b40c122693a90",
+  "qa": {
+    "passed": true,
+    "scene_sha256": "bcaf6466bb49f43179f010e9289247452202fb59ccfc3f813a364717d88c64e6",
+    "soundscape": {
+      "bed_count": 1,
+      "beds": [
+        {
+          "entry_id": "ambience-1",
+          "expected_db": -43.1,
+          "measured_rms_dbfs": -34.2,
+          "missing": false
+        }
+      ],
+      "configured_coverage_ratio": 1.0,
+      "configured_gain_max_db": -25.0,
+      "configured_gain_min_db": -25.0,
+      "continuous_ambience": true,
+      "event_count": 0,
+      "measured_ambience_rms_dbfs": -33.97090445732741,
+      "version": 2,
+      "warnings": []
+    },
+    "speaker_qa": {
+      "characters": [
+        {
+          "line_count": 3,
+          "measured_lines": 3,
+          "minimum_similarity": 0.9406623767169879,
+          "pitch_max_hz": 119.40298507462687,
+          "pitch_min_hz": 103.8961038961039,
+          "pitch_spread_hz": 15.506881178522974,
+          "speaker": "Nachbar"
+        },
+        {
+          "line_count": 3,
+          "measured_lines": 3,
+          "minimum_similarity": 0.952021859530788,
+          "pitch_max_hz": 216.21621621621622,
+          "pitch_min_hz": 179.77528089887642,
+          "pitch_spread_hz": 36.44093531733981,
+          "speaker": "Mieterin"
+        }
+      ],
+      "different_characters": [
+        {
+          "similarity": 0.3597777656717313,
+          "speakers": [
+            "Nachbar",
+            "Mieterin"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "line_id": "line-1",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9620189598839444,
+          "speaker": "Nachbar"
+        },
+        {
+          "line_id": "line-2",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9821808828442858,
+          "speaker": "Mieterin"
+        },
+        {
+          "line_id": "line-3",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9406623767169879,
+          "speaker": "Nachbar"
+        },
+        {
+          "line_id": "line-4",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9593039566784867,
+          "speaker": "Mieterin"
+        },
+        {
+          "line_id": "line-5",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.990954905745578,
+          "speaker": "Nachbar"
+        },
+        {
+          "line_id": "line-6",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.952021859530788,
+          "speaker": "Mieterin"
+        }
+      ],
+      "model_id": "microsoft/wavlm-base-plus-sv",
+      "model_revision": "1ca8d40afff4d98a4356cf2b1a2000f9ba645649",
+      "threshold": null,
+      "threshold_status": "uncalibrated-warning-only",
+      "warnings": []
+    },
+    "timing": [
+      {
+        "end_ms": 3443,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 8433,
+        "start_ms": 3893,
+        "utterance_id": "line-2"
+      },
+      {
+        "end_ms": 11284,
+        "start_ms": 8883,
+        "utterance_id": "line-3"
+      },
+      {
+        "end_ms": 16000,
+        "start_ms": 11734,
+        "utterance_id": "line-4"
+      },
+      {
+        "end_ms": 20107,
+        "start_ms": 16450,
+        "utterance_id": "line-5"
+      },
+      {
+        "end_ms": 24344,
+        "start_ms": 20557,
+        "utterance_id": "line-6"
+      }
+    ],
+    "transcripts": {
+      "created_at": "2026-11-30T12:23:38.510312+00:00",
+      "failures": [],
+      "full_transcript": "Sind die Plakate für den Flohmarkt schon gedruckt? Die Plakate sind gedruckt. Ich habe sie heute Morgen abgeholt. Dann hängen sie bestimmt schon in allen Häusern. Sie werden gerade erst aufgehängt. Mein Sohn geht von Haus zu Haus. Und wurden die Tische bei der Hausverwaltung bestellt? Die Tische sind bestellt und werden am Freitag gebracht.",
+      "full_wer": 0.0,
+      "lines": [
+        {
+          "expected": "Sind die Plakate für den Flohmarkt schon gedruckt?",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Sind die Plakate für den Flohmarkt schon gedruckt?",
+          "wer": 0.0
+        },
+        {
+          "expected": "Die Plakate sind gedruckt, ich habe sie heute Morgen abgeholt.",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Die Plakate sind gedruckt, ich habe sie heute Morgen abgeholt.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Dann hängen sie bestimmt schon in allen Häusern.",
+          "line_id": "line-3",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Dann hängen sie bestimmt schon in allen Häusern.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Sie werden gerade erst aufgehängt, mein Sohn geht von Haus zu Haus.",
+          "line_id": "line-4",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Sie werden gerade erst aufgehängt, mein Sohn geht von Haus zu Haus.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Und wurden die Tische bei der Hausverwaltung bestellt?",
+          "line_id": "line-5",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "und wurden die Tische bei der Hausverwaltung bestellt.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Die Tische sind bestellt und werden am Freitag gebracht.",
+          "line_id": "line-6",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Die Tische sind bestellt und werden am Freitag gebracht.",
+          "wer": 0.0
+        }
+      ],
+      "passed": true,
+      "warnings": []
+    },
+    "variant": "natural"
+  },
+  "render": {
+    "acoustics": {
+      "deltas": {
+        "ambience_gain_db": 0.0,
+        "distance": 1.0,
+        "overlap_ms": 0,
+        "pace": 1.0,
+        "wet": 0.0
+      },
+      "ir_assets": {
+        "small-room": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed"
+      },
+      "preset": null,
+      "preset_version": null,
+      "profiles_version": 1,
+      "room": "small-room",
+      "room_version": 1,
+      "variant": "natural",
+      "wet": 0.12
+    },
+    "artifacts": [
+      {
+        "kind": "stem",
+        "path": "stems/ambience-1.wav",
+        "sha256": "e984df6d5b0611b6ad04fe93e07fe4ee755fedb79fcaa55eec17abaf5a01bc9e"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-1.wav",
+        "sha256": "e58f72fe3ff4f8973edc0e64778ca0c57ba563d707df74add79937afe25798f7"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-2.wav",
+        "sha256": "a7aeb447782445c3a92ab3a3bee2a5f641d15e78ddcc1e66d6e158d70fc0790e"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-3.wav",
+        "sha256": "966b169cb41eaba449aee9560b8184a0c4b323fad94c8cdd9df65f48fd48be7e"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-4.wav",
+        "sha256": "c65c87cdb78505e106e82cd1a590c50546568500ab5921597129ab761569abf2"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-5.wav",
+        "sha256": "5ddb52e67eb2d983376647739a7c7ae46bd3d748a4f2086be6f746ac487efc24"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-6.wav",
+        "sha256": "3668bed361185113a47fc63e3f89de6759aafdfc235a036f3eb69bf53b82e767"
+      },
+      {
+        "kind": "master",
+        "path": "master.wav",
+        "sha256": "395c5bb29785ebe300b246849fc67bb119c444eaafcc49984cd63c8cd87df93b"
+      },
+      {
+        "kind": "dry",
+        "path": "dry.wav",
+        "sha256": "7dd1c8c17075de92982dd0c4a2d42ee02ad3e03091b3c0c8a59be2745c6ebc85"
+      },
+      {
+        "kind": "qa",
+        "path": "qa.wav",
+        "sha256": "556a2b7eab4345be8cb00f7a1c76acf37ca1b8cab4208c9ff0166a259e0cd176"
+      },
+      {
+        "kind": "publish",
+        "path": "publish.mp3",
+        "sha256": "936f710293e5fa4415596d36e0de175b390ee2dfbbdbe19acf8b40c122693a90"
+      }
+    ],
+    "assets": {
+      "0f57a2a747f7f9e360f5ddd479602ec66b52ff4c0be55b89364155195270a7ac": {
+        "file": "0f57a2a747f7f9e360f5ddd479602ec66b52ff4c0be55b89364155195270a7ac.wav",
+        "impl_version": 1,
+        "inputs": [
+          "a4443b5c33a3da66f8581b3402f81d854f7b3bddd44318a97c1aa782aa883587"
+        ],
+        "kind": "pace",
+        "node_hash": "ffa1be103457ffcd6ab9e266968cf54693064640880bfff383a72f5e76abd849",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-6"
+      },
+      "34a79b7ba1a9fb3efa6f4295862a105dec4d8878e337d190e491a7ace75b25aa": {
+        "file": "34a79b7ba1a9fb3efa6f4295862a105dec4d8878e337d190e491a7ace75b25aa.wav",
+        "impl_version": 1,
+        "inputs": [
+          "7c8eff6e36e91a79eff19335063cc1c2fa901ed4e8431c99ffbb7df77d91cfff"
+        ],
+        "kind": "pace",
+        "node_hash": "f5601c60d62962591b04ba681389a89a9266dc066ccd8383860a920649c78ee3",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "utterance_id": "line-5"
+      },
+      "35c1c323a96884e77cb8c81694bbc8ef7b3305d0ef791501f4c73077122f26f5": {
+        "file": "35c1c323a96884e77cb8c81694bbc8ef7b3305d0ef791501f4c73077122f26f5.wav",
+        "impl_version": 1,
+        "inputs": [
+          "a1c437ace6b5a1053cc8fddb20666183a314f3094d1b57fa348b9cdd4294ed6d"
+        ],
+        "kind": "pace",
+        "node_hash": "a3a803b7a1f6bfcc1ed44f1e7a6812218122d3807b9ab2fae8493f4605b2f38b",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "utterance_id": "line-3"
+      },
+      "3668bed361185113a47fc63e3f89de6759aafdfc235a036f3eb69bf53b82e767": {
+        "file": "3668bed361185113a47fc63e3f89de6759aafdfc235a036f3eb69bf53b82e767.wav",
+        "impl_version": 1,
+        "inputs": [
+          "0f57a2a747f7f9e360f5ddd479602ec66b52ff4c0be55b89364155195270a7ac"
+        ],
+        "kind": "track",
+        "node_hash": "69f360d504cdeb4108459b22195342825a71bb6b73044b079983c4fda18f8947",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 20557,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "377501e8378f48e7795d555a83da9bd02a0d455a94815dd0cca48f0cf8549abe": {
+        "file": "377501e8378f48e7795d555a83da9bd02a0d455a94815dd0cca48f0cf8549abe.wav",
+        "impl_version": 1,
+        "inputs": [
+          "7d8d91bef80708cccbabcd3978cd06b26221dc1b183312ca298301af5dfb16ad"
+        ],
+        "kind": "pace",
+        "node_hash": "77ed6ca57de3d773b638fc78a802577890640d2f48539276d42c97c1977a6eac",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-4"
+      },
+      "395c5bb29785ebe300b246849fc67bb119c444eaafcc49984cd63c8cd87df93b": {
+        "file": "395c5bb29785ebe300b246849fc67bb119c444eaafcc49984cd63c8cd87df93b.wav",
+        "impl_version": 1,
+        "inputs": [
+          "f00a07142134e51b708ec8fe51c3961ae2b99f51ef8235613e52e47a811f097c"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "9334745fe380a6d10a96b96071e9e36112ba8531e6d3497521fb0bc13a113f7e",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      },
+      "556a2b7eab4345be8cb00f7a1c76acf37ca1b8cab4208c9ff0166a259e0cd176": {
+        "encoding": "qa",
+        "file": "556a2b7eab4345be8cb00f7a1c76acf37ca1b8cab4208c9ff0166a259e0cd176.wav",
+        "kind": "encode",
+        "source": "395c5bb29785ebe300b246849fc67bb119c444eaafcc49984cd63c8cd87df93b"
+      },
+      "5ddb52e67eb2d983376647739a7c7ae46bd3d748a4f2086be6f746ac487efc24": {
+        "file": "5ddb52e67eb2d983376647739a7c7ae46bd3d748a4f2086be6f746ac487efc24.wav",
+        "impl_version": 1,
+        "inputs": [
+          "34a79b7ba1a9fb3efa6f4295862a105dec4d8878e337d190e491a7ace75b25aa"
+        ],
+        "kind": "track",
+        "node_hash": "0d1de0484727b105ecb8de80d7959677d9a73b3a109bc360e3464dd39b000e92",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 16450,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "7928f4cd3dd1e26738aeab008a2618de4b6919899391f5253db4e3ffb3aa2a1f": {
+        "file": "7928f4cd3dd1e26738aeab008a2618de4b6919899391f5253db4e3ffb3aa2a1f.wav",
+        "impl_version": 2,
+        "inputs": [
+          "e58f72fe3ff4f8973edc0e64778ca0c57ba563d707df74add79937afe25798f7",
+          "a7aeb447782445c3a92ab3a3bee2a5f641d15e78ddcc1e66d6e158d70fc0790e",
+          "966b169cb41eaba449aee9560b8184a0c4b323fad94c8cdd9df65f48fd48be7e",
+          "c65c87cdb78505e106e82cd1a590c50546568500ab5921597129ab761569abf2",
+          "5ddb52e67eb2d983376647739a7c7ae46bd3d748a4f2086be6f746ac487efc24",
+          "3668bed361185113a47fc63e3f89de6759aafdfc235a036f3eb69bf53b82e767",
+          "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed"
+        ],
+        "kind": "mix",
+        "node_hash": "e4d94d4d0efcd6055b9b7860dfb3e01a44a3e80413a3365873bf024146834290",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-4"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-5"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-6"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "small-room",
+            "ir": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed",
+            "tail_ms": 458,
+            "version": 1,
+            "wet": 0.12
+          }
+        }
+      },
+      "7c8eff6e36e91a79eff19335063cc1c2fa901ed4e8431c99ffbb7df77d91cfff": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "7c8eff6e36e91a79eff19335063cc1c2fa901ed4e8431c99ffbb7df77d91cfff.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "3db680ca1fb5d3135beb1473725de2a31327108936914579bb2941ae3f7e47ee",
+        "seed": 140
+      },
+      "7d8d91bef80708cccbabcd3978cd06b26221dc1b183312ca298301af5dfb16ad": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "7d8d91bef80708cccbabcd3978cd06b26221dc1b183312ca298301af5dfb16ad.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "26fa5421fc36a167915136c78ce82e0f3151145a860b78ae9659ee3beeb7bdeb",
+        "seed": 200
+      },
+      "7dd1c8c17075de92982dd0c4a2d42ee02ad3e03091b3c0c8a59be2745c6ebc85": {
+        "file": "7dd1c8c17075de92982dd0c4a2d42ee02ad3e03091b3c0c8a59be2745c6ebc85.wav",
+        "impl_version": 1,
+        "inputs": [
+          "7928f4cd3dd1e26738aeab008a2618de4b6919899391f5253db4e3ffb3aa2a1f"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "f5028827a6b02efeb1eb138de6f33fd38f700bf81d06ca11207bf7e05c579acc",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      },
+      "927b2529bb951cc831b17542c55fe19bc225f16e5da0300ad715201d9ef7e930": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "927b2529bb951cc831b17542c55fe19bc225f16e5da0300ad715201d9ef7e930.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "7516a771e46d1a12e9cfd0bab6e137d1fb80034372d443687dd1b8d6681351c7",
+        "seed": 140
+      },
+      "936f710293e5fa4415596d36e0de175b390ee2dfbbdbe19acf8b40c122693a90": {
+        "encoding": "publish",
+        "file": "936f710293e5fa4415596d36e0de175b390ee2dfbbdbe19acf8b40c122693a90.mp3",
+        "kind": "encode",
+        "source": "395c5bb29785ebe300b246849fc67bb119c444eaafcc49984cd63c8cd87df93b"
+      },
+      "93ffaf487c8b0305eb30620b626da127189c8bcb3b2214d7e5204005af64ed99": {
+        "file": "93ffaf487c8b0305eb30620b626da127189c8bcb3b2214d7e5204005af64ed99.wav",
+        "impl_version": 1,
+        "inputs": [
+          "9b08d38c867aacc3e16c22deef5c92122bf2b5de8b06e56adc9a707872c97083"
+        ],
+        "kind": "pace",
+        "node_hash": "5b5fcd07f14b82f14bc78f4fa913645614f30f9c08fe2fc85986b9207fe56e29",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-2"
+      },
+      "966b169cb41eaba449aee9560b8184a0c4b323fad94c8cdd9df65f48fd48be7e": {
+        "file": "966b169cb41eaba449aee9560b8184a0c4b323fad94c8cdd9df65f48fd48be7e.wav",
+        "impl_version": 1,
+        "inputs": [
+          "35c1c323a96884e77cb8c81694bbc8ef7b3305d0ef791501f4c73077122f26f5"
+        ],
+        "kind": "track",
+        "node_hash": "e2f7da4ed8cfd9ee860d33ea99f6da3135fbf3d9bc5893fb95e8d696d0864d10",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 8883,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "9b08d38c867aacc3e16c22deef5c92122bf2b5de8b06e56adc9a707872c97083": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "9b08d38c867aacc3e16c22deef5c92122bf2b5de8b06e56adc9a707872c97083.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "1434e03c6cb6f00c815d60d6262c2e61e894c295a4d9e76ba4c81178ade12847",
+        "seed": 200
+      },
+      "a1c437ace6b5a1053cc8fddb20666183a314f3094d1b57fa348b9cdd4294ed6d": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "a1c437ace6b5a1053cc8fddb20666183a314f3094d1b57fa348b9cdd4294ed6d.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "93ae7421910e55d28f3948be44ffe5659ec7e80d0eed94c6a70d3a2cbb1e8862",
+        "seed": 140
+      },
+      "a4443b5c33a3da66f8581b3402f81d854f7b3bddd44318a97c1aa782aa883587": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "a4443b5c33a3da66f8581b3402f81d854f7b3bddd44318a97c1aa782aa883587.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "d82a7d76189849971e51304f7557fba1ca866dd18e94432a1d518d0c41fcd9d8",
+        "seed": 200
+      },
+      "a7aeb447782445c3a92ab3a3bee2a5f641d15e78ddcc1e66d6e158d70fc0790e": {
+        "file": "a7aeb447782445c3a92ab3a3bee2a5f641d15e78ddcc1e66d6e158d70fc0790e.wav",
+        "impl_version": 1,
+        "inputs": [
+          "93ffaf487c8b0305eb30620b626da127189c8bcb3b2214d7e5204005af64ed99"
+        ],
+        "kind": "track",
+        "node_hash": "c9b0a81095cf1beac2cd22cc8e37141ace8a3e15973cdd3eadc990c4c792e31a",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 3893,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed": {
+        "channels": 1,
+        "energy": 1.0,
+        "file": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed.wav",
+        "generator": "listening_studio.dsp.ir.synthesize_ir",
+        "ir_impl_version": 1,
+        "kind": "impulse-response",
+        "normalisation": "unit-energy",
+        "params": {
+          "decay_s": 0.45,
+          "early_reflections": 6,
+          "lowpass_hz": 6500.0,
+          "pre_delay_ms": 8,
+          "seed": 1102
+        },
+        "rate": 48000,
+        "subtype": "PCM_24"
+      },
+      "c65c87cdb78505e106e82cd1a590c50546568500ab5921597129ab761569abf2": {
+        "file": "c65c87cdb78505e106e82cd1a590c50546568500ab5921597129ab761569abf2.wav",
+        "impl_version": 1,
+        "inputs": [
+          "377501e8378f48e7795d555a83da9bd02a0d455a94815dd0cca48f0cf8549abe"
+        ],
+        "kind": "track",
+        "node_hash": "194a8e033c60764958790fab2e3e030d4da36aec1755a4eaefc96be9445828d9",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 11734,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "e58f72fe3ff4f8973edc0e64778ca0c57ba563d707df74add79937afe25798f7": {
+        "file": "e58f72fe3ff4f8973edc0e64778ca0c57ba563d707df74add79937afe25798f7.wav",
+        "impl_version": 1,
+        "inputs": [
+          "eac7ac9f6369a71e9a2956f163cf07db93824322da1cb1fe1cb15009bd769903"
+        ],
+        "kind": "track",
+        "node_hash": "e64129ddbb8156ed3c750194a5dfdd31a8b6a0a027f7d05a5224023a64b3bae3",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "e984df6d5b0611b6ad04fe93e07fe4ee755fedb79fcaa55eec17abaf5a01bc9e": {
+        "file": "e984df6d5b0611b6ad04fe93e07fe4ee755fedb79fcaa55eec17abaf5a01bc9e.wav",
+        "impl_version": 1,
+        "inputs": [
+          "ebe28d25f5d97e34d67eadc4c7ac84b2c29d0ed1e49e97f16ff3d13c0b2198e6",
+          "7928f4cd3dd1e26738aeab008a2618de4b6919899391f5253db4e3ffb3aa2a1f"
+        ],
+        "kind": "track",
+        "node_hash": "a494adcc4ea75c91320cb0ed1baa6d37507d1b18690e8203fd359a9e4c3162cc",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": -25.0,
+          "level": "dialogue",
+          "loop": true,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": 24344
+        }
+      },
+      "eac7ac9f6369a71e9a2956f163cf07db93824322da1cb1fe1cb15009bd769903": {
+        "file": "eac7ac9f6369a71e9a2956f163cf07db93824322da1cb1fe1cb15009bd769903.wav",
+        "impl_version": 1,
+        "inputs": [
+          "927b2529bb951cc831b17542c55fe19bc225f16e5da0300ad715201d9ef7e930"
+        ],
+        "kind": "pace",
+        "node_hash": "767ecd90b235f6036fe0311f4821317aea444ce4187ab5c643abcd16865cd044",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "utterance_id": "line-1"
+      },
+      "ebe28d25f5d97e34d67eadc4c7ac84b2c29d0ed1e49e97f16ff3d13c0b2198e6": {
+        "adapter_code_revision": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+        "engine": "stable_audio_sfx",
+        "file": "ebe28d25f5d97e34d67eadc4c7ac84b2c29d0ed1e49e97f16ff3d13c0b2198e6.wav",
+        "kind": "generated-sound",
+        "license": "Stability AI Community License",
+        "model_id": "stabilityai/stable-audio-3-optimized",
+        "model_revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+        "params": {
+          "apg": 1.0,
+          "cfg": 1.0,
+          "dit_dtype": "fp16",
+          "init_noise_level": 1.0,
+          "steps": 8
+        },
+        "request": {
+          "duration_seconds": 45.0,
+          "negative_prompt": null,
+          "params": {},
+          "prompt": "Quiet stairwell of an apartment building, soft room tone with a slight echo, no voices, no music, no footsteps",
+          "seed": 6524
+        },
+        "request_sha256": "2d00a87aefbb70d8ceaa63441443cbafe0fea3b54e12d8891577e4e2d1563c0c",
+        "seed": 6524
+      },
+      "f00a07142134e51b708ec8fe51c3961ae2b99f51ef8235613e52e47a811f097c": {
+        "file": "f00a07142134e51b708ec8fe51c3961ae2b99f51ef8235613e52e47a811f097c.wav",
+        "impl_version": 2,
+        "inputs": [
+          "e984df6d5b0611b6ad04fe93e07fe4ee755fedb79fcaa55eec17abaf5a01bc9e",
+          "e58f72fe3ff4f8973edc0e64778ca0c57ba563d707df74add79937afe25798f7",
+          "a7aeb447782445c3a92ab3a3bee2a5f641d15e78ddcc1e66d6e158d70fc0790e",
+          "966b169cb41eaba449aee9560b8184a0c4b323fad94c8cdd9df65f48fd48be7e",
+          "c65c87cdb78505e106e82cd1a590c50546568500ab5921597129ab761569abf2",
+          "5ddb52e67eb2d983376647739a7c7ae46bd3d748a4f2086be6f746ac487efc24",
+          "3668bed361185113a47fc63e3f89de6759aafdfc235a036f3eb69bf53b82e767",
+          "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed"
+        ],
+        "kind": "mix",
+        "node_hash": "a55f8e32ba3d6e759790b0058cf5d20a11d5da9db35d9df55137f53eb1038662",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "ambience",
+              "fade_in_ms": 600,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 900,
+              "fade_out_start_ms": 23444,
+              "send_db": null,
+              "stem_id": "ambience-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-4"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-5"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-6"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "small-room",
+            "ir": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed",
+            "tail_ms": 458,
+            "version": 1,
+            "wet": 0.12
+          }
+        }
+      }
+    },
+    "created_at": "2026-11-30T12:23:32.110719+00:00",
+    "duration_ms": 24344,
+    "engines": {
+      "qwen_tts_designed": {
+        "name": "qwen_tts_designed",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "stable_audio_sfx": {
+        "name": "stable_audio_sfx",
+        "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513"
+      }
+    },
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "nodes": [
+      {
+        "asset": "927b2529bb951cc831b17542c55fe19bc225f16e5da0300ad715201d9ef7e930",
+        "cached": false,
+        "hash": "28164e40414a0d63c183440e2fb41ec35c683649a4e6e669675aaf30b1174c15",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 140,
+            "style": null,
+            "text": "Sind die Plakate für den Flohmarkt schon gedruckt?",
+            "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "eac7ac9f6369a71e9a2956f163cf07db93824322da1cb1fe1cb15009bd769903",
+        "cached": false,
+        "hash": "767ecd90b235f6036fe0311f4821317aea444ce4187ab5c643abcd16865cd044",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "9b08d38c867aacc3e16c22deef5c92122bf2b5de8b06e56adc9a707872c97083",
+        "cached": false,
+        "hash": "4ca3e874d2de381b71152edfa2c59dad6cd4ecc3e091184ac01389e64411890b",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 200,
+            "style": null,
+            "text": "Die Plakate sind gedruckt, ich habe sie heute Morgen abgeholt.",
+            "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "93ffaf487c8b0305eb30620b626da127189c8bcb3b2214d7e5204005af64ed99",
+        "cached": false,
+        "hash": "5b5fcd07f14b82f14bc78f4fa913645614f30f9c08fe2fc85986b9207fe56e29",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "a1c437ace6b5a1053cc8fddb20666183a314f3094d1b57fa348b9cdd4294ed6d",
+        "cached": false,
+        "hash": "ca897436cc31d295659dc6d46c07feb09f6ecd2176020da5db6f96306abc458d",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 140,
+            "style": null,
+            "text": "Dann hängen sie bestimmt schon in allen Häusern.",
+            "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "35c1c323a96884e77cb8c81694bbc8ef7b3305d0ef791501f4c73077122f26f5",
+        "cached": false,
+        "hash": "a3a803b7a1f6bfcc1ed44f1e7a6812218122d3807b9ab2fae8493f4605b2f38b",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "7d8d91bef80708cccbabcd3978cd06b26221dc1b183312ca298301af5dfb16ad",
+        "cached": false,
+        "hash": "7faa0f58f3177e8416b365ce00eb3991ebeb4e5416d3b8bc5b5c33bfb7112787",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 200,
+            "style": null,
+            "text": "Sie werden gerade erst aufgehängt, mein Sohn geht von Haus zu Haus.",
+            "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "377501e8378f48e7795d555a83da9bd02a0d455a94815dd0cca48f0cf8549abe",
+        "cached": false,
+        "hash": "77ed6ca57de3d773b638fc78a802577890640d2f48539276d42c97c1977a6eac",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "7c8eff6e36e91a79eff19335063cc1c2fa901ed4e8431c99ffbb7df77d91cfff",
+        "cached": false,
+        "hash": "15ed840dd5076c78b940221d42dd7fbddbc879c25c42a310976cfb7509f3f839",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 140,
+            "style": null,
+            "text": "Und wurden die Tische bei der Hausverwaltung bestellt?",
+            "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "34a79b7ba1a9fb3efa6f4295862a105dec4d8878e337d190e491a7ace75b25aa",
+        "cached": false,
+        "hash": "f5601c60d62962591b04ba681389a89a9266dc066ccd8383860a920649c78ee3",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "a4443b5c33a3da66f8581b3402f81d854f7b3bddd44318a97c1aa782aa883587",
+        "cached": false,
+        "hash": "0d081bc715b754a7c1c163f0798f76919e9b95af72fd395fac31c62d0dc49392",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 200,
+            "style": null,
+            "text": "Die Tische sind bestellt und werden am Freitag gebracht.",
+            "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "0f57a2a747f7f9e360f5ddd479602ec66b52ff4c0be55b89364155195270a7ac",
+        "cached": false,
+        "hash": "ffa1be103457ffcd6ab9e266968cf54693064640880bfff383a72f5e76abd849",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "ebe28d25f5d97e34d67eadc4c7ac84b2c29d0ed1e49e97f16ff3d13c0b2198e6",
+        "cached": false,
+        "hash": "9859455a7189c9cc92344860e406bbe9738118ead62cee2840c9de9ce16a5060",
+        "impl_version": 1,
+        "params": {
+          "engine": "stable_audio_sfx",
+          "engine_revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+          "request": {
+            "duration_seconds": 45.0,
+            "negative_prompt": null,
+            "params": {},
+            "prompt": "Quiet stairwell of an apartment building, soft room tone with a slight echo, no voices, no music, no footsteps",
+            "seed": 6524
+          }
+        },
+        "type": "sound-gen"
+      },
+      {
+        "asset": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed",
+        "cached": true,
+        "hash": "ffd102902ac4774587da4918177de2cc79ba5d39cbb1a5ac5e310654eea67472",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "ir": {
+            "decay_s": 0.45,
+            "early_reflections": 6,
+            "lowpass_hz": 6500.0,
+            "pre_delay_ms": 8,
+            "seed": 1102
+          },
+          "rate": 48000,
+          "room": "small-room",
+          "room_version": 1
+        },
+        "type": "ir"
+      },
+      {
+        "asset": "e58f72fe3ff4f8973edc0e64778ca0c57ba563d707df74add79937afe25798f7",
+        "cached": false,
+        "hash": "e64129ddbb8156ed3c750194a5dfdd31a8b6a0a027f7d05a5224023a64b3bae3",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "a7aeb447782445c3a92ab3a3bee2a5f641d15e78ddcc1e66d6e158d70fc0790e",
+        "cached": false,
+        "hash": "c9b0a81095cf1beac2cd22cc8e37141ace8a3e15973cdd3eadc990c4c792e31a",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 3893,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "966b169cb41eaba449aee9560b8184a0c4b323fad94c8cdd9df65f48fd48be7e",
+        "cached": false,
+        "hash": "e2f7da4ed8cfd9ee860d33ea99f6da3135fbf3d9bc5893fb95e8d696d0864d10",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 8883,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "c65c87cdb78505e106e82cd1a590c50546568500ab5921597129ab761569abf2",
+        "cached": false,
+        "hash": "194a8e033c60764958790fab2e3e030d4da36aec1755a4eaefc96be9445828d9",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 11734,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "5ddb52e67eb2d983376647739a7c7ae46bd3d748a4f2086be6f746ac487efc24",
+        "cached": false,
+        "hash": "0d1de0484727b105ecb8de80d7959677d9a73b3a109bc360e3464dd39b000e92",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 16450,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "3668bed361185113a47fc63e3f89de6759aafdfc235a036f3eb69bf53b82e767",
+        "cached": false,
+        "hash": "69f360d504cdeb4108459b22195342825a71bb6b73044b079983c4fda18f8947",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 20557,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "7928f4cd3dd1e26738aeab008a2618de4b6919899391f5253db4e3ffb3aa2a1f",
+        "cached": false,
+        "hash": "e4d94d4d0efcd6055b9b7860dfb3e01a44a3e80413a3365873bf024146834290",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-4"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-5"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-6"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "small-room",
+            "ir": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed",
+            "tail_ms": 458,
+            "version": 1,
+            "wet": 0.12
+          }
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "e984df6d5b0611b6ad04fe93e07fe4ee755fedb79fcaa55eec17abaf5a01bc9e",
+        "cached": false,
+        "hash": "a494adcc4ea75c91320cb0ed1baa6d37507d1b18690e8203fd359a9e4c3162cc",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": -25.0,
+          "level": "dialogue",
+          "loop": true,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": 24344
+        },
+        "type": "track"
+      },
+      {
+        "asset": "f00a07142134e51b708ec8fe51c3961ae2b99f51ef8235613e52e47a811f097c",
+        "cached": false,
+        "hash": "a55f8e32ba3d6e759790b0058cf5d20a11d5da9db35d9df55137f53eb1038662",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "ambience",
+              "fade_in_ms": 600,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 900,
+              "fade_out_start_ms": 23444,
+              "send_db": null,
+              "stem_id": "ambience-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-4"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-5"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-6"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "small-room",
+            "ir": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed",
+            "tail_ms": 458,
+            "version": 1,
+            "wet": 0.12
+          }
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "395c5bb29785ebe300b246849fc67bb119c444eaafcc49984cd63c8cd87df93b",
+        "cached": false,
+        "hash": "9334745fe380a6d10a96b96071e9e36112ba8531e6d3497521fb0bc13a113f7e",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "7dd1c8c17075de92982dd0c4a2d42ee02ad3e03091b3c0c8a59be2745c6ebc85",
+        "cached": false,
+        "hash": "f5028827a6b02efeb1eb138de6f33fd38f700bf81d06ca11207bf7e05c579acc",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "556a2b7eab4345be8cb00f7a1c76acf37ca1b8cab4208c9ff0166a259e0cd176",
+        "cached": false,
+        "hash": "1aed4ddbe6989faffbefc4e439c7c182206acdc04f3d2e72e7f114c13e698d0a",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "encoding": "qa",
+          "rate": 16000,
+          "suffix": ".wav"
+        },
+        "type": "encode"
+      },
+      {
+        "asset": "936f710293e5fa4415596d36e0de175b390ee2dfbbdbe19acf8b40c122693a90",
+        "cached": false,
+        "hash": "07a32cca5c5f3d28a75f4625624118c32bc591fbed246c996c55cd625b024edb",
+        "impl_version": 1,
+        "params": {
+          "bitrate": "128k",
+          "channels": 2,
+          "codec": "libmp3lame",
+          "encoding": "publish",
+          "rate": 48000,
+          "suffix": ".mp3"
+        },
+        "type": "encode"
+      }
+    ],
+    "nodes_cached": 1,
+    "nodes_evaluated": 26,
+    "timeline": [
+      {
+        "end_ms": 24344,
+        "entry_id": "ambience-1",
+        "start_ms": 0,
+        "type": "ambience"
+      },
+      {
+        "end_ms": 3443,
+        "entry_id": "line-1",
+        "start_ms": 0,
+        "type": "speech"
+      },
+      {
+        "end_ms": 8433,
+        "entry_id": "line-2",
+        "start_ms": 3893,
+        "type": "speech"
+      },
+      {
+        "end_ms": 11284,
+        "entry_id": "line-3",
+        "start_ms": 8883,
+        "type": "speech"
+      },
+      {
+        "end_ms": 16000,
+        "entry_id": "line-4",
+        "start_ms": 11734,
+        "type": "speech"
+      },
+      {
+        "end_ms": 20107,
+        "entry_id": "line-5",
+        "start_ms": 16450,
+        "type": "speech"
+      },
+      {
+        "end_ms": 24344,
+        "entry_id": "line-6",
+        "start_ms": 20557,
+        "type": "speech"
+      }
+    ],
+    "timing": [
+      {
+        "end_ms": 3443,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 8433,
+        "start_ms": 3893,
+        "utterance_id": "line-2"
+      },
+      {
+        "end_ms": 11284,
+        "start_ms": 8883,
+        "utterance_id": "line-3"
+      },
+      {
+        "end_ms": 16000,
+        "start_ms": 11734,
+        "utterance_id": "line-4"
+      },
+      {
+        "end_ms": 20107,
+        "start_ms": 16450,
+        "utterance_id": "line-5"
+      },
+      {
+        "end_ms": 24344,
+        "start_ms": 20557,
+        "utterance_id": "line-6"
+      }
+    ],
+    "variant": "natural"
+  },
+  "scene": {
+    "acoustics": {
+      "lead_in_ms": 0,
+      "room": "small-room",
+      "room_overrides": null
+    },
+    "authoring": "generated",
+    "brief": {
+      "duration_seconds": [
+        20,
+        35
+      ],
+      "grammar_target": "Vorgang oder Zustand: wird gemacht, ist gemacht",
+      "level": "B2",
+      "outcomes": [
+        "vorgang-oder-zustand-verstehen"
+      ],
+      "scenario": "Im Treppenhaus vor dem Flohmarkt: Die Plakate sind gedruckt und die Tische bestellt, aber aufgehängt werden die Plakate gerade erst",
+      "topic": "gesellschaft-engagement",
+      "vocabulary": []
+    },
+    "cast": [
+      {
+        "character": {
+          "id": "herr-wu",
+          "version": 2
+        },
+        "role": "Nachbar",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 140,
+          "style": null,
+          "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066",
+          "voice_ref": null
+        }
+      },
+      {
+        "character": {
+          "id": "klara",
+          "version": 2
+        },
+        "role": "Mieterin",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 200,
+          "style": null,
+          "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7",
+          "voice_ref": null
+        }
+      }
+    ],
+    "generation_prompt": null,
+    "kind": "dialogue",
+    "narration": null,
+    "schema_version": 1,
+    "script": [
+      {
+        "display_text": "Sind die Plakate für den Flohmarkt schon gedruckt?",
+        "id": "line-1",
+        "pace": 0.76,
+        "pause_after_ms": 450,
+        "pronunciation_overrides": [],
+        "role": "Nachbar",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Die Plakate sind gedruckt, ich habe sie heute Morgen abgeholt.",
+        "id": "line-2",
+        "pace": 0.86,
+        "pause_after_ms": 450,
+        "pronunciation_overrides": [],
+        "role": "Mieterin",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Dann hängen sie bestimmt schon in allen Häusern.",
+        "id": "line-3",
+        "pace": 0.76,
+        "pause_after_ms": 450,
+        "pronunciation_overrides": [],
+        "role": "Nachbar",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Sie werden gerade erst aufgehängt, mein Sohn geht von Haus zu Haus.",
+        "id": "line-4",
+        "pace": 0.86,
+        "pause_after_ms": 450,
+        "pronunciation_overrides": [],
+        "role": "Mieterin",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Und wurden die Tische bei der Hausverwaltung bestellt?",
+        "id": "line-5",
+        "pace": 0.76,
+        "pause_after_ms": 450,
+        "pronunciation_overrides": [],
+        "role": "Nachbar",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Die Tische sind bestellt und werden am Freitag gebracht.",
+        "id": "line-6",
+        "pace": 0.86,
+        "pause_after_ms": 450,
+        "pronunciation_overrides": [],
+        "role": "Mieterin",
+        "seed_override": null,
+        "synthesis_text": null
+      }
+    ],
+    "slug": "ls-probe-gesellschaft-engagement-hoeren-03",
+    "timeline": [
+      {
+        "duck_db": 0.0,
+        "end_ms": null,
+        "fade_in_ms": 600,
+        "fade_out_ms": 900,
+        "gain_db": -25.0,
+        "sound": {
+          "duration_seconds": 45.0,
+          "negative_prompt": null,
+          "params": {},
+          "prompt": "Quiet stairwell of an apartment building, soft room tone with a slight echo, no voices, no music, no footsteps",
+          "seed": 6524
+        },
+        "start_ms": 0,
+        "type": "ambience"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-1"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-2"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-3"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-4"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-5"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-6"
+      }
+    ],
+    "title": {
+      "en": "Posters for the flea market",
+      "ru": "Афиши для блошиного рынка",
+      "uk": "Афіші для блошиного ринку"
+    },
+    "variants": [
+      {
+        "id": "natural",
+        "overrides": {},
+        "preset": null
+      }
+    ]
+  },
+  "scene_revision": 1,
+  "scene_sha256": "bcaf6466bb49f43179f010e9289247452202fb59ccfc3f813a364717d88c64e6",
+  "script_sha256": "2c2441a2df6b25783f6db5540c06d64fd2581bf972db547e2b6086015f2b073c",
+  "version": 2,
+  "voices": [
+    {
+      "character": "klara",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A woman in her mid-forties speaking clear standard German. Focused, firm, medium-low voice; polite and efficient, brisk steady pace, businesslike without coldness.",
+      "reference_sha256": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7",
+      "role": "Mieterin",
+      "seed": 200,
+      "synthetic": true,
+      "version": 2
+    },
+    {
+      "character": "herr-wu",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A man in his late sixties speaking clear standard German. Calm, slightly gravelly low voice; patient and reliable with a dry, understated friendliness; unhurried.",
+      "reference_sha256": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066",
+      "role": "Nachbar",
+      "seed": 140,
+      "synthetic": true,
+      "version": 2
+    }
+  ]
+}

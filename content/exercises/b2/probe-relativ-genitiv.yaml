@@ -1,0 +1,132 @@
+# Delayed probe family 3 of 6 — ONE competence: choosing dessen or deren by the possessor,
+# cold, and putting it in front of a noun that has no article. Three parallel translate
+# variants, each one sentence that introduces a person through somebody who belongs to
+# them. Served in authoring order across the 2/7/21 delays — one retention curve over one
+# decision.
+#
+# Translate rather than cloze: the Russian and Ukrainian prompts put the pronoun behind the
+# noun («брат которой»), and a gap in front of the noun would hand over the position, which
+# is half of what the tag grades. In every variant the possessor and the noun after the
+# pronoun pull in different directions — a feminine owner with a masculine noun, a
+# masculine owner with a feminine one, a plural owner with a neuter one — so a learner who
+# agrees the pronoun with the noun that follows picks the wrong word each time.
+#
+# Each variant declares focus_evidence, because one of the tag's errors adds a word and a
+# pin sees only what is missing or moved: `failed` is the other pronoun, the right pronoun
+# followed by an article or a possessive, the noun in front of the pronoun, or no
+# dessen/deren of the right kind at all; `retained` is the pronoun directly before its
+# noun. The added article has no single site across the tag's items, so the tag is not in
+# `insertionErrors` and these predicates are checked by hand.
+#
+# The instruction names the nouns in all three: the English prompt would leave their gender
+# open (colleague, friend), and the gender is the decision.
+#
+# One form and one register across the three: Das ist / Das sind + person, relative clause
+# with the possessed noun as its subject and the verb at the end. No preposition before the
+# pronoun and no adjective after it — both are recognition only.
+#
+# Content fresh against the practice union: the practised pairs are Arzt and Frau, Bäckerei
+# and Chef, Kind and Mutter, Nachbarn and Keller, Frau and Fahrrad, Trainer and Tochter, and
+# the article's Nachbar and Tochter, Kinder and Eltern. This family uses Kollegin and
+# Bruder, Freund and Schwester, Eltern and Kind.
+#
+# arming: the three practice items in which the learner chooses between dessen and deren.
+topic: gesellschaft-engagement
+role: probe
+title:
+  en: "Delayed check — dessen or deren"
+  ru: "Отложенная проверка — dessen или deren"
+  uk: "Відкладена перевірка — dessen чи deren"
+  de: "Kontrolle mit Abstand — dessen oder deren"
+arming:
+  - b2/gesellschaft-engagement::cloze-dessen-oder-deren
+  - b2/gesellschaft-engagement::uebersetzen-frau-deren-fahrrad
+  - b2/gesellschaft-engagement-produktion::uebersetzen-trainer-dessen-tochter
+items:
+  - id: variant-a
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: relativ-genitiv
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})dessen(?!\\p{L})"
+        - "(?<!\\p{L})deren (?:der|die|das|den|dem|ein\\p{L}*|ihr\\p{L}*|sein\\p{L}*)(?!\\p{L})"
+        - "(?<!\\p{L})Bruder deren(?!\\p{L})"
+        - "^(?!.*(?<!\\p{L})deren(?!\\p{L}))"
+      retained:
+        - "(?<!\\p{L})deren Bruder(?!\\p{L})"
+    instruction:
+      en: "A relative clause with dessen or deren. Use die Kollegin and der Bruder."
+      ru: "Придаточное с dessen или deren. Используйте die Kollegin и der Bruder."
+      uk: "Підрядне з dessen або deren. Використайте die Kollegin і der Bruder."
+      de: "Ein Relativsatz mit dessen oder deren. Nimm die Kollegin und der Bruder."
+    prompt_en: "That is the colleague whose brother lives in Berlin."
+    prompt_ru: "Это коллега, брат которой живёт в Берлине."
+    prompt_uk: "Це колега, брат якої живе в Берліні."
+    answer: "Das ist die Kollegin, deren Bruder in Berlin wohnt."
+    accept:
+      - "Das ist die Kollegin, deren Bruder in Berlin lebt."
+    key_tokens: ["deren"]
+    explain:
+      en: "The pronoun follows the owner. die Kollegin is feminine, so deren — Bruder is masculine, but the noun after the pronoun decides nothing. deren stands before its noun, and the noun has no article: deren Bruder, like whose brother."
+      ru: "Местоимение смотрит на владельца. die Kollegin женского рода — значит deren; Bruder мужского рода, но существительное после местоимения ничего не решает. deren стоит перед существительным, а не после, как русское «брат которой», и артикля у существительного нет: deren Bruder."
+      uk: "Займенник дивиться на власника. die Kollegin жіночого роду — отже deren; Bruder чоловічого роду, але іменник після займенника нічого не вирішує. deren стоїть перед іменником, а не після, як українське «брат якої», і артикля іменник не має: deren Bruder."
+      de: "Das Pronomen richtet sich nach dem Besitzer. die Kollegin ist feminin, also deren — Bruder ist maskulin, aber das Nomen nach dem Pronomen entscheidet nichts. deren steht vor seinem Nomen, und das Nomen hat keinen Artikel: deren Bruder."
+
+  - id: variant-b
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: relativ-genitiv
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})deren(?!\\p{L})"
+        - "(?<!\\p{L})dessen (?:der|die|das|den|dem|ein\\p{L}*|ihr\\p{L}*|sein\\p{L}*)(?!\\p{L})"
+        - "(?<!\\p{L})Schwester dessen(?!\\p{L})"
+        - "^(?!.*(?<!\\p{L})dessen(?!\\p{L}))"
+      retained:
+        - "(?<!\\p{L})dessen Schwester(?!\\p{L})"
+    instruction:
+      en: "A relative clause with dessen or deren. Use der Freund and die Schwester."
+      ru: "Придаточное с dessen или deren. Используйте der Freund и die Schwester."
+      uk: "Підрядне з dessen або deren. Використайте der Freund і die Schwester."
+      de: "Ein Relativsatz mit dessen oder deren. Nimm der Freund und die Schwester."
+    prompt_en: "That is the friend whose sister is studying in Vienna."
+    prompt_ru: "Это друг, сестра которого учится в Вене."
+    prompt_uk: "Це друг, сестра якого навчається у Відні."
+    answer: "Das ist der Freund, dessen Schwester in Wien studiert."
+    key_tokens: ["dessen"]
+    explain:
+      en: "The pronoun follows the owner. der Freund is masculine, so dessen — Schwester is feminine, but the noun after the pronoun decides nothing. dessen stands before its noun, and the noun has no article: dessen Schwester, like whose sister."
+      ru: "Местоимение смотрит на владельца. der Freund мужского рода — значит dessen; Schwester женского рода, но существительное после местоимения ничего не решает. Русское «чья сестра» согласуется с сестрой и толкает к deren — смотрите назад, на друга. dessen стоит перед существительным, и артикля у существительного нет: dessen Schwester."
+      uk: "Займенник дивиться на власника. der Freund чоловічого роду — отже dessen; Schwester жіночого роду, але іменник після займенника нічого не вирішує. Українське «чия сестра» узгоджується із сестрою і штовхає до deren — дивіться назад, на друга. dessen стоїть перед іменником, і артикля іменник не має: dessen Schwester."
+      de: "Das Pronomen richtet sich nach dem Besitzer. der Freund ist maskulin, also dessen — Schwester ist feminin, aber das Nomen nach dem Pronomen entscheidet nichts. dessen steht vor seinem Nomen, und das Nomen hat keinen Artikel: dessen Schwester."
+
+  - id: variant-c
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: relativ-genitiv
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})dessen(?!\\p{L})"
+        - "(?<!\\p{L})deren (?:der|die|das|den|dem|ein\\p{L}*|ihr\\p{L}*|sein\\p{L}*)(?!\\p{L})"
+        - "(?<!\\p{L})Kind deren(?!\\p{L})"
+        - "^(?!.*(?<!\\p{L})deren(?!\\p{L}))"
+      retained:
+        - "(?<!\\p{L})deren Kind(?!\\p{L})"
+    instruction:
+      en: "A relative clause with dessen or deren. Use die Eltern and das Kind."
+      ru: "Придаточное с dessen или deren. Используйте die Eltern и das Kind."
+      uk: "Підрядне з dessen або deren. Використайте die Eltern і das Kind."
+      de: "Ein Relativsatz mit dessen oder deren. Nimm die Eltern und das Kind."
+    prompt_en: "Those are the parents whose child is new in the class."
+    prompt_ru: "Это родители, ребёнок которых в классе новенький."
+    prompt_uk: "Це батьки, дитина яких у класі новенька."
+    answer: "Das sind die Eltern, deren Kind neu in der Klasse ist."
+    accept:
+      - "Das sind die Eltern, deren Kind in der Klasse neu ist."
+    key_tokens: ["deren"]
+    explain:
+      en: "The pronoun follows the owner. die Eltern is plural, so deren — Kind is neuter, but the noun after the pronoun decides nothing. deren stands before its noun, and the noun has no article: deren Kind, like whose child."
+      ru: "Местоимение смотрит на владельца. die Eltern — множественное число, значит deren; Kind среднего рода, но существительное после местоимения ничего не решает. deren стоит перед существительным, а не после, как русское «ребёнок которых», и артикля у существительного нет: deren Kind."
+      uk: "Займенник дивиться на власника. die Eltern — множина, отже deren; Kind середнього роду, але іменник після займенника нічого не вирішує. deren стоїть перед іменником, а не після, як українське «дитина яких», і артикля іменник не має: deren Kind."
+      de: "Das Pronomen richtet sich nach dem Besitzer. die Eltern stehen im Plural, also deren — Kind ist neutral, aber das Nomen nach dem Pronomen entscheidet nichts. deren steht vor seinem Nomen, und das Nomen hat keinen Artikel: deren Kind."

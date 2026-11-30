@@ -1,0 +1,131 @@
+# Delayed probe family 1 of 6 — ONE competence: building the passive in the Perfekt, cold:
+# sein and never haben, worden and never geworden, and both where they belong. Three
+# parallel translate variants, each one plain report of something that was done. Served in
+# authoring order across the 2/7/21 delays — one retention curve over one form.
+#
+# The tag is B1's, and the form is the one B1 left unprobed: the family of konsum-umwelt
+# holds the written wurde at all three delays, on purpose, and says so. This unit teaches
+# the tenses as one system and speaks its scene in the Perfekt (Bisher sind vierzehn Räder
+# repariert worden), so the spoken form gets its delayed check here.
+#
+# wurde reports the same event and is correct German, so the instruction names the Perfekt
+# in every variant, and each variant declares focus_evidence: `failed` is haben in front
+# of worden, geworden, or sein with no worden at all; `retained` is sein with worden closing
+# the sentence. A wurde-sentence and an active sentence are wrong and unattributed — the
+# learner did not do what was asked, and did not make the tag's error either. The errors swap or drop a word and
+# add none, so the tag is not in `insertionErrors`.
+#
+# The instruction also names the verb and the noun: «билеты» is as much die Tickets as die
+# Karten. Where the time phrase may open the sentence, both orders are accepted.
+#
+# One form and one register across the three: subject + sein + time phrase + Partizip II +
+# worden, a statement in conversation. Singular, plural, singular. No agent and no state
+# passive — a sentence with schon would invite ist verkauft.
+#
+# Content fresh against the practice union: the practised participles are gegründet,
+# gepflanzt, organisiert, gebracht, eingeladen and getauscht. This family uses renoviert,
+# verkauft and unterschrieben.
+#
+# arming: the two practice items in which the learner builds the Perfekt passive. The item
+# on the Plusquamperfekt is a choice of meaning and arms nothing.
+topic: gesellschaft-engagement
+role: probe
+title:
+  en: "Delayed check — the passive in the Perfekt"
+  ru: "Отложенная проверка — пассив в перфекте"
+  uk: "Відкладена перевірка — пасив у перфекті"
+  de: "Kontrolle mit Abstand — das Passiv im Perfekt"
+arming:
+  - b2/gesellschaft-engagement::cloze-passiv-zeiten-garten
+  - b2/gesellschaft-engagement::uebersetzen-fest-organisiert
+items:
+  - id: variant-a
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: passiv-vergangenheit
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:hat|haben)(?!\\p{L}).*(?<!\\p{L})worden(?!\\p{L})"
+        - "(?<!\\p{L})geworden(?!\\p{L})"
+        - "^(?!.*(?<!\\p{L})worden(?!\\p{L})).*(?<!\\p{L})(?:ist|sind)(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})ist(?!\\p{L}).*(?<!\\p{L})worden$"
+    instruction:
+      en: "Tell it in conversation: the passive in the Perfekt. Use renovieren and der Raum."
+      ru: "Расскажите это в разговоре: пассив в перфекте. Используйте renovieren и der Raum."
+      uk: "Розкажіть це в розмові: пасив у перфекті. Використайте renovieren і der Raum."
+      de: "Erzähl es im Gespräch: Passiv im Perfekt. Nimm renovieren und der Raum."
+    prompt_en: "The room was renovated last year."
+    prompt_ru: "Помещение отремонтировали в прошлом году."
+    prompt_uk: "Приміщення відремонтували торік."
+    answer: "Der Raum ist letztes Jahr renoviert worden."
+    accept:
+      - "Letztes Jahr ist der Raum renoviert worden."
+      - "Der Raum ist im letzten Jahr renoviert worden."
+      - "Im letzten Jahr ist der Raum renoviert worden."
+    key_tokens: ["ist", "worden"]
+    explain:
+      en: "The Perfekt of the passive is the Perfekt of werden, and werden takes sein: ist, never hat. Its participle inside a passive is worden, without ge-, and it closes the sentence behind the Partizip II: ist … renoviert worden. geworden is the full verb, as in Der Raum ist schöner geworden."
+      ru: "Перфект пассива — это перфект глагола werden, а он требует sein: ist, а не hat. Его причастие внутри пассива — worden, без ge-, и оно закрывает предложение после Partizip II: ist … renoviert worden. geworden — полнозначный глагол «стал», как в Der Raum ist schöner geworden."
+      uk: "Перфект пасиву — це перфект дієслова werden, а воно вимагає sein: ist, а не hat. Його дієприкметник усередині пасиву — worden, без ge-, і він закриває речення після Partizip II: ist … renoviert worden. geworden — повнозначне дієслово «став», як у Der Raum ist schöner geworden."
+      de: "Das Perfekt des Passivs ist das Perfekt von werden, und werden bildet es mit sein: ist, nie hat. Sein Partizip heißt im Passiv worden, ohne ge-, und es schließt den Satz hinter dem Partizip II: ist … renoviert worden. geworden ist das Vollverb, wie in Der Raum ist schöner geworden."
+
+  - id: variant-b
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: passiv-vergangenheit
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:hat|haben)(?!\\p{L}).*(?<!\\p{L})worden(?!\\p{L})"
+        - "(?<!\\p{L})geworden(?!\\p{L})"
+        - "^(?!.*(?<!\\p{L})worden(?!\\p{L})).*(?<!\\p{L})(?:ist|sind)(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})sind(?!\\p{L}).*(?<!\\p{L})worden$"
+    instruction:
+      en: "Tell it in conversation: the passive in the Perfekt. Use verkaufen and die Karten."
+      ru: "Расскажите это в разговоре: пассив в перфекте. Используйте verkaufen и die Karten."
+      uk: "Розкажіть це в розмові: пасив у перфекті. Використайте verkaufen і die Karten."
+      de: "Erzähl es im Gespräch: Passiv im Perfekt. Nimm verkaufen und die Karten."
+    prompt_en: "The tickets were sold yesterday."
+    prompt_ru: "Билеты продали вчера."
+    prompt_uk: "Квитки продали вчора."
+    answer: "Die Karten sind gestern verkauft worden."
+    accept:
+      - "Gestern sind die Karten verkauft worden."
+      - "Die Tickets sind gestern verkauft worden."
+      - "Gestern sind die Tickets verkauft worden."
+    key_tokens: ["sind", "worden"]
+    explain:
+      en: "The Perfekt of the passive is the Perfekt of werden, and werden takes sein: sind, never haben. Its participle inside a passive is worden, without ge-, and it closes the sentence behind the Partizip II: sind … verkauft worden. The active habit — Wir haben die Karten verkauft — is where haben comes from."
+      ru: "Перфект пассива — это перфект глагола werden, а он требует sein: sind, а не haben. Его причастие внутри пассива — worden, без ge-, и оно закрывает предложение после Partizip II: sind … verkauft worden. Глагол haben приходит из привычного актива — Wir haben die Karten verkauft."
+      uk: "Перфект пасиву — це перфект дієслова werden, а воно вимагає sein: sind, а не haben. Його дієприкметник усередині пасиву — worden, без ge-, і він закриває речення після Partizip II: sind … verkauft worden. Дієслово haben приходить зі звичного активу — Wir haben die Karten verkauft."
+      de: "Das Perfekt des Passivs ist das Perfekt von werden, und werden bildet es mit sein: sind, nie haben. Sein Partizip heißt im Passiv worden, ohne ge-, und es schließt den Satz hinter dem Partizip II: sind … verkauft worden. Das haben kommt aus dem gewohnten Aktivsatz — Wir haben die Karten verkauft."
+
+  - id: variant-c
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: passiv-vergangenheit
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:hat|haben)(?!\\p{L}).*(?<!\\p{L})worden(?!\\p{L})"
+        - "(?<!\\p{L})geworden(?!\\p{L})"
+        - "^(?!.*(?<!\\p{L})worden(?!\\p{L})).*(?<!\\p{L})(?:ist|sind)(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})ist(?!\\p{L}).*(?<!\\p{L})worden$"
+    instruction:
+      en: "Tell it in conversation: the passive in the Perfekt. Use unterschreiben and der Vertrag."
+      ru: "Расскажите это в разговоре: пассив в перфекте. Используйте unterschreiben и der Vertrag."
+      uk: "Розкажіть це в розмові: пасив у перфекті. Використайте unterschreiben і der Vertrag."
+      de: "Erzähl es im Gespräch: Passiv im Perfekt. Nimm unterschreiben und der Vertrag."
+    prompt_en: "The contract was signed on Monday."
+    prompt_ru: "Договор подписали в понедельник."
+    prompt_uk: "Договір підписали в понеділок."
+    answer: "Der Vertrag ist am Montag unterschrieben worden."
+    accept:
+      - "Am Montag ist der Vertrag unterschrieben worden."
+    key_tokens: ["ist", "worden"]
+    explain:
+      en: "The Perfekt of the passive is the Perfekt of werden, and werden takes sein: ist, never hat. Its participle inside a passive is worden, without ge-, and it closes the sentence behind the Partizip II: ist … unterschrieben worden. geworden is the full verb, to become, and has no place in a passive."
+      ru: "Перфект пассива — это перфект глагола werden, а он требует sein: ist, а не hat. Его причастие внутри пассива — worden, без ge-, и оно закрывает предложение после Partizip II: ist … unterschrieben worden. geworden — полнозначный глагол «стал», в пассиве ему не место."
+      uk: "Перфект пасиву — це перфект дієслова werden, а воно вимагає sein: ist, а не hat. Його дієприкметник усередині пасиву — worden, без ge-, і він закриває речення після Partizip II: ist … unterschrieben worden. geworden — повнозначне дієслово «став», у пасиві йому не місце."
+      de: "Das Perfekt des Passivs ist das Perfekt von werden, und werden bildet es mit sein: ist, nie hat. Sein Partizip heißt im Passiv worden, ohne ge-, und es schließt den Satz hinter dem Partizip II: ist … unterschrieben worden. geworden ist das Vollverb und hat im Passiv keinen Platz."

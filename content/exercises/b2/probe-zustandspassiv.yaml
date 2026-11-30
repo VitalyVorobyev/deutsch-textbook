@@ -1,0 +1,141 @@
+# Delayed probe family 2 of 6 — ONE competence: choosing between werden and sein in front
+# of a Partizip II, cold: sein for the result that is there, werden for the work that is
+# still going on. Three parallel translate variants, each one sentence that holds both — a
+# finished half with schon and a running half with noch. Served in authoring order across
+# the 2/7/21 delays — one retention curve over one decision.
+#
+# Translate rather than cloze: a gap would hand over the frame and leave a choice between
+# two words. Both halves in one sentence, because either half alone can be defended in the
+# other form: ist schon bezahlt and wird schon bezahlt are both German until a second half
+# says what is still to come. Each variant pins both auxiliaries and declares
+# focus_evidence, because two correct renderings must not be charged to the tag: the
+# Russian and Ukrainian prompts say the running half actively («его ещё упаковывают»), so
+# aber man packt es noch ein is good German that the instruction merely did not ask for,
+# and worden in the first half answers another question — when it was done. `failed` is
+# werden in front of the first participle, sein in front of the second, or a first
+# participle with no sein before it (the dropped «есть»); `retained` is both auxiliaries in
+# their halves. The errors exchange or drop a word and add none, so the tag is not in
+# `insertionErrors`.
+#
+# Each prompt decides the form in its own language: English with is already … / is still
+# being …, Russian and Ukrainian with the participle of the finished action against the
+# imperfective verb. The instruction names both verbs and the noun.
+#
+# One form and one register across the three: state with schon, comma, aber, process with
+# noch, in a plain statement about preparations. Singular, plural, singular. Only verbs
+# whose action leaves a result. bereits is accepted for schon, and wird aber noch for aber
+# es wird noch.
+#
+# Content fresh against the practice union: the practised pairs are gedeckt and gekocht,
+# geschlossen, geschrieben and verteilt, bezahlt and geputzt, and the scene's repariert.
+# This family uses gekauft and eingepackt, unterschrieben and kopiert, gewaschen and
+# getrocknet.
+#
+# arming: the four written practice items in which the learner chooses between werden and
+# sein, the task set's form item included. Its two listening items arm the listening family
+# instead.
+topic: gesellschaft-engagement
+role: probe
+title:
+  en: "Delayed check — still being done, or done?"
+  ru: "Отложенная проверка — ещё делают или уже сделано?"
+  uk: "Відкладена перевірка — ще роблять чи вже зроблено?"
+  de: "Kontrolle mit Abstand — wird noch gemacht oder ist schon gemacht?"
+arming:
+  - b2/gesellschaft-engagement::cloze-wird-oder-ist
+  - b2/gesellschaft-engagement::uebersetzen-einladungen-geschrieben
+  - b2/gesellschaft-engagement-produktion::uebersetzen-halle-bezahlt
+  - b2/gesellschaft-engagement-aufgabe::aufgabe-form-wird-ist
+items:
+  - id: variant-a
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: zustandspassiv
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:wird|werden)(?!\\p{L}).*(?<!\\p{L})(?:gekauft)(?!\\p{L})"
+        - "(?<!\\p{L})(?:gekauft)(?!\\p{L})(?!.*(?<!\\p{L})(?:wird|werden)(?!\\p{L})).*(?<!\\p{L})(?:ist|sind)(?!\\p{L}).*(?<!\\p{L})(?:eingepackt)(?!\\p{L})"
+        - "^(?!.*(?<!\\p{L})(?:ist|sind)(?!\\p{L}).*(?<!\\p{L})(?:gekauft)(?!\\p{L})).*(?<!\\p{L})(?:gekauft)(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})(?:ist)(?!\\p{L}).*(?<!\\p{L})(?:gekauft)(?!\\p{L}).*(?<!\\p{L})(?:wird)(?!\\p{L}).*(?<!\\p{L})(?:eingepackt)(?!\\p{L})"
+    instruction:
+      en: "One thing is done, the other is still going on. Use kaufen and einpacken; the present is das Geschenk."
+      ru: "Одно уже сделано, другое ещё продолжается. Используйте kaufen и einpacken; «подарок» — das Geschenk."
+      uk: "Одне вже зроблено, інше ще триває. Використайте kaufen і einpacken; «подарунок» — das Geschenk."
+      de: "Das eine ist fertig, das andere läuft noch. Nimm kaufen, einpacken und das Geschenk."
+    prompt_en: "The present is already bought, but it is still being wrapped."
+    prompt_ru: "Подарок уже куплен, но его ещё упаковывают."
+    prompt_uk: "Подарунок уже куплений, але його ще пакують."
+    answer: "Das Geschenk ist schon gekauft, aber es wird noch eingepackt."
+    accept:
+      - "Das Geschenk ist bereits gekauft, aber es wird noch eingepackt."
+      - "Das Geschenk ist schon gekauft, wird aber noch eingepackt."
+      - "Das Geschenk ist bereits gekauft, wird aber noch eingepackt."
+    key_tokens: ["ist", "wird"]
+    explain:
+      en: "The buying is over and its result is there: ist gekauft, a state. The wrapping is going on: wird eingepackt, a process. schon goes with sein and noch with werden. Where English says is being, German always has werden."
+      ru: "Покупка позади, её результат налицо: ist gekauft, состояние. Упаковка ещё идёт: wird eingepackt, процесс. schon сопровождает sein, noch — werden. Проверяйте русским видом: «куплен» — краткое причастие совершенного вида, значит sein; «упаковывают» — несовершенный вид, значит werden."
+      uk: "Купівля позаду, її результат є: ist gekauft, стан. Пакування ще триває: wird eingepackt, процес. schon супроводжує sein, noch — werden. Перевіряйте українським видом: «куплений» — дієприкметник доконаного виду, отже sein; «пакують» — недоконаний вид, отже werden."
+      de: "Das Kaufen ist vorbei, und sein Ergebnis ist da: ist gekauft, ein Zustand. Das Einpacken läuft noch: wird eingepackt, ein Vorgang. schon passt zu sein, noch zu werden."
+
+  - id: variant-b
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: zustandspassiv
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:wird|werden)(?!\\p{L}).*(?<!\\p{L})(?:unterschrieben)(?!\\p{L})"
+        - "(?<!\\p{L})(?:unterschrieben)(?!\\p{L})(?!.*(?<!\\p{L})(?:wird|werden)(?!\\p{L})).*(?<!\\p{L})(?:ist|sind)(?!\\p{L}).*(?<!\\p{L})(?:kopiert)(?!\\p{L})"
+        - "^(?!.*(?<!\\p{L})(?:ist|sind)(?!\\p{L}).*(?<!\\p{L})(?:unterschrieben)(?!\\p{L})).*(?<!\\p{L})(?:unterschrieben)(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})(?:sind)(?!\\p{L}).*(?<!\\p{L})(?:unterschrieben)(?!\\p{L}).*(?<!\\p{L})(?:werden)(?!\\p{L}).*(?<!\\p{L})(?:kopiert)(?!\\p{L})"
+    instruction:
+      en: "One thing is done, the other is still going on. Use unterschreiben and kopieren; the letters are die Briefe."
+      ru: "Одно уже сделано, другое ещё продолжается. Используйте unterschreiben и kopieren; «письма» — die Briefe."
+      uk: "Одне вже зроблено, інше ще триває. Використайте unterschreiben і kopieren; «листи» — die Briefe."
+      de: "Das eine ist fertig, das andere läuft noch. Nimm unterschreiben, kopieren und die Briefe."
+    prompt_en: "The letters are already signed, but they are still being copied."
+    prompt_ru: "Письма уже подписаны, но их ещё копируют."
+    prompt_uk: "Листи вже підписані, але їх іще копіюють."
+    answer: "Die Briefe sind schon unterschrieben, aber sie werden noch kopiert."
+    accept:
+      - "Die Briefe sind bereits unterschrieben, aber sie werden noch kopiert."
+      - "Die Briefe sind schon unterschrieben, werden aber noch kopiert."
+      - "Die Briefe sind bereits unterschrieben, werden aber noch kopiert."
+    key_tokens: ["sind", "werden"]
+    explain:
+      en: "The signing is over and its result is there: sind unterschrieben, a state. The copying is going on: werden kopiert, a process. schon goes with sein and noch with werden. Where English says are being, German always has werden."
+      ru: "Подписывать закончили, результат налицо: sind unterschrieben, состояние. Копирование ещё идёт: werden kopiert, процесс. schon сопровождает sein, noch — werden. Проверяйте русским видом: «подписаны» — краткое причастие совершенного вида, значит sein; «копируют» — несовершенный вид, значит werden."
+      uk: "Підписувати закінчили, результат є: sind unterschrieben, стан. Копіювання ще триває: werden kopiert, процес. schon супроводжує sein, noch — werden. Перевіряйте українським видом: «підписані» — дієприкметник доконаного виду, отже sein; «копіюють» — недоконаний вид, отже werden."
+      de: "Das Unterschreiben ist vorbei, und sein Ergebnis ist da: sind unterschrieben, ein Zustand. Das Kopieren läuft noch: werden kopiert, ein Vorgang. schon passt zu sein, noch zu werden."
+
+  - id: variant-c
+    outcomes: [projekt-vorstellen]
+    type: translate
+    focus: zustandspassiv
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:wird|werden)(?!\\p{L}).*(?<!\\p{L})(?:gewaschen)(?!\\p{L})"
+        - "(?<!\\p{L})(?:gewaschen)(?!\\p{L})(?!.*(?<!\\p{L})(?:wird|werden)(?!\\p{L})).*(?<!\\p{L})(?:ist|sind)(?!\\p{L}).*(?<!\\p{L})(?:getrocknet)(?!\\p{L})"
+        - "^(?!.*(?<!\\p{L})(?:ist|sind)(?!\\p{L}).*(?<!\\p{L})(?:gewaschen)(?!\\p{L})).*(?<!\\p{L})(?:gewaschen)(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})(?:ist)(?!\\p{L}).*(?<!\\p{L})(?:gewaschen)(?!\\p{L}).*(?<!\\p{L})(?:wird)(?!\\p{L}).*(?<!\\p{L})(?:getrocknet)(?!\\p{L})"
+    instruction:
+      en: "One thing is done, the other is still going on. Use waschen and trocknen; the laundry is die Wäsche."
+      ru: "Одно уже сделано, другое ещё продолжается. Используйте waschen и trocknen; «бельё» — die Wäsche."
+      uk: "Одне вже зроблено, інше ще триває. Використайте waschen і trocknen; «білизна» — die Wäsche."
+      de: "Das eine ist fertig, das andere läuft noch. Nimm waschen, trocknen und die Wäsche."
+    prompt_en: "The laundry is already washed, but it is still being dried."
+    prompt_ru: "Бельё уже постирано, но его ещё сушат."
+    prompt_uk: "Білизна вже випрана, але її ще сушать."
+    answer: "Die Wäsche ist schon gewaschen, aber sie wird noch getrocknet."
+    accept:
+      - "Die Wäsche ist bereits gewaschen, aber sie wird noch getrocknet."
+      - "Die Wäsche ist schon gewaschen, wird aber noch getrocknet."
+      - "Die Wäsche ist bereits gewaschen, wird aber noch getrocknet."
+    key_tokens: ["ist", "wird"]
+    explain:
+      en: "The washing is over and its result is there: ist gewaschen, a state. The drying is going on: wird getrocknet, a process. schon goes with sein and noch with werden. Where English says is being, German always has werden."
+      ru: "Стирка позади, её результат налицо: ist gewaschen, состояние. Сушка ещё идёт: wird getrocknet, процесс. schon сопровождает sein, noch — werden. Проверяйте русским видом: «постирано» — краткое причастие совершенного вида, значит sein; «сушат» — несовершенный вид, значит werden."
+      uk: "Прання позаду, його результат є: ist gewaschen, стан. Сушіння ще триває: wird getrocknet, процес. schon супроводжує sein, noch — werden. Перевіряйте українським видом: «випрана» — дієприкметник доконаного виду, отже sein; «сушать» — недоконаний вид, отже werden."
+      de: "Das Waschen ist vorbei, und sein Ergebnis ist da: ist gewaschen, ein Zustand. Das Trocknen läuft noch: wird getrocknet, ein Vorgang. schon passt zu sein, noch zu werden."

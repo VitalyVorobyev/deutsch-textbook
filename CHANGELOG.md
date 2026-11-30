@@ -13,6 +13,14 @@ GitHub Release notes.
 
 ### Changed
 
+- **B2.4 Gesellschaft & Engagement, the fourth B2 unit.** It teaches the passive in every tense
+  (*wird repariert*, *wurde repariert*, *ist repariert worden*), the difference between a process
+  and its result (*wird repariert* · *ist repariert*), the passive without a subject (*Den Kindern
+  wird geholfen*), and relative clauses with *dessen* and *deren* and with a preposition. In its
+  listening task Frau Kern presents the house's project to Timo: old children's bikes are repaired
+  in the courtyard for a primary school, and he offers to help. The unit has an article, a
+  reading, a word deck and four recordings.
+
 - **B2.3 Gesundheit & Lebensstil, the third B2 unit.** It teaches one cause said three ways
   (*weil*, *deshalb*, *wegen des Schlafmangels*), *je … desto* with a noun (*je mehr Kaffee, desto
   weniger Schlaf*), and negation in degrees: *kaum*, *keineswegs*, *weder … noch*, *un-* and

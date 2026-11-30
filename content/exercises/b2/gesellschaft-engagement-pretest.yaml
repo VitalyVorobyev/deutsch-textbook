@@ -1,0 +1,69 @@
+# Diagnostic generation, not practice: three guesses before the article, one per taught
+# point (what sein + Partizip II says, which of dessen and deren an owner takes, what
+# becomes of a dative in the passive). No focus tags — a pretest is never weakness evidence —
+# and the middle item is a cloze with its two candidates named, so it is a determinate
+# choice. None of these surfaces returns in a probe family.
+topic: gesellschaft-engagement
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — drei Vermutungen"
+items:
+  - id: pre-mc-buero-geschlossen
+    outcomes: [vorgang-oder-zustand-verstehen]
+    type: mc
+    prompt: "An einer Tür steht: „Das Büro ist heute geschlossen.“ Was bedeutet das?"
+    options:
+      - "Jemand schließt das Büro gerade ab."
+      - "Das Büro ist heute zu; man kommt nicht hinein."
+      - "Das Büro wurde geschlossen und zieht in ein anderes Haus."
+    correct: 1
+    translation:
+      en: "A sign on a door says: “Das Büro ist heute geschlossen.” What does that mean?"
+      ru: "На двери написано: „Das Büro ist heute geschlossen.“ Что это значит?"
+      uk: "На дверях написано: „Das Büro ist heute geschlossen.“ Що це означає?"
+    explain:
+      en: "sein + Partizip II names a state: the closing is over, and the result is what you find. If somebody were locking up at this moment, German would say wird geschlossen. The chapter shows the passive in all its tenses and, beside it, this second form, which answers a different question: not what is happening, but how things are now."
+      ru: "sein + Partizip II называет состояние: закрывать уже закончили, и перед вами результат — «закрыт». Если бы кто-то запирал дверь прямо сейчас, по-немецки сказали бы wird geschlossen — «закрывают». Раздел показывает пассив во всех временах и рядом с ним эту вторую форму, которая отвечает на другой вопрос: не что происходит, а как обстоят дела сейчас."
+      uk: "sein + Partizip II називає стан: зачиняти вже закінчили, і перед вами результат — «зачинений». Якби хтось замикав двері саме зараз, німецькою сказали б wird geschlossen — «зачиняють». Розділ показує пасив у всіх часах і поряд із ним цю другу форму, яка відповідає на інше запитання: не що відбувається, а як стоять справи зараз."
+      de: "sein + Partizip II nennt einen Zustand: Das Schließen ist vorbei, und man sieht das Ergebnis. Würde gerade jemand abschließen, hieße es wird geschlossen. Das Kapitel zeigt das Passiv in allen Zeiten und daneben diese zweite Form, die auf eine andere Frage antwortet: nicht was geschieht, sondern wie es jetzt ist."
+
+  - id: pre-cloze-dessen-oder-deren
+    outcomes: [projekt-vorstellen]
+    type: cloze
+    instruction:
+      en: "dessen or deren? Fill in the word for whose."
+      ru: "dessen или deren? Впишите слово, которое значит «которой», «чей»."
+      uk: "dessen чи deren? Впишіть слово, яке означає «якої», «чий»."
+      de: "dessen oder deren? Ergänze das Wort für den Besitzer."
+    text: "Das ist die Nachbarin, {{deren}} Sohn bei uns im Haus wohnt."
+    translation:
+      en: "That is the neighbour whose son lives in our house."
+      ru: "Это соседка, сын которой живёт в нашем доме."
+      uk: "Це сусідка, син якої живе в нашому будинку."
+    explain:
+      en: "The word looks back at the owner, not forward at the thing owned. die Nachbarin is feminine, so deren — although Sohn is masculine. English has one whose for every owner; German has two, and the chapter shows how to choose between them and where the noun after them loses its article."
+      ru: "Слово смотрит назад, на владельца, а не вперёд, на то, что ему принадлежит. die Nachbarin женского рода — значит deren, хотя Sohn мужского рода. По-русски это «сын которой»: «которой» тоже согласуется с соседкой, только стоит после существительного. Раздел показывает, как выбирать между dessen и deren и почему существительное после них теряет артикль."
+      uk: "Слово дивиться назад, на власника, а не вперед, на те, що йому належить. die Nachbarin жіночого роду — отже deren, хоча Sohn чоловічого роду. Українською це «син якої»: «якої» теж узгоджується із сусідкою, тільки стоїть після іменника. Розділ показує, як обирати між dessen і deren і чому іменник після них втрачає артикль."
+      de: "Das Wort schaut zurück auf den Besitzer, nicht nach vorn auf das, was ihm gehört. die Nachbarin ist feminin, also deren — obwohl Sohn maskulin ist. Das Kapitel zeigt, wie man zwischen dessen und deren wählt und warum das Nomen danach keinen Artikel hat."
+
+  - id: pre-mc-den-gaesten-gedankt
+    outcomes: [projekt-vorstellen]
+    type: mc
+    prompt: "„Man dankt den Gästen.“ Wie heißt der Satz im Passiv?"
+    options:
+      - "Die Gäste werden gedankt."
+      - "Den Gästen wird gedankt."
+      - "Den Gästen werden gedankt."
+    correct: 1
+    translation:
+      en: "“People thank the guests.” What is the sentence in the passive?"
+      ru: "«Гостей благодарят». Как это предложение звучит в пассиве?"
+      uk: "«Гостям дякують». Як це речення звучить у пасиві?"
+    explain:
+      en: "danken takes the dative, and a dative stays a dative in the passive. The sentence then has no subject, and its verb stands in the singular: Den Gästen wird gedankt. English would make the guests the subject — the guests are thanked — and the chapter shows why German cannot follow."
+      ru: "danken требует датива, а датив в пассиве остаётся дативом. Подлежащего в предложении тогда нет, и глагол стоит в единственном числе: Den Gästen wird gedankt. Сделать гостей подлежащим — Die Gäste werden gedankt — нельзя, и раздел объясняет почему."
+      uk: "danken вимагає датива, а датив у пасиві лишається дативом. Підмета в реченні тоді немає, і дієслово стоїть в однині: Den Gästen wird gedankt. Зробити гостей підметом — Die Gäste werden gedankt — не можна, і розділ пояснює чому."
+      de: "danken hat ein Dativobjekt, und ein Dativ bleibt im Passiv ein Dativ. Der Satz hat dann kein Subjekt, und sein Verb steht im Singular: Den Gästen wird gedankt. Das Kapitel zeigt, warum Die Gäste werden gedankt nicht geht."
