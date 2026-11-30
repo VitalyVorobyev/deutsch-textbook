@@ -13,6 +13,13 @@ GitHub Release notes.
 
 ### Changed
 
+- **B2.3 Gesundheit & Lebensstil, the third B2 unit.** It teaches one cause said three ways
+  (*weil*, *deshalb*, *wegen des Schlafmangels*), *je … desto* with a noun (*je mehr Kaffee, desto
+  weniger Schlaf*), and negation in degrees: *kaum*, *keineswegs*, *weder … noch*, *un-* and
+  *-los*. In its listening task Lena has hardly slept since her early shifts, and Timo talks her
+  into the sleep course her health insurer offers. The unit has an article, a reading, a word deck
+  and four recordings.
+
 - **B2.2 Beziehungen & Generationen, the second B2 unit.** It teaches the adjective endings as one
   system, including after *alle* and *viele*, the preposition a noun brings (*die Angst vor*, *die
   Sehnsucht nach*), and what *doch, ja, eben, halt, wohl* and *eigentlich* add to a sentence. In

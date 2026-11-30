@@ -1,0 +1,102 @@
+# Delayed probe family 2 of 4 — ONE competence: building je … desto, cold, when each
+# comparative brings a noun: mehr or weniger stays with its noun at the head of its half,
+# the verb of the je-half waits at the end, and the verb of the desto-half follows the
+# whole group. Three parallel translate variants. Served in authoring order across the
+# 2/7/21 delays — one retention curve over one pattern.
+#
+# Translate rather than cloze or order: the confusion is where four words stand, and both
+# other formats would hand over part of the order. Each variant pins the two nouns and the
+# two verbs, so a subject pushed between comparative and noun, a verb that stays behind the
+# subject and a verb sent to the end of the desto-half are each seen as a displaced pin.
+# The errors move words and add none, so the tag owes no focus_evidence. desto and umso are
+# both accepted and neither is pinned: no item of this unit grades one against the other.
+#
+# One form and one register across the three: mehr or weniger + noun in both halves, two
+# full clauses, a plain statement about a habit. The direction changes (mehr … weniger,
+# weniger … mehr), so no variant is answered by the one before it. No plain comparative and
+# no verbless short form.
+#
+# Content fresh against the practice union: the practised pairs are Zucker and Durst, Sport
+# and Rückenschmerzen, Zucker and Energie, Bewegung. This family uses Obst and Schokolade,
+# Zeit and Fehler, Wasser and Kopfschmerzen.
+#
+# arming: the four practice items in which the learner places a noun group in a je … desto
+# sentence.
+topic: gesundheit-lebensstil
+role: probe
+title:
+  en: "Delayed check — je … desto with mehr and weniger + noun"
+  ru: "Отложенная проверка — je … desto с mehr и weniger + существительное"
+  uk: "Відкладена перевірка — je … desto з mehr і weniger + іменник"
+  de: "Kontrolle mit Abstand — je … desto mit mehr und weniger + Nomen"
+arming:
+  - b2/gesundheit-lebensstil::mc-desto-nomengruppe
+  - b2/gesundheit-lebensstil::order-je-mehr-sport
+  - b2/gesundheit-lebensstil-produktion::uebersetzen-je-mehr-zucker
+  - b2/gesundheit-lebensstil-produktion::cloze-desto-mehr-bewegung
+items:
+  - id: variant-a
+    outcomes: [ursachen-folgen-erklaeren]
+    type: translate
+    focus: je-desto-nomen
+    instruction:
+      en: "Translate with je … desto as two full clauses. Keep mehr and weniger together with their nouns."
+      ru: "Переведите с je … desto, двумя полными предложениями. Не отрывайте mehr и weniger от их существительных."
+      uk: "Перекладіть із je … desto, двома повними реченнями. Не відривайте mehr і weniger від їхніх іменників."
+      de: "Übersetz mit je … desto in zwei ganzen Sätzen. Lass mehr und weniger bei ihren Nomen."
+    prompt_en: "The more fruit I eat, the less chocolate I need."
+    prompt_ru: "Чем больше фруктов я ем, тем меньше шоколада мне нужно."
+    prompt_uk: "Що більше фруктів я їм, то менше шоколаду мені потрібно."
+    answer: "Je mehr Obst ich esse, desto weniger Schokolade brauche ich."
+    accept:
+      - "Je mehr Obst ich esse, umso weniger Schokolade brauche ich."
+    key_tokens: ["Obst", "esse", "Schokolade", "brauche"]
+    explain:
+      en: "mehr Obst opens the je-half as one piece, and esse closes it. weniger Schokolade fills position 1 of the main clause together with desto, so brauche follows the whole group at once and ich comes after it. umso is accepted for desto."
+      ru: "mehr Obst целиком открывает половину с je, а esse её закрывает. weniger Schokolade вместе с desto занимает первое место главного предложения, поэтому brauche идёт сразу после всей группы, а ich — за ним. Вместо desto принимается umso."
+      uk: "mehr Obst цілою відкриває половину з je, а esse її закриває. weniger Schokolade разом із desto займає перше місце головного речення, тому brauche йде одразу після всієї групи, а ich — за ним. Замість desto приймається umso."
+      de: "mehr Obst eröffnet den je-Teil als Ganzes, und esse schließt ihn. weniger Schokolade füllt mit desto die Position 1 des Hauptsatzes, also folgt brauche sofort nach der ganzen Gruppe und ich danach. Statt desto wird umso akzeptiert."
+
+  - id: variant-b
+    outcomes: [ursachen-folgen-erklaeren]
+    type: translate
+    focus: je-desto-nomen
+    instruction:
+      en: "Translate with je … desto as two full clauses. Keep mehr and weniger together with their nouns."
+      ru: "Переведите с je … desto, двумя полными предложениями. Не отрывайте mehr и weniger от их существительных."
+      uk: "Перекладіть із je … desto, двома повними реченнями. Не відривайте mehr і weniger від їхніх іменників."
+      de: "Übersetz mit je … desto in zwei ganzen Sätzen. Lass mehr und weniger bei ihren Nomen."
+    prompt_en: "The less time we have, the more mistakes we make."
+    prompt_ru: "Чем меньше у нас времени, тем больше ошибок мы делаем."
+    prompt_uk: "Що менше в нас часу, то більше помилок ми робимо."
+    answer: "Je weniger Zeit wir haben, desto mehr Fehler machen wir."
+    accept:
+      - "Je weniger Zeit wir haben, umso mehr Fehler machen wir."
+    key_tokens: ["Zeit", "haben", "Fehler", "machen"]
+    explain:
+      en: "weniger Zeit opens the je-half as one piece, and haben closes it. mehr Fehler fills position 1 of the main clause together with desto, so machen follows the whole group at once and wir comes after it. umso is accepted for desto."
+      ru: "weniger Zeit целиком открывает половину с je, а haben её закрывает. mehr Fehler вместе с desto занимает первое место главного предложения, поэтому machen идёт сразу после всей группы, а wir — за ним. Вместо desto принимается umso."
+      uk: "weniger Zeit цілою відкриває половину з je, а haben її закриває. mehr Fehler разом із desto займає перше місце головного речення, тому machen йде одразу після всієї групи, а wir — за ним. Замість desto приймається umso."
+      de: "weniger Zeit eröffnet den je-Teil als Ganzes, und haben schließt ihn. mehr Fehler füllt mit desto die Position 1 des Hauptsatzes, also folgt machen sofort nach der ganzen Gruppe und wir danach. Statt desto wird umso akzeptiert."
+
+  - id: variant-c
+    outcomes: [ursachen-folgen-erklaeren]
+    type: translate
+    focus: je-desto-nomen
+    instruction:
+      en: "Translate with je … desto as two full clauses. Keep mehr and weniger together with their nouns. Headaches are Kopfschmerzen."
+      ru: "Переведите с je … desto, двумя полными предложениями. Не отрывайте mehr и weniger от их существительных. «Головные боли» — Kopfschmerzen."
+      uk: "Перекладіть із je … desto, двома повними реченнями. Не відривайте mehr і weniger від їхніх іменників. «Головний біль» — Kopfschmerzen."
+      de: "Übersetz mit je … desto in zwei ganzen Sätzen. Lass mehr und weniger bei ihren Nomen. Nimm Kopfschmerzen."
+    prompt_en: "The more water he drinks, the fewer headaches he has."
+    prompt_ru: "Чем больше воды он пьёт, тем меньше у него головных болей."
+    prompt_uk: "Що більше води він п'є, то менше в нього головного болю."
+    answer: "Je mehr Wasser er trinkt, desto weniger Kopfschmerzen hat er."
+    accept:
+      - "Je mehr Wasser er trinkt, umso weniger Kopfschmerzen hat er."
+    key_tokens: ["Wasser", "trinkt", "Kopfschmerzen", "hat"]
+    explain:
+      en: "mehr Wasser opens the je-half as one piece, and trinkt closes it. weniger Kopfschmerzen fills position 1 of the main clause together with desto, so hat follows the whole group at once and er comes after it. umso is accepted for desto."
+      ru: "mehr Wasser целиком открывает половину с je, а trinkt её закрывает. weniger Kopfschmerzen вместе с desto занимает первое место главного предложения, поэтому hat идёт сразу после всей группы, а er — за ним. Вместо desto принимается umso."
+      uk: "mehr Wasser цілою відкриває половину з je, а trinkt її закриває. weniger Kopfschmerzen разом із desto займає перше місце головного речення, тому hat іде одразу після всієї групи, а er — за ним. Замість desto приймається umso."
+      de: "mehr Wasser eröffnet den je-Teil als Ganzes, und trinkt schließt ihn. weniger Kopfschmerzen füllt mit desto die Position 1 des Hauptsatzes, also folgt hat sofort nach der ganzen Gruppe und er danach. Statt desto wird umso akzeptiert."

@@ -144,6 +144,9 @@ export const focusIntroducedBy: Record<string, string> = {
   'adjektiv-nach-mengenwort': 'beziehungen-generationen',
   'nomen-praeposition': 'beziehungen-generationen',
   modalpartikel: 'beziehungen-generationen',
+  'kausal-nominal': 'gesundheit-lebensstil',
+  'je-desto-nomen': 'gesundheit-lebensstil',
+  negationswort: 'gesundheit-lebensstil',
 };
 
 /**

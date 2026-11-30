@@ -85,9 +85,9 @@ describe('safe editorial article preview', () => {
       const coverage = languageCoverage(topic.id, topic.article, text);
       for (const entry of coverage.languages) totals[entry.language][entry.status] += 1;
     }
-    expect(totals.en).toEqual({ complete: 59, partial: 0, unsupported: 0 });
-    expect(totals.ru).toEqual({ complete: 59, partial: 0, unsupported: 0 });
-    expect(totals.uk).toEqual({ complete: 59, partial: 0, unsupported: 0 });
-    expect(totals.de).toEqual({ complete: 22, partial: 0, unsupported: 37 });
+    expect(totals.en).toEqual({ complete: 60, partial: 0, unsupported: 0 });
+    expect(totals.ru).toEqual({ complete: 60, partial: 0, unsupported: 0 });
+    expect(totals.uk).toEqual({ complete: 60, partial: 0, unsupported: 0 });
+    expect(totals.de).toEqual({ complete: 23, partial: 0, unsupported: 37 });
   });
 });

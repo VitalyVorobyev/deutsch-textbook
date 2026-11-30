@@ -1,0 +1,69 @@
+# Diagnostic generation, not practice: three guesses before the article, one per taught
+# point (a noun needs wegen where a clause needs weil, the verb after desto and its noun
+# group, how much kaum leaves). No focus tags — a pretest is never weakness evidence —
+# and the first item is a cloze with its three candidates named, so it is a determinate
+# choice. None of these surfaces returns in a probe family.
+topic: gesundheit-lebensstil
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — drei Vermutungen"
+items:
+  - id: pre-cloze-wegen-oder-weil
+    outcomes: [ursachen-folgen-erklaeren]
+    type: cloze
+    instruction:
+      en: "Weil, Wegen or Deshalb? Fill in the word that fits in front of the noun."
+      ru: "Weil, Wegen или Deshalb? Впишите слово, которое подходит перед существительным."
+      uk: "Weil, Wegen чи Deshalb? Впишіть слово, яке пасує перед іменником."
+      de: "Weil, Wegen oder Deshalb? Ergänze das Wort, das vor das Nomen passt."
+    text: "{{Wegen}} des starken Regens bleibe ich heute zu Hause."
+    translation:
+      en: "Because of the heavy rain I am staying at home today."
+      ru: "Из-за сильного дождя я сегодня остаюсь дома."
+      uk: "Через сильний дощ я сьогодні лишаюся вдома."
+    explain:
+      en: "After the gap stands a noun group and no verb of its own, so the word must be a preposition: Wegen des starken Regens. Weil would need a whole clause — Weil es stark regnet. The chapter shows how one cause can be said in three forms, and why written German likes the one with a noun."
+      ru: "После пропуска стоит группа существительного без собственного глагола, значит, нужен предлог: Wegen des starken Regens. Союзу weil потребовалось бы целое предложение — Weil es stark regnet. Раздел показывает, как одну причину можно выразить в трёх формах и почему письменный немецкий предпочитает форму с существительным."
+      uk: "Після пропуску стоїть іменникова група без власного дієслова, отже, потрібен прийменник: Wegen des starken Regens. Сполучникові weil знадобилося б ціле речення — Weil es stark regnet. Розділ показує, як одну причину можна висловити в трьох формах і чому писемна німецька надає перевагу формі з іменником."
+      de: "Nach der Lücke steht eine Nomengruppe ohne eigenes Verb, also muss das Wort eine Präposition sein: Wegen des starken Regens. Weil brauchte einen ganzen Satz — Weil es stark regnet. Das Kapitel zeigt, wie man einen Grund in drei Formen sagen kann und warum geschriebenes Deutsch die Form mit Nomen mag."
+
+  - id: pre-mc-desto-mehr-kaffee
+    outcomes: [ursachen-folgen-erklaeren]
+    type: mc
+    prompt: "Wie geht der Satz richtig weiter? „Je weniger ich schlafe, …“"
+    options:
+      - "desto ich brauche mehr Kaffee."
+      - "desto mehr Kaffee brauche ich."
+      - "desto mehr Kaffee ich brauche."
+    correct: 1
+    translation:
+      en: "How does the sentence continue correctly? “The less I sleep, …” (… the more coffee I need.)"
+      ru: "Как правильно продолжить фразу? «Чем меньше я сплю, …» (… тем больше кофе мне нужно.)"
+      uk: "Як правильно продовжити речення? «Що менше я сплю, …» (… то більше кави мені потрібно.)"
+    explain:
+      en: "After desto comes the comparative, here together with its noun: desto mehr Kaffee. The verb follows that group at once, and the subject comes after it: brauche ich. The chapter takes the pattern you know one step further — with umso, and with mehr and weniger in front of a noun."
+      ru: "После desto идёт сравнительная степень, здесь вместе со своим существительным: desto mehr Kaffee. Глагол следует сразу за этой группой, а подлежащее — после него: brauche ich. Раздел продвигает знакомую вам схему на шаг дальше — с umso и с mehr и weniger перед существительным."
+      uk: "Після desto йде вищий ступінь, тут разом зі своїм іменником: desto mehr Kaffee. Дієслово стоїть одразу за цією групою, а підмет — після нього: brauche ich. Розділ просуває знайому вам схему на крок далі — з umso та з mehr і weniger перед іменником."
+      de: "Nach desto steht der Komparativ, hier zusammen mit seinem Nomen: desto mehr Kaffee. Das Verb folgt direkt auf diese Gruppe, und das Subjekt kommt danach: brauche ich. Das Kapitel führt das Muster, das du kennst, einen Schritt weiter — mit umso und mit mehr und weniger vor einem Nomen."
+
+  - id: pre-mc-kaum-gegessen
+    outcomes: [verneinung-verstehen]
+    type: mc
+    prompt: "Jemand sagt: „Ich habe heute kaum gegessen.“ Was bedeutet das?"
+    options:
+      - "Er hat heute gar nichts gegessen."
+      - "Er hat heute sehr wenig gegessen."
+      - "Er hat heute gerade erst gegessen."
+    correct: 1
+    translation:
+      en: "Somebody says: “Ich habe heute kaum gegessen.” What does that mean?"
+      ru: "Кто-то говорит: „Ich habe heute kaum gegessen.“ Что это значит?"
+      uk: "Хтось каже: „Ich habe heute kaum gegessen.“ Що це означає?"
+    explain:
+      en: "kaum is almost not: a little is left. Whoever has kaum gegessen has eaten very little, but not nothing. German has a whole scale between yes and no, and the chapter shows its steps — kaum, keineswegs, weder … noch — and what each of them leaves standing."
+      ru: "kaum — это «почти не»: немного всё же остаётся. Тот, кто kaum gegessen hat, съел очень мало, но не «ничего». Между «да» и «нет» в немецком есть целая шкала, и раздел показывает её ступени — kaum, keineswegs, weder … noch — и что каждая из них оставляет в силе."
+      uk: "kaum — це «майже не»: трохи таки лишається. Той, хто kaum gegessen hat, з'їв дуже мало, але не «нічого». Між «так» і «ні» в німецькій є ціла шкала, і розділ показує її щаблі — kaum, keineswegs, weder … noch — і що кожен із них лишає чинним."
+      de: "kaum heißt fast nicht: Ein bisschen bleibt. Wer kaum gegessen hat, hat sehr wenig gegessen, aber nicht nichts. Zwischen ja und nein gibt es im Deutschen eine ganze Skala, und das Kapitel zeigt ihre Stufen — kaum, keineswegs, weder … noch — und was jede von ihnen übrig lässt."

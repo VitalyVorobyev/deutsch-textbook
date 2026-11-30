@@ -124,8 +124,8 @@ Course content: articles, items, probes, vocabulary, readings and their language
   - **A B2 serial** waits on the first B2 units (CON-11): the same rule holds, each episode on a topic
     of its own, recycling one the learner has met.
   - **Narration** of the serial belongs to the narration plan (TON-5), not here.
-- **CON-11 · Author B2.3 `gesundheit-lebensstil`** ([contract](../curriculum/b1-b2.md#units)),
-  the third B2 unit; the other ten follow in path order, one per PR. B2.2
+- **CON-11 · Author B2.4 `gesellschaft-engagement`** ([contract](../curriculum/b1-b2.md#units)),
+  the fourth B2 unit; the other nine follow in path order, one per PR. B2.2
   `beziehungen-generationen` is the structural model: its sets, its probe families and its
   listening probe family, and a scene in which two cast members talk to each other. First step:
   the `ship-topic` skill, with a story beat for the owner to choose before any prose, and the
