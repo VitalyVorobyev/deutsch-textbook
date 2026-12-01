@@ -1,0 +1,69 @@
+# Diagnostic generation, not practice: three guesses before the article, one per taught
+# point (who did what in an attribute packed in front of a noun, what comes straight after
+# einerseits, what weder … noch says). No focus tags — a pretest is never weakness
+# evidence — and the middle item is a cloze with its two words named, so it is a
+# determinate choice. None of these surfaces returns in a probe family.
+topic: medien-digital
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогадки"
+  de: "Vor dem Lesen — drei Vermutungen"
+items:
+  - id: pre-mc-von-ihrem-sohn-repariert
+    outcomes: [verdichtete-saetze-lesen]
+    type: mc
+    prompt: "In einer Zeitung steht: „Das von ihrem Sohn reparierte Radio steht wieder in der Küche.“ Was bedeutet das?"
+    options:
+      - "Ihr Sohn hat das Radio repariert."
+      - "Das Radio gehört ihrem Sohn, und jemand hat es repariert."
+      - "Sie hat das Radio für ihren Sohn repariert."
+    correct: 0
+    translation:
+      en: "A newspaper says: “Das von ihrem Sohn reparierte Radio steht wieder in der Küche.” What does that mean?"
+      ru: "В газете написано: «Das von ihrem Sohn reparierte Radio steht wieder in der Küche». Что это значит?"
+      uk: "У газеті написано: «Das von ihrem Sohn reparierte Radio steht wieder in der Küche». Що це означає?"
+    explain:
+      en: "Das and Radio belong together, and everything between them describes the radio: it was repaired, and von ihrem Sohn names who did it. English says the same after the noun — the radio repaired by her son — where German packs it in front. von here is by, not of: the sentence does not say whose radio it is. The chapter shows how to unpack such a group into a relative clause while reading: das Radio, das von ihrem Sohn repariert wurde."
+      ru: "Das и Radio связаны, а всё, что стоит между ними, описывает радио: его починили, и von ihrem Sohn называет того, кто это сделал. По-русски то же самое стоит после существительного — «радио, починенное её сыном», — а в немецком упаковано перед ним. von здесь указывает на деятеля, а не на владельца: чьё это радио, в предложении не сказано. В главе показано, как при чтении разворачивать такую группу в придаточное: das Radio, das von ihrem Sohn repariert wurde."
+      uk: "Das і Radio пов'язані, а все, що стоїть між ними, описує радіо: його полагодили, і von ihrem Sohn називає того, хто це зробив. Українською те саме стоїть після іменника — «радіо, полагоджене її сином», — а в німецькій його запаковано перед ним. von тут указує на діяча, а не на власника: чиє це радіо, у реченні не сказано. У розділі показано, як під час читання розгортати таку групу в підрядне: das Radio, das von ihrem Sohn repariert wurde."
+      de: "Das und Radio gehören zusammen, und alles dazwischen beschreibt das Radio: Es wurde repariert, und von ihrem Sohn nennt, wer das getan hat. von sagt hier, wer handelt, nicht, wem etwas gehört: Wessen Radio es ist, steht nicht im Satz. Das Kapitel zeigt, wie man eine solche Gruppe beim Lesen in einen Relativsatz auspackt: das Radio, das von ihrem Sohn repariert wurde."
+
+  - id: pre-cloze-einerseits-hilft-mir
+    outcomes: [vor-und-nachteile-abwaegen]
+    type: cloze
+    instruction:
+      en: "Two words are missing after Einerseits: hilft and mir. Put them in the order you think is right."
+      ru: "После Einerseits не хватает двух слов: hilft и mir. Расставьте их в том порядке, который кажется вам правильным."
+      uk: "Після Einerseits бракує двох слів: hilft і mir. Розставте їх у тому порядку, який здається вам правильним."
+      de: "Nach Einerseits fehlen zwei Wörter: hilft und mir. Setz sie in der Reihenfolge ein, die du für richtig hältst."
+    text: "Einerseits {{hilft}} {{mir}} das Handy bei der Arbeit, andererseits stört es mich in der Freizeit."
+    translation:
+      en: "On the one hand the mobile phone helps me at work, on the other hand it bothers me in my free time."
+      ru: "С одной стороны, мобильный телефон помогает мне в работе, с другой — мешает в свободное время."
+      uk: "З одного боку, мобільний телефон допомагає мені в роботі, з другого — заважає у вільний час."
+    explain:
+      en: "Einerseits is a part of the clause like heute, and it fills position 1. So the conjugated verb comes straight after it: Einerseits hilft mir das Handy. English sets on the one hand off with a comma and then begins the clause afresh; German does not, and the second half shows the same order: andererseits stört es mich. The chapter adds two more connectors that come in pairs."
+      ru: "Einerseits — член предложения, как heute, и занимает первое место. Поэтому спрягаемый глагол идёт сразу за ним: Einerseits hilft mir das Handy. По-русски «с одной стороны» отделяют запятой и начинают предложение заново; в немецком так не делают, и вторая половина построена так же: andererseits stört es mich. В главе появятся ещё два союза, которые ходят парами."
+      uk: "Einerseits — член речення, як heute, і займає перше місце. Тому відмінюване дієслово йде одразу за ним: Einerseits hilft mir das Handy. Українською «з одного боку» відокремлюють комою й починають речення наново; у німецькій так не роблять, і друга половина побудована так само: andererseits stört es mich. У розділі з'являться ще два сполучники, які ходять парами."
+      de: "Einerseits ist ein Satzglied wie heute und besetzt Position 1. Deshalb folgt das konjugierte Verb sofort: Einerseits hilft mir das Handy. Die zweite Hälfte zeigt dieselbe Ordnung: andererseits stört es mich. Das Kapitel bringt noch zwei Konnektoren, die paarweise auftreten."
+
+  - id: pre-mc-weder-noch-bedeutung
+    outcomes: [vor-und-nachteile-abwaegen]
+    type: mc
+    prompt: "Eine Kollegin sagt: „Am Wochenende lese ich weder E-Mails noch Nachrichten.“ Was bedeutet das?"
+    options:
+      - "Sie liest am Wochenende E-Mails, aber keine Nachrichten."
+      - "Sie liest am Wochenende E-Mails und Nachrichten."
+      - "Sie liest am Wochenende keine E-Mails und keine Nachrichten."
+    correct: 2
+    translation:
+      en: "A colleague says: “Am Wochenende lese ich weder E-Mails noch Nachrichten.” What does that mean?"
+      ru: "Коллега говорит: «Am Wochenende lese ich weder E-Mails noch Nachrichten». Что это значит?"
+      uk: "Колега каже: «Am Wochenende lese ich weder E-Mails noch Nachrichten». Що це означає?"
+    explain:
+      en: "weder … noch is neither … nor: it removes both things at once, and the sentence needs no other negation. The noch in it is not the still of noch nicht; it is simply the fixed partner of weder. The chapter sets this pair beside its opposite, sowohl … als auch, for both."
+      ru: "weder … noch — это «ни …, ни …»: рамка убирает сразу оба пункта, и другого отрицания предложению не нужно. noch здесь не «ещё», как в noch nicht, а просто постоянная пара к weder. В главе рядом с этой рамкой стоит её противоположность — sowohl … als auch, «и то, и другое»."
+      uk: "weder … noch — це «ні …, ні …»: рамка прибирає одразу обидва пункти, і іншого заперечення реченню не треба. noch тут не «ще», як у noch nicht, а просто стала пара до weder. У розділі поруч із цією рамкою стоїть її протилежність — sowohl … als auch, «і те, і те»."
+      de: "weder … noch heißt: keins von beiden. Der Rahmen nimmt beide Dinge auf einmal weg, und der Satz braucht keine weitere Verneinung. Das noch darin ist nicht das noch von noch nicht, sondern einfach der feste Partner von weder. Das Kapitel stellt dieses Paar neben sein Gegenteil, sowohl … als auch, für beides."

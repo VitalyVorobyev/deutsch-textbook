@@ -593,7 +593,7 @@ describe('cards: recognition | both', () => {
     // lost the FSRS history of its x-de card. A new deck may lower the ratio: update the
     // number in the same change that ships it, deliberately. Which entries ship as
     // recognition, and why, is the two-tier policy in docs/curriculum/a2-b1.md.
-    expect(cards).toBe(entries * 2 - 1490);
+    expect(cards).toBe(entries * 2 - 1504);
   });
 
   test('a recognition entry builds the DE→meaning card alone, with a stable id', () => {

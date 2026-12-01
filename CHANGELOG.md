@@ -13,6 +13,15 @@ GitHub Release notes.
 
 ### Changed
 
+- **B2.6 Medien & Digitales, the sixth B2 unit.** It teaches three two-part connectors for
+  weighing (*sowohl … als auch*, *weder … noch*, *einerseits …, andererseits …*, with the verb
+  straight after each), short participles before a noun (*das geschenkte Tablet*, *ein
+  überzeugendes Argument*), and how to read a long one by unpacking it into a relative clause
+  (*das von ihrer Tochter geschickte Tablet*). You weigh advantages and drawbacks aloud and write
+  a reader's comment on an article. In its listening task Frau Kern's daughter has sent her a
+  tablet that is still in its box, and Lena helps her decide whether to try a video call. The
+  unit has an article, a reading, a word deck and four recordings.
+
 - **B2.5 Wohnen & Stadt, the fifth B2 unit.** It teaches sentences about anyone at all (*Wer nur
   anruft, den vergisst man schnell*), *was* for a whole statement, the passive with a modal verb
   at the end of a subordinate clause (*…, dass der Heizkörper repariert werden muss*), and where

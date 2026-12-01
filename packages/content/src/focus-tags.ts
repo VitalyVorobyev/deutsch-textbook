@@ -154,6 +154,8 @@ export const focusIntroducedBy: Record<string, string> = {
   'relativ-wer': 'wohnen-stadt',
   'passiv-modal-nebensatz': 'wohnen-stadt',
   'mittelfeld-fokus': 'wohnen-stadt',
+  'partizip-erweitert': 'medien-digital',
+  'sowohl-weder-einerseits': 'medien-digital',
 };
 
 /**
