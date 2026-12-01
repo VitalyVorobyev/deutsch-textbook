@@ -1,0 +1,69 @@
+# Diagnostic generation, not practice: three guesses before the article, one per taught
+# point (what a sentence that opens with wer says, where the modal verb goes at the end of
+# a dass-clause, what darf nicht says in the passive). No focus tags — a pretest is never
+# weakness evidence — and the middle item is a cloze with its two words named, so it is a
+# determinate choice. None of these surfaces returns in a probe family.
+topic: wohnen-stadt
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — drei Vermutungen"
+items:
+  - id: pre-mc-wer-musik-hoert
+    outcomes: [wohnung-bewerben]
+    type: mc
+    prompt: "Im Treppenhaus hängt ein Zettel: „Wer nach zehn Uhr noch laut Musik hört, bekommt Ärger mit den Nachbarn.“ Was bedeutet das?"
+    options:
+      - "Jemand fragt, wer nach zehn Uhr noch laut Musik hört."
+      - "Jeder, der nach zehn Uhr noch laut Musik hört, bekommt Ärger."
+      - "Ein bestimmter Nachbar hört nach zehn Uhr laut Musik und ärgert die anderen."
+    correct: 1
+    translation:
+      en: "A note hangs in the stairwell: “Wer nach zehn Uhr noch laut Musik hört, bekommt Ärger mit den Nachbarn.” What does that mean?"
+      ru: "На лестнице висит записка: „Wer nach zehn Uhr noch laut Musik hört, bekommt Ärger mit den Nachbarn.“ Что это значит?"
+      uk: "На сходах висить записка: „Wer nach zehn Uhr noch laut Musik hört, bekommt Ärger mit den Nachbarn.“ Що це означає?"
+    explain:
+      en: "This wer asks nothing. The comma and the verb at the end of the first half show that it opens a clause, and the sentence holds for everyone to whom that clause applies: anyone who still plays loud music after ten. English needs an extra word for this — whoever, anyone who — and German does not. The chapter shows the three forms wer, wen and wem, and the small word der, den or dem that can take the person up again after the comma."
+      ru: "Это wer ни о чём не спрашивает. Запятая и глагол в конце первой части показывают, что оно открывает придаточное, и фраза относится к каждому, к кому это придаточное подходит: «Кто после десяти ещё громко слушает музыку, …». В русском конструкция та же — «кто …, тот …». Раздел показывает три формы wer, wen и wem и короткое слово der, den или dem, которое после запятой может ещё раз назвать этого человека."
+      uk: "Це wer ні про що не питає. Кома й дієслово в кінці першої частини показують, що воно відкриває підрядне, і фраза стосується кожного, кому це підрядне підходить: «Хто після десятої ще голосно слухає музику, …». В українській конструкція та сама — «хто …, той …». Розділ показує три форми wer, wen і wem та коротке слово der, den або dem, яке після коми може ще раз назвати цю людину."
+      de: "Dieses wer fragt nichts. Das Komma und das Verb am Ende des ersten Teils zeigen, dass es einen Nebensatz eröffnet, und der Satz gilt für jeden, auf den dieser Nebensatz zutrifft. Das Kapitel zeigt die drei Formen wer, wen und wem und das kleine Wort der, den oder dem, das die Person nach dem Komma noch einmal aufnehmen kann."
+
+  - id: pre-cloze-werden-muss
+    outcomes: [mangel-reklamieren]
+    type: cloze
+    instruction:
+      en: "Two words are missing at the end: muss and werden. Put them in the order you think is right."
+      ru: "В конце не хватает двух слов: muss и werden. Поставьте их в том порядке, который кажется вам правильным."
+      uk: "У кінці бракує двох слів: muss і werden. Поставте їх у тому порядку, який здається вам правильним."
+      de: "Am Ende fehlen zwei Wörter: muss und werden. Setz sie in der Reihenfolge ein, die du für richtig hältst."
+    text: "Ich schreibe der Hausverwaltung, dass das Schloss ausgetauscht {{werden}} {{muss}}."
+    translation:
+      en: "I am writing to the property management that the lock must be replaced."
+      ru: "Я пишу в управляющую компанию, что замок нужно заменить."
+      uk: "Я пишу до керуючої компанії, що замок треба замінити."
+    explain:
+      en: "In a main clause it is Das Schloss muss ausgetauscht werden: the modal verb in second place, participle and werden at the end. After dass the conjugated verb goes to the very end, and the conjugated verb is muss — so the order is ausgetauscht werden muss, the mirror image of must be replaced. The chapter makes a block of these three words, because a letter of complaint needs it all the time."
+      ru: "В главном предложении это звучит так: Das Schloss muss ausgetauscht werden — модальный глагол на втором месте, причастие и werden в конце. После dass спрягаемый глагол уходит в самый конец, а спрягается здесь muss, поэтому порядок такой: ausgetauscht werden muss. В русском придаточном ничего не меняется, поэтому раздел предлагает запомнить эти три слова одним блоком: в письме-претензии он нужен постоянно."
+      uk: "У головному реченні це звучить так: Das Schloss muss ausgetauscht werden — модальне дієслово на другому місці, дієприкметник і werden у кінці. Після dass відмінюване дієслово йде в самий кінець, а відмінюється тут muss, тому порядок такий: ausgetauscht werden muss. В українському підрядному нічого не змінюється, тому розділ пропонує запам'ятати ці три слова одним блоком: у листі-претензії він потрібен постійно."
+      de: "Im Hauptsatz heißt es Das Schloss muss ausgetauscht werden: das Modalverb auf Position 2, Partizip II und werden am Ende. Nach dass geht das konjugierte Verb ganz ans Ende, und konjugiert ist muss — also ausgetauscht werden muss. Das Kapitel macht aus diesen drei Wörtern einen Block, weil ein Brief an die Hausverwaltung ihn ständig braucht."
+
+  - id: pre-mc-darf-nicht-geparkt
+    outcomes: [was-getan-werden-muss-verstehen]
+    type: mc
+    prompt: "In der Hausordnung steht: „Vor der Einfahrt darf nicht geparkt werden.“ Was bedeutet das?"
+    options:
+      - "Vor der Einfahrt muss niemand parken, wenn er nicht will."
+      - "Vor der Einfahrt ist das Parken verboten."
+      - "Vor der Einfahrt gibt es keinen Platz zum Parken."
+    correct: 1
+    translation:
+      en: "The house rules say: “Vor der Einfahrt darf nicht geparkt werden.” What does that mean?"
+      ru: "В правилах дома написано: „Vor der Einfahrt darf nicht geparkt werden.“ Что это значит?"
+      uk: "У правилах будинку написано: „Vor der Einfahrt darf nicht geparkt werden.“ Що це означає?"
+    explain:
+      en: "darf nicht is a ban. English must not means the same, and that is the trap: the German words that look like it, muss nicht, mean need not — nobody is obliged. And no room to park would be kann nicht, impossible. The chapter sets the modal verbs of the passive side by side: what must be done, what can be done, what cannot, what may not, and what is merely planned."
+      ru: "darf nicht — это запрет. muss nicht значило бы «не обязательно», а «нет места для парковки» — это kann nicht, «невозможно». Русское «нельзя» покрывает и запрет, и невозможность, а в немецком это два разных глагола. Раздел ставит модальные глаголы пассива рядом: что нужно сделать, что можно, что невозможно, что запрещено и что только запланировано."
+      uk: "darf nicht — це заборона. muss nicht означало б «не обов'язково», а «немає місця для паркування» — це kann nicht, «неможливо». Українське «не можна» покриває і заборону, і неможливість, а в німецькій це два різні дієслова. Розділ ставить модальні дієслова пасиву поруч: що треба зробити, що можна, що неможливо, що заборонено і що лише заплановано."
+      de: "darf nicht ist ein Verbot. muss nicht hieße, dass es nicht nötig ist, und kein Platz zum Parken wäre kann nicht, unmöglich. Das Kapitel stellt die Modalverben des Passivs nebeneinander: was getan werden muss, was getan werden kann, was nicht geht, was verboten ist und was nur geplant ist."

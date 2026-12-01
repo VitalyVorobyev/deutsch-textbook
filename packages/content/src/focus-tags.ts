@@ -151,6 +151,9 @@ export const focusIntroducedBy: Record<string, string> = {
   'passiv-subjektlos': 'gesellschaft-engagement',
   zustandspassiv: 'gesellschaft-engagement',
   'relativ-genitiv': 'gesellschaft-engagement',
+  'relativ-wer': 'wohnen-stadt',
+  'passiv-modal-nebensatz': 'wohnen-stadt',
+  'mittelfeld-fokus': 'wohnen-stadt',
 };
 
 /**

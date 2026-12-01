@@ -13,6 +13,14 @@ GitHub Release notes.
 
 ### Changed
 
+- **B2.5 Wohnen & Stadt, the fifth B2 unit.** It teaches sentences about anyone at all (*Wer nur
+  anruft, den vergisst man schnell*), *was* for a whole statement, the passive with a modal verb
+  at the end of a subordinate clause (*…, dass der Heizkörper repariert werden muss*), and where
+  the news stands in the middle of a sentence. You write a complaint about a defect and an
+  application for a flat, and compare two ways of living. In its listening task Lena's radiator
+  has been cold for ten days, and Mira talks her into writing to the property management. The unit
+  has an article, a reading, a word deck and four recordings.
+
 - **B2.4 Gesellschaft & Engagement, the fourth B2 unit.** It teaches the passive in every tense
   (*wird repariert*, *wurde repariert*, *ist repariert worden*), the difference between a process
   and its result (*wird repariert* · *ist repariert*), the passive without a subject (*Den Kindern

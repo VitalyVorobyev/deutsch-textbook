@@ -1,0 +1,138 @@
+# Delayed probe family 4 of 4, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, what has to be done, in a short exchange in which something
+# else can be done and a third thing may not be done. Three parallel audio-comprehension
+# variants, each on its own recording, served in authoring order across the 2/7/21 delays —
+# one retention curve over one skill.
+#
+# Each variant is a different small matter in a house (a caretaker in a kitchen, the viewing
+# of a flat, a letter about the cellar), spoken by two walk-on voices, never the cast. Each
+# dialogue holds one passive with müssen between a passive with können and a passive with
+# nicht dürfen, so the question has one target and a learner who hears only "a participle
+# and werden" has three candidates. The question asks what must be done; three options
+# attach muss to the things the dialogue says with another modal verb or with none.
+#
+# Untagged, like the listening items of the task set: taking kann or darf nicht for muss by
+# ear is not a slip in building the form, and no registered tag names the mishearing.
+#
+# Content fresh against the task set and the practice union: no radiator, no window that
+# does not close, and none of the three müssen-lines is said anywhere else in the topic.
+#
+# arming: the two detail items of the task set in which the learner tells what must be done
+# from what cannot, may not or is merely to be done. The gist item and the item on the ten
+# days are left out: following a conversation and catching a number are not telling the
+# modal verbs apart.
+topic: wohnen-stadt
+role: probe
+title:
+  en: "Delayed check — what has to be done?"
+  ru: "Отложенная проверка — что нужно сделать?"
+  uk: "Відкладена перевірка — що треба зробити?"
+  de: "Kontrolle mit Abstand — Was muss gemacht werden?"
+arming:
+  - b2/wohnen-stadt-aufgabe::aufgabe-was-muss-bis-dezember
+  - b2/wohnen-stadt-aufgabe::aufgabe-warum-nicht-selbst
+items:
+  - id: variant-a
+    outcomes: [was-getan-werden-muss-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. Listen for what has to be done — not for what can be done or what is forbidden — then choose the answer."
+      ru: "Короткий разговор. Расслышите, что нужно сделать, — а не то, что можно сделать или что запрещено, — и выберите ответ."
+      uk: "Коротка розмова. Розчуйте, що треба зробити, — а не те, що можна зробити чи що заборонено, — і оберіть відповідь."
+      de: "Ein kurzes Gespräch. Hör heraus, was gemacht werden muss — nicht, was gemacht werden kann oder was verboten ist —, und wähle die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mieterin", text: "Guten Tag, Sie wollten sich die Schäden in meiner Küche ansehen." }
+        - { speaker: "Hausmeister", text: "Ich habe alles geprüft, und der Herd muss sofort ausgetauscht werden." }
+        - { speaker: "Mieterin", text: "Und was passiert mit dem Fenster über dem Tisch?" }
+        - { speaker: "Hausmeister", text: "Das Fenster kann erst im März repariert werden, vorher hat die Firma keine Zeit." }
+        - { speaker: "Mieterin", text: "Dann streiche ich inzwischen die Wand daneben selbst." }
+        - { speaker: "Hausmeister", text: "Die Wand darf nicht gestrichen werden, weil sie noch feucht ist." }
+    recording: ls-probe-wohnen-stadt-hoeren-01
+    question: "Was muss in der Küche gemacht werden?"
+    options:
+      - "Das Fenster über dem Tisch muss repariert werden."
+      - "Die Wand neben dem Fenster muss gestrichen werden."
+      - "Die Schäden müssen noch geprüft werden."
+      - "Der Herd muss ausgetauscht werden."
+    correct: 3
+    translation:
+      en: "What has to be done in the kitchen?"
+      ru: "Что нужно сделать на кухне?"
+      uk: "Що треба зробити на кухні?"
+    explain:
+      en: "„… der Herd muss sofort ausgetauscht werden.“ muss names the task. The window is a different case: it „kann erst im März repariert werden“ — possible, but not before March. And the wall is forbidden ground: „Die Wand darf nicht gestrichen werden, weil sie noch feucht ist.“ The checking is over already: „Ich habe alles geprüft.“ Three passives with a modal verb, and only the one with muss is something that has to happen."
+      ru: "„… der Herd muss sofort ausgetauscht werden.“ muss называет задачу: плиту нужно заменить. С окном иначе: оно „kann erst im März repariert werden“ — починить можно, но не раньше марта. А стену трогать запрещено: „Die Wand darf nicht gestrichen werden, weil sie noch feucht ist.“ Проверка уже позади: „Ich habe alles geprüft.“ Пассивов с модальным глаголом три, и только тот, что с muss, называет то, что обязательно должно произойти."
+      uk: "„… der Herd muss sofort ausgetauscht werden.“ muss називає завдання: плиту треба замінити. З вікном інакше: воно „kann erst im März repariert werden“ — полагодити можна, але не раніше березня. А стіну чіпати заборонено: „Die Wand darf nicht gestrichen werden, weil sie noch feucht ist.“ Перевірка вже позаду: „Ich habe alles geprüft.“ Пасивів із модальним дієсловом три, і лише той, що з muss, називає те, що обов'язково має відбутися."
+      de: "„… der Herd muss sofort ausgetauscht werden.“ muss nennt die Aufgabe. Beim Fenster ist es anders: Es „kann erst im März repariert werden“ — möglich, aber nicht vor März. Und die Wand ist verboten: „Die Wand darf nicht gestrichen werden, weil sie noch feucht ist.“ Geprüft ist schon alles: „Ich habe alles geprüft.“ Drei Passive mit Modalverb, und nur das mit muss nennt etwas, das geschehen muss."
+
+  - id: variant-b
+    outcomes: [was-getan-werden-muss-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. Listen for what has to be done — not for what can be done or what is forbidden — then choose the answer."
+      ru: "Короткий разговор. Расслышите, что нужно сделать, — а не то, что можно сделать или что запрещено, — и выберите ответ."
+      uk: "Коротка розмова. Розчуйте, що треба зробити, — а не те, що можна зробити чи що заборонено, — і оберіть відповідь."
+      de: "Ein kurzes Gespräch. Hör heraus, was gemacht werden muss — nicht, was gemacht werden kann oder was verboten ist —, und wähle die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Interessent", text: "Die Wohnung gefällt mir, aber im Flur sehen die Wände schlimm aus." }
+        - { speaker: "Maklerin", text: "Die Wände im Flur müssen neu gestrichen werden, bevor Sie einziehen." }
+        - { speaker: "Interessent", text: "Kann der alte Teppich im Schlafzimmer auch entfernt werden?" }
+        - { speaker: "Maklerin", text: "Der Teppich kann entfernt werden, wenn Sie das möchten." }
+        - { speaker: "Interessent", text: "Ich würde außerdem gern die Wand zur Küche öffnen." }
+        - { speaker: "Maklerin", text: "Diese Wand darf auf keinen Fall verändert werden, das steht im Mietvertrag." }
+    recording: ls-probe-wohnen-stadt-hoeren-02
+    question: "Was muss gemacht werden, bevor der neue Mieter einzieht?"
+    options:
+      - "Die Wände im Flur müssen gestrichen werden."
+      - "Der Teppich im Schlafzimmer muss entfernt werden."
+      - "Die Wand zur Küche muss geöffnet werden."
+      - "Der Mietvertrag muss geändert werden."
+    correct: 0
+    translation:
+      en: "What has to be done before the new tenant moves in?"
+      ru: "Что нужно сделать до того, как въедет новый жилец?"
+      uk: "Що треба зробити до того, як в'їде новий мешканець?"
+    explain:
+      en: "„Die Wände im Flur müssen neu gestrichen werden, bevor Sie einziehen.“ müssen names the task. The carpet is only an offer: „Der Teppich kann entfernt werden, wenn Sie das möchten“ — possible, if the tenant wants it. And the wall to the kitchen is forbidden: it „darf auf keinen Fall verändert werden“. The tenancy agreement is mentioned only as the place where that ban is written down."
+      ru: "„Die Wände im Flur müssen neu gestrichen werden, bevor Sie einziehen.“ müssen называет задачу: стены в коридоре нужно покрасить. Ковёр — только предложение: „Der Teppich kann entfernt werden, wenn Sie das möchten“ — убрать можно, если жилец захочет. А стену к кухне трогать запрещено: она „darf auf keinen Fall verändert werden“. Договор аренды упомянут лишь как место, где этот запрет записан."
+      uk: "„Die Wände im Flur müssen neu gestrichen werden, bevor Sie einziehen.“ müssen називає завдання: стіни в коридорі треба пофарбувати. Килим — лише пропозиція: „Der Teppich kann entfernt werden, wenn Sie das möchten“ — прибрати можна, якщо мешканець захоче. А стіну до кухні чіпати заборонено: вона „darf auf keinen Fall verändert werden“. Договір оренди згадано лише як місце, де цю заборону записано."
+      de: "„Die Wände im Flur müssen neu gestrichen werden, bevor Sie einziehen.“ müssen nennt die Aufgabe. Der Teppich ist nur ein Angebot: „Der Teppich kann entfernt werden, wenn Sie das möchten“ — möglich, wenn der Mieter es will. Und die Wand zur Küche ist verboten: Sie „darf auf keinen Fall verändert werden“. Der Mietvertrag kommt nur vor, weil dieses Verbot dort steht."
+
+  - id: variant-c
+    outcomes: [was-getan-werden-muss-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. Listen for what has to be done — not for what can be done or what is forbidden — then choose the answer."
+      ru: "Короткий разговор. Расслышите, что нужно сделать, — а не то, что можно сделать или что запрещено, — и выберите ответ."
+      uk: "Коротка розмова. Розчуйте, що треба зробити, — а не те, що можна зробити чи що заборонено, — і оберіть відповідь."
+      de: "Ein kurzes Gespräch. Hör heraus, was gemacht werden muss — nicht, was gemacht werden kann oder was verboten ist —, und wähle die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mieterin", text: "Wissen Sie, was im Brief der Hausverwaltung über den Keller steht?" }
+        - { speaker: "Nachbar", text: "Bis Freitag müssen alle Fahrräder aus dem Keller in den Hof gebracht werden." }
+        - { speaker: "Mieterin", text: "Meine Koffer stehen auch noch unten im Regal." }
+        - { speaker: "Nachbar", text: "Die Koffer können bis Ende des Monats dort gelassen werden." }
+        - { speaker: "Mieterin", text: "Dann stelle ich mein altes Sofa nächste Woche auch nach unten." }
+        - { speaker: "Nachbar", text: "Möbel dürfen überhaupt nicht mehr in den Keller gestellt werden." }
+    recording: ls-probe-wohnen-stadt-hoeren-03
+    question: "Was muss bis Freitag geschehen?"
+    options:
+      - "Die Koffer müssen aus dem Regal geholt werden."
+      - "Die Fahrräder müssen aus dem Keller in den Hof gebracht werden."
+      - "Das alte Sofa muss in den Keller gestellt werden."
+      - "Der Brief der Hausverwaltung muss beantwortet werden."
+    correct: 1
+    translation:
+      en: "What has to happen by Friday?"
+      ru: "Что должно быть сделано до пятницы?"
+      uk: "Що має бути зроблено до п'ятниці?"
+    explain:
+      en: "„Bis Freitag müssen alle Fahrräder aus dem Keller in den Hof gebracht werden.“ müssen names the task, and Friday is its date. The suitcases are allowed to stay: they „können bis Ende des Monats dort gelassen werden“. And furniture is forbidden: „Möbel dürfen überhaupt nicht mehr in den Keller gestellt werden“ — so the sofa must not go down at all. Nobody says that the letter needs an answer."
+      ru: "„Bis Freitag müssen alle Fahrräder aus dem Keller in den Hof gebracht werden.“ müssen называет задачу, а пятница — её срок. Чемоданы могут остаться: они „können bis Ende des Monats dort gelassen werden“. А мебель запрещена: „Möbel dürfen überhaupt nicht mehr in den Keller gestellt werden“ — значит, диван вниз ставить вообще нельзя. О том, что на письмо нужно ответить, никто не говорит."
+      uk: "„Bis Freitag müssen alle Fahrräder aus dem Keller in den Hof gebracht werden.“ müssen називає завдання, а п'ятниця — його термін. Валізи можуть лишитися: вони „können bis Ende des Monats dort gelassen werden“. А меблі заборонені: „Möbel dürfen überhaupt nicht mehr in den Keller gestellt werden“ — отже, диван униз ставити взагалі заборонено. Про те, що на лист треба відповісти, ніхто не каже."
+      de: "„Bis Freitag müssen alle Fahrräder aus dem Keller in den Hof gebracht werden.“ müssen nennt die Aufgabe, und der Freitag ist ihr Datum. Die Koffer dürfen bleiben: Sie „können bis Ende des Monats dort gelassen werden“. Und Möbel sind verboten: „Möbel dürfen überhaupt nicht mehr in den Keller gestellt werden“ — das Sofa darf also gar nicht nach unten. Dass der Brief beantwortet werden muss, sagt niemand."

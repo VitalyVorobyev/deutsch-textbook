@@ -26,20 +26,20 @@ describe('content graph', () => {
     // A note means a file did not match its schema. `bun run validate` is the gate; this asserts
     // the graph agrees with it, because the graph deliberately does not throw on a bad file.
     expect(graph.notes).toEqual([]);
-    expect(graph.topics.size).toBe(61);
-    expect(graph.sets.size).toBe(524);
-    expect(graph.readings.size).toBe(95);
-    expect(graph.vocab.size).toBe(133);
-    expect(graph.listening.size).toBe(164);
+    expect(graph.topics.size).toBe(62);
+    expect(graph.sets.size).toBe(533);
+    expect(graph.readings.size).toBe(96);
+    expect(graph.vocab.size).toBe(134);
+    expect(graph.listening.size).toBe(168);
     expect(graph.documents.size).toBe(17);
     expect(graph.discovery.size).toBe(12);
     expect(graph.wortfelder.size).toBe(2);
     expect(graph.wortnetze.size).toBe(10);
-    expect(graph.units.length).toBe(61);
-    expect(graph.outcomes.size).toBe(237);
+    expect(graph.units.length).toBe(62);
+    expect(graph.outcomes.size).toBe(241);
     // The source-led A2 slices that close the DTZ tail are inventory rows of their own, not
     // aliases on broader existing structures.
-    expect(graph.inventory.length).toBe(117);
+    expect(graph.inventory.length).toBe(120);
     expect(graph.grammarTracks).toHaveLength(10);
     expect(
       graph.inventory.every((point) =>
@@ -112,26 +112,26 @@ describe('content graph', () => {
     for (const element of graph.elements)
       counts.set(element.kind, (counts.get(element.kind) ?? 0) + 1);
     expect(Object.fromEntries([...counts].sort())).toEqual({
-      artikel: 61,
+      artikel: 62,
       checkpoint: 3,
       dokument: 17,
       drill: 31,
       einstufung: 3,
       entdecken: 19,
-      hoertext: 164,
+      hoertext: 168,
       'lesetext-extensiv': 23,
-      'lesetext-intensiv': 72,
+      'lesetext-intensiv': 73,
       'lid-lektion': 12,
-      praxis: 236,
-      pretest: 61,
-      probe: 176,
+      praxis: 240,
+      pretest: 62,
+      probe: 180,
       pruefungspraxis: 12,
       referenz: 8,
       wortfeld: 2,
       wortnetz: 10,
-      wortschatz: 133,
+      wortschatz: 134,
     });
-    expect(graph.elements.length).toBe(1043);
+    expect(graph.elements.length).toBe(1059);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
@@ -142,12 +142,12 @@ describe('content graph', () => {
       byStage.set(element.stage, (byStage.get(element.stage) ?? 0) + 1);
     for (const stage of byStage.keys()) expect(LESSON_STAGES).toContain(stage);
 
-    expect(byStage.get('transfer')).toBe(164);
-    expect(byStage.get('geruest')).toBe(81);
-    expect(byStage.get('nachpruefung')).toBe(179);
+    expect(byStage.get('transfer')).toBe(167);
+    expect(byStage.get('geruest')).toBe(82);
+    expect(byStage.get('nachpruefung')).toBe(183);
 
     const teaching = graph.elements.filter((element) => element.activity);
-    expect(teaching).toHaveLength(267);
+    expect(teaching).toHaveLength(271);
     expect(
       Object.fromEntries(
         LEARNING_ACTIVITIES.map((activity) => [
@@ -155,7 +155,7 @@ describe('content graph', () => {
           teaching.filter((element) => element.activity === activity).length,
         ]),
       ),
-    ).toEqual({ core: 61, extension: 23, application: 74, task: 78, remediation: 31 });
+    ).toEqual({ core: 62, extension: 23, application: 75, task: 80, remediation: 31 });
     expect(
       [...graph.topics.keys()].filter(
         (topic) =>
@@ -183,7 +183,7 @@ describe('content graph', () => {
     // of words behind that topic (CLAUDE.md). The count is here so a stray `vocab:` entry shows up.
     const unowned = [...graph.vocab.keys()].filter((id) => !graph.deckOwners.has(id));
     expect(unowned.length).toBe(82);
-    expect(graph.deckOwners.size).toBe(51);
+    expect(graph.deckOwners.size).toBe(52);
   });
 
   test('memoisation returns the same object, and can be bypassed', () => {

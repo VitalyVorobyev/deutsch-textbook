@@ -918,6 +918,25 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "ruhiger Innenhof am frühen Abend"
+  # Written in the task shape like the four units before it: the one recording is the scene
+  # its task set (wohnen-stadt-aufgabe) is built on. The window is the script's 246 words at
+  # the pace of the B2.1 scene (2.2 words a second) with room on both sides.
+  - unit: wohnen-stadt
+    level: B2
+    artifacts:
+      - id: ls-wohnen-stadt-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Am frühen Nachmittag nach der Frühschicht in Lenas Zimmer: Der Heizkörper ist seit zehn Tagen kalt, zwei Anrufe bei der Hausverwaltung haben nichts gebracht, und Mira überredet Lena zu einem Brief — der Heizkörper muss bis zum fünfzehnten Dezember repariert werden, das Fenster kann nicht mehr richtig geschlossen werden, die Fenster sollen im Frühjahr ausgetauscht werden, und an der Heizung darf von den Mietern nichts verändert werden; dazwischen vergleichen die beiden Altbau und Neubau am Stadtrand"
+        outcomes: [was-getan-werden-muss-verstehen]
+        required_vocabulary: [Heizkörper, Hausverwaltung, Hausordnung, Altbau, Neubauwohnung, Stadtrand, Techniker, Mietern, repariert, geschlossen, ausgetauscht, verändert]
+        grammar_target: "Passiv mit Modalverb, vier Modalverben gegeneinander (muss repariert werden, kann nicht geschlossen werden, sollen ausgetauscht werden, darf nichts verändert werden), auch im Nebensatz (dass er repariert werden muss); wer …, den …; was mit Bezug auf einen ganzen Satz; Angaben im Mittelfeld (letzte Woche wegen der Heizung zweimal dort); Vergleich mit im Vergleich zu, während und dagegen"
+        duration_seconds: { min: 90, max: 125 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, du, zwei Kolleginnen, die befreundet sind"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "ruhiges Zimmer im Altbau am frühen Nachmittag"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2294,6 +2313,45 @@ collections:
         duration_seconds: { min: 20, max: 35 }
         speakers: { min: 2, max: 2 }
         register: "informell-höflich, unter Nachbarn"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Treppenhaus"
+  - collection: probe-wohnen-stadt-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-wohnen-stadt-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "In der Küche einer Mieterin: Der Hausmeister hat die Schäden geprüft — der Herd muss sofort ausgetauscht werden, das Fenster kann erst im März repariert werden, und die feuchte Wand darf nicht gestrichen werden"
+        outcomes: [was-getan-werden-muss-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhige Küche"
+      - id: ls-probe-wohnen-stadt-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Bei einer Wohnungsbesichtigung: Die Wände im Flur müssen vor dem Einzug gestrichen werden, der alte Teppich kann entfernt werden, und die Wand zur Küche darf auf keinen Fall verändert werden"
+        outcomes: [was-getan-werden-muss-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "leere Wohnung"
+      - id: ls-probe-wohnen-stadt-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Im Treppenhaus nach einem Brief der Hausverwaltung: Bis Freitag müssen alle Fahrräder aus dem Keller in den Hof gebracht werden, die Koffer können bis Ende des Monats bleiben, und Möbel dürfen nicht mehr in den Keller gestellt werden"
+        outcomes: [was-getan-werden-muss-verstehen]
+        duration_seconds: { min: 20, max: 35 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie, unter Nachbarn"
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "ruhiges Treppenhaus"

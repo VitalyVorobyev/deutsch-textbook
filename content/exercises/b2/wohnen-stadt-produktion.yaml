@@ -1,0 +1,380 @@
+# B2.5 production half: the transfer set. Fresh contexts, none a rehearsal of a
+# primary-practice sentence and none in Lena's room — a shared flat that rents out a room
+# and waits for its washing machine, a family that has moved from the city to a village, a
+# shower without hot water, and an advertisement for a flat near a restaurant.
+# Tag notes. Every translation declares `focus_evidence`, because the prompt languages say
+# these things actively («лифт нужно починить», «запрещено запирать») or with another
+# construction («и это нас обрадовало»), and a correct sentence the instruction merely did
+# not ask for must stay unattributed: the predicates fail only the tag's own errors. For
+# wer …, dem … those are the missing second word, its wrong case and wen or wem at the head;
+# for the modal passive a wrong modal, werden in front of the participle, a conjugated wird
+# and a participle without werden; in the subordinate clause the modal anywhere but last.
+# `angaben-reihenfolge` is recycled on the one decision the article calls firm enough to
+# grade: the direction the verb needs stands last in the middle field (ins Dorf gezogen),
+# while time and reason are accepted in both orders and in first position.
+# `temporal-nebensatz` is recycled on während, which opens a subordinate clause whether it
+# means time or contrast; the instruction names it, because dagegen says the same in a main
+# clause. `mittelfeld-fokus` is a choice with the question that fixes what is new.
+# Two write tasks, one per writing outcome: the complaint from a situation note and the
+# application from a profile card. Both stay untagged: unverified production never feeds
+# the weakness signal.
+# Written work only: the spoken task of this unit is its own set (-sprechen).
+topic: wohnen-stadt
+role: practice
+stage: transfer
+activity: application
+title:
+  en: "Production — a shared flat, a village and a city, a complaint and an application"
+  ru: "Продукция — квартира на несколько человек, деревня и город, претензия и заявка"
+  uk: "Продукція — спільна квартира, село й місто, претензія і заявка"
+  de: "Produktion — eine WG, ein Dorf und eine Stadt, eine Reklamation und eine Bewerbung"
+items:
+  - id: uebersetzen-wer-mietet-dem
+    outcomes: [wohnung-bewerben]
+    type: translate
+    focus: relativ-wer
+    focus_evidence:
+      failed:
+        - "^wer(?!\\p{L}).*(?<!\\p{L})mietet\\s+zeigen(?!\\p{L})"
+        - "^wer(?!\\p{L}).*(?<!\\p{L})mietet\\s+(?:der|den|denen|die)(?!\\p{L})"
+        - "^(?:wen|wem)(?!\\p{L})"
+      retained:
+        - "^wer(?!\\p{L}).*(?<!\\p{L})mietet\\s+dem\\s+zeigen(?!\\p{L})"
+    instruction:
+      en: "A shared flat rents out a room. One sentence of the pattern wer …, der …: choose the case of both words yourself. Use bei uns, ein Zimmer mieten, zuerst, zeigen and die Küche."
+      ru: "Жильцы квартиры сдают комнату. Одно предложение по образцу wer …, der …: падеж обоих слов выберите сами. Используйте bei uns, ein Zimmer mieten, zuerst, zeigen и die Küche."
+      uk: "Мешканці квартири здають кімнату. Одне речення за зразком wer …, der …: відмінок обох слів оберіть самі. Використайте bei uns, ein Zimmer mieten, zuerst, zeigen і die Küche."
+      de: "Eine WG vermietet ein Zimmer. Ein Satz nach dem Muster wer …, der …: Wähl den Kasus beider Wörter selbst. Nimm bei uns, ein Zimmer mieten, zuerst, zeigen und die Küche."
+    prompt_en: "We show the kitchen first to anyone who rents a room from us."
+    prompt_ru: "Кто снимает у нас комнату, тому мы сначала показываем кухню."
+    prompt_uk: "Хто винаймає в нас кімнату, тому ми спершу показуємо кухню."
+    answer: "Wer bei uns ein Zimmer mietet, dem zeigen wir zuerst die Küche."
+    accept:
+      # Neither the order inside the wer-clause nor the place of zuerst is graded.
+      - "Wer ein Zimmer bei uns mietet, dem zeigen wir zuerst die Küche."
+      - "Wer bei uns ein Zimmer mietet, dem zeigen wir die Küche zuerst."
+      - "Wer ein Zimmer bei uns mietet, dem zeigen wir die Küche zuerst."
+    key_tokens: ["Wer", "dem"]
+    explain:
+      en: "Graded are Wer and dem. The person rents: the subject of the first half, wer, with mietet at the end. In the second half we show something to the person: zeigen takes the dative, so dem, and the verb comes straight after it — dem zeigen wir. The two cases differ, so dem has to be there; a sentence that goes on with zeigen wir alone leaves the person without a role in the main clause."
+      ru: "Оцениваются Wer и dem. Человек сам снимает: это подлежащее первой части, wer, а mietet стоит в конце. Во второй части ему что-то показывают: zeigen требует датива, поэтому dem, и глагол идёт сразу за ним — dem zeigen wir. Падежи разные, значит, dem обязательно — как русское «тому»; без него человек остаётся в главной части без роли."
+      uk: "Оцінюються Wer і dem. Людина сама винаймає: це підмет першої частини, wer, а mietet стоїть у кінці. У другій частині їй щось показують: zeigen вимагає датива, тому dem, і дієслово йде одразу за ним — dem zeigen wir. Відмінки різні, отже, dem обов'язкове — як українське «тому»; без нього людина лишається в головній частині без ролі."
+      de: "Bewertet werden Wer und dem. Die Person mietet: Subjekt des ersten Teils, wer, mit mietet am Ende. Im zweiten Teil zeigen wir der Person etwas: zeigen verlangt den Dativ, also dem, und das Verb folgt sofort — dem zeigen wir. Die Kasus sind verschieden, also muss dem stehen."
+
+  - id: cloze-wer-wem-dorf-stadt
+    outcomes: [wohnformen-vergleichen]
+    type: cloze
+    focus: relativ-wer
+    instruction:
+      en: "A family advises friends who cannot decide between the village and the city. In each sentence fill in wer, wen or wem first, then der, den or dem."
+      ru: "Семья даёт совет друзьям, которые не могут выбрать между деревней и городом. В каждом предложении сначала впишите wer, wen или wem, затем der, den или dem."
+      uk: "Родина радить друзям, які не можуть обрати між селом і містом. У кожному реченні спершу впишіть wer, wen або wem, потім der, den або dem."
+      de: "Eine Familie berät Freunde, die sich zwischen Dorf und Stadt nicht entscheiden können. Ergänze in jedem Satz zuerst wer, wen oder wem, dann der, den oder dem."
+    text: "{{Wem}} das Dorf zu ruhig ist, {{dem}} empfehlen wir die Wohnung in der Stadt. {{Wer}} gern im Garten arbeitet, {{den}} macht das Haus im Dorf sicher glücklich."
+    translation:
+      en: "To anyone who finds the village too quiet we recommend the flat in the city. Anyone who likes working in the garden will certainly be made happy by the house in the village."
+      ru: "Кому в деревне слишком тихо, тому мы советуем квартиру в городе. Кто любит работать в саду, того дом в деревне наверняка сделает счастливым."
+      uk: "Кому в селі надто тихо, тому ми радимо квартиру в місті. Хто любить працювати в саду, того будинок у селі напевно зробить щасливим."
+    explain:
+      en: "Each word takes its case from its own half. zu ruhig sein takes the dative — wem — and empfehlen takes the dative for the person too: dem. Here both halves agree, and in such a sentence the second word could also be left out. In the second sentence the person works: the subject, wer; but the house makes the person happy, and machen takes the accusative: den. There the cases differ, and den has to stay."
+      ru: "Каждое слово получает падеж в своей части. zu ruhig sein требует датива — wem, и empfehlen для адресата тоже требует датива: dem. Здесь падежи совпали, и в таком предложении второе слово можно было бы и опустить. Во втором предложении человек сам работает: подлежащее, wer; но дом делает счастливым его, а machen требует аккузатива: den. Там падежи разные, и den остаётся обязательно — как «кто …, того …»."
+      uk: "Кожне слово дістає відмінок у своїй частині. zu ruhig sein вимагає датива — wem, і empfehlen для адресата теж вимагає датива: dem. Тут відмінки збіглися, і в такому реченні друге слово можна було б і пропустити. У другому реченні людина сама працює: підмет, wer; але будинок робить щасливою її, а machen вимагає акузатива: den. Там відмінки різні, і den лишається обов'язково — як «хто …, того …»."
+      de: "Jedes Wort bekommt seinen Kasus in seinem Teil. zu ruhig sein verlangt den Dativ — wem —, und empfehlen verlangt für die Person auch den Dativ: dem. Hier stimmen beide Teile überein, und in so einem Satz könnte das zweite Wort auch fehlen. Im zweiten Satz arbeitet die Person: Subjekt, wer; aber das Haus macht die Person glücklich, und machen verlangt den Akkusativ: den. Dort sind die Kasus verschieden, und den muss bleiben."
+
+  - id: uebersetzen-was-uns-gefreut-hat
+    outcomes: [wohnformen-vergleichen]
+    type: translate
+    focus: relativ-was-wo
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:das|dass)\\s+uns\\s+sehr(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})was\\s+uns(?!\\p{L})"
+    instruction:
+      en: "The family about its first week in the village. One sentence: the second half comments on the whole first half. Use beim Umzug helfen and freuen."
+      ru: "Семья о первой неделе в деревне. Одно предложение: вторая часть комментирует всю первую целиком. Используйте beim Umzug helfen и freuen."
+      uk: "Родина про перший тиждень у селі. Одне речення: друга частина коментує всю першу цілком. Використайте beim Umzug helfen і freuen."
+      de: "Die Familie über ihre erste Woche im Dorf. Ein Satz: Der zweite Teil kommentiert den ganzen ersten. Nimm beim Umzug helfen und freuen."
+    prompt_en: "The neighbours helped us with the move, which made us very happy."
+    prompt_ru: "Соседи помогли нам с переездом, что нас очень обрадовало."
+    prompt_uk: "Сусіди допомогли нам із переїздом, що нас дуже втішило."
+    answer: "Die Nachbarn haben uns beim Umzug geholfen, was uns sehr gefreut hat."
+    accept:
+      # The prompt asks for no tense: the Präteritum in either half is as correct.
+      - "Die Nachbarn halfen uns beim Umzug, was uns sehr freute."
+      - "Die Nachbarn haben uns beim Umzug geholfen, was uns sehr freute."
+      - "Die Nachbarn halfen uns beim Umzug, was uns sehr gefreut hat."
+      - "Die Nachbarn haben uns bei dem Umzug geholfen, was uns sehr gefreut hat."
+      - "Die Nachbarn halfen uns bei dem Umzug, was uns sehr freute."
+      - "Die Nachbarn haben uns bei dem Umzug geholfen, was uns sehr freute."
+      - "Die Nachbarn halfen uns bei dem Umzug, was uns sehr gefreut hat."
+    key_tokens: ["was"]
+    explain:
+      en: "Graded is was. What made the family happy is not a noun but the whole fact that the neighbours helped, and a whole statement is taken up by was. das would point at a neuter noun, and the nearest noun, der Umzug, is not even neuter. English which does both jobs, so it does not tell you. The clause is a subordinate clause like any relative clause: the conjugated verb stands last — gefreut hat."
+      ru: "Оценивается was. Обрадовало семью не существительное, а весь факт: соседи помогли. К целому высказыванию отсылает was. Союз dass здесь невозможен, хотя по-русски в обоих случаях «что»: в этом придаточном слово должно быть подлежащим при gefreut hat, а dass только присоединяет. Проверка — замена на «и это»: «…, и это нас обрадовало». Спрягаемый глагол стоит в конце: gefreut hat."
+      uk: "Оцінюється was. Втішив родину не іменник, а весь факт: сусіди допомогли. До цілого висловлення відсилає was. Сполучник dass тут неможливий, хоча українською в обох випадках «що»: у цьому підрядному слово має бути підметом при gefreut hat, а dass лише приєднує. Перевірка — заміна на «і це»: «…, і це нас утішило». Відмінюване дієслово стоїть у кінці: gefreut hat."
+      de: "Bewertet wird was. Gefreut hat die Familie kein Nomen, sondern die ganze Tatsache, dass die Nachbarn geholfen haben, und eine ganze Aussage nimmt man mit was auf. das würde auf ein neutrales Nomen zeigen, und dass kann kein Subjekt sein. Der Satz ist ein Nebensatz wie jeder Relativsatz: Das konjugierte Verb steht am Ende — gefreut hat."
+
+  - id: uebersetzen-keller-benutzt-werden-kann
+    outcomes: [mangel-reklamieren]
+    type: translate
+    focus: passiv-modal-nebensatz
+    focus_evidence:
+      failed:
+        - "^(?!.*(?<!\\p{L})werden(?!\\p{L})).*(?<!\\p{L})benutzt(?!\\p{L})"
+        - "(?<!\\p{L})wird(?!\\p{L})"
+        - "(?<!\\p{L})weil(?!\\p{L}).*(?<!\\p{L})kann(?!\\p{L}).*(?<!\\p{L})(?:benutzt|werden)(?!\\p{L})"
+        - "(?<!\\p{L})werden\\s+(?!kann(?!\\p{L}))\\p{L}"
+        - "(?<!\\p{L})weil(?!\\p{L}).*(?<!\\p{L})benutzt\\s+werden$"
+      retained:
+        - "(?<!\\p{L})benutzt\\s+werden\\s+kann$"
+    instruction:
+      en: "The tenants of a house with a damp cellar write to the owner. A weil-clause with the passive and können. Use der Keller and benutzen."
+      ru: "Жильцы дома с сырым подвалом пишут владельцу. Придаточное с weil, в нём пассив с können. Используйте der Keller и benutzen."
+      uk: "Мешканці будинку з вологим підвалом пишуть власникові. Підрядне з weil, у ньому пасив із können. Використайте der Keller і benutzen."
+      de: "Die Mieter eines Hauses mit feuchtem Keller schreiben dem Eigentümer. Ein weil-Satz mit Passiv und können. Nimm der Keller und benutzen."
+    prompt_en: "We are writing to you because the cellar cannot be used."
+    prompt_ru: "Мы пишем Вам, потому что подвалом невозможно пользоваться."
+    prompt_uk: "Ми пишемо Вам, бо підвалом неможливо користуватися."
+    answer: "Wir schreiben Ihnen, weil der Keller nicht benutzt werden kann."
+    key_tokens: ["benutzt", "werden", "kann"]
+    explain:
+      en: "Graded are the three words at the end and their order: benutzt werden kann. In a main clause it would be Der Keller kann nicht benutzt werden; after weil the conjugated verb moves to the very end, and that verb is kann. nicht stays where it was, in front of the participle. cannot is kann nicht — the cellar is too damp, nobody has forbidden anything."
+      ru: "Оцениваются три слова в конце и их порядок: benutzt werden kann. В главном предложении было бы Der Keller kann nicht benutzt werden; после weil спрягаемый глагол уходит в самый конец, а это kann. nicht остаётся на прежнем месте, перед причастием. «Невозможно» — это kann nicht: подвал слишком сырой, никто ничего не запрещал. Подлежащее — der Keller, хотя по-русски «подвалом» стоит в творительном падеже."
+      uk: "Оцінюються три слова в кінці та їхній порядок: benutzt werden kann. У головному реченні було б Der Keller kann nicht benutzt werden; після weil відмінюване дієслово йде в самий кінець, а це kann. nicht лишається на своєму місці, перед дієприкметником. «Неможливо» — це kann nicht: підвал надто вологий, ніхто нічого не забороняв. Підмет — der Keller, хоча українською «підвалом» стоїть в орудному відмінку."
+      de: "Bewertet werden die drei Wörter am Ende und ihre Reihenfolge: benutzt werden kann. Im Hauptsatz hieße es Der Keller kann nicht benutzt werden; nach weil geht das konjugierte Verb ganz ans Ende, und das ist kann. nicht bleibt, wo es war, vor dem Partizip. Unmöglich ist kann nicht — der Keller ist zu feucht, verboten hat niemand etwas."
+
+  - id: cloze-nebensatz-wg
+    outcomes: [mangel-reklamieren]
+    type: cloze
+    focus: passiv-modal-nebensatz
+    instruction:
+      en: "A shared flat and its rules. Close each subordinate clause with three words: Partizip II, werden and the modal verb in brackets, in the form that fits the subject."
+      ru: "Квартира на несколько человек и её правила. Закончите каждое придаточное тремя словами: Partizip II, werden и модальный глагол из скобок в форме, согласованной с подлежащим."
+      uk: "Спільна квартира та її правила. Закінчіть кожне підрядне трьома словами: Partizip II, werden і модальне дієслово з дужок у формі, узгодженій із підметом."
+      de: "Eine WG und ihre Regeln. Schließ jeden Nebensatz mit drei Wörtern: Partizip II, werden und dem Modalverb in Klammern, in der Form, die zum Subjekt passt."
+    text: "Wir können im Moment nicht waschen, weil die Maschine erst nächste Woche {{repariert werden kann}}. (reparieren, können) Alle Mitbewohner wissen, dass die Küche jeden Abend {{aufgeräumt werden muss}}. (aufräumen, müssen) Im Mietvertrag steht, dass die Wände ohne Erlaubnis nicht {{gestrichen werden dürfen}}. (streichen, dürfen)"
+    translation:
+      en: "We cannot do any washing at the moment because the machine cannot be repaired until next week. All the flatmates know that the kitchen has to be tidied every evening. The tenancy agreement says that the walls may not be painted without permission."
+      ru: "Сейчас мы не можем стирать, потому что машину смогут починить только на следующей неделе. Все жильцы знают, что кухню нужно убирать каждый вечер. В договоре аренды сказано, что стены запрещено красить без разрешения."
+      uk: "Зараз ми не можемо прати, бо машину зможуть полагодити лише наступного тижня. Усі мешканці знають, що кухню треба прибирати щовечора. У договорі оренди сказано, що стіни заборонено фарбувати без дозволу."
+    explain:
+      en: "The same block three times: Partizip II, then werden, then the modal verb. The modal is the conjugated verb, so it goes last and agrees with the subject: die Maschine … kann, die Küche … muss, die Wände … dürfen. werden stays an infinitive in all three. Learn the block by ear — repariert werden kann — and read it from right to left when you want to check it against English: can be repaired."
+      ru: "Трижды один и тот же блок: Partizip II, затем werden, затем модальный глагол. Спрягается модальный, поэтому он стоит последним и согласуется с подлежащим: die Maschine … kann, die Küche … muss, die Wände … dürfen. werden во всех трёх случаях остаётся инфинитивом. В русском придаточном такого блока нет, поэтому надёжнее запомнить его на слух: repariert werden kann."
+      uk: "Тричі той самий блок: Partizip II, потім werden, потім модальне дієслово. Відмінюється модальне, тому воно стоїть останнім і узгоджується з підметом: die Maschine … kann, die Küche … muss, die Wände … dürfen. werden в усіх трьох випадках лишається інфінітивом. В українському підрядному такого блоку немає, тому найнадійніше запам'ятати його на слух: repariert werden kann."
+      de: "Dreimal derselbe Block: Partizip II, dann werden, dann das Modalverb. Das Modalverb ist konjugiert, also steht es am Ende und richtet sich nach dem Subjekt: die Maschine … kann, die Küche … muss, die Wände … dürfen. werden bleibt in allen drei Sätzen Infinitiv."
+
+  - id: uebersetzen-waschmaschine-musste
+    outcomes: [mangel-reklamieren]
+    type: translate
+    focus: passiv-modal
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:muss|mussten|konnte|durfte|sollte|kann|darf|soll)(?!\\p{L})"
+        - "(?<!\\p{L})werden\\s+ausgetauscht(?!\\p{L})"
+        - "(?<!\\p{L})(?:wird|wurde)(?!\\p{L})"
+        - "(?<!\\p{L})ausgetauscht(?!\\s+werden(?!\\p{L}))"
+      retained:
+        - "(?<!\\p{L})musste(?!\\p{L}).*(?<!\\p{L})ausgetauscht\\s+werden$"
+    instruction:
+      en: "The shared flat about its washing machine: the passive with a modal verb in the Präteritum. Use die Waschmaschine, letztes Jahr and austauschen."
+      ru: "Жильцы о своей стиральной машине: пассив с модальным глаголом в претерите. Используйте die Waschmaschine, letztes Jahr и austauschen."
+      uk: "Мешканці про свою пральну машину: пасив із модальним дієсловом у претериті. Використайте die Waschmaschine, letztes Jahr і austauschen."
+      de: "Die WG über ihre Waschmaschine: Passiv mit Modalverb im Präteritum. Nimm die Waschmaschine, letztes Jahr und austauschen."
+    prompt_en: "The washing machine had to be replaced last year."
+    prompt_ru: "Стиральную машину в прошлом году пришлось заменить."
+    prompt_uk: "Пральну машину торік довелося замінити."
+    answer: "Die Waschmaschine musste letztes Jahr ausgetauscht werden."
+    accept:
+      - "Letztes Jahr musste die Waschmaschine ausgetauscht werden."
+      - "Die Waschmaschine musste im letzten Jahr ausgetauscht werden."
+      - "Im letzten Jahr musste die Waschmaschine ausgetauscht werden."
+    key_tokens: ["musste", "ausgetauscht", "werden"]
+    explain:
+      en: "Graded are musste and the closing pair ausgetauscht werden. Only the modal verb shows the time: had to is musste, and the participle and werden stay exactly as in the present. English changes the modal too, so the step is the same. The sentence still closes with the participle first and werden last."
+      ru: "Оцениваются musste и замыкающая пара ausgetauscht werden. Время показывает только модальный глагол: «пришлось» — это musste, а причастие и werden остаются такими же, как в настоящем. Подлежащее — die Waschmaschine, в номинативе, хотя по-русски «машину» стоит в винительном падеже. В конце сначала причастие, потом werden."
+      uk: "Оцінюються musste і замикальна пара ausgetauscht werden. Час показує лише модальне дієслово: «довелося» — це musste, а дієприкметник і werden лишаються такими самими, як у теперішньому. Підмет — die Waschmaschine, у номінативі, хоча українською «машину» стоїть у знахідному відмінку. У кінці спершу дієприкметник, потім werden."
+      de: "Bewertet werden musste und das Paar am Ende, ausgetauscht werden. Die Zeit zeigt nur das Modalverb: Für die Vergangenheit steht musste, und das Partizip II und werden bleiben wie im Präsens. Am Satzende steht zuerst das Partizip und dann werden."
+
+  - id: mc-neues-am-ende-dach
+    outcomes: [mangel-reklamieren]
+    type: mc
+    focus: mittelfeld-fokus
+    prompt: "Ein Mieter fragt: „Warum hat die Firma gestern im Hof gearbeitet?“ In welcher Antwort steht die neue Information am Ende des Mittelfelds, direkt vor dem letzten Verbteil?"
+    options:
+      - "Die Firma hat gestern im Hof wegen des Daches gearbeitet."
+      - "Die Firma hat gestern wegen des Daches im Hof gearbeitet."
+      - "Gestern die Firma hat im Hof wegen des Daches gearbeitet."
+    correct: 0
+    translation:
+      en: "A tenant asks: “Why was the firm working in the courtyard yesterday?” In which answer does the new information stand at the end of the middle field, directly before the last verb part?"
+      ru: "Жилец спрашивает: «Почему фирма вчера работала во дворе?» В каком ответе новая информация стоит в конце середины предложения, прямо перед последней глагольной частью?"
+      uk: "Мешканець питає: «Чому фірма вчора працювала у дворі?» У якій відповіді нова інформація стоїть у кінці середини речення, просто перед останньою дієслівною частиною?"
+    explain:
+      en: "Yesterday and the courtyard are in the question already; the reason is what is asked for. So the reason moves to the last place before the participle: gestern im Hof wegen des Daches gearbeitet. The answer with wegen des Daches im Hof is correct German too — reason before place is the usual order when nothing is singled out — but it leaves the news in the middle. The answer that begins Gestern die Firma breaks another rule: after Gestern the verb has to follow at once."
+      ru: "«Вчера» и «во дворе» уже есть в вопросе; спрашивают о причине. Поэтому причина уходит на последнее место перед причастием: gestern im Hof wegen des Daches gearbeitet. Ответ с wegen des Daches im Hof — тоже правильный немецкий: причина перед местом — обычный порядок, когда ничего не выделяют, но новое в нём остаётся в середине. Ответ, который начинается с Gestern die Firma, нарушает другое правило: после Gestern сразу должен идти глагол."
+      uk: "«Учора» і «у дворі» вже є в запитанні; питають про причину. Тому причина йде на останнє місце перед дієприкметником: gestern im Hof wegen des Daches gearbeitet. Відповідь із wegen des Daches im Hof — теж правильна німецька: причина перед місцем — звичайний порядок, коли нічого не виділяють, але нове в ній лишається в середині. Відповідь, що починається з Gestern die Firma, порушує інше правило: після Gestern одразу має йти дієслово."
+      de: "Gestern und der Hof stehen schon in der Frage; gefragt ist der Grund. Also rückt der Grund auf den letzten Platz vor dem Partizip: gestern im Hof wegen des Daches gearbeitet. Die Antwort mit wegen des Daches im Hof ist auch richtiges Deutsch — Grund vor Ort ist die übliche Reihenfolge, wenn nichts hervorgehoben wird —, aber das Neue bleibt dort in der Mitte. Die Antwort, die mit Gestern die Firma beginnt, verletzt eine andere Regel: Nach Gestern muss sofort das Verb folgen."
+
+  - id: uebersetzen-ins-dorf-gezogen
+    outcomes: [wohnformen-vergleichen]
+    type: translate
+    focus: angaben-reihenfolge
+    focus_evidence:
+      failed:
+        - "^(?!ins dorf|in das dorf).*(?<!\\p{L})dorf(?!\\p{L}).*(?<!\\p{L})(?:jahren|wegen)(?!\\p{L})"
+      retained:
+        - "(?<!\\p{L})dorf(?:\\s+gezogen)?$"
+    instruction:
+      en: "The family says when and why it moved. Only the words are given, build the middle field yourself: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder."
+      ru: "Семья рассказывает, когда и почему переехала. Даны только слова, середину предложения соберите сами: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder."
+      uk: "Родина розповідає, коли й чому переїхала. Дано лише слова, середину речення зберіть самі: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder."
+      de: "Die Familie sagt, wann und warum sie umgezogen ist. Nur die Wörter sind vorgegeben, bau das Mittelfeld selbst: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder."
+    prompt_en: "We moved to the village two years ago because of the children."
+    prompt_ru: "Два года назад мы из-за детей переехали в деревню."
+    prompt_uk: "Два роки тому ми через дітей переїхали в село."
+    answer: "Wir sind vor zwei Jahren wegen der Kinder ins Dorf gezogen."
+    accept:
+      # Time and reason are a tendency, not a law, and either may open the sentence.
+      - "Wir sind wegen der Kinder vor zwei Jahren ins Dorf gezogen."
+      - "Vor zwei Jahren sind wir wegen der Kinder ins Dorf gezogen."
+      - "Wegen der Kinder sind wir vor zwei Jahren ins Dorf gezogen."
+      - "Wir sind vor zwei Jahren wegen der Kinder in das Dorf gezogen."
+      - "Wir sind wegen der Kinder vor zwei Jahren in das Dorf gezogen."
+      - "Vor zwei Jahren sind wir wegen der Kinder in das Dorf gezogen."
+      - "Wegen der Kinder sind wir vor zwei Jahren in das Dorf gezogen."
+      # The prompt asks for no tense.
+      - "Wir zogen vor zwei Jahren wegen der Kinder ins Dorf."
+      - "Wir zogen wegen der Kinder vor zwei Jahren ins Dorf."
+      - "Vor zwei Jahren zogen wir wegen der Kinder ins Dorf."
+      - "Wegen der Kinder zogen wir vor zwei Jahren ins Dorf."
+    key_tokens: ["Dorf"]
+    explain:
+      en: "Graded is one thing: ins Dorf stands last in the middle field, directly before gezogen. ziehen needs its direction, and what the verb needs stays next to it at the end. English does the opposite — moved to the village two years ago — and puts the time last. Time and reason may stand either way round, and either may open the sentence; all of those orders are accepted."
+      ru: "Оценивается одно: ins Dorf стоит последним в середине предложения, прямо перед gezogen. Глаголу ziehen нужно направление, а то, без чего глагол не обходится, остаётся рядом с ним в конце. По-русски можно сказать и «переехали в деревню два года назад» — в немецком время в конец не ставят. Время и причина могут стоять в любом порядке, и любое из них может открывать предложение: все эти варианты принимаются."
+      uk: "Оцінюється одне: ins Dorf стоїть останнім у середині речення, просто перед gezogen. Дієслову ziehen потрібен напрямок, а те, без чого дієслово не обходиться, лишається поруч із ним у кінці. Українською можна сказати й «переїхали в село два роки тому» — у німецькій час у кінець не ставлять. Час і причина можуть стояти в будь-якому порядку, і будь-що з них може відкривати речення: усі ці варіанти приймаються."
+      de: "Bewertet wird eines: ins Dorf steht am Ende des Mittelfelds, direkt vor gezogen. ziehen braucht seine Richtung, und was das Verb braucht, bleibt am Ende bei ihm. Zeit und Grund dürfen die Plätze tauschen, und jede der beiden Angaben kann am Satzanfang stehen; alle diese Reihenfolgen gelten."
+
+  - id: uebersetzen-waehrend-stadt-teuer
+    outcomes: [wohnformen-vergleichen]
+    type: translate
+    focus: temporal-nebensatz
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})während(?!\\p{L}).*(?<!\\p{L})ist\\s+\\p{L}"
+      retained:
+        - "(?<!\\p{L})während(?!\\p{L}).*(?<!\\p{L})teuer\\s+ist$"
+    instruction:
+      en: "The family compares prices. Put the contrast into a clause with während. Use im Dorf, kosten, wenig and teuer."
+      ru: "Семья сравнивает цены. Выразите противопоставление придаточным с während. Используйте im Dorf, kosten, wenig и teuer."
+      uk: "Родина порівнює ціни. Висловіть протиставлення підрядним із während. Використайте im Dorf, kosten, wenig і teuer."
+      de: "Die Familie vergleicht die Preise. Drück den Gegensatz in einem Satz mit während aus. Nimm im Dorf, kosten, wenig und teuer."
+    prompt_en: "In the village a house costs little, whereas a flat in the city is very expensive."
+    prompt_ru: "В деревне дом стоит мало, тогда как квартира в городе очень дорогая."
+    prompt_uk: "У селі будинок коштує мало, тоді як квартира в місті дуже дорога."
+    answer: "Im Dorf kostet ein Haus wenig, während eine Wohnung in der Stadt sehr teuer ist."
+    accept:
+      - "Ein Haus kostet im Dorf wenig, während eine Wohnung in der Stadt sehr teuer ist."
+      # A bare «дом» / «будинок» fixes no article.
+      - "Im Dorf kostet das Haus wenig, während die Wohnung in der Stadt sehr teuer ist."
+      - "Das Haus kostet im Dorf wenig, während die Wohnung in der Stadt sehr teuer ist."
+    key_tokens: ["während", "ist"]
+    explain:
+      en: "Graded are während and the verb at the end of its clause: während … sehr teuer ist. In a comparison während is whereas, not during: both halves are true at once, and the point is the difference. It opens a subordinate clause, so ist goes last. dagegen would say the same with a main clause — Eine Wohnung in der Stadt ist dagegen sehr teuer — and there the verb stays in second place."
+      ru: "Оцениваются während и глагол в конце его части: während … sehr teuer ist. В сравнении während значит «тогда как», а не «во время»: обе части верны одновременно, важна разница. Оно открывает придаточное, поэтому ist уходит в конец — в русском «тогда как» порядка слов не меняет. То же самое можно сказать с dagegen в главном предложении: Eine Wohnung in der Stadt ist dagegen sehr teuer — и там глагол остаётся на втором месте."
+      uk: "Оцінюються während і дієслово в кінці його частини: während … sehr teuer ist. У порівнянні während означає «тоді як», а не «під час»: обидві частини слушні водночас, важлива різниця. Воно відкриває підрядне, тому ist іде в кінець — в українській «тоді як» порядку слів не змінює. Те саме можна сказати з dagegen у головному реченні: Eine Wohnung in der Stadt ist dagegen sehr teuer — і там дієслово лишається на другому місці."
+      de: "Bewertet werden während und das Verb am Ende seines Satzes: während … sehr teuer ist. Im Vergleich nennt während einen Gegensatz, keine Zeit: Beide Teile gelten zugleich, und es geht um den Unterschied. Es leitet einen Nebensatz ein, also steht ist am Ende. Mit dagegen sagt man dasselbe im Hauptsatz — Eine Wohnung in der Stadt ist dagegen sehr teuer —, und dort bleibt das Verb auf Position 2."
+
+  - id: schreiben-mangel-dusche
+    outcomes: [mangel-reklamieren]
+    type: write
+    instruction:
+      en: "Write the letter yourself — the list shows what to check it against."
+      ru: "Напишите письмо сами — список подскажет, что в нём проверить."
+      uk: "Напишіть листа самі — список підкаже, що в ньому перевірити."
+      de: "Schreib den Brief selbst — die Liste zeigt, woran du ihn prüfen kannst."
+    prompt:
+      en: "These are your notes: in your flat the shower has had no hot water since 2 March. You phoned the property management on 5 March and again on 9 March; both times you were told a technician would come, and nobody came. You want the repair done by 20 March. Write the letter to the property management — a subject line, a salutation and five or six sentences."
+      ru: "Вот ваши заметки: в вашей квартире со 2 марта нет горячей воды в душе. Вы звонили в управляющую компанию 5 марта и ещё раз 9 марта; оба раза вам сказали, что придёт мастер, но никто не пришёл. Вы хотите, чтобы неисправность устранили до 20 марта. Напишите письмо в управляющую компанию: тема, обращение и пять-шесть предложений."
+      uk: "Ось ваші нотатки: у вашій квартирі з 2 березня немає гарячої води в душі. Ви телефонували до керуючої компанії 5 березня і ще раз 9 березня; обидва рази вам сказали, що прийде майстер, але ніхто не прийшов. Ви хочете, щоб несправність усунули до 20 березня. Напишіть листа до керуючої компанії: тема, звертання і п'ять-шість речень."
+      de: "Das sind deine Notizen: In deiner Wohnung gibt es seit dem 2. März in der Dusche kein warmes Wasser. Du hast am 5. März und noch einmal am 9. März bei der Hausverwaltung angerufen; beide Male hieß es, dass ein Techniker kommt, und niemand ist gekommen. Du möchtest, dass die Reparatur bis zum 20. März gemacht wird. Schreib den Brief an die Hausverwaltung — einen Betreff, eine Anrede und fünf bis sechs Sätze."
+    goal:
+      en: "A complaint that is polite and firm at once: the defect and since when, what you have done, and a request with a date — the letter this unit is built around."
+      ru: "Претензия, одновременно вежливая и настойчивая: неисправность и с какого времени, что вы уже сделали, и просьба с датой — то самое письмо, вокруг которого построен этот раздел."
+      uk: "Претензія, водночас ввічлива й наполеглива: несправність і відколи, що ви вже зробили, і прохання з датою — той самий лист, довкола якого побудовано цей розділ."
+      de: "Eine Reklamation, die höflich und bestimmt zugleich ist: der Mangel und seit wann, was du schon getan hast, und eine Bitte mit Datum — der Brief, um den es in dieser Einheit geht."
+    requirements:
+      - en: "A subject line without a verb, and the defect with its date: Seit dem … gibt es … / funktioniert … nicht mehr."
+        ru: "Тема без глагола и неисправность с датой: Seit dem … gibt es … / funktioniert … nicht mehr."
+        uk: "Тема без дієслова і несправність із датою: Seit dem … gibt es … / funktioniert … nicht mehr."
+        de: "Ein Betreff ohne Verb und der Mangel mit Datum: Seit dem … gibt es … / funktioniert … nicht mehr."
+      - en: "What you have done and what came of it: Ich habe Sie am … telefonisch informiert. Bisher ist leider nichts geschehen."
+        ru: "Что вы сделали и чем это кончилось: Ich habe Sie am … telefonisch informiert. Bisher ist leider nichts geschehen."
+        uk: "Що ви зробили і чим це скінчилося: Ich habe Sie am … telefonisch informiert. Bisher ist leider nichts geschehen."
+        de: "Was du getan hast und was daraus geworden ist: Ich habe Sie am … telefonisch informiert. Bisher ist leider nichts geschehen."
+      - en: "The request with the date: Ich bitte Sie, den Mangel bis zum … zu beheben."
+        ru: "Просьба с датой: Ich bitte Sie, den Mangel bis zum … zu beheben."
+        uk: "Прохання з датою: Ich bitte Sie, den Mangel bis zum … zu beheben."
+        de: "Die Bitte mit Datum: Ich bitte Sie, den Mangel bis zum … zu beheben."
+      - en: "A matter-of-fact tone: you describe and you ask, you do not reproach. Close with Mit freundlichen Grüßen."
+        ru: "Деловой тон: вы описываете и просите, но не упрекаете. В конце — Mit freundlichen Grüßen."
+        uk: "Діловий тон: ви описуєте й просите, але не дорікаєте. Наприкінці — Mit freundlichen Grüßen."
+        de: "Ein sachlicher Ton: Du beschreibst und bittest, du wirfst nichts vor. Schließ mit Mit freundlichen Grüßen."
+    min_words: 60
+    model_answer: "Betreff: Kein warmes Wasser in der Dusche. Sehr geehrte Damen und Herren, ich möchte Ihnen einen Mangel in meiner Wohnung melden. Seit dem 2. März gibt es in der Dusche kein warmes Wasser mehr. Ich habe Sie am 5. und am 9. März telefonisch informiert. Beide Male hieß es, dass bald ein Techniker kommt, aber bisher ist leider nichts geschehen, was für mich sehr unangenehm ist. Ich bitte Sie, den Mangel bis zum 20. März zu beheben. Für eine kurze Rückmeldung danke ich Ihnen. Mit freundlichen Grüßen"
+    model_translation:
+      en: "Subject: No hot water in the shower. Dear Sir or Madam, I would like to report a defect in my flat. Since 2 March there has been no hot water in the shower. I informed you by telephone on 5 and on 9 March. Both times I was told that a technician would come soon, but so far, unfortunately, nothing has happened, which is very unpleasant for me. I ask you to remedy the defect by 20 March. Thank you for a brief reply. Yours faithfully"
+      ru: "Тема: нет горячей воды в душе. Уважаемые дамы и господа, я хочу сообщить Вам о неисправности в моей квартире. Со 2 марта в душе нет горячей воды. Я сообщала Вам об этом по телефону 5 и 9 марта. Оба раза мне сказали, что скоро придёт мастер, но до сих пор, к сожалению, ничего не произошло, что для меня очень неприятно. Прошу Вас устранить неисправность до 20 марта. Буду благодарна за короткий ответ. С уважением"
+      uk: "Тема: немає гарячої води в душі. Шановні пані та панове, я хочу повідомити Вам про несправність у моїй квартирі. З 2 березня в душі немає гарячої води. Я повідомляла Вам про це телефоном 5 і 9 березня. Обидва рази мені сказали, що скоро прийде майстер, але досі, на жаль, нічого не сталося, що для мене дуже неприємно. Прошу Вас усунути несправність до 20 березня. Буду вдячна за коротку відповідь. З повагою"
+    explain:
+      en: "Compare your draft with the model's moves, not its words. The subject line has no verb. The first sentence says why you are writing, and the next gives the defect together with its date: Seit dem 2. März gibt es … kein warmes Wasser mehr. Then what you did — Ich habe Sie am … telefonisch informiert — and the result, with was commenting on the whole statement: …, was für mich sehr unangenehm ist. The request is one sentence, bitten + Sie + zu + infinitive, and it carries the date: bis zum 20. März. Nothing in the letter blames anybody, and that is what makes the date hard to ignore."
+      ru: "Сверяйте черновик с ходами образца, а не со словами. В теме нет глагола. Первая фраза объясняет, зачем вы пишете, следующая называет неисправность вместе с датой: Seit dem 2. März gibt es … kein warmes Wasser mehr. Затем то, что вы сделали, — Ich habe Sie am … telefonisch informiert — и результат, где was комментирует всё сказанное: …, was für mich sehr unangenehm ist. Просьба — одна фраза, bitten + Sie + zu + инфинитив, и в ней стоит дата: bis zum 20. März. В письме нет ни одного упрёка, и именно поэтому дату трудно не заметить."
+      uk: "Звіряйте чернетку з ходами зразка, а не зі словами. У темі немає дієслова. Перше речення пояснює, навіщо ви пишете, наступне називає несправність разом із датою: Seit dem 2. März gibt es … kein warmes Wasser mehr. Потім те, що ви зробили, — Ich habe Sie am … telefonisch informiert — і результат, де was коментує все сказане: …, was für mich sehr unangenehm ist. Прохання — одне речення, bitten + Sie + zu + інфінітив, і в ньому стоїть дата: bis zum 20. März. У листі немає жодного докору, і саме тому дату важко не помітити."
+      de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Der Betreff hat kein Verb. Der erste Satz sagt, warum du schreibst, und der nächste nennt den Mangel mit Datum: Seit dem 2. März gibt es … kein warmes Wasser mehr. Dann kommt, was du getan hast — Ich habe Sie am … telefonisch informiert —, und das Ergebnis, mit was als Kommentar zur ganzen Aussage: …, was für mich sehr unangenehm ist. Die Bitte ist ein Satz, bitten + Sie + zu + Infinitiv, und sie trägt das Datum: bis zum 20. März. Der Brief wirft niemandem etwas vor, und gerade deshalb fällt das Datum auf."
+
+  - id: schreiben-bewerbung-wohnung
+    outcomes: [wohnung-bewerben]
+    type: write
+    instruction:
+      en: "Write the application yourself — the list shows what to check it against."
+      ru: "Напишите заявку сами — список подскажет, что в ней проверить."
+      uk: "Напишіть заявку самі — список підкаже, що в ній перевірити."
+      de: "Schreib die Bewerbung selbst — die Liste zeigt, woran du sie prüfen kannst."
+    prompt:
+      en: "You have read an advertisement: a two-room flat in Gartenstraße, free from 1 May, applications in writing to the property management. This is your profile card: a cook in a restaurant in the city centre for four years, regular income; moving in with your partner, no children, no pets; your workplace is ten minutes from the flat, and because you work late you are looking for a quiet flat. Write the application — a salutation and five or six sentences."
+      ru: "Вы прочитали объявление: двухкомнатная квартира на Gartenstraße, свободна с 1 мая, заявки подаются письменно в управляющую компанию. Вот ваша карточка: четыре года работаете поваром в ресторане в центре города, доход регулярный; въезжаете вдвоём с партнёром, детей и домашних животных нет; работа в десяти минутах от квартиры, а поскольку вы работаете допоздна, вам нужна тихая квартира. Напишите заявку: обращение и пять-шесть предложений."
+      uk: "Ви прочитали оголошення: двокімнатна квартира на Gartenstraße, вільна з 1 травня, заявки подаються письмово до керуючої компанії. Ось ваша картка: чотири роки працюєте кухарем у ресторані в центрі міста, дохід регулярний; в'їжджаєте удвох із партнером, дітей і домашніх тварин немає; робота за десять хвилин від квартири, а оскільки ви працюєте допізна, вам потрібна тиха квартира. Напишіть заявку: звертання і п'ять-шість речень."
+      de: "Du hast eine Anzeige gelesen: eine Zweizimmerwohnung in der Gartenstraße, frei ab dem 1. Mai, Bewerbungen schriftlich an die Hausverwaltung. Das ist deine Karte: seit vier Jahren Koch oder Köchin in einem Restaurant in der Innenstadt, regelmäßiges Einkommen; Einzug zu zweit mit Partner oder Partnerin, keine Kinder, keine Haustiere; der Arbeitsplatz liegt zehn Minuten von der Wohnung entfernt, und weil du abends lange arbeitest, suchst du eine ruhige Wohnung. Schreib die Bewerbung — eine Anrede und fünf bis sechs Sätze."
+    goal:
+      en: "A short application that lets a stranger picture you as a tenant: who you are, what your work is, who moves in, and why this flat suits you."
+      ru: "Короткая заявка, по которой незнакомый человек может представить вас жильцом: кто вы, кем работаете, кто въезжает и почему вам подходит именно эта квартира."
+      uk: "Коротка заявка, за якою незнайома людина може уявити вас мешканцем: хто ви, ким працюєте, хто в'їжджає і чому вам підходить саме ця квартира."
+      de: "Eine kurze Bewerbung, mit der sich ein Fremder dich als Mieter vorstellen kann: wer du bist, was du arbeitest, wer einzieht und warum diese Wohnung zu dir passt."
+    requirements:
+      - en: "Say which flat you mean and what you want: Ich möchte mich um die Wohnung in … bewerben."
+        ru: "Скажите, о какой квартире речь и чего вы хотите: Ich möchte mich um die Wohnung in … bewerben."
+        uk: "Скажіть, про яку квартиру йдеться і чого ви хочете: Ich möchte mich um die Wohnung in … bewerben."
+        de: "Sag, welche Wohnung du meinst und was du möchtest: Ich möchte mich um die Wohnung in … bewerben."
+      - en: "Introduce yourself: your work and since when, your income, who is moving in with you."
+        ru: "Представьтесь: кем и с какого времени вы работаете, какой у вас доход, кто въезжает вместе с вами."
+        uk: "Представтеся: ким і відколи ви працюєте, який у вас дохід, хто в'їжджає разом із вами."
+        de: "Stell dich vor: deine Arbeit und seit wann, dein Einkommen, wer mit dir einzieht."
+      - en: "Give the reason why the flat suits you, in a weil-clause."
+        ru: "Объясните придаточным с weil, почему квартира вам подходит."
+        uk: "Поясніть підрядним із weil, чому квартира вам підходить."
+        de: "Nenn in einem weil-Satz den Grund, warum die Wohnung zu dir passt."
+      - en: "Offer the documents and ask for a viewing; close with Mit freundlichen Grüßen."
+        ru: "Предложите документы и попросите об осмотре; в конце — Mit freundlichen Grüßen."
+        uk: "Запропонуйте документи й попросіть про огляд; наприкінці — Mit freundlichen Grüßen."
+        de: "Biete die Unterlagen an und bitte um eine Besichtigung; schließ mit Mit freundlichen Grüßen."
+    min_words: 60
+    model_answer: "Sehr geehrte Damen und Herren, ich habe Ihre Anzeige gelesen und möchte mich um die Zweizimmerwohnung in der Gartenstraße bewerben. Ich arbeite seit vier Jahren als Köchin in einem Restaurant in der Innenstadt und habe ein regelmäßiges Einkommen. Einziehen möchte ich zusammen mit meinem Partner; wir haben keine Kinder und keine Haustiere. Die Wohnung passt gut zu uns, weil mein Arbeitsplatz nur zehn Minuten entfernt ist und wir eine ruhige Wohnung suchen. Einen Nachweis über mein Einkommen reiche ich gern ein. Über eine Einladung zur Besichtigung würde ich mich sehr freuen. Mit freundlichen Grüßen"
+    model_translation:
+      en: "Dear Sir or Madam, I have read your advertisement and would like to apply for the two-room flat in Gartenstraße. I have been working as a cook in a restaurant in the city centre for four years and have a regular income. I would like to move in together with my partner; we have no children and no pets. The flat suits us well because my workplace is only ten minutes away and we are looking for a quiet flat. I will gladly hand in proof of my income. I would be very pleased to be invited to a viewing. Yours faithfully"
+      ru: "Уважаемые дамы и господа, я прочитала Ваше объявление и хочу подать заявку на двухкомнатную квартиру на Gartenstraße. Я четыре года работаю поваром в ресторане в центре города, и у меня регулярный доход. Въехать я хотела бы вместе с партнёром; у нас нет ни детей, ни домашних животных. Квартира нам хорошо подходит, потому что моя работа всего в десяти минутах и мы ищем тихое жильё. Подтверждение дохода я охотно предоставлю. Буду очень рада приглашению на осмотр. С уважением"
+      uk: "Шановні пані та панове, я прочитала Ваше оголошення і хочу подати заявку на двокімнатну квартиру на Gartenstraße. Я чотири роки працюю кухарем у ресторані в центрі міста й маю регулярний дохід. В'їхати я хотіла б разом із партнером; у нас немає ні дітей, ні домашніх тварин. Квартира нам добре підходить, бо моя робота лише за десять хвилин і ми шукаємо тихе житло. Підтвердження доходу я охоче надам. Буду дуже рада запрошенню на огляд. З повагою"
+    explain:
+      en: "Compare your draft with the model's moves, not its words. It opens with the flat and the purpose: sich bewerben um + accusative. Then the three things a landlord wants to know, in plain main clauses: the job with seit, the income, and who moves in. The reason comes in a weil-clause with the verb at the end — weil mein Arbeitsplatz nur zehn Minuten entfernt ist — and it is a reason about the flat, not about you. einreichen is the verb for documents, and the last sentence asks for the next step, the Besichtigung, with würde … freuen instead of a demand."
+      ru: "Сверяйте черновик с ходами образца, а не со словами. Он начинается с квартиры и цели: sich bewerben um + аккузатив. Затем три вещи, которые хочет знать арендодатель, простыми главными предложениями: работа с seit, доход и кто въезжает. Причина дана придаточным с weil и глаголом в конце — weil mein Arbeitsplatz nur zehn Minuten entfernt ist, — и это причина, связанная с квартирой, а не с вами. Для документов нужен глагол einreichen, а последняя фраза просит о следующем шаге, о Besichtigung, через würde … freuen, а не требованием."
+      uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Він починається з квартири й мети: sich bewerben um + акузатив. Потім три речі, які хоче знати орендодавець, простими головними реченнями: робота із seit, дохід і хто в'їжджає. Причину подано підрядним із weil і дієсловом у кінці — weil mein Arbeitsplatz nur zehn Minuten entfernt ist, — і це причина, пов'язана з квартирою, а не з вами. Для документів потрібне дієслово einreichen, а останнє речення просить про наступний крок, про Besichtigung, через würde … freuen, а не вимогою."
+      de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Es beginnt mit der Wohnung und dem Ziel: sich bewerben um + Akkusativ. Dann folgen die drei Dinge, die ein Vermieter wissen will, in einfachen Hauptsätzen: die Arbeit mit seit, das Einkommen und wer einzieht. Der Grund steht in einem weil-Satz mit dem Verb am Ende — weil mein Arbeitsplatz nur zehn Minuten entfernt ist —, und er ist ein Grund für diese Wohnung, nicht für dich. Für Unterlagen nimmt man einreichen, und der letzte Satz bittet um den nächsten Schritt, die Besichtigung, mit würde … freuen statt mit einer Forderung."
