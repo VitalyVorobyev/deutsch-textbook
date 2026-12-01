@@ -1,0 +1,124 @@
+# Delayed probe family 1 of 4 — ONE competence: building a sentence that holds for anybody,
+# cold: wer for the person in the first half, and after the comma the word that shows what
+# the person is in the second. Three parallel translate variants, each an announcement of
+# an office or a firm. Served in authoring order across the 2/7/21 delays — one retention
+# curve over one decision.
+#
+# One form and one register across the three: the person is the subject of the first half
+# (wer) and an object of the second, so the second word is den or dem and can never be left
+# out. The nominative der after wen or wem, which real usage sometimes drops, is not asked.
+# The instruction names the pattern and the verbs but not the case of the second word: that
+# case is the decision, and it comes from the German verb — zurückrufen takes the
+# accusative where the Russian and Ukrainian prompts have a dative.
+#
+# Each variant declares focus_evidence, because the tag's main error removes a word and the
+# sentence that results is shorter by one token: `failed` is the main clause that starts
+# with its verb straight after the wer-clause, the second word in the wrong case, or wen or
+# wem at the head; `retained` is wer, the verb of its clause and the right word in front of
+# the main verb. A paraphrase with jeder, der … is correct German the instruction did not
+# ask for and stays unattributed.
+#
+# Content fresh against the practice union: the practised pairs are einreichen and
+# einladen, mieten and zeigen, and the gaps of the three clozes. This family uses anrufen
+# and zurückrufen, brauchen and schicken, schreiben and antworten.
+#
+# arming: the five practice items in which the learner chooses the case of wer or of the
+# word that takes it up.
+topic: wohnen-stadt
+role: probe
+title:
+  en: "Delayed check — wer …, den or dem …"
+  ru: "Отложенная проверка — wer …, den или dem …"
+  uk: "Відкладена перевірка — wer …, den чи dem …"
+  de: "Kontrolle mit Abstand — wer …, den oder dem …"
+arming:
+  - b2/wohnen-stadt::cloze-wer-wen-wem
+  - b2/wohnen-stadt::cloze-der-den-dem
+  - b2/wohnen-stadt::uebersetzen-wer-den-einladen
+  - b2/wohnen-stadt-produktion::uebersetzen-wer-mietet-dem
+  - b2/wohnen-stadt-produktion::cloze-wer-wem-dorf-stadt
+items:
+  - id: variant-a
+    outcomes: [wohnung-bewerben]
+    type: translate
+    focus: relativ-wer
+    focus_evidence:
+      failed:
+        - "^wer(?!\\p{L}).*(?<!\\p{L})anruft\\s+rufen(?!\\p{L})"
+        - "^wer(?!\\p{L}).*(?<!\\p{L})anruft\\s+(?:der|dem|denen|die)(?!\\p{L})"
+        - "^(?:wen|wem)(?!\\p{L})"
+      retained:
+        - "^wer(?!\\p{L}).*(?<!\\p{L})anruft\\s+den\\s+rufen(?!\\p{L})"
+    instruction:
+      en: "An office announces how it works. One sentence of the pattern wer …, der …: choose the case of both words yourself. Use nach acht Uhr, anrufen, am nächsten Morgen and zurückrufen."
+      ru: "Контора объявляет, как она работает. Одно предложение по образцу wer …, der …: падеж обоих слов выберите сами. Используйте nach acht Uhr, anrufen, am nächsten Morgen и zurückrufen."
+      uk: "Контора оголошує, як вона працює. Одне речення за зразком wer …, der …: відмінок обох слів оберіть самі. Використайте nach acht Uhr, anrufen, am nächsten Morgen і zurückrufen."
+      de: "Ein Büro sagt, wie es arbeitet. Ein Satz nach dem Muster wer …, der …: Wähl den Kasus beider Wörter selbst. Nimm nach acht Uhr, anrufen, am nächsten Morgen und zurückrufen."
+    prompt_en: "We call back the next morning anyone who phones after eight o'clock."
+    prompt_ru: "Кто звонит после восьми часов, тому мы перезваниваем на следующее утро."
+    prompt_uk: "Хто телефонує після восьмої години, тому ми передзвонюємо наступного ранку."
+    answer: "Wer nach acht Uhr anruft, den rufen wir am nächsten Morgen zurück."
+    accept:
+      - "Wer nach acht anruft, den rufen wir am nächsten Morgen zurück."
+    key_tokens: ["Wer", "den"]
+    explain:
+      en: "The person phones: the subject of the first half, wer, with anruft at the end. In the second half we call the person back, and zurückrufen takes the accusative: den, with the verb straight after it — den rufen wir … zurück. The two cases differ, so den cannot be left out, although English puts no word there at all."
+      ru: "Человек звонит сам: это подлежащее первой части, wer, а anruft стоит в конце. Во второй части ему перезванивают, но немецкий zurückrufen требует аккузатива: den, а не dem, как подсказывает русское «тому». Глагол идёт сразу за ним: den rufen wir … zurück. Падежи двух частей разные, поэтому den опустить нельзя."
+      uk: "Людина телефонує сама: це підмет першої частини, wer, а anruft стоїть у кінці. У другій частині їй передзвонюють, але німецьке zurückrufen вимагає акузатива: den, а не dem, як підказує українське «тому». Дієслово йде одразу за ним: den rufen wir … zurück. Відмінки двох частин різні, тому den пропустити не можна."
+      de: "Die Person ruft an: Subjekt des ersten Teils, wer, mit anruft am Ende. Im zweiten Teil rufen wir die Person zurück, und zurückrufen verlangt den Akkusativ: den, und das Verb folgt sofort — den rufen wir … zurück. Die Kasus sind verschieden, also kann den nicht fehlen."
+
+  - id: variant-b
+    outcomes: [wohnung-bewerben]
+    type: translate
+    focus: relativ-wer
+    focus_evidence:
+      failed:
+        - "^wer(?!\\p{L}).*(?<!\\p{L})braucht\\s+schicken(?!\\p{L})"
+        - "^wer(?!\\p{L}).*(?<!\\p{L})braucht\\s+(?:der|den|denen|die)(?!\\p{L})"
+        - "^(?:wen|wem)(?!\\p{L})"
+      retained:
+        - "^wer(?!\\p{L}).*(?<!\\p{L})braucht\\s+dem\\s+schicken(?!\\p{L})"
+    instruction:
+      en: "A firm announces how it works. One sentence of the pattern wer …, der …: choose the case of both words yourself. Use Hilfe brauchen, schicken and der Kollege."
+      ru: "Фирма объявляет, как она работает. Одно предложение по образцу wer …, der …: падеж обоих слов выберите сами. Используйте Hilfe brauchen, schicken и der Kollege."
+      uk: "Фірма оголошує, як вона працює. Одне речення за зразком wer …, der …: відмінок обох слів оберіть самі. Використайте Hilfe brauchen, schicken і der Kollege."
+      de: "Eine Firma sagt, wie sie arbeitet. Ein Satz nach dem Muster wer …, der …: Wähl den Kasus beider Wörter selbst. Nimm Hilfe brauchen, schicken und der Kollege."
+    prompt_en: "We send a colleague to anyone who needs help."
+    prompt_ru: "Кто нуждается в помощи, тому мы присылаем коллегу."
+    prompt_uk: "Хто потребує допомоги, тому ми надсилаємо колегу."
+    answer: "Wer Hilfe braucht, dem schicken wir einen Kollegen."
+    key_tokens: ["Wer", "dem"]
+    explain:
+      en: "The person needs help: the subject of the first half, wer, with braucht at the end. In the second half we send somebody to the person, and schicken takes the dative for the one who receives: dem, with the verb straight after it — dem schicken wir. The two cases differ, so dem cannot be left out, although English puts no word there at all."
+      ru: "По-русски можно сказать и «кому нужна помощь», но у немецкого brauchen тот, кому что-то нужно, — подлежащее: wer, а не wem, и braucht стоит в конце. Во второй части ему кого-то присылают: schicken требует датива для получателя — dem, и глагол идёт сразу за ним: dem schicken wir. Падежи двух частей разные, поэтому dem опустить нельзя."
+      uk: "Українською можна сказати й «кому потрібна допомога», але в німецького brauchen той, кому щось потрібно, — підмет: wer, а не wem, і braucht стоїть у кінці. У другій частині їй когось надсилають: schicken вимагає датива для отримувача — dem, і дієслово йде одразу за ним: dem schicken wir. Відмінки двох частин різні, тому dem пропустити не можна."
+      de: "Die Person braucht Hilfe: Subjekt des ersten Teils, wer, mit braucht am Ende. Im zweiten Teil schicken wir der Person jemanden, und schicken verlangt für den Empfänger den Dativ: dem, und das Verb folgt sofort — dem schicken wir. Die Kasus sind verschieden, also kann dem nicht fehlen."
+
+  - id: variant-c
+    outcomes: [wohnung-bewerben]
+    type: translate
+    focus: relativ-wer
+    focus_evidence:
+      failed:
+        - "^wer(?!\\p{L}).*(?<!\\p{L})schreibt\\s+antworten(?!\\p{L})"
+        - "^wer(?!\\p{L}).*(?<!\\p{L})schreibt\\s+(?:der|den|denen|die)(?!\\p{L})"
+        - "^(?:wen|wem)(?!\\p{L})"
+      retained:
+        - "^wer(?!\\p{L}).*(?<!\\p{L})schreibt\\s+dem\\s+antworten(?!\\p{L})"
+    instruction:
+      en: "An office announces how it works. One sentence of the pattern wer …, der …: choose the case of both words yourself. Use schreiben, antworten and sofort."
+      ru: "Контора объявляет, как она работает. Одно предложение по образцу wer …, der …: падеж обоих слов выберите сами. Используйте schreiben, antworten и sofort."
+      uk: "Контора оголошує, як вона працює. Одне речення за зразком wer …, der …: відмінок обох слів оберіть самі. Використайте schreiben, antworten і sofort."
+      de: "Ein Büro sagt, wie es arbeitet. Ein Satz nach dem Muster wer …, der …: Wähl den Kasus beider Wörter selbst. Nimm schreiben, antworten und sofort."
+    prompt_en: "We answer at once anyone who writes to us."
+    prompt_ru: "Кто нам пишет, тому мы сразу отвечаем."
+    prompt_uk: "Хто нам пише, тому ми одразу відповідаємо."
+    answer: "Wer uns schreibt, dem antworten wir sofort."
+    accept:
+      - "Wer an uns schreibt, dem antworten wir sofort."
+    key_tokens: ["Wer", "dem"]
+    explain:
+      en: "The person writes: the subject of the first half, wer, with schreibt at the end. In the second half we answer the person, and antworten takes the dative: dem, with the verb straight after it — dem antworten wir. The two cases differ, so dem cannot be left out, although English puts no word there at all."
+      ru: "Человек пишет сам: это подлежащее первой части, wer, а schreibt стоит в конце. Во второй части ему отвечают: antworten требует датива — dem, как и русское «тому», и глагол идёт сразу за ним: dem antworten wir. Падежи двух частей разные, поэтому dem опустить нельзя."
+      uk: "Людина пише сама: це підмет першої частини, wer, а schreibt стоїть у кінці. У другій частині їй відповідають: antworten вимагає датива — dem, як і українське «тому», і дієслово йде одразу за ним: dem antworten wir. Відмінки двох частин різні, тому dem пропустити не можна."
+      de: "Die Person schreibt: Subjekt des ersten Teils, wer, mit schreibt am Ende. Im zweiten Teil antworten wir der Person, und antworten verlangt den Dativ: dem, und das Verb folgt sofort — dem antworten wir. Die Kasus sind verschieden, also kann dem nicht fehlen."

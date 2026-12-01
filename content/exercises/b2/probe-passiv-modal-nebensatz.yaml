@@ -1,0 +1,124 @@
+# Delayed probe family 2 of 4 — ONE competence: closing a dass-clause with the passive and
+# a modal verb, cold: Partizip II, then werden, then the modal. Three parallel translate
+# variants, each one reported sentence. Served in authoring order across the 2/7/21 delays —
+# one retention curve over one decision.
+#
+# One form and one register across the three: a short main clause (Ich weiß, Sie sagt, Er
+# schreibt), dass, a singular subject, and the cluster at the end. The modal differs —
+# muss, kann nicht, darf nicht — and each prompt decides it: «нужно», «невозможно»,
+# «запрещено», never the «нельзя» that leaves kann and darf open.
+#
+# Each variant declares focus_evidence, because the prompt languages say these things
+# actively («формуляр нужно подписать») and dass man das Formular unterschreiben muss is
+# correct German the instruction merely did not ask for: it stays unattributed. `failed`
+# is the tag's errors — the modal in front of the participle or of werden, werden in front
+# of the participle, a conjugated wird, a wrong word behind werden, a cluster that ends in
+# werden, a participle with no werden at all; `retained` is the three words in order at the
+# end of the sentence.
+#
+# Content fresh against the practice union: the practised clusters are repariert werden
+# muss, eingeschaltet werden kann, verändert werden darf, abgeholt werden musste, ersetzt
+# werden sollen, benutzt werden kann, aufgeräumt werden muss and gestrichen werden dürfen.
+# This family uses unterschrieben, geliefert and kopiert.
+#
+# arming: the five practice items in which the learner builds the cluster.
+topic: wohnen-stadt
+role: probe
+title:
+  en: "Delayed check — the passive with a modal verb in a dass-clause"
+  ru: "Отложенная проверка — пассив с модальным глаголом в придаточном с dass"
+  uk: "Відкладена перевірка — пасив із модальним дієсловом у підрядному з dass"
+  de: "Kontrolle mit Abstand — das Passiv mit Modalverb im dass-Satz"
+arming:
+  - b2/wohnen-stadt::table-nebensatz-modalpassiv
+  - b2/wohnen-stadt::uebersetzen-aufzug-repariert-werden-muss
+  - b2/wohnen-stadt-produktion::uebersetzen-keller-benutzt-werden-kann
+  - b2/wohnen-stadt-produktion::cloze-nebensatz-wg
+  - b2/wohnen-stadt-aufgabe::aufgabe-form-repariert-werden-muss
+items:
+  - id: variant-a
+    outcomes: [mangel-reklamieren]
+    type: translate
+    focus: passiv-modal-nebensatz
+    focus_evidence:
+      failed:
+        - "^(?!.*(?<!\\p{L})werden(?!\\p{L})).*(?<!\\p{L})unterschrieben(?!\\p{L})"
+        - "(?<!\\p{L})wird(?!\\p{L})"
+        - "(?<!\\p{L})dass(?!\\p{L}).*(?<!\\p{L})muss(?!\\p{L}).*(?<!\\p{L})(?:unterschrieben|werden)(?!\\p{L})"
+        - "(?<!\\p{L})werden\\s+(?!muss(?!\\p{L}))\\p{L}"
+        - "(?<!\\p{L})dass(?!\\p{L}).*(?<!\\p{L})unterschrieben\\s+werden$"
+      retained:
+        - "(?<!\\p{L})unterschrieben\\s+werden\\s+muss$"
+    instruction:
+      en: "A dass-clause with the passive and a modal verb. Use das Formular and unterschreiben."
+      ru: "Придаточное с dass, в нём пассив с модальным глаголом. Используйте das Formular и unterschreiben."
+      uk: "Підрядне з dass, у ньому пасив із модальним дієсловом. Використайте das Formular і unterschreiben."
+      de: "Ein dass-Satz mit Passiv und Modalverb. Nimm das Formular und unterschreiben."
+    prompt_en: "I know that the form must be signed."
+    prompt_ru: "Я знаю, что формуляр нужно подписать."
+    prompt_uk: "Я знаю, що формуляр треба підписати."
+    answer: "Ich weiß, dass das Formular unterschrieben werden muss."
+    key_tokens: ["unterschrieben", "werden", "muss"]
+    explain:
+      en: "In a main clause it is Das Formular muss unterschrieben werden. After dass the conjugated verb goes to the very end, and the conjugated verb is the modal: unterschrieben werden muss. The participle and werden keep their order, and werden stays an infinitive. Read the three words from right to left and you have must be signed."
+      ru: "В главном предложении было бы Das Formular muss unterschrieben werden. После dass спрягаемый глагол уходит в самый конец, а спрягается здесь модальный: unterschrieben werden muss. Причастие и werden сохраняют порядок, и werden остаётся инфинитивом. В русском придаточном порядок слов не меняется, поэтому привычка оставляет muss на втором месте."
+      uk: "У головному реченні було б Das Formular muss unterschrieben werden. Після dass відмінюване дієслово йде в самий кінець, а відмінюється тут модальне: unterschrieben werden muss. Дієприкметник і werden зберігають порядок, і werden лишається інфінітивом. В українському підрядному порядок слів не змінюється, тому звичка лишає muss на другому місці."
+      de: "Im Hauptsatz heißt es Das Formular muss unterschrieben werden. Nach dass geht das konjugierte Verb ganz ans Ende, und konjugiert ist das Modalverb: unterschrieben werden muss. Partizip II und werden behalten ihre Reihenfolge, und werden bleibt Infinitiv."
+
+  - id: variant-b
+    outcomes: [mangel-reklamieren]
+    type: translate
+    focus: passiv-modal-nebensatz
+    focus_evidence:
+      failed:
+        - "^(?!.*(?<!\\p{L})werden(?!\\p{L})).*(?<!\\p{L})geliefert(?!\\p{L})"
+        - "(?<!\\p{L})wird(?!\\p{L})"
+        - "(?<!\\p{L})dass(?!\\p{L}).*(?<!\\p{L})kann(?!\\p{L}).*(?<!\\p{L})(?:geliefert|werden)(?!\\p{L})"
+        - "(?<!\\p{L})werden\\s+(?!kann(?!\\p{L}))\\p{L}"
+        - "(?<!\\p{L})dass(?!\\p{L}).*(?<!\\p{L})geliefert\\s+werden$"
+      retained:
+        - "(?<!\\p{L})geliefert\\s+werden\\s+kann$"
+    instruction:
+      en: "A dass-clause with the passive and a modal verb. Use das Paket and liefern."
+      ru: "Придаточное с dass, в нём пассив с модальным глаголом. Используйте das Paket и liefern."
+      uk: "Підрядне з dass, у ньому пасив із модальним дієсловом. Використайте das Paket і liefern."
+      de: "Ein dass-Satz mit Passiv und Modalverb. Nimm das Paket und liefern."
+    prompt_en: "She says that the parcel cannot be delivered."
+    prompt_ru: "Она говорит, что посылку невозможно доставить."
+    prompt_uk: "Вона каже, що посилку неможливо доставити."
+    answer: "Sie sagt, dass das Paket nicht geliefert werden kann."
+    key_tokens: ["geliefert", "werden", "kann"]
+    explain:
+      en: "In a main clause it is Das Paket kann nicht geliefert werden. After dass the conjugated verb goes to the very end, and the conjugated verb is the modal: geliefert werden kann. nicht stays in front of the participle. cannot is kann nicht: it is impossible, nobody has forbidden it."
+      ru: "В главном предложении было бы Das Paket kann nicht geliefert werden. После dass спрягаемый глагол уходит в самый конец, а спрягается здесь модальный: geliefert werden kann. nicht остаётся перед причастием. «Невозможно» — это kann nicht; запрет был бы darf nicht."
+      uk: "У головному реченні було б Das Paket kann nicht geliefert werden. Після dass відмінюване дієслово йде в самий кінець, а відмінюється тут модальне: geliefert werden kann. nicht лишається перед дієприкметником. «Неможливо» — це kann nicht; заборона була б darf nicht."
+      de: "Im Hauptsatz heißt es Das Paket kann nicht geliefert werden. Nach dass geht das konjugierte Verb ganz ans Ende, und konjugiert ist das Modalverb: geliefert werden kann. nicht bleibt vor dem Partizip. Unmöglich ist kann nicht; ein Verbot wäre darf nicht."
+
+  - id: variant-c
+    outcomes: [mangel-reklamieren]
+    type: translate
+    focus: passiv-modal-nebensatz
+    focus_evidence:
+      failed:
+        - "^(?!.*(?<!\\p{L})werden(?!\\p{L})).*(?<!\\p{L})kopiert(?!\\p{L})"
+        - "(?<!\\p{L})wird(?!\\p{L})"
+        - "(?<!\\p{L})dass(?!\\p{L}).*(?<!\\p{L})darf(?!\\p{L}).*(?<!\\p{L})(?:kopiert|werden)(?!\\p{L})"
+        - "(?<!\\p{L})werden\\s+(?!darf(?!\\p{L}))\\p{L}"
+        - "(?<!\\p{L})dass(?!\\p{L}).*(?<!\\p{L})kopiert\\s+werden$"
+      retained:
+        - "(?<!\\p{L})kopiert\\s+werden\\s+darf$"
+    instruction:
+      en: "A dass-clause with the passive and a modal verb. Use der Vertrag and kopieren."
+      ru: "Придаточное с dass, в нём пассив с модальным глаголом. Используйте der Vertrag и kopieren."
+      uk: "Підрядне з dass, у ньому пасив із модальним дієсловом. Використайте der Vertrag і kopieren."
+      de: "Ein dass-Satz mit Passiv und Modalverb. Nimm der Vertrag und kopieren."
+    prompt_en: "He writes that the contract may not be copied."
+    prompt_ru: "Он пишет, что договор запрещено копировать."
+    prompt_uk: "Він пише, що договір заборонено копіювати."
+    answer: "Er schreibt, dass der Vertrag nicht kopiert werden darf."
+    key_tokens: ["kopiert", "werden", "darf"]
+    explain:
+      en: "In a main clause it is Der Vertrag darf nicht kopiert werden. After dass the conjugated verb goes to the very end, and the conjugated verb is the modal: kopiert werden darf. nicht stays in front of the participle. may not is a ban, darf nicht; muss nicht would say that nobody has to copy it."
+      ru: "В главном предложении было бы Der Vertrag darf nicht kopiert werden. После dass спрягаемый глагол уходит в самый конец, а спрягается здесь модальный: kopiert werden darf. nicht остаётся перед причастием. «Запрещено» — это darf nicht; muss nicht значило бы «не обязательно», а kann nicht — «невозможно»."
+      uk: "У головному реченні було б Der Vertrag darf nicht kopiert werden. Після dass відмінюване дієслово йде в самий кінець, а відмінюється тут модальне: kopiert werden darf. nicht лишається перед дієприкметником. «Заборонено» — це darf nicht; muss nicht означало б «не обов'язково», а kann nicht — «неможливо»."
+      de: "Im Hauptsatz heißt es Der Vertrag darf nicht kopiert werden. Nach dass geht das konjugierte Verb ganz ans Ende, und konjugiert ist das Modalverb: kopiert werden darf. nicht bleibt vor dem Partizip. Ein Verbot ist darf nicht; muss nicht hieße, dass es niemand tun muss."
