@@ -1,0 +1,112 @@
+# Delayed probe family 2 of 3 — ONE competence: building a sentence with the two-part
+# connector its meaning calls for, cold: the frame chosen (both, neither, two sides of one
+# thing), its partner supplied, and after einerseits and andererseits the verb at once.
+# Three parallel translate variants, one per frame, as B1's family on its three frames has
+# one variant per frame. Served in authoring order across the 2/7/21 delays — one retention
+# curve over one decision.
+#
+# One form and one register across the three: one short statement, the same instruction,
+# and a prompt that leaves one frame open. The instruction names the three opening words
+# and no partner. That keeps out the siblings that say nearly the same — nicht nur …
+# sondern auch for both, kein … und kein for neither, auf der einen Seite for two sides —
+# without choosing for the learner, and it is what makes each variant determinate when
+# served alone.
+#
+# key_tokens are both halves of the frame; for einerseits …, andererseits … also the verb
+# after each word, so both ends of the word-order rule are pinned. A second negative beside
+# weder … noch is negationswort's error and is not pinned here.
+#
+# Content fresh against the practice union: the practised sentences are about newspapers
+# and books, a television and a radio, a mobile phone that distracts, a text, children and
+# conversations. This family uses two languages, two drinks and a flat.
+#
+# arming: the seven practice items in which the learner writes a frame — the two gap texts,
+# the four typed sentences and the reply of the task set. The ordering item, the choice
+# between three sentences and the heard line are left out: they hand the words over.
+topic: medien-digital
+role: probe
+title:
+  en: "Delayed check — both, neither, or two sides of one thing"
+  ru: "Отложенная проверка — и то и другое, ни то ни другое или две стороны одного"
+  uk: "Відкладена перевірка — і те й те, ні те ні те або два боки одного"
+  de: "Späterer Check — beides, keins von beiden oder zwei Seiten einer Sache"
+arming:
+  - b2/medien-digital::cloze-partner-nach-bedeutung
+  - b2/medien-digital::uebersetzen-sowohl-zeitungen-buecher
+  - b2/medien-digital::uebersetzen-weder-fernseher-radio
+  - b2/medien-digital-produktion::uebersetzen-einerseits-handy-lenkt-ab
+  - b2/medien-digital-produktion::uebersetzen-weder-kurz-noch-einfach
+  - b2/medien-digital-produktion::cloze-drei-rahmen-ohne-fernseher
+  - b2/medien-digital-aufgabe::aufgabe-antwort-einerseits-kinder
+items:
+  - id: variant-a
+    outcomes: [vor-und-nachteile-abwaegen]
+    type: translate
+    focus: sowohl-weder-einerseits
+    instruction:
+      en: "One sentence with a two-part connector: it opens with sowohl, weder or einerseits — the meaning decides which, and its partner is yours to supply."
+      ru: "Одно предложение с парным союзом: он начинается с sowohl, weder или einerseits — какой именно, решает смысл, а вторую половину подберите сами."
+      uk: "Одне речення з парним сполучником: він починається з sowohl, weder або einerseits — який саме, вирішує зміст, а другу половину доберіть самі."
+      de: "Ein Satz mit einem zweiteiligen Konnektor: Er beginnt mit sowohl, weder oder einerseits — die Bedeutung entscheidet, und den Partner findest du selbst."
+    prompt_en: "She speaks both German and English."
+    prompt_ru: "Она говорит как по-немецки, так и по-английски."
+    prompt_uk: "Вона розмовляє як німецькою, так і англійською."
+    answer: "Sie spricht sowohl Deutsch als auch Englisch."
+    accept:
+      - "Sie spricht sowohl Deutsch wie auch Englisch."
+    key_tokens: ["sowohl", "als", "auch", "wie"]
+    explain:
+      en: "Both things hold, and that is sowohl; its partner is als auch, never a plain und. English both has two German translations: as a connector it is sowohl, while beide only sums two things up afterwards. The frame joins two nouns, so nothing else in the sentence changes and no comma stands before als auch."
+      ru: "Верно и то и другое — это sowohl, а его пара — als auch, не простое und. Рамка соединяет два существительных, поэтому в остальном предложение не меняется, и запятой перед als auch нет — в отличие от русского «как …, так и»."
+      uk: "Слушне і те й те — це sowohl, а його пара — als auch, не просте und. Рамка з'єднує два іменники, тому в іншому речення не змінюється, і коми перед als auch немає — на відміну від українського «як …, так і»."
+      de: "Beides gilt, und das ist sowohl; sein Partner ist als auch, nie ein einfaches und. Der Rahmen verbindet zwei Nomen, also ändert sich sonst nichts im Satz, und vor als auch steht kein Komma."
+
+  - id: variant-b
+    outcomes: [vor-und-nachteile-abwaegen]
+    type: translate
+    focus: sowohl-weder-einerseits
+    instruction:
+      en: "One sentence with a two-part connector: it opens with sowohl, weder or einerseits — the meaning decides which, and its partner is yours to supply."
+      ru: "Одно предложение с парным союзом: он начинается с sowohl, weder или einerseits — какой именно, решает смысл, а вторую половину подберите сами."
+      uk: "Одне речення з парним сполучником: він починається з sowohl, weder або einerseits — який саме, вирішує зміст, а другу половину доберіть самі."
+      de: "Ein Satz mit einem zweiteiligen Konnektor: Er beginnt mit sowohl, weder oder einerseits — die Bedeutung entscheidet, und den Partner findest du selbst."
+    prompt_en: "He drinks neither coffee nor tea."
+    prompt_ru: "Он не пьёт ни кофе, ни чая."
+    prompt_uk: "Він не п'є ні кави, ні чаю."
+    answer: "Er trinkt weder Kaffee noch Tee."
+    key_tokens: ["weder", "noch"]
+    explain:
+      en: "Neither of the two holds, and that is weder; its partner is noch, never oder. The frame carries the whole negation: the sentence has no nicht and no kein. It joins two nouns, so no comma stands before noch."
+      ru: "Не верно ни одно из двух — это weder, а его пара — noch, не oder и не второе weder, хотя по-русски «ни» повторяется. Всё отрицание несёт сама рамка: русское «не пьёт ни …, ни …» отрицает дважды, а в немецком предложении нет ни nicht, ни kein. Рамка соединяет два существительных, поэтому запятой перед noch нет."
+      uk: "Не слушне жодне з двох — це weder, а його пара — noch, не oder і не друге weder, хоча українською «ні» повторюється. Усе заперечення несе сама рамка: українське «не п'є ні …, ні …» заперечує двічі, а в німецькому реченні немає ні nicht, ні kein. Рамка з'єднує два іменники, тому коми перед noch немає."
+      de: "Keins von beiden gilt, und das ist weder; sein Partner ist noch, nie oder. Der Rahmen trägt die ganze Verneinung: Der Satz hat kein nicht und kein kein. Er verbindet zwei Nomen, also steht vor noch kein Komma."
+
+  - id: variant-c
+    outcomes: [vor-und-nachteile-abwaegen]
+    type: translate
+    focus: sowohl-weder-einerseits
+    instruction:
+      en: "One sentence with a two-part connector: it opens with sowohl, weder or einerseits — the meaning decides which, and its partner is yours to supply."
+      ru: "Одно предложение с парным союзом: он начинается с sowohl, weder или einerseits — какой именно, решает смысл, а вторую половину подберите сами."
+      uk: "Одне речення з парним сполучником: він починається з sowohl, weder або einerseits — який саме, вирішує зміст, а другу половину доберіть самі."
+      de: "Ein Satz mit einem zweiteiligen Konnektor: Er beginnt mit sowohl, weder oder einerseits — die Bedeutung entscheidet, und den Partner findest du selbst."
+    prompt_en: "On the one hand the flat is small, on the other hand it costs little."
+    prompt_ru: "С одной стороны, квартира маленькая, с другой — она стоит мало."
+    prompt_uk: "З одного боку, квартира маленька, з другого — вона коштує мало."
+    answer: "Einerseits ist die Wohnung klein, andererseits kostet sie wenig."
+    accept:
+      - "Einerseits ist die Wohnung klein. Andererseits kostet sie wenig."
+      # einerseits inside the first clause is as correct; the verb still follows andererseits.
+      - "Die Wohnung ist einerseits klein, andererseits kostet sie wenig."
+      - "Die Wohnung ist einerseits klein. Andererseits kostet sie wenig."
+      # nicht viel says the same as wenig; the amount is not graded.
+      - "Einerseits ist die Wohnung klein, andererseits kostet sie nicht viel."
+      - "Einerseits ist die Wohnung klein. Andererseits kostet sie nicht viel."
+      - "Die Wohnung ist einerseits klein, andererseits kostet sie nicht viel."
+      - "Die Wohnung ist einerseits klein. Andererseits kostet sie nicht viel."
+    key_tokens: ["Einerseits", "ist", "andererseits", "kostet"]
+    explain:
+      en: "One thing has a drawback and an advantage: two sides, einerseits …, andererseits …, each written as one word. Both are parts of their clause like heute, so the verb follows each at once and the subject comes after it: Einerseits ist die Wohnung, andererseits kostet sie. English sets on the one hand off with a comma and goes on with the subject; German puts no comma after either word."
+      ru: "У одной вещи есть минус и плюс: две стороны, einerseits …, andererseits …; оба слова пишутся слитно. Оба — члены своего предложения, как heute, поэтому глагол идёт сразу за каждым, а подлежащее — после него: Einerseits ist die Wohnung, andererseits kostet sie. По-русски «с одной стороны» отделяют запятой и продолжают с подлежащего; в немецком запятой после этих слов нет."
+      uk: "Одна річ має ваду й перевагу: два боки, einerseits …, andererseits …; обидва слова пишуться разом. Обидва — члени свого речення, як heute, тому дієслово йде одразу за кожним, а підмет — після нього: Einerseits ist die Wohnung, andererseits kostet sie. Українською «з одного боку» відокремлюють комою й продовжують із підмета; у німецькій коми після цих слів немає."
+      de: "Eine Sache hat einen Nachteil und einen Vorteil: zwei Seiten, einerseits …, andererseits …, beide in einem Wort. Beide sind Satzglieder wie heute, also folgt das Verb jedem sofort und danach das Subjekt: Einerseits ist die Wohnung, andererseits kostet sie. Nach keinem der beiden Wörter steht ein Komma."

@@ -1,0 +1,141 @@
+# Delayed probe family 3 of 3, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, what somebody decides after weighing a thing, in a short
+# exchange in which one point speaks for it and one against it. Three parallel
+# audio-comprehension variants, each on its own recording, served in authoring order across
+# the 2/7/21 delays — one retention curve over one skill.
+#
+# Each variant is a different small decision about a medium (a reading device in a
+# bookshop, banking from home at a bank counter, the newspaper on a screen at the
+# letterboxes), spoken by two walk-on voices, never the cast. Each dialogue names an
+# advantage, names a drawback and ends in a decision that keeps a part of both, so the
+# question has one target and a learner who catches only the advantage or only the drawback
+# has an option waiting. The question asks what the person decides; the other options are
+# the plain yes, the plain no and a part of the scene that is not the decision (an offer
+# turned down, what the other speaker does).
+#
+# Untagged, like the listening items of the task set: following a weighing by ear is
+# comprehension, and no registered tag names a mishearing.
+#
+# Content fresh against the task set and the practice union: no tablet, no video call, no
+# telephone, and none of the three decisions is said anywhere else in the topic.
+#
+# arming: the three detail items of the task set, in which the learner tells what speaks for
+# the thing from what speaks against it and from what is decided. The gist item is left
+# out: saying what a conversation is about is not following its weighing.
+topic: medien-digital
+role: probe
+title:
+  en: "Delayed check — what does the person decide?"
+  ru: "Отложенная проверка — что решает человек?"
+  uk: "Відкладена перевірка — що вирішує людина?"
+  de: "Späterer Check — wofür entscheidet sich die Person?"
+arming:
+  - b2/medien-digital-aufgabe::aufgabe-was-spricht-dafuer
+  - b2/medien-digital-aufgabe::aufgabe-was-spricht-dagegen
+  - b2/medien-digital-aufgabe::aufgabe-wofuer-entscheidet-sie-sich
+items:
+  - id: variant-a
+    outcomes: [abwaegung-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. Somebody weighs a thing: listen for what she decides in the end — not only for what speaks for it or against it — then choose the answer."
+      ru: "Короткий обмен репликами. Человек взвешивает за и против: услышьте, что он решает в итоге, а не только доводы за или против, и выберите ответ."
+      uk: "Короткий обмін репліками. Людина зважує за і проти: почуйте, що вона вирішує зрештою, а не лише докази за чи проти, і виберіть відповідь."
+      de: "Ein kurzes Gespräch. Jemand wägt etwas ab: Achte darauf, wofür sich die Person am Ende entscheidet — nicht nur darauf, was dafür oder dagegen spricht —, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Verkäufer", text: "Das Lesegerät wiegt weniger als ein Taschenbuch, und es passen sehr viele Bücher darauf." }
+        - { speaker: "Kundin", text: "Einerseits wäre das im Urlaub praktisch, mein Koffer ist immer zu schwer." }
+        - { speaker: "Verkäufer", text: "Und andererseits?" }
+        - { speaker: "Kundin", text: "Andererseits verleihe ich meine Bücher gern an meine Schwester, und das geht damit nicht." }
+        - { speaker: "Verkäufer", text: "Das stimmt leider. Sie können es vierzehn Tage zurückgeben, wenn es Ihnen nicht gefällt." }
+        - { speaker: "Kundin", text: "Nein, ich nehme es, aber nur für die Reise. Zu Hause lese ich weiter auf Papier." }
+    recording: ls-probe-medien-digital-hoeren-01
+    question: "Wofür entscheidet sich die Kundin am Ende?"
+    options:
+      - "Sie kauft das Lesegerät nicht, weil sie ihre Bücher weiter an ihre Schwester verleihen will."
+      - "Sie kauft das Lesegerät und will in Zukunft alle Bücher darauf lesen."
+      - "Sie nimmt das Lesegerät vierzehn Tage mit nach Hause und entscheidet sich danach."
+      - "Sie kauft das Lesegerät für die Reise und liest zu Hause weiter auf Papier."
+    correct: 3
+    translation:
+      en: "What does the customer decide in the end?"
+      ru: "Что в итоге решает покупательница?"
+      uk: "Що зрештою вирішує покупчиня?"
+    explain:
+      en: "„Nein, ich nehme es, aber nur für die Reise. Zu Hause lese ich weiter auf Papier.“ She buys it, and she keeps her paper books: a part of both sides. What speaks for the device comes with Einerseits — practical on holiday, because her suitcase is always too heavy. What speaks against it comes with Andererseits — she cannot lend a book to her sister. That drawback does not stop her. And the fourteen days are the shop assistant's offer, which she turns down with Nein."
+      ru: "„Nein, ich nehme es, aber nur für die Reise. Zu Hause lese ich weiter auf Papier.“ Она покупает устройство и при этом оставляет бумажные книги: по части от каждой стороны. Довод за звучит после Einerseits — в отпуске это удобно, ведь её чемодан всегда слишком тяжёлый. Довод против — после Andererseits: книгу с такого устройства сестре не одолжишь. Но этот минус её не останавливает. А четырнадцать дней предлагает продавец, и она отвечает на это Nein."
+      uk: "„Nein, ich nehme es, aber nur für die Reise. Zu Hause lese ich weiter auf Papier.“ Вона купує пристрій і водночас лишає паперові книжки: по частині від кожного боку. Доказ за звучить після Einerseits — у відпустці це зручно, адже її валіза завжди заважка. Доказ проти — після Andererseits: книжку з такого пристрою сестрі не позичиш. Але ця вада її не зупиняє. А чотирнадцять днів пропонує продавець, і вона відповідає на це Nein."
+      de: "„Nein, ich nehme es, aber nur für die Reise. Zu Hause lese ich weiter auf Papier.“ Sie kauft es und behält ihre Bücher aus Papier: von beiden Seiten ein Teil. Was dafür spricht, kommt mit Einerseits — im Urlaub praktisch, weil ihr Koffer immer zu schwer ist. Was dagegen spricht, kommt mit Andererseits — sie kann ihrer Schwester kein Buch mehr leihen. Dieser Nachteil hält sie nicht ab. Und die vierzehn Tage sind das Angebot des Verkäufers, das sie mit Nein ablehnt."
+
+  - id: variant-b
+    outcomes: [abwaegung-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. Somebody weighs a thing: listen for what he decides in the end — not only for what speaks for it or against it — then choose the answer."
+      ru: "Короткий обмен репликами. Человек взвешивает за и против: услышьте, что он решает в итоге, а не только доводы за или против, и выберите ответ."
+      uk: "Короткий обмін репліками. Людина зважує за і проти: почуйте, що вона вирішує зрештою, а не лише докази за чи проти, і виберіть відповідь."
+      de: "Ein kurzes Gespräch. Jemand wägt etwas ab: Achte darauf, wofür sich die Person am Ende entscheidet — nicht nur darauf, was dafür oder dagegen spricht —, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kunde", text: "Ich möchte wie jeden Monat meine Miete überweisen, hier ist das Formular." }
+        - { speaker: "Beraterin", text: "Mit dem Online-Banking könnten Sie das sowohl abends als auch am Wochenende von zu Hause erledigen." }
+        - { speaker: "Kunde", text: "Das wäre bequem, ich fahre jedes Mal zwanzig Minuten mit dem Bus hierher." }
+        - { speaker: "Beraterin", text: "Soll ich es Ihnen gleich einrichten?" }
+        - { speaker: "Kunde", text: "Lieber nicht. Bei den langen Nummern vertippe ich mich, und hier schaut noch jemand darauf." }
+        - { speaker: "Beraterin", text: "Dann gebe ich Ihnen nur das Informationsblatt mit." }
+        - { speaker: "Kunde", text: "Gern, aber ich bleibe bei meinem Formular." }
+    recording: ls-probe-medien-digital-hoeren-02
+    question: "Wofür entscheidet sich der Kunde am Ende?"
+    options:
+      - "Er bleibt beim Formular am Schalter und nimmt nur das Informationsblatt mit."
+      - "Er lässt sich das Online-Banking gleich einrichten, weil er nicht mehr so lange mit dem Bus fahren will."
+      - "Er überweist seine Miete in Zukunft abends und am Wochenende von zu Hause."
+      - "Er nimmt weder das Formular noch das Informationsblatt und kommt nächsten Monat wieder."
+    correct: 0
+    translation:
+      en: "What does the customer decide in the end?"
+      ru: "Что в итоге решает клиент?"
+      uk: "Що зрештою вирішує клієнт?"
+    explain:
+      en: "„Gern, aber ich bleibe bei meinem Formular.“ Gern answers the offer of the information sheet, and aber keeps everything else as it is. What speaks for banking from home is named twice — sowohl abends als auch am Wochenende, and no more twenty minutes on the bus, which he himself calls bequem. What speaks against it decides: „Lieber nicht. Bei den langen Nummern vertippe ich mich, und hier schaut noch jemand darauf.“ So nothing is set up, and he does not transfer from home."
+      ru: "„Gern, aber ich bleibe bei meinem Formular.“ Слово Gern — ответ на предложение взять памятку, а aber оставляет всё остальное как было. Доводы за звучат дважды: sowohl abends als auch am Wochenende и то, что не придётся двадцать минут ехать на автобусе, — он сам называет это bequem. Но решает довод против: „Lieber nicht. Bei den langen Nummern vertippe ich mich, und hier schaut noch jemand darauf.“ Поэтому ничего не подключают, и из дома он платить не будет."
+      uk: "„Gern, aber ich bleibe bei meinem Formular.“ Слово Gern — відповідь на пропозицію взяти пам'ятку, а aber лишає все інше як було. Докази за звучать двічі: sowohl abends als auch am Wochenende і те, що не доведеться двадцять хвилин їхати автобусом, — він сам називає це bequem. Але вирішує доказ проти: „Lieber nicht. Bei den langen Nummern vertippe ich mich, und hier schaut noch jemand darauf.“ Тому нічого не підключають, і з дому він платити не буде."
+      de: "„Gern, aber ich bleibe bei meinem Formular.“ Gern antwortet auf das Angebot des Informationsblatts, und aber lässt alles andere, wie es ist. Was für das Online-Banking spricht, wird zweimal genannt — sowohl abends als auch am Wochenende, und keine zwanzig Minuten mehr im Bus, was er selbst bequem nennt. Was dagegen spricht, entscheidet: „Lieber nicht. Bei den langen Nummern vertippe ich mich, und hier schaut noch jemand darauf.“ Es wird also nichts eingerichtet, und er überweist nicht von zu Hause."
+
+  - id: variant-c
+    outcomes: [abwaegung-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. Somebody weighs a thing: listen for what she decides in the end — not only for what speaks for it or against it — then choose the answer."
+      ru: "Короткий обмен репликами. Человек взвешивает за и против: услышьте, что он решает в итоге, а не только доводы за или против, и выберите ответ."
+      uk: "Короткий обмін репліками. Людина зважує за і проти: почуйте, що вона вирішує зрештою, а не лише докази за чи проти, і виберіть відповідь."
+      de: "Ein kurzes Gespräch. Jemand wägt etwas ab: Achte darauf, wofür sich die Person am Ende entscheidet — nicht nur darauf, was dafür oder dagegen spricht —, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Nachbar", text: "Guten Morgen! Ihre Zeitung steckt wieder halb nass im Briefkasten." }
+        - { speaker: "Mieterin", text: "Ja, leider. Die digitale Ausgabe kostet übrigens nur die Hälfte, fünfzehn statt dreißig Euro im Monat." }
+        - { speaker: "Nachbar", text: "Dann wechseln Sie doch! Ich lese seit einem Jahr nur noch auf dem Tablet." }
+        - { speaker: "Mieterin", text: "Weder mein Mann noch ich lesen gern am Bildschirm, schon gar nicht beim Frühstück." }
+        - { speaker: "Nachbar", text: "Daran gewöhnt man sich nach ein paar Tagen." }
+        - { speaker: "Mieterin", text: "Mag sein. Ich teste die digitale Zeitung jetzt einen Monat kostenlos. Die gedruckte kündige ich aber noch nicht." }
+    recording: ls-probe-medien-digital-hoeren-03
+    question: "Wofür entscheidet sich die Mieterin am Ende?"
+    options:
+      - "Sie wechselt sofort zur digitalen Zeitung, weil sie nur die Hälfte kostet."
+      - "Sie testet die digitale Zeitung einen Monat lang und behält die gedruckte noch."
+      - "Sie bleibt bei der gedruckten Zeitung und will die digitale nicht ausprobieren."
+      - "Sie kündigt die gedruckte Zeitung und liest wie der Nachbar auf dem Tablet."
+    correct: 1
+    translation:
+      en: "What does the tenant decide in the end?"
+      ru: "Что в итоге решает жительница дома?"
+      uk: "Що зрештою вирішує мешканка будинку?"
+    explain:
+      en: "„Ich teste die digitale Zeitung jetzt einen Monat kostenlos. Die gedruckte kündige ich aber noch nicht.“ A test, and nothing is cancelled: a part of both sides. What speaks for the change is the price, „nur die Hälfte, fünfzehn statt dreißig Euro im Monat“. What speaks against it is that neither of the two likes reading on a screen: „Weder mein Mann noch ich lesen gern am Bildschirm.“ Reading only on the tablet is what the neighbour does, not what she decides."
+      ru: "„Ich teste die digitale Zeitung jetzt einen Monat kostenlos. Die gedruckte kündige ich aber noch nicht.“ Пробный месяц, и подписку она не отменяет: по части от каждой стороны. За переход говорит цена — „nur die Hälfte, fünfzehn statt dreißig Euro im Monat“. Против — то, что ни один из двоих не любит читать с экрана: „Weder mein Mann noch ich lesen gern am Bildschirm.“ Читать только на планшете — привычка соседа, а не её решение."
+      uk: "„Ich teste die digitale Zeitung jetzt einen Monat kostenlos. Die gedruckte kündige ich aber noch nicht.“ Пробний місяць, і передплату вона не скасовує: по частині від кожного боку. За перехід говорить ціна — „nur die Hälfte, fünfzehn statt dreißig Euro im Monat“. Проти — те, що жоден із двох не любить читати з екрана: „Weder mein Mann noch ich lesen gern am Bildschirm.“ Читати лише на планшеті — звичка сусіда, а не її рішення."
+      de: "„Ich teste die digitale Zeitung jetzt einen Monat kostenlos. Die gedruckte kündige ich aber noch nicht.“ Ein Test, und nichts wird gekündigt: von beiden Seiten ein Teil. Für den Wechsel spricht der Preis, „nur die Hälfte, fünfzehn statt dreißig Euro im Monat“. Dagegen spricht, dass keiner von beiden gern am Bildschirm liest: „Weder mein Mann noch ich lesen gern am Bildschirm.“ Nur noch auf dem Tablet zu lesen ist das, was der Nachbar tut, nicht das, was sie entscheidet."

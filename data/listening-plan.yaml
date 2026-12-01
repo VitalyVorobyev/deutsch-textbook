@@ -937,6 +937,25 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "ruhiges Zimmer im Altbau am frühen Nachmittag"
+  # Written in the task shape like the five units before it: the one recording is the scene
+  # its task set (medien-digital-aufgabe) is built on. The window is the script's 265 words at
+  # the pace of the B2.1 scene (2.2 words a second) with room on both sides.
+  - unit: medien-digital
+    level: B2
+    artifacts:
+      - id: ls-medien-digital-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Am Vormittag in Frau Kerns Küche: Das Tablet, das ihre Tochter aus München geschickt hat, liegt seit einer Woche im Karton, weil die Tochter sonntags nicht mehr nur telefonieren, sondern ihre Mutter dabei sehen will — Lena richtet das Gerät ein, und die beiden wägen ab: Frau Kern könnte die neue Wohnung ihrer Tochter sehen, fürchtet aber, dass die Gespräche kürzer werden; am Ende will sie es am kommenden Sonntag um elf einmal ausprobieren, und das Telefon bleibt"
+        outcomes: [abwaegung-verstehen]
+        required_vocabulary: [Tablet, Karton, Gesicht, Sessel, Bildschirm, Werkstatt, Wohnung, Telefon, ersetzt, Stunde, Viertel]
+        grammar_target: "einerseits …, andererseits … mit dem Verb direkt danach (Einerseits würde ich …, Andererseits sitze ich …); weder … noch (weder mit Tablets noch mit dem Internet); sowohl … als auch (sowohl die Werkstatt als auch jedes Fahrrad); Partizip I und II als kurzes Attribut (das geschenkte Tablet, die gedruckte Anleitung, die gespeicherte Nummer, das laufende Gespräch, am kommenden Sonntag)"
+        duration_seconds: { min: 100, max: 135 }
+        speakers: { min: 2, max: 2 }
+        register: "informell-höflich, Nachbarinnen: Lena siezt Frau Kern, Frau Kern duzt Lena"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "ruhige Küche am Vormittag, eine Wanduhr tickt leise"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2355,3 +2374,50 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "ruhiges Treppenhaus"
+  # The three scripts have 72, 77 and 80 words, the length of the B2.1 family, whose 71 and 72
+  # words run 31 and 32 seconds; the window is that family's.
+  - collection: probe-medien-digital-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-medien-digital-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "In einer Buchhandlung: Eine Kundin überlegt, ob sie ein Lesegerät für E-Books kaufen soll — es ist leicht und fasst viele Bücher, aber sie verleiht ihre Bücher gern an ihre Schwester; am Ende kauft sie das Gerät nur für die Reise und liest zu Hause weiter auf Papier"
+        outcomes: [abwaegung-verstehen]
+        required_vocabulary: [Lesegerät, verleihe, Schwester, vierzehn, nehme, Reise, Papier]
+        grammar_target: "einerseits …, andererseits … über zwei Sprecherwechsel hinweg, das Verb direkt danach (Einerseits wäre …, Andererseits verleihe ich …)"
+        duration_seconds: { min: 25, max: 40 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "leise Buchhandlung, im Hintergrund blättert jemand"
+      - id: ls-probe-medien-digital-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Am Schalter einer Bankfiliale: Die Beraterin bietet einem Kunden das Online-Banking an — er könnte sowohl abends als auch am Wochenende überweisen, aber er hat Angst, sich bei den langen Nummern zu vertippen; am Ende bleibt er beim Formular am Schalter und nimmt nur das Informationsblatt mit"
+        outcomes: [abwaegung-verstehen]
+        required_vocabulary: [Formular, abends, Wochenende, einrichten, vertippe, Informationsblatt, bleibe]
+        grammar_target: "sowohl … als auch mit zwei Zeitangaben (sowohl abends als auch am Wochenende)"
+        duration_seconds: { min: 25, max: 40 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "Bankfiliale, gedämpfte Stimmen, ein Drucker läuft"
+      - id: ls-probe-medien-digital-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Morgens im Treppenhaus an den Briefkästen: Eine Mieterin überlegt, von der gedruckten Zeitung zum digitalen Abonnement zu wechseln — es kostet nur die Hälfte, aber weder sie noch ihr Mann lesen gern am Bildschirm; am Ende testet sie die digitale Zeitung einen Monat lang kostenlos und kündigt die gedruckte noch nicht"
+        outcomes: [abwaegung-verstehen]
+        required_vocabulary: [digitale, Hälfte, Bildschirm, teste, Monat, kostenlos, gedruckte, kündige]
+        grammar_target: "weder … noch als Subjekt (Weder mein Mann noch ich lesen gern am Bildschirm); Partizip II als kurzes Attribut (die gedruckte)"
+        duration_seconds: { min: 25, max: 40 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie, unter Nachbarn"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "Treppenhaus am Morgen, ein Briefkasten klappert"
