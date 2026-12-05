@@ -363,7 +363,15 @@ describe('the learner app serves no retired set', () => {
     vocabIds: [],
     readingIds: [],
   };
-  const ctx: TopicContext = { attempts: [], cards: {}, topics: { wohnen: { readAt: 1 } } };
+  // The A1 checkpoint is covered, so A2 is open to the level gate (src/lib/level-gate.ts).
+  const doors = [{ level: 'A1', setId: 'a1/checkpoint-a1', items: [{ id: 'k' }] }];
+  const ctx: TopicContext = {
+    attempts: [
+      { setId: 'a1/checkpoint-a1', itemId: 'k', itemType: 'mc', correct: true, given: 'x', ts: 1 },
+    ],
+    cards: {},
+    topics: { wohnen: { readAt: 1 } },
+  };
   const item = {
     id: 'c1',
     type: 'cloze',
@@ -388,7 +396,9 @@ describe('the learner app serves no retired set', () => {
   };
 
   test('training, remediation and probes leave it out; its items still resolve', () => {
-    expect(eligibleTrainingSets([live, retired], ['wohnen'], [node], ctx)).toEqual([live]);
+    expect(eligibleTrainingSets([live, retired], ['wohnen'], [node], ctx, { doors })).toEqual([
+      live,
+    ]);
     expect(remediationSetFor('f', 'wohnen', [retired, live])).toBe(live);
     expect(probeFamilies([retiredProbe])).toEqual([]);
     expect(revisionLookup([retired])('a2/wohnen-alt', 'c1')).toBe(1);

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { sessionDoneToday } from '../../lib/store';
 import { pick } from '../../lib/prefs';
 import { t } from '../../lib/strings';
-import { useExplainLang, useUiLang } from '../hooks';
+import { useExplainLang, useProgressSyncRound, useUiLang } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
@@ -14,6 +14,7 @@ export default function SessionDoneBadge() {
   const lang = useExplainLang();
   const uiLang = useUiLang();
   const [done, setDone] = useState(false);
+  const syncRound = useProgressSyncRound();
 
   useEffect(() => {
     let cancelled = false;
@@ -23,7 +24,7 @@ export default function SessionDoneBadge() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [syncRound]);
 
   if (!done) return null;
   return (

@@ -10,6 +10,7 @@ import {
   type CardRef,
 } from './srs';
 import { goalRoute, pathDone, recommendedForGoal, recommendedNext } from './mastery';
+import { aboveReachedLevel, reachedLevel, type LevelDoor } from './level-gate';
 import { DAILY_NEW_CARDS } from './daily-new-cards';
 import { shuffle } from './shuffle';
 import type { LearningGoal } from './store';
@@ -24,6 +25,12 @@ import type { LearningGoal } from './store';
  *    use must not freeze because readAt tracking is newer than the profile.
  * The per-deck page stays ungated: studying a deck directly is an opt-in.
  *
+ * Over all three sits the **level gate** (src/lib/level-gate.ts): a deck above the learner's
+ * `reachedLevel` deals nothing fresh, whichever clause opened it. A topic page marks itself
+ * read on mount, so a glance at a B2 page opened B2's deck, and its first graded card kept it
+ * open for good. Its graded cards stay due: the gate touches fresh cards only. `level.doors`
+ * defaults to none, which keeps every level after the first shut until a topic there is done.
+ *
  * "Opened" means read **or placed**. A learner who passes the A1 entry test has `readAt`
  * on nothing, so under a readAt-only gate `openedLevels` came out empty and they were
  * dealt no fresh cards at any level — a placed-out learner would have had an empty review
@@ -37,6 +44,7 @@ export function eligibleFreshCards<C extends CardRef>(
   nodes: TopicNode[],
   deckLevels: Record<string, string>,
   ctx: TopicContext,
+  level: { doors: readonly LevelDoor[]; goal?: LearningGoal } = { doors: [] },
 ): C[] {
   const owners = new Map<string, TopicNode[]>();
   for (const n of nodes) {
@@ -47,7 +55,7 @@ export function eligibleFreshCards<C extends CardRef>(
   for (const [id, s] of Object.entries(ctx.cards)) {
     if (s.reps > 0) graded.add(id.slice(0, id.indexOf('::')));
   }
-  void spine;
+  const reached = reachedLevel({ spine, nodes, doors: level.doors, goal: level.goal }, ctx);
   const opened = (n: TopicNode) => {
     const state = ctx.topics[n.id];
     return !!state?.readAt || !!state?.placement;
@@ -57,10 +65,17 @@ export function eligibleFreshCards<C extends CardRef>(
   const eligible = new Set<string>();
   for (const deckId of new Set(fresh.map((c) => c.deckId))) {
     const own = owners.get(deckId);
+    if (aboveReachedLevel(deckLevels[deckId] ?? lowestLevel(own ?? []), reached)) continue;
     const ok = own ? own.some(opened) : openedLevels.has(deckLevels[deckId] ?? '');
     if (ok || graded.has(deckId)) eligible.add(deckId);
   }
   return fresh.filter((c) => eligible.has(c.deckId));
+}
+
+function lowestLevel(nodes: readonly TopicNode[]): string | undefined {
+  return nodes
+    .map((n) => n.level)
+    .sort((a, b) => LEVELS.indexOf(a as Level) - LEVELS.indexOf(b as Level))[0];
 }
 
 /**
@@ -133,6 +148,8 @@ export interface ReviewGate {
   nodes: TopicNode[];
   /** deck id → CEFR level, for gating fresh cards of decks no topic owns */
   deckLevels: Record<string, string>;
+  /** every level checkpoint: covering one opens the next level (src/lib/level-gate.ts) */
+  doors: readonly LevelDoor[];
 }
 
 /** Everything planReview reads from the store — callers load it and pass it in. */
@@ -217,7 +234,10 @@ export function planReview<C extends CardRef>(
   let freshQueue: C[] = [];
   if (wantFresh) {
     const pool = gate
-      ? eligibleFreshCards(fresh, gate.spine, gate.nodes, gate.deckLevels, ctx)
+      ? eligibleFreshCards(fresh, gate.spine, gate.nodes, gate.deckLevels, ctx, {
+          doors: gate.doors,
+          goal: ctx.goal,
+        })
       : fresh;
     const ordered = gate
       ? prioritizeFreshCards(pool, gate.spine, gate.nodes, gate.deckLevels, ctx, ctx.goal)

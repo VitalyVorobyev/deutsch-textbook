@@ -3,11 +3,15 @@ import Base from '../../layouts/Base.astro';
 import Chrome from '../../components/Chrome.astro';
 import UebenNav from '../../components/UebenNav.astro';
 import { MixedTrainingIsland } from '../../components/session/CorpusIslands';
-import { getTopicNodes } from '../../lib/content';
+import { getLevelDoors, getTopicNodes } from '../../lib/content';
 import { corpusUrl } from '../../lib/corpus-payload';
 import { getCurriculum } from '@da/content/curriculum';
 
-const [setsUrl, nodes] = await Promise.all([corpusUrl('sets'), getTopicNodes()]);
+const [setsUrl, nodes, doors] = await Promise.all([
+  corpusUrl('sets'),
+  getTopicNodes(),
+  getLevelDoors(),
+]);
 const { spine } = getCurriculum();
 ---
 
@@ -15,5 +19,5 @@ const { spine } = getCurriculum();
   <UebenNav active="training" />
   <!-- The active tab names the page; the description is its tooltip (docs/overview.md, "Page chrome"). -->
   <h1 class="sr-only"><Chrome k="training.pageTitle" /></h1>
-  <MixedTrainingIsland client:only="react" setsUrl={setsUrl} spine={spine} nodes={nodes} resumeKey="mixed" />
+  <MixedTrainingIsland client:only="react" setsUrl={setsUrl} spine={spine} nodes={nodes} doors={doors} resumeKey="mixed" />
 </Base>

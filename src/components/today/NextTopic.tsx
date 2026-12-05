@@ -5,7 +5,7 @@ import { getAttempts, getCardStates, getTopicsState, withReadRetry } from '../..
 import { hasSeenData } from '../../lib/write-journal';
 import ProgressLoadError from '../ProgressLoadError';
 import { pick } from '../../lib/prefs';
-import { useExplainLang } from '../hooks';
+import { useExplainLang, useProgressSyncRound } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md).
     `{…}` placeholders are replaced by the caller. */
@@ -36,6 +36,7 @@ export default function NextTopic({ spine, nodes, checkpoints = NO_CHECKPOINTS }
   const [checkpoint, setCheckpoint] = useState<CheckpointRef | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [loadRound, setLoadRound] = useState(0);
+  const syncRound = useProgressSyncRound();
 
   useEffect(() => {
     void withReadRetry(() => Promise.all([getAttempts(), getCardStates(), getTopicsState()]), {
@@ -60,7 +61,7 @@ export default function NextTopic({ spine, nodes, checkpoints = NO_CHECKPOINTS }
       },
       () => setLoadError(true),
     );
-  }, [spine, nodes, checkpoints, loadRound]);
+  }, [spine, nodes, checkpoints, loadRound, syncRound]);
 
   if (loadError) {
     return <ProgressLoadError onRetry={() => setLoadRound((r) => r + 1)} />;

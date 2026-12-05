@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { Level } from '@da/schema';
-import { getAttempts, getCardStates, getTopicsState, withReadRetry } from '../../lib/store';
+import {
+  getAttempts,
+  getCardStates,
+  getLearningGoal,
+  getTopicsState,
+  withReadRetry,
+} from '../../lib/store';
+import { whenStartupSyncSettled } from '../../lib/sync-status';
+import type { LevelDoor } from '../../lib/level-gate';
 import { hasSeenData, logAttemptDurably } from '../../lib/write-journal';
 import ProgressLoadError from '../ProgressLoadError';
 import { attemptScore, formatScore } from '../../lib/scoring';
@@ -113,6 +121,8 @@ interface MixedTrainingProps {
   spine: string[];
   /** the topic graph — eligibility and the empty-state suggestion need it */
   nodes: TopicNode[];
+  /** every level checkpoint, for the level gate (src/lib/level-gate.ts) */
+  doors: readonly LevelDoor[];
   /** number of items per session */
   count?: number;
   /** when provided, the end screen shows a "Weiter →" button that calls this
@@ -131,6 +141,7 @@ export default function MixedTraining({
   sets,
   spine,
   nodes,
+  doors,
   count = SESSION_SIZE,
   onFinished,
   onEmpty,
@@ -159,55 +170,62 @@ export default function MixedTraining({
 
   useEffect(() => {
     let cancelled = false;
-    void withReadRetry(() => Promise.all([getAttempts(), getCardStates(), getTopicsState()]), {
-      surface: 'training/mixed',
-    }).then(
-      ([attempts, cards, topics]) => {
-        if (cancelled) return;
-        // Building a queue from a stalled read means interleaving what the learner has
-        // never met and calling it revision. Say it failed instead.
-        if (
-          attempts.length === 0 &&
-          Object.keys(cards).length === 0 &&
-          (hasSeenData('cards') || hasSeenData('attempts'))
-        ) {
-          setLoadError(true);
-          return;
-        }
-        setLoadError(false);
-        const ctx = { attempts, cards, topics };
-        const eligible = eligibleTrainingSets(sets, spine, nodes, ctx);
-        if (round === 0 && restored) {
-          if (resumedQueueIsEligible(restored.session, eligible)) {
-            setSession(restored.session);
-            setAnswered(restored.answered);
-            setIndex(restored.answered.length);
-            setSuggestion(recommendedNext(spine, nodes, ctx) ?? null);
+    // Waits for this load's cloud pull first (bounded — src/lib/sync-status.ts): a queue built
+    // before another device's attempts merged in re-deals what was just answered there.
+    void whenStartupSyncSettled()
+      .then(() =>
+        withReadRetry(
+          () => Promise.all([getAttempts(), getCardStates(), getTopicsState(), getLearningGoal()]),
+          { surface: 'training/mixed' },
+        ),
+      )
+      .then(
+        ([attempts, cards, topics, goal]) => {
+          if (cancelled) return;
+          // Building a queue from a stalled read means interleaving what the learner has
+          // never met and calling it revision. Say it failed instead.
+          if (
+            attempts.length === 0 &&
+            Object.keys(cards).length === 0 &&
+            (hasSeenData('cards') || hasSeenData('attempts'))
+          ) {
+            setLoadError(true);
             return;
           }
-          if (surface) clearResume(surface);
-        }
-        // The lookup is built from all shipped sets, not the eligible subset — an item outside
-        // this session's pool still carries attempts against a focus tag.
-        // Every set, not the eligible ones: probe families are read off the whole corpus, and a
-        // family's arming items are what band 3 deals first.
-        const s = buildSession(eligible, count, attempts, {
-          current: revisionLookup(sets),
-          unarmedArmingKeys: unarmedArmingKeys(probeFamilies(sets), attempts),
-        });
-        setSession(s);
-        setSuggestion(recommendedNext(spine, nodes, ctx) ?? null);
-        if (surface && s.length > 0)
-          saveResume<TrainingResume>(surface, { uids: s.map((x) => x.uid), answered: [] });
-      },
-      () => {
-        if (!cancelled) setLoadError(true);
-      },
-    );
+          setLoadError(false);
+          const ctx = { attempts, cards, topics };
+          const eligible = eligibleTrainingSets(sets, spine, nodes, ctx, { doors, goal });
+          if (round === 0 && restored) {
+            if (resumedQueueIsEligible(restored.session, eligible)) {
+              setSession(restored.session);
+              setAnswered(restored.answered);
+              setIndex(restored.answered.length);
+              setSuggestion(recommendedNext(spine, nodes, ctx) ?? null);
+              return;
+            }
+            if (surface) clearResume(surface);
+          }
+          // The lookup is built from all shipped sets, not the eligible subset — an item outside
+          // this session's pool still carries attempts against a focus tag.
+          // Every set, not the eligible ones: probe families are read off the whole corpus, and a
+          // family's arming items are what band 3 deals first.
+          const s = buildSession(eligible, count, attempts, {
+            current: revisionLookup(sets),
+            unarmedArmingKeys: unarmedArmingKeys(probeFamilies(sets), attempts),
+          });
+          setSession(s);
+          setSuggestion(recommendedNext(spine, nodes, ctx) ?? null);
+          if (surface && s.length > 0)
+            saveResume<TrainingResume>(surface, { uids: s.map((x) => x.uid), answered: [] });
+        },
+        () => {
+          if (!cancelled) setLoadError(true);
+        },
+      );
     return () => {
       cancelled = true;
     };
-  }, [sets, spine, nodes, count, round, surface, restored]);
+  }, [sets, spine, nodes, doors, count, round, surface, restored]);
 
   // an empty session can never finish by answering — let the owner advance
   const empty = session !== null && session.length === 0;

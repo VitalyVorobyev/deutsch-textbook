@@ -314,6 +314,18 @@ export const STRINGS = {
     ru: 'Синхронизировать',
     uk: 'Синхронізувати',
   },
+  'sync.inProgress': {
+    de: 'Synchronisiere …',
+    en: 'Syncing …',
+    ru: 'Синхронизация …',
+    uk: 'Синхронізація …',
+  },
+  'sync.offline': {
+    de: 'Offline – lokaler Stand',
+    en: 'Offline – showing this device',
+    ru: 'Нет связи – данные этого устройства',
+    uk: "Немає зв'язку – дані цього пристрою",
+  },
   'account.connect': { de: 'Verbinden', en: 'Connect', ru: 'Связать', uk: "Пов'язати" },
   'account.disconnect': { de: 'Trennen', en: 'Disconnect', ru: 'Отвязать', uk: "Від'єднати" },
   'account.devices': { de: 'Geräte', en: 'Devices', ru: 'Устройства', uk: 'Пристрої' },

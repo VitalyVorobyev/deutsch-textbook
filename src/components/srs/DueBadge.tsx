@@ -11,7 +11,7 @@ import {
 import { deckCardRefs, type DeckWords } from '../../lib/vocab-mastery';
 import { getDailyNewCards, pick } from '../../lib/prefs';
 import { t } from '../../lib/strings';
-import { useExplainLang, useUiLang } from '../hooks';
+import { useExplainLang, useProgressSyncRound, useUiLang } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
@@ -43,6 +43,9 @@ export default function DueBadge({ decks, variant = 'compact', gate }: Props) {
   const [started, setStarted] = useState(true);
   // A budget changed in the profile menu re-plans the badge on the page it was changed on.
   const [capRound, setCapRound] = useState(0);
+  // A cloud pull that merged another device's work re-plans it too: the count it showed was
+  // planned from the local store before the merge landed.
+  const syncRound = useProgressSyncRound();
   useEffect(() => {
     const onChange = () => setCapRound((n) => n + 1);
     window.addEventListener('da:newcardschange', onChange);
@@ -73,7 +76,7 @@ export default function DueBadge({ decks, variant = 'compact', gate }: Props) {
         setPlan(null);
       },
     );
-  }, [cards, gate, capRound]);
+  }, [cards, gate, capRound, syncRound]);
 
   if (!plan) return null;
 

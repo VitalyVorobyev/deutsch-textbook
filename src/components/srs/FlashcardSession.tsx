@@ -31,6 +31,8 @@ import {
 } from '../../lib/typing';
 import { SLOW_RATE, speakGerman, ttsAvailable } from '../../lib/speech';
 import SpeakerButton from '../SpeakerButton';
+import LoadingNote from '../LoadingNote';
+import { whenStartupSyncSettled } from '../../lib/sync-status';
 import { useExplainLang, useUiLang } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
@@ -125,37 +127,44 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
         cancelled = true;
       };
     }
-    void withReadRetry(
-      () =>
-        Promise.all([
-          getCardStates(),
-          gate ? getAttempts() : [],
-          gate ? getTopicsState() : {},
-          gate ? getLearningGoal() : undefined,
-        ]),
-      { surface: 'karten' },
-    ).then(
-      ([s, attempts, topics, goal]) => {
-        if (cancelled) return;
-        // Plausibility gate: this profile has graded cards before, and the read
-        // says there are none — a stalled store or the wrong database. Planning
-        // from that map would deal mastered cards as new; error out instead.
-        if (Object.keys(s).length === 0 && hasSeenData('cards')) {
-          setLoadError(true);
-          return;
-        }
-        setStates(s);
-        // Gated: the learner's daily budget, which also sizes this queue. Ungated (one deck
-        // studied directly) stays unrationed, as planReview defaults it.
-        const dailyNewCap = gate ? getDailyNewCards() : undefined;
-        setQueue(
-          planReview(cards, gate, { attempts, cards: s, topics, goal }, { dailyNewCap }).queue,
-        );
-      },
-      () => {
-        if (!cancelled) setLoadError(true);
-      },
-    );
+    // A gated queue waits for this load's cloud pull before planning (bounded —
+    // src/lib/sync-status.ts), so it is not built from a store another device has moved past.
+    // One deck studied directly plans at once, as it always did.
+    void (gate ? whenStartupSyncSettled() : Promise.resolve())
+      .then(() =>
+        withReadRetry(
+          () =>
+            Promise.all([
+              getCardStates(),
+              gate ? getAttempts() : [],
+              gate ? getTopicsState() : {},
+              gate ? getLearningGoal() : undefined,
+            ]),
+          { surface: 'karten' },
+        ),
+      )
+      .then(
+        ([s, attempts, topics, goal]) => {
+          if (cancelled) return;
+          // Plausibility gate: this profile has graded cards before, and the read
+          // says there are none — a stalled store or the wrong database. Planning
+          // from that map would deal mastered cards as new; error out instead.
+          if (Object.keys(s).length === 0 && hasSeenData('cards')) {
+            setLoadError(true);
+            return;
+          }
+          setStates(s);
+          // Gated: the learner's daily budget, which also sizes this queue. Ungated (one deck
+          // studied directly) stays unrationed, as planReview defaults it.
+          const dailyNewCap = gate ? getDailyNewCards() : undefined;
+          setQueue(
+            planReview(cards, gate, { attempts, cards: s, topics, goal }, { dailyNewCap }).queue,
+          );
+        },
+        () => {
+          if (!cancelled) setLoadError(true);
+        },
+      );
     return () => {
       cancelled = true;
     };
@@ -231,7 +240,7 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
   }
 
   if (queue === null) {
-    return <p className="text-sm text-stone-500">…</p>;
+    return <LoadingNote />;
   }
 
   if (!card) {

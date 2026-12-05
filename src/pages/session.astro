@@ -2,15 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Chrome from '../components/Chrome.astro';
 import { SessionFlowIsland } from '../components/session/CorpusIslands';
-import { getDeckLevels, getTopicNodes } from '../lib/content';
+import { getDeckLevels, getLevelDoors, getTopicNodes } from '../lib/content';
 import { corpusUrl } from '../lib/corpus-payload';
 import { getCurriculum } from '@da/content/curriculum';
 
-const [cardsUrl, setsUrl, nodes, deckLevels] = await Promise.all([
+const [cardsUrl, setsUrl, nodes, deckLevels, doors] = await Promise.all([
   corpusUrl('cards'),
   corpusUrl('sets'),
   getTopicNodes(),
   getDeckLevels(),
+  getLevelDoors(),
 ]);
 const { spine } = getCurriculum();
 ---
@@ -19,6 +20,6 @@ const { spine } = getCurriculum();
   <!-- The stepper names the three steps, and the Heute card that leads here says what they are. -->
   <h1 class="sr-only"><Chrome k="session.pageTitle" /></h1>
   <div>
-    <SessionFlowIsland client:only="react" cardsUrl={cardsUrl} setsUrl={setsUrl} spine={spine} nodes={nodes} deckLevels={deckLevels} />
+    <SessionFlowIsland client:only="react" cardsUrl={cardsUrl} setsUrl={setsUrl} spine={spine} nodes={nodes} deckLevels={deckLevels} doors={doors} />
   </div>
 </Base>

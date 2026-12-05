@@ -28,7 +28,7 @@ export interface CheckpointRef {
  * left Heute reoffering a checkpoint the Lernpfad had already ticked off.
  */
 export function checkpointCovered(
-  checkpoint: CheckpointRef,
+  checkpoint: Pick<CheckpointRef, 'setId' | 'items'>,
   attempts: readonly Attempt[],
 ): boolean {
   const attempted = new Set(

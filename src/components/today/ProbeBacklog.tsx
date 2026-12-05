@@ -5,11 +5,19 @@ import {
   remainingProbeBudget,
   type ProbeFamily,
 } from '../../lib/probes';
-import { getAttempts, withReadRetry } from '../../lib/store';
+import {
+  getAttempts,
+  getCardStates,
+  getLearningGoal,
+  getTopicsState,
+  withReadRetry,
+} from '../../lib/store';
+import { familiesWithinReach, reachedLevel, type LevelDoor } from '../../lib/level-gate';
+import type { TopicNode } from '../../lib/mastery';
 import { withBase } from '../../lib/url';
 import { pick } from '../../lib/prefs';
 import { t } from '../../lib/strings';
-import { useExplainLang, useUiLang } from '../hooks';
+import { useExplainLang, useProgressSyncRound, useUiLang } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md).
     `{n}` is replaced by the caller. */
@@ -24,6 +32,10 @@ const UI = {
 interface Props {
   /** derived at build time from the content (probeFamilies in src/lib/probes.ts) */
   families: ProbeFamily[];
+  /** spine, topic graph and checkpoints, for the level gate (src/lib/level-gate.ts) */
+  spine: string[];
+  nodes: TopicNode[];
+  doors: readonly LevelDoor[];
 }
 
 /**
@@ -38,18 +50,24 @@ interface Props {
  * the probes-only catch-up run at /ueben/proben. Like all probe state, everything here
  * is derived from the attempt log.
  */
-export default function ProbeBacklog({ families }: Props) {
+export default function ProbeBacklog({ families, spine, nodes, doors }: Props) {
   const lang = useExplainLang();
   const uiLang = useUiLang();
   const [state, setState] = useState<{ due: number; budget: number } | null>(null);
+  const syncRound = useProgressSyncRound();
 
   useEffect(() => {
     let cancelled = false;
-    void withReadRetry(() => getAttempts(), { surface: 'heute/probe-backlog' }).then(
-      (attempts) => {
+    void withReadRetry(
+      () => Promise.all([getAttempts(), getCardStates(), getTopicsState(), getLearningGoal()]),
+      { surface: 'heute/probe-backlog' },
+    ).then(
+      ([attempts, cards, topics, goal]) => {
         if (cancelled) return;
+        // A probe above the reached level waits with its level (src/lib/level-gate.ts).
+        const reached = reachedLevel({ spine, nodes, doors, goal }, { attempts, cards, topics });
         setState({
-          due: dueProbes(families, attempts).length,
+          due: dueProbes(familiesWithinReach(families, nodes, reached), attempts).length,
           budget: remainingProbeBudget(families, attempts),
         });
       },
@@ -61,7 +79,7 @@ export default function ProbeBacklog({ families }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [families]);
+  }, [families, spine, nodes, doors, syncRound]);
 
   if (state === null || state.due <= MAX_PROBES_PER_SESSION || state.budget <= 0) return null;
 

@@ -19,9 +19,10 @@ import {
 import { DAILY_NEW_CARD_CHOICES, type DailyNewCards } from '../lib/daily-new-cards';
 import { getSession, readSyncState, type RemoteSession } from '../lib/sync-remote';
 import { flushRemoteSync } from '../lib/autosync';
+import { markStartupSync, startupSyncExpected } from '../lib/sync-status';
 import { t } from '../lib/strings';
 import { withBase } from '../lib/url';
-import { useExplainLang, useUiLang } from './hooks';
+import { useExplainLang, useStartupSync, useUiLang } from './hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md).
     `{label}` is replaced by the caller. */
@@ -114,9 +115,21 @@ function pullOncePerLoad(): void {
   if (pulledThisLoad) return;
   pulledThisLoad = true;
   // Bound profile only: an unbound or signed-out install must not make a request.
-  if (!readSyncState().profileId) return;
-  void flushRemoteSync();
+  if (!startupSyncExpected()) return;
+  // Announced, so the header can say a sync is running and the queue builders can wait for
+  // it (src/lib/sync-status.ts). Only an error counts as failed: `off`, `pending` and
+  // `blocked` are settled states with nothing more to come.
+  markStartupSync('syncing');
+  void flushRemoteSync().then((outcome) =>
+    markStartupSync(
+      outcome?.state === 'error' ? 'failed' : 'done',
+      outcome?.state === 'ok' && outcome.pulled,
+    ),
+  );
 }
+
+/** How long the header keeps the offline note up after a failed pull. */
+const OFFLINE_NOTE_MS = 6_000;
 
 /** Header dropdown to switch, create, and delete local learner profiles,
     and the per-profile learning-language (explanation) setting — the one
@@ -137,6 +150,13 @@ export default function ProfileSwitcher() {
   const [newCards, setNewCards] = useState<DailyNewCards>();
   const newCardsHintId = useId();
   const ref = useRef<HTMLDivElement>(null);
+  const startupSync = useStartupSync();
+  const [offlineNoteGone, setOfflineNoteGone] = useState(false);
+  useEffect(() => {
+    if (startupSync.phase !== 'failed') return;
+    const timer = window.setTimeout(() => setOfflineNoteGone(true), OFFLINE_NOTE_MS);
+    return () => window.clearTimeout(timer);
+  }, [startupSync.phase]);
 
   useEffect(() => {
     // Wait for the first-run/legacy decision — it may seed the registry.
@@ -217,8 +237,30 @@ export default function ProfileSwitcher() {
     setProfiles(listProfiles());
   }
 
+  const syncNote =
+    startupSync.phase === 'syncing'
+      ? t('sync.inProgress', uiLang)
+      : startupSync.phase === 'failed' && !offlineNoteGone
+        ? t('sync.offline', uiLang)
+        : null;
+
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative flex items-center gap-2">
+      {/* Always mounted, so a screen reader hears the note appear (a live region that is
+          inserted together with its text is often not announced). */}
+      <span
+        role="status"
+        className="flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400"
+        title={syncNote ?? undefined}
+      >
+        {startupSync.phase === 'syncing' && (
+          <span
+            aria-hidden
+            className="h-3 w-3 animate-spin rounded-full border-2 border-stone-300 border-t-amber-600 dark:border-stone-600 dark:border-t-amber-400"
+          />
+        )}
+        {syncNote && <span className="sr-only sm:not-sr-only">{syncNote}</span>}
+      </span>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
