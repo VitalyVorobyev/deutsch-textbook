@@ -23,17 +23,26 @@ import * as journal from '../src/lib/write-journal';
 const realGetAttempts = store.getAttempts;
 const realGetCardStates = store.getCardStates;
 const realGetTopicsState = store.getTopicsState;
+const realGetLearningGoal = store.getLearningGoal;
 const realLogAttemptDurably = journal.logAttemptDurably;
 const getAttempts = mock(() => Promise.resolve([]));
 const getCardStates = mock(() => Promise.resolve({}));
 const getTopicsState = mock(() => Promise.resolve({ t: { readAt: 1 } }));
+const getLearningGoal = mock(() => Promise.resolve(undefined));
 const logAttemptDurably = mock(() => Promise.resolve());
-mock.module('../src/lib/store', () => ({ ...store, getAttempts, getCardStates, getTopicsState }));
+mock.module('../src/lib/store', () => ({
+  ...store,
+  getAttempts,
+  getCardStates,
+  getTopicsState,
+  getLearningGoal,
+}));
 mock.module('../src/lib/write-journal', () => ({ ...journal, logAttemptDurably }));
 afterAll(() => {
   getAttempts.mockImplementation(realGetAttempts as never);
   getCardStates.mockImplementation(realGetCardStates as never);
   getTopicsState.mockImplementation(realGetTopicsState as never);
+  getLearningGoal.mockImplementation(realGetLearningGoal as never);
   logAttemptDurably.mockImplementation(realLogAttemptDurably as never);
 });
 
@@ -222,6 +231,7 @@ describe('mixed training that deals two questions on one recording', () => {
     sets: TrainingSet[];
     spine: string[];
     nodes: TopicNode[];
+    doors: readonly { level: string; setId: string; items: readonly { id: string }[] }[];
     count?: number;
   }>;
   beforeAll(async () => {
@@ -243,7 +253,7 @@ describe('mixed training that deals two questions on one recording', () => {
   ] as unknown as TopicNode[];
 
   test('shares the plays and reveals the transcript after the session’s last of them', async () => {
-    render(<MixedTraining sets={sets} spine={['t']} nodes={nodes} count={2} />);
+    render(<MixedTraining sets={sets} spine={['t']} nodes={nodes} doors={[]} count={2} />);
     await waitFor(() => expect(screen.getByRole('button', { name: PLAY })).toBeTruthy());
 
     playThrough();

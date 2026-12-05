@@ -99,10 +99,13 @@ export function MixedTrainingIsland({
   );
 }
 
-export function ProbeCatchUpIsland({ setsUrl }: { setsUrl: string }) {
+export function ProbeCatchUpIsland({
+  setsUrl,
+  ...props
+}: Omit<ComponentProps<typeof ProbeCatchUp>, 'sets'> & { setsUrl: string }) {
   return (
     <CorpusGate<[TrainingSet[]]> urls={[setsUrl]}>
-      {([sets]) => <ProbeCatchUp sets={sets} />}
+      {([sets]) => <ProbeCatchUp {...props} sets={sets} />}
     </CorpusGate>
   );
 }

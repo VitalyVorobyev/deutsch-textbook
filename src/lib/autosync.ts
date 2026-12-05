@@ -25,6 +25,7 @@
  * so nothing is lost to the floor.
  */
 import { getActiveProfile, getActiveProfileId } from './profile';
+import type { SyncOutcome } from './sync-remote';
 import { isTauri, writeSnapshotToSyncDir } from './syncdir';
 
 const DELAY_MS = 2500;
@@ -36,7 +37,7 @@ const REMOTE_MIN_INTERVAL_MS = 60_000;
 let timer: number | undefined;
 let remoteTimer: number | undefined;
 let remoteLastAt = 0;
-let remoteInFlight = false;
+let remoteInFlight: Promise<SyncOutcome> | undefined;
 let listening = false;
 
 export function scheduleAutoSync(): void {
@@ -74,32 +75,39 @@ function scheduleRemoteSync(): void {
 }
 
 /**
- * Run the cloud sync, unless one is already in flight or the floor has not
- * elapsed. Overlapping runs would each pull, merge and push the same state and
- * race each other into conflicts.
+ * Run the cloud sync, unless the floor has not elapsed. A call while one is in flight joins
+ * it rather than starting another: overlapping runs would each pull, merge and push the same
+ * state and race each other into conflicts, and a caller waiting on the outcome (the
+ * per-load pull) must learn when the run it joined lands, not be told nothing at once.
+ *
+ * Resolves `undefined` only when the floor deferred the run; it never rejects.
  */
-async function runRemoteSync(force = false): Promise<void> {
-  if (remoteInFlight) return;
+function runRemoteSync(force = false): Promise<SyncOutcome | undefined> {
+  if (remoteInFlight) return remoteInFlight;
   if (!force && Date.now() - remoteLastAt < REMOTE_MIN_INTERVAL_MS) {
     // Too soon. Come back when the floor has passed rather than dropping the write.
     scheduleRemoteSync();
-    return;
+    return Promise.resolve(undefined);
   }
-  remoteInFlight = true;
-  try {
-    const { syncNow } = await import('./sync-remote');
-    await syncNow();
-  } catch {
-    // Offline, signed out, or the API is unreachable — the next write retries.
-  } finally {
-    remoteInFlight = false;
-    remoteLastAt = Date.now();
-  }
+  const run = (async (): Promise<SyncOutcome> => {
+    try {
+      const { syncNow } = await import('./sync-remote');
+      return await syncNow();
+    } catch {
+      // Offline, signed out, or the API is unreachable — the next write retries.
+      return { state: 'error', reason: 'network' };
+    } finally {
+      remoteInFlight = undefined;
+      remoteLastAt = Date.now();
+    }
+  })();
+  remoteInFlight = run;
+  return run;
 }
 
 /** Sync now, ignoring the debounce and the floor — for an explicit button press. */
-export function flushRemoteSync(): Promise<void> {
-  if (typeof window === 'undefined') return Promise.resolve();
+export function flushRemoteSync(): Promise<SyncOutcome | undefined> {
+  if (typeof window === 'undefined') return Promise.resolve(undefined);
   window.clearTimeout(remoteTimer);
   remoteTimer = undefined;
   return runRemoteSync(true);

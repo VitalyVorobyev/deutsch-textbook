@@ -48,6 +48,19 @@ authoring rules.
   per-profile choice of 10, 15, 20 or 25 (`da:newcards:<profileId>`, `getDailyNewCards`), 15 when
   nothing valid is stored (`DAILY_NEW_CARDS`, `src/lib/daily-new-cards.ts`). Every gated surface
   passes it to `planReview` as `dailyNewCap`, and a gated queue may hold the whole budget at once.
+- Nothing above the learner's reached level is dealt fresh (`src/lib/level-gate.ts`): no new
+  card, no training item, no delayed probe. The first level is always open; a later one opens
+  when the previous level's checkpoint is covered (`checkpointCovered` over the `doors` every
+  gated surface is given), when a topic of that level is behind the learner (`pathDone`), or
+  when the goal route's next topic is there. A topic page sets `readAt` on mount and a
+  session-dealt attempt counts as practice, so neither may open a level; nor does the next
+  lesson's level, since finishing the B1 path is not starting B2. Graded cards stay due.
+- A page load's cloud pull is announced and waited for (`src/lib/sync-status.ts`). The header
+  shows it while it runs; a merge that brought another device's work fires
+  `da:progress-synced`, and the Heute islands re-read on it (`useProgressSyncRound`). The queue
+  builders (`SessionFlow`, gated `FlashcardSession`, `MixedTraining`) await
+  `whenStartupSyncSettled()` before their first plan, at most `STARTUP_SYNC_WAIT_MS`, and never
+  re-plan mid-session. A forced sync joins one already in flight and returns its outcome.
 - Queue planning reads a card's identity only (`CardRef`: id, deck, headword, direction), so
   `planReview` is generic over it. A surface that only counts (DueBadge) plans from ids rebuilt
   from headwords (`decksOf`/`deckCardRefs`) instead of inlining the built cards. It is still the

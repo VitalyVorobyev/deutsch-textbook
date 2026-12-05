@@ -3,14 +3,15 @@ import Base from '../../layouts/Base.astro';
 import Chrome from '../../components/Chrome.astro';
 import UebenNav from '../../components/UebenNav.astro';
 import { FlashcardSessionIsland } from '../../components/session/CorpusIslands';
-import { getDeckLevels, getTopicNodes } from '../../lib/content';
+import { getDeckLevels, getLevelDoors, getTopicNodes } from '../../lib/content';
 import { corpusUrl } from '../../lib/corpus-payload';
 import { getCurriculum } from '@da/content/curriculum';
 
-const [cardsUrl, nodes, deckLevels] = await Promise.all([
+const [cardsUrl, nodes, deckLevels, doors] = await Promise.all([
   corpusUrl('cards'),
   getTopicNodes(),
   getDeckLevels(),
+  getLevelDoors(),
 ]);
 const { spine } = getCurriculum();
 ---
@@ -20,5 +21,5 @@ const { spine } = getCurriculum();
   <!-- The active tab names the page, so the H1 is for the accessibility tree only, and the
        description is the tab's tooltip (docs/overview.md, "Page chrome"). -->
   <h1 class="sr-only"><Chrome k="ueben.tabWiederholen" /></h1>
-  <FlashcardSessionIsland client:only="react" cardsUrl={cardsUrl} gate={{ spine, nodes, deckLevels }} />
+  <FlashcardSessionIsland client:only="react" cardsUrl={cardsUrl} gate={{ spine, nodes, deckLevels, doors }} />
 </Base>

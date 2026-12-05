@@ -3,12 +3,19 @@ import Base from '../../layouts/Base.astro';
 import Chrome from '../../components/Chrome.astro';
 import { ProbeCatchUpIsland } from '../../components/session/CorpusIslands';
 import { corpusUrl } from '../../lib/corpus-payload';
+import { getLevelDoors, getTopicNodes } from '../../lib/content';
+import { getCurriculum } from '@da/content/curriculum';
 
 // The probes-only catch-up run ("Probe-Rückstand"). Reached from the Heute card that
 // appears when more probes are due than one ordinary session serves. Deliberately
 // contains nothing else — no review, no training — so every answer is a cold-start
 // measurement of what survived the interval.
-const setsUrl = await corpusUrl('sets');
+const [setsUrl, nodes, doors] = await Promise.all([
+  corpusUrl('sets'),
+  getTopicNodes(),
+  getLevelDoors(),
+]);
+const { spine } = getCurriculum();
 ---
 
 <Base title="Probe-Rückstand" preload={[setsUrl]}>
@@ -32,6 +39,6 @@ const setsUrl = await corpusUrl('sets');
   </p>
 
   <div class="mt-8">
-    <ProbeCatchUpIsland client:only="react" setsUrl={setsUrl} />
+    <ProbeCatchUpIsland client:only="react" setsUrl={setsUrl} spine={spine} nodes={nodes} doors={doors} />
   </div>
 </Base>

@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { dueProbes, probeFamilies, remainingProbeBudget, type DueProbe } from '../../lib/probes';
-import { getAttempts, withReadRetry } from '../../lib/store';
+import {
+  getAttempts,
+  getCardStates,
+  getLearningGoal,
+  getTopicsState,
+  withReadRetry,
+} from '../../lib/store';
+import { familiesWithinReach, reachedLevel, type LevelDoor } from '../../lib/level-gate';
+import type { TopicNode } from '../../lib/mastery';
 import ProgressLoadError from '../ProgressLoadError';
 import { withBase } from '../../lib/url';
 import { useExplainLang } from '../hooks';
@@ -25,7 +33,18 @@ import ProbeStep from './ProbeStep';
  *
  * On finish it returns to Heute; remaining debt stays due and drains tomorrow.
  */
-export default function ProbeCatchUp({ sets }: { sets: TrainingSet[] }) {
+export default function ProbeCatchUp({
+  sets,
+  spine,
+  nodes,
+  doors,
+}: {
+  sets: TrainingSet[];
+  /** spine, topic graph and checkpoints, for the level gate (src/lib/level-gate.ts) */
+  spine: string[];
+  nodes: TopicNode[];
+  doors: readonly LevelDoor[];
+}) {
   const lang = useExplainLang();
   const families = useMemo(() => probeFamilies(sets), [sets]);
   // null = still reading the attempt log
@@ -35,12 +54,17 @@ export default function ProbeCatchUp({ sets }: { sets: TrainingSet[] }) {
 
   useEffect(() => {
     let cancelled = false;
-    void withReadRetry(() => getAttempts(), { surface: 'proben' }).then(
-      (attempts) => {
+    void withReadRetry(
+      () => Promise.all([getAttempts(), getCardStates(), getTopicsState(), getLearningGoal()]),
+      { surface: 'proben' },
+    ).then(
+      ([attempts, cards, topics, goal]) => {
         if (cancelled) return;
         setLoadError(false);
+        // A probe above the reached level waits with its level (src/lib/level-gate.ts).
+        const reached = reachedLevel({ spine, nodes, doors, goal }, { attempts, cards, topics });
         setState({
-          due: dueProbes(families, attempts),
+          due: dueProbes(familiesWithinReach(families, nodes, reached), attempts),
           budget: remainingProbeBudget(families, attempts),
         });
       },
@@ -53,7 +77,7 @@ export default function ProbeCatchUp({ sets }: { sets: TrainingSet[] }) {
     return () => {
       cancelled = true;
     };
-  }, [families, loadRound]);
+  }, [families, spine, nodes, doors, loadRound]);
 
   if (loadError) {
     return (

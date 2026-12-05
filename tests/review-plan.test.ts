@@ -35,6 +35,7 @@ const gate: ReviewGate = {
   spine: ['basis', 'zweit'],
   nodes: [basis, zweit],
   deckLevels: { 'basis-deck': 'A1', 'zweit-deck': 'A1' },
+  doors: [],
 };
 
 const card = (deckId: string, de: string, dir: 'de-x' | 'x-de' = 'de-x'): CardDef => ({
@@ -367,6 +368,7 @@ describe('completion decks rank behind the lesson decks', () => {
       spine: ['basis', 'zweit'],
       nodes: [basis, zweit],
       deckLevels: { 'basis-deck': 'A1', 'zweit-deck': 'A1', 'wortliste-deck': 'A1' },
+      doors: [],
     };
     // basis is read (so it is behind the learner), making zweit the recommended next.
     const context: ReviewContext = {

@@ -1,5 +1,6 @@
 /** Which exercise sets mixed training may draw from (client-side — "opened" lives in IndexedDB). */
 import { topicPracticeSetIds, type TopicContext, type TopicNode } from './mastery';
+import { aboveReachedLevel, reachedLevel, type LevelDoor } from './level-gate';
 import type { Bilingual, ExerciseItem, ExerciseRole, Level, VisualDocument } from '@da/schema';
 import type { RecordingScript } from './audio';
 import type { Attempt } from './store';
@@ -328,6 +329,10 @@ export function revisionLookup(sets: readonly TrainingSet[]): RevisionLookup {
  * taken once before the article. Any other set is eligible only when its
  * topic is opened (readAt) or already practiced (≥1 logged non-pretest attempt
  * — profiles that predate readAt tracking must not lose their pool).
+ *
+ * Over both sits the level gate: a topic above the learner's `reachedLevel`
+ * (src/lib/level-gate.ts) deals nothing. Without it a glance at a B2 page opened B2's sets, and
+ * the attempts the session then logged on them kept them open by themselves.
  */
 export function eligibleTrainingSets<
   T extends { setId: string; topicId?: string; role?: string; retired?: boolean },
@@ -336,20 +341,22 @@ export function eligibleTrainingSets<
   spine: string[],
   nodes: TopicNode[],
   ctx: TopicContext,
+  level: { doors: readonly LevelDoor[]; goal?: { topicId?: string } } = { doors: [] },
 ): Array<T & { topicId: string }> {
   const nodeById = new Map(nodes.map((n) => [n.id, n]));
+  const reached = reachedLevel({ spine, nodes, doors: level.doors, goal: level.goal }, ctx);
   const attempted = new Set(ctx.attempts.map((a) => a.setId));
   const practiced = (topicId: string): boolean => {
     const node = nodeById.get(topicId);
     return node ? topicPracticeSetIds(node).some((id) => attempted.has(id)) : false;
   };
-  void spine;
   return sets
     .filter(isTopicOwned)
     .filter(isServed)
     .filter(
       (s) =>
         TRAINABLE_ROLES.has((s.role ?? 'practice') as ExerciseRole) &&
+        !aboveReachedLevel(nodeById.get(s.topicId)?.level, reached) &&
         (ctx.topics[s.topicId]?.readAt || practiced(s.topicId)),
     );
 }

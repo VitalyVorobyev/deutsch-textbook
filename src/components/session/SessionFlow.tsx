@@ -13,6 +13,9 @@ import {
 } from '../../lib/store';
 import { hasSeenData } from '../../lib/write-journal';
 import ProgressLoadError from '../ProgressLoadError';
+import LoadingNote from '../LoadingNote';
+import { whenStartupSyncSettled } from '../../lib/sync-status';
+import { familiesWithinReach, reachedLevel, type LevelDoor } from '../../lib/level-gate';
 import { clearResume, loadResume, saveResume } from '../../lib/resume';
 import { withBase } from '../../lib/url';
 import type { TopicNode } from '../../lib/mastery';
@@ -41,6 +44,8 @@ interface Props {
   nodes: TopicNode[];
   /** deck id → CEFR level, for gating fresh cards of decks no topic owns */
   deckLevels: Record<string, string>;
+  /** every level checkpoint, for the level gate (src/lib/level-gate.ts) */
+  doors: readonly LevelDoor[];
 }
 
 /** hard cap on flashcards in step 1 — keeps the whole session ~15 min */
@@ -97,7 +102,7 @@ interface SessionResume {
   probesDone?: boolean;
 }
 
-export default function SessionFlow({ cards, sets, spine, nodes, deckLevels }: Props) {
+export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doors }: Props) {
   const lang = useExplainLang();
   const uiLang = useUiLang();
   // a reload mid-session (mobile tab discard, opening a topic page) returns
@@ -130,11 +135,16 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels }: P
   const [planRound, setPlanRound] = useState(0);
   const [loadError, setLoadError] = useState(false);
 
+  // Every read below waits for this load's cloud pull first (bounded — sync-status.ts): a
+  // session planned from the local store before another device's work merged in deals cards
+  // already reviewed there and spends the day's new-card budget a second time.
   useEffect(() => {
     let cancelled = false;
-    void sessionDoneToday().then((done) => {
-      if (!cancelled) setDoneToday(done);
-    });
+    void whenStartupSyncSettled()
+      .then(() => sessionDoneToday())
+      .then((done) => {
+        if (!cancelled) setDoneToday(done);
+      });
     return () => {
       cancelled = true;
     };
@@ -180,79 +190,92 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels }: P
     let cancelled = false;
     // Probe state is derived from the attempt log and nowhere else, so a stalled read
     // here does not "show no probes" — it silently skips a delayed check that was due.
-    void withReadRetry(() => getAttempts(), { surface: 'session/probes' }).then(
-      (attempts) => {
-        if (cancelled) return;
-        const owed = dueProbes(families, attempts);
-        // The daily ceiling holds across surfaces: a catch-up run earlier today shrinks
-        // what this session's step 0 may serve, possibly to zero (sessionProbeCap).
-        const cap = sessionProbeCap(families, attempts);
-        setDue(owed);
-        setProbeCap(cap);
-        // A due probe opens the session, unless the learner already dealt with it today.
-        // `owed` is itself the record of that: answering a probe logs an attempt, which
-        // advances its stage, so it stops being due. The flag only covers a deliberate skip.
-        if (owed.length > 0 && cap > 0) {
-          if (!probesDone) setStep(0);
-        } else {
-          // a resume saved at step 0 earlier today may point at a step that no longer
-          // exists (probes all taken, or the budget spent by a catch-up run in between)
-          setStep((s) => (s === 0 ? 1 : s));
-        }
-      },
-      () => {
-        if (!cancelled) setLoadError(true);
-      },
-    );
+    void whenStartupSyncSettled()
+      .then(() =>
+        withReadRetry(
+          () => Promise.all([getAttempts(), getCardStates(), getTopicsState(), getLearningGoal()]),
+          { surface: 'session/probes' },
+        ),
+      )
+      .then(
+        ([attempts, cards, topics, goal]) => {
+          if (cancelled) return;
+          // A probe above the reached level waits with its level (src/lib/level-gate.ts).
+          const reached = reachedLevel({ spine, nodes, doors, goal }, { attempts, cards, topics });
+          const owed = dueProbes(familiesWithinReach(families, nodes, reached), attempts);
+          // The daily ceiling holds across surfaces: a catch-up run earlier today shrinks
+          // what this session's step 0 may serve, possibly to zero (sessionProbeCap).
+          const cap = sessionProbeCap(families, attempts);
+          setDue(owed);
+          setProbeCap(cap);
+          // A due probe opens the session, unless the learner already dealt with it today.
+          // `owed` is itself the record of that: answering a probe logs an attempt, which
+          // advances its stage, so it stops being due. The flag only covers a deliberate skip.
+          if (owed.length > 0 && cap > 0) {
+            if (!probesDone) setStep(0);
+          } else {
+            // a resume saved at step 0 earlier today may point at a step that no longer
+            // exists (probes all taken, or the budget spent by a catch-up run in between)
+            setStep((s) => (s === 0 ? 1 : s));
+          }
+        },
+        () => {
+          if (!cancelled) setLoadError(true);
+        },
+      );
     return () => {
       cancelled = true;
     };
     // probesDone is read once, at the moment the lookup lands — re-running on a later
     // skip would just re-answer the same question.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [families]);
+  }, [families, spine, nodes, doors]);
 
   // Plan step 1: most-overdue due cards first (capped), new cards only when
   // little is due — and only from eligible decks (see planReview in decks.ts).
   useEffect(() => {
     let cancelled = false;
-    void withReadRetry(
-      () => Promise.all([getCardStates(), getAttempts(), getTopicsState(), getLearningGoal()]),
-      { surface: 'session' },
-    ).then(
-      ([states, attempts, topics, goal]) => {
-        if (cancelled) return;
-        // Plausibility gate: a profile that has graded cards before and reads back
-        // zero of them is a stalled store, not a fresh learner. Planning from that
-        // map would deal mastered cards as new (and a graded redo would overwrite
-        // real FSRS state) — render the error state instead.
-        if (Object.keys(states).length === 0 && hasSeenData('cards')) {
-          setLoadError(true);
-          return;
-        }
-        setLoadError(false);
-        setPlan(
-          planReview(
-            cards,
-            { spine, nodes, deckLevels },
-            { attempts, cards: states, topics, goal },
-            {
-              dailyNewCap: getDailyNewCards(),
-              maxDue: MAX_CARDS,
-              maxTotal: MAX_CARDS,
-              freshPolicy: { kind: 'top-up', minDue: MIN_DUE },
-            },
-          ),
-        );
-      },
-      () => {
-        if (!cancelled) setLoadError(true);
-      },
-    );
+    void whenStartupSyncSettled()
+      .then(() =>
+        withReadRetry(
+          () => Promise.all([getCardStates(), getAttempts(), getTopicsState(), getLearningGoal()]),
+          { surface: 'session' },
+        ),
+      )
+      .then(
+        ([states, attempts, topics, goal]) => {
+          if (cancelled) return;
+          // Plausibility gate: a profile that has graded cards before and reads back
+          // zero of them is a stalled store, not a fresh learner. Planning from that
+          // map would deal mastered cards as new (and a graded redo would overwrite
+          // real FSRS state) — render the error state instead.
+          if (Object.keys(states).length === 0 && hasSeenData('cards')) {
+            setLoadError(true);
+            return;
+          }
+          setLoadError(false);
+          setPlan(
+            planReview(
+              cards,
+              { spine, nodes, deckLevels, doors },
+              { attempts, cards: states, topics, goal },
+              {
+                dailyNewCap: getDailyNewCards(),
+                maxDue: MAX_CARDS,
+                maxTotal: MAX_CARDS,
+                freshPolicy: { kind: 'top-up', minDue: MIN_DUE },
+              },
+            ),
+          );
+        },
+        () => {
+          if (!cancelled) setLoadError(true);
+        },
+      );
     return () => {
       cancelled = true;
     };
-  }, [cards, spine, nodes, deckLevels, planRound]);
+  }, [cards, spine, nodes, deckLevels, doors, planRound]);
 
   // Nothing due at all → brief note, then auto-advance to training. Waits for the probe
   // lookup too: advancing out of step 1 while it is still in flight would race the probe
@@ -337,7 +360,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels }: P
   }
 
   if (doneToday === null || due === null) {
-    return <p className="text-sm text-stone-500 dark:text-stone-400">…</p>;
+    return <LoadingNote />;
   }
 
   // Already completed today → quiet gate with an explicit escape hatch.
@@ -420,7 +443,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels }: P
 
         {step === 1 &&
           (plan === null ? (
-            <p className="text-sm text-stone-500 dark:text-stone-400">…</p>
+            <LoadingNote />
           ) : plan.total === 0 ? (
             <p className="rounded-lg border border-stone-200 bg-white p-6 text-center text-sm text-stone-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300">
               <span lang={uiLang}>{t('session.noCardsDue', uiLang)}</span>
@@ -467,6 +490,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels }: P
             sets={sets}
             spine={spine}
             nodes={nodes}
+            doors={doors}
             count={TRAINING_COUNT}
             onFinished={finishTraining}
             onEmpty={() => setTrainingEmpty(true)}

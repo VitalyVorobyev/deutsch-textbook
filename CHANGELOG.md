@@ -13,6 +13,18 @@ GitHub Release notes.
 
 ### Changed
 
+- **Looking at a higher level no longer starts it.** Opening a B2 page used to put that unit's
+  exercises, new words and delayed checks into the daily session at once. Now a new level opens
+  when you finish the previous level's Abschlusstest, complete the first lesson of the new level on
+  its page, or set a goal there. Until then the daily session deals nothing new from it. Words you
+  have already practised keep coming back for review.
+
+- **You can see when your progress is syncing.** While the app fetches progress from your other
+  devices, the header says *Synchronisiere …*. The Heute counts update when it finishes, and the
+  daily session waits for it (up to ten seconds), so it never deals you cards you already reviewed
+  elsewhere. If the sync fails, the header says so briefly and the app continues with this
+  device's progress.
+
 - **B2.6 Medien & Digitales, the sixth B2 unit.** It teaches three two-part connectors for
   weighing (*sowohl … als auch*, *weder … noch*, *einerseits …, andererseits …*, with the verb
   straight after each), short participles before a noun (*das geschenkte Tablet*, *ein

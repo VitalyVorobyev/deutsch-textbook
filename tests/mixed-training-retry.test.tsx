@@ -24,17 +24,26 @@ import * as journal from '../src/lib/write-journal';
 const realGetAttempts = store.getAttempts;
 const realGetCardStates = store.getCardStates;
 const realGetTopicsState = store.getTopicsState;
+const realGetLearningGoal = store.getLearningGoal;
 const realLogAttemptDurably = journal.logAttemptDurably;
 const getAttempts = mock(() => Promise.resolve([]));
 const getCardStates = mock(() => Promise.resolve({}));
 const getTopicsState = mock(() => Promise.resolve({ t: { readAt: 1 } }));
+const getLearningGoal = mock(() => Promise.resolve(undefined));
 const logAttemptDurably = mock(() => Promise.resolve());
-mock.module('../src/lib/store', () => ({ ...store, getAttempts, getCardStates, getTopicsState }));
+mock.module('../src/lib/store', () => ({
+  ...store,
+  getAttempts,
+  getCardStates,
+  getTopicsState,
+  getLearningGoal,
+}));
 mock.module('../src/lib/write-journal', () => ({ ...journal, logAttemptDurably }));
 afterAll(() => {
   getAttempts.mockImplementation(realGetAttempts as never);
   getCardStates.mockImplementation(realGetCardStates as never);
   getTopicsState.mockImplementation(realGetTopicsState as never);
+  getLearningGoal.mockImplementation(realGetLearningGoal as never);
   logAttemptDurably.mockImplementation(realLogAttemptDurably as never);
 });
 
@@ -64,6 +73,7 @@ let MixedTraining: ComponentType<{
   sets: TrainingSet[];
   spine: string[];
   nodes: TopicNode[];
+  doors: readonly { level: string; setId: string; items: readonly { id: string }[] }[];
   count?: number;
   resumeKey?: string;
   onFinished?: (r: { answered: number; correct: number }) => void;
@@ -103,6 +113,7 @@ describe('a failed translate in mixed training', () => {
         sets={sets}
         spine={['t']}
         nodes={nodes}
+        doors={[]}
         count={2}
         onFinished={(r) => (finished = r)}
       />,
@@ -139,7 +150,16 @@ describe('a failed translate in mixed training', () => {
         { uid: 'a2/s::b', correct: true, score: 1 },
       ],
     });
-    render(<MixedTraining sets={sets} spine={['t']} nodes={nodes} count={2} resumeKey="retry" />);
+    render(
+      <MixedTraining
+        sets={sets}
+        spine={['t']}
+        nodes={nodes}
+        doors={[]}
+        count={2}
+        resumeKey="retry"
+      />,
+    );
     await waitFor(() => expect(screen.getByRole('textbox')).toBeTruthy());
 
     expect(shownPrompt()).toBe('Prompt a');
@@ -152,7 +172,13 @@ describe('a failed translate in mixed training', () => {
 describe('a failed translate with a lighter form', () => {
   test('comes back as a cloze of its sentence, marked lighter, and answering it logs nothing', async () => {
     render(
-      <MixedTraining sets={setOf([item('a', ['wohne'])])} spine={['t']} nodes={nodes} count={1} />,
+      <MixedTraining
+        sets={setOf([item('a', ['wohne'])])}
+        spine={['t']}
+        nodes={nodes}
+        doors={[]}
+        count={1}
+      />,
     );
     await waitFor(() => expect(screen.getByRole('textbox')).toBeTruthy());
     await answerWrongAndContinue();

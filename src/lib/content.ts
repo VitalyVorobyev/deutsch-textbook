@@ -12,6 +12,7 @@ import type { CheckpointItemRef } from './checkpoint';
 import type { ExerciseSet, Level } from '@da/schema';
 import { shownHeadwordIndex } from '@da/schema/headword';
 import type { TopicNode } from './mastery';
+import type { LevelDoor } from './level-gate';
 import type { TrainingSet } from './training';
 import { getCurriculum } from '@da/content/curriculum';
 import { loadLidBank, loadLidLessons, loadLidNotes, loadLidTopics } from '@da/content/lid';
@@ -152,6 +153,18 @@ export async function getAllCards(): Promise<CardDef[]> {
     ),
   );
   return vocab.flatMap((v) => buildDeck(v.data.id, v.data.entries, contexts));
+}
+
+/**
+ * Every level checkpoint, reduced to what the level gate reads (src/lib/level-gate.ts): covering
+ * one opens the next level for the daily session. Small on purpose — item ids only.
+ */
+export async function getLevelDoors(): Promise<LevelDoor[]> {
+  return (await getCheckpoints()).map(({ setId, level, items }) => ({
+    setId,
+    level,
+    items: items.map(({ id }) => ({ id })),
+  }));
 }
 
 /** deck id → CEFR level, for level-gating decks no topic owns (see src/lib/decks.ts). */
