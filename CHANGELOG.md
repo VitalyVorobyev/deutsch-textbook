@@ -161,6 +161,9 @@ GitHub Release notes.
 - A recording's provenance record now says itself whether its script's prompt was kept; a prompt
   file exists only for a prompt that was.
 
+- Tooling: the audio studio can measure the speaking pace of a recording (`measure-pace`), so a course
+  scene can be compared with an official exam recording.
+
 ### Fixed
 
 - **Three delayed checks accept more correct answers.** *Wir haben nur wenig Geld für die

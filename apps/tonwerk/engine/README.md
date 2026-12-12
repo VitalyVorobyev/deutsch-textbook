@@ -56,6 +56,7 @@ Model weights are never downloaded implicitly. `models list` prints `models.lock
 | `generate-character-demos [--repo] [--test-adapter]` | three audition takes per roster character |
 | `evaluate voices [--candidates] [--characters] [--name]` · `evaluate reveal <run> --choices` | the voice-checkpoint comparison and its blind listen, outside the production path ([below](#voice-evaluation)) |
 | `measure-cues [ids…] [--repo] [--redo]` | turn cues for recordings published before scenes: Whisper word times aligned to the transcript, then snapped to the nearest pause (`cues.py`). A scene publish writes exact cues from the render instead |
+| `measure-pace <files or dirs…> [--cache DIR] [--json]` | speaking pace of recordings, per file and pooled, from Whisper word times ([below](#measuring-pace), `pace.py`) |
 | `scene validate` · `create` · `from-dialogue` · `from-reading` · `show` | the scene document |
 | `scene render` · `qa` · `regenerate-corpus` | audio and its automatic QA |
 | `scene publish` · `publish-checked` · `delete` · `schema` | the repository side |
@@ -65,6 +66,18 @@ Every verb that takes `--json` prints exactly one JSON document on stdout. The w
 under `scene.cli.json_verb`, which sends library output to stderr: the pinned Qwen adapter prints
 a flash-attn banner to stdout when it loads, and a guard around one call leaves the next one
 unguarded.
+
+## Measuring pace
+
+`measure-pace` reads audio and writes nothing but the optional transcript cache (`--cache`, one small JSON per file, keyed by name, size and modification time). It transcribes with the same pinned Whisper as `measure-cues` (`cues.heard_words`), so a pace and a cue come from the same ears. It exists to compare a synthetic scene with an official exam recording on the same instrument.
+
+- **Articulation rate**: syllables per second of voiced time, the words' own time plus any gap shorter than `PAUSE_MIN_MS`. Pauses do not count.
+- **Speech rate**: syllables per second from a stretch's first word to its last, so the pauses inside it do count. `*_wpm` is the same two rates in words per minute.
+- **Stretches**: a silence of `STRETCH_BREAK_MS` or more ends one, so exam instructions' gaps, answer pauses, jingles and the silence between parts never enter a rate. A stretch under `MIN_STRETCH_SYLLABLES` is dropped. The report gives pooled rates and the median and quartiles of the per-stretch rates. A repeated play is two stretches, and an instruction read by an examiner is a stretch like any other: neither is excluded.
+- **Pauses**: gaps of `PAUSE_MIN_MS` or more inside a stretch, counted with their median length. `speech_share` is voiced time over stretch time; `file_speech_share` is voiced time over the whole file.
+- **Syllables** are counted on the transcribed words by `count_syllables`: vowel groups, with `ei ai au eu äu ie` as one nucleus. It over-merges hiatus (`Familie`); a numeral Whisper wrote in digits is counted as the cardinal it is read as.
+
+The thresholds are constants in `pace.py`.
 
 ## Modules
 
