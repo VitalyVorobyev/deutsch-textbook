@@ -184,6 +184,12 @@ GitHub Release notes.
   Jonas Pizza" told you to watch for an accusative preposition, although both gaps are dative. Its
   instruction now asks only for the two missing articles.
 
+- **Fill-in exercises now say which verb they want.** Twenty A1 and A2 gap exercises, among them
+  delayed checks and the A1 placement test, gave no hint which verb belonged in the gap, so
+  *Ich ___ am Samstag lange ___* marked *habe … geschlafen* wrong because it wanted
+  *gearbeitet*. Each now names the verb in brackets after the sentence, or shows a translation
+  where the gap asks for the verb exactly as it is named.
+
 ### Added
 
 - **The strong-verb patterns are explained.** The Präteritum article has a new table of the

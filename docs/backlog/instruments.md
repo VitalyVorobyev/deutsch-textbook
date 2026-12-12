@@ -124,3 +124,9 @@ Graders, validators, measurements and the progress audit. The format and the ID 
   `a1/probe-akkusativ-praepositionen` holds 2 probe attempts although it is unarmed, so its arming
   once resolved and no longer does. First step: rerun the count on the first snapshot 30 sessions
   out, and read that family's arming history.
+- **INS-11 · The validator runs no item check on a checkpoint or placement set.** The
+  level-owned branch in `scripts/validate.ts` (`isLevelOwnedRole`) ends in `continue` before the
+  item loop, so the cloze cue rule, the give-away check and the `key_tokens` checks never see
+  those items. Removing the skip was tried: its only failures were three uncued verb gaps in
+  `a1/placement-a1`, since fixed, so today it costs nothing. First step: remove the `continue`,
+  run `bun run validate`, and read whether any item check assumes a topic.
