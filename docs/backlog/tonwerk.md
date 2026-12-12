@@ -56,7 +56,7 @@ after this queue, cast from the character records
 ## Open defects
 
 - **P22-14 / P22-16 · Delivery timing.** Per-line lead and trail silence compound with
-  `pause_after_ms` (~1.4 s dead air at a normal turn), and pace and pause do not vary by level.
+  `pause_after_ms` (~1.4 s dead air at a normal turn).
   Both re-synthesise, so pay for them when the published dialogues are recast to the designed
   voices (TON-5). Measure words per second of voiced audio (the preset voice's median is 2.92 in the `voices-2026-10-31` run's `run.json`).
 - **P22-10 · Twelve of the 40 published recordings miss their planned window.** The Bibliothek
@@ -74,12 +74,15 @@ after this queue, cast from the character records
   a re-render writes through it into the store. Second: the store holds takes no kept render
   uses, and `scene reap` cannot remove them. First step: clone in `_publish_artifacts`, with a test
   that the copy survives a rewrite of the asset path.
-- **TON-10 · The A1 and A2 recordings are slower than the exam's.** Per-stretch median
-  articulation rate, official over course: A1 4.39 / 3.75, A2 4.65 / 4.04, B1 4.28 / 4.32,
-  B2 4.54 / 4.18 syllables per second (`atlas-listening measure-pace` over the official Hören
-  recordings and `content/listening/<level>/`; two official A2 files, timing good to about 10%).
-  Pauses are the same length. The character paces were matched to the preset corpus's rate
-  (`voices adopt-designed --target-wps`), never to an exam. Pace is a time-stretch after synthesis
-  (`dsp/audio.py`, `conform`), so the 64 A2 tracks rendered from scenes need only a re-render; the
-  21 assembled before scenes existed need re-synthesis. First step: the owner's ruling on the
-  target per level, then a level multiplier beside the character pace, not an edit of the paces.
+- **TON-10 · The published A1 and A2 recordings predate the level pace.** A render now multiplies
+  every dialogue line by its level's `level_pace` (`data/acoustic-difficulty.yaml`: A1 ×1.085,
+  A2 ×1.15, B1 and B2 ×1.0, from `atlas-listening measure-pace` over the official Hören recordings
+  and `content/listening/<level>/`), and a recording speeds up only when it is rendered again. The
+  78 rendered from scenes (`cue_source: render`; A1 14, A2 64) are a re-render: their takes are all
+  in the asset store, so `scene render`, `scene qa` and `scene publish-checked` re-pace them without
+  synthesis. 25 of them (A1 1, A2 24) are estimated to fall under their planned window by one to
+  nine seconds (the speech in each timing table, shortened by the factor), where they now fit:
+  the windows were sized to the slower takes, and whether the window or the script moves is the
+  owner's call (P22-10 says the script). The 31 published before scenes (`cue_source: whisper-aligned`; A1 10, A2 21) need
+  re-synthesis: convert, cast and render them in the recast to the roster (TON-5), where the level
+  pace applies by itself. First step: the A2 re-render.

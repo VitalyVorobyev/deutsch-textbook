@@ -12,14 +12,16 @@ from pathlib import Path
 import numpy as np
 import pytest
 import soundfile as sf
+import yaml
 
 from listening_studio.catalogs import CatalogVoiceProfile, CharacterDefinition, NarrationProfile
 from listening_studio.domain import Bilingual
+from listening_studio.dsp.profiles import DIFFICULTY_PATH, PROFILES_PATH
 from listening_studio.generative.fake import FakeSound, FakeSpeech
 from listening_studio.generative.gateway import SoundRequest, SpeechRequest
 from listening_studio.graph.assets import AssetStore
 from listening_studio.graph.nodes import QA_RATE, WORKING_RATE
-from listening_studio.graph.render import render_scene
+from listening_studio.graph.render import REPO_ROOT, render_scene
 from listening_studio.scene.reading_source import ReadingSource
 from listening_studio.scene.convert import scene_from_reading
 from listening_studio.scene.model import (
@@ -319,6 +321,22 @@ def hashes_of(result, node_type: str) -> set[str]:  # type: ignore[no-untyped-de
     return {row.node_hash for row in result.nodes if row.type == node_type}
 
 
+def repo_with_level_pace(root: Path, **factors: float) -> Path:
+    """A repository holding the two acoustic data files, with the level pace stated here.
+
+    Rooms, devices and presets are the shipped ones; every level the caller does not name is 1.0,
+    so a test's pace figures depend on nothing but the factors it passes.
+    """
+
+    document = yaml.safe_load((REPO_ROOT / DIFFICULTY_PATH).read_text())
+    document["level_pace"] = {"A1": 1.0, "A2": 1.0, "B1": 1.0, "B2": 1.0} | factors
+    repo = root / ("repo-" + "-".join(f"{key}{value}" for key, value in sorted(factors.items())))
+    (repo / "data").mkdir(parents=True, exist_ok=True)
+    (repo / DIFFICULTY_PATH).write_text(yaml.safe_dump(document, sort_keys=False))
+    (repo / PROFILES_PATH).write_text((REPO_ROOT / PROFILES_PATH).read_text())
+    return repo
+
+
 def test_a_device_placement_renders_its_chain_onto_that_stem_alone(tmp_path: Path) -> None:
     ref = tone_in_store(tmp_path)
     timeline = list(cafe_scene(ref).timeline)
@@ -455,9 +473,13 @@ def test_an_unknown_preset_is_refused_with_the_file_that_would_define_it(tmp_pat
 
 
 def test_a_scene_that_says_nothing_acoustic_never_reads_the_data_files(tmp_path: Path) -> None:
-    """`render_scene` derives its repository root, so a plain scene must not need one at all."""
+    """`render_scene` derives its repository root, so a plain scene must not need one at all.
 
-    scene = cafe_scene(tone_in_store(tmp_path))
+    Plain means no room, no device, no preset and no level: a brief's level reads the level pace
+    from the difficulty file (`test_a_levelled_scene_without_the_difficulty_file_is_refused`).
+    """
+
+    scene = cafe_scene(tone_in_store(tmp_path), brief=None)
     result = render(scene, tmp_path, repo=tmp_path / "not-a-repository")
     assert result.nodes_evaluated > 0
     assert [row for row in result.nodes if row.type == "ir"] == []
@@ -613,11 +635,149 @@ def test_a_variant_pace_that_leaves_the_models_window_is_clamped_and_logged(
     scene = cafe_scene(
         ref, script=script, variants=[DifficultyVariant(id="fast", overrides={"pace": 1.1})]
     )
+    repo = repo_with_level_pace(tmp_path, A2=1.0)
     with caplog.at_level("INFO", logger="listening_studio.graph.render"):
-        result = render(scene, tmp_path, variant="fast")
+        result = render(scene, tmp_path, variant="fast", repo=repo)
     paces = sorted(row.params["pace"] for row in result.nodes if row.type == "pace")
     assert paces == [1.1, 1.1, 1.3]
     assert "clamped" in caplog.text and "line-1" in caplog.text
+
+
+# -- level pace ---------------------------------------------------------------
+
+
+def paces_by_line(scene: Scene, result) -> dict[str, float]:  # type: ignore[no-untyped-def]
+    """Each utterance's resolved pace: the render paces the script in order, one node per line."""
+
+    paces = [row.params["pace"] for row in result.nodes if row.type == "pace"]
+    return dict(zip([row.id for row in scene.script], paces, strict=True))
+
+
+def test_the_level_pace_multiplies_every_line_once_with_the_variants(tmp_path: Path) -> None:
+    """Line × variant × level, each factor once, and the manifest says what was applied."""
+
+    ref = tone_in_store(tmp_path)
+    script = [row.model_dump(mode="json") for row in cafe_scene(ref).script]
+    script[0]["pace"] = 0.8
+    scene = graded_scene(ref, script=script)
+    assert scene.brief is not None and scene.brief.level == "A2"
+    repo = repo_with_level_pace(tmp_path, A2=1.15)
+
+    natural = paces_by_line(scene, render(scene, tmp_path, variant="natural", repo=repo))
+    assert natural == {"line-1": 0.92, "line-2": 1.15, "line-3": 1.15}
+    # `challenging` multiplies by its own 1.05 on top: 0.8 × 1.05 × 1.15 and 1.05 × 1.15.
+    challenging = render(scene, tmp_path, variant="challenging", repo=repo)
+    assert paces_by_line(scene, challenging) == {
+        "line-1": 0.966,
+        "line-2": 1.2075,
+        "line-3": 1.2075,
+    }
+
+    acoustics = json.loads(challenging.manifest_path.read_text())["acoustics"]
+    assert (acoustics["level"], acoustics["level_pace"]) == ("A2", 1.15)
+    assert acoustics["deltas"]["pace"] == 1.05
+
+
+def test_a_level_at_one_keeps_every_node_of_a_render_without_a_level(tmp_path: Path) -> None:
+    """B1 and B2 stay as they were: the same pace nodes, the same master, bit for bit.
+
+    The brief is outside every node's parameters, so a scene with no brief is the render as it was
+    before levels were paced, and a level at 1.0 must not move a single hash away from it.
+    """
+
+    ref = tone_in_store(tmp_path)
+    repo = repo_with_level_pace(tmp_path, A2=1.15)
+    b1 = cafe_scene(ref, brief=SceneBrief(level="B1", scenario="Im Café etwas bestellen"))
+    plain = render(cafe_scene(ref, brief=None), tmp_path, repo=repo)
+    levelled = render(b1, tmp_path, repo=repo)
+    assert levelled.directory != plain.directory
+
+    for node_type in ("synth", "pace", "track", "mix", "loudnorm", "encode"):
+        assert hashes_of(levelled, node_type) == hashes_of(plain, node_type), node_type
+    assert levelled.master_sha256 == plain.master_sha256
+    acoustics = json.loads(levelled.manifest_path.read_text())["acoustics"]
+    assert (acoustics["level"], acoustics["level_pace"]) == ("B1", 1.0)
+
+
+def test_the_level_pace_is_clamped_once_after_every_factor(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    """A line at the 0.7 floor gains the whole factor; only the product meets the 1.3 ceiling."""
+
+    ref = tone_in_store(tmp_path)
+    script = [row.model_dump(mode="json") for row in cafe_scene(ref).script]
+    script[0]["pace"] = 0.7
+    script[1]["pace"] = 1.28
+    scene = cafe_scene(ref, script=script)
+    with caplog.at_level("INFO", logger="listening_studio.graph.render"):
+        result = render(scene, tmp_path, repo=repo_with_level_pace(tmp_path, A2=1.15))
+    assert paces_by_line(scene, result) == {"line-1": 0.805, "line-2": 1.3, "line-3": 1.15}
+    assert "line-2" in caplog.text and "clamped" in caplog.text
+    assert "line-1" not in caplog.text
+
+
+def test_the_level_pace_shortens_the_takes_and_never_the_pauses(tmp_path: Path) -> None:
+    """Exam and course pauses measured the same length, so `pause_after_ms` stays as authored."""
+
+    ref = tone_in_store(tmp_path)
+    scene = cafe_scene(ref)
+    assert [row.pause_after_ms for row in scene.script] == [400, 600, 0]
+    as_authored = render(scene, tmp_path, repo=repo_with_level_pace(tmp_path, A2=1.0)).timing
+    paced = render(scene, tmp_path, repo=repo_with_level_pace(tmp_path, A2=1.15)).timing
+
+    def gaps(timing) -> list[int]:  # type: ignore[no-untyped-def]
+        return [later.start_ms - earlier.end_ms for earlier, later in zip(timing, timing[1:])]
+
+    assert gaps(as_authored) == gaps(paced) == [400, 600]
+    for slow, fast in zip(as_authored, paced, strict=True):
+        length, shorter = slow.end_ms - slow.start_ms, fast.end_ms - fast.start_ms
+        # `atempo` leaves 1/1.15 of the take, less the ~25 ms its filter latency trims off the end.
+        assert -35 <= shorter - length / 1.15 <= 2, (slow.utterance_id, length, shorter)
+
+
+def test_a_changed_level_pace_re_paces_the_takes_and_moves_the_master(tmp_path: Path) -> None:
+    """The cache key: the resolved pace is a pace-node parameter, so a new factor is a new node.
+
+    Synthesis is upstream and shared. The scene's bytes do not change, so the render lands in the
+    same tree and reports that its master moved, which is what sends a checked or published
+    scene back to `audio_generated` (`Store.stage_after_render`).
+    """
+
+    ref = tone_in_store(tmp_path)
+    scene = cafe_scene(ref)
+    first = render(scene, tmp_path, repo=repo_with_level_pace(tmp_path, A2=1.15))
+    second = render(scene, tmp_path, repo=repo_with_level_pace(tmp_path, A2=1.1))
+
+    assert second.directory == first.directory
+    assert hashes_of(first, "synth") == hashes_of(second, "synth")
+    assert second.evaluated_of_type("synth") == []
+    assert not hashes_of(first, "pace") & hashes_of(second, "pace")
+    assert len(second.evaluated_of_type("pace")) == 3
+    assert second.master_changed
+
+    again = render(scene, tmp_path, repo=repo_with_level_pace(tmp_path, A2=1.15))
+    assert again.nodes_evaluated == 0
+    assert again.master_sha256 == first.master_sha256
+
+
+def test_a_narration_takes_no_level_pace(tmp_path: Path) -> None:
+    """Its profile's `pace_by_level` is already in every line's pace; a second would count twice."""
+
+    scene = narration_scene()
+    assert scene.brief is not None and scene.brief.level == "A2"
+    result = render(scene, tmp_path, repo=repo_with_level_pace(tmp_path, A2=1.15))
+    assert set(paces_by_line(scene, result).values()) == {0.95}
+    acoustics = json.loads(result.manifest_path.read_text())["acoustics"]
+    assert (acoustics["level"], acoustics["level_pace"]) == (None, 1.0)
+
+
+def test_a_levelled_scene_without_the_difficulty_file_is_refused(tmp_path: Path) -> None:
+    """Never paced as if every level were 1.0 because the file that says otherwise is absent."""
+
+    scene = cafe_scene(tone_in_store(tmp_path))
+    with pytest.raises(ValueError, match="level A2's pace") as error:
+        render(scene, tmp_path, repo=tmp_path / "not-a-repository")
+    assert str(DIFFICULTY_PATH) in str(error.value)
 
 
 def test_the_manifest_records_the_resolved_state_and_not_just_the_preset_id(

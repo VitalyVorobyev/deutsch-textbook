@@ -16,7 +16,8 @@ one synthesis and one pace, not twelve. `RenderResult` reports `nodes_evaluated`
 
 **The acoustic state is resolved once, before anything is evaluated, and written into the
 manifest.** A room, a device and a difficulty preset are ids in the scene and rows in
-`data/acoustic-profiles.yaml` and `data/acoustic-difficulty.yaml`; resolving them produces one
+`data/acoustic-profiles.yaml` and `data/acoustic-difficulty.yaml`, and the scene's level picks
+its pace factor from the second file; resolving them produces one
 `ResolvedAcoustics` that every node then reads its parameters from. Two things follow. An unknown
 id is refused with the path of the file that would have to define it, because a render that
 silently ignored it would publish a scene that is not the scene that was authored. And every
@@ -40,6 +41,7 @@ from typing import Any, Callable, Mapping, Protocol, Sequence
 from ..dsp.audio import wav_duration
 from ..dsp.chains import clamp, distance_send_db, duck_chain, duck_spans, stem_chain
 from ..dsp.profiles import (
+    DIFFICULTY_PATH,
     AcousticProfiles,
     DeviceProfile,
     DifficultyDeltas,
@@ -65,6 +67,7 @@ from ..scene.model import (
     AssetRef,
     DeviceOverrides,
     DifficultyVariant,
+    Level,
     Placement,
     RoomOverrides,
     Scene,
@@ -347,6 +350,21 @@ class ResolvedAcoustics:
     #: all — a room whose wet a preset pulled to nothing costs no convolution.
     wet: float
     profiles: AcousticProfiles | None
+    #: The level whose pace factor this render applied, or None when none applies: a scene with no
+    #: brief, or a narration (`_pace_level`).
+    level: str | None = None
+    #: `data/acoustic-difficulty.yaml`'s `level_pace` for that level; 1.0 when none applies.
+    level_pace: float = 1.0
+
+    @property
+    def pace(self) -> float:
+        """What every utterance's own pace is multiplied by: the variant's delta times the level's.
+
+        For a factor of exactly 1.0 the product is the delta itself, bit for bit, so a level at
+        1.0 produces the same pace nodes, under the same hashes, as a render with no level factor.
+        """
+
+        return self.deltas.pace * self.level_pace
 
     def device(
         self, device_id: str | None, overrides: DeviceOverrides | None = None
@@ -383,6 +401,8 @@ class ResolvedAcoustics:
             "room_version": self.room.version if self.room else None,
             "wet": self.wet,
             "profiles_version": self.profiles.version if self.profiles else None,
+            "level": self.level,
+            "level_pace": self.level_pace,
             **(
                 {"room_overrides": self.room_overrides.model_dump(mode="json", exclude_none=True)}
                 if self.room_overrides is not None
@@ -451,12 +471,47 @@ def _needs_profiles(scene: Scene) -> bool:
     )
 
 
+def _pace_level(scene: Scene) -> Level | None:
+    """The level whose `level_pace` this scene's speech takes, or None when it takes none.
+
+    The level is the brief's: a scene with no brief has none, and cannot be published either. A
+    narration takes none because its profile's `pace_by_level` was already resolved into every
+    line's pace when it was imported (`scene.convert.scene_from_reading`); a second level factor
+    would count the level twice.
+    """
+
+    if scene.kind == "narration" or scene.brief is None:
+        return None
+    return scene.brief.level
+
+
 def _resolve_acoustics(scene: Scene, variant: str, repo: Path) -> ResolvedAcoustics:
-    """Scene ids plus a difficulty variant, against the two data files."""
+    """Scene ids plus a difficulty variant and the scene's level, against the two data files.
+
+    The difficulty file is read when the variant names a preset or the scene has a level to pace,
+    so a levelled scene rendered where that file is missing is refused with its path, never paced
+    as if every level were 1.0.
+    """
 
     chosen = _variant_of(scene, variant)
+    level = _pace_level(scene)
+    presets = None
+    if chosen.preset is not None or level is not None:
+        if not (repo / DIFFICULTY_PATH).is_file():
+            needs = f"variant {variant}'s preset" if chosen.preset else f"level {level}'s pace"
+            raise ValueError(
+                f"scene {scene.slug} needs {needs}, which {DIFFICULTY_PATH} defines, and there "
+                f"is no {repo / DIFFICULTY_PATH}"
+            )
+        presets = load_difficulty_presets(repo)
+    level_pace = (
+        presets.level_pace.for_level(level)
+        if presets is not None and level is not None
+        else 1.0
+    )
     if chosen.preset is not None:
-        preset = load_difficulty_presets(repo).preset(chosen.preset)
+        assert presets is not None
+        preset = presets.preset(chosen.preset)
         base, preset_version = preset.deltas(), preset.version
     else:
         # No preset is the identity, not an error: `natural` is defined that way and every
@@ -482,11 +537,17 @@ def _resolve_acoustics(scene: Scene, variant: str, repo: Path) -> ResolvedAcoust
         room_overrides=scene.acoustics.room_overrides if room is not None else None,
         wet=round(wet, 6),
         profiles=profiles,
+        level=level,
+        level_pace=level_pace,
     )
 
 
 def _variant_pace(utterance: Utterance, multiplier: float) -> float:
-    """The utterance's authored pace, multiplied by the variant's, held inside the model's bounds.
+    """The utterance's authored pace times `multiplier`, held inside the model's bounds.
+
+    `multiplier` is `ResolvedAcoustics.pace`: the variant's delta times the level's pace. The
+    product is clamped **once**, after every factor, so no intermediate clamp can absorb a factor:
+    a line authored at the 0.7 floor still gains its level's whole multiplier.
 
     Clamped rather than refused, and logged when it clamps. A preset is a scene-wide statement and
     a pace is a per-turn one; a scene with one turn already at 1.25 must not become unrenderable
@@ -500,7 +561,7 @@ def _variant_pace(utterance: Utterance, multiplier: float) -> float:
     paced = round(clamp(raw, PACE_MIN, PACE_MAX), 6)
     if abs(paced - raw) > 1e-9:
         log.info(
-            "utterance %s: variant pace %.3f clamped to %.3f (the model's bounds are %.2f–%.2f)",
+            "utterance %s: pace %.3f clamped to %.3f (the model's bounds are %.2f–%.2f)",
             utterance.id,
             raw,
             paced,
@@ -715,7 +776,9 @@ def _sources(
         # changes what happens *to* a take, never what the model is asked for, so two variants of
         # one scene share their takes however far apart they sound.
         take = run(synth, partial(_synth, engine, request))
-        pace = _variant_pace(utterance, acoustics.deltas.pace)
+        # Only the take is re-timed: `pause_after_ms` is added after it in `_resolve_timing`, so a
+        # level's pace shortens speech and leaves the authored gaps as they are.
+        pace = _variant_pace(utterance, acoustics.pace)
         node = pace_node(pace, take)
         paced[utterance.id] = run(node, partial(_paced, assets, take, utterance, node, pace))
 
@@ -1124,7 +1187,7 @@ def _sound(engine: SoundGenerator, request: SoundRequest, target: Path) -> dict[
 def _paced(
     assets: AssetStore, take: str, utterance: Utterance, node: Node, pace: float, target: Path
 ) -> dict[str, Any]:
-    """The **resolved** pace, not `utterance.pace`: a variant multiplies it before it gets here."""
+    """The **resolved** pace, not `utterance.pace`: the variant and the level multiply it first."""
 
     evaluate_pace(assets.require(take), target, pace)
     return derived_provenance(node, {"utterance_id": utterance.id})

@@ -164,6 +164,9 @@ GitHub Release notes.
 - Tooling: the audio studio can measure the speaking pace of a recording (`measure-pace`), so a course
   scene can be compared with an official exam recording.
 
+- Tooling: the audio studio renders A1 dialogues faster by a factor of 1.085 and A2 dialogues by
+  1.15, closer to the exam's speaking pace; recordings change when they are next rendered.
+
 ### Fixed
 
 - **Three delayed checks accept more correct answers.** *Wir haben nur wenig Geld für die

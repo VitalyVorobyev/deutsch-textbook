@@ -368,7 +368,10 @@ def stored_scene(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 def render(*flags: str) -> Any:
     # The pinned terminal from conftest: CI's colored 80-column rich rendering wraps and colors
     # BadParameter text, splitting the substrings these tests assert on.
-    return RUNNER.invoke(scene_cli.app, ["render", "fixture-sound-engine", "--json", *flags])
+    # `--repo`: the fixture is an A2 dialogue, whose render reads the level pace from the checkout.
+    return RUNNER.invoke(
+        scene_cli.app, ["render", "fixture-sound-engine", "--json", "--repo", str(REPO), *flags]
+    )
 
 
 def test_the_fake_sound_engine_renders_a_sound_spec_under_the_test_gate(
