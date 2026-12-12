@@ -13,6 +13,16 @@ GitHub Release notes.
 
 ### Added
 
+- **Your exam attempts on the Prüfung pages are kept, with their mistakes.** Every module you
+  finish, in the official Goethe sets and in the course's own Übungssätze, is saved with your
+  progress and listed with its date and score. On an Übungssatz module, open a past attempt to see
+  each question you got wrong: your answer, the right one, the explanation, and the text or
+  recording it was about. An official set's past attempt opens on its answer sheet beside the key,
+  on the device that has the materials; elsewhere you see its score. Attempts this device kept
+  before move into your profile the first time you open the A1, A2 or B1 exam page. **Update
+  every device:** an older app cannot read progress saved by this version, so it stops syncing (it
+  never overwrites it) until it is updated.
+
 - **B2.7 Wissenschaft & Bildung, the seventh B2 unit.** It teaches two short ways of saying what
   can or must be done without saying who does it (*Der Kurs lässt sich mit der Arbeit verbinden*,
   *Die Anmeldung ist bis Januar einzureichen*), adjectives in *-bar*, *-reich* and *-voll*, the

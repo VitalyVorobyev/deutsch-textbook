@@ -42,7 +42,7 @@ Every `ADR NNNN` mention anywhere in the repository must name an existing record
 | --- | --- |
 | [`0001`](0001-repository-is-the-content-database.md) | The repository is the content database |
 | [`0002`](0002-topic-manifests-and-learning-activities.md) | A topic is one manifest, and its exercises are organised as learning activities (its lesson shape superseded by 0016, its page grouping in part by 0019) |
-| [`0003`](0003-the-evidence-model.md) | What counts as learning evidence, and what never does |
+| [`0003`](0003-the-evidence-model.md) | What counts as learning evidence, and what never does (its never-synced exam simulator store superseded by 0028) |
 | [`0004`](0004-completeness-is-evidence-contracts.md) | Course completeness is a set of evidence contracts against named anchors |
 | [`0005`](0005-explanation-languages.md) | Explanations are authored per language, and B1 reads German first |
 | [`0006`](0006-local-first-durable-learner-state.md) | Learner state is local-first, and the store never fails silently |
@@ -67,6 +67,7 @@ Every `ADR NNNN` mention anywhere in the repository must name an existing record
 | [`0025`](0025-b2-structures-are-held-against-three-syllabi.md) | B2's structures are held against three syllabi; a lower row claims what a B2 book repeats |
 | [`0026`](0026-a-cast-voice-is-shown-under-its-characters-name.md) | A cast voice is shown under its character's name; its id follows at the recast |
 | [`0027`](0027-a-learners-report-travels-with-the-snapshot.md) | A learner's report of a mistake is learner state, and it reaches the shared queue with the snapshot |
+| [`0028`](0028-an-exam-run-is-learner-state-and-travels-with-the-snapshot.md) | A finished exam run is learner state, and it travels with the snapshot |
 
 The first eleven were accepted on 2026-10-18. They restate, as one foundational set, the decisions
 of an earlier series of 22 records. That series is in git history (`git show bae038e:docs/adrs/`),

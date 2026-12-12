@@ -6,6 +6,7 @@ import { migrateCardIds } from './a1-card-id-migration';
 import { migrateAttemptSetIds } from './set-id-migration';
 import { mergeCards } from './snapshot-merge';
 import { REPORT_KINDS, REPORT_TEXT_MAX, type LearnerReport } from './reports';
+import { examRunSchema, type ExamRun } from './exam-runs';
 
 const criterionSchema = z.enum(['met', 'needs-work']);
 
@@ -173,6 +174,14 @@ const snapshotSchemas = {
     lid: lidStateSchema.default(emptyLid),
     reports: z.array(reportSchema).default([]),
   }),
+  // Finished runs on the Prüfung pages (ADR 0028). An invalid run rejects the snapshot, as an
+  // invalid report does: the app never writes one.
+  10: snapshotBody.extend({
+    version: z.literal(10),
+    lid: lidStateSchema.default(emptyLid),
+    reports: z.array(reportSchema).default([]),
+    examRuns: z.array(examRunSchema).default([]),
+  }),
 } as const;
 
 /**
@@ -187,40 +196,54 @@ export const SUPPORTED_SNAPSHOT_VERSIONS = Object.keys(snapshotSchemas)
 type NormalizedSnapshot = z.infer<(typeof snapshotSchemas)[keyof typeof snapshotSchemas]>;
 
 /**
- * The one normalization every version passes through. `lid` and `reports` are explicit rather than
- * spread through: older versions predate them, and zod strips unknown keys from their bodies, so
- * the only LiD state or report a migrated snapshot can carry is one its own schema parsed.
+ * The one normalization every version passes through. `lid`, `reports` and `examRuns` are explicit
+ * rather than spread through: older versions predate them, and zod strips unknown keys from their
+ * bodies, so the only LiD state, report or exam run a migrated snapshot can carry is one its own
+ * schema parsed.
  */
-function asV9(
+function asV10(
   snapshot: NormalizedSnapshot,
   lid: LidState,
   reports: LearnerReport[],
+  examRuns: ExamRun[],
 ): ProgressSnapshot {
   // The same map the live store applies on open — one implementation, two entry points.
   const cards = migrateCardIds(snapshot.cards, mergeCards);
   const attempts = migrateAttemptSetIds(snapshot.attempts);
-  return { ...snapshot, attempts, cards, lid, reports, version: 9 } as ProgressSnapshot;
+  return {
+    ...snapshot,
+    attempts,
+    cards,
+    lid,
+    reports,
+    examRuns,
+    version: 10,
+  } as ProgressSnapshot;
 }
 
 /** Explicit compatibility steps. Keep these visible even while a step only adds defaults. */
 export const migrateSnapshotV1 = (snapshot: z.infer<(typeof snapshotSchemas)[1]>) =>
-  asV9(snapshot, emptyLid(), []);
+  asV10(snapshot, emptyLid(), [], []);
 export const migrateSnapshotV2 = (snapshot: z.infer<(typeof snapshotSchemas)[2]>) =>
-  asV9(snapshot, emptyLid(), []);
+  asV10(snapshot, emptyLid(), [], []);
 export const migrateSnapshotV3 = (snapshot: z.infer<(typeof snapshotSchemas)[3]>) =>
-  asV9(snapshot, emptyLid(), []);
+  asV10(snapshot, emptyLid(), [], []);
 export const migrateSnapshotV4 = (snapshot: z.infer<(typeof snapshotSchemas)[4]>) =>
-  asV9(snapshot, emptyLid(), []);
+  asV10(snapshot, emptyLid(), [], []);
 export const migrateSnapshotV5 = (snapshot: z.infer<(typeof snapshotSchemas)[5]>) =>
-  asV9(snapshot, emptyLid(), []);
+  asV10(snapshot, emptyLid(), [], []);
 export const migrateSnapshotV6 = (snapshot: z.infer<(typeof snapshotSchemas)[6]>) =>
-  asV9(snapshot, emptyLid(), []);
+  asV10(snapshot, emptyLid(), [], []);
 export const migrateSnapshotV7 = (snapshot: z.infer<(typeof snapshotSchemas)[7]>) =>
-  asV9(snapshot, emptyLid(), []);
+  asV10(snapshot, emptyLid(), [], []);
 export const migrateSnapshotV8 = (snapshot: z.infer<(typeof snapshotSchemas)[8]>) =>
-  asV9(snapshot, snapshot.lid, []);
+  asV10(snapshot, snapshot.lid, [], []);
 export const migrateSnapshotV9 = (snapshot: z.infer<(typeof snapshotSchemas)[9]>) =>
-  asV9(snapshot, snapshot.lid, snapshot.reports);
+  asV10(snapshot, snapshot.lid, snapshot.reports, []);
+// `answers` and `texts` arrive keyed by strings, as JSON keeps every key; `ExamRunRecord` reads
+// them by item and Teil number, which JavaScript looks up as those same strings.
+export const migrateSnapshotV10 = (snapshot: z.infer<(typeof snapshotSchemas)[10]>) =>
+  asV10(snapshot, snapshot.lid, snapshot.reports, snapshot.examRuns as ExamRun[]);
 
 /** Parse and normalize every supported snapshot version at the import boundary. */
 export function parseProgressSnapshot(input: unknown): ProgressSnapshot {
@@ -246,6 +269,8 @@ export function parseProgressSnapshot(input: unknown): ProgressSnapshot {
       return migrateSnapshotV8(snapshotSchemas[8].parse(input));
     case 9:
       return migrateSnapshotV9(snapshotSchemas[9].parse(input));
+    case 10:
+      return migrateSnapshotV10(snapshotSchemas[10].parse(input));
     default:
       throw new Error(
         `Unsupported progress snapshot version: ${String((input as { version?: unknown }).version)}`,

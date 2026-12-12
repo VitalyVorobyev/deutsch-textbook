@@ -8,25 +8,38 @@
  * not on this device and names the command that would put them there. No spinner theatre, no
  * player with nothing behind it.
  *
- * The only write in the whole feature is `recordExamRun`, into its own localStorage key. Exam
- * results are calibration, never mastery: nothing here touches the profile store, the SRS,
- * mastery, tiers or probes, and nothing here syncs.
+ * The only writes are finished runs and their self-assessment (`useExamRuns`), kept in the
+ * profile store and synced with the snapshot (ADR 0028) as what the learner produced and the
+ * scores — never a task or a key. Exam results are calibration, never mastery: nothing here
+ * touches attempts, the SRS, mastery, tiers or probes.
+ *
+ * A past run opens on the same result screen a fresh one does, with every item beside the key,
+ * as long as the materials are on the device. Without them the level page still lists the runs
+ * synced from elsewhere, with their scores, and says why their items cannot be shown.
  */
 import { useCallback, useEffect, useState } from 'react';
 import {
   EXAM_MANIFEST_URL,
-  loadExamHistory,
   moduleFreeMax,
   parseExamManifest,
-  priorRuns,
-  recordExamRun,
-  updateExamRun,
   type ExamManifest,
   type ExamModuleId,
   type ExamRunRecord,
   type ExamSetSpec,
 } from '../../lib/exam-sim';
+import {
+  goetheRun,
+  goetheRunsOf,
+  goetheRunsOfLevel,
+  importLegacyExamHistory,
+  withSelfScore,
+  type ExamRun,
+  type GoetheExamRun,
+} from '../../lib/exam-runs';
+import { getActiveProfileId } from '../../lib/profile';
+import { logExamRuns } from '../../lib/store';
 import { withBase } from '../../lib/url';
+import ProgressLoadError from '../ProgressLoadError';
 import ExamFullRun from './ExamFullRun';
 import ExamPractice from './ExamPractice';
 import ExamResult from './ExamResult';
@@ -39,11 +52,13 @@ import {
   writtenModules,
   CARD,
   LevelBadge,
+  MODE_SHORT,
   MODULE_LABEL,
   PRIMARY_BUTTON,
   QUIET_BUTTON,
   type ExamMode,
 } from './shared';
+import { useExamRuns } from './useExamRuns';
 
 type Load =
   | { status: 'loading' }
@@ -60,17 +75,61 @@ type Screen =
       kind: 'result';
       setId: string;
       module: ExamModuleId;
-      run: ExamRunRecord;
+      /** The run on screen, by id: the kept list is its one copy, so a self-assessment shows. */
+      runId: string;
       timedOut: boolean;
-      earlier: ExamRunRecord[];
     };
 
-function AbsenceCard() {
+/**
+ * Runs kept on a device without the materials: their scores and dates. Their items cannot be
+ * shown here — the key exists only beside the materials — and the list says so rather than
+ * offering a review it cannot give.
+ */
+function AbsentRuns({ runs }: { runs: GoetheExamRun[] }) {
+  return (
+    <div className="mt-4 border-t border-stone-200 pt-3 dark:border-stone-700">
+      <p className="text-xs text-stone-500 dark:text-stone-400">
+        Die einzelnen Aufgaben lassen sich nur dort ansehen, wo die Materialien liegen.
+      </p>
+      <table className="mt-2 w-full text-sm">
+        <tbody>
+          {[...runs].reverse().map((run) => (
+            <tr key={run.id} className="text-stone-600 dark:text-stone-300">
+              <td className="py-1 pr-3">{formatDay(run.finishedAt)}</td>
+              <td className="py-1 pr-3">
+                {run.setTitle ?? run.setId} · {MODULE_LABEL[run.module]}
+              </td>
+              <td className="py-1 pr-3">{MODE_SHORT[run.mode]}</td>
+              <td className="py-1 tabular-nums">{formatRunScore(run)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** The absence state; a level's kept runs open from a toggle in its title row, so a card with
+ * history is no taller than one without until the learner asks for the list. */
+function AbsenceCard({ runs }: { runs: GoetheExamRun[] }) {
+  const [open, setOpen] = useState(false);
   return (
     <div lang="de" className={`${CARD} p-6`}>
-      <p className="font-medium">
-        Die offiziellen Materialien sind auf diesem Gerät nicht vorhanden.
-      </p>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <p className="font-medium">
+          Die offiziellen Materialien sind auf diesem Gerät nicht vorhanden.
+        </p>
+        {runs.length > 0 && (
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((was) => !was)}
+            className="min-h-11 text-sm font-medium text-stone-600 hover:text-amber-700 dark:text-stone-300 dark:hover:text-amber-400 sm:min-h-0"
+          >
+            Frühere Durchgänge ({runs.length}) {open ? '▴' : '▾'}
+          </button>
+        )}
+      </div>
       <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
         Sie bleiben absichtlich lokal: Dateien ablegen,{' '}
         <code className="rounded bg-stone-100 px-1 py-0.5 text-xs dark:bg-stone-900">
@@ -82,11 +141,29 @@ function AbsenceCard() {
         </code>
         .
       </p>
+      {open && runs.length > 0 && <AbsentRuns runs={runs} />}
     </div>
   );
 }
 
-function SetCard({ set, onChoose }: { set: ExamSetSpec; onChoose: () => void }) {
+/** The newest run of each module, by module — what the set card names beside the module. */
+function lastRuns(runs: readonly ExamRun[], setId: string): Map<ExamModuleId, GoetheExamRun> {
+  const last = new Map<ExamModuleId, GoetheExamRun>();
+  for (const run of runs)
+    if (run.kind === 'goethe' && run.setId === setId) last.set(run.module, run);
+  return last;
+}
+
+function SetCard({
+  set,
+  runs,
+  onChoose,
+}: {
+  set: ExamSetSpec;
+  runs: readonly ExamRun[];
+  onChoose: () => void;
+}) {
+  const last = lastRuns(runs, set.id);
   return (
     <button
       type="button"
@@ -98,14 +175,23 @@ function SetCard({ set, onChoose }: { set: ExamSetSpec; onChoose: () => void }) 
         <span className="font-semibold">{set.title}</span>
       </span>
       <span className="mt-2 flex flex-wrap gap-2">
-        {runnableModules(set).map((module) => (
-          <span
-            key={module.module}
-            className="rounded-full border border-stone-200 px-2.5 py-0.5 text-xs text-stone-500 dark:border-stone-600 dark:text-stone-400"
-          >
-            {MODULE_LABEL[module.module]} · {module.timeLimitMin} Min.
-          </span>
-        ))}
+        {runnableModules(set).map((module) => {
+          const run = last.get(module.module);
+          return (
+            <span
+              key={module.module}
+              className="rounded-full border border-stone-200 px-2.5 py-0.5 text-xs text-stone-500 dark:border-stone-600 dark:text-stone-400"
+            >
+              {MODULE_LABEL[module.module]} · {module.timeLimitMin} Min.
+              {run && (
+                <span className="tabular-nums text-stone-700 dark:text-stone-200">
+                  {' '}
+                  · zuletzt {formatRunScore(run)}
+                </span>
+              )}
+            </span>
+          );
+        })}
       </span>
     </button>
   );
@@ -113,9 +199,8 @@ function SetCard({ set, onChoose }: { set: ExamSetSpec; onChoose: () => void }) 
 
 export default function GoetheExamSimulator({ level }: { level?: string } = {}) {
   const [load, setLoad] = useState<Load>({ status: 'loading' });
-  // Lazy initializer, not an effect: the island is `client:only`, so localStorage is there on
-  // the first render and the repeat warning is correct before the learner can click anything.
-  const [history, setHistory] = useState<ExamRunRecord[]>(loadExamHistory);
+  const { runs: kept, failed, retry, keep, show } = useExamRuns('pruefung');
+  const history = kept ?? [];
   const [screen, setScreen] = useState<Screen>({ kind: 'picker' });
   // Bumped on every start, so "Noch einmal üben" on the same set+module remounts the runner
   // instead of reusing a component whose sheet is already filled in.
@@ -130,6 +215,20 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
       .then((response) => (response.ok ? response.json() : null))
       .then((value: unknown) => {
         const manifest = parseExamManifest(value);
+        // The history this device kept before runs were synced moves into the active profile
+        // once, named with its set's level and title wherever the manifest still has the set.
+        const facts = new Map(manifest?.sets.map((set) => [set.id, set]) ?? []);
+        void importLegacyExamHistory(
+          typeof localStorage === 'undefined' ? null : localStorage,
+          getActiveProfileId(),
+          (setId) => {
+            const set = facts.get(setId);
+            return set ? { level: set.level, title: set.title } : undefined;
+          },
+          logExamRuns,
+        ).then((imported) => {
+          if (live && imported.length > 0) show(imported);
+        });
         // A manifest whose sets all lack runnable modules is the absence state too: there is
         // nothing to sit, and a picker with no working card would be worse than saying so.
         // Only this page's level: a level page with no sets of its own says so, whatever else
@@ -149,7 +248,7 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
     return () => {
       live = false;
     };
-  }, [level]);
+  }, [level, show]);
 
   // A sitting owns the page: anything the page shows beside the simulator (the A1 practice
   // sets) hides while a module or the full run is on screen — `[data-exam-aside]` in the page.
@@ -163,35 +262,26 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
     };
   }, [sitting]);
 
-  const finish = useCallback((run: ExamRunRecord, timedOut: boolean) => {
-    // Read the earlier runs before writing this one, so the result screen's history table
-    // lists what came before rather than the run the learner is looking at.
-    const earlier = priorRuns(loadExamHistory(), run.setId, run.module);
-    setHistory(recordExamRun(run));
-    setScreen({ kind: 'result', setId: run.setId, module: run.module, run, timedOut, earlier });
-  }, []);
-
-  // The full run records each module the moment it finishes (aborting keeps what was sat)
-  // and stays on its own screen — no per-module result detour.
-  const recordOnly = useCallback((run: ExamRunRecord) => {
-    setHistory(recordExamRun(run));
-  }, []);
+  /** Keep a finished module run, named with its set's level and title, and return the kept run. */
+  const record = useCallback(
+    (set: ExamSetSpec, record: ExamRunRecord): GoetheExamRun => {
+      const run = goetheRun(record, { level: set.level, title: set.title });
+      keep(run);
+      return run;
+    },
+    [keep],
+  );
 
   const applySelfScore = useCallback(
-    (run: ExamRunRecord, selfScore: number, selfScoreMax: number): ExamRunRecord => {
-      const patched = { ...run, selfScore, selfScoreMax };
-      setHistory(updateExamRun(run, { selfScore, selfScoreMax }));
-      setScreen((current) =>
-        current.kind === 'result' &&
-        current.run.module === run.module &&
-        current.run.startedAt === run.startedAt
-          ? { ...current, run: patched }
-          : current,
-      );
+    (run: GoetheExamRun, selfScore: number, selfScoreMax: number): GoetheExamRun => {
+      const patched = withSelfScore(run, selfScore, selfScoreMax);
+      keep(patched);
       return patched;
     },
-    [],
+    [keep],
   );
+
+  const loadError = failed && <ProgressLoadError compact onRetry={retry} />;
 
   if (load.status === 'loading') {
     return (
@@ -200,16 +290,31 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
       </p>
     );
   }
-  if (load.status === 'absent') return <AbsenceCard />;
+  if (load.status === 'absent') {
+    return (
+      <>
+        {loadError}
+        <AbsenceCard runs={goetheRunsOfLevel(history, level)} />
+      </>
+    );
+  }
 
   const sets = load.manifest.sets;
+  const picker = (
+    <>
+      {loadError}
+      <SetPicker
+        sets={sets}
+        runs={history}
+        onChoose={(id) => setScreen({ kind: 'setup', setId: id })}
+      />
+    </>
+  );
   const activeSet =
     screen.kind === 'picker' ? undefined : sets.find((set) => set.id === screen.setId);
   // A screen naming a set or module the manifest no longer has (a re-ingest between visits)
   // falls back to the picker rather than rendering half a session.
-  if (screen.kind !== 'picker' && !activeSet) {
-    return <SetPicker sets={sets} onChoose={(id) => setScreen({ kind: 'setup', setId: id })} />;
-  }
+  if (screen.kind !== 'picker' && !activeSet) return picker;
 
   if (screen.kind === 'run' && activeSet) {
     const module = activeSet.modules.find((entry) => entry.module === screen.module);
@@ -220,7 +325,16 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
           set={activeSet}
           module={module}
           mode={screen.mode}
-          onFinish={finish}
+          onFinish={(finished, timedOut) => {
+            const run = record(activeSet, finished);
+            setScreen({
+              kind: 'result',
+              setId: run.setId,
+              module: run.module,
+              runId: run.id,
+              timedOut,
+            });
+          }}
         />
       );
     }
@@ -246,7 +360,7 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
         <ExamFullRun
           set={activeSet}
           modules={modules}
-          onRecord={recordOnly}
+          onRecord={(finished) => record(activeSet, finished)}
           onSelfScore={applySelfScore}
           onExit={() => setScreen({ kind: 'picker' })}
         />
@@ -256,15 +370,18 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
 
   if (screen.kind === 'result' && activeSet) {
     const module = activeSet.modules.find((entry) => entry.module === screen.module);
-    if (module) {
-      const run = screen.run;
+    const all = goetheRunsOf(history, activeSet.id, screen.module);
+    const at = all.findIndex((entry) => entry.id === screen.runId);
+    const run = all[at];
+    if (module && run) {
       return (
         <ExamResult
           set={activeSet}
           module={module}
           run={run}
           timedOut={screen.timedOut}
-          earlier={screen.earlier}
+          earlier={all.slice(0, at)}
+          onOpen={(earlier) => setScreen({ ...screen, runId: earlier.id, timedOut: false })}
           onSelfScore={
             moduleFreeMax(module) > 0 ? (score, max) => applySelfScore(run, score, max) : undefined
           }
@@ -281,7 +398,7 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
     // One module means there is nothing to choose; the chip still shows which one it is.
     const selected = screen.module ?? (modules.length === 1 ? modules[0]?.module : undefined);
     const active = modules.find((module) => module.module === selected);
-    const priors = active ? priorRuns(history, activeSet.id, active.module) : [];
+    const priors = active ? goetheRunsOf(history, activeSet.id, active.module) : [];
     const last = priors[priors.length - 1];
 
     return (
@@ -389,6 +506,25 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
                 Im Prüfungsmodus läuft die Uhr und die Aufnahme läuft einmal durch. Beim Üben wird
                 jede Antwort sofort aufgelöst.
               </p>
+              {priors.length > 0 && (
+                <>
+                  <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-stone-500 dark:text-stone-400">
+                    Verlauf
+                  </h3>
+                  <RunList
+                    runs={priors}
+                    onOpen={(run) =>
+                      setScreen({
+                        kind: 'result',
+                        setId: activeSet.id,
+                        module: run.module,
+                        runId: run.id,
+                        timedOut: false,
+                      })
+                    }
+                  />
+                </>
+              )}
             </>
           )}
 
@@ -426,17 +562,56 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
     );
   }
 
-  return <SetPicker sets={sets} onChoose={(id) => setScreen({ kind: 'setup', setId: id })} />;
+  return picker;
 }
 
-function SetPicker({ sets, onChoose }: { sets: ExamSetSpec[]; onChoose: (setId: string) => void }) {
+/** A module's runs, newest first, each opening its result screen again. */
+function RunList({
+  runs,
+  onOpen,
+}: {
+  runs: GoetheExamRun[];
+  onOpen: (run: GoetheExamRun) => void;
+}) {
+  return (
+    <ul className="mt-2 divide-y divide-stone-100 text-sm dark:divide-stone-700/60">
+      {[...runs].reverse().map((run) => (
+        <li key={run.id}>
+          <button
+            type="button"
+            onClick={() => onOpen(run)}
+            className="flex min-h-11 w-full items-center justify-between gap-3 text-left hover:text-amber-700 dark:hover:text-amber-400"
+          >
+            <span>
+              {formatDay(run.finishedAt)}
+              <span className="text-stone-500 dark:text-stone-400"> · {MODE_SHORT[run.mode]}</span>
+            </span>
+            <span className="tabular-nums">
+              {formatRunScore(run)} <span aria-hidden="true">→</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function SetPicker({
+  sets,
+  runs,
+  onChoose,
+}: {
+  sets: ExamSetSpec[];
+  runs: readonly ExamRun[];
+  onChoose: (setId: string) => void;
+}) {
   return (
     <section lang="de" className="space-y-3">
       <h2 className="text-sm font-bold uppercase tracking-wide text-stone-500 dark:text-stone-400">
         Prüfungssatz wählen
       </h2>
       {sets.map((set) => (
-        <SetCard key={set.id} set={set} onChoose={() => onChoose(set.id)} />
+        <SetCard key={set.id} set={set} runs={runs} onChoose={() => onChoose(set.id)} />
       ))}
     </section>
   );

@@ -46,8 +46,7 @@ describe('snapshot v9 reports', () => {
     ];
     const snapshot = { ...v8, version: 9, reports };
     const parsed = parseProgressSnapshot(JSON.parse(JSON.stringify(snapshot)));
-    expect(parsed).toEqual(snapshot);
-    expect(parsed.version).toBe(9);
+    expect(parsed).toEqual({ ...snapshot, version: 10, examRuns: [] });
   });
 
   test('a v9 file without reports reads as none', () => {

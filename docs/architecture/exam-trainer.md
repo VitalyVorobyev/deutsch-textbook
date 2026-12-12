@@ -22,12 +22,36 @@ repeatable practice sets (original Goethe-*style* items authored for this course
 which share its page.
 
 What is committed: the manifest contract and scoring arithmetic (`src/lib/exam-sim.ts`), the
-local result history it defines, the ingestion script below, and the trainer page itself —
+ingestion script below, and the trainer page itself —
 `/pruefung/<level>` for A1, A2 and B1 (`GOETHE_EXAMS`, `src/lib/pruefung.ts`), each with the
 simulator island filtered to its own level. The island fetches the manifest at runtime and renders
 the absence state when no build-local set of that level exists; the hub at `/pruefung` counts each
 level's sets on the device the same way. While a module runs, the island sets `data-exam-run` on
 `<html>` and the page hides its `[data-exam-aside]` sections, so a sitting owns the screen.
+
+## Result history
+
+Every submitted module is one run, kept in the profile's `examRuns` key and synced with the
+snapshot ([ADR 0028](../adrs/0028-an-exam-run-is-learner-state-and-travels-with-the-snapshot.md);
+`src/lib/exam-runs.ts`). A run holds the marks on the answer sheet, the learner's own Schreiben
+text, the automatic score and the self-assessment, plus the set's id, level and title so a level
+page can list it on a device without the manifest. It never holds a task, a page or a key.
+
+- **With the materials**, each set card names the last result per module, the module's setup
+  screen lists its runs, and a run opens on the same result screen a fresh one does: every item,
+  the mark given, the key. A self-assessment entered there later is written as a second copy of
+  the run, and that copy wins every merge.
+- **Without them**, the absence card lists the level's runs with their dates and scores and says
+  that their items can be looked at only where the materials are.
+- A device-local history under `da:exam-history:v1` moves into the active profile on the first
+  visit to a level page. Each run is named with its level and title wherever the manifest still
+  has its set, and `da:exam-history:v1:imported` is set to that profile's id. The old key is left
+  as it is; nothing writes it.
+
+The course's own exam-format sets on the same page keep their runs in the same key: a module is a
+run when the last item of a round is answered, with its score and the answer given on each item it
+got wrong, and a past run opens on those mistakes beside the question, the right answer, the
+explanation and the text it was about.
 
 ## The local-only boundary
 
@@ -70,7 +94,7 @@ One file, version 1, one entry per official set. The full shape — with a worke
 documented in the comment at the top of `scripts/exam-ingest.ts`; the essentials:
 
 - `sets[].id` is the set's stable identity — it becomes the `public/exams/<id>/` directory name
-  and the key the local result history hangs off, so treat it as a permanent identifier once a
+  and the key the result history hangs off, so treat it as a permanent identifier once a
   learner has taken the set.
 - `sets[].modules[].pdfPages` are 1-based indices into the PDF — the Kandidatenblätter pages for
   that module, in reading order.

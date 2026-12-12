@@ -16,6 +16,7 @@ import {
   type ExamRunRecord,
   type ExamSetSpec,
 } from '../../lib/exam-sim';
+import type { GoetheExamRun } from '../../lib/exam-runs';
 import ExamRunner from './ExamRunner';
 import { AnswerPages, FreeTexts, SelfScorePanel } from './review';
 import { formatPoints, CARD, MODULE_LABEL, PRIMARY_BUTTON, QUIET_BUTTON } from './shared';
@@ -24,15 +25,15 @@ interface Props {
   set: ExamSetSpec;
   /** The written modules in booklet order — the parent guarantees all three are scorable. */
   modules: ExamModuleSpec[];
-  /** Records one finished module run — the same single write a solo run gets. */
-  onRecord: (run: ExamRunRecord) => void;
+  /** Records one finished module run — the same single write a solo run gets — and returns it as kept. */
+  onRecord: (run: ExamRunRecord) => GoetheExamRun;
   /** Stores the self-assessment on an already-recorded run; returns the patched record. */
-  onSelfScore: (run: ExamRunRecord, score: number, max: number) => ExamRunRecord;
+  onSelfScore: (run: GoetheExamRun, score: number, max: number) => GoetheExamRun;
   onExit: () => void;
 }
 
 interface FinishedRun {
-  run: ExamRunRecord;
+  run: GoetheExamRun;
   timedOut: boolean;
 }
 
@@ -50,8 +51,8 @@ export default function ExamFullRun({ set, modules, onRecord, onSelfScore, onExi
         set={set}
         module={current}
         mode="pruefung"
-        onFinish={(run, timedOut) => {
-          onRecord(run);
+        onFinish={(finishedRun, timedOut) => {
+          const run = onRecord(finishedRun);
           setFinished((entries) => [...entries, { run, timedOut }]);
           setRunning(false);
         }}

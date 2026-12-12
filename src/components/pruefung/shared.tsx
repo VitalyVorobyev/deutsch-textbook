@@ -6,9 +6,9 @@
  * Astro shell around it (`src/pages/pruefung/goethe-a1.astro`) already carries the EN/RU/UK
  * explanation of what the feature is and what its results mean.
  *
- * Everything here reads the manifest and writes nothing. The only write in the whole island
- * is `recordExamRun` (ADR 0009: exam results are calibration, never mastery), which is why
- * nothing under this directory imports the profile store, the SRS, mastery or probes.
+ * Everything here reads the manifest and writes nothing. The only writes under this directory
+ * are finished runs (`useExamRuns`, ADR 0028), and exam results are calibration, never mastery
+ * (ADR 0003): nothing here imports the SRS, mastery or probes, or writes an attempt.
  */
 import type {
   ExamAnswer,
@@ -75,9 +75,9 @@ export function formatClock(ms: number): string {
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-/** A stored ISO timestamp as a German date; a corrupt one degrades to a dash, never to NaN. */
-export function formatDay(iso: string): string {
-  const date = new Date(iso);
+/** A stored ISO timestamp or epoch ms as a German date; a corrupt one degrades to a dash, never NaN. */
+export function formatDay(at: string | number): string {
+  const date = new Date(at);
   return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString('de-DE');
 }
 

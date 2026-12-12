@@ -1,6 +1,6 @@
 # ADR 0003: What counts as learning evidence, and what never does
 
-Status: accepted · 2026-10-18
+Status: accepted · 2026-10-18 · its never-synced store for the Goethe exam simulator superseded by [0028](0028-an-exam-run-is-learner-state-and-travels-with-the-snapshot.md) · 2026-12-12
 
 ## Context
 
