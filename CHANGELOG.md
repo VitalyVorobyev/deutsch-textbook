@@ -11,6 +11,12 @@ GitHub Release notes.
 
 ## [Unreleased]
 
+### Added
+
+- **Your whole history in Fortschritt → Aktivität.** The activity calendar still opens on the last
+  13 weeks; arrows beside it now page back through every earlier week, to the first day you
+  practised. The day streak still counts your whole history.
+
 ### Changed
 
 - **Looking at a higher level no longer starts it.** Opening a B2 page used to put that unit's

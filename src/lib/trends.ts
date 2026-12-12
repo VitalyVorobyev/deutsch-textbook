@@ -48,6 +48,47 @@ export interface DayActivity {
   total: number;
 }
 
+/** Weeks one heatmap page shows. */
+export const HEATMAP_WEEKS = 13;
+
+export interface HeatmapWindow {
+  /** Monday-first columns of `YYYY-MM-DD`, oldest week first. */
+  weeks: string[][];
+  /** The page actually shown, after clamping to the history. 0 is the newest. */
+  page: number;
+  /** How many pages the whole history spans (at least 1). */
+  pages: number;
+}
+
+/**
+ * The heatmap columns for page `page` (0 = the most recent HEATMAP_WEEKS weeks, 1 = the
+ * HEATMAP_WEEKS before those, ...). Pages never reach before the week of `earliestActive`,
+ * so the oldest page may be shorter, and a learner with no activity gets the single newest page.
+ */
+export function heatmapWeeks(
+  earliestActive: string | undefined,
+  today: Date,
+  page: number,
+): HeatmapWindow {
+  const mondayToday = mondayOf(today);
+  const earliestMonday = earliestActive ? mondayOf(parseLocalDate(earliestActive)) : undefined;
+  const weeksBack = earliestMonday
+    ? Math.max(0, Math.round((mondayToday.getTime() - earliestMonday.getTime()) / 604_800_000))
+    : 0;
+  const pages = Math.floor(weeksBack / HEATMAP_WEEKS) + 1;
+  const shown = Math.min(Math.max(0, Math.floor(page)), pages - 1);
+  const last = addDays(mondayToday, -shown * HEATMAP_WEEKS * 7);
+  let first = addDays(last, -(HEATMAP_WEEKS - 1) * 7);
+  // Never render weeks before the learner's own history — empty cells from before
+  // they existed are noise, not context.
+  if (earliestMonday && earliestMonday > first) first = earliestMonday;
+  const weeks: string[][] = [];
+  for (let cursor = first; cursor <= last; cursor = addDays(cursor, 7)) {
+    weeks.push(Array.from({ length: 7 }, (_, d) => localDateString(addDays(cursor, d))));
+  }
+  return { weeks, page: shown, pages };
+}
+
 /** Map of local-date → activity, aggregated from attempts, the session log,
     and card review dates (so standalone /review days count as active). */
 export function dailyActivity(

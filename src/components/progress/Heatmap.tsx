@@ -3,8 +3,7 @@ import {
   dailyActivity,
   activeDateSet,
   currentStreak,
-  mondayOf,
-  addDays,
+  heatmapWeeks,
   parseLocalDate,
 } from '../../lib/trends';
 import {
@@ -28,6 +27,18 @@ const UI = {
     uk: 'Активність за днями — стрілки переходять між днями',
     de: 'Aktivität nach Tagen — mit den Pfeiltasten von Tag zu Tag',
   },
+  older: {
+    en: 'Earlier weeks',
+    ru: 'Более ранние недели',
+    uk: 'Раніші тижні',
+    de: 'Frühere Wochen',
+  },
+  newer: {
+    en: 'Later weeks',
+    ru: 'Более поздние недели',
+    uk: 'Пізніші тижні',
+    de: 'Spätere Wochen',
+  },
 } as const satisfies Record<string, { en: string; ru: string; uk?: string; de?: string }>;
 
 /** The day a square stands for, in the reader's language: "Mon, 3 November 2026". */
@@ -40,7 +51,8 @@ function heatmapDateLabel(date: string, lang: ExplainLang): string {
   });
 }
 
-const WEEKS = 13;
+const PAGER_BUTTON =
+  'min-h-11 min-w-11 rounded text-base leading-4 hover:text-amber-700 disabled:opacity-30 disabled:hover:text-inherit sm:min-h-0 sm:min-w-0 sm:px-2 dark:hover:text-amber-400';
 
 function intensity(total: number): string {
   // The surrounding card is dark:bg-stone-800 — an empty cell painted the same
@@ -68,29 +80,23 @@ export function Heatmap({
 
   const today = new Date();
   const todayStr = localDateString(today);
-  const defaultStart = addDays(mondayOf(today), -(WEEKS - 1) * 7);
-  // Never render weeks before the learner's own history — months of empty cells
-  // before they existed is noise, not context. Clamped the other way too: a long
-  // history never grows the grid past WEEKS weeks. No activity at all leaves
-  // nothing to clamp against, so the fixed WEEKS-week window is unchanged.
   let earliestActive: string | undefined;
   for (const [date, day] of map) {
     if (day.total > 0 && (!earliestActive || date < earliestActive)) earliestActive = date;
   }
-  const earliestMonday = earliestActive ? mondayOf(parseLocalDate(earliestActive)) : undefined;
-  const start = earliestMonday && earliestMonday > defaultStart ? earliestMonday : defaultStart;
-
-  const mondayToday = mondayOf(today);
-  const weeks: string[][] = [];
-  for (
-    let w = 0, cursor = start;
-    w < WEEKS && cursor <= mondayToday;
-    w++, cursor = addDays(cursor, 7)
-  ) {
-    const col: string[] = [];
-    for (let d = 0; d < 7; d++) col.push(localDateString(addDays(cursor, d)));
-    weeks.push(col);
-  }
+  const [requestedPage, setRequestedPage] = useState(0);
+  const { weeks, page, pages } = heatmapWeeks(earliestActive, today, requestedPage);
+  const firstDay = weeks[0]![0]!;
+  const lastDay = weeks[weeks.length - 1]![6]!;
+  const rangeText = [firstDay, lastDay < todayStr ? lastDay : todayStr]
+    .map((d) =>
+      parseLocalDate(d).toLocaleDateString(lang, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }),
+    )
+    .join(' – ');
 
   // One tab stop for the whole grid (roving tabindex): today's square, or the one last moved to.
   // The caption under the grid shows the hovered or focused day for sighted users; a screen
@@ -172,12 +178,41 @@ export function Heatmap({
           ))}
         </div>
       </div>
-      <p
-        aria-hidden="true"
-        className="mt-1 min-h-4 text-xs text-stone-500 tabular-nums dark:text-stone-400"
-      >
-        {shown ? label(shown) : ''}
-      </p>
+      <div className="mt-1 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+        <p
+          aria-hidden="true"
+          className="min-h-4 min-w-0 text-xs text-stone-500 tabular-nums dark:text-stone-400"
+        >
+          {shown ? label(shown) : ''}
+        </p>
+        {pages > 1 && (
+          <div className="flex shrink-0 items-center justify-between gap-1 text-xs text-stone-500 dark:text-stone-400">
+            <button
+              type="button"
+              aria-label={pick(lang, UI.older)}
+              title={pick(lang, UI.older)}
+              disabled={page >= pages - 1}
+              onClick={() => setRequestedPage(page + 1)}
+              className={PAGER_BUTTON}
+            >
+              ‹
+            </button>
+            <span className="tabular-nums" aria-live="polite">
+              {rangeText}
+            </span>
+            <button
+              type="button"
+              aria-label={pick(lang, UI.newer)}
+              title={pick(lang, UI.newer)}
+              disabled={page <= 0}
+              onClick={() => setRequestedPage(page - 1)}
+              className={PAGER_BUTTON}
+            >
+              ›
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
