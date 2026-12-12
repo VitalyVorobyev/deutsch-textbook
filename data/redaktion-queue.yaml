@@ -260,15 +260,6 @@ entries:
       - from: claude
         at: 2026-11-01
         text: No modal without infinitive (*Ich muss nach Hause*), no offer *Soll ich …?*.
-  - id: q-0029
-    type: finding
-    target:
-      topic: perfekt-haben-sein
-    waiting: claude
-    thread:
-      - from: claude
-        at: 2026-11-01
-        text: "*werden* (*ist … geworden*) is in no *sein*-class list or table."
   - id: q-0030
     type: finding
     target:
@@ -453,3 +444,21 @@ entries:
       - from: claude
         at: 2026-11-01
         text: Scores the article's own *Ich möchte* wrong; the `anmelden` note describes only the reflexive use.
+  - id: q-0050
+    type: finding
+    target:
+      file: content/vocab/koerper-pflege-a2.yaml
+    waiting: claude
+    thread:
+      - from: claude
+        at: 2026-12-12
+        text: A2 `Schmerz` and A1 `Schmerzen` (koerper-gesundheit) are both production cards prompted "pain · боль", so the prompt does not say which one is asked.
+  - id: q-0051
+    type: finding
+    target:
+      file: content/vocab/menschen-familie.yaml
+    waiting: claude
+    thread:
+      - from: claude
+        at: 2026-12-12
+        text: 'A plural-only headword filed as `pos: phrase` (Eltern, Leute, Ferien, Geschwister, Kosten, Möbel, Lebensmittel, across their decks) rejects the articled answer: `checkTypedAnswer("die Eltern", "Eltern", "phrase", [])` is wrong. Schmerzen and Kopfschmerzen now carry `accept: ["die …"]`; the others do not. Decide it for the convention: an accept per entry, or a plural marker the typed check reads.'

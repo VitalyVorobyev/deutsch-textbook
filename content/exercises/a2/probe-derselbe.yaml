@@ -30,9 +30,13 @@ items:
     prompt_ru: "Каждое утро мы едем на одном и том же автобусе."
     prompt_uk: "Щоранку ми їдемо тим самим автобусом."
     answer: "Wir fahren jeden Morgen mit demselben Bus."
-    accept: ["Jeden Morgen fahren wir mit demselben Bus."]
-    key_tokens: ["jeden", "Morgen", "mit", "demselben", "Bus"]
-    explain: {en: "mit governs the dative and Bus is masculine: demselben Bus. The sentence means the identical service or vehicle in context.", ru: "mit требует Dativ, Bus мужского рода: demselben Bus. В контексте имеется в виду один и тот же рейс или автобус.", uk: "mit потребує Dativ, Bus чоловічого роду: demselben Bus. У контексті мається на увазі той самий рейс або автобус."}
+    accept:
+      - "Jeden Morgen fahren wir mit demselben Bus."
+      - "Wir nehmen jeden Morgen denselben Bus."
+      - "Jeden Morgen nehmen wir denselben Bus."
+    key_tokens: ["mit", "demselben", "denselben", "Bus"]
+    revision: 2
+    explain: {en: "mit governs the dative and Bus is masculine: demselben Bus. With nehmen the bus is the accusative object: denselben Bus. The sentence means the identical service or vehicle in context.", ru: "mit требует Dativ, Bus мужского рода: demselben Bus. С nehmen автобус — прямое дополнение в Akkusativ: denselben Bus. В контексте имеется в виду один и тот же рейс или автобус.", uk: "mit потребує Dativ, Bus чоловічого роду: demselben Bus. З nehmen автобус — прямий додаток в Akkusativ: denselben Bus. У контексті мається на увазі той самий рейс або автобус."}
   - id: variant-c
     outcomes: [identitaet-derselbe-ausdruecken]
     type: translate
