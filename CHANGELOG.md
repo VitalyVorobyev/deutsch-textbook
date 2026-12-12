@@ -157,11 +157,32 @@ GitHub Release notes.
 
 ### Fixed
 
+- **Three delayed checks accept more correct answers.** *Wir haben nur wenig Geld für die
+  Reparatur* (with or without *noch*, in either word order) now counts for the small-amounts
+  check, *Wir nehmen jeden Morgen denselben Bus* for the *derselbe* check, and *… Darum kommen wir
+  morgen zurück* for the *darum* check.
+
+- **The *Schmerzen* and *Kopfschmerzen* cards no longer show *der Schmerzen*.** Both words are
+  plural, so the cards now show them without an article, and their notes say they are used in the
+  plural. *Schmerzen* and *die Schmerzen* both count as the answer.
+
+- ***werden* is now among the verbs with *sein*.** The Perfekt article lists *ist … geworden* with
+  the changes of state and in the table of common participles.
+
+- **Clearer prompts on a few cards and one exercise.** *Tablette* now asks for "tablet
+  (medicine)", not "pill", and the Russian and Ukrainian prompts for *losfahren* no longer overlap
+  with *verreisen*. The hint for "Alles, was wir heute entscheiden, kostet Geld" now gives
+  *kosten* for "cost" only.
+
 - **A dative exercise no longer warns about the wrong thing.** The gap text "Nach … Umzug bestellt
   Jonas Pizza" told you to watch for an accusative preposition, although both gaps are dative. Its
   instruction now asks only for the two missing articles.
 
 ### Added
+
+- **The strong-verb patterns are explained.** The Präteritum article has a new table of the
+  Ablautreihen, with example verbs for each series of stem vowels (*schreiben – schrieb –
+  geschrieben*), and the Stammformen exercise tables now say what their titles mean.
 
 - **B2 is planned.** Thirteen B2 units are laid out, from reported speech to talking about change
   and the future. None is written yet, so nothing changes in the app. The plan is checked against

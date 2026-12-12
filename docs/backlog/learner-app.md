@@ -131,3 +131,8 @@ Recorded so they are not re-triaged.
   point `wenig-ein-paar` grades. *müssen nicht mitbringen* is correct German and stays outside an
   item that asks for *brauchen* by name. *Ich nehme den ICE* stays outside an item that asks for
   *schnell*.
+- *Deshalb kommen wir …* is correct German and stays outside `a2/probe-darum-daher:variant-a`,
+  which asks for *darum* by name.
+- *herunter, herauf, herein, heraus, herüber* are not a curriculum gap: `a2/wohnen-umzug` teaches
+  the hin-/her- pairs (article table, the `wohnen-umzug-richtungsadverbien` sets and
+  `probe-richtungsadverbien`), and *herunter*, the one form on the Goethe lists (B1), is a B1 card.
