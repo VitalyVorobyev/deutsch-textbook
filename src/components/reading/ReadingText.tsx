@@ -335,6 +335,7 @@ export default function ReadingText({ readingId, reading, narration, scene }: Pr
             question && (
               <ItemView
                 instanceKey={question.id}
+                setId={`reading:${readingId}`}
                 item={question}
                 lang={lang}
                 onResult={handleResult}

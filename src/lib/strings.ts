@@ -1606,6 +1606,15 @@ export const STRINGS = {
     uk: 'Докладніше: урок «{title}» →',
   },
 
+  // Reporting a mistake (exercise feedback, flashcard back, site footer).
+  'report.open': {
+    de: 'Fehler melden',
+    en: 'Report a mistake',
+    ru: 'Сообщить об ошибке',
+    uk: 'Повідомити про помилку',
+  },
+  'report.send': { de: 'Senden', en: 'Send', ru: 'Отправить', uk: 'Надіслати' },
+
   'footer.tagline': {
     de: 'Deutsch-Atlas von Vitaly Vorobyev · KI-unterstützt, menschlich gestaltet und redigiert',
     en: 'Deutsch-Atlas by Vitaly Vorobyev · AI-assisted, human-directed and edited',

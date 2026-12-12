@@ -11,7 +11,7 @@ until owner approval, why pairing types a code, why `progress:pull` reads R2 ove
 
 | Data | Home | Notes |
 | --- | --- | --- |
-| Attempts, cards, sessions, topics, feedback | **IndexedDB**, one database per local profile (`deutsch-atlas--<id>`) | The source of truth. Everything else is a copy. |
+| Attempts, cards, sessions, topics, feedback, LiD state, reports | **IndexedDB**, one database per local profile (`deutsch-atlas--<id>`) | The source of truth. Everything else is a copy. |
 | Which profiles exist, which is active, explanation language, sync state | **localStorage** (`da:profiles`, `da:profile`, `da:lang:*`, `da:sync`) | Device-level, never uploaded. |
 | Account, identities, sessions, device tokens | **D1** (`worker/migrations/0001_init.sql`) | Four tables. No progress data of any kind. |
 | The snapshot | **R2**, `snapshots/<accountId>/current.json.gz` | Plus `daily/<YYYY-MM-DD>.json.gz`, filed under the learner's local date. |

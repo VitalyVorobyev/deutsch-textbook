@@ -164,6 +164,7 @@ export default function ProbeStep({ due, sets, cap = MAX_PROBES_PER_SESSION, onF
           // Probe item ids are unique only inside their own family, and consecutive
           // queue entries come from different families — so the set id belongs in the key.
           instanceKey={`${current!.setId}::${current!.item.id}`}
+          setId={current!.setId}
           item={current!.item}
           lang={lang}
           onResult={handleResult}

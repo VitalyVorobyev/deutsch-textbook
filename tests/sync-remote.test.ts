@@ -31,7 +31,7 @@ const ORIGIN = 'https://deutsch.vitavision.dev';
 
 function emptySnapshot(): ProgressSnapshot {
   return {
-    version: 8,
+    version: 9,
     exportedAt: new Date(0).toISOString(),
     attempts: [],
     cards: {},
@@ -39,6 +39,7 @@ function emptySnapshot(): ProgressSnapshot {
     topics: {},
     feedback: {},
     lid: { cards: {}, answers: [], exams: [] },
+    reports: [],
   };
 }
 

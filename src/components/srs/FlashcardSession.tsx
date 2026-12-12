@@ -32,6 +32,7 @@ import {
 import { SLOW_RATE, speakGerman, ttsAvailable } from '../../lib/speech';
 import SpeakerButton from '../SpeakerButton';
 import LoadingNote from '../LoadingNote';
+import ReportMistake from '../ReportMistake';
 import { whenStartupSyncSettled } from '../../lib/sync-status';
 import { useExplainLang, useUiLang } from '../hooks';
 
@@ -423,6 +424,18 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
   // learner who had just answered could not see how to proceed. Sticky beats
   // scroll-into-view because it also holds when the back is taller than one
   // viewport. Static again at sm:, where the fold was never the problem.
+  // "Report a mistake" on the back, under the grade buttons. Keyed per showing, so a card that
+  // returns after "Again" opens a fresh control; it types into its own field, which never reaches
+  // the grading hotkeys above, and it grades nothing.
+  const reportCard = (
+    <ReportMistake
+      key={`${card.id}:${stats.reviewed}`}
+      className="mt-4"
+      target={{ kind: 'card', id: card.id }}
+      given={typing && verdict ? typed : undefined}
+    />
+  );
+
   const gradeButtons = (withSuggestion: boolean) => (
     <div className="sticky bottom-0 z-10 mt-6 bg-white/95 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-sm dark:bg-stone-800/95 sm:static sm:z-auto sm:bg-transparent sm:pb-0 sm:pt-0 sm:backdrop-blur-none">
       <div className="flex flex-wrap justify-center gap-2">
@@ -628,6 +641,7 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
               )}
               {backDetails}
               {gradeButtons(true)}
+              {reportCard}
             </div>
           )
         ) : revealed ? (
@@ -640,6 +654,7 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
             </p>
             {backDetails}
             {gradeButtons(false)}
+            {reportCard}
           </div>
         ) : (
           <div className="mt-8 text-center">

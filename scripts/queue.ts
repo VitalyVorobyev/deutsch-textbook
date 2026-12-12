@@ -9,11 +9,31 @@
  *   bun run queue --new --topic <id> "…"   file an entry (also --file <path> [--item <id>],
  *                                          --kind <kind>; --type finding|request|question,
  *                                          default question; a finding waits for Claude)
+ *   bun run queue --reports --profile <p>  file the in-app reports of the newest snapshot in
+ *                                          progress/<p>/ that were never filed (ADR 0027);
+ *                                          --snapshot <file> reads that file instead
+ *
+ * Plain `bun run queue` also says, in one line per profile, when the newest local snapshot holds
+ * reports that were never filed. It writes nothing, and says nothing without a progress/ folder.
  */
+import { readFileSync } from 'node:fs';
+import { isAbsolute, join, resolve } from 'node:path';
 import { contentGraph } from '@da/content/graph';
-import { addNote, closeEntry, fileEntry, loadQueue, type QueueResult } from '@da/content/queue';
+import {
+  addNote,
+  closeEntry,
+  fileEntry,
+  fileReports,
+  loadQueue,
+  newestSnapshot,
+  unfiledReportNotice,
+  type AppReport,
+  type QueueResult,
+} from '@da/content/queue';
 import { repoRoot } from '@da/content/repo-root';
 import { QUEUE_TYPES, type QueueEntry, type QueueTarget } from '@da/schema';
+import { parseProgressSnapshot } from '../src/lib/snapshot-schema';
+import { currentItemSetId } from '../src/lib/set-id-migration';
 
 const root = repoRoot();
 const args = process.argv.slice(2);
@@ -23,7 +43,18 @@ const flag = (name: string): string | undefined => {
 };
 /** The text is the last argument that is neither a flag nor a flag's value. */
 const text = (): string => {
-  const valued = new Set(['answer', 'close', 'topic', 'file', 'item', 'kind', 'type', 'id']);
+  const valued = new Set([
+    'answer',
+    'close',
+    'topic',
+    'file',
+    'item',
+    'kind',
+    'type',
+    'id',
+    'profile',
+    'snapshot',
+  ]);
   const free = args.filter((arg, i) => {
     if (arg.startsWith('--')) return false;
     const previous = args[i - 1];
@@ -38,7 +69,14 @@ function target(entry: QueueEntry): string {
     ? `topic ${t.topic}`
     : t.kind
       ? `kind ${t.kind}`
-      : `${t.file}${t.item ? ` · ${t.item}` : ''}`;
+      : t.page
+        ? `page ${t.page}`
+        : `${t.file}${t.item ? ` · ${t.item}` : ''}`;
+}
+
+/** The reports a snapshot file carries, read through the app's own import boundary. */
+function snapshotReports(path: string): AppReport[] {
+  return parseProgressSnapshot(JSON.parse(readFileSync(path, 'utf8'))).reports;
 }
 
 function print(entry: QueueEntry): void {
@@ -80,6 +118,36 @@ if (args.includes('--new')) {
   done(result, result.ok && result.entry ? `${result.entry.id} filed` : '');
 }
 
+if (args.includes('--reports')) {
+  const explicit = flag('snapshot');
+  const profile = flag('profile');
+  const path = explicit
+    ? isAbsolute(explicit)
+      ? explicit
+      : resolve(root, explicit)
+    : profile
+      ? newestSnapshot(join(root, 'progress', profile))
+      : undefined;
+  if (!path)
+    done(
+      {
+        ok: false,
+        error: profile
+          ? `no snapshot in progress/${profile}/`
+          : '--reports needs --profile <name> or --snapshot <file>',
+      },
+      '',
+    );
+  const reports = snapshotReports(path!);
+  const filed = fileReports(root, reports, contentGraph(root), currentItemSetId);
+  for (const entry of filed) print(entry);
+  done(
+    { ok: true },
+    `${filed.length} filed from ${path}; ${reports.length - filed.length} of its ` +
+      `${reports.length} reports were filed before.`,
+  );
+}
+
 const entries = loadQueue(root).entries;
 const lastFrom = (entry: QueueEntry) => entry.thread.at(-1)!.from;
 if (args.includes('--all')) {
@@ -103,3 +171,4 @@ console.log(
   `\n${ownFindings.length} of Claude's own findings wait to be fixed when their files are next ` +
     `touched; ${theirs.length} entries wait for the owner. --all lists them, --id <q-…> shows one.`,
 );
+for (const line of unfiledReportNotice(root, snapshotReports)) console.log(line);

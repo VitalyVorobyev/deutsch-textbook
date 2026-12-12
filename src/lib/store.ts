@@ -31,6 +31,7 @@ import {
   mergeSessions,
   mergeTopics,
 } from './snapshot-merge';
+import { mergeReports, type LearnerReport } from './reports';
 
 // ---------------------------------------------------------------------------
 // Profile-aware store handle
@@ -479,7 +480,15 @@ export function withReadRetry<T>(
  * ~784 KB, so collapsing the transactions is the whole prize and rewriting the mutators to
  * mutate in place would buy nothing worth the subtlety.
  */
-type StoreKey = 'cards' | 'attempts' | 'sessions' | 'topics' | 'goal' | 'feedback' | 'lid';
+type StoreKey =
+  | 'cards'
+  | 'attempts'
+  | 'sessions'
+  | 'topics'
+  | 'goal'
+  | 'feedback'
+  | 'lid'
+  | 'reports';
 
 interface PendingWrite {
   profileId?: string;
@@ -943,6 +952,27 @@ export async function setArtifactFeedback(
 }
 
 // ---------------------------------------------------------------------------
+// Reports of a mistake or a bug (ADR 0027): kept, exported and synced; never evidence
+// ---------------------------------------------------------------------------
+
+export async function getReports(): Promise<LearnerReport[]> {
+  return withVisibilityRetry(
+    async () => (await get<LearnerReport[]>('reports', await getStore())) ?? [],
+  );
+}
+
+/**
+ * Keep one report. Idempotent by id (`mergeReports`), so a retried commit stores it once. Nothing
+ * is sent at this point: the report leaves the device with the next snapshot sync or export.
+ */
+export async function fileReport(report: LearnerReport): Promise<void> {
+  await enqueueUpdate<LearnerReport[]>('reports', (current) =>
+    mergeReports(current ?? [], [report]),
+  );
+  scheduleAutoSync();
+}
+
+// ---------------------------------------------------------------------------
 // Leben in Deutschland (ADR 0009): question states, the answer log and mock runs
 // ---------------------------------------------------------------------------
 
@@ -975,8 +1005,9 @@ export async function logLidExam(run: LidExamRun): Promise<void> {
 // ---------------------------------------------------------------------------
 
 export interface ProgressSnapshot {
-  /** written as 8; import accepts v1-v8 through explicit migration (v1-v7 gain an empty `lid`). */
-  version: 8;
+  /** written as 9; import accepts v1-v9 through explicit migration (v1-v7 gain an empty `lid`,
+      v1-v8 an empty `reports`). */
+  version: 9;
   exportedAt: string;
   /** profile label, informational only */
   profile?: string;
@@ -989,11 +1020,14 @@ export interface ProgressSnapshot {
   /** Leben in Deutschland (ADR 0009) — the reason for v8: a v7 client would strip it silently
       and push the stripped copy, where a v8 snapshot makes that client refuse instead. */
   lid: LidState;
+  /** The learner's reports of mistakes (ADR 0027) — the reason for v9, for the same reason as
+      `lid`: a v8 client refuses a v9 file instead of stripping the reports and pushing that. */
+  reports: LearnerReport[];
 }
 
 export async function exportSnapshot(profile?: string): Promise<ProgressSnapshot> {
   return {
-    version: 8,
+    version: 9,
     exportedAt: new Date().toISOString(),
     profile,
     attempts: await getAttempts(),
@@ -1003,6 +1037,7 @@ export async function exportSnapshot(profile?: string): Promise<ProgressSnapshot
     goal: await getLearningGoal(),
     feedback: await getArtifactFeedback(),
     lid: await getLidState(),
+    reports: await getReports(),
   };
 }
 
@@ -1031,12 +1066,12 @@ export function sanitizeAttempts(attempts: Attempt[]): Attempt[] {
 /**
  * Non-destructive merge: unions attempts/sessions (dedup), keeps the
  * more-advanced card state, and last-write-wins for topic manual overrides;
- * the LiD state merges by the same rules through `mergeLid`.
+ * the LiD state merges by the same rules through `mergeLid`, and reports by id.
  * This is the default import so two devices/profiles don't clobber each other.
  */
 export async function mergeSnapshot(snapshot: unknown): Promise<void> {
   const migrated = parseProgressSnapshot(snapshot);
-  // Through the queue like every other write: a merge is seven back-to-back readwrites, which is
+  // Through the queue like every other write: a merge is eight back-to-back readwrites, which is
   // exactly the backlog a grade issued mid-sync used to find itself behind (ADR 0006). Queued
   // together they interleave with the session's own writes instead of monopolising the store.
   await enqueueUpdate<Attempt[]>('attempts', (cur) =>
@@ -1051,6 +1086,9 @@ export async function mergeSnapshot(snapshot: unknown): Promise<void> {
     mergeFeedback(cur ?? {}, migrated.feedback),
   );
   await enqueueUpdate<LidState>('lid', (cur) => mergeLid(cur ?? EMPTY_LID_STATE, migrated.lid));
+  await enqueueUpdate<LearnerReport[]>('reports', (cur) =>
+    mergeReports(cur ?? [], migrated.reports),
+  );
   if (migrated.goal) {
     await enqueueUpdate<LearningGoal | undefined>('goal', (cur) =>
       !cur || migrated.goal!.setAt > cur.setAt ? migrated.goal : cur,
@@ -1076,6 +1114,7 @@ export async function replaceSnapshot(snapshot: unknown): Promise<void> {
   await set('topics', migrated.topics, store);
   await set('feedback', migrated.feedback, store);
   await set('lid', migrated.lid, store);
+  await set('reports', migrated.reports, store);
   if (migrated.goal) await set('goal', migrated.goal, store);
   scheduleAutoSync();
 }

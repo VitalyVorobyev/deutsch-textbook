@@ -5,7 +5,7 @@
  * those lives in `src/lib/snapshot-schema.ts` and `src/lib/snapshot-merge.ts`
  * and runs on the client. Three consequences, all deliberate:
  *
- * - Snapshot **v8 needs no Worker deploy.** The schema has exactly one home,
+ * - A snapshot **version bump needs no Worker deploy.** The schema has exactly one home,
  *   the same as it had before there was a server.
  * - This route **cannot** implement the dev writer's refuse-to-shrink rule
  *   (src/integrations/progress-writer.ts) — counting attempts means parsing.

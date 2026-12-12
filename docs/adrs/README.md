@@ -66,6 +66,7 @@ Every `ADR NNNN` mention anywhere in the repository must name an existing record
 | [`0024`](0024-b2-denominators-are-compiled-from-free-sources.md) | B2's denominators are compiled from free sources, and a syllabus is reported as counts, never a percentage |
 | [`0025`](0025-b2-structures-are-held-against-three-syllabi.md) | B2's structures are held against three syllabi; a lower row claims what a B2 book repeats |
 | [`0026`](0026-a-cast-voice-is-shown-under-its-characters-name.md) | A cast voice is shown under its character's name; its id follows at the recast |
+| [`0027`](0027-a-learners-report-travels-with-the-snapshot.md) | A learner's report of a mistake is learner state, and it reaches the shared queue with the snapshot |
 
 The first eleven were accepted on 2026-10-18. They restate, as one foundational set, the decisions
 of an earlier series of 22 records. That series is in git history (`git show bae038e:docs/adrs/`),

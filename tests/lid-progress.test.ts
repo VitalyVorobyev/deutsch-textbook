@@ -237,11 +237,12 @@ describe('snapshot v8', () => {
     feedback: { berlin: { artifactId: 'berlin', useful: true, ts: 7 } },
   };
 
-  test('v7 migrates to v8 with an empty lid and nothing else changed', () => {
+  test('v7 migrates to v9 with an empty lid and nothing else changed', () => {
     expect(parseProgressSnapshot(v7)).toEqual({
       ...v7,
-      version: 8,
+      version: 9,
       lid: { cards: {}, answers: [], exams: [] },
+      reports: [],
     });
   });
 
@@ -257,7 +258,7 @@ describe('snapshot v8', () => {
     state = lidExamAnswers(mock, SOLUTIONS).reduce(applyLidAnswer, applyLidExam(state, mock));
     const snapshot = { ...v7, version: 8 as const, lid: state };
     const parsed = parseProgressSnapshot(JSON.parse(JSON.stringify(snapshot)));
-    expect(parsed).toEqual(snapshot);
+    expect(parsed).toEqual({ ...snapshot, version: 9, reports: [] });
     expect(parseProgressSnapshot(JSON.parse(JSON.stringify(parsed)))).toEqual(parsed);
 
     const { lid: _lid, ...withoutLid } = snapshot;

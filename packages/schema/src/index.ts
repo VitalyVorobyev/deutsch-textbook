@@ -2266,7 +2266,8 @@ export type ReviewLedger = z.infer<typeof reviewLedgerSchema>;
 
 /**
  * One exchange between the owner and Claude about the material: a finding, a request or a question,
- * on a file (optionally one item in it), a topic or a whole kind of material.
+ * on a file (optionally one item in it), a topic, a whole kind of material, or a page of the
+ * learner app that shows no single piece of material (a learner's report from the app's footer).
  *
  * An entry is a thread, and `waiting` says whose turn it is. The owner files from Redaktion and the
  * entry waits for Claude; Claude answers with `bun run queue` and it waits for the owner; a reply
@@ -2283,12 +2284,13 @@ export const queueTargetSchema = z
     item: z.string().min(1).optional(),
     topic: slug.optional(),
     kind: z.string().min(1).optional(),
+    page: z.string().startsWith('/').optional(),
   })
   .strict()
   .superRefine((target, ctx) => {
-    const named = [target.file, target.topic, target.kind].filter(Boolean).length;
+    const named = [target.file, target.topic, target.kind, target.page].filter(Boolean).length;
     if (named !== 1)
-      ctx.addIssue({ code: 'custom', message: 'names exactly one of file, topic or kind' });
+      ctx.addIssue({ code: 'custom', message: 'names exactly one of file, topic, kind or page' });
     if (target.item && !target.file)
       ctx.addIssue({ code: 'custom', path: ['item'], message: 'an item belongs to a file' });
   });
@@ -2309,6 +2311,8 @@ export const queueEntrySchema = z
     target: queueTargetSchema,
     waiting: z.enum(QUEUE_PARTIES),
     thread: z.array(queueNoteSchema).min(1),
+    /** The id of the learner's in-app report this entry was filed from (ADR 0027). */
+    report: z.string().min(1).optional(),
   })
   .strict();
 export type QueueEntry = z.infer<typeof queueEntrySchema>;
@@ -2317,6 +2321,11 @@ export const queueSchema = z
   .object({
     version: z.literal(1),
     entries: z.array(queueEntrySchema),
+    /**
+     * Every in-app report ever filed, open or closed (ADR 0027). A closed entry is deleted, so its
+     * `report` id would go with it; this list is what keeps a report from being filed twice.
+     */
+    reports_filed: z.array(z.string().min(1)).optional(),
   })
   .strict();
 export type Queue = z.infer<typeof queueSchema>;
