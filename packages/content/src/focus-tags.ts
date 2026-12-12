@@ -156,6 +156,8 @@ export const focusIntroducedBy: Record<string, string> = {
   'mittelfeld-fokus': 'wohnen-stadt',
   'partizip-erweitert': 'medien-digital',
   'sowohl-weder-einerseits': 'medien-digital',
+  passiversatz: 'wissenschaft-bildung',
+  'konsekutiv-nominal': 'wissenschaft-bildung',
 };
 
 /**
@@ -197,6 +199,8 @@ export const insertionErrors: Record<string, InsertionError> = {
   'lassen-verwendung': { word: 'zu', before: CLOSING_PIN },
   // ❌ Ich werde morgen zu kommen — "werden + bare infinitive".
   'futur-werden': { word: 'zu', before: CLOSING_PIN },
+  // ❌ Der Kurs lässt sich gut zu verbinden — "sich lassen + bare infinitive".
+  passiversatz: { word: 'zu', before: CLOSING_PIN },
   // ❌ am jeden Tag — the bare-accusative family takes no preposition at all.
   'zeitangaben-system': {
     word: 'am',

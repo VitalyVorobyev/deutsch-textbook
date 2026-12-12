@@ -23,6 +23,25 @@ def test_an_exact_transcript_scores_zero_and_passes() -> None:
     assert report.passed and report.full_wer == 0
 
 
+def test_a_protected_word_split_or_closed_up_by_the_asr_is_not_missing() -> None:
+    """Whisper writes `sodass` and `so dass` for the same speech; the letters decide, not the gap."""
+
+    for said, heard in (("so dass", "sodass"), ("sodass", "so dass")):
+        report = check_units(
+            [("u1", f"Ich gehe um vier, {said} ich pünktlich bin.")],
+            {"u1": f"Ich gehe um vier, {heard} ich pünktlich bin."},
+            vocabulary=["so", "sodass"],
+        )
+        assert report.passed, report.failures
+    # A protected word that is really absent still fails.
+    report = check_units(
+        [("u1", "Ich gehe um vier, sodass ich pünktlich bin.")],
+        {"u1": "Ich gehe um vier, dass ich pünktlich bin."},
+        vocabulary=["sodass"],
+    )
+    assert not report.passed
+
+
 def test_a_question_is_single_choice_and_nothing_else() -> None:
     """`audio-comprehension` is single-choice, so a question of any other shape is refused."""
 
@@ -156,6 +175,14 @@ def test_written_out_german_numerals_parse_up_to_999() -> None:
     assert word_error_rate("Ich möchte ein Kilo Äpfel.", "Ich möchte ein Kilo Äpfel.") == 0
     # Inside a compound it is the number again.
     assert german_number("einundzwanzig") == "21"
+    # A fee is said in thousands, and Whisper writes those as digits too.
+    assert german_number("achttausend") == "8000"
+    assert german_number("tausend") == "1000"
+    assert german_number("eintausend") == "1000"
+    assert german_number("zweitausendfünfhundert") == "2500"
+    assert german_number("zwölftausenddreihundertvier") == "12304"
+    assert word_error_rate("Achttausend Euro für den Kurs.", "8000 Euro für den Kurs.") == 0
+    assert german_number("Tausendfüßler") is None
 
     assert german_number("Bahnhof") is None
     # Watched failing: a different number is still a different number.

@@ -956,6 +956,25 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "ruhige Küche am Vormittag, eine Wanduhr tickt leise"
+  # Written in the task shape like the six units before it: the one recording is the scene
+  # its task set (wissenschaft-bildung-aufgabe) is built on. The window is the script's 335
+  # words at the pace of the B2.6 scene (2.15 words a second) with room on both sides.
+  - unit: wissenschaft-bildung
+    level: B2
+    artifacts:
+      - id: ls-wissenschaft-bildung-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Am Abend nach dem Training im Vereinsheim des SV Nord: Timo zeigt Mira den Flyer eines Meisterkurses an einer Abendschule, den ihm sein Chef gegeben hat — zwei Jahre ab März, dienstags und donnerstags bis halb zehn und jeden zweiten Samstag, achttausend Euro, die Hälfte als Zuschuss, der Rest als günstiger Kredit, Anmeldung bis zum fünfzehnten Januar; Mira erzählt von einer Studie, nach der fast ein Drittel wieder aufhört, und Timo will am Montag seinen Chef fragen, ob er an den Kurstagen um vier gehen kann"
+        outcomes: [angebot-und-einwand-verstehen]
+        required_vocabulary: [Flyer, Meisterkurs, Vollzeitstelle, März, halb, Samstag, Achttausend, Zuschuss, Kredit, Meisterbrief, Drittel, Doppelbelastung, Montag, vier]
+        grammar_target: "sich lassen + Infinitiv (Der Kurs lässt sich gut mit einer Vollzeitstelle verbinden); sein + zu + Infinitiv für eine Frist (Die Anmeldung ist bis zum fünfzehnten Januar einzureichen); Adjektive auf -bar (bezahlbar, machbar); infolge + Genitiv (Infolge der Doppelbelastung); so … dass; folglich mit dem Verb direkt danach; sodass mit dem Verb am Ende"
+        duration_seconds: { min: 135, max: 180 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, Vereinskollegen, du"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "Vereinsheim am Abend nach dem Training, leises Raumgeräusch"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2421,3 +2440,50 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "Treppenhaus am Morgen, ein Briefkasten klappert"
+  # The three scripts have 76, 66 and 70 words, the length of the B2.6 family, whose 72 to 80
+  # words run 33 to 36 seconds; the window is that family's.
+  - collection: probe-wissenschaft-bildung-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-wissenschaft-bildung-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "In der Beratung einer Volkshochschule: Der Deutschkurs B2 ist immer dienstags um sieben, aber der Kunde arbeitet in Schichten; der Berater bietet den Online-Kurs an, dessen Stunden sich später ansehen lassen, die Prüfung im Juli ist aber im Haus abzulegen; der Kunde nimmt den Online-Kurs und meldet sich morgen an"
+        outcomes: [angebot-und-einwand-verstehen]
+        required_vocabulary: [dienstags, sieben, Schichten, Online-Kurs, ansehen, Prüfung, Juli, morgen]
+        grammar_target: "sich lassen + Infinitiv (Die Stunden lassen sich auch später ansehen); sein + zu + Infinitiv (die ist hier im Haus abzulegen)"
+        duration_seconds: { min: 25, max: 40 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "Büro einer Volkshochschule, leises Raumgeräusch"
+      - id: ls-probe-wissenschaft-bildung-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "In einer Schule beim Elterngespräch: Der Sohn braucht Hilfe in Mathe, aber Nachhilfe ist für den Vater kaum bezahlbar; die Lehrerin nennt die kostenlose Hausaufgabenhilfe am Mittwoch, da hat der Sohn aber Fußballtraining; die Hilfe gibt es auch freitags, und der Vater meldet ihn für freitags an"
+        outcomes: [angebot-und-einwand-verstehen]
+        required_vocabulary: [Mathe, Nachhilfe, bezahlbar, Hausaufgabenhilfe, kostenlos, Mittwochs, Fußballtraining, Freitags]
+        grammar_target: "Adjektiv auf -bar (kaum bezahlbar); sich lassen + Infinitiv (Das lässt sich lösen)"
+        duration_seconds: { min: 25, max: 40 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "leeres Klassenzimmer am Nachmittag, leises Raumgeräusch"
+      - id: ls-probe-wissenschaft-bildung-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "In einer Stadtbibliothek: Ein Mann möchte den Computerkurs machen, hat aber zu Hause keinen Laptop; im Kurs bekommt jeder einen, und die Laptops lassen sich für eine Woche leihen, wenn man den Bibliotheksausweis mitbringt; er kommt am Montag zur ersten Stunde und bringt den Ausweis mit"
+        outcomes: [angebot-und-einwand-verstehen]
+        required_vocabulary: [Computerkurs, Laptop, Woche, leihen, Bibliotheksausweis, Montag, Ausweis, kaufen]
+        grammar_target: "sich lassen + Infinitiv (Die Laptops lassen sich auch für eine Woche leihen); sein + zu + Infinitiv (Dafür ist der Bibliotheksausweis mitzubringen)"
+        duration_seconds: { min: 25, max: 40 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhige Bibliothek, leises Raumgeräusch"
