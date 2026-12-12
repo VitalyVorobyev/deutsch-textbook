@@ -28,6 +28,8 @@ import { ACTION_BUTTON, type ItemResult } from './shared';
 import { focusForAttempt, responseModeForItem } from '../../lib/evidence';
 import { isLastOnRecording, recordingKeyOf } from '../../lib/recording-run';
 import DocumentStimulus from './DocumentStimulus';
+import ReportMistake from '../ReportMistake';
+import { itemReportId } from '../../lib/reports';
 import type { Teil } from '../../lib/exam-practice';
 
 interface Props {
@@ -144,12 +146,44 @@ interface ItemProps {
  * quietly skip. One did: ProbeStep advanced with no key, so the next probe opened holding
  * the previous answer, already graded against the new item's answer key — and being
  * `checked`, it could not be answered at all and never reported a result.
+ *
+ * `setId` is the set the attempt is logged under (`reading:<id>` for a reading's questions). Once
+ * the item is answered, ItemView offers "report a mistake" below its feedback, naming the item as
+ * the attempt log does and carrying the learner's answer — once, here, for every item type.
  */
 export function ItemView({
   instanceKey,
   ...props
-}: ItemProps & { instanceKey: string }): ReactElement {
-  return <ItemBody key={instanceKey} {...props} />;
+}: ItemProps & { instanceKey: string; setId: string }): ReactElement {
+  return <ItemShell key={instanceKey} {...props} />;
+}
+
+/** The item and, after its answer, the report control. Keyed by ItemView, so both reset together. */
+function ItemShell({ setId, onResult, ...props }: ItemProps & { setId: string }): ReactElement {
+  const [given, setGiven] = useState<string | null>(null);
+  const { item } = props;
+  return (
+    <div className="min-w-0">
+      <ItemBody
+        {...props}
+        onResult={(result) => {
+          setGiven(result.given);
+          onResult(result);
+        }}
+      />
+      {given !== null && (
+        <ReportMistake
+          className="mt-3"
+          target={{
+            kind: 'item',
+            id: itemReportId(setId, item.id),
+            ...(item.revision !== undefined ? { revision: item.revision } : {}),
+          }}
+          given={given}
+        />
+      )}
+    </div>
+  );
 }
 
 function ItemBody({
@@ -519,6 +553,7 @@ export default function ExerciseSet({
           {!readingFirst && (
             <ItemView
               instanceKey={`${round}-${item.id}`}
+              setId={setId}
               item={item}
               lang={lang}
               onResult={handleResult}

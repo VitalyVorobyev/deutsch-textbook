@@ -5,6 +5,8 @@
  * item again after "Ещё raz"), MixedTraining, ReadingText, ProbeStep — and the item
  * components themselves have no other reset path: the typed value and the checked flag
  * live in local state and only a remount clears them.
+ *
+ * It also owns the one "report a mistake" control every item type shares (ADR 0027).
  */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -22,6 +24,7 @@ const item = translateItemSchema.parse({
 const view = (instanceKey: string) => (
   <ItemView
     instanceKey={instanceKey}
+    setId="a1/t"
     item={item}
     lang="en"
     onResult={mock(() => {})}
@@ -48,6 +51,7 @@ const berlin = translateItemSchema.parse({
 const berlinView = () => (
   <ItemView
     instanceKey="berlin-0"
+    setId="a1/t"
     item={berlin}
     lang="en"
     onResult={mock(() => {})}
@@ -124,5 +128,28 @@ describe('ItemView', () => {
       'Ich fahre am Samstag mit meinen Freunden nach Berlin.',
       'Mit meinen Freunden fahre ich am Samstag nach Berlin.',
     ]);
+  });
+
+  test('the report control appears only once the item is answered, and reports nothing by itself', () => {
+    const onResult = mock(() => {});
+    render(
+      <ItemView
+        instanceKey="report-0"
+        setId="a1/t"
+        item={item}
+        lang="en"
+        onResult={onResult}
+        locked={false}
+        onNext={mock(() => {})}
+        nextLabel="Weiter →"
+      />,
+    );
+    expect(screen.queryByRole('button', { name: 'Fehler melden' })).toBeNull();
+    fireEvent.change(answerBox(), { target: { value: 'Ich habe Hunger.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Prüfen' }));
+    expect(onResult).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Fehler melden' }));
+    expect(screen.getByRole('button', { name: 'Senden' })).toBeTruthy();
+    expect(onResult).toHaveBeenCalledTimes(1);
   });
 });

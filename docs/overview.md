@@ -248,12 +248,15 @@ provenance, model-lock and export-safeguard decision.
 `src/lib/store.ts`; same-day UI resume state lives separately in localStorage.
 `src/lib/managed-store.ts` owns connection and transaction recovery; the ordered localStorage
 journal protects grades, attempts, session completion and Leben-in-Deutschland answers ([ADR 0006](adrs/0006-local-first-durable-learner-state.md)). Snapshot validation
-and explicit v1–v8 migrations live in `src/lib/snapshot-schema.ts`, with deterministic merge
+and explicit v1–v9 migrations live in `src/lib/snapshot-schema.ts`, with deterministic merge
 semantics in `src/lib/snapshot-merge.ts`. Snapshot v7 relocates the A1 Wortliste card identities
 through the committed old-id → new-id inventory; collision merging preserves the most advanced
 FSRS record and never duplicates a direction. Snapshot v8 adds the `lid` key — the LiD trainer's
 question states, answer log and mock runs, kept out of `cards` and `attempts`
 ([ADR 0009](adrs/0009-third-party-and-official-material.md)); v1–v7 migrate to an empty one.
+Snapshot v9 adds `reports` — the learner's in-app reports of a mistake, a union by id that
+`bun run queue --reports` files into the shared queue
+([ADR 0027](adrs/0027-a-learners-report-travels-with-the-snapshot.md)); v1–v8 migrate to none.
 
 The web app exports snapshots. Development middleware and the Tauri filesystem path can
 automatically write them to `progress/<profile>/`. `bun run progress:audit` reads the latest

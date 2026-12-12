@@ -12,10 +12,15 @@ import {
   addNote,
   closeEntry,
   fileEntry,
+  fileReports,
   firstTurn,
   loadQueue,
   ownerQueueAction,
   queueProblems,
+  reportTarget,
+  unfiledReportNotice,
+  unfiledReports,
+  type AppReport,
 } from '@da/content/queue';
 
 let ROOT: string;
@@ -146,5 +151,132 @@ describe('an item filed in a set it has since moved out of (ADR 0019)', () => {
     expect(queueProblems(ROOT, GRAPH, locate)).toEqual([]);
     // a locator pointing at a set that does not hold the item resolves nothing
     expect(queueProblems(ROOT, GRAPH, () => 'a1/t-praxis')).toHaveLength(1);
+  });
+});
+
+describe('reports from the learner app (ADR 0027)', () => {
+  const READING = 'content/reading/a1/t-text.yaml';
+  const VOCAB = 'content/vocab/t-deck.yaml';
+  const DISCOVERY = 'content/discovery/a1/t-stueck.mdx';
+  beforeAll(() => {
+    mkdirSync(join(ROOT, 'content/reading/a1'), { recursive: true });
+    mkdirSync(join(ROOT, 'content/vocab'), { recursive: true });
+    mkdirSync(join(ROOT, 'content/discovery/a1'), { recursive: true });
+    writeFileSync(join(ROOT, READING), 'questions:\n  - id: q1\n');
+    writeFileSync(join(ROOT, VOCAB), 'id: t-deck\n');
+    writeFileSync(join(ROOT, DISCOVERY), '---\n---\n');
+  });
+
+  const report = (id: string, ts: number, ref: AppReport['ref'], path = '/'): AppReport => ({
+    id,
+    ts,
+    ref,
+    text: `Bericht ${id}`,
+    path,
+  });
+  const target = (r: AppReport, locate?: (setId: string, itemId: string) => string) =>
+    reportTarget(ROOT, GRAPH, r, locate);
+
+  test('each kind of reference maps to the queue target that names it most closely', () => {
+    expect(target(report('a', 1, { kind: 'item', id: 'a1/t-praxis:i2', revision: 3 }))).toEqual({
+      file: SET,
+      item: 'i2',
+    });
+    expect(target(report('b', 1, { kind: 'item', id: 'reading:a1/t-text:q1' }))).toEqual({
+      file: READING,
+      item: 'q1',
+    });
+    expect(target(report('c', 1, { kind: 'card', id: 't-deck::Wort::de-x' }))).toEqual({
+      file: VOCAB,
+    });
+    expect(target(report('d', 1, { kind: 'page', id: '/topics/a1/t' }))).toEqual({ topic: 't' });
+    expect(target(report('e', 1, { kind: 'page', id: '/vocab/t-deck' }))).toEqual({ file: VOCAB });
+    expect(target(report('f', 1, { kind: 'page', id: '/entdecken/a1/t-stueck/' }))).toEqual({
+      file: DISCOVERY,
+    });
+    expect(target(report('g', 1, { kind: 'page', id: '/session' }))).toEqual({ page: '/session' });
+  });
+
+  test('an item that moved is filed where it lives now; one the corpus lost falls back to its page', () => {
+    writeFileSync(join(ROOT, 'content/exercises/a1/t-aufgabe.yaml'), 'items:\n  - id: moved\n');
+    const moved = report('m', 1, { kind: 'item', id: 'a1/t-praxis:moved' }, '/topics/a1/t');
+    expect(target(moved, () => 'a1/t-aufgabe')).toEqual({
+      file: 'content/exercises/a1/t-aufgabe.yaml',
+      item: 'moved',
+    });
+    expect(target(moved)).toEqual({ topic: 't' });
+    expect(
+      target(report('n', 1, { kind: 'card', id: 'gone::Wort::de-x' }, '/ueben/wortschatz')),
+    ).toEqual({ page: '/ueben/wortschatz' });
+  });
+
+  test('filing is once per report: a second run and a closed entry file nothing again', () => {
+    reset();
+    const reports = [
+      report('r2', 2, { kind: 'card', id: 't-deck::Wort::de-x' }),
+      {
+        ...report('r1', 1, { kind: 'item', id: 'a1/t-praxis:i1', revision: 2 }),
+        given: 'der Schmerzen',
+      },
+    ];
+    const filed = fileReports(ROOT, reports, GRAPH);
+    expect(filed.map((e) => [e.id, e.report, e.type, e.waiting])).toEqual([
+      ['q-0001', 'r1', 'finding', 'claude'],
+      ['q-0002', 'r2', 'finding', 'claude'],
+    ]);
+    const note = filed[0]!.thread[0]!;
+    expect(note.from).toBe('owner');
+    expect(
+      note.text.startsWith('Bericht r1\n\n[app report · item a1/t-praxis:i1 (revision 2)'),
+    ).toBe(true);
+    expect(note.text).toContain('given: der Schmerzen');
+    expect(loadQueue(ROOT).reports_filed).toEqual(['r1', 'r2']);
+    expect(queueProblems(ROOT, GRAPH)).toEqual([]);
+
+    expect(fileReports(ROOT, reports, GRAPH)).toEqual([]);
+    expect(closeEntry(ROOT, 'q-0001').ok).toBe(true);
+    expect(loadQueue(ROOT).reports_filed).toEqual(['r1', 'r2']);
+    expect(unfiledReports(ROOT, reports)).toEqual([]);
+    expect(fileReports(ROOT, reports, GRAPH)).toEqual([]);
+    expect(loadQueue(ROOT).entries.map((e) => e.id)).toEqual(['q-0002']);
+
+    // an entry filed by hand afterwards keeps the ledger, and a new report gets the next id
+    fileEntry(ROOT, { type: 'question', target: { topic: 't' }, from: 'owner', text: 'x' }, GRAPH);
+    expect(loadQueue(ROOT).reports_filed).toEqual(['r1', 'r2']);
+    const next = fileReports(ROOT, [report('r3', 3, { kind: 'page', id: '/session' })], GRAPH);
+    expect(next.map((e) => [e.id, e.target])).toEqual([['q-0004', { page: '/session' }]]);
+  });
+
+  test('the validator reports an entry whose report id is missing from the ledger', () => {
+    reset();
+    fileReports(ROOT, [report('r1', 1, { kind: 'page', id: '/session' })], GRAPH);
+    const text = readFileSync(join(ROOT, QUEUE_FILE), 'utf8');
+    writeFileSync(join(ROOT, QUEUE_FILE), text.replace(/reports_filed:[\s\S]*$/, ''));
+    expect(queueProblems(ROOT, GRAPH)).toEqual([
+      `${QUEUE_FILE}: q-0001 — report r1 is not in reports_filed`,
+    ]);
+  });
+
+  test('the session-start notice is silent without progress/, and counts unfiled reports per profile', () => {
+    reset();
+    const read = () => [report('r1', 1, { kind: 'page', id: '/session' })];
+    expect(unfiledReportNotice(ROOT, read)).toEqual([]);
+    mkdirSync(join(ROOT, 'progress/learner'), { recursive: true });
+    mkdirSync(join(ROOT, 'progress/empty'), { recursive: true });
+    writeFileSync(join(ROOT, 'progress/learner/2026-12-10.json'), '{}');
+    try {
+      expect(unfiledReportNotice(ROOT, read)).toEqual([
+        '1 report from the app is not filed — run `bun run queue --reports --profile learner`.',
+      ]);
+      expect(
+        unfiledReportNotice(ROOT, () => {
+          throw new Error('unreadable');
+        }),
+      ).toEqual([]);
+      fileReports(ROOT, read(), GRAPH);
+      expect(unfiledReportNotice(ROOT, read)).toEqual([]);
+    } finally {
+      rmSync(join(ROOT, 'progress'), { recursive: true, force: true });
+    }
   });
 });

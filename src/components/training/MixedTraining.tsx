@@ -487,6 +487,7 @@ export default function MixedTraining({
           )}
           <ItemView
             instanceKey={`${round}-${entry.uid}`}
+            setId={entry.setId}
             item={entry.item}
             lang={lang}
             onResult={handleResult}

@@ -118,6 +118,8 @@ export function AnliegenForm({
 function targetLink(target: Target): { label: string; href: string } {
   if (target.topic) return { label: `Thema ${target.topic}`, href: href('thema', target.topic) };
   if (target.kind) return { label: `alle: ${target.kind}`, href: href('materialien') };
+  // A page of the learner app holds no single source the workbench could open.
+  if (target.page) return { label: `Seite ${target.page}`, href: href('materialien') };
   return {
     label: `${target.file}${target.item ? ` · ${target.item}` : ''}`,
     href: href('quelle', undefined, { pfad: target.file }),

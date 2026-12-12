@@ -18,7 +18,9 @@ ask him to file something with a CLI — he says it in chat and you file it.
 
 Run these, then show the result as a short status, at most eight lines:
 
-1. `bun run queue` — what the owner filed or answered. That is the session's first work.
+1. `bun run queue` — what the owner filed or answered. That is the session's first work. If it
+   says reports from the app are not filed, run the `--reports --profile <name>` command it names
+   (after a pull, step 2) and read the entries it files: they are his, from inside the app.
 2. `source setenv.sh && bun run progress:audit --profile vitaly --pull` into a scratchpad file.
    Read from it only: the grading-rulings line, the three "N/M readable competences at ≥80%"
    lines, the translate score, and the top of *Focus signals*. If renderings await review, say

@@ -192,6 +192,13 @@ GitHub Release notes.
 
 ### Added
 
+- **You can report a mistake from inside the app.** After you answer an exercise, on the back of a
+  flashcard, and at the bottom of every page, *Fehler melden* opens a small box for what is wrong.
+  The report names the exercise or card and keeps your answer, so nothing has to be remembered
+  later. It is saved with your progress and leaves the device with the next sync or export; it
+  never counts as an answer. **Update every device:** an older app cannot read progress saved by this
+  version, so it stops syncing (it never overwrites it) until it is updated.
+
 - **The strong-verb patterns are explained.** The Präteritum article has a new table of the
   Ablautreihen, with example verbs for each series of stem vowels (*schreiben – schrieb –
   geschrieben*), and the Stammformen exercise tables now say what their titles mean.
