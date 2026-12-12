@@ -1,0 +1,140 @@
+# Delayed probe family 3 of 3, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, what somebody will do next after an offer of learning has met
+# an objection, in a short exchange in which the offer is presented, an objection is raised
+# and a way round it is named. Three parallel audio-comprehension variants, each on its own
+# recording, served in authoring order across the 2/7/21 delays — one retention curve over
+# one skill.
+#
+# Each variant is a different small offer of learning (an evening course at an adult
+# education centre, homework help at a school, a computer course in a library), spoken by
+# two walk-on voices, never the cast. Each dialogue names the offer, an objection (shifts,
+# money and a training day, no laptop at home) and a way the offer can still be taken up,
+# and ends in the person's next step, so the question has one target. The other options
+# are the offer as first presented, the step taken in a different order or at a different
+# time, and a step mentioned in the scene that is not the decision.
+#
+# Untagged, like the listening items of the task set: following an offer and an objection
+# by ear is comprehension, and no registered tag names a mishearing.
+#
+# Content fresh against the task set and the practice union: no master's course, no boss,
+# no loan, and none of the three next steps is said anywhere else in the topic.
+#
+# arming: the three detail items of the task set, in which the learner tells how a course
+# runs, how it is paid for and what the person does next. The gist item is left out:
+# saying what a conversation is about is not following an offer and its objection.
+topic: wissenschaft-bildung
+role: probe
+title:
+  en: "Delayed check — what does the person do next?"
+  ru: "Отложенная проверка — что человек сделает дальше?"
+  uk: "Відкладена перевірка — що людина зробить далі?"
+  de: "Späterer Check — was tut die Person als Nächstes?"
+arming:
+  - b2/wissenschaft-bildung-aufgabe::aufgabe-wann-ist-unterricht
+  - b2/wissenschaft-bildung-aufgabe::aufgabe-rest-der-kosten
+  - b2/wissenschaft-bildung-aufgabe::aufgabe-was-timo-am-montag-tut
+items:
+  - id: variant-a
+    outcomes: [angebot-und-einwand-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. Somebody is offered a course and has an objection: listen for what he will do next — not only for the offer or the problem — then choose the answer."
+      ru: "Короткий обмен репликами. Человеку предлагают курс, а у него есть возражение: услышьте, что он сделает дальше, а не только само предложение или проблему, и выберите ответ."
+      uk: "Короткий обмін репліками. Людині пропонують курс, а в неї є заперечення: почуйте, що вона зробить далі, а не лише саму пропозицію чи проблему, і виберіть відповідь."
+      de: "Ein kurzes Gespräch. Jemandem wird ein Kurs angeboten, und er hat einen Einwand: Achte darauf, was er als Nächstes tut — nicht nur auf das Angebot oder das Problem —, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Berater", text: "Der Deutschkurs B2 ist immer dienstags um sieben, hier bei uns in der Volkshochschule." }
+        - { speaker: "Kunde", text: "Genau das ist mein Problem. Ich arbeite in Schichten, jede zweite Woche abends." }
+        - { speaker: "Berater", text: "Dann gibt es noch den Online-Kurs. Die Stunden lassen sich auch später am Computer ansehen." }
+        - { speaker: "Kunde", text: "Und die Prüfung am Ende? Die mache ich dann auch online?" }
+        - { speaker: "Berater", text: "Nein, die ist hier im Haus abzulegen. Aber erst im Juli." }
+        - { speaker: "Kunde", text: "Gut, dann nehme ich den Online-Kurs. Ich melde mich gleich morgen an." }
+    recording: ls-probe-wissenschaft-bildung-hoeren-01
+    question: "Was macht der Kunde als Nächstes?"
+    options:
+      - "Er kommt ab nächster Woche dienstags um sieben in die Volkshochschule."
+      - "Er meldet sich morgen für den Online-Kurs an."
+      - "Er macht im Juli die Prüfung online."
+      - "Er fragt bei der Arbeit, ob er abends frei haben kann."
+    correct: 1
+    translation:
+      en: "What does the customer do next?"
+      ru: "Что клиент сделает дальше?"
+      uk: "Що клієнт зробить далі?"
+    explain:
+      en: "„Gut, dann nehme ich den Online-Kurs. Ich melde mich gleich morgen an.“ Tuesday at seven is the course as first offered, and his shifts rule it out. The exam is in July, but not online: „die ist hier im Haus abzulegen“ — it has to be taken in the building. He never says he will ask for different shifts: the online course is the way round them."
+      ru: "„Gut, dann nehme ich den Online-Kurs. Ich melde mich gleich morgen an.“ Вторник в семь — это курс в том виде, в каком его предложили сначала, и сменная работа его исключает. Экзамен в июле, но не онлайн: „die ist hier im Haus abzulegen“ — сдавать его нужно на месте. О том, что он попросит другие смены, он не говорит: онлайн-курс и есть обходной путь."
+      uk: "„Gut, dann nehme ich den Online-Kurs. Ich melde mich gleich morgen an.“ Вівторок о сьомій — це курс у тому вигляді, у якому його запропонували спершу, і змінна робота його виключає. Іспит у липні, але не онлайн: „die ist hier im Haus abzulegen“ — складати його треба на місці. Про те, що він попросить інші зміни, він не каже: онлайн-курс і є обхідний шлях."
+      de: "„Gut, dann nehme ich den Online-Kurs. Ich melde mich gleich morgen an.“ Dienstag um sieben ist der Kurs, wie er zuerst angeboten wird, und die Schichten machen ihn unmöglich. Die Prüfung ist im Juli, aber nicht online: „die ist hier im Haus abzulegen“. Dass er um andere Schichten bittet, sagt er nicht: Der Online-Kurs ist der Weg um das Problem herum."
+
+  - id: variant-b
+    outcomes: [angebot-und-einwand-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. A father is offered help for his son and has an objection: listen for what he will do next — not only for the offer or the problem — then choose the answer."
+      ru: "Короткий обмен репликами. Отцу предлагают помощь для сына, а у него есть возражение: услышьте, что он сделает дальше, а не только само предложение или проблему, и выберите ответ."
+      uk: "Короткий обмін репліками. Батькові пропонують допомогу для сина, а в нього є заперечення: почуйте, що він зробить далі, а не лише саму пропозицію чи проблему, і виберіть відповідь."
+      de: "Ein kurzes Gespräch. Einem Vater wird Hilfe für seinen Sohn angeboten, und er hat einen Einwand: Achte darauf, was er als Nächstes tut — nicht nur auf das Angebot oder das Problem —, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Lehrerin", text: "Ihr Sohn braucht in Mathe etwas Hilfe, sonst wird die Prüfung im Sommer schwer." }
+        - { speaker: "Mann", text: "Ich weiß. Aber Nachhilfe ist für uns im Moment kaum bezahlbar." }
+        - { speaker: "Lehrerin", text: "Die Schule hat eine Hausaufgabenhilfe, die ist kostenlos. Mittwochs von zwei bis vier." }
+        - { speaker: "Mann", text: "Mittwochs hat er aber Fußballtraining." }
+        - { speaker: "Lehrerin", text: "Das lässt sich lösen. Freitags gibt es die Hausaufgabenhilfe auch." }
+        - { speaker: "Mann", text: "Dann melde ich ihn für freitags an. Das sage ich ihm heute Abend." }
+    recording: ls-probe-wissenschaft-bildung-hoeren-02
+    question: "Was macht der Vater als Nächstes?"
+    options:
+      - "Er meldet seinen Sohn für die Hausaufgabenhilfe am Mittwoch an."
+      - "Er sucht für seinen Sohn einen Lehrer für private Nachhilfe."
+      - "Er meldet seinen Sohn für die Hausaufgabenhilfe am Freitag an."
+      - "Er meldet seinen Sohn mittwochs vom Fußballtraining ab."
+    correct: 2
+    translation:
+      en: "What does the father do next?"
+      ru: "Что отец сделает дальше?"
+      uk: "Що батько зробить далі?"
+    explain:
+      en: "„Dann melde ich ihn für freitags an.“ Wednesday is when the help is first offered, and the football training clashes with it; the teacher's answer is the Friday: „Das lässt sich lösen. Freitags gibt es die Hausaufgabenhilfe auch.“ Private lessons are what the father cannot afford — „kaum bezahlbar“ —, and the training stays as it is."
+      ru: "„Dann melde ich ihn für freitags an.“ Среда — день, на который помощь предложили сначала, и с ней совпадает футбольная тренировка; ответ учительницы — пятница: „Das lässt sich lösen. Freitags gibt es die Hausaufgabenhilfe auch.“ Частные уроки отец оплатить не может — „kaum bezahlbar“, — а тренировка остаётся как есть."
+      uk: "„Dann melde ich ihn für freitags an.“ Середа — день, на який допомогу запропонували спершу, і на неї припадає футбольне тренування; відповідь учительки — п'ятниця: „Das lässt sich lösen. Freitags gibt es die Hausaufgabenhilfe auch.“ Приватні уроки батько оплатити не може — „kaum bezahlbar“, — а тренування лишається як є."
+      de: "„Dann melde ich ihn für freitags an.“ Am Mittwoch wird die Hilfe zuerst angeboten, und da ist das Fußballtraining; die Antwort der Lehrerin ist der Freitag: „Das lässt sich lösen. Freitags gibt es die Hausaufgabenhilfe auch.“ Private Nachhilfe kann der Vater nicht bezahlen — „kaum bezahlbar“ —, und das Training bleibt, wie es ist."
+
+  - id: variant-c
+    outcomes: [angebot-und-einwand-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. A man would like to take a course and has an objection: listen for what he will do next — not only for the offer or the problem — then choose the answer."
+      ru: "Короткий обмен репликами. Мужчина хотел бы пойти на курс, а у него есть возражение: услышьте, что он сделает дальше, а не только само предложение или проблему, и выберите ответ."
+      uk: "Короткий обмін репліками. Чоловік хотів би піти на курс, а в нього є заперечення: почуйте, що він зробить далі, а не лише саму пропозицію чи проблему, і виберіть відповідь."
+      de: "Ein kurzes Gespräch. Ein Mann möchte einen Kurs machen und hat einen Einwand: Achte darauf, was er als Nächstes tut — nicht nur auf das Angebot oder das Problem —, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Teilnehmer", text: "Ich möchte gern den Computerkurs in der Bibliothek machen. Aber ich habe zu Hause keinen Laptop." }
+        - { speaker: "Mitarbeiterin", text: "Das ist kein Problem. Im Kurs bekommt jeder einen Laptop von uns." }
+        - { speaker: "Teilnehmer", text: "Und zum Üben zu Hause?" }
+        - { speaker: "Mitarbeiterin", text: "Die Laptops lassen sich auch für eine Woche leihen. Dafür ist der Bibliotheksausweis mitzubringen." }
+        - { speaker: "Teilnehmer", text: "Wunderbar. Dann komme ich am Montag zur ersten Stunde und bringe meinen Ausweis gleich mit." }
+        - { speaker: "Mitarbeiterin", text: "Schön. Einen Laptop müssen Sie also nicht kaufen." }
+    recording: ls-probe-wissenschaft-bildung-hoeren-03
+    question: "Was macht der Mann als Nächstes?"
+    options:
+      - "Er kauft sich vor dem Kurs einen Laptop."
+      - "Er leiht sich heute einen Laptop und übt eine Woche zu Hause."
+      - "Er bekommt am Montag einen neuen Bibliotheksausweis."
+      - "Er kommt am Montag zur ersten Stunde und bringt seinen Ausweis mit."
+    correct: 3
+    translation:
+      en: "What does the man do next?"
+      ru: "Что мужчина сделает дальше?"
+      uk: "Що чоловік зробить далі?"
+    explain:
+      en: "„Dann komme ich am Montag zur ersten Stunde und bringe meinen Ausweis gleich mit.“ Lending a laptop for a week is possible — „Die Laptops lassen sich auch für eine Woche leihen“ —, but it needs the card, which he brings on Monday; he takes nothing home today. Buying one is what he does not have to do: „Einen Laptop müssen Sie also nicht kaufen.“ And he already has a library card; he only has to bring it."
+      ru: "„Dann komme ich am Montag zur ersten Stunde und bringe meinen Ausweis gleich mit.“ Взять ноутбук на неделю можно — „Die Laptops lassen sich auch für eine Woche leihen“, — но для этого нужен читательский билет, который он принесёт в понедельник; сегодня он ничего домой не берёт. Покупать ноутбук как раз не надо: „Einen Laptop müssen Sie also nicht kaufen.“ А читательский билет у него уже есть — его нужно лишь принести."
+      uk: "„Dann komme ich am Montag zur ersten Stunde und bringe meinen Ausweis gleich mit.“ Узяти ноутбук на тиждень можна — „Die Laptops lassen sich auch für eine Woche leihen“, — але для цього потрібен читацький квиток, який він принесе в понеділок; сьогодні він нічого додому не бере. Купувати ноутбук якраз не треба: „Einen Laptop müssen Sie also nicht kaufen.“ А читацький квиток у нього вже є — його треба лише принести."
+      de: "„Dann komme ich am Montag zur ersten Stunde und bringe meinen Ausweis gleich mit.“ Einen Laptop für eine Woche leihen geht — „Die Laptops lassen sich auch für eine Woche leihen“ —, aber dafür braucht man den Ausweis, und den bringt er am Montag; heute nimmt er nichts mit nach Hause. Kaufen muss er gerade nichts: „Einen Laptop müssen Sie also nicht kaufen.“ Und einen Bibliotheksausweis hat er schon; er muss ihn nur mitbringen."

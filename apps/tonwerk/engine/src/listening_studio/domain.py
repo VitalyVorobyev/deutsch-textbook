@@ -220,7 +220,7 @@ def _below_hundred(word: str) -> int | None:
 
 
 def german_number(word: str) -> str | None:
-    """A written-out German numeral 0-999 as digits, or None if the word is not one.
+    """A written-out German numeral 0-999 999 as digits, or None if the word is not one.
 
     Written German closes numerals up into a single word, so `sechshundertzwölf` is one token
     where Whisper writes `612`. A lookup table cannot hold that: it would need every value in the
@@ -240,17 +240,30 @@ def german_number(word: str) -> str | None:
         return None
     if word == "null":
         return "0"
+    # A price or a fee is said in thousands: `achttausend Euro` comes back as `8000 Euro`. The
+    # thousands are the same three pieces again, so they are parsed by the function below them.
+    head, thousand, tail = word.partition("tausend")
+    if thousand:
+        thousands = 1 if head in ("", "ein") else _below_thousand(head)
+        rest = 0 if not tail else _below_thousand(tail)
+        if thousands is None or rest is None:
+            return None
+        return str(thousands * 1000 + rest)
+    value = _below_thousand(word)
+    return None if value is None else str(value)
+
+
+def _below_thousand(word: str) -> int | None:
     head, hundred, tail = word.partition("hundert")
     if hundred:
         hundreds = 1 if head == "" else _UNITS.get(head)
         if hundreds is None:
             return None
         if not tail:
-            return str(hundreds * 100)
+            return hundreds * 100
         rest = _below_hundred(tail)
-        return None if rest is None else str(hundreds * 100 + rest)
-    value = _below_hundred(word)
-    return None if value is None else str(value)
+        return None if rest is None else hundreds * 100 + rest
+    return _below_hundred(word)
 
 
 #: Ordinals whose stem is not the cardinal: erst-, dritt-, siebt-, and acht- (which swallows the

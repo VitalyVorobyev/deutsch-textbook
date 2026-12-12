@@ -13,6 +13,15 @@ GitHub Release notes.
 
 ### Added
 
+- **B2.7 Wissenschaft & Bildung, the seventh B2 unit.** It teaches two short ways of saying what
+  can or must be done without saying who does it (*Der Kurs lässt sich mit der Arbeit verbinden*,
+  *Die Anmeldung ist bis Januar einzureichen*), adjectives in *-bar*, *-reich* and *-voll*, the
+  gender that a noun's ending gives away, and one consequence in three forms (*so … dass*,
+  *folglich*, *infolge der Doppelbelastung*). You present a course aloud and write a short report
+  on a study. In its listening task Timo shows Mira the leaflet of an evening course for his
+  master craftsman's certificate, and Mira answers with a study about the many who give up. The
+  unit has an article, a reading, a word deck and four recordings.
+
 - **Your whole history in Fortschritt → Aktivität.** The activity calendar still opens on the last
   13 weeks; arrows beside it now page back through every earlier week, to the first day you
   practised. The day streak still counts your whole history.

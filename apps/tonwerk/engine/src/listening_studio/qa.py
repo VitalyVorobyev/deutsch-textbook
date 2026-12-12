@@ -41,6 +41,9 @@ def check_units(
 
     lines: list[LineQA] = []
     failures: list[str] = []
+    #: Words said in some line whose take is not letter-identical to its script; only those can
+    #: be missing from the whole recording.
+    in_differing_lines: set[str] = set()
     protected = {word.casefold() for phrase in vocabulary for word in normalized_words(phrase)}
     if grammar_target:
         protected.update(normalized_words(grammar_target))
@@ -48,10 +51,16 @@ def check_units(
         actual = transcripts.get(unit_id, "")
         wer = word_error_rate(want, actual)
         actual_words = set(normalized_words(actual))
+        # The word boundary is the ASR's guess here as in `word_error_rate`: a take said from
+        # `so dass` came back `sodass`, and one said from `sodass` came back `so dass`. When the
+        # two sequences are the same letters, no protected word can be missing from the speech.
+        same_letters = "".join(normalized_words(want)) == "".join(normalized_words(actual))
+        if not same_letters:
+            in_differing_lines.update(normalized_words(want))
         unit_protected = sorted(
             word
             for word in protected
-            if word in normalized_words(want) and word not in actual_words
+            if word in normalized_words(want) and word not in actual_words and not same_letters
         )
         passed = (
             bool(actual.strip())
@@ -84,7 +93,8 @@ def check_units(
         failures.append(f"full WER {full_wer:.1%} exceeds {FULL_WER_LIMIT:.0%}")
     expected_words = set(normalized_words(expected_full))
     missing_full = sorted(
-        {word for word in protected if word in expected_words} - set(normalized_words(actual_full))
+        {word for word in protected if word in expected_words and word in in_differing_lines}
+        - set(normalized_words(actual_full))
     )
     if missing_full:
         failures.append("full audio is missing protected tokens: " + ", ".join(missing_full))
