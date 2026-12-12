@@ -135,6 +135,39 @@ def test_a_preset_file_with_an_unknown_delta_is_refused() -> None:
         DifficultyPresets.model_validate(document)
 
 
+# -- level pace ---------------------------------------------------------------
+
+
+def test_the_shipped_level_pace_leaves_b1_and_b2_as_they_were_rendered() -> None:
+    """At exactly 1.0 a level's renders keep every node hash, and with them their published bytes.
+
+    A1 and A2 are the levels the exam measurement moved; both must speed up, never slow down.
+    """
+
+    level_pace = load_difficulty_presets(REPO).level_pace
+    assert (level_pace.B1, level_pace.B2) == (1.0, 1.0)
+    assert 1.0 < level_pace.A1 < level_pace.A2
+
+
+def test_a_level_pace_must_state_every_level_within_its_bounds() -> None:
+    """A forgotten level would otherwise render at 1.0 without anyone having decided so."""
+
+    document = yaml.safe_load((REPO / DIFFICULTY_PATH).read_text())
+    del document["level_pace"]["B2"]
+    with pytest.raises(ValueError, match="B2"):
+        DifficultyPresets.model_validate(document)
+
+    document = yaml.safe_load((REPO / DIFFICULTY_PATH).read_text())
+    document["level_pace"]["A2"] = 11.5
+    with pytest.raises(ValueError, match="A2"):
+        DifficultyPresets.model_validate(document)
+
+    document = yaml.safe_load((REPO / DIFFICULTY_PATH).read_text())
+    document["level_pace"]["C1"] = 1.0
+    with pytest.raises(ValueError, match="C1"):
+        DifficultyPresets.model_validate(document)
+
+
 # -- overrides ----------------------------------------------------------------
 
 

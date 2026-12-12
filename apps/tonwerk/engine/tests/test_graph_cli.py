@@ -17,6 +17,11 @@ from listening_studio.scene import cli as scene_cli
 from listening_studio.storage import Store
 from test_graph_render import cafe_scene, narration_scene, tone_in_store
 
+#: The checkout, for `--repo`: the cafe fixture is an A2 dialogue, so its render reads the level
+#: pace from `data/acoustic-difficulty.yaml`, and the verb's default `--repo` is the working
+#: directory, which under pytest is the engine's.
+REPO = str(Path(__file__).resolve().parents[4])
+
 
 @pytest.fixture
 def studio(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Store:
@@ -36,7 +41,8 @@ def seeded(store: Store):  # type: ignore[no-untyped-def]
 def test_render_emits_the_envelope_and_records_audio_generated(studio: Store) -> None:
     scene = seeded(studio)
     result = runner.invoke(
-        scene_cli.app, ["render", scene.slug, "--test-adapter", "--engine", "fake", "--json"]
+        scene_cli.app,
+        ["render", scene.slug, "--repo", REPO, "--test-adapter", "--engine", "fake", "--json"],
     )
     assert result.exit_code == 0, result.output
     payload = json.loads(result.stdout)
@@ -56,7 +62,7 @@ def test_render_emits_the_envelope_and_records_audio_generated(studio: Store) ->
 
 def test_a_second_render_is_all_cache_and_leaves_the_stage_alone(studio: Store) -> None:
     scene = seeded(studio)
-    args = ["render", scene.slug, "--test-adapter", "--engine", "fake", "--json"]
+    args = ["render", scene.slug, "--repo", REPO, "--test-adapter", "--engine", "fake", "--json"]
     runner.invoke(scene_cli.app, args)
     again = runner.invoke(scene_cli.app, args)
     assert again.exit_code == 0, again.output
@@ -69,7 +75,9 @@ def test_the_fake_engine_needs_the_test_adapter_flag(studio: Store) -> None:
     """The gate the dialogue and reading verbs already carry, on the scene verbs too."""
 
     scene = seeded(studio)
-    result = runner.invoke(scene_cli.app, ["render", scene.slug, "--engine", "fake"])
+    result = runner.invoke(
+        scene_cli.app, ["render", scene.slug, "--repo", REPO, "--engine", "fake"]
+    )
     assert result.exit_code != 0
     assert "test-adapter" in flat(result.output)
 
@@ -85,7 +93,9 @@ def test_a_scene_cast_on_the_fake_engine_needs_it_too(studio: Store) -> None:
 
 def test_an_unknown_engine_is_refused_by_name(studio: Store) -> None:
     scene = seeded(studio)
-    result = runner.invoke(scene_cli.app, ["render", scene.slug, "--engine", "elevenlabs"])
+    result = runner.invoke(
+        scene_cli.app, ["render", scene.slug, "--repo", REPO, "--engine", "elevenlabs"]
+    )
     assert result.exit_code != 0 and "unknown engine elevenlabs" in flat(result.output)
 
 
@@ -106,7 +116,8 @@ def test_qa_stores_its_report_and_advances_the_stage(
 ) -> None:
     scene = seeded(studio)
     runner.invoke(
-        scene_cli.app, ["render", scene.slug, "--test-adapter", "--engine", "fake", "--json"]
+        scene_cli.app,
+        ["render", scene.slug, "--repo", REPO, "--test-adapter", "--engine", "fake", "--json"],
     )
     spoken = {utterance.id: utterance.spoken_text() for utterance in scene.script}
 
@@ -142,7 +153,8 @@ def test_qa_fails_fast_when_the_local_asr_runtime_is_absent(
 
     scene = seeded(studio)
     runner.invoke(
-        scene_cli.app, ["render", scene.slug, "--test-adapter", "--engine", "fake", "--json"]
+        scene_cli.app,
+        ["render", scene.slug, "--repo", REPO, "--test-adapter", "--engine", "fake", "--json"],
     )
 
     def absent(path: Path) -> str:
@@ -160,7 +172,8 @@ def test_a_narration_scene_renders_through_the_same_verb(studio: Store) -> None:
     scene = narration_scene()
     studio.create_scene(scene)
     result = runner.invoke(
-        scene_cli.app, ["render", scene.slug, "--test-adapter", "--engine", "fake", "--json"]
+        scene_cli.app,
+        ["render", scene.slug, "--repo", REPO, "--test-adapter", "--engine", "fake", "--json"],
     )
     assert result.exit_code == 0, result.output
     payload = json.loads(result.stdout)

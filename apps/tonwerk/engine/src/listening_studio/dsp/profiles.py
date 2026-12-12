@@ -231,10 +231,33 @@ class DifficultyPreset(DifficultyDeltas):
         )
 
 
+#: The CEFR levels a scene brief can name, which are exactly the levels `LevelPace` must state.
+PaceLevel = Literal["A1", "A2", "B1", "B2"]
+
+
+class LevelPace(Strict):
+    """One pace factor per CEFR level, multiplied into every utterance's pace at render time.
+
+    Every level is required, so a level the file forgot is a load error rather than a silent 1.0.
+    The bounds are a calibration's, not the model's: the factor brings a level's recordings to a
+    measured target and is clamped together with the line's own pace (`graph.render`), so a value
+    far from 1 is a typo rather than a decision.
+    """
+
+    A1: float = Field(ge=0.8, le=1.25)
+    A2: float = Field(ge=0.8, le=1.25)
+    B1: float = Field(ge=0.8, le=1.25)
+    B2: float = Field(ge=0.8, le=1.25)
+
+    def for_level(self, level: PaceLevel) -> float:
+        return float(getattr(self, level))
+
+
 class DifficultyPresets(Strict):
-    """`data/acoustic-difficulty.yaml`, whole."""
+    """`data/acoustic-difficulty.yaml`, whole: the variant presets and the level pace."""
 
     version: Literal[1] = 1
+    level_pace: LevelPace
     presets: dict[str, DifficultyPreset] = Field(min_length=1)
 
     @model_validator(mode="after")

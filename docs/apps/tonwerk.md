@@ -167,7 +167,9 @@ instructions.
 6. Press **Automatisch prüfen**. It transcribes the master and holds it against the script, and
    fails a scene whose background is missing from the mix. The
    timeline that appears is *measured* — where each turn, bed and event actually landed after pace,
-   overlap and the difficulty deltas — not what the document asked for. Each piece shows its own
+   overlap and the difficulty deltas — not what the document asked for. A dialogue line is heard at
+   its own pace times its level's pace from `data/acoustic-difficulty.yaml`, which brings A2 up to
+   the exam's rate and A1 halfway to it, so an A2 line set to 0.86 plays at about 0.99. Each piece shows its own
    track's waveform. A click on the time scale plays the master from that moment, and a click on a
    piece (or Enter on it) plays that track alone, from where it starts.
 7. To change the timing, drag on the timeline after a render:
@@ -340,9 +342,9 @@ The rest of `atlas-listening` serves the same scene pipeline from a shell:
 - `evaluate voices` compares candidate voice checkpoints on the roster and writes a blind
   listening page; `evaluate reveal` unblinds your choices. Nothing it makes can be published.
 - The `scene` sub-app validates, creates, renders, checks and publishes one scene.
-  `scene regenerate-corpus` re-renders and checks the published dialogue corpus in one process,
-  and it stops before publishing. `scene archive`, `scene fork` and `scene reap` are the
-  Bibliothek's three operations.
+  `scene regenerate-corpus` converts, renders and checks the dialogues published before scenes
+  existed in one process, and it stops before publishing. `scene archive`, `scene fork` and
+  `scene reap` are the Bibliothek's three operations.
 
 They are documented in [`../../apps/tonwerk/engine/README.md`](../../apps/tonwerk/engine/README.md).
 

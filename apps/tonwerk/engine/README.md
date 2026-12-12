@@ -331,6 +331,22 @@ every field is a **delta against what the scene's author wrote**: `ambience_gain
 `distance`, `pace`, `overlap_ms`. `natural` is exactly the identity. A `DifficultyVariant.overrides`
 replaces individual deltas by the same key names, and a key outside the vocabulary is refused.
 
+The same file holds the **level pace**: one factor per CEFR level, all four required (A1 1.085,
+A2 1.15, B1 and B2 1.0). It is a measurement rather than an editorial guess: the exam's Hören
+recordings over the course's at that level, by `measure-pace` ([above](#measuring-pace)). A line's
+pace at render time is its own `pace` × the variant's `pace` delta × its scene's level pace
+(`brief.level`), clamped **once**, after every factor, to the model's 0.7–1.3, so a line at the
+0.7 floor still gains its level's whole factor (`graph.render._variant_pace`). A narration takes
+none, because its profile's `pace_by_level` is already in every line's pace, and neither does a
+scene with no brief. A levelled scene is refused when the file is missing. The resolved pace is
+the pace node's one varying parameter, so changing a level's factor re-paces exactly that level's
+takes and leaves synthesis cached, a level at 1.0 renders the same nodes as before levels were
+paced, and a published scene's re-render reports a changed master, which sends it back to
+`audio_generated` for QA. `render.json`'s `acoustics` block records `level` and `level_pace`.
+Only the take is stretched: `pause_after_ms` is added after it and stays as authored, while the
+silence the model leaves at a take's edges (about 330 ms before and 40 ms after the median A2 take)
+shortens with it.
+
 In the graph: a device chain and the distance formula go into the **track** node's filter chain; the
 room is a **send-return on the mix** — every dialogue and sfx stem is split, its send gain applied,
 the sum **padded by the impulse response's length** (pre-delay plus RT60) and convolved by a single
@@ -381,9 +397,10 @@ WavLM weights are absent the report says `"speaker_qa": "weights-missing"`; an o
 read exactly like a report that passed identity. Whisper is MLX and macOS-local, so in CI the verb
 fails fast with a readable message and the unit tests inject `transcribe_fn`.
 
-`scene regenerate-corpus` converts, renders and QAs the published dialogue corpus in one process,
-so the Qwen warm-up is paid once; it stops before publishing, and a failure is a row, not an exit
-(`scene/wave.py`).
+`scene regenerate-corpus` converts, renders and QAs the dialogues published before scenes existed
+(a version-1 manifest; `scene.convert.published_dialogue_ids`) in one process, so the Qwen warm-up
+is paid once; it stops before publishing, and a failure is a row, not an exit (`scene/wave.py`). A
+scene that is already in the store is re-rendered with `scene render` and `scene qa`.
 
 ## Publishing, and the optional approval
 
@@ -457,7 +474,8 @@ which `evaluate reveal` reads). The run's takes were already conformed at the ch
 pace, and `atempo` scales the rate linearly, so the pace is `target × old pace / measured median`,
 rounded to two places and held to the catalog's 0.7–1.15. `--target-wps` sets another target. A role takes the pace on every line it speaks once a scene adopts the catalog voice
 (`scene.casting.adopt_catalog_voice`); a narration composes it with its level's pace
-(`catalog_pace`).
+(`catalog_pace`), and a dialogue's level pace is applied on top at render time
+([above](#acoustics-rooms-devices-and-difficulty)).
 
 ## Consent-gated voice cloning
 
