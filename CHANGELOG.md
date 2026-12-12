@@ -28,6 +28,11 @@ GitHub Release notes.
 
 ### Changed
 
+- **A1 and A2 dialogues are spoken faster, closer to the exam.** 76 recordings were rendered again
+  from the same voices and takes: A2 at the pace measured in the official exam audio, A1 about
+  halfway there. Words, voices and pauses between turns are unchanged; each recording is a few
+  seconds shorter.
+
 - **Looking at a higher level no longer starts it.** Opening a B2 page used to put that unit's
   exercises, new words and delayed checks into the daily session at once. Now a new level opens
   when you finish the previous level's Abschlusstest, complete the first lesson of the new level on
