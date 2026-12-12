@@ -52,7 +52,7 @@ interface Props {
   set: ExamSetSpec;
   module: ExamModuleSpec;
   mode: ExamMode;
-  /** Called exactly once per run — the parent turns it into the single `recordExamRun` call. */
+  /** Called exactly once per run — the parent keeps it as the one record of that run. */
   onFinish: (run: ExamRunRecord, timedOut: boolean) => void;
 }
 

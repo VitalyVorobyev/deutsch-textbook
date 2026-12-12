@@ -31,6 +31,7 @@ import DocumentStimulus from './DocumentStimulus';
 import ReportMistake from '../ReportMistake';
 import { itemReportId } from '../../lib/reports';
 import type { Teil } from '../../lib/exam-practice';
+import type { RoundAnswer } from '../../lib/exam-runs';
 
 interface Props {
   setId: string;
@@ -44,8 +45,12 @@ interface Props {
   recording?: RecordingScript;
   /** The exam Teile the items fall into; the progress dots are then grouped by Teil. */
   teile?: readonly Teil[] | null;
-  /** Called once the last item of a run is answered — its attempt is on its way to the log. */
-  onFinished?: () => void;
+  /**
+   * Called once the last item of a round is answered — its attempt is on its way to the log —
+   * with every answer of the round, in set order. A round resumed after a reload the same day is
+   * the same round; one started over is a new one.
+   */
+  onFinished?: (answered: readonly RoundAnswer[]) => void;
   /** Where the learner goes from the result card, beside "try again" — the path's next set. */
   nextAction?: { label: string; onClick: () => void };
 }
@@ -104,6 +109,10 @@ interface Answered {
   /** attemptScore of the answer — parts-weighted for multi-part items */
   score: number;
   evidence?: 'verified' | 'practice';
+  /** What was given and when, as the attempt logs them — absent on a round saved without them. */
+  given?: string;
+  ts?: number;
+  revision?: number;
 }
 
 interface ItemProps {
@@ -390,13 +399,17 @@ export default function ExerciseSet({
   function handleResult(result: ItemResult) {
     if (!item) return;
     setCurrentDone(true);
-    const next = [
+    const ts = Date.now();
+    const next: Answered[] = [
       ...answered,
       {
         itemId: item.id,
         correct: result.correct,
         score: attemptScore(result),
         evidence: result.evidence,
+        given: result.given,
+        ts,
+        revision: item.revision,
       },
     ];
     setAnswered(next);
@@ -417,9 +430,9 @@ export default function ExerciseSet({
       responseMode: result.responseMode ?? responseModeForItem(item),
       outcomes: item.outcomes,
       practice: result.practice,
-      ts: Date.now(),
+      ts,
     });
-    if (next.length >= items.length) onFinished?.();
+    if (next.length >= items.length) onFinished?.(next);
   }
 
   function next() {

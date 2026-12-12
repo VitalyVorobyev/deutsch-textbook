@@ -30,6 +30,7 @@ import {
   PRIMARY_BUTTON,
   QUIET_BUTTON,
 } from './shared';
+import type { GoetheExamRun } from '../../lib/exam-runs';
 import { AnswerPages, FreeTexts, SelfScorePanel } from './review';
 
 /**
@@ -77,7 +78,9 @@ interface Props {
   /** The clock reached 0:00 and the sheet submitted itself — the learner should hear that. */
   timedOut: boolean;
   /** Runs of this set+module from before this one, oldest first. */
-  earlier: ExamRunRecord[];
+  earlier: GoetheExamRun[];
+  /** Opens one of the earlier runs on this screen. */
+  onOpen?: (run: GoetheExamRun) => void;
   /** Present when the module has a free part: stores the criteria self-assessment. */
   onSelfScore?: (score: number, max: number) => void;
   onAgain: () => void;
@@ -90,6 +93,7 @@ export default function ExamResult({
   run,
   timedOut,
   earlier,
+  onOpen,
   onSelfScore,
   onAgain,
   onOverview,
@@ -105,7 +109,8 @@ export default function ExamResult({
     <section lang="de" className="space-y-4">
       <div className={`${CARD} p-6`}>
         <p className="text-sm text-stone-500 dark:text-stone-400">
-          {set.title} · {MODULE_LABEL[module.module]} · {MODE_LABEL[run.mode]}
+          {set.title} · {MODULE_LABEL[module.module]} · {MODE_LABEL[run.mode]} ·{' '}
+          {formatDay(run.finishedAt)}
         </p>
         <h2 className="mt-1 text-lg font-bold">Ergebnis</h2>
 
@@ -251,12 +256,21 @@ export default function ExamResult({
               </tr>
             </thead>
             <tbody>
-              {[...earlier].reverse().map((previous, index) => (
-                <tr
-                  key={`${previous.finishedAt}-${index}`}
-                  className="text-stone-600 dark:text-stone-300"
-                >
-                  <td className="py-1 pr-3">{formatDay(previous.finishedAt)}</td>
+              {[...earlier].reverse().map((previous) => (
+                <tr key={previous.id} className="text-stone-600 dark:text-stone-300">
+                  <td className="py-1 pr-3">
+                    {onOpen ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpen(previous)}
+                        className="underline decoration-stone-300 underline-offset-2 hover:text-amber-700 dark:decoration-stone-600 dark:hover:text-amber-400"
+                      >
+                        {formatDay(previous.finishedAt)}
+                      </button>
+                    ) : (
+                      formatDay(previous.finishedAt)
+                    )}
+                  </td>
                   <td className="py-1 pr-3">{MODE_SHORT[previous.mode]}</td>
                   <td className="py-1 tabular-nums">{formatRunScore(previous)}</td>
                 </tr>

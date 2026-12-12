@@ -25,6 +25,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StorageRestartRequiredError } from '../lib/managed-store';
 import { initExitFlush } from '../lib/autosync';
 import { resolveProfileState } from '../lib/profile';
+import { runFinishedAt } from '../lib/exam-runs';
 import { PERSISTENCE_DEADLINE_MS, runCardIdMigrationOnce, storageNeedsRestart } from '../lib/store';
 import {
   JOURNAL_EVENT,
@@ -67,6 +68,11 @@ function opTs(op: JournalOp): number {
       return op.answer.ts;
     case 'lid-exam':
       return op.run.submittedAt;
+    case 'exam-run':
+      // A self-assessment is written when it is applied, not when its run finished.
+      return op.run.kind === 'goethe' && op.run.patchedAt !== undefined
+        ? op.run.patchedAt
+        : runFinishedAt(op.run);
   }
 }
 

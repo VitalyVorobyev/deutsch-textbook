@@ -18,11 +18,54 @@
  *  - **Prüfungsmodus gives the recording no replay.** The real Tonträger already contains
  *    every repetition; native `controls` — or the Üben-only Sprungmarken row — would quietly
  *    hand back a listening budget the exam does not give.
+ *  - **A past run opens again, and only where its key is.** The runs travel in the snapshot
+ *    (ADR 0028); on a device without the materials the page lists their scores and says why it
+ *    cannot show their items, and the device-local history from before moves into the profile
+ *    once.
+ *
+ * Only the store's exam-run read and bulk write and the journal's run writer are stubbed, over
+ * one in-memory list; `mock.module` is process-global in bun, so each delegates back to the real
+ * implementation in afterAll (the pattern of tests/lid-question.test.tsx).
  */
-import { afterAll, afterEach, beforeEach, describe, expect, test } from 'bun:test';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import GoetheExamSimulator from '../src/components/pruefung/GoetheExamSimulator';
-import { EXAM_HISTORY_KEY, type ExamManifest, type ExamRunRecord } from '../src/lib/exam-sim';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, mock, test } from 'bun:test';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { ComponentType } from 'react';
+import type { ExamManifest, ExamRunRecord } from '../src/lib/exam-sim';
+import {
+  LEGACY_EXAM_HISTORY_IMPORTED,
+  LEGACY_EXAM_HISTORY_KEY,
+  goetheRun,
+  mergeExamRuns,
+  type ExamRun,
+  type GoetheExamRun,
+} from '../src/lib/exam-runs';
+import * as store from '../src/lib/store';
+import * as journal from '../src/lib/write-journal';
+
+// Captured BEFORE mock.module patches the registry: the namespaces are live-bound.
+const real = {
+  getExamRuns: store.getExamRuns,
+  logExamRuns: store.logExamRuns,
+  logExamRunDurably: journal.logExamRunDurably,
+};
+let kept: ExamRun[] = [];
+const getExamRuns = mock(() => Promise.resolve(kept));
+const logExamRuns = mock((runs: ExamRun[]) => {
+  kept = mergeExamRuns(kept, runs);
+  return Promise.resolve();
+});
+const logExamRunDurably = mock((run: ExamRun) => {
+  kept = mergeExamRuns(kept, [run]);
+  return Promise.resolve();
+});
+mock.module('../src/lib/store', () => ({ ...store, getExamRuns, logExamRuns }));
+mock.module('../src/lib/write-journal', () => ({ ...journal, logExamRunDurably }));
+
+let GoetheExamSimulator: ComponentType<{ level?: string }>;
+beforeAll(async () => {
+  ({ default: GoetheExamSimulator } =
+    await import('../src/components/pruefung/GoetheExamSimulator'));
+});
 
 /**
  * A manifest with the shape of the real ones and none of their content: two modules, one
@@ -135,24 +178,35 @@ const serveManifest = (ok: boolean, body: unknown = MANIFEST) => {
   globalThis.fetch = (async () => ({ ok, json: async () => body })) as unknown as typeof fetch;
 };
 
-const history = (): ExamRunRecord[] => JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY) ?? '[]');
+/** The official runs kept so far, oldest first — what the store would hold. */
+const history = (): GoetheExamRun[] =>
+  kept.filter((run): run is GoetheExamRun => run.kind === 'goethe');
 
 beforeEach(() => {
-  // Only this feature's key: the exam history is deliberately outside the profile store, and
-  // other suites in the same process keep their own state in localStorage.
-  localStorage.removeItem(EXAM_HISTORY_KEY);
+  kept = [];
+  // The one-time import is its own test: elsewhere it has nothing to move.
+  localStorage.removeItem(LEGACY_EXAM_HISTORY_KEY);
+  localStorage.setItem(LEGACY_EXAM_HISTORY_IMPORTED, 'test');
   // happy-dom has no media pipeline; the runner needs play/pause to exist, nothing more.
   HTMLMediaElement.prototype.play = async () => {};
   HTMLMediaElement.prototype.pause = () => {};
 });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  logExamRuns.mockClear();
+  logExamRunDurably.mockClear();
+});
 
 afterAll(() => {
   globalThis.fetch = originalFetch;
   HTMLMediaElement.prototype.play = originalPlay;
   HTMLMediaElement.prototype.pause = originalPause;
-  localStorage.removeItem(EXAM_HISTORY_KEY);
+  localStorage.removeItem(LEGACY_EXAM_HISTORY_KEY);
+  localStorage.removeItem(LEGACY_EXAM_HISTORY_IMPORTED);
+  getExamRuns.mockImplementation(real.getExamRuns as never);
+  logExamRuns.mockImplementation(real.logExamRuns as never);
+  logExamRunDurably.mockImplementation(real.logExamRunDurably as never);
 });
 
 const openDemoSet = async (module: RegExp, mode: RegExp) => {
@@ -435,5 +489,120 @@ describe('Ganze schriftliche Prüfung', () => {
     expect(history().length).toBe(3);
     expect(history().map((run) => run.module)).toEqual(['hoeren', 'lesen', 'schreiben']);
     expect(history().every((run) => run.mode === 'pruefung')).toBe(true);
+  });
+});
+
+describe('past runs', () => {
+  /** A finished Lesen run of the demo set, as the simulator keeps it. */
+  const lesenRun = (over: Partial<ExamRunRecord> = {}): GoetheExamRun =>
+    goetheRun(
+      {
+        setId: 'demo-set',
+        module: 'lesen',
+        mode: 'pruefung',
+        startedAt: '2026-12-01T09:00:00.000Z',
+        finishedAt: '2026-12-01T09:25:00.000Z',
+        raw: 1,
+        rawMax: 3,
+        scaled: 2,
+        scaledMax: 6,
+        answers: { 1: 'f', 2: 'f', 3: 'b' },
+        ...over,
+      },
+      { level: 'a1', title: 'Demo Satz' },
+    );
+
+  test('the set card names the last result, and a past run opens with every item beside the key', async () => {
+    kept = [lesenRun()];
+    serveManifest(true);
+    render(<GoetheExamSimulator level="a1" />);
+    expect(await screen.findByText(/zuletzt 1\/3/)).toBeTruthy();
+
+    fireEvent.click(screen.getByText('Demo Satz'));
+    fireEvent.click(await screen.findByRole('button', { name: /Lesen · 25 Min/ }));
+    expect(screen.getByText('Verlauf')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /1\.12\.2026.*1\/3/ }));
+
+    expect(await screen.findByText('Ergebnis')).toBeTruthy();
+    expect(screen.getByText(/Demo Satz · Lesen · Prüfungsmodus · 1\.12\.2026/)).toBeTruthy();
+    // Item 1: given Falsch, key Richtig — the learner's mark beside the key, from the kept run.
+    const row = screen.getAllByRole('row').find((r) => r.textContent?.startsWith('1'));
+    expect(row?.textContent).toBe('1FalschRichtig✗');
+    // Opening a run writes nothing.
+    expect(logExamRunDurably).not.toHaveBeenCalled();
+  });
+
+  test('without the materials, the level page lists the synced runs and says why it cannot open them', async () => {
+    kept = [
+      lesenRun(),
+      goetheRun(
+        { ...lesenRun(), setId: 'other-b1', startedAt: '2026-12-02T09:00:00.000Z' },
+        { level: 'b1', title: 'Demo B1' },
+      ),
+    ];
+    serveManifest(false, null);
+    render(<GoetheExamSimulator level="a1" />);
+    expect(await screen.findByText(/nicht vorhanden/)).toBeTruthy();
+    const toggle = await screen.findByRole('button', { name: /Frühere Durchgänge \(1\)/ });
+    expect(screen.queryByText('Demo Satz · Lesen')).toBeNull();
+    fireEvent.click(toggle);
+    expect(screen.getByText(/nur dort ansehen, wo die Materialien liegen/)).toBeTruthy();
+    expect(screen.getByText('Demo Satz · Lesen')).toBeTruthy();
+    expect(screen.getByText('1/3')).toBeTruthy();
+    expect(screen.queryByText(/Demo B1/)).toBeNull();
+  });
+
+  test('a self-assessment is written as a second, later copy of the same run', async () => {
+    serveManifest(true);
+    await openDemoSet(/Schreiben · 20 Min/, /Üben · ohne Zeit/);
+    fireEvent.click(screen.getByRole('button', { name: 'Beenden' }));
+    expect(await screen.findByText('Ergebnis')).toBeTruthy();
+    for (const button of screen.getAllByRole('button', { name: '0' })) fireEvent.click(button);
+    fireEvent.click(screen.getByRole('button', { name: /Übernehmen · 0\/10/ }));
+
+    await waitFor(() => expect(logExamRunDurably).toHaveBeenCalledTimes(2));
+    const [first, second] = logExamRunDurably.mock.calls.map(([run]) => run as GoetheExamRun);
+    expect(first!.id).toBe(second!.id);
+    expect(first!.patchedAt).toBeUndefined();
+    expect(second).toMatchObject({ selfScore: 0, selfScoreMax: 10 });
+    expect(second!.patchedAt).toBeGreaterThan(0);
+    expect(history()).toHaveLength(1);
+    expect(history()[0]!.selfScore).toBe(0);
+  });
+});
+
+describe('the device-local history from before', () => {
+  const legacy: ExamRunRecord = {
+    setId: 'demo-set',
+    module: 'hoeren',
+    mode: 'ueben',
+    startedAt: '2026-11-20T08:00:00.000Z',
+    finishedAt: '2026-11-20T08:20:00.000Z',
+    raw: 3,
+    rawMax: 4,
+    scaled: 3,
+    scaledMax: 4,
+    answers: { 1: 'a', 2: 'b', 3: 'r', 4: 'r' },
+  };
+
+  test('moves into the active profile once, named with its level and title, and the old key stays', async () => {
+    localStorage.removeItem(LEGACY_EXAM_HISTORY_IMPORTED);
+    localStorage.setItem('da:profile', 'import-test');
+    const stored = JSON.stringify([legacy, { setId: 'broken' }]);
+    localStorage.setItem(LEGACY_EXAM_HISTORY_KEY, stored);
+    serveManifest(true);
+    render(<GoetheExamSimulator level="a1" />);
+
+    expect(await screen.findByText(/zuletzt 3\/4/)).toBeTruthy();
+    expect(logExamRuns).toHaveBeenCalledTimes(1);
+    expect(history()).toEqual([goetheRun(legacy, { level: 'a1', title: 'Demo Satz' })]);
+    expect(localStorage.getItem(LEGACY_EXAM_HISTORY_IMPORTED)).toBe('import-test');
+    expect(localStorage.getItem(LEGACY_EXAM_HISTORY_KEY)).toBe(stored);
+
+    cleanup();
+    render(<GoetheExamSimulator level="a1" />);
+    expect(await screen.findByText(/zuletzt 3\/4/)).toBeTruthy();
+    expect(logExamRuns).toHaveBeenCalledTimes(1);
+    localStorage.removeItem('da:profile');
   });
 });

@@ -7,7 +7,7 @@
  * gitignored paths (`docs/GeotheInstitute/`, `public/exams/`) and exist only on a machine that
  * holds the sources (ADR 0009). A build made without them serves no `/exams/manifest.json`,
  * and the island renders the absence state instead. Committed here: the schema, the scoring
- * arithmetic, and the local result history — all testable without any copyrighted byte.
+ * arithmetic and the shape of a run's record — all testable without any copyrighted byte.
  */
 
 /**
@@ -379,11 +379,11 @@ export function scoreModule(
 }
 
 // ---------------------------------------------------------------------------
-// Result history — calibration data, deliberately outside the learner snapshot.
+// The record of one finished run — calibration, never mastery (ADR 0003).
 //
-// ADR 0009: exam runs never feed mastery, tiers or weakness, and never sync. Plain
-// localStorage under its own key, not the profile store, so no snapshot migration can ever
-// be forced by this feature and no instrument can accidentally read it as evidence.
+// A run is kept in the profile store and travels in the snapshot (`src/lib/exam-runs.ts`,
+// ADR 0028), as what the learner produced and the scores: the marks on the sheet, the text the
+// learner wrote, never a task or a key. Exam runs feed no mastery, tier, probe or weakness.
 // ---------------------------------------------------------------------------
 
 export interface ExamRunRecord {
@@ -407,55 +407,3 @@ export interface ExamRunRecord {
   selfScore?: number;
   selfScoreMax?: number;
 }
-
-export const EXAM_HISTORY_KEY = 'da:exam-history:v1';
-const HISTORY_LIMIT = 200;
-
-type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
-
-const defaultStorage = (): StorageLike | null =>
-  typeof localStorage === 'undefined' ? null : localStorage;
-
-export function loadExamHistory(storage: StorageLike | null = defaultStorage()): ExamRunRecord[] {
-  if (!storage) return [];
-  try {
-    const parsed: unknown = JSON.parse(storage.getItem(EXAM_HISTORY_KEY) ?? '[]');
-    return Array.isArray(parsed) ? (parsed as ExamRunRecord[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-export function recordExamRun(
-  run: ExamRunRecord,
-  storage: StorageLike | null = defaultStorage(),
-): ExamRunRecord[] {
-  const history = [...loadExamHistory(storage), run].slice(-HISTORY_LIMIT);
-  storage?.setItem(EXAM_HISTORY_KEY, JSON.stringify(history));
-  return history;
-}
-
-/** Attach a later patch (the self-assessment) to an already-recorded run, found by identity. */
-export function updateExamRun(
-  run: ExamRunRecord,
-  patch: Partial<Pick<ExamRunRecord, 'selfScore' | 'selfScoreMax'>>,
-  storage: StorageLike | null = defaultStorage(),
-): ExamRunRecord[] {
-  const history = loadExamHistory(storage).map((entry) =>
-    entry.setId === run.setId &&
-    entry.module === run.module &&
-    entry.startedAt === run.startedAt &&
-    entry.finishedAt === run.finishedAt
-      ? { ...entry, ...patch }
-      : entry,
-  );
-  storage?.setItem(EXAM_HISTORY_KEY, JSON.stringify(history));
-  return history;
-}
-
-/** Earlier finished runs of this set+module — the repeat warning reads this. */
-export const priorRuns = (
-  history: ExamRunRecord[],
-  setId: string,
-  module: ExamModuleId,
-): ExamRunRecord[] => history.filter((run) => run.setId === setId && run.module === module);

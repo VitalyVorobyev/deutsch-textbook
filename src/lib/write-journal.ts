@@ -16,13 +16,16 @@
  * `logAttempt` dedupes by `setId|itemId|ts`, a grade goes through `applyGradeAt`, whose
  * `last_review >= ts` guard makes a replay of a landed grade a no-op, `logSession` merges
  * through `mergeSessions`, keyed by date and ts, a LiD answer dedupes by `q|ts` before it grades
- * (`applyLidAnswer`), and a LiD mock run by its id (`applyLidExam`). A new op kind needs the
- * same property.
+ * (`applyLidAnswer`), a LiD mock run by its id (`applyLidExam`), and a finished exam run by its
+ * id, a later self-assessment replacing the copy without one (`mergeExamRuns`). A new op kind needs
+ * the same property.
  */
 import { getActiveProfileId } from './profile';
 import type { LidAnswer, LidExamRun } from './lid';
+import type { ExamRun } from './exam-runs';
 import {
   logAttempt,
+  logExamRuns,
   logLidAnswer,
   logLidExam,
   logSession,
@@ -39,7 +42,8 @@ export type JournalOp =
   | { kind: 'grade'; cardId: string; grade: Grade; ts: number }
   | { kind: 'session'; entry: SessionLogEntry }
   | { kind: 'lid-answer'; answer: LidAnswer }
-  | { kind: 'lid-exam'; run: LidExamRun };
+  | { kind: 'lid-exam'; run: LidExamRun }
+  | { kind: 'exam-run'; run: ExamRun };
 
 /** Fired on every journal change (append, remove, replay) so the alert island can
     observe pending writes without polling. Same fire-and-forget shape as `da:attempt`. */
@@ -75,6 +79,10 @@ export function journalOpKey(op: JournalOp): string {
       return `lid-answer|${op.answer.q}|${op.answer.ts}`;
     case 'lid-exam':
       return `lid-exam|${op.run.id}`;
+    // The patch time is part of the key: a self-assessment is a second write of the same run,
+    // and must not be dropped as a duplicate of the first while that one is still pending.
+    case 'exam-run':
+      return `exam-run|${op.run.id}|${op.run.kind === 'goethe' ? (op.run.patchedAt ?? 0) : 0}`;
   }
 }
 
@@ -157,7 +165,7 @@ export function journalRemove(op: JournalOp, profileId = getActiveProfileId()): 
  * fresh-profile view (and never feed `planReview`). Per kind, not global: a
  * learner who has only ever trained has legitimately empty cards.
  */
-export type SeenDataKind = 'cards' | 'attempts' | 'lid';
+export type SeenDataKind = 'cards' | 'attempts' | 'lid' | 'exam-runs';
 
 export function markSeenData(kind: SeenDataKind, profileId = getActiveProfileId()): void {
   try {
@@ -216,6 +224,7 @@ function confirmOp(op: JournalOp, profileId: string): void {
   if (op.kind === 'attempt') markSeenData('attempts', profileId);
   else if (op.kind === 'grade') markSeenData('cards', profileId);
   else if (op.kind === 'lid-answer' || op.kind === 'lid-exam') markSeenData('lid', profileId);
+  else if (op.kind === 'exam-run') markSeenData('exam-runs', profileId);
 }
 
 /** Retry knobs, exposed only so tests can drive real deadlines in milliseconds — the same
@@ -231,6 +240,7 @@ async function applyOp(op: JournalOp): Promise<StoredCard | undefined> {
   else if (op.kind === 'session') await logSession(op.entry);
   else if (op.kind === 'lid-answer') await logLidAnswer(op.answer);
   else if (op.kind === 'lid-exam') await logLidExam(op.run);
+  else if (op.kind === 'exam-run') await logExamRuns([op.run]);
   else return updateCardState(op.cardId, (prev) => applyGradeAt(prev, op.grade, op.ts));
   return undefined;
 }
@@ -343,6 +353,15 @@ export async function logLidExamDurably(
 ): Promise<void> {
   journalAppend({ kind: 'lid-exam', run });
   for (const answer of answers) journalAppend({ kind: 'lid-answer', answer });
+  await replayJournal(retry);
+}
+
+/**
+ * A finished exam run on a Prüfung page (ADR 0028), or an official run again with its
+ * self-assessment: journaled, then merged into the `examRuns` key by the one drain.
+ */
+export async function logExamRunDurably(run: ExamRun, retry: RetryOptions = {}): Promise<void> {
+  journalAppend({ kind: 'exam-run', run });
   await replayJournal(retry);
 }
 

@@ -1,23 +1,19 @@
 /**
  * Exam simulator contract (ADR 0009): the manifest instance lives outside the repo, so this
- * file is the only committed proof the schema, the score conversion and the local result
- * history behave — everything here runs against constructed fixtures, no copyrighted byte.
+ * file is the only committed proof the schema and the score conversion behave — everything here
+ * runs against constructed fixtures, no copyrighted byte. A run's history is
+ * tests/exam-runs.test.ts.
  */
 import { describe, expect, test } from 'bun:test';
 import {
   itemCorrect,
-  loadExamHistory,
   moduleItems,
   parseExamManifest,
-  priorRuns,
-  recordExamRun,
   scoreModule,
   shapeAllows,
-  updateExamRun,
   type ExamChoiceItemSpec,
   type ExamManifest,
   type ExamModuleSpec,
-  type ExamRunRecord,
   type ExamTextItemSpec,
 } from '../src/lib/exam-sim';
 
@@ -304,57 +300,5 @@ describe('itemCorrect', () => {
     expect(itemCorrect(rf, 'r')).toBe(true);
     expect(itemCorrect(rf, 'f')).toBe(false);
     expect(itemCorrect(rf, undefined)).toBe(false);
-  });
-});
-
-describe('exam history', () => {
-  const memoryStorage = () => {
-    const map = new Map<string, string>();
-    return {
-      getItem: (key: string) => map.get(key) ?? null,
-      setItem: (key: string, value: string) => void map.set(key, value),
-    };
-  };
-
-  const run = (overrides: Partial<ExamRunRecord>): ExamRunRecord => ({
-    setId: 'demo',
-    module: 'hoeren',
-    mode: 'pruefung',
-    startedAt: '2026-08-11T10:00:00.000Z',
-    finishedAt: '2026-08-11T10:20:00.000Z',
-    raw: 4,
-    rawMax: 6,
-    scaled: 16.5,
-    scaledMax: 25,
-    answers: { 1: 'b', 2: 'a', 3: 'a', 4: 'r', 5: 'r', 6: null },
-    ...overrides,
-  });
-
-  test('round-trips through storage and filters repeats by set and module', () => {
-    const storage = memoryStorage();
-    recordExamRun(run({}), storage);
-    recordExamRun(run({ module: 'lesen' }), storage);
-    const history = loadExamHistory(storage);
-    expect(history).toHaveLength(2);
-    expect(priorRuns(history, 'demo', 'hoeren')).toHaveLength(1);
-    expect(priorRuns(history, 'demo', 'sprechen')).toHaveLength(0);
-  });
-
-  test('absent or corrupt storage reads as empty, never throws', () => {
-    expect(loadExamHistory(null)).toEqual([]);
-    const storage = memoryStorage();
-    storage.setItem('da:exam-history:v1', '{not json');
-    expect(loadExamHistory(storage)).toEqual([]);
-  });
-
-  test('updateExamRun patches exactly the identified run — the self-assessment stays put', () => {
-    const storage = memoryStorage();
-    recordExamRun(run({ module: 'schreiben' }), storage);
-    // Same timestamps, different module: identity must include the module.
-    recordExamRun(run({ module: 'lesen' }), storage);
-    updateExamRun(run({ module: 'schreiben' }), { selfScore: 5.5, selfScoreMax: 10 }, storage);
-    const history = loadExamHistory(storage);
-    expect(history[0]).toMatchObject({ module: 'schreiben', selfScore: 5.5, selfScoreMax: 10 });
-    expect(history[1]!.selfScore).toBeUndefined();
   });
 });
