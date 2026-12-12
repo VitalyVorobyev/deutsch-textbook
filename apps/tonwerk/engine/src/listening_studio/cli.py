@@ -17,7 +17,7 @@ import sys
 import threading
 import webbrowser
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
 import typer
 import uvicorn
@@ -676,6 +676,36 @@ def measure_cues_command(
         typer.echo(f"{data['id']}: {len(cues)} cues")
     if failed:
         raise typer.Exit(1)
+
+
+@app.command("measure-pace")
+@json_verb
+def measure_pace_command(
+    paths: list[Path] = typer.Argument(..., exists=True, help="Audio files or directories of them."),
+    cache: Path | None = typer.Option(None, help="Directory that remembers each file's transcript."),
+    json_output: bool = typer.Option(False, "--json"),
+) -> None:
+    """Speaking pace of recordings: articulation and speech rate, pauses, per file and pooled.
+
+    Whisper's word times (`cues.heard_words`), cut into speech stretches at long silences
+    (`pace.py`). Reads audio only; writes nothing but the optional transcript cache.
+    """
+
+    from .pace import measure_pace
+
+    go_offline()
+    report = measure_pace(paths, cache)
+    if json_output:
+        emit_text(json.dumps(report, indent=2, ensure_ascii=False))
+        return
+    rows: list[dict[str, Any]] = [*report["files"], {"file": "ALL", **report["aggregate"]}]
+    for row in rows:
+        typer.echo(
+            f"{row['file']}: art {row['articulation_sps']} syl/s ({row['articulation_wpm']} wpm), "
+            f"speech {row['speech_sps']} syl/s ({row['speech_wpm']} wpm), "
+            f"{row['pauses']} pauses (median {row['median_pause_ms']} ms), "
+            f"speech share {row['speech_share']}, {row['stretches']} stretches"
+        )
 
 
 @app.command()

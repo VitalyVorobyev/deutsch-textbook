@@ -74,3 +74,12 @@ after this queue, cast from the character records
   a re-render writes through it into the store. Second: the store holds takes no kept render
   uses, and `scene reap` cannot remove them. First step: clone in `_publish_artifacts`, with a test
   that the copy survives a rewrite of the asset path.
+- **TON-10 · The A1 and A2 recordings are slower than the exam's.** Per-stretch median
+  articulation rate, official over course: A1 4.39 / 3.75, A2 4.65 / 4.04, B1 4.28 / 4.32,
+  B2 4.54 / 4.18 syllables per second (`atlas-listening measure-pace` over the official Hören
+  recordings and `content/listening/<level>/`; two official A2 files, timing good to about 10%).
+  Pauses are the same length. The character paces were matched to the preset corpus's rate
+  (`voices adopt-designed --target-wps`), never to an exam. Pace is a time-stretch after synthesis
+  (`dsp/audio.py`, `conform`), so the 64 A2 tracks rendered from scenes need only a re-render; the
+  21 assembled before scenes existed need re-synthesis. First step: the owner's ruling on the
+  target per level, then a level multiplier beside the character pace, not an edit of the paces.
