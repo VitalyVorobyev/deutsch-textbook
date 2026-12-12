@@ -67,3 +67,10 @@ after this queue, cast from the character records
   in the published YAML. Add the column to the question editor and `uk` to `draft_prompt`.
 - **P22-6 · Freesound URLs are matched by prefix** (`sources.py`). Parse the URL and require the
   sound-id segment to equal `sound_id`.
+- **TON-9 · A render tree copies its files out of the asset store**, so every render is stored
+  twice (`_publish_artifacts` in `graph/render.py` uses `shutil.copyfile`; the trees held 13 GB of
+  bytes already under `assets/`). On APFS a clone costs nothing and stays an independent file:
+  copy with `cp -c` or `clonefile`, falling back to a plain copy elsewhere. Never a hard link —
+  a re-render writes through it into the store. Second: the store holds takes no kept render
+  uses, and `scene reap` cannot remove them. First step: clone in `_publish_artifacts`, with a test
+  that the copy survives a rewrite of the asset path.

@@ -462,3 +462,13 @@ entries:
       - from: claude
         at: 2026-12-12
         text: 'A plural-only headword filed as `pos: phrase` (Eltern, Leute, Ferien, Geschwister, Kosten, Möbel, Lebensmittel, across their decks) rejects the articled answer: `checkTypedAnswer("die Eltern", "Eltern", "phrase", [])` is wrong. Schmerzen and Kopfschmerzen now carry `accept: ["die …"]`; the others do not. Decide it for the convention: an accept per entry, or a plural marker the typed check reads.'
+  - id: q-0052
+    type: finding
+    target:
+      file: content/exercises/a1/probe-stadt-wege-imperativ.yaml
+      item: variant-a
+    waiting: claude
+    thread:
+      - from: claude
+        at: 2026-12-12
+        text: "The bracket prints the answer: `{{Gehen}} Sie bis zur Ampel! (gehen)` — the Sie-imperative is spelled like the infinitive, so the cue is the form. A translation instead of the bracket keeps the verb named without the form (as `a1/placement-a1:stadt-imperativ-regel` now does)."
