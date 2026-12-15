@@ -13,6 +13,16 @@ GitHub Release notes.
 
 ### Added
 
+- **Formen: a short new step in the daily session that trains a word's forms.** Between the
+  flashcards and the exercises, the session now asks for a noun's plural with its article
+  (*das Buch* → *die Bücher*) or an irregular verb's three forms (*fahren* → *fährt*, *fuhr*, *ist
+  gefahren*), typed. Each form is checked on its own: a wrong one is marked and shown with your
+  answer beside it, a missing article or *ae* for *ä* is named, and a second correct form
+  (*die Pizzen* beside *die Pizzas*) is accepted and shown. Only words you already produce on
+  their flashcards are asked, at most five new ones a day, and never more than ten cards in one
+  session; on days with nothing to ask the step does not appear. The same cards are in
+  Üben → Wiederholen → Formen, and they never count towards your flashcard numbers.
+
 - **Your exam attempts on the Prüfung pages are kept, with their mistakes.** Every module you
   finish, in the official Goethe sets and in the course's own Übungssätze, is saved with your
   progress and listed with its date and score. On an Übungssatz module, open a past attempt to see
@@ -198,10 +208,6 @@ GitHub Release notes.
 
 - Tooling: the audio studio renders A1 dialogues faster by a factor of 1.085 and A2 dialogues by
   1.15, closer to the exam's speaking pace; recordings change when they are next rendered.
-
-- Tooling: every strong and mixed verb in the word decks now records its Präteritum, and the app
-  can build and grade Formen cards (a plural, or Präsens, Präteritum and Perfekt); they are not
-  shown in any session yet.
 
 ### Fixed
 

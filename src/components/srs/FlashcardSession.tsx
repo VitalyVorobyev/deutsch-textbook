@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Rating, gradeCard, type CardDef, type Grade } from '../../lib/srs';
+import { Rating, gradeCard, type CardDef, type CardFamily, type Grade } from '../../lib/srs';
 import { planReview, type ReviewGate } from '../../lib/decks';
 import {
   getAttempts,
@@ -56,6 +56,8 @@ interface Props {
   queue?: CardDef[];
   /** called once, exactly when the review queue runs empty */
   onFinished?: () => void;
+  /** the card family this session plans when it plans its own queue (default `vocab`) */
+  family?: CardFamily;
 }
 
 interface SessionStats {
@@ -83,7 +85,13 @@ function verdictHint(v: AnswerVerdict, canonical: string, given: string): string
   return null;
 }
 
-export default function FlashcardSession({ cards, gate, queue: presetQueue, onFinished }: Props) {
+export default function FlashcardSession({
+  cards,
+  gate,
+  queue: presetQueue,
+  onFinished,
+  family = 'vocab',
+}: Props) {
   const lang = useExplainLang();
   const uiLang = useUiLang();
   const [queue, setQueue] = useState<CardDef[] | null>(null);
@@ -157,10 +165,12 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
           }
           setStates(s);
           // Gated: the learner's daily budget, which also sizes this queue. Ungated (one deck
-          // studied directly) stays unrationed, as planReview defaults it.
-          const dailyNewCap = gate ? getDailyNewCards() : undefined;
+          // studied directly) stays unrationed, as planReview defaults it. The learner's choice
+          // is a vocabulary budget: a pattern queue keeps its family's own ration (ADR 0029).
+          const dailyNewCap = gate && family === 'vocab' ? getDailyNewCards() : undefined;
           setQueue(
-            planReview(cards, gate, { attempts, cards: s, topics, goal }, { dailyNewCap }).queue,
+            planReview(cards, gate, { attempts, cards: s, topics, goal }, { dailyNewCap, family })
+              .queue,
           );
         },
         () => {
@@ -170,7 +180,7 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
     return () => {
       cancelled = true;
     };
-  }, [cards, gate, presetQueue, loadRound]);
+  }, [cards, gate, presetQueue, loadRound, family]);
 
   const card = queue?.[0];
   // 'listen' turns recognition (de-x) cards into dictation; production (x-de)
@@ -467,11 +477,13 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
   return (
     <div>
       <div className="mb-2 flex items-center justify-between gap-2">
-        {/* The three modes explain themselves; the group's label is for assistive tech only. */}
+        {/* The three modes explain themselves; the group's label is for assistive tech only.
+            A Formen card is always typed, so the switch would change nothing there. */}
         <div
           role="group"
           aria-label={t('flashcards.input', uiLang)}
-          className="flex items-center gap-1 text-xs"
+          aria-hidden={card.dir === 'formen' || undefined}
+          className={`flex items-center gap-1 text-xs ${card.dir === 'formen' ? 'invisible' : ''}`}
         >
           {(
             [

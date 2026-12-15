@@ -45,6 +45,7 @@ import {
   PROBE_INTERVALS_DAYS,
 } from '../src/lib/probes';
 import type { Attempt } from '../src/lib/store';
+import { cardIdFamily } from '../src/lib/srs';
 
 const DAY = 86_400_000;
 const RECENT_DAYS = 30;
@@ -261,6 +262,12 @@ export interface ProgressAudit {
       stability?: number;
     }>;
   };
+  /**
+   * Formen cards (the pattern family, ADR 0029), reported apart: `cards` above is the
+   * vocabulary family alone, so its totals, deck table and lapse work-list mean what they
+   * always meant.
+   */
+  formen: FormenSummary;
   delayed: {
     attempts: number;
     correct: number;
@@ -886,7 +893,75 @@ function focusSignals(
     .slice(0, limit);
 }
 
-function cardSummary(cards: Record<string, AuditCard>) {
+/** Formen card evidence: grades and lapses, split by the kind of form asked. */
+export interface FormenSummary {
+  graded: number;
+  lapses: number;
+  withLapses: number;
+  /** a noun's plural */
+  nouns: { cards: number; lapses: number };
+  /** a strong or mixed verb's Präsens, Präteritum and Perfekt */
+  verbs: { cards: number; lapses: number };
+  /** headwords with at least one Formen lapse, most lapses first (top DEFAULT_LIMIT) */
+  topLapsed: Array<{ deck: string; headword: string; lapses: number; reps: number }>;
+}
+
+/**
+ * Card identity is `<deck>::<de>::<direction>`, and a headword may itself contain `::`, so
+ * everything between the first and last segment is the headword.
+ */
+function splitCardId(id: string): { deck: string; headword: string; direction: string } {
+  const parts = id.split('::');
+  return {
+    deck: parts[0] ?? 'unknown',
+    headword: parts.slice(1, -1).join('::') || '(unknown)',
+    direction: parts.at(-1) ?? 'unknown',
+  };
+}
+
+/** Cards of one family, by their stored id (`cardIdFamily`, src/lib/srs.ts). */
+function cardsOfFamily(
+  cards: Record<string, AuditCard>,
+  family: 'vocab' | 'pattern',
+): Record<string, AuditCard> {
+  return Object.fromEntries(Object.entries(cards).filter(([id]) => cardIdFamily(id) === family));
+}
+
+function formenSummary(cards: Record<string, AuditCard>): FormenSummary {
+  const summary: FormenSummary = {
+    graded: 0,
+    lapses: 0,
+    withLapses: 0,
+    nouns: { cards: 0, lapses: 0 },
+    verbs: { cards: 0, lapses: 0 },
+    topLapsed: [],
+  };
+  for (const [id, card] of Object.entries(cardsOfFamily(cards, 'pattern'))) {
+    const { deck, headword } = splitCardId(id);
+    const cardLapses = card.lapses ?? 0;
+    summary.graded += 1;
+    summary.lapses += cardLapses;
+    if (cardLapses > 0) summary.withLapses += 1;
+    // A Formen card is built only for a noun or a verb, and the id keeps the headword as
+    // authored: a German noun is capitalised, a verb's infinitive is not.
+    const kind = headword[0] !== headword[0]?.toLowerCase() ? summary.nouns : summary.verbs;
+    kind.cards += 1;
+    kind.lapses += cardLapses;
+    if (cardLapses > 0)
+      summary.topLapsed.push({ deck, headword, lapses: cardLapses, reps: card.reps ?? 0 });
+  }
+  summary.topLapsed = summary.topLapsed
+    .sort(
+      (a, b) =>
+        b.lapses - a.lapses || a.headword.localeCompare(b.headword) || a.deck.localeCompare(b.deck),
+    )
+    .slice(0, DEFAULT_LIMIT);
+  return summary;
+}
+
+/** The vocabulary family's card evidence; Formen cards are `formenSummary`'s. */
+function cardSummary(allCards: Record<string, AuditCard>) {
+  const cards = cardsOfFamily(allCards, 'vocab');
   const directions = new Map<string, { direction: string; cards: number; lapses: number }>();
   const decks = new Map<string, { deck: string; cards: number; lapses: number }>();
   const needingReview: ProgressAudit['cards']['needingReview'] = [];
@@ -913,16 +988,11 @@ function cardSummary(cards: Record<string, AuditCard>) {
   let lapses = 0;
   let withLapses = 0;
   for (const [id, card] of Object.entries(cards)) {
-    const parts = id.split('::');
-    const deck = parts[0] ?? 'unknown';
-    const direction = parts.at(-1) ?? 'unknown';
+    const { deck, headword, direction } = splitCardId(id);
     const cardLapses = card.lapses ?? 0;
     lapses += cardLapses;
     if (cardLapses > 0) withLapses += 1;
     if (direction === PRODUCTION_DIRECTION) {
-      // Card identity is `<deck>::<de>::<direction>`, and a headword may itself contain
-      // no `::`, so everything between the first and last segment is the headword.
-      const headword = parts.slice(1, -1).join('::') || '(unknown)';
       const row = production.get(headword) ?? { decks: new Set<string>(), lapses: 0, reps: 0 };
       row.decks.add(deck);
       row.lapses += cardLapses;
@@ -1451,6 +1521,7 @@ export function buildAudit(snapshot: AuditSnapshot, options: AuditOptions): Prog
       },
     ),
     cards: cardSummary(snapshot.cards),
+    formen: formenSummary(snapshot.cards),
     delayed: delayedSummary(
       attempts,
       options.catalog,
@@ -1766,6 +1837,27 @@ function lapseReviewSection(
   ];
 }
 
+/** Formen cards apart from vocabulary: they are card evidence of a different skill (ADR 0029). */
+function formenSection(formen: FormenSummary): string[] {
+  if (!formen.graded) return ['Formen cards: none graded yet.', ''];
+  return [
+    `Formen cards: ${formen.graded} graded, ${formen.lapses} lapses across ` +
+      `${formen.withLapses} cards — noun plurals ${formen.nouns.cards} (${formen.nouns.lapses} ` +
+      `lapses), verb forms ${formen.verbs.cards} (${formen.verbs.lapses} lapses).`,
+    '',
+    ...(formen.topLapsed.length
+      ? [
+          `| Formen lapses (top ${DEFAULT_LIMIT}) | Deck | Lapses | Reps |`,
+          '| --- | --- | ---: | ---: |',
+          ...formen.topLapsed.map(
+            (row) => `| ${md(row.headword)} | ${md(row.deck)} | ${row.lapses} | ${row.reps} |`,
+          ),
+          '',
+        ]
+      : []),
+  ];
+}
+
 export function renderMarkdown(audit: ProgressAudit, showLapses = false): string {
   const out: string[] = [
     '# Progress audit',
@@ -1831,7 +1923,7 @@ export function renderMarkdown(audit: ProgressAudit, showLapses = false): string
     `Session workload: ${audit.sessionWorkload.averageReviewed.toFixed(1)} cards reviewed and ` +
       `${audit.sessionWorkload.averageTrained.toFixed(1)} training items on average across ` +
       `${audit.sessionWorkload.sessions} session(s).`,
-    `Cards: ${audit.cards.graded} graded, ${audit.cards.lapses} lapses across ` +
+    `Vocabulary cards: ${audit.cards.graded} graded, ${audit.cards.lapses} lapses across ` +
       `${audit.cards.withLapses} cards.`,
     '',
     '| Direction | Cards | Lapses |',
@@ -1845,6 +1937,7 @@ export function renderMarkdown(audit: ProgressAudit, showLapses = false): string
     ...audit.cards.byDeck.map((row) => `| ${md(row.deck)} | ${row.cards} | ${row.lapses} |`),
     '',
     ...lapseReviewSection(audit.cards.needingReview, showLapses),
+    ...formenSection(audit.formen),
     ...retentionSection(audit.delayed.probes.byCompetence),
     ...readabilitySection(
       audit.delayed.probes.byReadability,

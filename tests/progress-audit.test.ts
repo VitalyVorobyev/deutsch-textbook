@@ -382,6 +382,10 @@ describe('progress audit', () => {
         cards: {
           'deck::wort::de-x': { lapses: 1 },
           'deck::wort::x-de': { lapses: 2 },
+          // Formen cards: reported apart, never in the vocabulary totals or tables
+          'deck::Buch::formen': { lapses: 2, reps: 5 },
+          'deck::fahren::formen': { lapses: 0, reps: 3 },
+          'deck::gehen::formen': { lapses: 1, reps: 4 },
         },
       }),
       { snapshotPath: 'snapshot.json', catalog: catalog(), now: ts(13) },
@@ -392,11 +396,25 @@ describe('progress audit', () => {
     expect(table.possible).toBe(2);
     expect(audit.byResponseMode.find((row) => row.name === 'spoken-production')?.verified).toBe(0);
     expect(audit.byTopic.find((row) => row.name === 'a1/x')?.attempts).toBe(3);
+    expect(audit.cards.graded).toBe(2);
     expect(audit.cards.lapses).toBe(3);
     expect(audit.cards.byDirection).toEqual([
       { direction: 'de-x', cards: 1, lapses: 1 },
       { direction: 'x-de', cards: 1, lapses: 2 },
     ]);
+    expect(audit.cards.byDeck).toEqual([{ deck: 'deck', cards: 2, lapses: 3 }]);
+    expect(audit.formen).toEqual({
+      graded: 3,
+      lapses: 3,
+      withLapses: 2,
+      nouns: { cards: 1, lapses: 2 },
+      verbs: { cards: 2, lapses: 1 },
+      topLapsed: [
+        { deck: 'deck', headword: 'Buch', lapses: 2, reps: 5 },
+        { deck: 'deck', headword: 'gehen', lapses: 1, reps: 4 },
+      ],
+    });
+    expect(renderMarkdown(audit)).toContain('Formen cards: 3 graded, 3 lapses across 2 cards');
     expect(renderMarkdown(audit)).toContain('Deck (top 10 by lapses)');
     expect(audit.delayed).toEqual({
       attempts: 1,

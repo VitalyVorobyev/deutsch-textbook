@@ -1,0 +1,148 @@
+/**
+ * The daily session's Formen step (src/lib/session-steps.ts).
+ *
+ * The step's queue is the pattern family through the one queue rule — due cards first, fresh
+ * ones under the pattern ration, capped — and the step exists only when that queue holds a card,
+ * so a learner with no eligible Formen card sees the session as before. Step ids are stored in
+ * the per-day resume point, so the order is read from `STEP_ORDER`, never from the ids.
+ *
+ * Every fixture states the fields its assertion reads: each card's deck, headword and direction,
+ * each state's reps and due date, the gate's topic and deck level, and the topic's `readAt`.
+ */
+import { describe, expect, test } from 'bun:test';
+import type { VocabEntry } from '@da/schema';
+import { buildDeck, gradeCard, Rating, type CardDef } from '../src/lib/srs';
+import { PATTERN_DAILY_NEW_CARDS, type ReviewContext, type ReviewGate } from '../src/lib/decks';
+import type { TopicNode } from '../src/lib/mastery';
+import type { StoredCard } from '../src/lib/store';
+import {
+  FORMEN_STEP_CARDS,
+  nextStep,
+  planFormenStep,
+  sessionSteps,
+  stepBefore,
+} from '../src/lib/session-steps';
+
+const node: TopicNode = {
+  id: 'basis',
+  path: '/topics/a1/basis',
+  level: 'A1',
+  kind: 'grammar',
+  title_de: 'basis',
+  title_en: 'basis',
+  title_ru: 'basis',
+  prerequisites: [],
+  exerciseSets: ['a1/basis'],
+  vocabIds: ['deck'],
+  readingIds: [],
+  pretestId: 'a1/basis-pretest',
+};
+const gate: ReviewGate = { spine: ['basis'], nodes: [node], deckLevels: { deck: 'A1' }, doors: [] };
+const ctx = (cards: Record<string, StoredCard>): ReviewContext => ({
+  attempts: [],
+  cards,
+  topics: { basis: { readAt: 1 } },
+});
+
+/** `n` nouns with a plural, each built into its recognition, production and Formen cards. */
+function nouns(n: number): CardDef[] {
+  return buildDeck(
+    'deck',
+    Array.from({ length: n }, (_, i): VocabEntry => ({
+      de: `Wort${i}`,
+      pos: 'noun',
+      gender: 'n',
+      plural: `die Wort${i}e`,
+      en: 'gloss',
+      ru: 'глосса',
+      example_de: 'Ein Satz.',
+      example_en: 'A sentence.',
+      example_ru: 'Предложение.',
+      accept: [],
+      cards: 'both',
+    })),
+  );
+}
+
+const now = new Date('2026-12-15T12:00:00');
+/** Graded once, on an earlier day, and due now. */
+const dueOld = (): StoredCard => ({
+  ...gradeCard(undefined, Rating.Good, new Date(now.getTime() - 10 * 86_400_000)),
+  due: new Date(now.getTime() - 86_400_000).toISOString(),
+});
+/** Graded once, on an earlier day, and not due for a month. */
+const notDue = (): StoredCard => ({
+  ...gradeCard(undefined, Rating.Good, new Date(now.getTime() - 10 * 86_400_000)),
+  due: new Date(now.getTime() + 30 * 86_400_000).toISOString(),
+});
+
+describe('planFormenStep', () => {
+  test('a profile with no production card graded has no Formen step', () => {
+    const cards = nouns(5);
+    // Recognition cards started, production cards not: no Formen card is eligible.
+    const states = Object.fromEntries(
+      cards.filter((c) => c.dir === 'de-x').map((c) => [c.id, notDue()]),
+    );
+    const plan = planFormenStep(cards, gate, ctx(states), now);
+    expect(plan.total).toBe(0);
+    expect(sessionSteps({ probes: false, formenCards: plan.total })).toEqual([1, 2, 3]);
+  });
+
+  test('deals Formen cards only: due first, then fresh under the pattern ration', () => {
+    const cards = nouns(12);
+    const states: Record<string, StoredCard> = {};
+    // Every word's production card is past "new", so every Formen card is eligible …
+    for (let i = 0; i < 12; i++) states[`deck::Wort${i}::x-de`] = notDue();
+    // … and two Formen cards are due.
+    states['deck::Wort0::formen'] = dueOld();
+    states['deck::Wort1::formen'] = dueOld();
+    const plan = planFormenStep(cards, gate, ctx(states), now);
+    expect(plan.queue.every((c) => c.dir === 'formen')).toBe(true);
+    expect(plan.dueCount).toBe(2);
+    expect(plan.freshCount).toBe(PATTERN_DAILY_NEW_CARDS);
+    expect(
+      plan.queue
+        .slice(0, 2)
+        .map((c) => c.id)
+        .sort(),
+    ).toEqual(['deck::Wort0::formen', 'deck::Wort1::formen']);
+    expect(sessionSteps({ probes: false, formenCards: plan.total })).toEqual([1, 4, 2, 3]);
+  });
+
+  test('caps the step at FORMEN_STEP_CARDS and offers the rest as remaining', () => {
+    const n = FORMEN_STEP_CARDS + 4;
+    const cards = nouns(n);
+    const states: Record<string, StoredCard> = {};
+    for (let i = 0; i < n; i++) {
+      states[`deck::Wort${i}::x-de`] = notDue();
+      states[`deck::Wort${i}::formen`] = dueOld();
+    }
+    const plan = planFormenStep(cards, gate, ctx(states), now);
+    expect(plan.total).toBe(FORMEN_STEP_CARDS);
+    expect(plan.freshCount).toBe(0);
+    expect(plan.dueRemaining).toBe(4);
+  });
+});
+
+describe('session step order', () => {
+  test('probes → cards → Formen → training → next topic, each optional step only when present', () => {
+    expect(sessionSteps({ probes: true, formenCards: 3 })).toEqual([0, 1, 4, 2, 3]);
+    expect(sessionSteps({ probes: true, formenCards: 0 })).toEqual([0, 1, 2, 3]);
+    expect(sessionSteps({ probes: false, formenCards: 0 })).toEqual([1, 2, 3]);
+  });
+
+  test('the step after the cards is Formen when it exists, else training', () => {
+    expect(nextStep([1, 4, 2, 3], 1)).toBe(4);
+    expect(nextStep([1, 2, 3], 1)).toBe(2);
+    expect(nextStep([1, 4, 2, 3], 4)).toBe(2);
+    // a resume point at a step that no longer exists today moves on, never back
+    expect(nextStep([1, 2, 3], 4)).toBe(2);
+    expect(nextStep([1, 2, 3], 3)).toBe(3);
+  });
+
+  test('order is by position, not by id: Formen (4) comes before training (2)', () => {
+    expect(stepBefore(4, 2)).toBe(true);
+    expect(stepBefore(1, 4)).toBe(true);
+    expect(stepBefore(2, 4)).toBe(false);
+  });
+});

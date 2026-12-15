@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chrome from '../../components/Chrome.astro';
+import UebenNav from '../../components/UebenNav.astro';
+import ReviewKindNav from '../../components/ReviewKindNav.astro';
+import { FlashcardSessionIsland } from '../../components/session/CorpusIslands';
+import { getDeckLevels, getLevelDoors, getTopicNodes } from '../../lib/content';
+import { corpusUrl } from '../../lib/corpus-payload';
+import { getCurriculum } from '@da/content/curriculum';
+
+const [cardsUrl, nodes, deckLevels, doors] = await Promise.all([
+  corpusUrl('cards'),
+  getTopicNodes(),
+  getDeckLevels(),
+  getLevelDoors(),
+]);
+const { spine } = getCurriculum();
+---
+
+<Base title="Formen" preload={[cardsUrl]}>
+  <UebenNav active="wiederholen" />
+  <ReviewKindNav active="formen" />
+  <!-- The active tab names the page, so the H1 is for the accessibility tree only, and the
+       description is the link's tooltip (docs/overview.md, "Page chrome"). The queue is the
+       pattern family alone, under its own daily ration (docs/adrs/0029-pattern-cards-are-a-second-card-family.md). -->
+  <h1 class="sr-only"><Chrome k="ueben.reviewFormen" /></h1>
+  <FlashcardSessionIsland
+    client:only="react"
+    cardsUrl={cardsUrl}
+    gate={{ spine, nodes, deckLevels, doors }}
+    family="pattern"
+  />
+</Base>
