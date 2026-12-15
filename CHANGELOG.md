@@ -38,6 +38,14 @@ GitHub Release notes.
 
 ### Changed
 
+- **Seven flashcards now say which word they want, and two exercises accept your correct answer.**
+  The cards for *Guten Tag!*, *verreisen*, *beschäftigen*, *stammen*, *geöffnet*, *mitteilen* and
+  *melden* had a prompt that a neighbouring word answered just as well (*Hallo*, *losfahren*,
+  *einstellen*, *kommen*, *offen*); each prompt now carries the hint that tells them apart.
+  *Bescheid sagen* and *Bescheid geben* each accept the other. The Perfekt check in Freizeit asks
+  for the Perfekt by name instead of leaving the tense to guess, and the translation *Hier darfst
+  du nicht rauchen …* in Arbeit & Beruf accepts *Man darf hier nicht rauchen …*.
+
 - **A1 and A2 dialogues are spoken faster, closer to the exam.** 76 recordings were rendered again
   from the same voices and takes: A2 at the pace measured in the official exam audio, A1 about
   halfway there. Words, voices and pauses between turns are unchanged; each recording is a few
