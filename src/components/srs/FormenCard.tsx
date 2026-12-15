@@ -42,11 +42,6 @@ const PART_LABEL: Record<FormenPart['key'], string> = {
   perfekt: 'Perfekt · er/sie hat/ist …',
 };
 
-/** The form shown as correct: the answer, and an equally correct alternative beside it. */
-function shownForm(part: FormenPart): string {
-  return [part.answer, ...(part.accept ?? [])].join(' / ');
-}
-
 function partHint(v: AnswerVerdict): string | null {
   if (v.kind === 'article') return `Artikel: ${v.article}`;
   if (v.kind === 'umlaut') return 'Umlaute!';
@@ -170,7 +165,7 @@ export default function FormenCard({ card, onGrade }: Props) {
                       {v.kind === 'correct' ? '✓' : '✗'}
                     </span>
                     {v.kind === 'correct'
-                      ? shownForm(part)
+                      ? part.answer
                       : diffExpected(part.answer, given).map((seg, k) =>
                           seg.miss ? (
                             <mark
@@ -183,10 +178,14 @@ export default function FormenCard({ card, onGrade }: Props) {
                             <span key={k}>{seg.text}</span>
                           ),
                         )}
-                    {v.kind !== 'correct' && part.accept?.length
-                      ? ` / ${part.accept.join(' / ')}`
-                      : null}
                   </p>
+                  {/* A second standard form is accepted and named, never shown as the answer. */}
+                  {part.accept?.length ? (
+                    <p className="text-sm text-stone-500 dark:text-stone-400">
+                      {t('flashcards.alsoCorrect', uiLang)}{' '}
+                      <span lang="de">{part.accept.join(' · ')}</span>
+                    </p>
+                  ) : null}
                   {v.kind !== 'correct' && given !== '' && (
                     <p className="text-sm text-stone-400">
                       {t('flashcards.yourInput', uiLang)}{' '}

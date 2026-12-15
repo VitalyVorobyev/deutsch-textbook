@@ -220,6 +220,53 @@ export function needsPraeteritum(entry: {
   return IRREGULAR_T_VERBS.some((base) => isPrefixedForm(finite, base));
 }
 
+/**
+ * What is wrong with an entry's `forms_accept`: an alternate for a form the entry does not have
+ * (no plural, `—`, no Präteritum, an aux already `haben/sein`), a plural alternate without its
+ * article, an alternate equal to the main form, or any alternate on a `cards: recognition` entry,
+ * which has no Formen card to accept it.
+ */
+function formsAcceptProblems(entry: {
+  cards?: string;
+  plural?: string;
+  praesens_3sg?: string;
+  praeteritum?: string;
+  partizip2?: string;
+  aux?: string;
+  forms_accept?: Partial<
+    Record<'plural' | 'praesens_3sg' | 'praeteritum' | 'partizip2' | 'aux', string[]>
+  >;
+}): string[] {
+  const alternates = entry.forms_accept;
+  if (!alternates) return [];
+  if (entry.cards === 'recognition') {
+    return ['is cards: recognition but declares forms_accept — it has no Formen card'];
+  }
+  const main: Record<string, string | undefined> = {
+    plural: entry.plural === '—' ? undefined : entry.plural,
+    praesens_3sg: entry.praesens_3sg,
+    praeteritum: entry.praeteritum,
+    partizip2: entry.partizip2,
+    aux: entry.aux === 'haben/sein' ? undefined : entry.aux,
+  };
+  const problems: string[] = [];
+  for (const [key, forms] of Object.entries(alternates)) {
+    if (!forms) continue;
+    const form = main[key];
+    if (form === undefined) {
+      problems.push(`has forms_accept.${key} but no ${key} of its own to stand beside`);
+      continue;
+    }
+    for (const alt of forms) {
+      if (alt === form) problems.push(`forms_accept.${key} repeats the main form "${form}"`);
+      if (key === 'plural' && !alt.startsWith('die ')) {
+        problems.push(`forms_accept.plural "${alt}" must carry its article, as plural does`);
+      }
+    }
+  }
+  return problems;
+}
+
 export const vocabEntrySchema = z
   .object({
     de: z.string().min(1),
@@ -257,6 +304,27 @@ export const vocabEntrySchema = z
      * weak rule — `needsPraeteritum` below — and graded by the Formen card.
      */
     praeteritum: z.string().min(1).optional(),
+    /**
+     * Second standard forms the Formen card must also accept, per form: `die Pizzen` beside
+     * `die Pizzas`, `bäckt` beside `backt`, `sandte`/`gesandt` beside `sendete`/`gesendet`, and
+     * `aux` for a verb whose Perfekt is standard with the other auxiliary too (`hat geschwommen`).
+     * Only a form the entry has may carry alternates; a plural alternate has its article, as
+     * `plural` does. Display is the main field's alone — the alternates appear only on the
+     * Formen card's answer side, as also correct. Rare, dated and colloquial forms stay out.
+     */
+    forms_accept: z
+      .object({
+        plural: z.array(z.string().min(1)).min(1).optional(),
+        praesens_3sg: z.array(z.string().min(1)).min(1).optional(),
+        praeteritum: z.array(z.string().min(1)).min(1).optional(),
+        partizip2: z.array(z.string().min(1)).min(1).optional(),
+        aux: z
+          .array(z.enum(['haben', 'sein']))
+          .min(1)
+          .optional(),
+      })
+      .strict()
+      .optional(),
     /** e.g. "+ Akk", "+ Dat", "auf + Akk" */
     valence: z.string().optional(),
     /**
@@ -348,6 +416,9 @@ export const vocabEntrySchema = z
         code: 'custom',
         message: `noun "${entry.de}" must declare gender (m/f/n)`,
       });
+    }
+    for (const problem of formsAcceptProblems(entry)) {
+      ctx.addIssue({ code: 'custom', path: ['forms_accept'], message: `"${entry.de}" ${problem}` });
     }
     if (entry.praeteritum !== undefined && entry.pos !== 'verb') {
       ctx.addIssue({

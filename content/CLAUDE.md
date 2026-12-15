@@ -105,7 +105,7 @@ modal or *lassen*, an article before a name) **declares `focus_evidence.failed` 
 
 ### Vocab entries → [`docs/authoring/item-authoring.md`](../docs/authoring/item-authoring.md#vocab-entries)
 
-- Nouns need `gender` + `plural` (with article); verbs need `partizip2`, `aux`, `praesens_3sg`, and `valence` when governed. Every entry except sentence-length `phrase`s needs a reviewed `ipa`.
+- Nouns need `gender` + `plural` (with article); verbs need `partizip2`, `aux`, `praesens_3sg`, and `valence` when governed; a strong or mixed verb also needs `praeteritum`. A second standard form goes in `forms_accept`, never in the main field. → [`docs/authoring/item-authoring.md`](../docs/authoring/item-authoring.md) Every entry except sentence-length `phrase`s needs a reviewed `ipa`.
 - **`accept` exists because `de` is three things at once** — the Wortliste key, the answer shown and the answer typed. Reflexive verbs, adjectival nouns and taught spelling variants need it. A reflexive verb's form fields carry `sich` too (validator-enforced).
 - **A gloss is a concise idiomatic translation (1–4 words) — the retrieval cue, never a definition.** A disambiguating parenthetical only where two shipped cards would share a production prompt; teaching goes in `note`. Measured by `bun scripts/gloss-shape.ts`, ratcheted by `tests/gloss-shape.test.ts`.
 - **A gloss is the question side of the production card, so it must never contain the answer.** Reflexivity, a governing frame or a fixed chunk goes in `note`. The headword may appear in a gloss only as the translation itself (validator-enforced). Every character of a typed answer must be on the insert bar (`GERMAN_INPUT_KEYS`, `src/lib/typing.ts`), also enforced.

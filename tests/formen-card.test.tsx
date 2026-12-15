@@ -79,4 +79,25 @@ describe('FormenCard', () => {
     fireEvent.keyDown(window, { key: 'Enter' });
     expect(onGrade).toHaveBeenCalledWith(Rating.Good, { kind: 'correct' });
   });
+
+  test('an alternate passes, and the answer side names it as also correct', () => {
+    const onGrade = mock(() => {});
+    const pizza: CardDef = {
+      ...fahren,
+      id: 'd::Pizza::formen',
+      de: 'Pizza',
+      gender: 'f',
+      pos: 'noun',
+      forms: [{ key: 'plural', answer: 'die Pizzas', accept: ['die Pizzen'] }],
+    };
+    const { container } = render(<FormenCard card={pizza} onGrade={onGrade} />);
+    answer(['die Pizzen']);
+    expect(container.querySelector('[data-part="plural"]')?.getAttribute('data-correct')).toBe(
+      'true',
+    );
+    expect(container.textContent).toContain('die Pizzas');
+    expect(container.textContent).toContain('Auch richtig: die Pizzen');
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(onGrade).toHaveBeenCalledWith(Rating.Good, { kind: 'correct' });
+  });
 });

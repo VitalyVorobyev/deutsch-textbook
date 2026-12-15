@@ -216,23 +216,32 @@ function deDetail(e: VocabEntry): string | undefined {
  * asks for Präsens, Präteritum and Perfekt (er/sie), and only when `praeteritum` is authored —
  * which the schema requires of exactly the strong and mixed verbs (`needsPraeteritum`). A
  * regular weak verb gets no card: its forms follow from the rule, so there is nothing word-
- * specific to automatise. `haben/sein` takes either auxiliary.
+ * specific to automatise. `haben/sein` takes either auxiliary. A form's second standard variant
+ * (`forms_accept`) is accepted beside the main one, never shown as the answer.
  */
 export function formenParts(e: VocabEntry): FormenPart[] | undefined {
+  const alt = e.forms_accept ?? {};
+  const part = (key: FormenPart['key'], answers: string[]): FormenPart =>
+    answers.length > 1
+      ? { key, answer: answers[0], accept: answers.slice(1) }
+      : { key, answer: answers[0] };
   if (e.pos === 'noun') {
-    return e.plural && e.plural !== '—' ? [{ key: 'plural', answer: e.plural }] : undefined;
+    return e.plural && e.plural !== '—'
+      ? [part('plural', [e.plural, ...(alt.plural ?? [])])]
+      : undefined;
   }
   if (e.pos !== 'verb' || !e.praeteritum || !e.praesens_3sg || !e.partizip2 || !e.aux) {
     return undefined;
   }
-  const perfekt: FormenPart =
-    e.aux === 'haben/sein'
-      ? { key: 'perfekt', answer: `hat ${e.partizip2}`, accept: [`ist ${e.partizip2}`] }
-      : { key: 'perfekt', answer: `${e.aux === 'sein' ? 'ist' : 'hat'} ${e.partizip2}` };
+  // Every auxiliary the verb takes × every Partizip II it has; the main pair answers first.
+  const auxes = e.aux === 'haben/sein' ? ['haben', 'sein'] : [e.aux, ...(alt.aux ?? [])];
+  const perfekt = auxes.flatMap((aux) =>
+    [e.partizip2!, ...(alt.partizip2 ?? [])].map((p2) => `${aux === 'sein' ? 'ist' : 'hat'} ${p2}`),
+  );
   return [
-    { key: 'praesens', answer: e.praesens_3sg },
-    { key: 'praeteritum', answer: e.praeteritum },
-    perfekt,
+    part('praesens', [e.praesens_3sg, ...(alt.praesens_3sg ?? [])]),
+    part('praeteritum', [e.praeteritum, ...(alt.praeteritum ?? [])]),
+    part('perfekt', perfekt),
   ];
 }
 

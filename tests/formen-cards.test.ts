@@ -339,3 +339,100 @@ describe('needsPraeteritum and the schema rule', () => {
     ).toEqual(['"Buch" is not a verb but has praeteritum']);
   });
 });
+
+describe('forms_accept: second standard forms', () => {
+  test('a plural alternate is accepted beside the main plural, never as the answer', () => {
+    const pizza = entry({
+      de: 'Pizza',
+      pos: 'noun',
+      gender: 'f',
+      plural: 'die Pizzas',
+      forms_accept: { plural: ['die Pizzen'] },
+    });
+    const parts = buildDeck('d', [pizza]).find((c) => c.dir === 'formen')!.forms!;
+    expect(parts).toEqual([{ key: 'plural', answer: 'die Pizzas', accept: ['die Pizzen'] }]);
+    expect(checkFormen(['die Pizzen'], parts).pass).toBe(true);
+    expect(checkFormen(['die Pizzas'], parts).pass).toBe(true);
+    expect(checkFormen(['Pizzen'], parts).pass).toBe(false);
+  });
+
+  test('verb alternates feed their parts; the Perfekt crosses auxiliaries with participles', () => {
+    const senden = entry({
+      de: 'senden',
+      pos: 'verb',
+      praesens_3sg: 'sendet',
+      praeteritum: 'sendete',
+      partizip2: 'gesendet',
+      aux: 'haben',
+      forms_accept: { praeteritum: ['sandte'], partizip2: ['gesandt'] },
+    });
+    const parts = buildDeck('d', [senden]).find((c) => c.dir === 'formen')!.forms!;
+    expect(parts[1]).toEqual({ key: 'praeteritum', answer: 'sendete', accept: ['sandte'] });
+    expect(parts[2]).toEqual({ key: 'perfekt', answer: 'hat gesendet', accept: ['hat gesandt'] });
+    expect(checkFormen(['sendet', 'sandte', 'hat gesandt'], parts).pass).toBe(true);
+
+    const schwimmen = entry({
+      de: 'schwimmen',
+      pos: 'verb',
+      praesens_3sg: 'schwimmt',
+      praeteritum: 'schwamm',
+      partizip2: 'geschwommen',
+      aux: 'sein',
+      forms_accept: { aux: ['haben'] },
+    });
+    const perfekt = buildDeck('d', [schwimmen]).find((c) => c.dir === 'formen')!.forms![2];
+    expect(perfekt).toEqual({
+      key: 'perfekt',
+      answer: 'ist geschwommen',
+      accept: ['hat geschwommen'],
+    });
+  });
+
+  test('the schema rules: no form of its own, no article, a repeated main form, recognition', () => {
+    const base = {
+      en: 'gloss',
+      ru: 'глосса',
+      example_de: 'Ein Satz.',
+      example_en: 'A sentence.',
+      example_ru: 'Предложение.',
+    };
+    const issues = (raw: object) => {
+      const result = vocabEntrySchema.safeParse(raw);
+      return result.success ? [] : result.error.issues.map((issue) => issue.message);
+    };
+    const pizza = {
+      ...base,
+      de: 'Pizza',
+      ipa: 'ˈpɪtsa',
+      pos: 'noun',
+      gender: 'f',
+      plural: 'die Pizzas',
+    };
+    expect(issues({ ...pizza, forms_accept: { plural: ['die Pizzen'] } })).toEqual([]);
+    expect(issues({ ...pizza, forms_accept: { plural: ['Pizzen'] } })).toEqual([
+      '"Pizza" forms_accept.plural "Pizzen" must carry its article, as plural does',
+    ]);
+    expect(issues({ ...pizza, forms_accept: { plural: ['die Pizzas'] } })).toEqual([
+      '"Pizza" forms_accept.plural repeats the main form "die Pizzas"',
+    ]);
+    expect(issues({ ...pizza, plural: '—', forms_accept: { plural: ['die Pizzen'] } })).toEqual([
+      '"Pizza" has forms_accept.plural but no plural of its own to stand beside',
+    ]);
+    expect(
+      issues({ ...pizza, cards: 'recognition', forms_accept: { plural: ['die Pizzen'] } }),
+    ).toEqual(['"Pizza" is cards: recognition but declares forms_accept — it has no Formen card']);
+    const stossen = {
+      ...base,
+      de: 'stoßen',
+      ipa: 'ˈʃtoːsn̩',
+      pos: 'verb',
+      praesens_3sg: 'stößt',
+      praeteritum: 'stieß',
+      partizip2: 'gestoßen',
+      aux: 'haben/sein',
+    };
+    expect(issues({ ...stossen, forms_accept: { aux: ['sein'] } })).toEqual([
+      '"stoßen" has forms_accept.aux but no aux of its own to stand beside',
+    ]);
+  });
+});
