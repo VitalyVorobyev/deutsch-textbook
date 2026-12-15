@@ -490,3 +490,22 @@ entries:
       - from: claude
         at: 2026-12-12
         text: "Not re-rendered at the A2 level pace: at ×1.15 the automatic QA fails (transcript WER above the 8 % bound), so the recording stays at the old pace. Same for ls-pruefung-a2-2-hoeren-07. Needs a retake or a look at which line the ASR loses."
+  - id: q-0055
+    type: finding
+    target:
+      file: packages/content/src/gloss-shape.ts
+    waiting: claude
+    thread:
+      - from: claude
+        at: 2026-12-15
+        text: "Rival glosses are detected within one deck and in EN only (duplicateGlossPairs), and nothing fails on one. All seven card reports of 2026-12-15 were cross-deck or RU-only. Counted over production-card entries with the yaml package: 17 groups of different headwords share an exact RU gloss (13 across decks), e.g. проверять → überprüfen / kontrollieren / prüfen, предлагать → anbieten / vorschlagen, этаж → Stock / Etage. First step: extend the check to RU and UK and across decks, exempting pairs that accept each other, then work the list."
+reports_filed:
+  - 413dc920-fa20-4d7e-bcf3-f0b7b5012cbd
+  - 4a6d0e5c-cfd9-42c9-9e00-70fde437efce
+  - 53083011-3462-49ed-8269-4639457437a6
+  - 5a4f25e5-2cef-4bcf-bfab-b76ae376f9c6
+  - 7459bf00-e4ae-4186-a185-c4b957af363e
+  - 8059e828-4443-4d81-9178-053b27dd9ff1
+  - 951ee1da-a37b-4db2-be59-44fcaea03de2
+  - a35de3d4-477d-4673-88f7-02a1adf13378
+  - ba179165-7c46-4dd2-9d06-2df806eb7b68
