@@ -16,8 +16,8 @@ GitHub Release notes.
 - **Muster: fixed patterns typed into a sentence, in the same step as Formen.** The session step
   is now called *Formen & Muster*: beside a word's forms it asks for a pattern in a short sentence
   — the preposition and article a verb takes (*Ich warte ___ Bus* → *auf den*), the verb that goes
-  with a noun (*eine Entscheidung ___* → *treffen*), or a set phrase (*___ sollte man mehr Rad
-  fahren* → *Meiner Meinung nach*). You see the sentence's meaning and a small label for the kind
+  with a noun (*eine Entscheidung ___* → *treffen*), or a set phrase (*Das ___, dass die U-Bahn nicht
+  fährt* → *liegt daran*). You see the sentence's meaning and a small label for the kind
   of pattern, type the gap, and then see the whole sentence, other correct answers, and the
   pattern with its translation and a note. In a preposition gap only the preposition and the case
   are checked: *auf einen* or *auf deinen* counts as well as *auf den*. Each review shows another
