@@ -18,7 +18,7 @@
  * end. That trainer keeps its own store key, so nothing above it counts a LiD answer.
  */
 import { spawnSync } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import YAML from 'yaml';
 import { fillCloze, normalizeTranslation } from '@da/grading/cloze';
@@ -268,6 +268,8 @@ export interface ProgressAudit {
    * always meant.
    */
   formen: FormenSummary;
+  /** Muster cards (the pattern family's authored kinds), one row per kind, apart from Formen. */
+  muster: MusterSummary;
   delayed: {
     attempts: number;
     correct: number;
@@ -377,6 +379,8 @@ export interface AuditOptions {
   now?: number;
   limit?: number;
   itemRef?: string;
+  /** Muster deck id → its kind (`loadMusterKinds`), so a stored card id names its kind. */
+  musterKinds?: Record<string, string>;
   /**
    * Horizon for the readability projection, as an epoch ms. Defaults to the snapshot's
    * export date plus the longest scheduled interval — the point by which a family armed on
@@ -906,6 +910,29 @@ export interface FormenSummary {
   topLapsed: Array<{ deck: string; headword: string; lapses: number; reps: number }>;
 }
 
+/** Muster card evidence per kind: grades and lapses, and the most-lapsed entries. */
+export interface MusterSummary {
+  graded: number;
+  byKind: Array<{ kind: string; cards: number; lapses: number; withLapses: number }>;
+  /** entries with at least one lapse, most lapses first (top DEFAULT_LIMIT) */
+  topLapsed: Array<{ kind: string; deck: string; entry: string; lapses: number; reps: number }>;
+}
+
+/** Every Muster deck's kind, read from content/muster/ (absent directory: none). */
+export function loadMusterKinds(root: string): Record<string, string> {
+  const dir = join(root, 'content', 'muster');
+  if (!existsSync(dir)) return {};
+  const kinds: Record<string, string> = {};
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.yaml'))) {
+    const data = YAML.parse(readFileSync(join(dir, file), 'utf8')) as {
+      id?: string;
+      kind?: string;
+    };
+    if (data.id && data.kind) kinds[data.id] = data.kind;
+  }
+  return kinds;
+}
+
 /**
  * Card identity is `<deck>::<de>::<direction>`, and a headword may itself contain `::`, so
  * everything between the first and last segment is the headword.
@@ -937,7 +964,8 @@ function formenSummary(cards: Record<string, AuditCard>): FormenSummary {
     topLapsed: [],
   };
   for (const [id, card] of Object.entries(cardsOfFamily(cards, 'pattern'))) {
-    const { deck, headword } = splitCardId(id);
+    const { deck, headword, direction } = splitCardId(id);
+    if (direction !== 'formen') continue;
     const cardLapses = card.lapses ?? 0;
     summary.graded += 1;
     summary.lapses += cardLapses;
@@ -957,6 +985,48 @@ function formenSummary(cards: Record<string, AuditCard>): FormenSummary {
     )
     .slice(0, DEFAULT_LIMIT);
   return summary;
+}
+
+/** Muster cards (`::muster`), per kind; a deck no longer in content/muster/ reports as `unknown`. */
+function musterSummary(
+  cards: Record<string, AuditCard>,
+  kinds: Record<string, string> = {},
+): MusterSummary {
+  const byKind = new Map<
+    string,
+    { kind: string; cards: number; lapses: number; withLapses: number }
+  >();
+  const topLapsed: MusterSummary['topLapsed'] = [];
+  let graded = 0;
+  for (const [id, card] of Object.entries(cardsOfFamily(cards, 'pattern'))) {
+    const { deck, headword, direction } = splitCardId(id);
+    if (direction !== 'muster') continue;
+    const kind = kinds[deck] ?? 'unknown';
+    const cardLapses = card.lapses ?? 0;
+    graded += 1;
+    const row = byKind.get(kind) ?? { kind, cards: 0, lapses: 0, withLapses: 0 };
+    row.cards += 1;
+    row.lapses += cardLapses;
+    if (cardLapses > 0) {
+      row.withLapses += 1;
+      topLapsed.push({ kind, deck, entry: headword, lapses: cardLapses, reps: card.reps ?? 0 });
+    }
+    byKind.set(kind, row);
+  }
+  const order = ['rektion', 'kollokation', 'redemittel'];
+  const rank = (kind: string) => (order.includes(kind) ? order.indexOf(kind) : order.length);
+  return {
+    graded,
+    byKind: [...byKind.values()].sort(
+      (a, b) => rank(a.kind) - rank(b.kind) || a.kind.localeCompare(b.kind),
+    ),
+    topLapsed: topLapsed
+      .sort(
+        (a, b) =>
+          b.lapses - a.lapses || a.entry.localeCompare(b.entry) || a.deck.localeCompare(b.deck),
+      )
+      .slice(0, DEFAULT_LIMIT),
+  };
 }
 
 /** The vocabulary family's card evidence; Formen cards are `formenSummary`'s. */
@@ -1522,6 +1592,7 @@ export function buildAudit(snapshot: AuditSnapshot, options: AuditOptions): Prog
     ),
     cards: cardSummary(snapshot.cards),
     formen: formenSummary(snapshot.cards),
+    muster: musterSummary(snapshot.cards, options.musterKinds),
     delayed: delayedSummary(
       attempts,
       options.catalog,
@@ -1858,6 +1929,32 @@ function formenSection(formen: FormenSummary): string[] {
   ];
 }
 
+/** Muster cards per kind, beside the Formen block (ADR 0029). */
+function musterSection(muster: MusterSummary): string[] {
+  if (!muster.graded) return ['Muster cards: none graded yet.', ''];
+  return [
+    `Muster cards: ${muster.graded} graded — ` +
+      muster.byKind
+        .map(
+          (row) => `${row.kind} ${row.cards} (${row.lapses} lapses across ${row.withLapses} cards)`,
+        )
+        .join(', ') +
+      '.',
+    '',
+    ...(muster.topLapsed.length
+      ? [
+          `| Muster lapses (top ${DEFAULT_LIMIT}) | Kind | Deck | Lapses | Reps |`,
+          '| --- | --- | --- | ---: | ---: |',
+          ...muster.topLapsed.map(
+            (row) =>
+              `| ${md(row.entry)} | ${row.kind} | ${md(row.deck)} | ${row.lapses} | ${row.reps} |`,
+          ),
+          '',
+        ]
+      : []),
+  ];
+}
+
 export function renderMarkdown(audit: ProgressAudit, showLapses = false): string {
   const out: string[] = [
     '# Progress audit',
@@ -1938,6 +2035,7 @@ export function renderMarkdown(audit: ProgressAudit, showLapses = false): string
     '',
     ...lapseReviewSection(audit.cards.needingReview, showLapses),
     ...formenSection(audit.formen),
+    ...musterSection(audit.muster),
     ...retentionSection(audit.delayed.probes.byCompetence),
     ...readabilitySection(
       audit.delayed.probes.byReadability,
@@ -2115,6 +2213,7 @@ export function run(argv = process.argv.slice(2), root = process.cwd()): string 
     // Read only when needed: a snapshot without LiD answers must not depend on the bank existing.
     ...(snapshot.lid?.answers.length ? { lid: loadLidAuditContext(root) } : {}),
     itemRef: args.item,
+    musterKinds: loadMusterKinds(root),
     projectTo,
   });
   return args.json ? `${JSON.stringify(audit, null, 2)}\n` : renderMarkdown(audit, args.lapses);

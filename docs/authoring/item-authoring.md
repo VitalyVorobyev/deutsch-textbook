@@ -17,6 +17,7 @@ it is a question about meaning — the text says so, and it is then on the autho
 - [Task sets](#task-sets)
 - [Placement sets](#placement-sets-the-entry-test)
 - [Vocab entries](#vocab-entries)
+- [Muster entries](#muster-entries)
 
 ---
 
@@ -332,3 +333,51 @@ validator says so.
   - a **reflexive verb's form fields** must also carry `sich` (`bewirbt sich` · `hat sich beworben`), because `deDetail` and the `/referenz/verbformen` table both **compose** `hat ${partizip2}` out of them — bare forms there do not merely drop a pronoun, they teach `hat gefreut`, and they collapse the minimal pairs the decks are built on (`treffen`/`sich treffen`, `anziehen`/`sich anziehen` would print the same Perfekt). `bun run validate` enforces this whenever reflexivity is **declared** — the headword starts with `sich `, or `valence` leads with it. A verb whose valence offers *both* readings (`+ Akk / sich`, as for `anziehen` = to put a garment on) is genuinely dual: its forms stay bare and the rule does not fire. So say which one you mean in `valence` — that field is what the check reads.
   An **article-free proper noun** is not solved with `accept`: it is `pos: phrase`, so the noun path never prepends an article. `das Deutschland` is not German. `die Schweiz` stays a noun — it really does take the article, and that card *is* the lesson.
 - **Card identity**: flashcard history is keyed by `<vocab-file-id>::<de>::<direction>`. Renaming a headword or the vocab file id resets the learner's SRS history for it — avoid unless the entry was wrong.
+
+## Muster entries
+
+A Muster deck (`content/muster/<id>.yaml`, file name = `id`) holds one `kind` of authored pattern —
+`rektion`, `kollokation` or `redemittel` — and each entry becomes **one production card** in the
+pattern family ([ADR 0029](../adrs/0029-pattern-cards-are-a-second-card-family.md)): the learner
+reads a sentence frame and its meaning and types the gap. The card never shows the citation form
+`de` or the entry's gloss before the answer; they come after it, with the `note`. Muster entries
+are not vocabulary: no Wortliste coverage, vocab page, IPA or word count reads them.
+
+The validator holds the shape — exactly one `___` per frame, 2–3 frames, unique entry `id`s,
+non-empty `answer`/`accept` with no filling listed twice (after the grader's normalisation),
+every filling typeable from the insert bar, `handlung` only on `kind: redemittel` and resolving to
+a key of `data/handlungslisten/goethe-dtz.yaml` (bare, or as `goethe-dtz-handlungen:<key>`), and
+language discipline as on every content file. What it cannot see is whether a frame is
+determinate, so these are the author's:
+
+- **The frame, not a bare L1 cue, selects the answer.** Read the frame with its meaning line and
+  ask what else a learner could correctly type into the gap.
+- **Every standard filling that fits the frame is in `accept`** — `am` beside `an dem`, `fällen`
+  beside `treffen`, `Hättest du Lust` beside `Hast du Lust`. A correct filling the card rejects
+  teaches the learner that correct German is wrong.
+- **A frame whose gap admits a rival pattern is rewritten until it does not.** `Ich freue mich ___
+  den Urlaub` admits `über` as well as `auf`; `Ich freue mich schon ___ Wochenende` does not.
+- **Rektion gaps the preposition and its article together, and the frame's noun makes the case
+  visible**: the noun after the gap fixes gender and number, so the determiner's ending is the
+  case (`Ich warte ___ Bus`: `auf den`, and `auf dem` is the wrong case). A gap with no noun after it asks the preposition
+  alone. The determiner itself is not graded: a Rektion gap also accepts every determiner of the
+  same ending class in place of the authored one (`auf den` → `auf einen`, `auf deinen`, `auf
+  diesen` …), and a fused preposition its unfused forms (`vom` → `von dem`, `von einem` …). So
+  **do not list determiner variants in `accept`**; list only what the rule cannot derive, such as
+  the fused form of an authored unfused filling (`an dem` → `am`) where the frame allows it. A
+  pronoun answer (`auf mich`) gets no variants.
+- **Kollokation gaps the collocating verb (or the fixed noun)**, never a word guessable from
+  grammar alone: `eine Entscheidung ___` asks for `treffen`, not for an ending.
+- **Redemittel gaps a 2–4-word fixed chunk** (`Meiner Meinung nach`, `Hast du Lust`). A gap that
+  opens a sentence does not grade the first letter's case — the frame dictates it — so author the
+  answer as it stands in the sentence.
+- **The frames of one entry differ in person, tense or clause type**, so the pattern is retrieved,
+  not the sentence remembered. A review moves to the next frame; a retry after a miss repeats the
+  frame it was missed on.
+- **Vocabulary at or below the entry's `level`**, in the frames and the meaning lines alike.
+- **Card identity is `<deck id>::<entry id>::muster`.** Reword a frame or the citation form freely;
+  renaming an entry `id` or the deck `id` resets the learner's history for it.
+
+Kollokation and Redemittel gaps are graded exactly against `answer` and `accept`, with the
+production card's normalisation (punctuation and spacing are not graded, case is, and an `ae`/`oe`/
+`ue`/`ss` substitute is a near miss).

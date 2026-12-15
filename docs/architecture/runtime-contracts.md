@@ -51,18 +51,34 @@ authoring rules.
   nothing valid is stored (`DAILY_NEW_CARDS`, `src/lib/daily-new-cards.ts`). Every gated surface
   passes it to `planReview` as `dailyNewCap`, and a gated queue may hold the whole budget at once.
 - Cards come in two families ([ADR 0029](../adrs/0029-pattern-cards-are-a-second-card-family.md)):
-  vocabulary (`de-x`, `x-de`) and pattern (`formen`, built by `buildDeck` beside a production
-  card). `planReview` plans one family per queue (`family`, default `vocab`), so no vocabulary
-  queue deals a pattern card. Each family has its own daily budget counted over its own cards
-  (`introducedToday(…, family)`; pattern: `PATTERN_DAILY_NEW_CARDS`), and a fresh Formen card
-  waits until its word's `x-de` card has been graded. Vocabulary summaries — word mastery,
+  vocabulary (`de-x`, `x-de`) and pattern — `formen`, built by `buildDeck` beside a production
+  card, and `muster`, one per entry of an authored Muster deck (`content/muster/`,
+  `buildMusterDeck`; card id `<deck>::<entry id>::muster`). Muster fits ADR 0029 as written — it
+  is the "authored pattern decks" its consequences name — so it adds no decision. `planReview`
+  plans one family per queue (`family`, default `vocab`), so no vocabulary queue deals a pattern
+  card. Each family has its own daily budget counted over its own cards
+  (`introducedToday(…, family)`; pattern: `PATTERN_DAILY_NEW_CARDS`, shared by Formen and
+  Muster). A fresh Formen card waits until its word's `x-de` card has been graded; a fresh Muster
+  card waits until its entry's `level` is not above `reachedLevel` (the same gate as every fresh
+  card). Fresh pattern cards alternate Formen and Muster, the kind with fewer cards ever started
+  leading, Formen on a tie; Muster cards rotate across their three kinds the same way, lower level
+  first, then file order (`interleavePatternFresh`, `orderMusterFresh`, `src/lib/decks.ts`). Due
+  cards stay due-first. A Muster card's frame is `reps % frames` (`musterFrameIndex`), pinned per
+  session so a retry shows the frame it was missed on; no field is stored for it. Its gap is
+  graded by `checkMuster` (`src/lib/typing.ts`): `checkTypedAnswer`'s normalisation and umlaut
+  near miss, case graded except the first letter of a gap that opens a sentence (the cloze
+  grader's `clozeGapHeads` rule), and for `kind: rektion` the determiner twins of each authored
+  filling (`rektionTwins`: same ending class, a fused preposition's unfused forms) — the pattern
+  is graded, not the determiner. Vocabulary summaries — word mastery,
   `deckWords`/`deckCardRefs`, a topic's reviewed cards, "cards started" — read the vocabulary
-  family alone (`directionFamily`, `cardIdFamily`). A pattern card writes no attempt. The daily
-  session deals pattern cards in their own step between the word cards and training
-  (`planFormenStep`, `src/lib/session-steps.ts`: due first, then fresh, at most
-  `FORMEN_STEP_CARDS`), which exists only when that queue holds a card; `/ueben/formen` plans the
-  same family uncapped. Due badges count the vocabulary family alone, and `progress:audit`
-  reports Formen cards apart from the vocabulary card totals.
+  family alone (`directionFamily`, `cardIdFamily`), and Muster cards are never in `getAllCards`,
+  which those surfaces read; only the session corpus file joins the two. A pattern card writes
+  no attempt. The daily session deals pattern cards in their own step ("Formen & Muster") between
+  the word cards and training (`planFormenStep`, `src/lib/session-steps.ts`: due first, then
+  fresh, at most `FORMEN_STEP_CARDS`), which exists only when that queue holds a card;
+  `/ueben/formen` plans the same family uncapped. Due badges count the vocabulary family alone,
+  and `progress:audit` reports Formen cards and Muster cards (per kind) apart from the vocabulary
+  card totals.
 - Nothing above the learner's reached level is dealt fresh (`src/lib/level-gate.ts`): no new
   card, no training item, no delayed probe. The first level is always open; a later one opens
   when the previous level's checkpoint is covered (`checkpointCovered` over the `doors` every

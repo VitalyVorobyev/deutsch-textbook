@@ -73,7 +73,12 @@ export const STRINGS = {
     uk: 'Перевірка пам’яті',
   },
   'session.stepReview': { de: 'Wiederholen', en: 'Review', ru: 'Повторение', uk: 'Повторення' },
-  'session.stepFormen': { de: 'Formen', en: 'Forms', ru: 'Формы', uk: 'Форми' },
+  'session.stepFormen': {
+    de: 'Formen & Muster',
+    en: 'Forms & patterns',
+    ru: 'Формы и конструкции',
+    uk: 'Форми й конструкції',
+  },
   'session.stepTraining': { de: 'Training', en: 'Training', ru: 'Тренировка', uk: 'Тренування' },
   'session.stepLearn': {
     de: 'Weiter lernen',
@@ -106,10 +111,10 @@ export const STRINGS = {
     uk: 'Немає карток до повторення — переходимо до тренування …',
   },
   'session.noCardsDueFormen': {
-    de: 'Keine Karten fällig — weiter zu den Formen …',
-    en: 'No cards due — on to forms …',
-    ru: 'Нет карточек к повторению — переходим к формам …',
-    uk: 'Немає карток до повторення — переходимо до форм …',
+    de: 'Keine Karten fällig — weiter zu Formen & Muster …',
+    en: 'No cards due — on to forms & patterns …',
+    ru: 'Нет карточек к повторению — переходим к формам и конструкциям …',
+    uk: 'Немає карток до повторення — переходимо до форм і конструкцій …',
   },
   'session.oneCardDue': {
     de: 'Noch 1 Karte fällig — weiter wiederholen',
@@ -197,6 +202,8 @@ export const STRINGS = {
   },
   'flashcards.dirToDe': { de: '→ Deutsch', en: '→ German', ru: '→ Немецкий', uk: '→ Німецька' },
   'flashcards.dirFormen': { de: 'Formen', en: 'Forms', ru: 'Формы', uk: 'Форми' },
+  'flashcards.dirMuster': { de: 'Muster', en: 'Pattern', ru: 'Конструкция', uk: 'Конструкція' },
+  'flashcards.musterGap': { de: 'Lücke', en: 'Gap', ru: 'Пропуск', uk: 'Пропуск' },
   'flashcards.alsoCorrect': {
     de: 'Auch richtig:',
     en: 'Also correct:',
@@ -832,9 +839,14 @@ export const STRINGS = {
   'ueben.tabTraining': { de: 'Training', en: 'Training', ru: 'Тренировка', uk: 'Тренування' },
   'ueben.tabWortschatz': { de: 'Wortschatz', en: 'Vocabulary', ru: 'Лексика', uk: 'Лексика' },
   'ueben.tabPruefung': { de: 'Prüfung', en: 'Exam', ru: 'Экзамен', uk: 'Іспит' },
-  // The Wiederholen tab's two queues (ReviewKindNav): word cards and Formen cards.
+  // The Wiederholen tab's two queues (ReviewKindNav): word cards and pattern cards (Formen, Muster).
   'ueben.reviewWords': { de: 'Wörter', en: 'Words', ru: 'Слова', uk: 'Слова' },
-  'ueben.reviewFormen': { de: 'Formen', en: 'Forms', ru: 'Формы', uk: 'Форми' },
+  'ueben.reviewFormen': {
+    de: 'Formen & Muster',
+    en: 'Forms & patterns',
+    ru: 'Формы и конструкции',
+    uk: 'Форми й конструкції',
+  },
   // A sub-tab, not a top-level one: the owner ruled that eight tabs is too many and that exam
   // training is training. Abbreviated so the sub-nav still fits at 375 px.
   'ueben.tabLeben': { de: 'Leben in D.', en: 'Life in G.', ru: 'Жизнь в Г.', uk: 'Життя в Н.' },

@@ -20,6 +20,7 @@ import {
   readingSchema,
   topicManifestSchema,
   vocabFileSchema,
+  musterFileSchema,
   visualDocumentSchema,
   wordFieldSchema,
   wortnetzSchema,
@@ -36,6 +37,7 @@ import {
   type TopicManifest,
   type VocabEntry,
   type VocabFile,
+  type MusterFile,
   type VisualDocument,
   type WordField,
   type Wortnetz,
@@ -51,6 +53,7 @@ import {
   type GrammarTrack,
 } from '@da/content/grammar-coverage';
 import { entryRef, loadStructureSources } from '@da/content/structures';
+import { loadAnchorSources } from '@da/content/anchors';
 import { SHUFFLED_OPTION_TYPES, positionalReference } from '../src/lib/option-references';
 import { clozeGaps, normalizeDictation, normalizeTranslation } from '@da/grading/cloze';
 import { gradedTokenPositions } from '@da/grading/production';
@@ -460,6 +463,66 @@ const LEGACY_DUPLICATE_PAIRS: Record<string, string> = {};
         .map((d) => `content/vocab/${d}.yaml`)
         .join(', ')} — every headword lives in exactly one deck`,
     );
+  }
+}
+
+// Muster decks (content/muster/): authored patterns, one pattern card per entry (ADR 0029). The
+// schema holds the shape — one `___` per frame, 2–3 frames, unique entry ids, `handlung` on
+// redemittel only, no literal duplicate filling. What needs the grader or another file is here.
+const DTZ_HANDLUNGEN = 'goethe-dtz-handlungen';
+const handlungKeys = new Set(
+  loadAnchorSources('handlung', ROOT)
+    .filter((source) => source.source.id === DTZ_HANDLUNGEN)
+    .flatMap((source) => source.sections.flatMap((section) => section.entries.map((e) => e.key))),
+);
+const musterFiles = new Map<string, { file: string; data: MusterFile }>();
+for (const file of listFiles(join(CONTENT, 'muster'), '.yaml')) {
+  let raw: unknown;
+  try {
+    raw = YAML.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    fail(rel(file), `YAML parse error: ${e instanceof Error ? e.message : e}`);
+    continue;
+  }
+  const data = validateWith(musterFileSchema, raw, rel(file));
+  if (!data) continue;
+  const basename = relative(join(CONTENT, 'muster'), file).replace(/\.yaml$/, '');
+  if (data.id !== basename) fail(rel(file), `id "${data.id}" ≠ filename "${basename}"`);
+  // A card id begins with its deck id, and a graded card keeps its deck's fresh cards open
+  // (`eligibleFreshCards`): a Muster deck sharing a vocab deck's id would open that deck.
+  if (vocabFiles.has(data.id)) fail(rel(file), `id "${data.id}" is also a vocab deck id`);
+  musterFiles.set(data.id, { file: rel(file), data });
+  for (const entry of data.entries) {
+    const where = `${rel(file)} → "${entry.id}"`;
+    // A `handlung` names the Sprachhandlung by its key, as written or as an outcome's
+    // `claims:` reference (`goethe-dtz-handlungen:<key>`).
+    if (entry.handlung !== undefined) {
+      const key = entry.handlung.startsWith(`${DTZ_HANDLUNGEN}:`)
+        ? entry.handlung.slice(DTZ_HANDLUNGEN.length + 1)
+        : entry.handlung;
+      if (!handlungKeys.has(key))
+        fail(
+          where,
+          `handlung "${entry.handlung}" is no Sprachhandlung in data/handlungslisten/goethe-dtz.yaml`,
+        );
+    }
+    entry.frames.forEach((frame, i) => {
+      // Two fillings the grader cannot tell apart are one filling listed twice.
+      const seen = new Map<string, string>();
+      for (const filling of [frame.answer, ...(frame.accept ?? [])]) {
+        const key = normalizeTyped(filling);
+        const twin = seen.get(key);
+        if (twin !== undefined)
+          fail(where, `frame ${i + 1}: "${filling}" and "${twin}" grade as the same filling`);
+        seen.set(key, filling);
+        if (!TYPEABLE.test(key))
+          fail(
+            where,
+            `frame ${i + 1}: the filling "${filling}" needs a character that is neither on a ` +
+              'standard keyboard nor on the insert bar (GERMAN_INPUT_KEYS, src/lib/typing.ts)',
+          );
+      }
+    });
   }
 }
 
@@ -2615,6 +2678,7 @@ function checkLangDiscipline(file: string, data: unknown, opts: { deParity?: boo
 }
 
 for (const { file, data } of vocabFiles.values()) checkLangDiscipline(file, data);
+for (const { file, data } of musterFiles.values()) checkLangDiscipline(file, data);
 for (const { file, data } of exerciseSets.values()) checkLangDiscipline(file, data);
 for (const { file, data } of documents.values()) checkLangDiscipline(file, data);
 for (const { file, data } of wordFields.values()) checkLangDiscipline(file, data);
@@ -2842,7 +2906,7 @@ for (const problem of lidProblems(ROOT)) errors.push(problem);
 // ---------------------------------------------------------------------------
 
 console.log(
-  `Validated ${topics.size} topics, ${vocabFiles.size} vocab files, ${exerciseSets.size} exercise sets, ${readings.size} reading texts, ${documents.size} documents, ${wordFields.size} word fields, ${wortnetze.size} word networks, ${discoveries.size} discovery pieces, ${references.size} references.`,
+  `Validated ${topics.size} topics, ${vocabFiles.size} vocab files, ${musterFiles.size} Muster decks, ${exerciseSets.size} exercise sets, ${readings.size} reading texts, ${documents.size} documents, ${wordFields.size} word fields, ${wortnetze.size} word networks, ${discoveries.size} discovery pieces, ${references.size} references.`,
 );
 if (warnings.length) {
   console.log(`\n⚠ ${warnings.length} warning(s):`);

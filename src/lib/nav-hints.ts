@@ -46,9 +46,9 @@ export const NAV_HINTS = {
     uk: 'Щоденне повторення за всіма колодами — спершу картки до повторення, потім кілька нових.',
   },
   formen: {
-    en: 'The forms of words you already produce, typed: a noun’s plural, or a strong verb’s Präsens, Präteritum and Perfekt. Only due cards and a few new ones a day.',
-    ru: 'Формы слов, которые вы уже пишете сами, — набираете их по памяти: множественное число существительного или Präsens, Präteritum и Perfekt сильного глагола. Только карточки к повторению и несколько новых в день.',
-    uk: 'Форми слів, які ви вже пишете самі, — набираєте їх із пам’яті: множину іменника або Präsens, Präteritum і Perfekt сильного дієслова. Лише картки до повторення й кілька нових на день.',
+    en: 'Typed from memory: the forms of words you already produce (a noun’s plural, a strong verb’s Präsens, Präteritum and Perfekt), and fixed patterns in a sentence — which preposition a verb takes, which verb goes with a noun, set phrases. Only due cards and a few new ones a day.',
+    ru: 'Набираете по памяти: формы слов, которые вы уже пишете сами (множественное число существительного, Präsens, Präteritum и Perfekt сильного глагола), и устойчивые конструкции в предложении — какой предлог требует глагол, какой глагол сочетается с существительным, готовые фразы. Только карточки к повторению и несколько новых в день.',
+    uk: 'Набираєте з пам’яті: форми слів, які ви вже пишете самі (множину іменника, Präsens, Präteritum і Perfekt сильного дієслова), і сталі конструкції в реченні — якого прийменника вимагає дієслово, яке дієслово поєднується з іменником, готові фрази. Лише картки до повторення й кілька нових на день.',
   },
   training: {
     en: 'A mixed session across all topics — constantly switching rules forces you to recognize which one applies, something practicing one topic at a time never trains.',

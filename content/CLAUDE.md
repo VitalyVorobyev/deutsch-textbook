@@ -21,6 +21,7 @@ Claude Code loads this file when you work in this directory; the root [`CLAUDE.m
 | `content/topics/<level>/<id>.topic.yaml` | **the topic**: identity, outcomes and the `elements:` list of every part it owns; level dir must match `level` |
 | `content/topics/<level>/<id>.mdx` | its article — **prose only, no frontmatter** ([ADR 0002](../docs/adrs/0002-topic-manifests-and-learning-activities.md)) |
 | `content/vocab/<id>.yaml` | vocabulary; **every entry becomes two flashcards** (DE→EN/RU and EN/RU→DE) |
+| `content/muster/<id>.yaml` | authored patterns (`kind: rektion`, `kollokation`, `redemittel`); **every entry becomes one Muster card** (a sentence frame with one `___`), pattern family, never vocabulary — no Wortliste, vocab page or IPA reads it → [`item-authoring.md`](../docs/authoring/item-authoring.md#muster-entries) |
 | `content/exercises/<level>/<set-id>.yaml` | exercise sets, embedded on the owning topic's page |
 | `content/reading/<level>/<id>.yaml` | graded reading; `kind: intensive` and `kind: extensive` are **different artifacts for different purposes** |
 | `content/documents/` | reusable visual stimuli; **viewing is never evidence**; real/adapted assets require `attribution` + `license` |
@@ -113,6 +114,11 @@ modal or *lassen*, an article before a name) **declares `focus_evidence.failed` 
 - **`cards: recognition` makes one card instead of two**, for language the learner must understand but will never produce. It is defaulted (`both`) and **never retrofitted**: the direction is in the card id, so flipping a shipped entry deletes its production history.
 - **Card identity is `<vocab-file-id>::<de>::<direction>`.** Renaming a headword or file id resets the learner's SRS history — only when the entry was wrong.
 - **A2 vocabulary recycles, never adopts**, and **Wortliste completion decks stay unowned** — listing one in a topic's `vocab:` buries its words behind that topic.
+
+### Muster entries → [`docs/authoring/item-authoring.md`](../docs/authoring/item-authoring.md#muster-entries)
+
+- **The frame, not a bare L1 cue, selects the answer, and every standard filling that fits it is in `accept`** — except a Rektion gap's determiner variants (`auf einen` beside `auf den`) and a fused preposition's unfused forms, which the grader derives; never list those. Validator-enforced: one `___` per frame, 2–3 frames, unique entry ids, no filling twice, `handlung` only on `redemittel` and resolving.
+- **Card identity is `<deck id>::<entry id>::muster`**: reword frames freely; renaming an entry id resets its history.
 
 ### Entdecken & Dokumente → [`docs/authoring/future-content-directions.md`](../docs/authoring/future-content-directions.md)
 

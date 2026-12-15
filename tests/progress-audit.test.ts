@@ -386,9 +386,18 @@ describe('progress audit', () => {
           'deck::Buch::formen': { lapses: 2, reps: 5 },
           'deck::fahren::formen': { lapses: 0, reps: 3 },
           'deck::gehen::formen': { lapses: 1, reps: 4 },
+          // Muster cards: their own block per kind, in neither the vocabulary nor the Formen totals
+          'muster-rek::warten-auf::muster': { lapses: 2, reps: 6 },
+          'muster-rek::teilnehmen-an::muster': { lapses: 0, reps: 2 },
+          'muster-red::lust-haben::muster': { lapses: 0, reps: 1 },
         },
       }),
-      { snapshotPath: 'snapshot.json', catalog: catalog(), now: ts(13) },
+      {
+        snapshotPath: 'snapshot.json',
+        catalog: catalog(),
+        now: ts(13),
+        musterKinds: { 'muster-rek': 'rektion', 'muster-red': 'redemittel' },
+      },
     );
 
     const table = audit.byItemType.find((row) => row.name === 'table')!;
@@ -415,6 +424,17 @@ describe('progress audit', () => {
       ],
     });
     expect(renderMarkdown(audit)).toContain('Formen cards: 3 graded, 3 lapses across 2 cards');
+    expect(audit.muster).toEqual({
+      graded: 3,
+      byKind: [
+        { kind: 'rektion', cards: 2, lapses: 2, withLapses: 1 },
+        { kind: 'redemittel', cards: 1, lapses: 0, withLapses: 0 },
+      ],
+      topLapsed: [{ kind: 'rektion', deck: 'muster-rek', entry: 'warten-auf', lapses: 2, reps: 6 }],
+    });
+    expect(renderMarkdown(audit)).toContain(
+      'Muster cards: 3 graded — rektion 2 (2 lapses across 1 cards), redemittel 1 (0 lapses across 0 cards).',
+    );
     expect(renderMarkdown(audit)).toContain('Deck (top 10 by lapses)');
     expect(audit.delayed).toEqual({
       attempts: 1,

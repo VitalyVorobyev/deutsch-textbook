@@ -1,6 +1,6 @@
 /** FSRS scheduling and deck building. */
 import { createEmptyCard, fsrs, type Card, type Grade } from 'ts-fsrs';
-import type { VocabEntry, WordField, Wortnetz } from '@da/schema';
+import type { MusterFile, MusterKind, VocabEntry, WordField, Wortnetz } from '@da/schema';
 import { shownHeadword } from '@da/schema/headword';
 import { shuffle } from './shuffle';
 import { localDateString } from './local-date';
@@ -20,10 +20,15 @@ export type VocabDirection = 'de-x' | 'x-de';
 
 /**
  * Every card direction. `formen` is the Formen card — a word's forms (a noun's plural; a
- * strong or mixed verb's Präsens, Präteritum and Perfekt) typed from its headword. It is a
- * *pattern* card, a second family beside vocabulary (docs/adrs/0029-pattern-cards-are-a-second-card-family.md).
+ * strong or mixed verb's Präsens, Präteritum and Perfekt) typed from its headword. `muster` is
+ * the Muster card — an authored pattern (Rektion, Kollokation, Redemittel) typed into the gap of
+ * a sentence frame. Both are *pattern* cards, a second family beside vocabulary
+ * (docs/adrs/0029-pattern-cards-are-a-second-card-family.md).
  */
-export type Direction = VocabDirection | 'formen';
+export type Direction = VocabDirection | 'formen' | 'muster';
+
+/** The pattern directions, by which a stored card id's suffix names its family. */
+const PATTERN_DIRECTIONS: ReadonlySet<Direction> = new Set(['formen', 'muster']);
 
 /**
  * Which queue a card belongs to. Vocabulary queues never deal a pattern card and pattern cards
@@ -32,12 +37,14 @@ export type Direction = VocabDirection | 'formen';
 export type CardFamily = 'vocab' | 'pattern';
 
 export function directionFamily(dir: Direction): CardFamily {
-  return dir === 'formen' ? 'pattern' : 'vocab';
+  return PATTERN_DIRECTIONS.has(dir) ? 'pattern' : 'vocab';
 }
 
 /** The family of a stored card id, for code that holds state keys but no built card. */
 export function cardIdFamily(id: string): CardFamily {
-  return id.endsWith('::formen') ? 'pattern' : 'vocab';
+  return PATTERN_DIRECTIONS.has(id.slice(id.lastIndexOf('::') + 2) as Direction)
+    ? 'pattern'
+    : 'vocab';
 }
 
 /** Stable card id: vocab file id + German headword + direction.
@@ -54,6 +61,34 @@ export interface FormenPart {
   key: 'plural' | 'praesens' | 'praeteritum' | 'perfekt';
   answer: string;
   accept?: string[];
+}
+
+/**
+ * What queue planning reads of a Muster card besides its identity: the fresh order rotates
+ * across `kind`, lower `level` first, `order` (the entry's place in its file) within a level,
+ * and the level gate reads `level` (`planReview`, src/lib/decks.ts).
+ */
+export interface MusterRank {
+  kind: MusterKind;
+  level: string;
+  order: number;
+}
+
+/** One sentence frame of a Muster card: the German with its one `___`, and its meaning. */
+export interface MusterFrame {
+  de: string;
+  answer: string;
+  accept?: string[];
+  en: string;
+  ru: string;
+  uk?: string;
+}
+
+/** A Muster card's content (`buildMusterDeck`): the frames it rotates through and its answer side. */
+export interface MusterCardData extends MusterRank {
+  /** the citation form (`teilnehmen an + Dat`) — answer side only */
+  citation: string;
+  frames: MusterFrame[];
 }
 
 /** Everything a flashcard needs at review time, serializable as island props. */
@@ -105,6 +140,9 @@ export interface CardDef {
   context?: LexicalContext[];
   /** Formen cards only: the parts the learner types, in order. */
   forms?: FormenPart[];
+  /** Muster cards only: the frames and the answer side. `de` is then the entry's id, the key of
+      its card id, and `en`/`ru`/`uk` are the citation form's gloss. */
+  muster?: MusterCardData;
 }
 
 export interface LexicalContext {
@@ -302,6 +340,56 @@ export function buildDeck(
   return cards;
 }
 
+/**
+ * One Muster card per entry of a Muster deck (content/muster/<id>.yaml), production only, in the
+ * pattern family. The card id is `<deck>::<entry id>::muster`: the entry's stable id stands where
+ * a vocabulary card has its headword, so rewording the citation form or a frame keeps the
+ * learner's history, and renaming the id resets it.
+ */
+export function buildMusterDeck(file: MusterFile): CardDef[] {
+  return file.entries.map((entry, order) => ({
+    id: cardId(file.id, entry.id, 'muster'),
+    deckId: file.id,
+    dir: 'muster',
+    de: entry.id,
+    en: entry.en,
+    ru: entry.ru,
+    uk: entry.uk,
+    exampleDe: '',
+    exampleEn: '',
+    exampleRu: '',
+    pos: file.kind,
+    note: entry.note,
+    muster: {
+      kind: file.kind,
+      level: entry.level,
+      order,
+      citation: entry.de,
+      frames: entry.frames.map((frame) => ({
+        de: frame.de,
+        answer: frame.answer,
+        ...(frame.accept?.length ? { accept: frame.accept } : {}),
+        en: frame.en,
+        ru: frame.ru,
+        uk: frame.uk,
+      })),
+    },
+  }));
+}
+
+/**
+ * Which frame a Muster card shows: its review count modulo the frames, so each review moves to
+ * the next sentence and no new field is stored. A card never graded shows its first frame. The
+ * session pins the index a card was first shown with, so a retry after a miss repeats the same
+ * frame (`FlashcardSession`).
+ */
+export function musterFrameIndex(
+  stored: Pick<StoredCard, 'reps'> | undefined,
+  frames: number,
+): number {
+  return frames > 0 ? (stored?.reps ?? 0) % frames : 0;
+}
+
 // ---------------------------------------------------------------------------
 // FSRS state (de)serialization
 // ---------------------------------------------------------------------------
@@ -428,7 +516,10 @@ export function introducedToday(
  * over it so a surface that only counts (Heute's due tile) can plan from ids alone instead of
  * inlining every gloss and example of the corpus.
  */
-export type CardRef = Pick<CardDef, 'id' | 'deckId' | 'de' | 'dir'>;
+export type CardRef = Pick<CardDef, 'id' | 'deckId' | 'de' | 'dir'> & {
+  /** a Muster card's kind, level and file order — its fresh order and level gate */
+  muster?: MusterRank;
+};
 
 export interface QueueSplit<C extends CardRef = CardDef> {
   due: C[];

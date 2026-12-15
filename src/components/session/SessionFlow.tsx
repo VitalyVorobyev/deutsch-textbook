@@ -63,9 +63,10 @@ const MIN_DUE = 5;
 const TRAINING_COUNT = 8;
 
 /**
- * Step 0 is the delayed probe check and step 4 the Formen cards, and each exists only on days
- * it has something to serve — which is why steps keep fixed ids rather than the visible list
- * being renumbered: a saved resume point from earlier today must keep meaning the same step.
+ * Step 0 is the delayed probe check and step 4 the pattern cards (Formen & Muster), and each
+ * exists only on days it has something to serve — which is why steps keep fixed ids rather than
+ * the visible list being renumbered: a saved resume point from earlier today must keep meaning
+ * the same step.
  * The order is `STEP_ORDER` (src/lib/session-steps.ts): 0 → 1 → 4 → 2 → 3.
  */
 type Step = SessionStep;
@@ -92,7 +93,10 @@ const UI = {
   summary: { en: 'Session summary', ru: 'Итог сессии' },
   delayedChecks: { en: 'Delayed checks', ru: 'Проверок через время' },
   cardsReviewed: { en: 'Cards reviewed', ru: 'Карточек повторено' },
-  formenReviewed: { en: 'Form cards reviewed', ru: 'Карточек на формы повторено' },
+  formenReviewed: {
+    en: 'Form and pattern cards reviewed',
+    ru: 'Карточек на формы и конструкции повторено',
+  },
   itemsAnswered: { en: 'Exercise items answered', ru: 'Упражнений отвечено' },
 } as const satisfies Record<string, { en: string; ru: string }>;
 

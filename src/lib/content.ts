@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import {
   buildDeck,
+  buildMusterDeck,
   mergeLexicalContexts,
   wordFieldContexts,
   wortnetzContexts,
@@ -153,6 +154,19 @@ export async function getAllCards(): Promise<CardDef[]> {
     ),
   );
   return vocab.flatMap((v) => buildDeck(v.data.id, v.data.entries, contexts));
+}
+
+/**
+ * Every Muster card (content/muster/), one per entry. Kept apart from `getAllCards` on purpose:
+ * that list feeds vocabulary surfaces (deck summaries, due badges, the progress page), and a
+ * Muster deck is not a vocabulary deck. Only the session corpus joins the two, where `planReview`
+ * sorts cards by family.
+ */
+export async function getMusterCards(): Promise<CardDef[]> {
+  const decks = await getCollection('muster');
+  return decks
+    .sort((a, b) => a.data.id.localeCompare(b.data.id))
+    .flatMap((deck) => buildMusterDeck(deck.data));
 }
 
 /**

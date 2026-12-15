@@ -1,6 +1,6 @@
 /** Pure matching/diff logic for typed flashcard answers (x-de production direction). */
 
-import { normalizeTranslation } from '@da/grading/cloze';
+import { clozeGapHeads, normalizeTranslation } from '@da/grading/cloze';
 
 /** Normalize typed input the same way every other typed answer is normalized:
     punctuation and typography are not graded anywhere, including *inside* a
@@ -280,4 +280,149 @@ export function formenSummary(verdict: FormenVerdict): AnswerVerdict {
   return failed.every((v) => v.kind === 'article' || v.kind === 'umlaut')
     ? failed[0]!
     : { kind: 'wrong' };
+}
+
+// ---------------------------------------------------------------------------
+// Muster cards: one gap in a sentence frame
+// ---------------------------------------------------------------------------
+
+/** What `checkMuster` reads of a frame (`MusterFrame`, src/lib/srs.ts). */
+interface MusterFrameFields {
+  de: string;
+  answer: string;
+  accept?: string[];
+}
+
+/**
+ * Whether a frame's gap opens a sentence, by the cloze grader's own rule (`clozeGapHeads`,
+ * @da/grading/cloze): at the frame's start, or after `.`, `!`, `?`, `…` or a colon, a quote or
+ * dialogue dash between. There the frame, not the pattern, dictates the filling's capital.
+ */
+export function gapOpensSentence(frame: string): boolean {
+  return clozeGapHeads(frame.replace('___', '{{gap}}'))[0] ?? false;
+}
+
+/** The first letter in lower case, nothing else touched. */
+function lowerFirst(s: string): string {
+  return s.charAt(0).toLowerCase() + s.slice(1);
+}
+
+// A Rektion gap grades the pattern — the preposition and the case it governs — never which
+// determiner the author had in mind. A Russian or Ukrainian meaning line has no articles, so it
+// cannot select `den` over `einen` or `deinen`, and rejecting either would reject correct German.
+
+/** A determiner's ending class: the case-and-gender ending it shares with its twins. */
+type EndingClass = 'n' | 'm' | 'r' | 'e' | 's';
+
+const DEFINITE: Record<EndingClass, string> = { n: 'den', m: 'dem', r: 'der', e: 'die', s: 'das' };
+const EIN_ENDING: Record<EndingClass, string> = { n: 'en', m: 'em', r: 'er', e: 'e', s: '' };
+const DER_ENDING: Record<EndingClass, string> = { n: 'en', m: 'em', r: 'er', e: 'e', s: 'es' };
+/** The ein-words (articles without an ending in the masculine nominative and neuter). */
+const EIN_STEMS = ['ein', 'kein', 'mein', 'dein', 'sein', 'ihr', 'Ihr', 'unser'] as const;
+/** The der-words beyond the article itself. */
+const DER_STEMS = ['dies', 'jed'] as const;
+
+/** Every determiner of one ending class: the article, the ein-words, the der-words. */
+function classMembers(cls: EndingClass): string[] {
+  return [
+    DEFINITE[cls],
+    ...EIN_STEMS.map((stem) => stem + EIN_ENDING[cls]),
+    cls === 's' ? 'euer' : `eur${EIN_ENDING[cls]}`,
+    ...DER_STEMS.map((stem) => stem + DER_ENDING[cls]),
+  ];
+}
+
+/**
+ * Determiner → its class. `ihr`/`Ihr` without an ending are members but never trigger twins: after
+ * a preposition `ihr` is as likely the pronoun (`mit ihr`), and a pronoun answer has no twins.
+ */
+const DETERMINER_CLASS = new Map<string, EndingClass>(
+  (['n', 'm', 'r', 'e', 's'] as const).flatMap((cls) =>
+    classMembers(cls)
+      .filter((word) => word !== 'ihr' && word !== 'Ihr')
+      .map((word): [string, EndingClass] => [word, cls]),
+  ),
+);
+
+/** A preposition fused with the article, and its unfused form. */
+const FUSED: Record<string, string> = {
+  am: 'an dem',
+  im: 'in dem',
+  vom: 'von dem',
+  zum: 'zu dem',
+  zur: 'zu der',
+  beim: 'bei dem',
+  ans: 'an das',
+  aufs: 'auf das',
+  ins: 'in das',
+  fürs: 'für das',
+  ums: 'um das',
+  übers: 'über das',
+};
+
+/**
+ * The fillings a Rektion gap also accepts beside an authored one: the same filling with its final
+ * determiner swapped for every determiner of the same ending class (`auf den` → `auf einen`,
+ * `auf deinen`, `auf diesen` …; `an der` → `an einer` …; `auf mein` → `auf das` …), and for a
+ * fused preposition its unfused form with those twins (`vom` → `von dem`, `von einem` …). A
+ * different ending is a different case and stays wrong (`auf dem` is no twin of `auf den`); a
+ * filling ending in a pronoun (`auf mich`) has none. The reverse fusion is not derived: whether
+ * `an dem` may be `am` depends on the frame, so an author lists it. Plural `die` over-accepts
+ * `eine`, and a dative plural `den` `einen`, which no learner types for a plural noun.
+ */
+export function rektionTwins(filling: string): string[] {
+  const tokens = filling.trim().split(/\s+/);
+  const last = tokens.at(-1) ?? '';
+  const unfused = FUSED[last.toLowerCase()];
+  if (unfused) {
+    const opened = [...tokens.slice(0, -1), unfused].join(' ');
+    return [opened, ...rektionTwins(opened)].filter((twin) => twin !== filling);
+  }
+  const cls = DETERMINER_CLASS.get(last);
+  if (!cls) return [];
+  const head = tokens.slice(0, -1);
+  return classMembers(cls)
+    .filter((word) => word !== last)
+    .map((word) => [...head, word].join(' '));
+}
+
+export interface MusterVerdict {
+  verdict: AnswerVerdict;
+  /** what the answer side prints in the sentence: always the authored `answer` */
+  filling: string;
+  /**
+   * "Auch richtig": the learner's own filling when it was correct but is not `answer` (an
+   * `accept` or a Rektion twin), then the authored `accept` list.
+   */
+  alternates: string[];
+}
+
+/**
+ * Grade a Muster card's gap. `checkTypedAnswer` decides, so normalisation and the umlaut near
+ * miss are exactly a production card's, and case counts: `ueber` is an `umlaut` miss, and a
+ * noun inside the filling must keep its capital (`zur kenntnis` is wrong).
+ *
+ * Two rules of its own:
+ *  - when the gap opens a sentence, the first letter's case is the frame's, not the pattern's,
+ *    so it is not graded — `meiner Meinung nach` typed into `___ ist das falsch.` passes,
+ *    `Meiner meinung nach` does not. Nowhere else is case relaxed;
+ *  - a `rektion` gap also accepts the determiner twins of each authored filling
+ *    (`rektionTwins`). Kollokation and Redemittel match `answer` and `accept` alone.
+ *
+ * There is no headword article logic: a filling is not a noun headword.
+ */
+export function checkMuster(given: string, frame: MusterFrameFields, kind?: string): MusterVerdict {
+  const fold = gapOpensSentence(frame.de)
+    ? (s: string) => lowerFirst(normalizeTyped(s))
+    : (s: string) => s;
+  const authored = [frame.answer, ...(frame.accept ?? [])];
+  const twins = kind === 'rektion' ? authored.flatMap(rektionTwins) : [];
+  const accepted = [...new Set([...(frame.accept ?? []), ...twins])].filter(
+    (alt) => alt !== frame.answer,
+  );
+  const verdict = checkTypedAnswer(fold(given), fold(frame.answer), undefined, accepted.map(fold));
+  const key = (s: string) => normalizeTyped(fold(s));
+  const typedAuthored = authored.some((filling) => key(filling) === key(given));
+  const learner = verdict.kind === 'correct' && !typedAuthored ? [normalizeTyped(given)] : [];
+  return { verdict, filling: frame.answer, alternates: [...learner, ...(frame.accept ?? [])] };
 }
