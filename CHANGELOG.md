@@ -13,6 +13,18 @@ GitHub Release notes.
 
 ### Added
 
+- **Muster: fixed patterns typed into a sentence, in the same step as Formen.** The session step
+  is now called *Formen & Muster*: beside a word's forms it asks for a pattern in a short sentence
+  — the preposition and article a verb takes (*Ich warte ___ Bus* → *auf den*), the verb that goes
+  with a noun (*eine Entscheidung ___* → *treffen*), or a set phrase (*Das ___, dass die U-Bahn nicht
+  fährt* → *liegt daran*). You see the sentence's meaning and a small label for the kind
+  of pattern, type the gap, and then see the whole sentence, other correct answers, and the
+  pattern with its translation and a note. In a preposition gap only the preposition and the case
+  are checked: *auf einen* or *auf deinen* counts as well as *auf den*. Each review shows another
+  sentence for the same pattern. New patterns come only from levels you have reached, alternate
+  with the new Formen cards within the same five a day, and are also in Üben → Wiederholen →
+  Formen & Muster.
+
 - **Formen: a short new step in the daily session that trains a word's forms.** Between the
   flashcards and the exercises, the session now asks for a noun's plural with its article
   (*das Buch* → *die Bücher*) or an irregular verb's three forms (*fahren* → *fährt*, *fuhr*, *ist
@@ -21,7 +33,7 @@ GitHub Release notes.
   (*die Pizzen* beside *die Pizzas*) is accepted and shown. Only words you already produce on
   their flashcards are asked, at most five new ones a day, and never more than ten cards in one
   session; on days with nothing to ask the step does not appear. The same cards are in
-  Üben → Wiederholen → Formen, and they never count towards your flashcard numbers.
+  Üben → Wiederholen → Formen & Muster, and they never count towards your flashcard numbers.
 
 - **Your exam attempts on the Prüfung pages are kept, with their mistakes.** Every module you
   finish, in the official Goethe sets and in the course's own Übungssätze, is saved with your

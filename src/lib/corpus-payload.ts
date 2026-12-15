@@ -14,7 +14,7 @@
  * Server-side only (it reads the content collections).
  */
 import { createHash } from 'node:crypto';
-import { getAllCards, getTrainingSets } from './content';
+import { getAllCards, getMusterCards, getTrainingSets } from './content';
 import { withBase } from './url';
 
 export type CorpusKind = 'cards' | 'sets';
@@ -32,7 +32,14 @@ export function corpusFileName(kind: CorpusKind, body: string): string {
 }
 
 async function build(): Promise<CorpusFile[]> {
-  const [cards, sets] = await Promise.all([getAllCards(), getTrainingSets()]);
+  // The cards file holds both card families: each session surface plans one family from it
+  // (`planReview`), so the Muster cards reach the pattern queues and no vocabulary one.
+  const [vocab, muster, sets] = await Promise.all([
+    getAllCards(),
+    getMusterCards(),
+    getTrainingSets(),
+  ]);
+  const cards = [...vocab, ...muster];
   return (
     [
       ['cards', JSON.stringify(cards)],

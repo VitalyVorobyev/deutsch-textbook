@@ -12,6 +12,7 @@ import {
   referenceDataSchema,
   listeningArtifactSchema,
   readingAudioArtifactSchema,
+  musterFileSchema,
 } from '@da/schema';
 import { lidLessonSchema } from '@da/schema/lid';
 
@@ -25,6 +26,13 @@ const topics = defineCollection({
 const vocab = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './content/vocab' }),
   schema: vocabFileSchema,
+});
+
+// Authored pattern decks (Rektion, Kollokation, Redemittel): pattern cards, never vocabulary, so
+// they stay out of every Wortliste, vocab-page and IPA instrument by living apart (ADR 0029).
+const muster = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './content/muster' }),
+  schema: musterFileSchema,
 });
 
 const exercises = defineCollection({
@@ -83,6 +91,7 @@ const lidLessons = defineCollection({
 export const collections = {
   topics,
   vocab,
+  muster,
   exercises,
   reading,
   documents,

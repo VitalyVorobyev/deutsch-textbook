@@ -1,5 +1,5 @@
 /** Which decks may feed never-graded flashcards into review (client-side — "opened" lives in IndexedDB). */
-import { LEVELS, type Level } from '@da/schema';
+import { LEVELS, MUSTER_KINDS, type Level } from '@da/schema';
 import type { TopicContext, TopicNode } from './mastery';
 import {
   cardId,
@@ -141,6 +141,86 @@ export function prioritizeFreshCards<C extends CardRef>(
 }
 
 // ---------------------------------------------------------------------------
+// Pattern cards: fresh Formen and Muster cards share one ration
+// ---------------------------------------------------------------------------
+
+/** How many stored states end in each pattern direction or belong to each Muster kind. */
+function startedPatternCards<C extends CardRef>(
+  cards: readonly C[],
+  states: ReviewContext['cards'],
+): Map<string, number> {
+  const kindOf = new Map<string, string>();
+  for (const card of cards) if (card.muster) kindOf.set(card.id, card.muster.kind);
+  const started = new Map<string, number>();
+  const bump = (key: string) => started.set(key, (started.get(key) ?? 0) + 1);
+  for (const id of Object.keys(states)) {
+    if (id.endsWith('::formen')) bump('formen');
+    else if (id.endsWith('::muster')) {
+      bump('muster');
+      const kind = kindOf.get(id);
+      if (kind) bump(kind);
+    }
+  }
+  return started;
+}
+
+/**
+ * Take one card from each queue in turn, the given queue order first; a queue that runs dry
+ * leaves the rest to the others, so no card is dropped and none waits behind an empty turn.
+ */
+function roundRobin<C>(queues: readonly (readonly C[])[]): C[] {
+  const out: C[] = [];
+  for (let i = 0; queues.some((q) => i < q.length); i++)
+    for (const q of queues) if (i < q.length) out.push(q[i]!);
+  return out;
+}
+
+/**
+ * Muster cards in fresh order: round-robin across the three kinds, within a kind lower `level`
+ * first, then file order. The kind with the fewest cards ever started leads (ties in
+ * `MUSTER_KINDS` order), so a share of one or two a day reaches every kind over the days instead
+ * of restarting at Rektion each time. `started` is `startedPatternCards`.
+ */
+export function orderMusterFresh<C extends CardRef>(
+  muster: readonly C[],
+  started: ReadonlyMap<string, number> = new Map(),
+): C[] {
+  const rank = (card: C) => LEVELS.indexOf(card.muster!.level as Level);
+  const kinds = [...MUSTER_KINDS].sort((a, b) => (started.get(a) ?? 0) - (started.get(b) ?? 0));
+  return roundRobin(
+    kinds.map((kind) =>
+      muster
+        .filter((card) => card.muster?.kind === kind)
+        .sort(
+          (a, b) =>
+            rank(a) - rank(b) ||
+            a.deckId.localeCompare(b.deckId) ||
+            a.muster!.order - b.muster!.order,
+        ),
+    ),
+  );
+}
+
+/**
+ * The pattern family's fresh order: Formen and Muster cards alternate, so the hundreds of
+ * eligible Formen cards cannot starve the Muster cards of the shared ration, nor the reverse.
+ * The kind with fewer cards ever started leads, Formen on a tie. `formen` keeps the order the
+ * curriculum gave it; `muster` is ordered by `orderMusterFresh`. `all` is every card the queue
+ * was planned from, which names the Muster kind of a stored id.
+ */
+export function interleavePatternFresh<C extends CardRef>(
+  formen: readonly C[],
+  muster: readonly C[],
+  all: readonly C[],
+  states: ReviewContext['cards'],
+): C[] {
+  const started = startedPatternCards(all, states);
+  const musterOrdered = orderMusterFresh(muster, started);
+  const musterLeads = (started.get('muster') ?? 0) < (started.get('formen') ?? 0);
+  return roundRobin(musterLeads ? [musterOrdered, formen] : [formen, musterOrdered]);
+}
+
+// ---------------------------------------------------------------------------
 // Review planning — the ONE rule for "what does a review queue contain"
 // ---------------------------------------------------------------------------
 
@@ -246,9 +326,15 @@ export function planReview<C extends CardRef>(
   // card's own state (`reps > 0`), the same "started" `wordMastery` reads per direction —
   // `wordMastery` itself would also open on the recognition card alone. A due pattern card
   // stays due whatever happened since.
+  // A Muster card is layered on no word, so this rule passes it untouched; the level gate below
+  // is what holds it back.
   const fresh =
     family === 'pattern'
-      ? unlayered.filter((card) => (ctx.cards[cardId(card.deckId, card.de, 'x-de')]?.reps ?? 0) > 0)
+      ? unlayered.filter(
+          (card) =>
+            card.dir !== 'formen' ||
+            (ctx.cards[cardId(card.deckId, card.de, 'x-de')]?.reps ?? 0) > 0,
+        )
       : unlayered;
   const dueQueue = rankDueCards(due, ctx.cards).slice(0, Math.min(maxDue, maxTotal));
 
@@ -261,16 +347,30 @@ export function planReview<C extends CardRef>(
     freshPolicy.kind === 'always' || (due.length > 0 && due.length < freshPolicy.minDue);
   let freshQueue: C[] = [];
   if (wantFresh) {
+    // Word-layered cards (vocabulary, Formen) take the deck gate and the curriculum order. A
+    // Muster card belongs to no deck a topic owns: it takes the level gate alone, and its own order.
+    const layered = fresh.filter((card) => card.dir !== 'muster');
     const pool = gate
-      ? eligibleFreshCards(fresh, gate.spine, gate.nodes, gate.deckLevels, ctx, {
+      ? eligibleFreshCards(layered, gate.spine, gate.nodes, gate.deckLevels, ctx, {
           doors: gate.doors,
           goal: ctx.goal,
         })
-      : fresh;
+      : layered;
     const ordered = gate
       ? prioritizeFreshCards(pool, gate.spine, gate.nodes, gate.deckLevels, ctx, ctx.goal)
       : shuffle(pool);
-    freshQueue = ordered.slice(
+    const musterFresh = fresh.filter((card) => card.dir === 'muster');
+    const reached =
+      gate && musterFresh.length > 0
+        ? reachedLevel(
+            { spine: gate.spine, nodes: gate.nodes, doors: gate.doors, goal: ctx.goal },
+            ctx,
+          )
+        : undefined;
+    const muster = musterFresh.filter((card) => !aboveReachedLevel(card.muster?.level, reached));
+    const merged =
+      muster.length > 0 ? interleavePatternFresh(ordered, muster, cards, ctx.cards) : ordered;
+    freshQueue = merged.slice(
       0,
       Math.max(0, Math.min(newLimit, budget, maxTotal - dueQueue.length)),
     );

@@ -1365,6 +1365,107 @@ export const visualDocumentSchema = z
 export type VisualDocument = z.infer<typeof visualDocumentSchema>;
 
 // ---------------------------------------------------------------------------
+// Muster decks (content/muster/<id>.yaml)
+// ---------------------------------------------------------------------------
+
+/**
+ * The three kinds of authored pattern: a verb's, noun's or adjective's government (*teilnehmen an
+ * + Dat*), a collocation (*eine Entscheidung treffen*), a fixed chunk for a language function
+ * (*meiner Meinung nach*). Each becomes one production card in the pattern family (ADR 0029),
+ * outside the vocabulary: a Muster entry is never a Wortliste word, a vocab page row or an IPA
+ * target, which is why it is its own collection rather than a vocab deck.
+ */
+export const MUSTER_KINDS = ['rektion', 'kollokation', 'redemittel'] as const;
+export type MusterKind = (typeof MUSTER_KINDS)[number];
+
+/** The levels a Muster entry may carry: the course's authored levels, below B2. */
+export const MUSTER_LEVELS = ['A1', 'A2', 'B1'] as const;
+
+/** The gap a frame asks the learner to fill. */
+export const MUSTER_GAP = '___';
+
+const musterFrameSchema = z
+  .strictObject({
+    /** the German sentence with exactly one `___` where the pattern goes */
+    de: z.string().min(1),
+    /** the filling shown as the answer */
+    answer: z.string().trim().min(1),
+    /** every other standard filling the frame admits */
+    accept: z.array(z.string().trim().min(1)).optional(),
+    /** the sentence's meaning: the card's cue, beside the frame */
+    en: z.string().min(1),
+    ru: z.string().min(1),
+    uk: z.string().min(1).optional(),
+  })
+  .superRefine((frame, ctx) => {
+    // Any run of underscores counts as a gap, so a `____` typo is caught rather than shown.
+    const gaps = frame.de.match(/_+/g) ?? [];
+    if (gaps.length !== 1 || gaps[0] !== MUSTER_GAP) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['de'],
+        message: `frame "${frame.de}" must have exactly one ${MUSTER_GAP} gap (found ${gaps.length === 0 ? 'none' : gaps.map((g) => `"${g}"`).join(', ')})`,
+      });
+    }
+    const seen = new Set<string>([frame.answer]);
+    for (const alt of frame.accept ?? []) {
+      if (seen.has(alt))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['accept'],
+          message: `frame "${frame.de}" lists "${alt}" twice (answer and accept together)`,
+        });
+      seen.add(alt);
+    }
+  });
+
+export const musterEntrySchema = z.strictObject({
+  /** kebab-case ASCII, unique in the deck and stable: it is the key of the card id */
+  id: slug,
+  /** the citation form, shown on the answer side only */
+  de: z.string().min(1),
+  level: z.enum(MUSTER_LEVELS),
+  en: z.string().min(1),
+  ru: z.string().min(1),
+  uk: z.string().min(1).optional(),
+  /** redemittel only: the Sprachhandlung it realises, a key in data/handlungslisten/ */
+  handlung: z.string().min(1).optional(),
+  note: bilingualSchema.optional(),
+  frames: z.array(musterFrameSchema).min(2).max(3),
+});
+export type MusterEntry = z.infer<typeof musterEntrySchema>;
+
+export const musterFileSchema = z
+  .strictObject({
+    id: slug,
+    kind: z.enum(MUSTER_KINDS),
+    title_de: z.string().min(1),
+    title_en: z.string().min(1),
+    title_ru: z.string().min(1),
+    title_uk: z.string().min(1).optional(),
+    entries: z.array(musterEntrySchema).min(1),
+  })
+  .superRefine((file, ctx) => {
+    const seen = new Set<string>();
+    file.entries.forEach((entry, i) => {
+      if (seen.has(entry.id))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['entries', i, 'id'],
+          message: `duplicate entry id "${entry.id}" (card ids must be unique)`,
+        });
+      seen.add(entry.id);
+      if (entry.handlung !== undefined && file.kind !== 'redemittel')
+        ctx.addIssue({
+          code: 'custom',
+          path: ['entries', i, 'handlung'],
+          message: `"${entry.id}": handlung belongs to kind redemittel only, not ${file.kind}`,
+        });
+    });
+  });
+export type MusterFile = z.infer<typeof musterFileSchema>;
+
+// ---------------------------------------------------------------------------
 // Vocabulary fields (content/wortfelder/<id>.yaml)
 // ---------------------------------------------------------------------------
 

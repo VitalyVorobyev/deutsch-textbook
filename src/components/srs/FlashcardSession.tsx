@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Rating, gradeCard, type CardDef, type CardFamily, type Grade } from '../../lib/srs';
+import {
+  Rating,
+  directionFamily,
+  gradeCard,
+  musterFrameIndex,
+  type CardDef,
+  type CardFamily,
+  type Grade,
+} from '../../lib/srs';
 import { planReview, type ReviewGate } from '../../lib/decks';
 import {
   getAttempts,
@@ -34,6 +42,7 @@ import SpeakerButton from '../SpeakerButton';
 import LoadingNote from '../LoadingNote';
 import ReportMistake from '../ReportMistake';
 import FormenCard from './FormenCard';
+import MusterCard from './MusterCard';
 import { whenStartupSyncSettled } from '../../lib/sync-status';
 import { useExplainLang, useUiLang } from '../hooks';
 
@@ -118,6 +127,9 @@ export default function FlashcardSession({
   const hasPlayedManually = useRef(false);
   // This session's misses per card: the retry gap shrinks with each one (src/lib/requeue.ts).
   const misses = useRef(new Map<string, MissRecord>());
+  // The frame each Muster card was first shown with this session: a retry after "Again" shows the
+  // sentence it was missed on, although the miss has already moved its review count on.
+  const musterFrames = useRef(new Map<string, number>());
 
   useEffect(() => {
     let cancelled = false;
@@ -287,9 +299,20 @@ export default function FlashcardSession({
     uk: card.uk,
   });
   const front = card.dir === 'de-x' && !listening ? answerDe : meaning;
+  const pattern = directionFamily(card.dir) === 'pattern';
+
+  /** The frame a Muster card shows: pinned on its first showing this session (`musterFrames`). */
+  function musterFrame(c: CardDef): number {
+    const pinned = musterFrames.current.get(c.id);
+    if (pinned !== undefined) return pinned;
+    const index = musterFrameIndex(states[c.id], c.muster?.frames.length ?? 0);
+    musterFrames.current.set(c.id, index);
+    return index;
+  }
   const back = card.dir === 'de-x' ? meaning : answerDe;
 
-  /** `typedVerdict` is a Formen card's summary verdict; other cards read this session's own. */
+  /** `typedVerdict` is a pattern card's verdict (Formen summary, Muster gap); other cards read
+      this session's own. */
   function grade(g: Grade, typedVerdict?: AnswerVerdict) {
     if (!card) return;
     const ts = Date.now();
@@ -478,12 +501,12 @@ export default function FlashcardSession({
     <div>
       <div className="mb-2 flex items-center justify-between gap-2">
         {/* The three modes explain themselves; the group's label is for assistive tech only.
-            A Formen card is always typed, so the switch would change nothing there. */}
+            A pattern card is always typed, so the switch would change nothing there. */}
         <div
           role="group"
           aria-label={t('flashcards.input', uiLang)}
-          aria-hidden={card.dir === 'formen' || undefined}
-          className={`flex items-center gap-1 text-xs ${card.dir === 'formen' ? 'invisible' : ''}`}
+          aria-hidden={pattern || undefined}
+          className={`flex items-center gap-1 text-xs ${pattern ? 'invisible' : ''}`}
         >
           {(
             [
@@ -514,11 +537,18 @@ export default function FlashcardSession({
           {pick(lang, UI.remaining)}: {queue.length}
         </p>
       </div>
-      {/* A Formen card (a pattern-family queue) brings its own typed parts; it grades through
+      {/* A Formen or Muster card (a pattern-family queue) brings its own typed parts; it grades through
           the same `grade()` — FSRS write, retry rule, stats — as every other card. Keyed per
           showing, so a card that returns after "Again" starts empty. */}
       {card.dir === 'formen' ? (
         <FormenCard key={`${card.id}:${stats.reviewed}`} card={card} onGrade={grade} />
+      ) : card.dir === 'muster' && card.muster ? (
+        <MusterCard
+          key={`${card.id}:${stats.reviewed}`}
+          card={card}
+          frameIndex={musterFrame(card)}
+          onGrade={grade}
+        />
       ) : (
         <div className="rounded-lg border border-stone-200 bg-white p-3 dark:border-stone-700 dark:bg-stone-800 sm:p-8">
           {dirLabel && (

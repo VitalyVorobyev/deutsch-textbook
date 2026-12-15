@@ -1,32 +1,34 @@
 /**
- * The daily session's steps and the Formen step's queue (`SessionFlow`).
+ * The daily session's steps and the pattern step's queue (`SessionFlow`).
  *
- * The session runs: delayed probes → vocabulary cards → Formen cards → mixed training → next
- * topic. The probe and Formen steps exist only on days they have something to serve; every other
- * step always shows. Kept pure so the composition is tested without mounting the flow.
+ * The session runs: delayed probes → vocabulary cards → pattern cards ("Formen & Muster") →
+ * mixed training → next topic. The probe and pattern steps exist only on days they have something
+ * to serve; every other step always shows. Kept pure so the composition is tested without
+ * mounting the flow.
  */
 import type { CardRef } from './srs';
 import { planReview, type ReviewContext, type ReviewGate, type ReviewPlanResult } from './decks';
 
 /**
  * A step's id. The ids are stored in the per-day resume point, so they never change meaning:
- * 0 probes, 1 vocabulary cards, 2 training, 3 next topic, and 4 the Formen step, which runs
- * between 1 and 2. Order comes from `STEP_ORDER`, never from comparing ids.
+ * 0 probes, 1 vocabulary cards, 2 training, 3 next topic, and 4 the pattern step (Formen and
+ * Muster cards), which runs between 1 and 2. Order comes from `STEP_ORDER`, never from comparing ids.
  */
 export type SessionStep = 0 | 1 | 2 | 3 | 4;
 
 export const STEP_ORDER: readonly SessionStep[] = [0, 1, 4, 2, 3];
 
 /**
- * Cards in the Formen step: due ones first, then fresh ones under the pattern family's own daily
- * ration (`PATTERN_DAILY_NEW_CARDS`). A Formen card asks up to three forms, so ten of them is
- * about as long as the vocabulary step. A heuristic, not a measured optimum.
+ * Cards in the pattern step: due ones first, then fresh ones under the pattern family's own daily
+ * ration (`PATTERN_DAILY_NEW_CARDS`), Formen and Muster interleaved (`interleavePatternFresh`,
+ * src/lib/decks.ts). A Formen card asks up to three forms, so ten cards is about as long as the
+ * vocabulary step. A heuristic, not a measured optimum.
  */
 export const FORMEN_STEP_CARDS = 10;
 
 /**
- * The Formen step's queue: the pattern family through the one queue rule, gated as the session's
- * vocabulary step is, never spending the vocabulary ration (ADR 0029).
+ * The pattern step's queue: the pattern family (Formen and Muster cards) through the one queue
+ * rule, gated as the session's vocabulary step is, never spending the vocabulary ration (ADR 0029).
  */
 export function planFormenStep<C extends CardRef>(
   cards: readonly C[],
@@ -42,7 +44,7 @@ export function planFormenStep<C extends CardRef>(
   });
 }
 
-/** Which steps today's session shows, in order. An empty Formen queue has no step at all. */
+/** Which steps today's session shows, in order. An empty pattern queue has no step at all. */
 export function sessionSteps({
   probes,
   formenCards,
