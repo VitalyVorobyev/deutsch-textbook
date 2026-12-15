@@ -45,6 +45,11 @@ export const NAV_HINTS = {
     ru: 'Ежедневное повторение по всем колодам — сначала карточки к повторению, затем немного новых.',
     uk: 'Щоденне повторення за всіма колодами — спершу картки до повторення, потім кілька нових.',
   },
+  formen: {
+    en: 'The forms of words you already produce, typed: a noun’s plural, or a strong verb’s Präsens, Präteritum and Perfekt. Only due cards and a few new ones a day.',
+    ru: 'Формы слов, которые вы уже пишете сами, — набираете их по памяти: множественное число существительного или Präsens, Präteritum и Perfekt сильного глагола. Только карточки к повторению и несколько новых в день.',
+    uk: 'Форми слів, які ви вже пишете самі, — набираєте їх із пам’яті: множину іменника або Präsens, Präteritum і Perfekt сильного дієслова. Лише картки до повторення й кілька нових на день.',
+  },
   training: {
     en: 'A mixed session across all topics — constantly switching rules forces you to recognize which one applies, something practicing one topic at a time never trains.',
     ru: 'Смешанная тренировка по всем темам — постоянная смена правил учит распознавать, какое из них применить; при отработке тем по отдельности этот навык не развивается.',

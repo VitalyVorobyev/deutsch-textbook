@@ -3,6 +3,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CardDef } from '../../lib/srs';
 import { planReview, type ReviewPlanResult } from '../../lib/decks';
 import {
+  nextStep,
+  planFormenStep,
+  sessionSteps,
+  stepBefore,
+  type SessionStep,
+} from '../../lib/session-steps';
+import {
   getAttempts,
   getCardStates,
   getLearningGoal,
@@ -56,15 +63,17 @@ const MIN_DUE = 5;
 const TRAINING_COUNT = 8;
 
 /**
- * Step 0 is the delayed probe check, and it only exists on days one is due — which is
- * why the steps are numbered from 0 rather than the visible list being renumbered: a
- * saved resume point from earlier today must keep meaning the same step.
+ * Step 0 is the delayed probe check and step 4 the Formen cards, and each exists only on days
+ * it has something to serve — which is why steps keep fixed ids rather than the visible list
+ * being renumbered: a saved resume point from earlier today must keep meaning the same step.
+ * The order is `STEP_ORDER` (src/lib/session-steps.ts): 0 → 1 → 4 → 2 → 3.
  */
-type Step = 0 | 1 | 2 | 3;
+type Step = SessionStep;
 
 const STEP_LABELS: Record<Step, StringKey> = {
   0: 'session.stepProbes',
   1: 'session.stepReview',
+  4: 'session.stepFormen',
   2: 'session.stepTraining',
   3: 'session.stepLearn',
 };
@@ -83,6 +92,7 @@ const UI = {
   summary: { en: 'Session summary', ru: 'Итог сессии' },
   delayedChecks: { en: 'Delayed checks', ru: 'Проверок через время' },
   cardsReviewed: { en: 'Cards reviewed', ru: 'Карточек повторено' },
+  formenReviewed: { en: 'Form cards reviewed', ru: 'Карточек на формы повторено' },
   itemsAnswered: { en: 'Exercise items answered', ru: 'Упражнений отвечено' },
 } as const satisfies Record<string, { en: string; ru: string }>;
 
@@ -100,6 +110,8 @@ interface SessionResume {
    * drop the probe. The flag says which of the two it was.
    */
   probesDone?: boolean;
+  /** cards done in the Formen step (null = not reached or skipped) */
+  formenCount?: number | null;
 }
 
 export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doors }: Props) {
@@ -110,7 +122,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   // already logged and the "done today" gate takes over
   const [initial] = useState<SessionResume | null>(() => {
     const saved = loadResume<SessionResume>(RESUME_SURFACE);
-    return saved && (saved.step === 0 || saved.step === 1 || saved.step === 2) ? saved : null;
+    return saved && [0, 1, 2, 4].includes(saved.step) ? saved : null;
   });
   const [step, setStep] = useState<Step>(initial?.step ?? 1);
   // null = still deciding whether any probe is due; [] = none, so step 0 does not exist today
@@ -124,6 +136,11 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   const [failedToday, setFailedToday] = useState<ProbeFailureToday[] | null>(null);
   const [plan, setPlan] = useState<ReviewPlanResult | null>(null);
   const [reviewDone, setReviewDone] = useState(false);
+  // The Formen step's queue (pattern family), planned with step 1's from the same read; while
+  // null the session is still loading, and an empty one means the step does not exist today.
+  const [formenPlan, setFormenPlan] = useState<ReviewPlanResult | null>(null);
+  const [formenDone, setFormenDone] = useState(false);
+  const [formenCount, setFormenCount] = useState<number | null>(initial?.formenCount ?? null);
   // summary counters: null = step was skipped
   const [reviewedCount, setReviewedCount] = useState<number | null>(initial?.reviewedCount ?? null);
   const [trainedCount, setTrainedCount] = useState<number | null>(null);
@@ -254,19 +271,19 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
             return;
           }
           setLoadError(false);
+          const gate = { spine, nodes, deckLevels, doors };
+          const ctx = { attempts, cards: states, topics, goal };
           setPlan(
-            planReview(
-              cards,
-              { spine, nodes, deckLevels, doors },
-              { attempts, cards: states, topics, goal },
-              {
-                dailyNewCap: getDailyNewCards(),
-                maxDue: MAX_CARDS,
-                maxTotal: MAX_CARDS,
-                freshPolicy: { kind: 'top-up', minDue: MIN_DUE },
-              },
-            ),
+            planReview(cards, gate, ctx, {
+              dailyNewCap: getDailyNewCards(),
+              maxDue: MAX_CARDS,
+              maxTotal: MAX_CARDS,
+              freshPolicy: { kind: 'top-up', minDue: MIN_DUE },
+            }),
           );
+          // Its own family and ration (ADR 0029). A word whose production card step 1 grades
+          // for the first time joins the Formen pool on a later plan, not in this session.
+          setFormenPlan(planFormenStep(cards, gate, ctx));
         },
         () => {
           if (!cancelled) setLoadError(true);
@@ -277,17 +294,33 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
     };
   }, [cards, spine, nodes, deckLevels, doors, planRound]);
 
-  // Nothing due at all → brief note, then auto-advance to training. Waits for the probe
+  // Step 0 exists only on days a probe is actually due — and today's budget allows one; the
+  // Formen step only on days its queue holds a card.
+  const steps: Step[] = sessionSteps({
+    probes: due !== null && due.length > 0 && probeCap > 0,
+    formenCards: formenPlan?.total ?? 0,
+  });
+  const afterReview = nextStep(steps, 1);
+
+  // Nothing due at all → brief note, then auto-advance to the next step. Waits for the probe
   // lookup too: advancing out of step 1 while it is still in flight would race the probe
   // step into existence just as the session moved past it.
   useEffect(() => {
-    if (step !== 1 || due === null || plan === null || plan.total > 0) return;
+    if (step !== 1 || due === null || plan === null || formenPlan === null || plan.total > 0) {
+      return;
+    }
     const t = setTimeout(() => {
       setReviewedCount((c) => c ?? 0);
-      setStep(2);
+      setStep(afterReview);
     }, 1600);
     return () => clearTimeout(t);
-  }, [step, plan, due]);
+  }, [step, plan, formenPlan, due, afterReview]);
+
+  // A resume point in the Formen step whose queue is empty now (its last card was graded just
+  // before a reload) moves on without a screen.
+  useEffect(() => {
+    if (step === 4 && formenPlan !== null && formenPlan.total === 0) setStep(2);
+  }, [step, formenPlan]);
 
   const finishTraining = useCallback(
     ({ answered }: { answered: number; correct: number }) => {
@@ -325,13 +358,18 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   // of the day. Every day a probe came due, one reload would silently cancel it.
   useEffect(() => {
     if (step === 3 || due === null) return;
-    saveResume<SessionResume>(RESUME_SURFACE, { step, reviewedCount, probesDone });
-  }, [step, reviewedCount, probesDone, due]);
+    saveResume<SessionResume>(RESUME_SURFACE, { step, reviewedCount, probesDone, formenCount });
+  }, [step, reviewedCount, probesDone, formenCount, due]);
 
   function finishReview() {
     // accumulate across optional extra rounds
     setReviewedCount((c) => (c ?? 0) + (plan?.total ?? 0));
     setReviewDone(true);
+  }
+
+  function finishFormen() {
+    setFormenCount(formenPlan?.total ?? 0);
+    setFormenDone(true);
   }
 
   function continueReview() {
@@ -349,17 +387,23 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   }
 
   const skipTarget: Step | null =
-    step === 0 ? 1 : step === 1 && !reviewDone ? 2 : step === 2 ? 3 : null;
+    step === 0
+      ? 1
+      : step === 1 && !reviewDone
+        ? afterReview
+        : step === 4 && !formenDone
+          ? 2
+          : step === 2
+            ? 3
+            : null;
   const skippedLabel = pick(lang, UI.skipped);
-
-  // Step 0 exists only on days a probe is actually due — and today's budget allows one.
-  const steps: Step[] = due !== null && due.length > 0 && probeCap > 0 ? [0, 1, 2, 3] : [1, 2, 3];
 
   if (loadError) {
     return <ProgressLoadError onRetry={() => setPlanRound((r) => r + 1)} />;
   }
 
-  if (doneToday === null || due === null) {
+  // The step list waits for the Formen plan too, so the header never gains a step mid-view.
+  if (doneToday === null || due === null || formenPlan === null) {
     return <LoadingNote />;
   }
 
@@ -406,7 +450,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
                   className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold ${
                     step === n
                       ? 'bg-amber-600 text-white'
-                      : step > n
+                      : stepBefore(n, step)
                         ? 'bg-stone-300 text-stone-600 dark:bg-stone-600 dark:text-stone-300'
                         : 'border border-stone-300 text-stone-400 dark:border-stone-600 dark:text-stone-500'
                   }`}
@@ -446,7 +490,9 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
             <LoadingNote />
           ) : plan.total === 0 ? (
             <p className="rounded-lg border border-stone-200 bg-white p-6 text-center text-sm text-stone-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300">
-              <span lang={uiLang}>{t('session.noCardsDue', uiLang)}</span>
+              <span lang={uiLang}>
+                {t(afterReview === 4 ? 'session.noCardsDueFormen' : 'session.noCardsDue', uiLang)}
+              </span>
             </p>
           ) : (
             <>
@@ -460,7 +506,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
                 <div className="mt-4 flex flex-col items-center gap-2 text-center">
                   <button
                     type="button"
-                    onClick={() => setStep(2)}
+                    onClick={() => setStep(afterReview)}
                     className="rounded-md bg-amber-600 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-700"
                   >
                     {t('action.next', uiLang)}
@@ -484,6 +530,27 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
               )}
             </>
           ))}
+
+        {step === 4 && formenPlan !== null && formenPlan.total > 0 && (
+          <>
+            <FlashcardSession
+              cards={formenPlan.queue}
+              queue={formenPlan.queue}
+              onFinished={finishFormen}
+            />
+            {formenDone && (
+              <div className="mt-4 text-center">
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  className="rounded-md bg-amber-600 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+                >
+                  {t('action.next', uiLang)}
+                </button>
+              </div>
+            )}
+          </>
+        )}
 
         {step === 2 && (
           <MixedTraining
@@ -581,6 +648,12 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
                   {pick(lang, UI.cardsReviewed)}:{' '}
                   <span className="font-semibold">{reviewedCount ?? skippedLabel}</span>
                 </li>
+                {steps.includes(4) && (
+                  <li>
+                    {pick(lang, UI.formenReviewed)}:{' '}
+                    <span className="font-semibold">{formenCount ?? skippedLabel}</span>
+                  </li>
+                )}
                 <li>
                   {pick(lang, UI.itemsAnswered)}:{' '}
                   <span className="font-semibold">{trainedCount ?? skippedLabel}</span>

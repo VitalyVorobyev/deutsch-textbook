@@ -57,7 +57,12 @@ authoring rules.
   (`introducedToday(…, family)`; pattern: `PATTERN_DAILY_NEW_CARDS`), and a fresh Formen card
   waits until its word's `x-de` card has been graded. Vocabulary summaries — word mastery,
   `deckWords`/`deckCardRefs`, a topic's reviewed cards, "cards started" — read the vocabulary
-  family alone (`directionFamily`, `cardIdFamily`). A pattern card writes no attempt.
+  family alone (`directionFamily`, `cardIdFamily`). A pattern card writes no attempt. The daily
+  session deals pattern cards in their own step between the word cards and training
+  (`planFormenStep`, `src/lib/session-steps.ts`: due first, then fresh, at most
+  `FORMEN_STEP_CARDS`), which exists only when that queue holds a card; `/ueben/formen` plans the
+  same family uncapped. Due badges count the vocabulary family alone, and `progress:audit`
+  reports Formen cards apart from the vocabulary card totals.
 - Nothing above the learner's reached level is dealt fresh (`src/lib/level-gate.ts`): no new
   card, no training item, no delayed probe. The first level is always open; a later one opens
   when the previous level's checkpoint is covered (`checkpointCovered` over the `doors` every

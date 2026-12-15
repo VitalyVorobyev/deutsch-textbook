@@ -1,0 +1,46 @@
+---
+/**
+ * The Wiederholen tab's two queues, one card family each (docs/adrs/0029-pattern-cards-are-a-second-card-family.md):
+ * word cards at /ueben/wiederholen, Formen cards at /ueben/formen. A small row under the Üben
+ * tabs rather than a fifth tab, because `UebenNav`'s four tabs are what fits a 320 px phone.
+ * Each link carries its page's description as a tooltip (`src/lib/nav-hints.ts`).
+ */
+import Chrome from './Chrome.astro';
+import { withBase } from '../lib/url';
+import { hintAttrs } from '../lib/nav-hints';
+
+interface Props {
+  active: 'wiederholen' | 'formen';
+}
+const { active } = Astro.props;
+
+const kinds = [
+  { id: 'wiederholen', href: withBase('/ueben/wiederholen'), label: 'ueben.reviewWords' },
+  { id: 'formen', href: withBase('/ueben/formen'), label: 'ueben.reviewFormen' },
+] as const;
+---
+
+<!-- Plain text links, not pills: the card's own mode switch below is a row of pills, and the
+     two rows must not read as one control. -->
+<nav aria-label="Wiederholen" class="-mt-3 mb-4 flex items-center gap-2 text-sm">
+  {
+    kinds.map((kind, i) => (
+      <>
+        {i > 0 && <span aria-hidden="true" class="text-stone-300 dark:text-stone-600">·</span>}
+        <a
+          href={kind.href}
+          {...hintAttrs(kind.id)}
+          aria-current={kind.id === active ? 'page' : undefined}
+          class:list={[
+            'py-1',
+            kind.id === active
+              ? 'font-semibold text-stone-900 dark:text-stone-100'
+              : 'text-stone-500 underline-offset-4 hover:text-stone-800 hover:underline dark:text-stone-400 dark:hover:text-stone-200',
+          ]}
+        >
+          <Chrome k={kind.label} />
+        </a>
+      </>
+    ))
+  }
+</nav>
