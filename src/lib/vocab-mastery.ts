@@ -1,12 +1,12 @@
 import { State } from 'ts-fsrs';
-import { cardId, type CardRef, type Direction } from './srs';
+import { cardId, type CardRef, type VocabDirection } from './srs';
 import type { CardStates, StoredCard } from './store';
 
 export const STRONG_INTERVAL_DAYS = 21;
 export type WordMastery = 'new' | 'learning' | 'established' | 'strong';
 
 export interface DirectionEvidence {
-  direction: Direction;
+  direction: VocabDirection;
   card?: StoredCard;
 }
 
@@ -18,7 +18,7 @@ export interface WordRollup {
   /** true when the entry is `cards: recognition` — understood, never produced */
   recognitionOnly: boolean;
   due: boolean;
-  directions: Record<Direction, DirectionEvidence>;
+  directions: Record<VocabDirection, DirectionEvidence>;
 }
 
 function started(card?: StoredCard): boolean {
@@ -67,6 +67,9 @@ export function rollupWords(
     const key = `${card.deckId}::${card.de}`;
     grouped.set(key, [...(grouped.get(key) ?? []), card]);
   }
+  // A word's status is its two vocabulary cards' alone: a Formen card (`dir: 'formen'`) shares
+  // the word's key and falls through both finds below, so it neither marks a word learned
+  // nor makes it due.
   return [...grouped.entries()].map(([key, defs]) => {
     const recognitionDef = defs.find((card) => card.dir === 'de-x');
     const productionDef = defs.find((card) => card.dir === 'x-de');
@@ -116,7 +119,8 @@ export function deckWords(deckId: string, cards: readonly CardRef[]): DeckWords 
   return { id: deckId, words, recognitionOnly: words.filter((de) => !produced.has(de)) };
 }
 
-/** The card identities `deckWords` was built from, through the same `cardId` the deck uses. */
+/** The vocabulary card identities `deckWords` was built from, through the same `cardId` the deck
+    uses. A deck's Formen cards are a separate family (ADR 0029) and are not rebuilt here. */
 export function deckCardRefs({ id, words, recognitionOnly }: DeckWords): CardRef[] {
   const once = new Set(recognitionOnly);
   return words.flatMap((de): CardRef[] => [

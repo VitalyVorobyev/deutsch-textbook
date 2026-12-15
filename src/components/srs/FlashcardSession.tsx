@@ -33,6 +33,7 @@ import { SLOW_RATE, speakGerman, ttsAvailable } from '../../lib/speech';
 import SpeakerButton from '../SpeakerButton';
 import LoadingNote from '../LoadingNote';
 import ReportMistake from '../ReportMistake';
+import FormenCard from './FormenCard';
 import { whenStartupSyncSettled } from '../../lib/sync-status';
 import { useExplainLang, useUiLang } from '../hooks';
 
@@ -278,7 +279,8 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
   const front = card.dir === 'de-x' && !listening ? answerDe : meaning;
   const back = card.dir === 'de-x' ? meaning : answerDe;
 
-  function grade(g: Grade) {
+  /** `typedVerdict` is a Formen card's summary verdict; other cards read this session's own. */
+  function grade(g: Grade, typedVerdict?: AnswerVerdict) {
     if (!card) return;
     const ts = Date.now();
     let missGap = 0;
@@ -286,7 +288,7 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
       const miss = recordMiss(
         misses.current.get(card.id),
         states[card.id],
-        typing ? verdict : null,
+        typedVerdict ?? (typing ? verdict : null),
       );
       misses.current.set(card.id, miss);
       missGap = miss.gap;
@@ -500,174 +502,181 @@ export default function FlashcardSession({ cards, gate, queue: presetQueue, onFi
           {pick(lang, UI.remaining)}: {queue.length}
         </p>
       </div>
-      <div className="rounded-lg border border-stone-200 bg-white p-3 dark:border-stone-700 dark:bg-stone-800 sm:p-8">
-        {dirLabel && (
-          <p className="text-center text-xs uppercase tracking-wide text-stone-400">
-            {t(dirLabel, uiLang)}
-          </p>
-        )}
-        {listening && verdict === null ? (
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                hasPlayedManually.current = true;
-                speakGerman(answerDe);
-              }}
-              className="min-h-11 rounded-md bg-stone-800 px-5 py-2 font-semibold text-white hover:bg-stone-700 sm:min-h-0 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
+      {/* A Formen card (a pattern-family queue) brings its own typed parts; it grades through
+          the same `grade()` — FSRS write, retry rule, stats — as every other card. Keyed per
+          showing, so a card that returns after "Again" starts empty. */}
+      {card.dir === 'formen' ? (
+        <FormenCard key={`${card.id}:${stats.reviewed}`} card={card} onGrade={grade} />
+      ) : (
+        <div className="rounded-lg border border-stone-200 bg-white p-3 dark:border-stone-700 dark:bg-stone-800 sm:p-8">
+          {dirLabel && (
+            <p className="text-center text-xs uppercase tracking-wide text-stone-400">
+              {t(dirLabel, uiLang)}
+            </p>
+          )}
+          {listening && verdict === null ? (
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  hasPlayedManually.current = true;
+                  speakGerman(answerDe);
+                }}
+                className="min-h-11 rounded-md bg-stone-800 px-5 py-2 font-semibold text-white hover:bg-stone-700 sm:min-h-0 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
+              >
+                {t('action.play', uiLang)}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  hasPlayedManually.current = true;
+                  speakGerman(answerDe, { rate: SLOW_RATE });
+                }}
+                className="min-h-11 rounded-md border border-stone-300 px-4 py-2 text-sm font-semibold hover:border-amber-500 sm:min-h-0 dark:border-stone-600"
+              >
+                {t('action.playSlow', uiLang)}
+              </button>
+            </div>
+          ) : (
+            <p
+              lang={card.dir === 'de-x' && !listening ? 'de' : undefined}
+              className={`${dirLabel ? 'mt-3 sm:mt-4' : ''} text-center text-xl font-bold sm:text-3xl`}
             >
-              {t('action.play', uiLang)}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                hasPlayedManually.current = true;
-                speakGerman(answerDe, { rate: SLOW_RATE });
-              }}
-              className="min-h-11 rounded-md border border-stone-300 px-4 py-2 text-sm font-semibold hover:border-amber-500 sm:min-h-0 dark:border-stone-600"
-            >
-              {t('action.playSlow', uiLang)}
-            </button>
-          </div>
-        ) : (
-          <p
-            lang={card.dir === 'de-x' && !listening ? 'de' : undefined}
-            className={`${dirLabel ? 'mt-3 sm:mt-4' : ''} text-center text-xl font-bold sm:text-3xl`}
-          >
-            {front}
-            {card.dir === 'de-x' && !listening && (
-              <SpeakerButton text={answerDe} className="ml-2 text-stone-400" />
-            )}
-          </p>
-        )}
+              {front}
+              {card.dir === 'de-x' && !listening && (
+                <SpeakerButton text={answerDe} className="ml-2 text-stone-400" />
+              )}
+            </p>
+          )}
 
-        {typing ? (
-          verdict === null ? (
-            <div className="mt-4 sm:mt-8">
-              <div className="flex gap-2">
-                <input
-                  ref={inputRef}
-                  lang="de"
-                  type="text"
-                  value={typed}
-                  onChange={(e) => setTyped(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      submitTs.current = e.timeStamp;
-                      check();
-                    }
-                  }}
-                  autoCapitalize="off"
-                  autoCorrect="off"
-                  autoComplete="off"
-                  spellCheck={false}
-                  placeholder={t('flashcards.typePlaceholder', uiLang)}
-                  className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-center text-lg text-stone-900 outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100"
-                />
-                <button
-                  type="button"
-                  onClick={check}
-                  className="shrink-0 rounded-md bg-stone-800 px-4 py-2 font-semibold text-white hover:bg-stone-700 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
-                >
-                  {t('action.check', uiLang)}
-                </button>
-              </div>
-              {/* flex-wrap, not flex: the bar carries eight keys since Ä/Ö/Ü and
+          {typing ? (
+            verdict === null ? (
+              <div className="mt-4 sm:mt-8">
+                <div className="flex gap-2">
+                  <input
+                    ref={inputRef}
+                    lang="de"
+                    type="text"
+                    value={typed}
+                    onChange={(e) => setTyped(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        submitTs.current = e.timeStamp;
+                        check();
+                      }
+                    }}
+                    autoCapitalize="off"
+                    autoCorrect="off"
+                    autoComplete="off"
+                    spellCheck={false}
+                    placeholder={t('flashcards.typePlaceholder', uiLang)}
+                    className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-center text-lg text-stone-900 outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100"
+                  />
+                  <button
+                    type="button"
+                    onClick={check}
+                    className="shrink-0 rounded-md bg-stone-800 px-4 py-2 font-semibold text-white hover:bg-stone-700 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
+                  >
+                    {t('action.check', uiLang)}
+                  </button>
+                </div>
+                {/* flex-wrap, not flex: the bar carries eight keys since Ä/Ö/Ü and
                   é were added, and 8×w-10 + 7×gap-2 is 376px — wider than the
                   card at a 320–375px viewport. Without wrapping the last keys
                   clip off, which is the very defect the extra keys fixed. */}
-              <div className="mt-2 flex flex-wrap justify-center gap-1.5 sm:gap-2">
-                {GERMAN_INPUT_KEYS.map((ch) => (
-                  <button
-                    key={ch}
-                    type="button"
-                    lang="de"
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => insertChar(ch)}
-                    className="min-h-10 w-10 rounded-md border border-stone-300 py-1 text-sm font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-200 dark:hover:bg-stone-700 sm:min-h-0 sm:w-9"
-                  >
-                    {ch}
-                  </button>
-                ))}
+                <div className="mt-2 flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                  {GERMAN_INPUT_KEYS.map((ch) => (
+                    <button
+                      key={ch}
+                      type="button"
+                      lang="de"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => insertChar(ch)}
+                      className="min-h-10 w-10 rounded-md border border-stone-300 py-1 text-sm font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-200 dark:hover:bg-stone-700 sm:min-h-0 sm:w-9"
+                    >
+                      {ch}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-          ) : (
-            <div className="mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700">
-              <p
-                className={`text-sm font-semibold ${
-                  verdict.kind === 'correct'
-                    ? 'text-green-600 dark:text-green-400'
-                    : 'text-red-600 dark:text-red-400'
-                }`}
-              >
-                {verdict.kind === 'correct'
-                  ? t('flashcards.typedCorrect', uiLang)
-                  : t('flashcards.typedWrong', uiLang)}
-              </p>
-              <p lang="de" className="mt-2 text-2xl font-semibold">
-                {verdict.kind === 'correct'
-                  ? answerDe
-                  : diffExpected(answerDe, givenNorm).map((seg, i) =>
-                      seg.miss ? (
-                        <mark
-                          key={i}
-                          className="rounded bg-red-100 px-0.5 text-red-700 dark:bg-red-900/50 dark:text-red-300"
-                        >
-                          {seg.text}
-                        </mark>
-                      ) : (
-                        <span key={i}>{seg.text}</span>
-                      ),
-                    )}
-                <SpeakerButton text={answerDe} className="ml-1 text-stone-400" />
-              </p>
-              {verdict.kind !== 'correct' && givenNorm !== '' && (
-                <p className="mt-1 text-sm text-stone-400">
-                  {t('flashcards.yourInput', uiLang)}{' '}
-                  <span lang="de" className="line-through">
-                    {givenNorm}
-                  </span>
-                </p>
-              )}
-              {hint && (
+            ) : (
+              <div className="mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700">
                 <p
-                  lang="de"
-                  className="mt-2 text-sm font-medium text-amber-700 dark:text-amber-400"
+                  className={`text-sm font-semibold ${
+                    verdict.kind === 'correct'
+                      ? 'text-green-600 dark:text-green-400'
+                      : 'text-red-600 dark:text-red-400'
+                  }`}
                 >
-                  {hint}
+                  {verdict.kind === 'correct'
+                    ? t('flashcards.typedCorrect', uiLang)
+                    : t('flashcards.typedWrong', uiLang)}
                 </p>
-              )}
+                <p lang="de" className="mt-2 text-2xl font-semibold">
+                  {verdict.kind === 'correct'
+                    ? answerDe
+                    : diffExpected(answerDe, givenNorm).map((seg, i) =>
+                        seg.miss ? (
+                          <mark
+                            key={i}
+                            className="rounded bg-red-100 px-0.5 text-red-700 dark:bg-red-900/50 dark:text-red-300"
+                          >
+                            {seg.text}
+                          </mark>
+                        ) : (
+                          <span key={i}>{seg.text}</span>
+                        ),
+                      )}
+                  <SpeakerButton text={answerDe} className="ml-1 text-stone-400" />
+                </p>
+                {verdict.kind !== 'correct' && givenNorm !== '' && (
+                  <p className="mt-1 text-sm text-stone-400">
+                    {t('flashcards.yourInput', uiLang)}{' '}
+                    <span lang="de" className="line-through">
+                      {givenNorm}
+                    </span>
+                  </p>
+                )}
+                {hint && (
+                  <p
+                    lang="de"
+                    className="mt-2 text-sm font-medium text-amber-700 dark:text-amber-400"
+                  >
+                    {hint}
+                  </p>
+                )}
+                {backDetails}
+                {gradeButtons(true)}
+                {reportCard}
+              </div>
+            )
+          ) : revealed ? (
+            <div className="mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700">
+              <p lang={card.dir === 'x-de' ? 'de' : undefined} className="text-2xl font-semibold">
+                {back}
+                {card.dir === 'x-de' && (
+                  <SpeakerButton text={answerDe} className="ml-1 text-stone-400" />
+                )}
+              </p>
               {backDetails}
-              {gradeButtons(true)}
+              {gradeButtons(false)}
               {reportCard}
             </div>
-          )
-        ) : revealed ? (
-          <div className="mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700">
-            <p lang={card.dir === 'x-de' ? 'de' : undefined} className="text-2xl font-semibold">
-              {back}
-              {card.dir === 'x-de' && (
-                <SpeakerButton text={answerDe} className="ml-1 text-stone-400" />
-              )}
-            </p>
-            {backDetails}
-            {gradeButtons(false)}
-            {reportCard}
-          </div>
-        ) : (
-          <div className="mt-8 text-center">
-            <button
-              type="button"
-              onClick={() => setRevealed(true)}
-              className="rounded-md bg-stone-800 px-6 py-2 font-semibold text-white hover:bg-stone-700 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
-            >
-              {pick(lang, UI.reveal)}
-            </button>
-          </div>
-        )}
-      </div>
+          ) : (
+            <div className="mt-8 text-center">
+              <button
+                type="button"
+                onClick={() => setRevealed(true)}
+                className="rounded-md bg-stone-800 px-6 py-2 font-semibold text-white hover:bg-stone-700 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
+              >
+                {pick(lang, UI.reveal)}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

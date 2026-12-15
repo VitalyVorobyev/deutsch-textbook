@@ -15,12 +15,45 @@ export const scheduler = fsrs({ enable_fuzz: true });
 // Card identity & deck building
 // ---------------------------------------------------------------------------
 
-export type Direction = 'de-x' | 'x-de';
+/** The two vocabulary directions: recognition (DE→meaning) and production (meaning→DE). */
+export type VocabDirection = 'de-x' | 'x-de';
+
+/**
+ * Every card direction. `formen` is the Formen card — a word's forms (a noun's plural; a
+ * strong or mixed verb's Präsens, Präteritum and Perfekt) typed from its headword. It is a
+ * *pattern* card, a second family beside vocabulary (docs/adrs/0029-pattern-cards-are-a-second-card-family.md).
+ */
+export type Direction = VocabDirection | 'formen';
+
+/**
+ * Which queue a card belongs to. Vocabulary queues never deal a pattern card and pattern cards
+ * never spend the vocabulary new-card ration (`planReview`, src/lib/decks.ts).
+ */
+export type CardFamily = 'vocab' | 'pattern';
+
+export function directionFamily(dir: Direction): CardFamily {
+  return dir === 'formen' ? 'pattern' : 'vocab';
+}
+
+/** The family of a stored card id, for code that holds state keys but no built card. */
+export function cardIdFamily(id: string): CardFamily {
+  return id.endsWith('::formen') ? 'pattern' : 'vocab';
+}
 
 /** Stable card id: vocab file id + German headword + direction.
     Renaming a headword resets that card's history — see CLAUDE.md. */
 export function cardId(deckId: string, de: string, dir: Direction): string {
   return `${deckId}::${de}::${dir}`;
+}
+
+/**
+ * One typed part of a Formen card. `answer` is graded with the typed-card rules
+ * (`checkFormen`, src/lib/typing.ts); `accept` holds other correct answers.
+ */
+export interface FormenPart {
+  key: 'plural' | 'praesens' | 'praeteritum' | 'perfekt';
+  answer: string;
+  accept?: string[];
 }
 
 /** Everything a flashcard needs at review time, serializable as island props. */
@@ -70,6 +103,8 @@ export interface CardDef {
   note?: { en: string; ru: string; uk?: string; de?: string };
   /** Optional answer-side context; never changes the scheduled lexical target. */
   context?: LexicalContext[];
+  /** Formen cards only: the parts the learner types, in order. */
+  forms?: FormenPart[];
 }
 
 export interface LexicalContext {
@@ -174,6 +209,42 @@ function deDetail(e: VocabEntry): string | undefined {
   return undefined;
 }
 
+/**
+ * The typed parts of an entry's Formen card, or undefined when it gets none.
+ *
+ * A noun with a real plural (not `—`) asks for the plural with its article, as stored. A verb
+ * asks for Präsens, Präteritum and Perfekt (er/sie), and only when `praeteritum` is authored —
+ * which the schema requires of exactly the strong and mixed verbs (`needsPraeteritum`). A
+ * regular weak verb gets no card: its forms follow from the rule, so there is nothing word-
+ * specific to automatise. `haben/sein` takes either auxiliary. A form's second standard variant
+ * (`forms_accept`) is accepted beside the main one, never shown as the answer.
+ */
+export function formenParts(e: VocabEntry): FormenPart[] | undefined {
+  const alt = e.forms_accept ?? {};
+  const part = (key: FormenPart['key'], answers: string[]): FormenPart =>
+    answers.length > 1
+      ? { key, answer: answers[0], accept: answers.slice(1) }
+      : { key, answer: answers[0] };
+  if (e.pos === 'noun') {
+    return e.plural && e.plural !== '—'
+      ? [part('plural', [e.plural, ...(alt.plural ?? [])])]
+      : undefined;
+  }
+  if (e.pos !== 'verb' || !e.praeteritum || !e.praesens_3sg || !e.partizip2 || !e.aux) {
+    return undefined;
+  }
+  // Every auxiliary the verb takes × every Partizip II it has; the main pair answers first.
+  const auxes = e.aux === 'haben/sein' ? ['haben', 'sein'] : [e.aux, ...(alt.aux ?? [])];
+  const perfekt = auxes.flatMap((aux) =>
+    [e.partizip2!, ...(alt.partizip2 ?? [])].map((p2) => `${aux === 'sein' ? 'ist' : 'hat'} ${p2}`),
+  );
+  return [
+    part('praesens', [e.praesens_3sg, ...(alt.praesens_3sg ?? [])]),
+    part('praeteritum', [e.praeteritum, ...(alt.praeteritum ?? [])]),
+    part('perfekt', perfekt),
+  ];
+}
+
 export function buildDeck(
   deckId: string,
   entries: VocabEntry[],
@@ -208,6 +279,24 @@ export function buildDeck(
     // field's comment there for why retrofitting one would destroy SRS history.
     if (e.cards !== 'recognition') {
       cards.push({ ...base, id: cardId(deckId, e.de, 'x-de'), dir: 'x-de' });
+      // Forms are layered on words the learner produces, so a recognition-only entry has no
+      // Formen card either. The card carries what its two sides show and nothing else: the
+      // `deDetail` line would print the answers, and `accept`, `note` and `context` belong
+      // to the headword card.
+      const forms = formenParts(e);
+      if (forms) {
+        cards.push({
+          ...base,
+          ipa: undefined,
+          deDetail: undefined,
+          accept: undefined,
+          note: undefined,
+          context: undefined,
+          id: cardId(deckId, e.de, 'formen'),
+          dir: 'formen',
+          forms,
+        });
+      }
     }
   }
   return cards;
@@ -312,11 +401,21 @@ export function applyGradeAt(prev: StoredCard | undefined, grade: Grade, ts: num
  * to introduce 75 new cards — a review debt FSRS would then faithfully deliver for
  * months. With the A2 Wortliste closed the fresh pool triples, which is what turns
  * that from a quirk into a trap.
+ *
+ * `family` counts one card family alone: each family has its own ration, so a pattern card
+ * introduced today never spends the vocabulary budget, nor the reverse. Without it every
+ * state counts (the Leben-in-Deutschland question states, which have no family).
  */
-export function introducedToday(states: Record<string, StoredCard>, now = new Date()): number {
+export function introducedToday(
+  states: Record<string, StoredCard>,
+  now = new Date(),
+  family?: CardFamily,
+): number {
   const today = localDateString(now);
   let n = 0;
-  for (const s of Object.values(states)) if (s.introducedAt === today) n++;
+  for (const [id, s] of Object.entries(states)) {
+    if (s.introducedAt === today && (family === undefined || cardIdFamily(id) === family)) n++;
+  }
   return n;
 }
 

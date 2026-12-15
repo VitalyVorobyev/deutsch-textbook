@@ -7,7 +7,7 @@ import { gradeTranslation, verdictIsCorrect } from '@da/grading/production';
 import { attemptScore, verifiedOnly } from '../src/lib/scoring';
 import { isValidSnapshot, sanitizeAttempts, type Attempt } from '../src/lib/store';
 import { parseProgressSnapshot } from '../src/lib/snapshot-schema';
-import { buildDeck } from '../src/lib/srs';
+import { buildDeck, directionFamily } from '../src/lib/srs';
 
 /**
  * The real content files under content/<dir>, parsed — the same source the validator reads.
@@ -587,7 +587,10 @@ describe('cards: recognition | both', () => {
     let cards = 0;
     for (const deck of contentFiles<{ id: string; entries: Entry[] }>('vocab')) {
       entries += deck.entries.length;
-      cards += buildDeck(deck.id, deck.entries).length;
+      // vocabulary cards: a Formen card is a pattern card (ADR 0029), counted by its own family
+      cards += buildDeck(deck.id, deck.entries).filter(
+        (card) => directionFamily(card.dir) === 'vocab',
+      ).length;
     }
     // If this ever fails, an existing entry was switched to recognition-only and a learner
     // lost the FSRS history of its x-de card. A new deck may lower the ratio: update the
@@ -612,7 +615,8 @@ describe('cards: recognition | both', () => {
     } as unknown as Entry;
     const both = buildDeck('d', [{ ...base, cards: 'both' } as Entry]);
     const recognition = buildDeck('d', [{ ...base, cards: 'recognition' } as Entry]);
-    expect(both.map((c) => c.dir)).toEqual(['de-x', 'x-de']);
+    // a noun with a plural also gets its Formen card — but only beside a production card
+    expect(both.map((c) => c.dir)).toEqual(['de-x', 'x-de', 'formen']);
     expect(recognition.map((c) => c.dir)).toEqual(['de-x']);
     // The surviving card keeps the id it would have had either way, so switching an entry
     // BEFORE it ships costs nothing and the recognition card's history is never at risk.

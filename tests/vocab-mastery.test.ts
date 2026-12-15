@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { State } from 'ts-fsrs';
-import { buildDeck, rankDueCards, type CardDef } from '../src/lib/srs';
+import { buildDeck, directionFamily, rankDueCards, type CardDef } from '../src/lib/srs';
 import type { StoredCard } from '../src/lib/store';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -130,6 +130,9 @@ describe('rollupWords reports which words have no production card', () => {
 // new — silently, since the bar still renders.
 describe('deckWords → deckCardRefs rebuilds exactly the built cards', () => {
   const ids = (cards: readonly { id: string }[]) => cards.map((card) => card.id);
+  /** `deckWords` summarises the vocabulary cards; a Formen card is a pattern card (ADR 0029). */
+  const vocab = (cards: readonly CardDef[]) =>
+    cards.filter((card) => directionFamily(card.dir) === 'vocab');
   const entry = (de: string, cards: 'both' | 'recognition') => ({
     de,
     pos: 'noun',
@@ -156,7 +159,7 @@ describe('deckWords → deckCardRefs rebuilds exactly the built cards', () => {
       words: ['Tisch', 'Zuschlag', 'Stuhl'],
       recognitionOnly: ['Zuschlag'],
     });
-    expect(ids(deckCardRefs(deck))).toEqual(ids(built));
+    expect(ids(deckCardRefs(deck))).toEqual(ids(vocab(built)));
   });
 
   test('decksOf splits a mixed card list by deck, and the refs come back in the same order', () => {
@@ -166,7 +169,7 @@ describe('deckWords → deckCardRefs rebuilds exactly the built cards', () => {
     ];
     const decks = decksOf(built);
     expect(decks.map((d) => d.id)).toEqual(['a', 'b']);
-    expect(ids(decks.flatMap(deckCardRefs))).toEqual(ids(built));
+    expect(ids(decks.flatMap(deckCardRefs))).toEqual(ids(vocab(built)));
   });
 
   test('for every deck in the corpus', () => {
@@ -182,7 +185,7 @@ describe('deckWords → deckCardRefs rebuilds exactly the built cards', () => {
       const built = buildDeck(id, entries);
       expect({ id, cards: ids(deckCardRefs(deckWords(id, built))) }).toEqual({
         id,
-        cards: ids(built),
+        cards: ids(vocab(built)),
       });
     }
   });

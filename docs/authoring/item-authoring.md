@@ -309,6 +309,7 @@ validator says so.
 ## Vocab entries
 
 - Nouns need `gender` + `plural` (with article: "die Äpfel"); verbs need `partizip2`, `aux`, `praesens_3sg`, and `valence` when governed ("+ Dat").
+- A strong or mixed verb needs `praeteritum` (er/sie, laid out like `praesens_3sg`: `fuhr ab`, `zog sich an`); the schema decides which verbs (`needsPraeteritum`: a Partizip II in `-en`, or the closed mixed/modal list). The Formen card grades these forms typed, so a form with a **second standard variant for the same meaning** — `die Pizzas`/`die Pizzen`, `sendete`/`sandte`, `ist`/`hat geschwommen` — names it in `forms_accept` (`plural`, `praesens_3sg`, `praeteritum`, `partizip2`, `aux`), or the card rejects correct German. Leave out rare, dated, colloquial and other-meaning forms (`Worte` for `Wort` = word, `Praktiken` for `Praktikum`), and a form the entry's own note rules out. Alternates show only on the Formen card's answer side, as also correct.
 - **A gloss is a concise idiomatic translation — the retrieval cue, never a definition.** Target
   1–4 words per language; *Herz* is "heart · сердце", not "the organ in the chest that pumps and
   beats faster when you run". A definitional gloss breaks both card directions at once: as the

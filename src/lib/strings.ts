@@ -189,6 +189,13 @@ export const STRINGS = {
     uk: '🔊 Слухати → писати',
   },
   'flashcards.dirToDe': { de: '→ Deutsch', en: '→ German', ru: '→ Немецкий', uk: '→ Німецька' },
+  'flashcards.dirFormen': { de: 'Formen', en: 'Forms', ru: 'Формы', uk: 'Форми' },
+  'flashcards.alsoCorrect': {
+    de: 'Auch richtig:',
+    en: 'Also correct:',
+    ru: 'Тоже верно:',
+    uk: 'Теж правильно:',
+  },
   'flashcards.typePlaceholder': {
     de: 'Auf Deutsch …',
     en: 'In German …',

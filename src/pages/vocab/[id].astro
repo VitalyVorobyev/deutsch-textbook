@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Chrome from '../../components/Chrome.astro';
 import { VocabWordTable } from '../../components/vocab/VocabMastery';
 import FlashcardSession from '../../components/srs/FlashcardSession';
-import { buildDeck, wordFieldContexts } from '../../lib/srs';
+import { buildDeck, directionFamily, wordFieldContexts } from '../../lib/srs';
 import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -15,7 +15,10 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const data = entry.data;
 const fields = await getCollection('wortfelder');
-const cards = buildDeck(data.id, data.entries, wordFieldContexts(fields.map((field) => field.data)));
+// The deck page studies and lists the vocabulary cards; Formen cards have their own queue (ADR 0029).
+const cards = buildDeck(data.id, data.entries, wordFieldContexts(fields.map((field) => field.data))).filter(
+  (card) => directionFamily(card.dir) === 'vocab',
+);
 ---
 
 <Base title={data.title_de}>

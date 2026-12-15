@@ -141,6 +141,132 @@ export function ipaProblems(de: string, ipa: string | undefined): string[] {
   return problems;
 }
 
+/**
+ * Verbs whose Präteritum is irregular although their Partizip II ends in -t: the mixed
+ * verbs, the modals, and haben/wissen/tun/werden/sein. Closed — the strong verbs need no
+ * list, because their Partizip II ends in -en.
+ */
+export const IRREGULAR_T_VERBS = [
+  'bringen',
+  'denken',
+  'kennen',
+  'nennen',
+  'rennen',
+  'brennen',
+  'senden',
+  'wenden',
+  'wissen',
+  'haben',
+  'sein',
+  'werden',
+  'tun',
+  'dürfen',
+  'können',
+  'mögen',
+  'müssen',
+  'sollen',
+  'wollen',
+] as const;
+
+/** Inseparable prefixes, which may stack (`miss-ver-stehen`, `an-er-kennen` after its particle). */
+const INSEPARABLE_PREFIXES = [
+  'miss',
+  'über',
+  'unter',
+  'wider',
+  'hinter',
+  'voll',
+  'durch',
+  'be',
+  'ge',
+  'er',
+  'ver',
+  'zer',
+  'ent',
+  'emp',
+];
+
+function isPrefixedForm(word: string, base: string): boolean {
+  if (word === base) return true;
+  return INSEPARABLE_PREFIXES.some(
+    (p) => word.startsWith(p) && isPrefixedForm(word.slice(p.length), base),
+  );
+}
+
+/**
+ * Whether a verb entry's Präteritum must be authored: its Partizip II ends in -en (a strong
+ * verb), or its finite stem is one of `IRREGULAR_T_VERBS`, bare or behind inseparable
+ * prefixes. The separable particle is read off `praesens_3sg` (`wendet an` → `wenden`), so
+ * `verbringen`, `anerkennen` and `wehtun` match and `trennen` — `t` + `rennen` — does not.
+ */
+export function needsPraeteritum(entry: {
+  de: string;
+  partizip2?: string;
+  praesens_3sg?: string;
+}): boolean {
+  if (entry.partizip2?.endsWith('en')) return true;
+  const infinitive = entry.de.replace(/^sich /, '');
+  const particle = (entry.praesens_3sg ?? '')
+    .split(' ')
+    .slice(1)
+    .filter((token) => token !== 'sich');
+  let finite = infinitive;
+  if (particle.length > 0) {
+    const spaced = `${particle.join(' ')} `;
+    const joined = particle.join('');
+    if (infinitive.startsWith(spaced)) finite = infinitive.slice(spaced.length);
+    else if (infinitive.startsWith(joined)) finite = infinitive.slice(joined.length);
+  }
+  return IRREGULAR_T_VERBS.some((base) => isPrefixedForm(finite, base));
+}
+
+/**
+ * What is wrong with an entry's `forms_accept`: an alternate for a form the entry does not have
+ * (no plural, `—`, no Präteritum, an aux already `haben/sein`), a plural alternate without its
+ * article, an alternate equal to the main form, or any alternate on a `cards: recognition` entry,
+ * which has no Formen card to accept it.
+ */
+function formsAcceptProblems(entry: {
+  cards?: string;
+  plural?: string;
+  praesens_3sg?: string;
+  praeteritum?: string;
+  partizip2?: string;
+  aux?: string;
+  forms_accept?: Partial<
+    Record<'plural' | 'praesens_3sg' | 'praeteritum' | 'partizip2' | 'aux', string[]>
+  >;
+}): string[] {
+  const alternates = entry.forms_accept;
+  if (!alternates) return [];
+  if (entry.cards === 'recognition') {
+    return ['is cards: recognition but declares forms_accept — it has no Formen card'];
+  }
+  const main: Record<string, string | undefined> = {
+    plural: entry.plural === '—' ? undefined : entry.plural,
+    praesens_3sg: entry.praesens_3sg,
+    praeteritum: entry.praeteritum,
+    partizip2: entry.partizip2,
+    aux: entry.aux === 'haben/sein' ? undefined : entry.aux,
+  };
+  const problems: string[] = [];
+  for (const [key, forms] of Object.entries(alternates)) {
+    if (!forms) continue;
+    const form = main[key];
+    if (form === undefined) {
+      problems.push(`has forms_accept.${key} but no ${key} of its own to stand beside`);
+      continue;
+    }
+    for (const alt of forms) {
+      if (alt === form) problems.push(`forms_accept.${key} repeats the main form "${form}"`);
+      if (key === 'plural' && !alt.startsWith('die ')) {
+        problems.push(`forms_accept.plural "${alt}" must carry its article, as plural does`);
+      }
+    }
+  }
+  return problems;
+}
+
 export const vocabEntrySchema = z
   .object({
     de: z.string().min(1),
@@ -171,6 +297,34 @@ export const vocabEntrySchema = z
     partizip2: z.string().optional(),
     aux: z.enum(['haben', 'sein', 'haben/sein']).optional(),
     praesens_3sg: z.string().optional(),
+    /**
+     * Präteritum, er/sie form, laid out like `praesens_3sg`: the finite verb first, then
+     * `sich` and the separable particle as they stand in a main clause (`fuhr ab`,
+     * `zog sich an`, `gab bekannt`). Required where the form cannot be derived by the
+     * weak rule — `needsPraeteritum` below — and graded by the Formen card.
+     */
+    praeteritum: z.string().min(1).optional(),
+    /**
+     * Second standard forms the Formen card must also accept, per form: `die Pizzen` beside
+     * `die Pizzas`, `bäckt` beside `backt`, `sandte`/`gesandt` beside `sendete`/`gesendet`, and
+     * `aux` for a verb whose Perfekt is standard with the other auxiliary too (`hat geschwommen`).
+     * Only a form the entry has may carry alternates; a plural alternate has its article, as
+     * `plural` does. Display is the main field's alone — the alternates appear only on the
+     * Formen card's answer side, as also correct. Rare, dated and colloquial forms stay out.
+     */
+    forms_accept: z
+      .object({
+        plural: z.array(z.string().min(1)).min(1).optional(),
+        praesens_3sg: z.array(z.string().min(1)).min(1).optional(),
+        praeteritum: z.array(z.string().min(1)).min(1).optional(),
+        partizip2: z.array(z.string().min(1)).min(1).optional(),
+        aux: z
+          .array(z.enum(['haben', 'sein']))
+          .min(1)
+          .optional(),
+      })
+      .strict()
+      .optional(),
     /** e.g. "+ Akk", "+ Dat", "auf + Akk" */
     valence: z.string().optional(),
     /**
@@ -261,6 +415,25 @@ export const vocabEntrySchema = z
       ctx.addIssue({
         code: 'custom',
         message: `noun "${entry.de}" must declare gender (m/f/n)`,
+      });
+    }
+    for (const problem of formsAcceptProblems(entry)) {
+      ctx.addIssue({ code: 'custom', path: ['forms_accept'], message: `"${entry.de}" ${problem}` });
+    }
+    if (entry.praeteritum !== undefined && entry.pos !== 'verb') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['praeteritum'],
+        message: `"${entry.de}" is not a verb but has praeteritum`,
+      });
+    }
+    if (entry.pos === 'verb' && entry.praeteritum === undefined && needsPraeteritum(entry)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['praeteritum'],
+        message:
+          `verb "${entry.de}" is strong or mixed (Partizip II "${entry.partizip2 ?? ''}") and ` +
+          'must declare praeteritum (er/sie form, laid out like praesens_3sg)',
       });
     }
     if (entry.pos !== 'noun' && (entry.gender || entry.plural)) {
