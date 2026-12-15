@@ -3,6 +3,7 @@ import type { Attempt, CardStates, TopicsState, TopicManual, TopicPlacement } fr
 import type { CurriculumStrand } from '@da/schema';
 import { localDateString } from './store';
 import { scoreTotal, verifiedOnly } from './scoring';
+import { cardIdFamily } from './srs';
 
 /** The minimum a topic needs for its progress to be rolled up. */
 export interface TopicRollup {
@@ -60,9 +61,12 @@ export function topicPracticeSetIds(node: TopicRollup): string[] {
   return [...node.exerciseSets, ...node.readingIds.map((id) => `reading:${id}`)];
 }
 
-/** Cards that belong to this topic — cardId is `<vocabId>::<de>::<dir>`. */
+/** Vocabulary cards that belong to this topic — cardId is `<vocabId>::<de>::<dir>`. A pattern
+    (Formen) card is not vocabulary evidence, so it never counts toward the `cards` requirement. */
 function topicCardIds(node: TopicRollup, cards: CardStates): string[] {
-  return Object.keys(cards).filter((k) => node.vocabIds.some((v) => k.startsWith(`${v}::`)));
+  return Object.keys(cards).filter(
+    (k) => cardIdFamily(k) === 'vocab' && node.vocabIds.some((v) => k.startsWith(`${v}::`)),
+  );
 }
 
 export interface TopicContext {

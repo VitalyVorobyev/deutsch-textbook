@@ -5,13 +5,15 @@ import ProgressPanel from '../components/progress/ProgressPanel';
 import { getTopicNodes } from '../lib/content';
 import { getAllCards } from '../lib/content';
 import { decksOf } from '../lib/vocab-mastery';
+import { directionFamily } from '../lib/srs';
 import { getCollection } from 'astro:content';
 import { probeFamilies } from '../lib/probes';
 import type { VocabGroup } from '../components/vocab/VocabMastery';
 import type { StringKey } from '../lib/strings';
 
 const nodes = await getTopicNodes();
-const cards = await getAllCards();
+// Vocabulary progress is vocabulary cards: a Formen card is a pattern card (ADR 0029).
+const cards = (await getAllCards()).filter((card) => directionFamily(card.dir) === 'vocab');
 const vocab = await getCollection('vocab');
 const cardsByDeck = new Map<string, string[]>();
 for (const card of cards) cardsByDeck.set(card.deckId, [...(cardsByDeck.get(card.deckId) ?? []), card.id]);

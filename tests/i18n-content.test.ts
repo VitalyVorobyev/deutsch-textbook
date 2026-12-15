@@ -622,9 +622,10 @@ describe('uk reaches the runtime surfaces', () => {
     accept: [],
   };
 
-  test('buildDeck carries uk/exampleUk into both card directions', () => {
+  test('buildDeck carries uk/exampleUk into every card of the entry', () => {
+    // recognition, production, and the Formen card (a plural), whose front shows the gloss too
     const cards = buildDeck('reisen', [entry]);
-    expect(cards).toHaveLength(2);
+    expect(cards.map((card) => card.dir)).toEqual(['de-x', 'x-de', 'formen']);
     for (const card of cards) {
       expect(card.uk).toBe('вокзал');
       expect(card.enCompact).toBe('train station');
@@ -643,7 +644,11 @@ describe('uk reaches the runtime surfaces', () => {
     const withoutCompact = buildDeck('reisen', [{ ...entry, en_compact: undefined }]).map(
       (c) => c.id,
     );
-    expect(withUk).toEqual(['reisen::Bahnhof::de-x', 'reisen::Bahnhof::x-de']);
+    expect(withUk).toEqual([
+      'reisen::Bahnhof::de-x',
+      'reisen::Bahnhof::x-de',
+      'reisen::Bahnhof::formen',
+    ]);
     expect(withoutUk).toEqual(withUk);
     expect(withoutCompact).toEqual(withUk);
   });

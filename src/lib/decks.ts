@@ -2,16 +2,19 @@
 import { LEVELS, type Level } from '@da/schema';
 import type { TopicContext, TopicNode } from './mastery';
 import {
+  cardId,
+  directionFamily,
   introducedToday,
   rankDueCards,
   spaceSiblings,
   splitQueue,
   type CardDef,
+  type CardFamily,
   type CardRef,
 } from './srs';
 import { goalRoute, pathDone, recommendedForGoal, recommendedNext } from './mastery';
 import { aboveReachedLevel, reachedLevel, type LevelDoor } from './level-gate';
-import { DAILY_NEW_CARDS } from './daily-new-cards';
+import { DAILY_NEW_CARDS, PATTERN_DAILY_NEW_CARDS } from './daily-new-cards';
 import { shuffle } from './shuffle';
 import type { LearningGoal } from './store';
 
@@ -157,17 +160,26 @@ export interface ReviewContext extends TopicContext {
   goal?: LearningGoal;
 }
 
-export { DAILY_NEW_CARDS };
+export { DAILY_NEW_CARDS, PATTERN_DAILY_NEW_CARDS };
 
 export interface ReviewPlanOpts {
+  /**
+   * Which card family this queue deals (src/lib/srs.ts `CardFamily`). `vocab` (default): the
+   * recognition and production cards, exactly as before pattern cards existed. `pattern`: the
+   * Formen cards — their own daily ration (`PATTERN_DAILY_NEW_CARDS` unless `dailyNewCap`
+   * says otherwise) counted over pattern cards alone, and a fresh one only for a word whose
+   * production card has been graded. A queue never mixes the two.
+   */
+  family?: CardFamily;
   /**
    * Cap on never-graded cards mixed into this one queue. Defaults to the daily cap when there is
    * one, so a learner who chose 25 a day can be dealt 25 in one sitting, and to 15 without one.
    */
   newLimit?: number;
   /**
-   * Cap on never-graded cards introduced *today*, counted across surfaces from the
-   * card states themselves. Defaults to DAILY_NEW_CARDS whenever a `gate` is given,
+   * Cap on never-graded cards of this family introduced *today*, counted across surfaces from
+   * the card states themselves. Defaults to the family's cap (DAILY_NEW_CARDS, or
+   * PATTERN_DAILY_NEW_CARDS for `pattern`) whenever a `gate` is given,
    * and to no cap without one — the same carve-out eligibility already makes: the
    * per-deck page is ungated because studying one deck directly is an explicit
    * opt-in, and it should not be rationed like the daily flow.
@@ -214,20 +226,36 @@ export function planReview<C extends CardRef>(
   ctx: ReviewContext,
   opts: ReviewPlanOpts = {},
 ): ReviewPlanResult<C> {
+  const family = opts.family ?? 'vocab';
+  const familyCap = family === 'pattern' ? PATTERN_DAILY_NEW_CARDS : DAILY_NEW_CARDS;
   const {
-    dailyNewCap = gate ? DAILY_NEW_CARDS : Infinity,
-    newLimit = Number.isFinite(dailyNewCap) ? dailyNewCap : 15,
+    dailyNewCap = gate ? familyCap : Infinity,
+    newLimit = Number.isFinite(dailyNewCap) ? dailyNewCap : familyCap,
     maxDue = Infinity,
     maxTotal = Infinity,
     freshPolicy = { kind: 'always' },
     now,
   } = opts;
-  const { due, fresh } = splitQueue(cards, ctx.cards, now);
+  const { due, fresh: unlayered } = splitQueue(
+    cards.filter((card) => directionFamily(card.dir) === family),
+    ctx.cards,
+    now,
+  );
+  // A pattern card is layered on a word the learner already produces: it turns fresh only once
+  // the same word's production (x-de) card has been graded at least once. The signal is the
+  // card's own state (`reps > 0`), the same "started" `wordMastery` reads per direction —
+  // `wordMastery` itself would also open on the recognition card alone. A due pattern card
+  // stays due whatever happened since.
+  const fresh =
+    family === 'pattern'
+      ? unlayered.filter((card) => (ctx.cards[cardId(card.deckId, card.de, 'x-de')]?.reps ?? 0) > 0)
+      : unlayered;
   const dueQueue = rankDueCards(due, ctx.cards).slice(0, Math.min(maxDue, maxTotal));
 
-  // Today's remaining budget. Spent budget shrinks every later queue this day,
-  // which is the whole point: the cap has to survive a page reload to mean anything.
-  const budget = Math.max(0, dailyNewCap - introducedToday(ctx.cards, now));
+  // Today's remaining budget, counted over this family alone. Spent budget shrinks every later
+  // queue this day, which is the whole point: the cap has to survive a page reload to mean
+  // anything.
+  const budget = Math.max(0, dailyNewCap - introducedToday(ctx.cards, now, family));
 
   const wantFresh =
     freshPolicy.kind === 'always' || (due.length > 0 && due.length < freshPolicy.minDue);

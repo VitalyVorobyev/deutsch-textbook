@@ -199,6 +199,10 @@ GitHub Release notes.
 - Tooling: the audio studio renders A1 dialogues faster by a factor of 1.085 and A2 dialogues by
   1.15, closer to the exam's speaking pace; recordings change when they are next rendered.
 
+- Tooling: every strong and mixed verb in the word decks now records its Präteritum, and the app
+  can build and grade Formen cards (a plural, or Präsens, Präteritum and Perfekt); they are not
+  shown in any session yet.
+
 ### Fixed
 
 - **Three delayed checks accept more correct answers.** *Wir haben nur wenig Geld für die

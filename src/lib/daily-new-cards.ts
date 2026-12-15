@@ -26,3 +26,11 @@ export function dailyNewCardsChoice(stored: unknown): DailyNewCards {
     ? (n as DailyNewCards)
     : DAILY_NEW_CARDS;
 }
+
+/**
+ * How many never-seen pattern cards (Formen) a learner may be dealt in one day. A separate
+ * ration from `DAILY_NEW_CARDS`, never drawn from it: a Formen card layers a word's forms on
+ * a word already in production, so its supply follows vocabulary rather than competing with
+ * it. Small, because each card asks up to three forms. A heuristic, not a measured optimum.
+ */
+export const PATTERN_DAILY_NEW_CARDS = 5;

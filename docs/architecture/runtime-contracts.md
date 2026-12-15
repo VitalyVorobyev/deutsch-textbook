@@ -50,6 +50,14 @@ authoring rules.
   per-profile choice of 10, 15, 20 or 25 (`da:newcards:<profileId>`, `getDailyNewCards`), 15 when
   nothing valid is stored (`DAILY_NEW_CARDS`, `src/lib/daily-new-cards.ts`). Every gated surface
   passes it to `planReview` as `dailyNewCap`, and a gated queue may hold the whole budget at once.
+- Cards come in two families ([ADR 0029](../adrs/0029-pattern-cards-are-a-second-card-family.md)):
+  vocabulary (`de-x`, `x-de`) and pattern (`formen`, built by `buildDeck` beside a production
+  card). `planReview` plans one family per queue (`family`, default `vocab`), so no vocabulary
+  queue deals a pattern card. Each family has its own daily budget counted over its own cards
+  (`introducedToday(…, family)`; pattern: `PATTERN_DAILY_NEW_CARDS`), and a fresh Formen card
+  waits until its word's `x-de` card has been graded. Vocabulary summaries — word mastery,
+  `deckWords`/`deckCardRefs`, a topic's reviewed cards, "cards started" — read the vocabulary
+  family alone (`directionFamily`, `cardIdFamily`). A pattern card writes no attempt.
 - Nothing above the learner's reached level is dealt fresh (`src/lib/level-gate.ts`): no new
   card, no training item, no delayed probe. The first level is always open; a later one opens
   when the previous level's checkpoint is covered (`checkpointCovered` over the `doors` every

@@ -228,3 +228,56 @@ export function diffExpected(expected: string, given: string): DiffSeg[] {
   }
   return segs;
 }
+
+// ---------------------------------------------------------------------------
+// Formen cards: several typed parts, one verdict per part
+// ---------------------------------------------------------------------------
+
+/** What `checkFormen` reads of a part: the target and its other correct answers. */
+interface FormenPartFields {
+  key: string;
+  answer: string;
+  accept?: string[];
+}
+
+export interface FormenVerdict {
+  /** every part correct */
+  pass: boolean;
+  /** one verdict per part, in the card's order — the UI marks the part that failed */
+  parts: AnswerVerdict[];
+}
+
+/**
+ * Grade a Formen card. Each part is checked by `checkTypedAnswer`, so normalisation, case and
+ * umlaut handling are exactly a production card's: `Buecher` is an `umlaut` miss, not a pass.
+ * A plural is graded as a noun, so its article is required and a wrong one is named. The card
+ * passes only when every part is correct; there is no partial credit, because FSRS takes one
+ * grade per card.
+ */
+export function checkFormen(
+  given: readonly string[],
+  parts: readonly FormenPartFields[],
+): FormenVerdict {
+  const verdicts = parts.map((part, i) =>
+    checkTypedAnswer(
+      given[i] ?? '',
+      part.answer,
+      part.key === 'plural' ? 'noun' : undefined,
+      part.accept,
+    ),
+  );
+  return { pass: verdicts.every((v) => v.kind === 'correct'), parts: verdicts };
+}
+
+/**
+ * One verdict for the whole card, as the retry rule reads it (`recordMiss`, src/lib/requeue.ts):
+ * correct when all parts are, a near miss (the first part's `article`/`umlaut`) when every
+ * failed part was nearly right, and `wrong` otherwise.
+ */
+export function formenSummary(verdict: FormenVerdict): AnswerVerdict {
+  if (verdict.pass) return { kind: 'correct' };
+  const failed = verdict.parts.filter((v) => v.kind !== 'correct');
+  return failed.every((v) => v.kind === 'article' || v.kind === 'umlaut')
+    ? failed[0]!
+    : { kind: 'wrong' };
+}

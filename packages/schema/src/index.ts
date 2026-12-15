@@ -141,6 +141,85 @@ export function ipaProblems(de: string, ipa: string | undefined): string[] {
   return problems;
 }
 
+/**
+ * Verbs whose Präteritum is irregular although their Partizip II ends in -t: the mixed
+ * verbs, the modals, and haben/wissen/tun/werden/sein. Closed — the strong verbs need no
+ * list, because their Partizip II ends in -en.
+ */
+export const IRREGULAR_T_VERBS = [
+  'bringen',
+  'denken',
+  'kennen',
+  'nennen',
+  'rennen',
+  'brennen',
+  'senden',
+  'wenden',
+  'wissen',
+  'haben',
+  'sein',
+  'werden',
+  'tun',
+  'dürfen',
+  'können',
+  'mögen',
+  'müssen',
+  'sollen',
+  'wollen',
+] as const;
+
+/** Inseparable prefixes, which may stack (`miss-ver-stehen`, `an-er-kennen` after its particle). */
+const INSEPARABLE_PREFIXES = [
+  'miss',
+  'über',
+  'unter',
+  'wider',
+  'hinter',
+  'voll',
+  'durch',
+  'be',
+  'ge',
+  'er',
+  'ver',
+  'zer',
+  'ent',
+  'emp',
+];
+
+function isPrefixedForm(word: string, base: string): boolean {
+  if (word === base) return true;
+  return INSEPARABLE_PREFIXES.some(
+    (p) => word.startsWith(p) && isPrefixedForm(word.slice(p.length), base),
+  );
+}
+
+/**
+ * Whether a verb entry's Präteritum must be authored: its Partizip II ends in -en (a strong
+ * verb), or its finite stem is one of `IRREGULAR_T_VERBS`, bare or behind inseparable
+ * prefixes. The separable particle is read off `praesens_3sg` (`wendet an` → `wenden`), so
+ * `verbringen`, `anerkennen` and `wehtun` match and `trennen` — `t` + `rennen` — does not.
+ */
+export function needsPraeteritum(entry: {
+  de: string;
+  partizip2?: string;
+  praesens_3sg?: string;
+}): boolean {
+  if (entry.partizip2?.endsWith('en')) return true;
+  const infinitive = entry.de.replace(/^sich /, '');
+  const particle = (entry.praesens_3sg ?? '')
+    .split(' ')
+    .slice(1)
+    .filter((token) => token !== 'sich');
+  let finite = infinitive;
+  if (particle.length > 0) {
+    const spaced = `${particle.join(' ')} `;
+    const joined = particle.join('');
+    if (infinitive.startsWith(spaced)) finite = infinitive.slice(spaced.length);
+    else if (infinitive.startsWith(joined)) finite = infinitive.slice(joined.length);
+  }
+  return IRREGULAR_T_VERBS.some((base) => isPrefixedForm(finite, base));
+}
+
 export const vocabEntrySchema = z
   .object({
     de: z.string().min(1),
@@ -171,6 +250,13 @@ export const vocabEntrySchema = z
     partizip2: z.string().optional(),
     aux: z.enum(['haben', 'sein', 'haben/sein']).optional(),
     praesens_3sg: z.string().optional(),
+    /**
+     * Präteritum, er/sie form, laid out like `praesens_3sg`: the finite verb first, then
+     * `sich` and the separable particle as they stand in a main clause (`fuhr ab`,
+     * `zog sich an`, `gab bekannt`). Required where the form cannot be derived by the
+     * weak rule — `needsPraeteritum` below — and graded by the Formen card.
+     */
+    praeteritum: z.string().min(1).optional(),
     /** e.g. "+ Akk", "+ Dat", "auf + Akk" */
     valence: z.string().optional(),
     /**
@@ -261,6 +347,22 @@ export const vocabEntrySchema = z
       ctx.addIssue({
         code: 'custom',
         message: `noun "${entry.de}" must declare gender (m/f/n)`,
+      });
+    }
+    if (entry.praeteritum !== undefined && entry.pos !== 'verb') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['praeteritum'],
+        message: `"${entry.de}" is not a verb but has praeteritum`,
+      });
+    }
+    if (entry.pos === 'verb' && entry.praeteritum === undefined && needsPraeteritum(entry)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['praeteritum'],
+        message:
+          `verb "${entry.de}" is strong or mixed (Partizip II "${entry.partizip2 ?? ''}") and ` +
+          'must declare praeteritum (er/sie form, laid out like praesens_3sg)',
       });
     }
     if (entry.pos !== 'noun' && (entry.gender || entry.plural)) {

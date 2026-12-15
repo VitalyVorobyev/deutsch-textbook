@@ -17,6 +17,7 @@ import { withBase } from '../../lib/url';
 import { useExplainLang } from '../hooks';
 import { Heatmap } from './Heatmap';
 import { deckCardRefs, type DeckWords } from '../../lib/vocab-mastery';
+import { cardIdFamily } from '../../lib/srs';
 import { VocabularyProgress, type VocabGroup } from '../vocab/VocabMastery';
 import { ProbeResults } from './ProbeResults';
 import type { ProbeFamily } from '../../lib/probes';
@@ -162,7 +163,10 @@ export default function ProgressPanel({
                 <dt className="text-xs uppercase tracking-wide text-stone-400">
                   {pick(lang, UI.cardsStarted)}
                 </dt>
-                <dd className="mt-1 text-2xl font-bold">{Object.keys(data.cards).length}</dd>
+                <dd className="mt-1 text-2xl font-bold">
+                  {/* vocabulary cards: a Formen card is a pattern card (ADR 0029) */}
+                  {Object.keys(data.cards).filter((id) => cardIdFamily(id) === 'vocab').length}
+                </dd>
               </div>
             </dl>
             <div className="mt-6 border-t border-stone-100 pt-5 dark:border-stone-700">
