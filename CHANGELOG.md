@@ -13,6 +13,11 @@ GitHub Release notes.
 
 ### Added
 
+- **Three new Referenz pages, built from the same patterns as the cards.** *Rektion* lists every
+  verb, adjective and noun with its preposition and case, grouped by preposition, with a search
+  box (type *wart* or «ждать») and one full example each. *Redemittel* sorts set phrases by what
+  you want to do — suggest, disagree, complain, ask. *Kollokationen* lists nouns with the verb
+  that belongs to them. Topics that teach verbs with prepositions link to Rektion.
 - **46 more verb-and-preposition patterns in Formen & Muster**, for the first time also at A1:
   *sich erkundigen nach*, *verzichten auf*, *zweifeln an*, *sich wundern über*, *leiden unter*,
   *kämpfen gegen* and *für*, and forty more, each with two or three sentences to type the
@@ -266,6 +271,11 @@ GitHub Release notes.
 
 ### Fixed
 
+- **Four corrections in Referenz.** The place table no longer suggests *beim Bahnhof*: *bei* is
+  for a person (*beim Arzt*), lakes and stops take *an* (*am See*), and *Bahnhof*, *Post* and
+  *Arbeit* have their own rows. The model sentence for *sondern* now shows a correction (*nicht
+  400 Euro, sondern 450*). The dative plural row of the case table has its three slots. The
+  Präteritum and imperative formulas now cover strong verbs (*fuhr*, *nimm!*).
 - **Three delayed checks accept more correct answers.** *Wir haben nur wenig Geld für die
   Reparatur* (with or without *noch*, in either word order) now counts for the small-amounts
   check, *Wir nehmen jeden Morgen denselben Bus* for the *derselbe* check, and *… Darum kommen wir
