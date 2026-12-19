@@ -11,6 +11,8 @@ GitHub Release notes.
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-19
+
 ### Added
 
 - **Entdecken: the first two B2 pieces.** *Die Freiwillige Feuerwehr* shows how a duty of the
@@ -99,6 +101,83 @@ GitHub Release notes.
 - **Your whole history in Fortschritt → Aktivität.** The activity calendar still opens on the last
   13 weeks; arrows beside it now page back through every earlier week, to the first day you
   practised. The day streak still counts your whole history.
+
+- **You can report a mistake from inside the app.** After you answer an exercise, on the back of a
+  flashcard, and at the bottom of every page, *Fehler melden* opens a small box for what is wrong.
+  The report names the exercise or card and keeps your answer, so nothing has to be remembered
+  later. It is saved with your progress and leaves the device with the next sync or export; it
+  never counts as an answer. **Update every device:** an older app cannot read progress saved by this
+  version, so it stops syncing (it never overwrites it) until it is updated.
+
+- **The strong-verb patterns are explained.** The Präteritum article has a new table of the
+  Ablautreihen, with example verbs for each series of stem vowels (*schreiben – schrieb –
+  geschrieben*), and the Stammformen exercise tables now say what their titles mean.
+
+- **B2 is planned.** Thirteen B2 units are laid out, from reported speech to talking about change
+  and the future. None is written yet, so nothing changes in the app. The plan is checked against
+  the grammar lists of three B2 courses.
+
+- **A Referenz page for *lassen*.** Its forms, the two rules that trip learners up (no *zu* before
+  the infinitive; *hat reparieren lassen* but *hat … gelassen*) and its jobs side by side — allow,
+  have something done, leave, give up, *Lass uns …* — plus *Das lässt sich reparieren*, marked as
+  recognition only. The B1 topics that teach *lassen* link to it.
+- **Lena has a face.** Her portrait stands beside her name in the transcript of a recording she
+  speaks in, and beside her name among the answers of a "Wer sagt das?" question, once you have
+  answered. Two episodes open with a picture of her beside the title: *Der Wecker um vier* behind
+  the bakery counter before sunrise, and *Das leere Dach* in the courtyard under the new bicycle
+  shelter. The other people of the course follow as their pictures are made.
+
+- **You can choose how many new flashcards you get a day.** The profile menu offers 10, 15, 20 or
+  25 new cards per day, kept per profile; 15 stays the default. A hint under the choice says that
+  more new cards today mean more reviews in the weeks ahead.
+
+- **Strong verbs can now be practised as forms.** *Erfahrungen erzählen* (B1) has a new drill of
+  principal parts: forty-seven strong and mixed verbs, grouped by vowel pattern (*schreiben –
+  schrieb – geschrieben*, *finden – fand – gefunden* …), each typed in the Präteritum and in the
+  Perfekt with *hat* or *ist*, then look-alike pairs (*legte*/*lag*, *setzte*/*saß*) and short
+  stories that ask the forms in context.
+- **lassen in all its uses.** *Rauchen, Alkohol & Gewohnheiten* (B1) gains a second lassen drill:
+  allowing in the Präteritum and the Perfekt (*ließ*, *hat … fahren lassen*), leaving something
+  (*gelassen*), having something done for yourself or after a modal (*verlängern lassen*), *Lass
+  mich …* and the imperatives — and, side by side, *erlaubt, … zu gehen* against *lässt … gehen*.
+- **Personal pronouns by case.** *Verben mit Kasus* (A2) gains a drill of typed gaps for *er/ihn/
+  ihm*, *sie/ihr/ihnen*, *es*, *euch* and *Sie/Ihnen*, including two pronouns in one sentence
+  (*Kannst du ihn ihm bringen?*).
+- **Five topics gain a recorded listening task**, three questions each: a courtyard-party poster
+  read aloud (A1 Wortbildung), a phone call about where someone is and is going (A1 Ort &
+  Richtung), a call before a move (A2 Verben mit Kasus), two friends fixing a day to study (A2
+  Zeitpräpositionen) and a radio weather report (A2 Natur & Wetter). The Ämter conversation now
+  plays its recording too, so every listening-comprehension task in the course is recorded.
+- **Eleven B1 topics gain a recorded listening task**, three questions each, explained in German
+  as well: a house meeting about the courtyard, two help-line calls (a library app, a wrong line
+  on a bill), a call to a culture centre, a message at the door, an emergency call from the
+  street, a stolen-bike report, the insurance counter, two friends talking about quitting, a Kita
+  registration and a meeting where someone is interrupted and takes the floor back.
+- **Three Goethe-style practice sets for A2**, on the A2 exam page: Lesen in the exam's four parts
+  (newspaper article, store or office directory, e-mail, ads with one "keine passende Anzeige"),
+  each beside its document, and Schreiben with an SMS and an e-mail and a model answer for each.
+  They are original tasks, always available, and work without the official materials.
+- **Hören for the three A2 practice sets**: the exam's four parts — five short announcements and
+  phone messages, one conversation matched to nine answers, five short conversations, a radio
+  interview with Ja/Nein — as recorded audio: station and shop announcements over the room's
+  sound, messages on a phone line, a radio report through a radio. Each part says how often the
+  exam plays its text, and a question allows no more plays than that.
+- **Four B1 drills for what did not stick**, each on its own topic page and in training: a
+  preposition with its relative pronoun (*die Familie, bei der …*), adjectives used as nouns
+  (*ein Jugendlicher*, *der Jugendliche*), Partizip I or II in front of a noun (*spielende Kinder*,
+  *die reparierte Heizung*), and *lassen* with a bare infinitive (*Wir lassen die Küche renovieren*).
+- **Two drills for slips that kept coming back**, each on its own topic page and in training: saying
+  whose something is at A2 — the name with *-s* and no article (*Peters Schwester*, *Jonas'
+  Handy*, never *die Peters Schwester*) or *von* + Dativ (*die Tasche von meiner Frau*) — and, at
+  A1, *nicht* in front of a direction (*Ich komme heute nicht zur Arbeit*, never *zur Arbeit
+  nicht*).
+- **Fresh delayed checks after the B1 drills.** Six B1 points that did not survive the delay
+  (preposition with relative pronoun, adjectives as nouns, participles before a noun, *lassen*,
+  the unreal condition, the written Präteritum) get a new set of three delayed checks. Each one
+  starts its clock when you do that point's drill, so the checks two, seven and 21 days later
+  show whether the drill held.
+- Tonwerk has a Hörprobe view: the published dialogues play one after another, and a verdict
+  by ear (Tempo, Pausen, Stimme, Aussprache, Text) is filed into the shared review queue.
 
 ### Changed
 
@@ -317,121 +396,6 @@ GitHub Release notes.
 - Tooling: the audio studio renders A1 dialogues faster by a factor of 1.085 and A2 dialogues by
   1.15, closer to the exam's speaking pace; recordings change when they are next rendered.
 
-### Fixed
-
-- **Four corrections in Referenz.** The place table no longer suggests *beim Bahnhof*: *bei* is
-  for a person (*beim Arzt*), lakes and stops take *an* (*am See*), and *Bahnhof*, *Post* and
-  *Arbeit* have their own rows. The model sentence for *sondern* now shows a correction (*nicht
-  400 Euro, sondern 450*). The dative plural row of the case table has its three slots. The
-  Präteritum and imperative formulas now cover strong verbs (*fuhr*, *nimm!*).
-- **Three delayed checks accept more correct answers.** *Wir haben nur wenig Geld für die
-  Reparatur* (with or without *noch*, in either word order) now counts for the small-amounts
-  check, *Wir nehmen jeden Morgen denselben Bus* for the *derselbe* check, and *… Darum kommen wir
-  morgen zurück* for the *darum* check.
-
-- **The *Schmerzen* and *Kopfschmerzen* cards no longer show *der Schmerzen*.** Both words are
-  plural, so the cards now show them without an article, and their notes say they are used in the
-  plural. *Schmerzen* and *die Schmerzen* both count as the answer.
-
-- ***werden* is now among the verbs with *sein*.** The Perfekt article lists *ist … geworden* with
-  the changes of state and in the table of common participles.
-
-- **Clearer prompts on a few cards and one exercise.** *Tablette* now asks for "tablet
-  (medicine)", not "pill", and the Russian and Ukrainian prompts for *losfahren* no longer overlap
-  with *verreisen*. The hint for "Alles, was wir heute entscheiden, kostet Geld" now gives
-  *kosten* for "cost" only.
-
-- **A dative exercise no longer warns about the wrong thing.** The gap text "Nach … Umzug bestellt
-  Jonas Pizza" told you to watch for an accusative preposition, although both gaps are dative. Its
-  instruction now asks only for the two missing articles.
-
-- **Fill-in exercises now say which verb they want.** Twenty A1 and A2 gap exercises, among them
-  delayed checks and the A1 placement test, gave no hint which verb belonged in the gap, so
-  *Ich ___ am Samstag lange ___* marked *habe … geschlafen* wrong because it wanted
-  *gearbeitet*. Each now names the verb in brackets after the sentence, or shows a translation
-  where the gap asks for the verb exactly as it is named.
-
-### Added
-
-- **You can report a mistake from inside the app.** After you answer an exercise, on the back of a
-  flashcard, and at the bottom of every page, *Fehler melden* opens a small box for what is wrong.
-  The report names the exercise or card and keeps your answer, so nothing has to be remembered
-  later. It is saved with your progress and leaves the device with the next sync or export; it
-  never counts as an answer. **Update every device:** an older app cannot read progress saved by this
-  version, so it stops syncing (it never overwrites it) until it is updated.
-
-- **The strong-verb patterns are explained.** The Präteritum article has a new table of the
-  Ablautreihen, with example verbs for each series of stem vowels (*schreiben – schrieb –
-  geschrieben*), and the Stammformen exercise tables now say what their titles mean.
-
-- **B2 is planned.** Thirteen B2 units are laid out, from reported speech to talking about change
-  and the future. None is written yet, so nothing changes in the app. The plan is checked against
-  the grammar lists of three B2 courses.
-
-- **A Referenz page for *lassen*.** Its forms, the two rules that trip learners up (no *zu* before
-  the infinitive; *hat reparieren lassen* but *hat … gelassen*) and its jobs side by side — allow,
-  have something done, leave, give up, *Lass uns …* — plus *Das lässt sich reparieren*, marked as
-  recognition only. The B1 topics that teach *lassen* link to it.
-- **Lena has a face.** Her portrait stands beside her name in the transcript of a recording she
-  speaks in, and beside her name among the answers of a "Wer sagt das?" question, once you have
-  answered. Two episodes open with a picture of her beside the title: *Der Wecker um vier* behind
-  the bakery counter before sunrise, and *Das leere Dach* in the courtyard under the new bicycle
-  shelter. The other people of the course follow as their pictures are made.
-
-- **You can choose how many new flashcards you get a day.** The profile menu offers 10, 15, 20 or
-  25 new cards per day, kept per profile; 15 stays the default. A hint under the choice says that
-  more new cards today mean more reviews in the weeks ahead.
-
-- **Strong verbs can now be practised as forms.** *Erfahrungen erzählen* (B1) has a new drill of
-  principal parts: forty-seven strong and mixed verbs, grouped by vowel pattern (*schreiben –
-  schrieb – geschrieben*, *finden – fand – gefunden* …), each typed in the Präteritum and in the
-  Perfekt with *hat* or *ist*, then look-alike pairs (*legte*/*lag*, *setzte*/*saß*) and short
-  stories that ask the forms in context.
-- **lassen in all its uses.** *Rauchen, Alkohol & Gewohnheiten* (B1) gains a second lassen drill:
-  allowing in the Präteritum and the Perfekt (*ließ*, *hat … fahren lassen*), leaving something
-  (*gelassen*), having something done for yourself or after a modal (*verlängern lassen*), *Lass
-  mich …* and the imperatives — and, side by side, *erlaubt, … zu gehen* against *lässt … gehen*.
-- **Personal pronouns by case.** *Verben mit Kasus* (A2) gains a drill of typed gaps for *er/ihn/
-  ihm*, *sie/ihr/ihnen*, *es*, *euch* and *Sie/Ihnen*, including two pronouns in one sentence
-  (*Kannst du ihn ihm bringen?*).
-- **Five topics gain a recorded listening task**, three questions each: a courtyard-party poster
-  read aloud (A1 Wortbildung), a phone call about where someone is and is going (A1 Ort &
-  Richtung), a call before a move (A2 Verben mit Kasus), two friends fixing a day to study (A2
-  Zeitpräpositionen) and a radio weather report (A2 Natur & Wetter). The Ämter conversation now
-  plays its recording too, so every listening-comprehension task in the course is recorded.
-- **Eleven B1 topics gain a recorded listening task**, three questions each, explained in German
-  as well: a house meeting about the courtyard, two help-line calls (a library app, a wrong line
-  on a bill), a call to a culture centre, a message at the door, an emergency call from the
-  street, a stolen-bike report, the insurance counter, two friends talking about quitting, a Kita
-  registration and a meeting where someone is interrupted and takes the floor back.
-- **Three Goethe-style practice sets for A2**, on the A2 exam page: Lesen in the exam's four parts
-  (newspaper article, store or office directory, e-mail, ads with one "keine passende Anzeige"),
-  each beside its document, and Schreiben with an SMS and an e-mail and a model answer for each.
-  They are original tasks, always available, and work without the official materials.
-- **Hören for the three A2 practice sets**: the exam's four parts — five short announcements and
-  phone messages, one conversation matched to nine answers, five short conversations, a radio
-  interview with Ja/Nein — as recorded audio: station and shop announcements over the room's
-  sound, messages on a phone line, a radio report through a radio. Each part says how often the
-  exam plays its text, and a question allows no more plays than that.
-- **Four B1 drills for what did not stick**, each on its own topic page and in training: a
-  preposition with its relative pronoun (*die Familie, bei der …*), adjectives used as nouns
-  (*ein Jugendlicher*, *der Jugendliche*), Partizip I or II in front of a noun (*spielende Kinder*,
-  *die reparierte Heizung*), and *lassen* with a bare infinitive (*Wir lassen die Küche renovieren*).
-- **Two drills for slips that kept coming back**, each on its own topic page and in training: saying
-  whose something is at A2 — the name with *-s* and no article (*Peters Schwester*, *Jonas'
-  Handy*, never *die Peters Schwester*) or *von* + Dativ (*die Tasche von meiner Frau*) — and, at
-  A1, *nicht* in front of a direction (*Ich komme heute nicht zur Arbeit*, never *zur Arbeit
-  nicht*).
-- **Fresh delayed checks after the B1 drills.** Six B1 points that did not survive the delay
-  (preposition with relative pronoun, adjectives as nouns, participles before a noun, *lassen*,
-  the unreal condition, the written Präteritum) get a new set of three delayed checks. Each one
-  starts its clock when you do that point's drill, so the checks two, seven and 21 days later
-  show whether the drill held.
-- Tonwerk has a Hörprobe view: the published dialogues play one after another, and a verdict
-  by ear (Tempo, Pausen, Stimme, Aussprache, Text) is filed into the shared review queue.
-
-### Changed
-
 - **Daily training has no speaking or writing tasks any more.** They stay on their topic pages;
   a training run is only what the app can check.
 - **The Kasus & Präpositionen reference shows the Genitiv**: the article row (*des / der / des /
@@ -574,8 +538,6 @@ GitHub Release notes.
 - Tonwerk is built on the `@vitavision/*` design system: its frame, navigation, buttons and fields
   come from the shared packages, with Tonwerk's brass, cyan and red as a theme.
 
-### Changed
-
 - **B1 articles are being rewritten to read in German first.** The explanation is German text, and
   each section ends with two folds: *Übersetzung*, an English translation of the German, and
   *Ausführliche Erklärung*, the full explanation in your language as before. Switch the Lernsprache
@@ -599,7 +561,53 @@ GitHub Release notes.
   subjects require *damit*; with one subject *damit* is correct too, and the course uses the shorter
   *um … zu*. *Bildungswege* now builds on that rule instead of teaching it a second time.
 
+- Tooling: TypeScript 7, Astro 7.4, Oxlint 1.88, Oxfmt formatting and current dependency patches.
+- Tooling: records for the recurring cast (Lena, Mira, Timo, Frau Kern), checked by the content validator against every recording and reading.
+- Tooling: Frau Kern, the neighbour in the Lena serial, is cast with an existing roster voice; the course designs no new voices.
+- Tooling: task sets, an exercise set built on one shared recording with one player and the transcript after the last answer; and retired sets, which keep their ids but are served nowhere.
+- Freunde, Einladungen & Feste: the listening exercise is now one task on one recording. Lena, Mira and a colleague plan Mira's party in the bakery, and six questions climb from the gist to a reply you type; the transcript opens after the last answer.
+- Gesellschaft & Zusammenleben: the listening exercise is now one task on a courtyard meeting with Lena and Frau Kern, and a new delayed listening check plays three short disagreements between neighbours.
+- Twelve checkpoint and placement recordings are re-voiced so that each recurring character's voice speaks only that character; the words are unchanged.
+- The 19 A2 Prüfung Hören recordings that used a recurring character's voice for someone else are re-voiced; the words are unchanged.
+- Thirteen readings that used Lena, Mira, Timo or Frau Kern for someone else now use other names, so those names mean the recurring characters; their changed questions start fresh.
+- Tooling: the Goethe B2 Prüfungsthemen as a theme anchor, so `themen.ts B2` measures B2 topics as they are written.
+- A new B1 reading serial begins: "Ein Fall für den Hof (1): Das leere Dach", a neighbourhood Krimi with Lena and Frau Kern, on the Polizei & Anzeige page.
+- "Ein Fall für den Hof" continues with episodes 2 and 3: Lena and Timo track the bike adverts (Polizei & Anzeige), and Mira becomes a witness (Versicherungen & Behörden).
+- "Ein Fall für den Hof" ends with episodes 4 to 6: the insurance turns up a pattern and Herr Hansen is cleared (Versicherungen & Behörden), and the thief brings Lena's bike to Frau Beck's workshop, where the frame number gives him away (Ein Gespräch steuern).
+
 ### Fixed
+
+- **Four corrections in Referenz.** The place table no longer suggests *beim Bahnhof*: *bei* is
+  for a person (*beim Arzt*), lakes and stops take *an* (*am See*), and *Bahnhof*, *Post* and
+  *Arbeit* have their own rows. The model sentence for *sondern* now shows a correction (*nicht
+  400 Euro, sondern 450*). The dative plural row of the case table has its three slots. The
+  Präteritum and imperative formulas now cover strong verbs (*fuhr*, *nimm!*).
+- **Three delayed checks accept more correct answers.** *Wir haben nur wenig Geld für die
+  Reparatur* (with or without *noch*, in either word order) now counts for the small-amounts
+  check, *Wir nehmen jeden Morgen denselben Bus* for the *derselbe* check, and *… Darum kommen wir
+  morgen zurück* for the *darum* check.
+
+- **The *Schmerzen* and *Kopfschmerzen* cards no longer show *der Schmerzen*.** Both words are
+  plural, so the cards now show them without an article, and their notes say they are used in the
+  plural. *Schmerzen* and *die Schmerzen* both count as the answer.
+
+- ***werden* is now among the verbs with *sein*.** The Perfekt article lists *ist … geworden* with
+  the changes of state and in the table of common participles.
+
+- **Clearer prompts on a few cards and one exercise.** *Tablette* now asks for "tablet
+  (medicine)", not "pill", and the Russian and Ukrainian prompts for *losfahren* no longer overlap
+  with *verreisen*. The hint for "Alles, was wir heute entscheiden, kostet Geld" now gives
+  *kosten* for "cost" only.
+
+- **A dative exercise no longer warns about the wrong thing.** The gap text "Nach … Umzug bestellt
+  Jonas Pizza" told you to watch for an accusative preposition, although both gaps are dative. Its
+  instruction now asks only for the two missing articles.
+
+- **Fill-in exercises now say which verb they want.** Twenty A1 and A2 gap exercises, among them
+  delayed checks and the A1 placement test, gave no hint which verb belonged in the gap, so
+  *Ich ___ am Samstag lange ___* marked *habe … geschlafen* wrong because it wanted
+  *gearbeitet*. Each now names the verb in brackets after the sentence, or shows a translation
+  where the gap asks for the verb exactly as it is named.
 
 - **The long du-imperative counts in the imperative tables**: *gehe*, *bleibe* and *fahre* are
   right beside *geh*, *bleib* and *fahr* (*nimm* has no long form).
@@ -631,22 +639,6 @@ GitHub Release notes.
   the *zwei Objekte* table in *Freunde und Feste* follows the section that explains it; *Natur und
   Wetter* drops two claims it could not back; the Leben-in-Deutschland lesson *Europa* says
   «граничит с девятью странами» in natural Russian (and Ukrainian).
-
-### Changed
-
-- Tooling: TypeScript 7, Astro 7.4, Oxlint 1.88, Oxfmt formatting and current dependency patches.
-- Tooling: records for the recurring cast (Lena, Mira, Timo, Frau Kern), checked by the content validator against every recording and reading.
-- Tooling: Frau Kern, the neighbour in the Lena serial, is cast with an existing roster voice; the course designs no new voices.
-- Tooling: task sets, an exercise set built on one shared recording with one player and the transcript after the last answer; and retired sets, which keep their ids but are served nowhere.
-- Freunde, Einladungen & Feste: the listening exercise is now one task on one recording. Lena, Mira and a colleague plan Mira's party in the bakery, and six questions climb from the gist to a reply you type; the transcript opens after the last answer.
-- Gesellschaft & Zusammenleben: the listening exercise is now one task on a courtyard meeting with Lena and Frau Kern, and a new delayed listening check plays three short disagreements between neighbours.
-- Twelve checkpoint and placement recordings are re-voiced so that each recurring character's voice speaks only that character; the words are unchanged.
-- The 19 A2 Prüfung Hören recordings that used a recurring character's voice for someone else are re-voiced; the words are unchanged.
-- Thirteen readings that used Lena, Mira, Timo or Frau Kern for someone else now use other names, so those names mean the recurring characters; their changed questions start fresh.
-- Tooling: the Goethe B2 Prüfungsthemen as a theme anchor, so `themen.ts B2` measures B2 topics as they are written.
-- A new B1 reading serial begins: "Ein Fall für den Hof (1): Das leere Dach", a neighbourhood Krimi with Lena and Frau Kern, on the Polizei & Anzeige page.
-- "Ein Fall für den Hof" continues with episodes 2 and 3: Lena and Timo track the bike adverts (Polizei & Anzeige), and Mira becomes a witness (Versicherungen & Behörden).
-- "Ein Fall für den Hof" ends with episodes 4 to 6: the insurance turns up a pattern and Herr Hansen is cleared (Versicherungen & Behörden), and the thief brings Lena's bike to Frau Beck's workshop, where the frame number gives him away (Ein Gespräch steuern).
 
 ## [0.6.19] — 2026-10-14
 
@@ -1590,6 +1582,7 @@ The A1 release. Version 0.1.0 shipped the desktop shell; almost the entire cours
 - FSRS flashcards with typed production, Lautschrift (IPA) and tap-to-hear audio.
 - Progress snapshots: export, and a non-destructive merge on import.
 
+[0.7.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.7.0
 [0.4.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.4.0
 [0.3.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.3.0
 [0.2.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.2.0
