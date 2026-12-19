@@ -1,7 +1,7 @@
 /**
  * The course content the session pages run on, as two static JSON files instead of inline props.
  *
- * `/session`, `/ueben/wiederholen`, `/ueben/training` and `/ueben/proben` each used to inline
+ * `/session`, the Karten runs, `/ueben/training` and `/ueben/proben` each used to inline
  * every flashcard (5,745 cards, 8.3 MB) or every exercise set (438 sets, 5.7 MB) into one island's
  * props: 7–18 MB of HTML per page, re-downloaded on every visit because HTML is network-first in
  * the service worker. The same bytes now ship once, as `data/cards-<hash>.json` and

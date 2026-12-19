@@ -24,10 +24,14 @@ export default defineConfig({
   // Static meta-refresh redirect pages — work on GitHub Pages and in the
   // Tauri shell. /vocab/<id> deck detail pages stay at their old URLs.
   redirects: {
-    '/ueben': withBase('/ueben/wiederholen'),
-    '/review': withBase('/ueben/wiederholen'),
+    '/ueben': withBase('/ueben/karten'),
+    // Flashcards live on one page: the two runs below it, the deck list folded on it.
+    '/ueben/wiederholen': withBase('/ueben/karten/woerter'),
+    '/ueben/formen': withBase('/ueben/karten/formen'),
+    '/ueben/wortschatz': withBase('/ueben/karten#decks'),
+    '/review': withBase('/ueben/karten/woerter'),
     '/training': withBase('/ueben/training'),
-    '/vocab': withBase('/ueben/wortschatz'),
+    '/vocab': withBase('/ueben/karten#decks'),
     // Leben in Deutschland moved under Prüfung; the simulator page merged into its level page.
     '/leben': withBase('/pruefung/leben'),
     '/leben/ueben': withBase('/pruefung/leben/ueben'),

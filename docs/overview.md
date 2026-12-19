@@ -355,10 +355,22 @@ with a way in anyway, or due; what to do next is Heute's card, and both ask `nex
 (`src/lib/mastery.ts`), so the goal route leads on both. Entdecken is Über's second sub-tab
 (`src/components/UeberNav.astro`) and keeps its `/entdecken` routes, which light the Über link.
 
-**Two rows of navigation at most.** Üben has four tabs and stays at four, so they fit a 320 px
-phone without scrolling. Everything exam-shaped lives under Prüfung: its hub (`/pruefung`) is the
-map — one card per Goethe level and one for Leben in Deutschland — and every page below it says
-where it sits with a breadcrumb (`src/components/PruefungCrumbs.astro`), never a third row of tabs.
+**Two rows of navigation at most.** Üben has three tabs — Karten · Training · Prüfung
+(`src/components/UebenNav.astro`) — and no row below them. Karten (`/ueben/karten`) is every
+flashcard on one page: two start buttons, Wörter and Formen & Muster, one card family each
+([ADR 0029](adrs/0029-pattern-cards-are-a-second-card-family.md)), each with the count of the run it
+starts (`planKarten`, `src/lib/karten.ts`), and the deck list folded below them, by level. A run
+is its own page (`/ueben/karten/woerter`, `/ueben/karten/formen`) with a link back to Karten.
+Everything exam-shaped lives under Prüfung: its hub (`/pruefung`) is the map — one card per Goethe
+level and one for Leben in Deutschland — and every page below it says where it sits with a
+breadcrumb (`src/components/PruefungCrumbs.astro`), never a third row of tabs.
+
+**A word card has no input mode to choose.** A production card (`x-de`) is typed. A recognition
+card (`de-x`) is read — the German word shown, the meaning recalled and self-graded — or, for a
+share of them, heard and typed as dictation (`cardPresentation`, `src/lib/card-presentation.ts`:
+a stable hash of card id and local day against `LISTEN_SHARE`, so a retry and a reload show the
+same form; read wherever the device has no speech synthesis). The form changes nothing about
+which cards are due or how they are scheduled.
 
 The header is one row at every width: a sticky header that wraps charges that row on every screen
 of every page (it was 103 px on a phone and 83 px at 700 px before 0.6.6, 57 px after). Inside

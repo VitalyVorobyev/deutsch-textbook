@@ -124,7 +124,7 @@ describe('rollupWords reports which words have no production card', () => {
   });
 });
 
-// /ueben/wortschatz ships each deck as headwords plus its recognition-only list and rebuilds the
+// The Karten page ships each deck as headwords plus its recognition-only list and rebuilds the
 // card ids in the browser, instead of inlining the built cards (9 MB of island props).
 // A rebuilt id that differs from the built one would read no state and show a mastered word as
 // new — silently, since the bar still renders.

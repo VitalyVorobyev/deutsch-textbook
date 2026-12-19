@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Rating,
-  directionFamily,
   gradeCard,
   musterFrameIndex,
   type CardDef,
@@ -20,14 +19,10 @@ import {
 import { gradeCardDurably, hasSeenData } from '../../lib/write-journal';
 import { recordMiss, requeueAfter, type MissRecord } from '../../lib/requeue';
 import ProgressLoadError from '../ProgressLoadError';
-import {
-  cardMeaning,
-  getCardInputMode,
-  getDailyNewCards,
-  pick,
-  setCardInputMode,
-  type CardInputMode,
-} from '../../lib/prefs';
+import { cardMeaning, getDailyNewCards, pick, retireCardInputMode } from '../../lib/prefs';
+import { cardPresentation } from '../../lib/card-presentation';
+import { localDateString } from '../../lib/local-date';
+import { withBase } from '../../lib/url';
 import { t, type StringKey } from '../../lib/strings';
 import {
   checkCardAnswer,
@@ -67,6 +62,9 @@ interface Props {
   onFinished?: () => void;
   /** the card family this session plans when it plans its own queue (default `vocab`) */
   family?: CardFamily;
+  /** a run started from the Karten page links back to it (base-relative path); the daily
+      session, which carries on by itself, passes nothing */
+  backHref?: string;
 }
 
 interface SessionStats {
@@ -100,6 +98,7 @@ export default function FlashcardSession({
   queue: presetQueue,
   onFinished,
   family = 'vocab',
+  backHref,
 }: Props) {
   const lang = useExplainLang();
   const uiLang = useUiLang();
@@ -109,10 +108,9 @@ export default function FlashcardSession({
   const [loadRound, setLoadRound] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const canTts = ttsAvailable();
-  const [inputMode, setInputMode] = useState<CardInputMode>(() => {
-    const m = getCardInputMode();
-    return m === 'listen' && !ttsAvailable() ? 'typed' : m;
-  });
+  // The day the presentation mix is read for, fixed at mount: a session that runs past midnight
+  // keeps showing each card in the form it began with.
+  const [day] = useState(() => localDateString());
   const [typed, setTyped] = useState('');
   const [verdict, setVerdict] = useState<AnswerVerdict | null>(null);
   const [stats, setStats] = useState<SessionStats>({ reviewed: 0, again: 0 });
@@ -130,6 +128,9 @@ export default function FlashcardSession({
   // The frame each Muster card was first shown with this session: a retry after "Again" shows the
   // sentence it was missed on, although the miss has already moved its review count on.
   const musterFrames = useRef(new Map<string, number>());
+
+  // The input-mode choice this replaced is stored state that means nothing now.
+  useEffect(() => retireCardInputMode(localStorage), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -195,19 +196,17 @@ export default function FlashcardSession({
   }, [cards, gate, presetQueue, loadRound, family]);
 
   const card = queue?.[0];
-  // 'listen' turns recognition (de-x) cards into dictation; production (x-de)
-  // cards fall back to typed there — hearing the answer would spoil recall.
-  const listening = !!card && card.dir === 'de-x' && inputMode === 'listen' && canTts;
-  const typing = !!card && ((card.dir === 'x-de' && inputMode !== 'reveal') || listening);
+  // Production (x-de) cards are typed; a share of recognition (de-x) cards is heard and typed as
+  // dictation, the rest are read and self-graded (src/lib/card-presentation.ts). A production card
+  // is never heard — hearing the answer would spoil recall.
+  const presentation = card ? cardPresentation(card, day, canTts) : 'read';
+  const listening = presentation === 'listen';
+  const typing = presentation !== 'read';
   const answered = typing ? verdict !== null : revealed;
   // The direction label only where nothing else on the card says it: a German word on the front
-  // is plainly German, and the typed answer's placeholder already reads "Auf Deutsch …". Listening
-  // and revealing a production card leave the label as the only cue.
-  const dirLabel: StringKey | null = listening
-    ? 'flashcards.dirListen'
-    : card?.dir === 'x-de' && !typing
-      ? 'flashcards.dirToDe'
-      : null;
+  // is plainly German, and the typed answer's placeholder already reads "Auf Deutsch …". A heard
+  // card has no front, so the label is its only cue.
+  const dirLabel: StringKey | null = listening ? 'flashcards.dirListen' : null;
   const suggested: Grade = verdict?.kind === 'correct' ? Rating.Good : Rating.Again;
 
   // Focus the answer field whenever a typed card is waiting for input.
@@ -277,6 +276,14 @@ export default function FlashcardSession({
             ? `${pick(lang, UI.cardsReviewed)}: ${stats.reviewed}`
             : pick(lang, UI.noCardsDue)}
         </p>
+        {backHref && (
+          <a
+            href={withBase(backHref)}
+            className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-amber-700 hover:underline sm:min-h-0 dark:text-amber-400"
+          >
+            ← {t('ueben.tabKarten', uiLang)}
+          </a>
+        )}
       </div>
     );
   }
@@ -299,7 +306,15 @@ export default function FlashcardSession({
     uk: card.uk,
   });
   const front = card.dir === 'de-x' && !listening ? answerDe : meaning;
-  const pattern = directionFamily(card.dir) === 'pattern';
+  // The way back to the Karten page, on a run started there; the daily session passes no href.
+  const backLink = backHref ? (
+    <a
+      href={withBase(backHref)}
+      className="-my-2 inline-flex min-h-11 items-center text-xs font-medium text-stone-500 hover:text-amber-700 sm:min-h-0 dark:text-stone-400 dark:hover:text-amber-400"
+    >
+      ← {t('ueben.tabKarten', uiLang)}
+    </a>
+  ) : null;
 
   /** The frame a Muster card shows: pinned on its first showing this session (`musterFrames`). */
   function musterFrame(c: CardDef): number {
@@ -309,7 +324,6 @@ export default function FlashcardSession({
     musterFrames.current.set(c.id, index);
     return index;
   }
-  const back = card.dir === 'de-x' ? meaning : answerDe;
 
   /** `typedVerdict` is a pattern card's verdict (Formen summary, Muster gap); other cards read
       this session's own. */
@@ -356,15 +370,6 @@ export default function FlashcardSession({
       // journal keeps the op and the alert is already loud.
       if (written) setStates((s) => ({ ...s, [card.id]: written }));
     });
-  }
-
-  function switchMode(mode: CardInputMode) {
-    if (mode === inputMode) return;
-    setCardInputMode(mode);
-    setInputMode(mode);
-    setRevealed(false);
-    setTyped('');
-    setVerdict(null);
   }
 
   function check() {
@@ -499,40 +504,8 @@ export default function FlashcardSession({
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between gap-2">
-        {/* The three modes explain themselves; the group's label is for assistive tech only.
-            A pattern card is always typed, so the switch would change nothing there. */}
-        <div
-          role="group"
-          aria-label={t('flashcards.input', uiLang)}
-          aria-hidden={pattern || undefined}
-          className={`flex items-center gap-1 text-xs ${pattern ? 'invisible' : ''}`}
-        >
-          {(
-            [
-              ['typed', 'flashcards.modeTyped'],
-              ['reveal', 'flashcards.modeReveal'],
-              ['listen', 'flashcards.modeListen'],
-            ] as Array<[CardInputMode, StringKey]>
-          ).map(([mode, label]) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => switchMode(mode)}
-              disabled={mode === 'listen' && !canTts}
-              title={
-                mode === 'listen' && !canTts ? t('flashcards.ttsUnavailable', uiLang) : undefined
-              }
-              className={`rounded px-2 py-1.5 font-medium disabled:cursor-not-allowed disabled:opacity-40 sm:py-0.5 ${
-                inputMode === mode
-                  ? 'bg-stone-800 text-white dark:bg-stone-200 dark:text-stone-900'
-                  : 'text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200'
-              }`}
-            >
-              {t(label, uiLang)}
-            </button>
-          ))}
-        </div>
+      <div className="mb-2 flex min-h-6 items-center justify-between gap-2">
+        {backLink ?? <span />}
         <p className="text-xs text-stone-400">
           {pick(lang, UI.remaining)}: {queue.length}
         </p>
@@ -695,13 +668,9 @@ export default function FlashcardSession({
               </div>
             )
           ) : revealed ? (
+            // A read recognition card: the meaning, recalled before the reveal and self-graded.
             <div className="mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700">
-              <p lang={card.dir === 'x-de' ? 'de' : undefined} className="text-2xl font-semibold">
-                {back}
-                {card.dir === 'x-de' && (
-                  <SpeakerButton text={answerDe} className="ml-1 text-stone-400" />
-                )}
-              </p>
+              <p className="text-2xl font-semibold">{meaning}</p>
               {backDetails}
               {gradeButtons(false)}
               {reportCard}

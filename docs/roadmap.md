@@ -107,8 +107,8 @@ evidence that covers part of a level.
 
 These are not scheduled; they continue as authoring windows allow:
 
-- **Learner app on the phone.** The daily loop runs on the phone. Open items: navigation, touch
-  targets and the Wortschatz list ([`backlog/learner-app.md`](backlog/learner-app.md)).
+- **Learner app on the phone.** The daily loop runs on the phone. Open items: navigation and
+  touch targets ([`backlog/learner-app.md`](backlog/learner-app.md)).
 - **Cross-links, Referenz and readings.** Every "see also" edge is derived from data, never
   hand-maintained ([ADR 0001](adrs/0001-repository-is-the-content-database.md)).
 - **Semantic learning visuals.** Generated scenes only where physical context helps;

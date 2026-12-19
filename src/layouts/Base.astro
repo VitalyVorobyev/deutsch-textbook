@@ -30,7 +30,12 @@ interface NavItem {
 const nav: NavItem[] = [
   { href: home, label: 'nav.heute' },
   { href: withBase('/topics'), label: 'nav.themen', hint: 'themen' },
-  { href: withBase('/ueben'), label: 'nav.ueben', match: [withBase('/vocab'), withBase('/pruefung')] },
+  // Straight to Karten rather than through the /ueben redirect; every /ueben page lights the link.
+  {
+    href: withBase('/ueben/karten'),
+    label: 'nav.ueben',
+    match: [withBase('/ueben'), withBase('/vocab'), withBase('/pruefung')],
+  },
   { href: withBase('/referenz'), label: 'nav.referenz', hint: 'referenz' },
   { href: withBase('/progress'), label: 'nav.fortschritt', hint: 'fortschritt' },
   // Entdecken is Über's second tab (UeberNav.astro), so its pages light this link.

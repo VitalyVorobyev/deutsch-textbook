@@ -73,7 +73,7 @@ export const STRINGS = {
     uk: 'Перевірка пам’яті',
   },
   'session.stepReview': { de: 'Wiederholen', en: 'Review', ru: 'Повторение', uk: 'Повторення' },
-  'session.stepFormen': {
+  'session.stepPattern': {
     de: 'Formen & Muster',
     en: 'Forms & patterns',
     ru: 'Формы и конструкции',
@@ -110,7 +110,7 @@ export const STRINGS = {
     ru: 'Нет карточек к повторению — переходим к тренировке …',
     uk: 'Немає карток до повторення — переходимо до тренування …',
   },
-  'session.noCardsDueFormen': {
+  'session.noCardsDuePattern': {
     de: 'Keine Karten fällig — weiter zu Formen & Muster …',
     en: 'No cards due — on to forms & patterns …',
     ru: 'Нет карточек к повторению — переходим к формам и конструкциям …',
@@ -184,23 +184,12 @@ export const STRINGS = {
   },
 
   // Flashcard session furniture.
-  'flashcards.input': { de: 'Eingabe', en: 'Input', ru: 'Ввод', uk: 'Введення' },
-  'flashcards.modeTyped': { de: 'Tippen', en: 'Type', ru: 'Печатать', uk: 'Друкувати' },
-  'flashcards.modeReveal': { de: 'Aufdecken', en: 'Reveal', ru: 'Показать', uk: 'Показати' },
-  'flashcards.modeListen': { de: 'Hören', en: 'Listen', ru: 'Слушать', uk: 'Слухати' },
-  'flashcards.ttsUnavailable': {
-    de: 'Audio ist auf diesem Gerät nicht verfügbar',
-    en: 'Audio is not available on this device',
-    ru: 'Аудио недоступно на этом устройстве',
-    uk: 'Аудіо недоступне на цьому пристрої',
-  },
   'flashcards.dirListen': {
     de: '🔊 Hören → Schreiben',
     en: '🔊 Listen → write',
     ru: '🔊 Слушать → писать',
     uk: '🔊 Слухати → писати',
   },
-  'flashcards.dirToDe': { de: '→ Deutsch', en: '→ German', ru: '→ Немецкий', uk: '→ Німецька' },
   'flashcards.dirFormen': { de: 'Formen', en: 'Forms', ru: 'Формы', uk: 'Форми' },
   'flashcards.dirMuster': { de: 'Muster', en: 'Pattern', ru: 'Конструкция', uk: 'Конструкція' },
   'flashcards.musterGap': { de: 'Lücke', en: 'Gap', ru: 'Пропуск', uk: 'Пропуск' },
@@ -749,18 +738,33 @@ export const STRINGS = {
     ru: 'О Deutsch-Atlas',
     uk: 'Про Deutsch-Atlas',
   },
-  'ueben.tabWiederholen': { de: 'Wiederholen', en: 'Review', ru: 'Повторение', uk: 'Повторення' },
+  'ueben.tabKarten': { de: 'Karten', en: 'Cards', ru: 'Карточки', uk: 'Картки' },
   'ueben.tabTraining': { de: 'Training', en: 'Training', ru: 'Тренировка', uk: 'Тренування' },
-  'ueben.tabWortschatz': { de: 'Wortschatz', en: 'Vocabulary', ru: 'Лексика', uk: 'Лексика' },
   'ueben.tabPruefung': { de: 'Prüfung', en: 'Exam', ru: 'Экзамен', uk: 'Іспит' },
-  // The Wiederholen tab's two queues (ReviewKindNav): word cards and pattern cards (Formen, Muster).
-  'ueben.reviewWords': { de: 'Wörter', en: 'Words', ru: 'Слова', uk: 'Слова' },
-  'ueben.reviewFormen': {
+  // The Karten page's two runs, one card family each (ADR 0029): word cards and pattern cards.
+  'karten.words': { de: 'Wörter', en: 'Words', ru: 'Слова', uk: 'Слова' },
+  'karten.patterns': {
     de: 'Formen & Muster',
     en: 'Forms & patterns',
     ru: 'Формы и конструкции',
     uk: 'Форми й конструкції',
   },
+  'karten.nothingDue': {
+    de: 'Heute nichts fällig',
+    en: 'Nothing due today',
+    ru: 'Сегодня повторять нечего',
+    uk: 'Сьогодні повторювати нічого',
+  },
+  // Heute's word-card tile: the link that starts the run.
+  'karten.reviewWords': {
+    de: 'Wörter wiederholen',
+    en: 'Review words',
+    ru: 'Повторить слова',
+    uk: 'Повторити слова',
+  },
+  'karten.decks': { de: 'Alle Decks', en: 'All decks', ru: 'Все колоды', uk: 'Усі колоди' },
+  // Colon style in ru/uk: it sidesteps numeral agreement ("5 колод", "2 колоды").
+  'karten.deckCount': { de: '{n} Decks', en: '{n} decks', ru: 'колод: {n}', uk: 'колод: {n}' },
   // A sub-tab, not a top-level one: the owner ruled that eight tabs is too many and that exam
   // training is training. Abbreviated so the sub-nav still fits at 375 px.
   'ueben.tabLeben': { de: 'Leben in D.', en: 'Life in G.', ru: 'Жизнь в Г.', uk: 'Життя в Н.' },

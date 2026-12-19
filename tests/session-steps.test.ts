@@ -1,5 +1,5 @@
 /**
- * The daily session's Formen step (src/lib/session-steps.ts).
+ * The daily session's pattern step (src/lib/session-steps.ts).
  *
  * The step's queue is the pattern family through the one queue rule — due cards first, fresh
  * ones under the pattern ration, capped — and the step exists only when that queue holds a card,
@@ -16,9 +16,9 @@ import { PATTERN_DAILY_NEW_CARDS, type ReviewContext, type ReviewGate } from '..
 import type { TopicNode } from '../src/lib/mastery';
 import type { StoredCard } from '../src/lib/store';
 import {
-  FORMEN_STEP_CARDS,
+  PATTERN_STEP_CARDS,
   nextStep,
-  planFormenStep,
+  planPatternStep,
   sessionSteps,
   stepBefore,
 } from '../src/lib/session-steps';
@@ -76,16 +76,16 @@ const notDue = (): StoredCard => ({
   due: new Date(now.getTime() + 30 * 86_400_000).toISOString(),
 });
 
-describe('planFormenStep', () => {
-  test('a profile with no production card graded has no Formen step', () => {
+describe('planPatternStep', () => {
+  test('a profile with no production card graded has no pattern step', () => {
     const cards = nouns(5);
     // Recognition cards started, production cards not: no Formen card is eligible.
     const states = Object.fromEntries(
       cards.filter((c) => c.dir === 'de-x').map((c) => [c.id, notDue()]),
     );
-    const plan = planFormenStep(cards, gate, ctx(states), now);
+    const plan = planPatternStep(cards, gate, ctx(states), now);
     expect(plan.total).toBe(0);
-    expect(sessionSteps({ probes: false, formenCards: plan.total })).toEqual([1, 2, 3]);
+    expect(sessionSteps({ probes: false, patternCards: plan.total })).toEqual([1, 2, 3]);
   });
 
   test('deals Formen cards only: due first, then fresh under the pattern ration', () => {
@@ -96,7 +96,7 @@ describe('planFormenStep', () => {
     // … and two Formen cards are due.
     states['deck::Wort0::formen'] = dueOld();
     states['deck::Wort1::formen'] = dueOld();
-    const plan = planFormenStep(cards, gate, ctx(states), now);
+    const plan = planPatternStep(cards, gate, ctx(states), now);
     expect(plan.queue.every((c) => c.dir === 'formen')).toBe(true);
     expect(plan.dueCount).toBe(2);
     expect(plan.freshCount).toBe(PATTERN_DAILY_NEW_CARDS);
@@ -106,32 +106,32 @@ describe('planFormenStep', () => {
         .map((c) => c.id)
         .sort(),
     ).toEqual(['deck::Wort0::formen', 'deck::Wort1::formen']);
-    expect(sessionSteps({ probes: false, formenCards: plan.total })).toEqual([1, 4, 2, 3]);
+    expect(sessionSteps({ probes: false, patternCards: plan.total })).toEqual([1, 4, 2, 3]);
   });
 
-  test('caps the step at FORMEN_STEP_CARDS and offers the rest as remaining', () => {
-    const n = FORMEN_STEP_CARDS + 4;
+  test('caps the step at PATTERN_STEP_CARDS and offers the rest as remaining', () => {
+    const n = PATTERN_STEP_CARDS + 4;
     const cards = nouns(n);
     const states: Record<string, StoredCard> = {};
     for (let i = 0; i < n; i++) {
       states[`deck::Wort${i}::x-de`] = notDue();
       states[`deck::Wort${i}::formen`] = dueOld();
     }
-    const plan = planFormenStep(cards, gate, ctx(states), now);
-    expect(plan.total).toBe(FORMEN_STEP_CARDS);
+    const plan = planPatternStep(cards, gate, ctx(states), now);
+    expect(plan.total).toBe(PATTERN_STEP_CARDS);
     expect(plan.freshCount).toBe(0);
     expect(plan.dueRemaining).toBe(4);
   });
 });
 
 describe('session step order', () => {
-  test('probes → cards → Formen → training → next topic, each optional step only when present', () => {
-    expect(sessionSteps({ probes: true, formenCards: 3 })).toEqual([0, 1, 4, 2, 3]);
-    expect(sessionSteps({ probes: true, formenCards: 0 })).toEqual([0, 1, 2, 3]);
-    expect(sessionSteps({ probes: false, formenCards: 0 })).toEqual([1, 2, 3]);
+  test('probes → cards → pattern cards → training → next topic, each optional step only when present', () => {
+    expect(sessionSteps({ probes: true, patternCards: 3 })).toEqual([0, 1, 4, 2, 3]);
+    expect(sessionSteps({ probes: true, patternCards: 0 })).toEqual([0, 1, 2, 3]);
+    expect(sessionSteps({ probes: false, patternCards: 0 })).toEqual([1, 2, 3]);
   });
 
-  test('the step after the cards is Formen when it exists, else training', () => {
+  test('the step after the cards is the pattern step when it exists, else training', () => {
     expect(nextStep([1, 4, 2, 3], 1)).toBe(4);
     expect(nextStep([1, 2, 3], 1)).toBe(2);
     expect(nextStep([1, 4, 2, 3], 4)).toBe(2);
@@ -140,7 +140,7 @@ describe('session step order', () => {
     expect(nextStep([1, 2, 3], 3)).toBe(3);
   });
 
-  test('order is by position, not by id: Formen (4) comes before training (2)', () => {
+  test('order is by position, not by id: the pattern step (4) comes before training (2)', () => {
     expect(stepBefore(4, 2)).toBe(true);
     expect(stepBefore(1, 4)).toBe(true);
     expect(stepBefore(2, 4)).toBe(false);

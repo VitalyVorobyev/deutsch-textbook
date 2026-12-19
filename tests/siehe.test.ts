@@ -98,7 +98,7 @@ describe('initSiehe — the way back', () => {
     expect(pill?.getAttribute('href')).toBe('/topics/b1/leben-veraendern#siehe-1');
 
     document.body.innerHTML = '';
-    go('/ueben/wiederholen');
+    go('/ueben/karten');
     initSiehe(document, sessionStorage);
     expect(document.querySelector('a.siehe-return')).toBeNull();
     expect(sessionStorage.getItem(SIEHE_KEY)).toBeNull();

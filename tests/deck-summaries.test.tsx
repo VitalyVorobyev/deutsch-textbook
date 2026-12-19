@@ -1,5 +1,5 @@
 /**
- * /ueben/wortschatz draws every deck's mastery bar from ONE island (`DeckMasterySummaries`),
+ * The Karten page's deck list draws every deck's mastery bar from ONE island (`DeckMasterySummaries`),
  * portalled into each static deck card's `[data-deck-summary]` slot. It replaced one island per
  * deck, each handed its deck's full built cards — 11.1 MB of HTML for the page.
  * Three things here are silent when broken:
@@ -38,7 +38,7 @@ const DECKS: DeckWords[] = [
   { id: 'reste', words: ['Zuschlag'], recognitionOnly: ['Zuschlag'] },
 ];
 
-/** The static deck cards as wortschatz.astro renders them, before the island mounts. */
+/** The static deck cards as the Karten page (src/pages/ueben/karten/index.astro) renders them, before the island mounts. */
 function staticSlots() {
   document.body.innerHTML = DECKS.map(
     (d) => `<a><p>${d.id}</p><div data-deck-summary="${d.id}"></div></a>`,

@@ -8,6 +8,7 @@ authoring rules.
 | Content shapes | `packages/schema/src/index.ts`, `src/content.config.ts` | validator and schema tests |
 | Curriculum order and graph | `content/atlas.yaml`, `packages/content/src/curriculum.ts` | contracts/deepens tests |
 | Review queue and daily new-card budget | `src/lib/decks.ts` | review-plan tests |
+| Karten counts and vocabulary card presentation | `src/lib/karten.ts` (`planKarten`: each start button plans as the run it starts), `src/lib/card-presentation.ts` (`cardPresentation`) | karten, card-presentation and flashcard-grade-optimistic tests |
 | In-session retry after "Again" or a missed LiD question | `src/lib/requeue.ts` | requeue tests, `tests/lid-question.test.tsx` |
 | Training eligibility and interleaving | `src/lib/training.ts` (`isServed`: a retired set is never served, while `revisionLookup` still resolves it; `allocatePrioritySlots`: band 1 at most half the priority slots, bands 2 and 3 one each when non-empty; band 3 deals `unarmedArmingKeys` first, then never-attempted sets) | eligibility/broad-retrieval, session-serving and task-set tests |
 | In-run retry of a failed `translate` | `src/lib/training.ts` (`withRetry`), `src/components/training/MixedTraining.tsx` | session-serving and mixed-training-retry tests |
@@ -74,9 +75,11 @@ authoring rules.
   family alone (`directionFamily`, `cardIdFamily`), and Muster cards are never in `getAllCards`,
   which those surfaces read; only the session corpus file joins the two. A pattern card writes
   no attempt. The daily session deals pattern cards in their own step ("Formen & Muster") between
-  the word cards and training (`planFormenStep`, `src/lib/session-steps.ts`: due first, then
-  fresh, at most `FORMEN_STEP_CARDS`), which exists only when that queue holds a card;
-  `/ueben/formen` plans the same family uncapped. Due badges count the vocabulary family alone,
+  the word cards and training (`planPatternStep`, `src/lib/session-steps.ts`: due first, then
+  fresh, at most `PATTERN_STEP_CARDS`), which exists only when that queue holds a card;
+  the Karten page's Formen & Muster run (`/ueben/karten/formen`) plans the same family uncapped,
+  and its button counts that plan (`planKarten`, `src/lib/karten.ts`). Heute's due tile counts
+  the vocabulary family alone,
   and `progress:audit` reports Formen cards and Muster cards (per kind) apart from the vocabulary
   card totals.
 - Nothing above the learner's reached level is dealt fresh (`src/lib/level-gate.ts`): no new
@@ -86,6 +89,14 @@ authoring rules.
   when the goal route's next topic is there. A topic page sets `readAt` on mount and a
   session-dealt attempt counts as practice, so neither may open a level; nor does the next
   lesson's level, since finishing the B1 path is not starting B2. Graded cards stay due.
+- A vocabulary card's presentation is derived, never stored or chosen: production (`x-de`)
+  typed; recognition (`de-x`) read and self-graded, or heard and typed as dictation for the
+  share `LISTEN_SHARE` picked by a stable hash of card id and local day (`cardPresentation`,
+  `src/lib/card-presentation.ts`), read wherever `ttsAvailable()` is false. Either form grades
+  the same card id through the same `grade()` — one FSRS state per direction, no attempt, no
+  record of the form — so presentation never changes which cards are due. The former input-mode
+  key `da:cardinput` is removed on mount (`retireCardInputMode`) and never read; it was never
+  part of the snapshot.
 - A page load's cloud pull is announced and waited for (`src/lib/sync-status.ts`). The header
   shows it while it runs; a merge that brought another device's work fires
   `da:progress-synced`, and the Heute islands re-read on it (`useProgressSyncRound`). The queue

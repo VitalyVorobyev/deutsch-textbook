@@ -17,19 +17,17 @@ export function isExplainLang(v: unknown): v is ExplainLang {
   return (EXPLAIN_LANGS as readonly unknown[]).includes(v);
 }
 export type Theme = 'light' | 'dark';
-/**
- * Flashcard answer mode: 'typed'/'reveal' apply to the x-de (production)
- * direction; 'listen' additionally turns de-x (recognition) cards into
- * dictation — hear the word, type it.
- */
-export type CardInputMode = 'typed' | 'reveal' | 'listen';
-
 /** Legacy device-level explanation-language key. Reads and writes are
     profile-scoped now (`da:lang:<profileId>`); this key survives as the
     device default a new profile inherits on its first read. */
 export const LANG_KEY = 'da:lang';
 export const THEME_KEY = 'da:theme';
-export const CARD_INPUT_KEY = 'da:cardinput';
+/**
+ * localStorage key that once held the flashcard input mode (typed, reveal or listen). Cards have no
+ * mode now — `cardPresentation` (src/lib/card-presentation.ts) decides each card's form — so a
+ * stored value means nothing: it is removed when a card session mounts, never read.
+ */
+export const RETIRED_CARD_INPUT_KEY = 'da:cardinput';
 export const ASSIST_KEY = 'da:assist';
 export const ASSIST_MODEL_KEY = 'da:assist:model';
 
@@ -120,14 +118,12 @@ export function setTheme(theme: Theme): void {
   localStorage.setItem(THEME_KEY, theme);
 }
 
-export function getCardInputMode(): CardInputMode {
-  if (typeof localStorage === 'undefined') return 'typed';
-  const v = localStorage.getItem(CARD_INPUT_KEY);
-  return v === 'reveal' || v === 'listen' ? v : 'typed';
-}
-
-export function setCardInputMode(mode: CardInputMode): void {
-  localStorage.setItem(CARD_INPUT_KEY, mode);
+export function retireCardInputMode(storage: Pick<Storage, 'removeItem'>): void {
+  try {
+    storage.removeItem(RETIRED_CARD_INPUT_KEY);
+  } catch {
+    /* storage refused — a stale key is harmless, nothing reads it */
+  }
 }
 
 /**

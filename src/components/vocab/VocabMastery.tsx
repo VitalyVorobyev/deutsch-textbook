@@ -194,7 +194,7 @@ function DeckSummary({ words }: { words: WordRollup[] }) {
 }
 
 /**
- * Every deck's mastery line on /ueben/wortschatz, from one island and one store read. The deck
+ * Every deck's mastery line in the Karten page's deck list, from one island and one store read. The deck
  * cards stay static HTML; each line renders into its card's `[data-deck-summary]` slot through a
  * portal. It was one island per deck, 133 of them, each handed its deck's full built cards, and
  * the page weighed 11.1 MB. A failed read shows one error above the list, not
