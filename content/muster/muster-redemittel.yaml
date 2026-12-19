@@ -546,6 +546,48 @@ entries:
         ru: "Вы не против, если я сегодня уйду на час раньше? У меня сын заболел."
         uk: "Ви не проти, якщо я сьогодні піду на годину раніше? У мене син захворів."
 
+  - id: ich-haette-gern
+    de: "Ich hätte gern …"
+    level: A2
+    en: "I'd like …"
+    ru: "Мне, пожалуйста, …"
+    uk: "Мені, будь ласка, …"
+    handlung: bestellen
+    frames:
+      - de: "Guten Tag, ___ einen Kaffee und ein Stück Kuchen."
+        answer: "ich hätte gern"
+        accept: ["ich hätte gerne", "ich möchte", "ich möchte gern", "ich möchte gerne", "ich nehme"]
+        en: "Hello, I'd like a coffee and a piece of cake, please."
+        ru: "Здравствуйте, мне, пожалуйста, кофе и кусок торта."
+        uk: "Добрий день, мені, будь ласка, каву й шматок торта."
+      - de: "Wir ___ zwei Wasser und einmal den Salat, bitte."
+        answer: "hätten gern"
+        accept: ["hätten gerne", "möchten", "möchten gern", "möchten gerne", "nehmen"]
+        en: "We'd like two waters and one salad, please."
+        ru: "Нам, пожалуйста, две воды и один салат."
+        uk: "Нам, будь ласка, дві води й один салат."
+
+  - id: darf-es-noch-etwas-sein
+    de: "Darf es noch etwas sein?"
+    level: A2
+    en: "Anything else?"
+    ru: "Что-нибудь ещё?"
+    uk: "Щось іще?"
+    handlung: bestellen
+    frames:
+      - de: "— Ein Kilo Tomaten, bitte. — Gern. ___ noch etwas sein?"
+        answer: "Darf es"
+        accept: ["Soll es"]
+        en: "'A kilo of tomatoes, please.' 'Certainly. Anything else?'"
+        ru: "— Килограмм помидоров, пожалуйста. — Конечно. Что-нибудь ещё?"
+        uk: "— Кілограм помідорів, будь ласка. — Залюбки. Щось іще?"
+      - de: "— So, das sind Ihre Brötchen. ___ sonst noch etwas sein? — Nein, danke, das ist alles."
+        answer: "Darf es"
+        accept: ["Soll es"]
+        en: "'Here are your rolls. Will there be anything else?' 'No, thanks, that's everything.'"
+        ru: "— Вот ваши булочки. Ещё что-нибудь? — Нет, спасибо, это всё."
+        uk: "— Ось ваші булочки. Ще щось? — Ні, дякую, це все."
+
   # --- Wissen, Nichtwissen, Ausweichen ----------------------------------------------
   - id: da-bin-ich-mir-nicht-sicher
     de: "Da bin ich mir nicht sicher."
@@ -735,6 +777,27 @@ entries:
         ru: "Спасибо за информацию. А теперь я хотел бы перейти к другому вопросу — к празднику в июле."
         uk: "Дякую за інформацію. А тепер я хотів би перейти до іншого питання — до свята в липні."
 
+  - id: ach-so
+    de: "Ach so."
+    level: A2
+    en: "Oh, I see."
+    ru: "А, понятно."
+    uk: "А, зрозуміло."
+    handlung: zuhoeren-signalisieren
+    frames:
+      - de: "— Frau Schulz ist heute nicht da, sie ist krank. — ___. Dann rufe ich morgen noch einmal an."
+        answer: "Ach so"
+        accept: ["Aha"]
+        en: "'Ms Schulz isn't in today, she's ill.' 'Oh, I see. Then I'll call again tomorrow.'"
+        ru: "— Фрау Шульц сегодня нет, она болеет. — А, понятно. Тогда я перезвоню завтра."
+        uk: "— Пані Шульц сьогодні немає, вона хворіє. — А, зрозуміло. Тоді я передзвоню завтра."
+      - de: "— Der Kurs ist heute in Raum 12, nicht in Raum 3. — ___! Gut, dass du es mir sagst."
+        answer: "Ach so"
+        accept: ["Aha"]
+        en: "'The class is in room 12 today, not room 3.' 'Oh, I see! Good thing you told me.'"
+        ru: "— Сегодня занятие в двенадцатой аудитории, а не в третьей. — А, понятно! Хорошо, что ты мне сказал."
+        uk: "— Сьогодні заняття в дванадцятій аудиторії, а не в третій. — А, зрозуміло! Добре, що ти мені сказав."
+
   # --- Gefühle und Beziehungen ---------------------------------------------------------
   - id: es-freut-mich
     de: "Es freut mich, dass …"
@@ -904,6 +967,51 @@ entries:
         ru: "Летом я собираюсь навестить родных в Польше."
         uk: "Улітку я збираюся відвідати рідних у Польщі."
 
+  - id: wie-sieht-aus
+    de: "Wie sieht … aus?"
+    level: A2
+    en: "What does … look like?"
+    ru: "Как выглядит …?"
+    uk: "Який вигляд має …?"
+    handlung: beschreiben
+    frames:
+      - de: "— Ich habe meine Tasche im Zug vergessen. — ___ sie denn aus?"
+        answer: "Wie sieht"
+        en: "'I left my bag on the train.' 'What does it look like?'"
+        ru: "— Я забыла сумку в поезде. — А как она выглядит?"
+        uk: "— Я забула сумку в потязі. — А яка вона на вигляд?"
+      - de: "Du hast eine neue Wohnung? ___ sie aus? Erzähl mal!"
+        answer: "Wie sieht"
+        en: "You've got a new flat? What's it like? Tell me!"
+        ru: "У тебя новая квартира? Какая она? Рассказывай!"
+        uk: "У тебе нова квартира? Яка вона? Розповідай!"
+      - de: "— ___ der Mann aus? — Er war groß und trug eine schwarze Jacke."
+        answer: "Wie sah"
+        en: "'What did the man look like?' 'He was tall and wearing a black jacket.'"
+        ru: "— Как выглядел этот мужчина? — Высокий, в чёрной куртке."
+        uk: "— Який на вигляд був той чоловік? — Високий, у чорній куртці."
+
+  - id: wofuer-brauchst-du
+    de: "Wofür brauchst du …?"
+    level: A2
+    en: "What do you need … for?"
+    ru: "Зачем тебе …?"
+    uk: "Навіщо тобі …?"
+    handlung: zweck-angeben
+    frames:
+      - de: "— ___ so viele Kisten? — Wir ziehen am Samstag um."
+        answer: "Wofür brauchst du"
+        accept: ["Wozu brauchst du"]
+        en: "'What do you need so many boxes for?' 'We're moving on Saturday.'"
+        ru: "— Зачем тебе столько коробок? — Мы в субботу переезжаем."
+        uk: "— Навіщо тобі стільки коробок? — Ми в суботу переїжджаємо."
+      - de: "— Ich brauche noch eine Kopie von Ihrem Pass. — ___ die Kopie denn?"
+        answer: "Wofür brauchen Sie"
+        accept: ["Wozu brauchen Sie"]
+        en: "'I still need a copy of your passport.' 'What do you need the copy for?'"
+        ru: "— Мне нужна ещё копия вашего паспорта. — А для чего вам копия?"
+        uk: "— Мені потрібна ще копія вашого паспорта. — А для чого вам копія?"
+
   # --- Verstehen sichern -------------------------------------------------------------------
   - id: richtig-verstanden
     de: "Habe ich das richtig verstanden, dass …?"
@@ -1005,3 +1113,64 @@ entries:
         en: "Sorry, how do you say that in German? I only know the English word."
         ru: "Простите, а как это сказать по-немецки? Я знаю только английское слово."
         uk: "Перепрошую, а як це сказати німецькою? Я знаю тільки англійське слово."
+
+  - id: davon-verstehe-ich-nichts
+    de: "Davon verstehe ich nichts."
+    level: A2
+    en: "I don't know anything about that."
+    ru: "Я в этом ничего не понимаю."
+    uk: "Я на цьому не знаюся."
+    handlung: wissensdivergenz
+    frames:
+      - de: "— Ist das ein guter Preis für das Auto? — Keine Ahnung, von Autos ___ leider nichts."
+        answer: "verstehe ich"
+        accept: ["weiß ich"]
+        en: "'Is that a good price for the car?' 'No idea, I'm afraid I don't know anything about cars.'"
+        ru: "— Это хорошая цена за машину? — Понятия не имею, я, к сожалению, ничего не понимаю в машинах."
+        uk: "— Це добра ціна за машину? — Гадки не маю, я, на жаль, зовсім не знаюся на машинах."
+      - de: "Frag lieber meine Schwester, sie arbeitet mit Computern. Ich ___ davon."
+        answer: "verstehe nichts"
+        accept: ["verstehe leider nichts", "weiß nichts"]
+        en: "Better ask my sister, she works with computers. I don't know the first thing about them."
+        ru: "Спроси лучше мою сестру, она работает с компьютерами. Я в этом ничего не смыслю."
+        uk: "Краще запитай мою сестру, вона працює з комп'ютерами. Я на цьому зовсім не знаюся."
+
+  - id: meine-muttersprache
+    de: "Meine Muttersprache ist …"
+    level: A2
+    en: "My first language is …"
+    ru: "Мой родной язык — …"
+    uk: "Моя рідна мова — …"
+    handlung: individuelle-sprachigkeit
+    frames:
+      - de: "___ ist Französisch, aber in der Schule habe ich auch Englisch gelernt."
+        answer: "Meine Muttersprache"
+        en: "My first language is French, but I learned English at school as well."
+        ru: "Мой родной язык — французский, но в школе я учил ещё и английский."
+        uk: "Моя рідна мова — французька, але в школі я вчив ще й англійську."
+      - de: "Mein Mann kommt aus Kanada. ___ ist Englisch, aber er spricht auch Französisch."
+        answer: "Seine Muttersprache"
+        en: "My husband is from Canada. His first language is English, but he speaks French too."
+        ru: "Мой муж из Канады. Его родной язык — английский, но он говорит и по-французски."
+        uk: "Мій чоловік із Канади. Його рідна мова — англійська, але він розмовляє й французькою."
+
+  - id: noch-nicht-so-gut
+    de: "Ich spreche noch nicht so gut Deutsch."
+    level: A2
+    en: "My German isn't very good yet."
+    ru: "Я пока не очень хорошо говорю по-немецки."
+    uk: "Я ще не дуже добре розмовляю німецькою."
+    handlung: individuelle-sprachigkeit
+    frames:
+      - de: "Entschuldigung, ich spreche ___ Deutsch. Können Sie bitte langsamer sprechen?"
+        answer: "noch nicht so gut"
+        accept: ["noch nicht sehr gut", "noch nicht gut", "nicht so gut", "leider nicht so gut", "leider noch nicht so gut"]
+        en: "Sorry, my German isn't very good yet. Could you speak more slowly, please?"
+        ru: "Извините, я пока не очень хорошо говорю по-немецки. Не могли бы вы говорить помедленнее?"
+        uk: "Перепрошую, я ще не дуже добре розмовляю німецькою. Чи не могли б ви говорити повільніше?"
+      - de: "Meine Mutter spricht ___ Deutsch, deshalb gehe ich mit ihr zum Arzt."
+        answer: "noch nicht so gut"
+        accept: ["noch nicht sehr gut", "noch nicht gut", "nicht so gut", "leider nicht so gut", "leider noch nicht so gut"]
+        en: "My mother's German isn't very good yet, so I'm going to the doctor's with her."
+        ru: "Мама пока плохо говорит по-немецки, поэтому я хожу с ней к врачу."
+        uk: "Мама ще погано розмовляє німецькою, тому я ходжу з нею до лікаря."
