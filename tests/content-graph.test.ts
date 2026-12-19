@@ -32,7 +32,7 @@ describe('content graph', () => {
     expect(graph.vocab.size).toBe(136);
     expect(graph.listening.size).toBe(176);
     expect(graph.documents.size).toBe(17);
-    expect(graph.discovery.size).toBe(14);
+    expect(graph.discovery.size).toBe(16);
     expect(graph.wortfelder.size).toBe(2);
     expect(graph.wortnetze.size).toBe(10);
     expect(graph.muster.size).toBe(3);
@@ -94,16 +94,17 @@ describe('content graph', () => {
     ).toEqual([]);
 
     // Entdecken may sit ABOVE: it is outside the spine, carries no mastery and obligates the
-    // learner to nothing, so a B1 piece is allowed to enrich an A2 topic. Six do today — and one
-    // more (`klassiker-lesen`, an A2 piece on the B1 narrative topic) sits below, which is the
-    // ordinary direction and needs no exemption.
+    // learner to nothing, so a piece is allowed to enrich a topic a level below it. Seven do
+    // today — six B1 pieces on A2 topics and the B2 `freiwillige-feuerwehr` on the B1 emergency
+    // call — and one more (`klassiker-lesen`, an A2 piece on the B1 narrative topic) sits below,
+    // which is the ordinary direction and needs no exemption.
     const off = owned.filter(
       (e) => e.kind === 'entdecken' && e.level !== graph.topics.get(e.topic)!.data.level,
     );
     expect(
       off.filter((e) => rank(e.level) > rank(graph.topics.get(e.topic)!.data.level)).length,
-    ).toBe(6);
-    expect(off.length).toBe(7);
+    ).toBe(7);
+    expect(off.length).toBe(8);
   });
 
   test('element ids are unique and every element kind is a declared one', () => {
@@ -119,7 +120,7 @@ describe('content graph', () => {
       dokument: 17,
       drill: 31,
       einstufung: 3,
-      entdecken: 23,
+      entdecken: 26,
       hoertext: 176,
       'lesetext-extensiv': 23,
       'lesetext-intensiv': 75,
@@ -134,7 +135,7 @@ describe('content graph', () => {
       wortnetz: 10,
       wortschatz: 136,
     });
-    expect(graph.elements.length).toBe(1205);
+    expect(graph.elements.length).toBe(1208);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
