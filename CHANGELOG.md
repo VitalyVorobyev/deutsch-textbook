@@ -65,6 +65,13 @@ GitHub Release notes.
 
 ### Changed
 
+- **Five of your reports are answered, and seven correct answers are now accepted.** The card
+  for *Entschuldigung* no longer shows *die Entschuldigung* against «извините»; a prompt that asked
+  for «одинаковые, но разные столы» now says what it means; a name in a Russian prompt comes with
+  its German spelling; and an explanation no longer claims *Können Sie …?* only asks about ability.
+  Newly accepted: *Diese Fahrkarte ist gültig*, *Ich kann leider nicht*, *auf die Post* beside
+  *zur Post*, *gerade* beside *jetzt*, *geöffnet* beside *offen*, *mit uns* in *Kommst du mit uns
+  mit?*, and spoken *die* in *aber die gefällt meinem Mann nicht*.
 - **In twelve B1 topics, Anwenden is now written work only.** Dictations and speaking prompts
   moved out of it into their own Hören and Sprechen sets under Aufgaben, so each step of a topic's
   Übungen does one job; ten Anwenden sets got a title that names what is left in them. Your earlier
