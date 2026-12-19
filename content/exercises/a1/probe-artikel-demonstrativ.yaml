@@ -49,5 +49,10 @@ items:
     prompt_ru: "Этот билет действителен."
     prompt_uk: "Цей квиток дійсний."
     answer: "Dieses Ticket ist gültig."
-    key_tokens: ["Dieses", "Ticket"]
+    # «билет» / «квиток» is a Fahrkarte as much as a Ticket; the demonstrative then agrees
+    # with a feminine noun, the same decision the tag grades.
+    accept:
+      - "Diese Fahrkarte ist gültig."
+    key_tokens: ["Dieses", "Ticket", "Diese", "Fahrkarte"]
+    revision: 2
     explain: {en: "das Ticket → dieses Ticket. Neuter nominative carries -es.", ru: "das Ticket → dieses Ticket. Средний род в именительном падеже получает -es.", uk: "das Ticket → dieses Ticket. Середній рід у називному відмінку отримує -es."}

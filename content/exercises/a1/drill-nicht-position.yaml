@@ -177,10 +177,15 @@ items:
     prompt_uk: "Сьогодні я не віднесу лист на пошту."
     answer: "Ich bringe den Brief heute nicht zur Post."
     # The object and heute may swap in the middle; nicht stays in front of zur Post in each.
+    # auf die Post, usual in the south, is the same direction and takes nicht the same way.
     accept:
       - "Ich bringe heute den Brief nicht zur Post."
       - "Heute bringe ich den Brief nicht zur Post."
+      - "Ich bringe den Brief heute nicht auf die Post."
+      - "Ich bringe heute den Brief nicht auf die Post."
+      - "Heute bringe ich den Brief nicht auf die Post."
     key_tokens: ["nicht"]
+    revision: 2
     explain:
       en: "nicht comes after the object den Brief, but still in front of the direction: den Brief nicht zur Post. The direction always closes the sentence."
       ru: "nicht стоит после дополнения den Brief, но всё равно перед направлением: den Brief nicht zur Post. Направление всегда закрывает предложение."

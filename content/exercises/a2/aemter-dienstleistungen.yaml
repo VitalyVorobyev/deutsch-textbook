@@ -177,13 +177,17 @@ items:
     prompt_ru: "Не могли бы Вы дать мне бланк?"
     prompt_uk: "Чи не могли б Ви дати мені бланк?"
     answer: "Könnten Sie mir bitte das Formular geben?"
-    # revision 2: RU/UK carry no «пожалуйста» / «будь ласка», so dropping bitte is
-    # faithful, as ruled on the -produktion sibling. The graded Könnten is identical.
+    # RU/UK carry no «пожалуйста» / «будь ласка», so dropping bitte is faithful, as ruled
+    # on the -produktion sibling. A bare «бланк» leaves the article free, so
+    # ein Formular joins das Formular. The graded Könnten is identical in each.
     accept:
       - "Könnten Sie mir das Formular bitte geben?"
       - "Könnten Sie mir das Formular geben?"
+      - "Könnten Sie mir bitte ein Formular geben?"
+      - "Könnten Sie mir ein Formular bitte geben?"
+      - "Könnten Sie mir ein Formular geben?"
     key_tokens: ["Könnten"]
-    revision: 2
+    revision: 3
     explain:
       en: "Könnten Sie … is the conventional softer request chunk targeted here. Können Sie … is also grammatical and can be polite with bitte and appropriate intonation, but it more directly asks about ability. The word-order frame is unchanged: conjugated verb first in the question, Sie behind it, and geben at the end."
       ru: "Könnten Sie … — целевой здесь готовый блок более мягкой просьбы. Können Sie … тоже грамматично и с bitte и подходящей интонацией может быть вежливым, но прямее спрашивает о возможности. Порядок слов тот же: спрягаемый глагол открывает вопрос, за ним Sie, а geben стоит в конце."
