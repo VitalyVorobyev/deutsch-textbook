@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **Muster: 39 more verbs with their preposition, and eight new set phrases.** Every B1 verb the
+  course teaches with a fixed preposition now has a pattern card (*sich wenden an*, *überreden
+  zu*, *sich einigen auf*, *erhöhen um* …), and every speech act of the DTZ list has at least one
+  Redemittel card — ordering, signalling that you follow, saying what something is for.
 - **Three new Referenz pages, built from the same patterns as the cards.** *Rektion* lists every
   verb, adjective and noun with its preposition and case, grouped by preposition, with a search
   box (type *wart* or «ждать») and one full example each. *Redemittel* sorts set phrases by what
