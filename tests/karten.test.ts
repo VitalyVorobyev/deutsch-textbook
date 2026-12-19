@@ -101,6 +101,11 @@ describe('patternWordsOf / patternCardRefs', () => {
         order: built.muster!.order,
       });
     }
+    // the shapes the fresh order reads survive the round trip, Formen and Muster alike
+    for (const ref of rebuilt) {
+      const built = pattern.find((c) => c.id === ref.id)!;
+      expect(ref.shapes).toEqual(built.shapes);
+    }
   });
 });
 
@@ -134,6 +139,10 @@ describe('planKarten', () => {
     expect(plans.patterns.dueCount).toBe(3);
     expect(plans.patterns.dueCount).toBe(patternRun.dueCount);
     expect(plans.patterns.freshCount).toBe(patternRun.freshCount);
+    // and the same cards in the same order: the fresh order reads nothing the compact list drops
+    const freshIds = (plan: { queue: readonly { id: string }[] }) =>
+      plan.queue.filter((c) => !states[c.id]).map((c) => c.id);
+    expect(freshIds(plans.patterns)).toEqual(freshIds(patternRun));
     expect(plans.patterns.queue.every((c) => c.dir === 'formen' || c.dir === 'muster')).toBe(true);
   });
 

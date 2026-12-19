@@ -178,9 +178,11 @@ Findings on single files, below the material bar, live in the shared queue (`bun
      preposition in `valence`, the Handlungen of `data/handlungslisten/goethe-dtz.yaml`, strong and
      mixed verbs, the meaning-contrast nets in `content/wortnetze/`), and `content/muster/` loaded
      into the content graph.
-  2. *Pacing* — new pattern cards ordered by the learner's weak focuses, then level; the daily
-     ration (`PATTERN_DAILY_NEW_CARDS`, `src/lib/daily-new-cards.ts`) becomes a setting. More
-     cards without this only lengthen the queue.
+  2. *Ration* — the daily ration (`PATTERN_DAILY_NEW_CARDS`, `src/lib/daily-new-cards.ts`) becomes
+     a setting, or is raised, once a few weeks of pattern reviews show what a card costs. On the
+     owner's snapshot of 2026-12-19 about six Formen cards unlock a day (about 12 production cards
+     graded a day in December × 0.49 Formen cards per production card, counted from the cards'
+     `introducedAt` and the built decks), so at 5 a day the 489 eligible Formen cards never shrink.
   3. *Grow the three decks* — Rektion to every vocab entry whose `valence` names a preposition,
      plus noun and adjective government; Redemittel to every DTZ Handlung; A1 entries; B2 allowed
      in `MUSTER_LEVELS` and authored.

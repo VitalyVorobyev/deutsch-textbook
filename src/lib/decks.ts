@@ -1,5 +1,5 @@
 /** Which decks may feed never-graded flashcards into review (client-side — "opened" lives in IndexedDB). */
-import { LEVELS, MUSTER_KINDS, type Level } from '@da/schema';
+import { LEVELS, type Level } from '@da/schema';
 import type { TopicContext, TopicNode } from './mastery';
 import {
   cardId,
@@ -16,6 +16,8 @@ import { goalRoute, nextTopicFor, pathDone } from './mastery';
 import { aboveReachedLevel, reachedLevel, type LevelDoor } from './level-gate';
 import { DAILY_NEW_CARDS, PATTERN_DAILY_NEW_CARDS } from './daily-new-cards';
 import { shuffle } from './shuffle';
+import { orderPatternFresh } from './pattern-pacing';
+import { weakFocuses } from './weakness';
 import type { LearningGoal } from './store';
 
 /**
@@ -139,86 +141,6 @@ export function prioritizeFreshCards<C extends CardRef>(
 }
 
 // ---------------------------------------------------------------------------
-// Pattern cards: fresh Formen and Muster cards share one ration
-// ---------------------------------------------------------------------------
-
-/** How many stored states end in each pattern direction or belong to each Muster kind. */
-function startedPatternCards<C extends CardRef>(
-  cards: readonly C[],
-  states: ReviewContext['cards'],
-): Map<string, number> {
-  const kindOf = new Map<string, string>();
-  for (const card of cards) if (card.muster) kindOf.set(card.id, card.muster.kind);
-  const started = new Map<string, number>();
-  const bump = (key: string) => started.set(key, (started.get(key) ?? 0) + 1);
-  for (const id of Object.keys(states)) {
-    if (id.endsWith('::formen')) bump('formen');
-    else if (id.endsWith('::muster')) {
-      bump('muster');
-      const kind = kindOf.get(id);
-      if (kind) bump(kind);
-    }
-  }
-  return started;
-}
-
-/**
- * Take one card from each queue in turn, the given queue order first; a queue that runs dry
- * leaves the rest to the others, so no card is dropped and none waits behind an empty turn.
- */
-function roundRobin<C>(queues: readonly (readonly C[])[]): C[] {
-  const out: C[] = [];
-  for (let i = 0; queues.some((q) => i < q.length); i++)
-    for (const q of queues) if (i < q.length) out.push(q[i]!);
-  return out;
-}
-
-/**
- * Muster cards in fresh order: round-robin across the three kinds, within a kind lower `level`
- * first, then file order. The kind with the fewest cards ever started leads (ties in
- * `MUSTER_KINDS` order), so a share of one or two a day reaches every kind over the days instead
- * of restarting at Rektion each time. `started` is `startedPatternCards`.
- */
-export function orderMusterFresh<C extends CardRef>(
-  muster: readonly C[],
-  started: ReadonlyMap<string, number> = new Map(),
-): C[] {
-  const rank = (card: C) => LEVELS.indexOf(card.muster!.level as Level);
-  const kinds = [...MUSTER_KINDS].sort((a, b) => (started.get(a) ?? 0) - (started.get(b) ?? 0));
-  return roundRobin(
-    kinds.map((kind) =>
-      muster
-        .filter((card) => card.muster?.kind === kind)
-        .sort(
-          (a, b) =>
-            rank(a) - rank(b) ||
-            a.deckId.localeCompare(b.deckId) ||
-            a.muster!.order - b.muster!.order,
-        ),
-    ),
-  );
-}
-
-/**
- * The pattern family's fresh order: Formen and Muster cards alternate, so the hundreds of
- * eligible Formen cards cannot starve the Muster cards of the shared ration, nor the reverse.
- * The kind with fewer cards ever started leads, Formen on a tie. `formen` keeps the order the
- * curriculum gave it; `muster` is ordered by `orderMusterFresh`. `all` is every card the queue
- * was planned from, which names the Muster kind of a stored id.
- */
-export function interleavePatternFresh<C extends CardRef>(
-  formen: readonly C[],
-  muster: readonly C[],
-  all: readonly C[],
-  states: ReviewContext['cards'],
-): C[] {
-  const started = startedPatternCards(all, states);
-  const musterOrdered = orderMusterFresh(muster, started);
-  const musterLeads = (started.get('muster') ?? 0) < (started.get('formen') ?? 0);
-  return roundRobin(musterLeads ? [musterOrdered, formen] : [formen, musterOrdered]);
-}
-
-// ---------------------------------------------------------------------------
 // Review planning — the ONE rule for "what does a review queue contain"
 // ---------------------------------------------------------------------------
 
@@ -244,7 +166,7 @@ export interface ReviewPlanOpts {
   /**
    * Which card family this queue deals (src/lib/srs.ts `CardFamily`). `vocab` (default): the
    * recognition and production cards, exactly as before pattern cards existed. `pattern`: the
-   * Formen cards — their own daily ration (`PATTERN_DAILY_NEW_CARDS` unless `dailyNewCap`
+   * Formen and Muster cards — their own daily ration (`PATTERN_DAILY_NEW_CARDS` unless `dailyNewCap`
    * says otherwise) counted over pattern cards alone, and a fresh one only for a word whose
    * production card has been graded. A queue never mixes the two.
    */
@@ -366,8 +288,19 @@ export function planReview<C extends CardRef>(
           )
         : undefined;
     const muster = musterFresh.filter((card) => !aboveReachedLevel(card.muster?.level, reached));
+    // Fresh pattern cards follow the learner's weak focuses, with a floor for every kind
+    // (`orderPatternFresh`, ADR 0030). Reading `weakFocuses` here only orders cards nobody has
+    // started; a pattern grade never writes an attempt, so it never feeds that list (ADR 0029).
     const merged =
-      muster.length > 0 ? interleavePatternFresh(ordered, muster, cards, ctx.cards) : ordered;
+      family === 'pattern' && ordered.length + muster.length > 0
+        ? orderPatternFresh(
+            [...ordered, ...muster],
+            cards.filter((card) => directionFamily(card.dir) === 'pattern'),
+            ctx.cards,
+            weakFocuses(ctx.attempts).map((stat) => stat.focus),
+            now,
+          )
+        : ordered;
     freshQueue = merged.slice(
       0,
       Math.max(0, Math.min(newLimit, budget, maxTotal - dueQueue.length)),

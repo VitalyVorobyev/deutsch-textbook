@@ -9,42 +9,64 @@
  * `patternWordsOf`/`patternCardRefs` below.
  */
 import { planReview, type ReviewContext, type ReviewGate, type ReviewPlanResult } from './decks';
+import { patternKind, type PatternShape } from './pattern-pacing';
 import { cardId, type CardRef, type MusterRank } from './srs';
 import { deckCardRefs, type DeckWords } from './vocab-mastery';
 
-/** A deck's pattern cards reduced to what queue planning reads. */
+/**
+ * A deck's pattern cards reduced to what queue planning reads, including the shapes the fresh
+ * order reads (`orderPatternFresh`), so the button's plan is the run's plan card for card.
+ */
 export interface PatternWords {
-  /** headwords with a Formen card, per vocabulary deck */
-  formen: Array<{ deckId: string; words: string[] }>;
-  /** every Muster card: its deck, entry id and rank (kind, level, file order) */
-  muster: Array<{ deckId: string; de: string } & MusterRank>;
+  /** headwords with a Formen card, per vocabulary deck: nouns (a plural) and verbs apart */
+  formen: Array<{ deckId: string; plurals: string[]; verbs: string[] }>;
+  /** every Muster card: its deck, entry id, rank (kind, level, file order) and shapes */
+  muster: Array<{ deckId: string; de: string; shapes: readonly PatternShape[] } & MusterRank>;
 }
 
 export function patternWordsOf(cards: readonly CardRef[]): PatternWords {
-  const formen = new Map<string, string[]>();
+  const formen = new Map<string, { plurals: string[]; verbs: string[] }>();
   const muster: PatternWords['muster'] = [];
   for (const card of cards) {
-    if (card.dir === 'formen')
-      formen.set(card.deckId, [...(formen.get(card.deckId) ?? []), card.de]);
-    else if (card.dir === 'muster' && card.muster) {
+    if (card.dir === 'formen') {
+      const deck = formen.get(card.deckId) ?? { plurals: [], verbs: [] };
+      (patternKind(card) === 'verb' ? deck.verbs : deck.plurals).push(card.de);
+      formen.set(card.deckId, deck);
+    } else if (card.dir === 'muster' && card.muster) {
       const { kind, level, order } = card.muster;
-      muster.push({ deckId: card.deckId, de: card.de, kind, level, order });
+      muster.push({
+        deckId: card.deckId,
+        de: card.de,
+        shapes: card.shapes ?? [],
+        kind,
+        level,
+        order,
+      });
     }
   }
-  return { formen: [...formen].map(([deckId, words]) => ({ deckId, words })), muster };
+  return { formen: [...formen].map(([deckId, words]) => ({ deckId, ...words })), muster };
 }
 
 /** The pattern card identities `patternWordsOf` was built from, through the same `cardId`. */
 export function patternCardRefs({ formen, muster }: PatternWords): CardRef[] {
+  const formenRef = (deckId: string, de: string, shape: PatternShape): CardRef => ({
+    id: cardId(deckId, de, 'formen'),
+    deckId,
+    de,
+    dir: 'formen',
+    shapes: [shape],
+  });
   return [
-    ...formen.flatMap(({ deckId, words }) =>
-      words.map((de): CardRef => ({ id: cardId(deckId, de, 'formen'), deckId, de, dir: 'formen' })),
-    ),
-    ...muster.map(({ deckId, de, kind, level, order }): CardRef => ({
+    ...formen.flatMap(({ deckId, plurals, verbs }) => [
+      ...plurals.map((de) => formenRef(deckId, de, 'formenPlural')),
+      ...verbs.map((de) => formenRef(deckId, de, 'formenVerb')),
+    ]),
+    ...muster.map(({ deckId, de, shapes, kind, level, order }): CardRef => ({
       id: cardId(deckId, de, 'muster'),
       deckId,
       de,
       dir: 'muster',
+      shapes,
       muster: { kind, level, order },
     })),
   ];
