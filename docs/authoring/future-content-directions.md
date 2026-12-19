@@ -66,7 +66,11 @@ three small ones in a row with `<Figure ids="… …" />` (`src/components/lid/L
 
 An Entdecken piece lives at `content/discovery/<level>/<id>.mdx`, declares `status: reviewed`,
 contains independently authored language halves required by its wave, and links to topics only as
-navigation. It creates no cards, mastery, “done” state or automatic recommendation.
+navigation. It creates no cards, mastery or “done” state. Its home is Üben's fourth tab, and Heute
+offers one piece a day as an optional line below the day's work — never part of the session plan or
+of any count. A piece counts as read when the learner reaches the end of its text after at least the
+time its German words take at a fast reading speed; opening it is not reading it. The day a piece
+was first read is recorded and used only to avoid offering it again, and nothing shows it ([ADR 0031](../adrs/0031-heute-offers-one-entdecken-piece.md)).
 
 Prefer one small experiment over a new content platform. Review learner usefulness separately from
 delayed transfer; a positive page rating is not causal evidence of learning.

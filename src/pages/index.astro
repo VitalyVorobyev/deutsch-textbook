@@ -7,6 +7,7 @@ import FirstSteps from '../components/today/FirstSteps';
 import NextTopic from '../components/today/NextTopic';
 import ProbeBacklog from '../components/today/ProbeBacklog';
 import SessionDoneBadge from '../components/today/SessionDoneBadge';
+import ZumLesen from '../components/today/ZumLesen';
 import {
   getAllCards,
   getCheckpoints,
@@ -75,6 +76,20 @@ const placement = firstPlacement && {
   path: firstPlacement.path,
   setIds: placements.map((p) => p.setId),
 };
+
+// Heute's one optional Entdecken piece: the island picks it (discoveryOfferFor) from every
+// reviewed piece, the same set the Entdecken index lists.
+const discovery = (
+  await getCollection('discovery', ({ data }) => data.status === 'reviewed')
+).map((piece) => ({
+  id: piece.id,
+  level: piece.data.level,
+  title_de: piece.data.title_de,
+  title_en: piece.data.title_en,
+  title_ru: piece.data.title_ru,
+  title_uk: piece.data.title_uk,
+  path: withBase(`/entdecken/${piece.id}`),
+}));
 ---
 
 <Base title="Heute">
@@ -119,4 +134,6 @@ const placement = firstPlacement && {
       <NextTopic client:only="react" spine={spine} nodes={nodes} checkpoints={checkpoints} />
     </div>
   </div>
+
+  <ZumLesen client:only="react" pieces={discovery} spine={spine} nodes={nodes} doors={doors} />
 </Base>

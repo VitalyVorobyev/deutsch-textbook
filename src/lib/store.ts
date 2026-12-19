@@ -33,6 +33,7 @@ import {
 } from './snapshot-merge';
 import { mergeReports, type LearnerReport } from './reports';
 import { mergeExamRuns, type ExamRun } from './exam-runs';
+import { markRead, mergeDiscoveryRead, type DiscoveryRead } from './discovery-offer';
 
 // ---------------------------------------------------------------------------
 // Profile-aware store handle
@@ -490,7 +491,8 @@ type StoreKey =
   | 'feedback'
   | 'lid'
   | 'reports'
-  | 'examRuns';
+  | 'examRuns'
+  | 'discoveryRead';
 
 interface PendingWrite {
   profileId?: string;
@@ -996,6 +998,25 @@ export async function logExamRuns(runs: ExamRun[]): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
+// Read Entdecken pieces (ADR 0031): only so Heute does not offer one again; never evidence
+// ---------------------------------------------------------------------------
+
+export async function getDiscoveryRead(): Promise<DiscoveryRead> {
+  return withVisibilityRetry(
+    async () => (await get<DiscoveryRead>('discoveryRead', await getStore())) ?? {},
+  );
+}
+
+/** Record that a piece was read to its end (`isRead`, `discovery-read.ts`). Idempotent — keeps the
+    first day, as `markTopicRead` does. */
+export async function markDiscoveryRead(pieceId: string, day = localDateString()): Promise<void> {
+  await enqueueUpdate<DiscoveryRead>('discoveryRead', (current) =>
+    markRead(current ?? {}, pieceId, day),
+  );
+  scheduleAutoSync();
+}
+
+// ---------------------------------------------------------------------------
 // Leben in Deutschland (ADR 0009): question states, the answer log and mock runs
 // ---------------------------------------------------------------------------
 
@@ -1028,9 +1049,9 @@ export async function logLidExam(run: LidExamRun): Promise<void> {
 // ---------------------------------------------------------------------------
 
 export interface ProgressSnapshot {
-  /** written as 10; import accepts v1-v10 through explicit migration (v1-v7 gain an empty `lid`,
-      v1-v8 an empty `reports`, v1-v9 an empty `examRuns`). */
-  version: 10;
+  /** written as 11; import accepts v1-v11 through explicit migration (v1-v7 gain an empty `lid`,
+      v1-v8 an empty `reports`, v1-v9 an empty `examRuns`, v1-v10 an empty `discoveryRead`). */
+  version: 11;
   exportedAt: string;
   /** profile label, informational only */
   profile?: string;
@@ -1048,11 +1069,14 @@ export interface ProgressSnapshot {
   reports: LearnerReport[];
   /** Finished runs on the Prüfung pages (ADR 0028) — the reason for v10, as for `reports`. */
   examRuns: ExamRun[];
+  /** The day each Entdecken piece was first read (ADR 0031) — the reason for v11, as for
+      `reports`. */
+  discoveryRead: DiscoveryRead;
 }
 
 export async function exportSnapshot(profile?: string): Promise<ProgressSnapshot> {
   return {
-    version: 10,
+    version: 11,
     exportedAt: new Date().toISOString(),
     profile,
     attempts: await getAttempts(),
@@ -1064,6 +1088,7 @@ export async function exportSnapshot(profile?: string): Promise<ProgressSnapshot
     lid: await getLidState(),
     reports: await getReports(),
     examRuns: await getExamRuns(),
+    discoveryRead: await getDiscoveryRead(),
   };
 }
 
@@ -1092,8 +1117,9 @@ export function sanitizeAttempts(attempts: Attempt[]): Attempt[] {
 /**
  * Non-destructive merge: unions attempts/sessions (dedup), keeps the
  * more-advanced card state, and last-write-wins for topic manual overrides;
- * the LiD state merges by the same rules through `mergeLid`, reports by id, and exam runs by id
- * with the later self-assessment winning (`mergeExamRuns`).
+ * the LiD state merges by the same rules through `mergeLid`, reports by id, exam runs by id
+ * with the later self-assessment winning (`mergeExamRuns`), and read Entdecken pieces by id
+ * with the earlier day winning (`mergeDiscoveryRead`).
  * This is the default import so two devices/profiles don't clobber each other.
  */
 export async function mergeSnapshot(snapshot: unknown): Promise<void> {
@@ -1117,6 +1143,9 @@ export async function mergeSnapshot(snapshot: unknown): Promise<void> {
     mergeReports(cur ?? [], migrated.reports),
   );
   await enqueueUpdate<ExamRun[]>('examRuns', (cur) => mergeExamRuns(cur ?? [], migrated.examRuns));
+  await enqueueUpdate<DiscoveryRead>('discoveryRead', (cur) =>
+    mergeDiscoveryRead(cur ?? {}, migrated.discoveryRead),
+  );
   if (migrated.goal) {
     await enqueueUpdate<LearningGoal | undefined>('goal', (cur) =>
       !cur || migrated.goal!.setAt > cur.setAt ? migrated.goal : cur,
@@ -1144,6 +1173,7 @@ export async function replaceSnapshot(snapshot: unknown): Promise<void> {
   await set('lid', migrated.lid, store);
   await set('reports', migrated.reports, store);
   await set('examRuns', migrated.examRuns, store);
+  await set('discoveryRead', migrated.discoveryRead, store);
   if (migrated.goal) await set('goal', migrated.goal, store);
   scheduleAutoSync();
 }

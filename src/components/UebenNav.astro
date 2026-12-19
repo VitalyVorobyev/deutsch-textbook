@@ -1,10 +1,12 @@
 ---
 /**
- * Sub-navigation for the Üben tab: Karten | Training | Prüfung.
+ * Sub-navigation for the Üben tab: Karten | Training | Prüfung | Entdecken.
  * Server-rendered links; the owning page declares which tab is active. Karten is every flashcard —
  * both runs and the deck list — on one page (/ueben/karten). Every exam — the Goethe levels and
  * Leben in Deutschland — lives under Prüfung, whose hub (/pruefung) and breadcrumbs
- * (`PruefungCrumbs.astro`) do the rest, so this row needs no third level.
+ * (`PruefungCrumbs.astro`) do the rest, so this row needs no third level. Entdecken is reading
+ * practice — optional real-world material at every level, with no completion bar — and keeps its
+ * `/entdecken` routes, so links into it from topic pages and Heute are unchanged.
  * Below `sm` the tabs share the row as equal columns, from `sm` up they sit at their natural width.
  * Each tab carries its page's description as a tooltip (`src/lib/nav-hints.ts`): the pages show
  * no H1 or description of their own, because the active tab already names them.
@@ -14,7 +16,7 @@ import { withBase } from '../lib/url';
 import { hintAttrs } from '../lib/nav-hints';
 
 interface Props {
-  active: 'karten' | 'training' | 'pruefung';
+  active: 'karten' | 'training' | 'pruefung' | 'entdecken';
 }
 const { active } = Astro.props;
 
@@ -22,12 +24,13 @@ const tabs = [
   { id: 'karten', href: withBase('/ueben/karten'), label: 'ueben.tabKarten' },
   { id: 'training', href: withBase('/ueben/training'), label: 'ueben.tabTraining' },
   { id: 'pruefung', href: withBase('/pruefung'), label: 'ueben.tabPruefung' },
+  { id: 'entdecken', href: withBase('/entdecken'), label: 'nav.entdecken' },
 ] as const;
 ---
 
 <nav
   aria-label="Üben"
-  class="mb-6 grid grid-cols-3 border-b border-stone-200 text-[13px] sm:flex sm:gap-x-5 sm:text-sm dark:border-stone-700"
+  class="mb-6 grid grid-cols-4 border-b border-stone-200 text-[13px] sm:flex sm:gap-x-5 sm:text-sm dark:border-stone-700"
 >
   {
     tabs.map((tab) => (

@@ -8,8 +8,10 @@ import Ru from '../../components/Ru.astro';
 import Uk from '../../components/Uk.astro';
 import De from '../../components/De.astro';
 import ArtifactFeedback from '../../components/discovery/ArtifactFeedback';
-import UeberNav from '../../components/UeberNav.astro';
+import UebenNav from '../../components/UebenNav.astro';
+import MarkRead from '../../components/discovery/MarkRead';
 import { withBase } from '../../lib/url';
+import { germanWordCount } from '../../lib/discovery-read';
 
 export async function getStaticPaths() {
   // Same gate as the index. `status` defaults to 'draft', so building the unfiltered
@@ -19,11 +21,13 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+// The time bar for counting the piece as read is measured on its German words (discovery-read.ts).
+const words = germanWordCount(entry.body ?? '');
 ---
 
 <Base title={entry.data.title_de}>
   {/* The Entdecken tab is the way back to the list; the level stays as a label over the title. */}
-  <UeberNav active="entdecken" />
+  <UebenNav active="entdecken" />
   <header><p class="text-sm font-bold uppercase tracking-wide text-amber-700">{entry.data.level}</p><h1 lang="de" class="text-3xl font-bold">{entry.data.title_de}</h1><p class="mt-1 text-stone-500"><span class="lang-en">{entry.data.title_en}</span><span class="lang-ru">{entry.data.title_ru}</span>{entry.data.title_uk && <span class="lang-uk">{entry.data.title_uk}</span>}<span class="lang-de"></span></p></header>
   {entry.data.images.map((image) => (
     <figure class="mt-7">
@@ -32,6 +36,8 @@ const { Content } = await render(entry);
     </figure>
   ))}
   <article class="article-prose mt-8"><Content components={{ Bilingual, En, Ru, Uk, De }} /></article>
+  {/* Right after the text, before the links and the rating: reaching it is reaching the end. */}
+  <MarkRead client:only="react" pieceId={entry.id} words={words} />
   {entry.data.links.length > 0 && (
     <section class="mt-10 rounded-xl border border-stone-200 p-5 dark:border-stone-700">
       <h2 class="text-lg font-bold"><Chrome k="discovery.links" /></h2>

@@ -76,6 +76,8 @@ const PAGES: AuditPage[] = [
   { name: 'Karten · Wörter', path: '/ueben/karten/woerter' },
   { name: 'Training', path: '/ueben/training' },
   { name: 'Prüfung', path: '/pruefung' },
+  { name: 'Entdecken', path: '/entdecken' },
+  { name: 'Entdecken · Stück', path: '/entdecken/b1/der-verein' },
   { name: 'Fortschritt', path: '/progress', oneScreen: true },
   { name: 'Referenz', path: '/referenz', oneScreen: true },
   { name: 'Referenz · Zeitformen', path: '/referenz/zeitformen' },
@@ -93,7 +95,6 @@ const PAGES: AuditPage[] = [
   { name: 'Referenz · redemittel', path: '/referenz/redemittel' },
   { name: 'Referenz · kollokationen', path: '/referenz/kollokationen' },
   { name: 'Über', path: '/about' },
-  { name: 'Entdecken', path: '/entdecken' },
   { name: 'Konto', path: '/konto' },
   { name: 'Session', path: '/session' },
 ];

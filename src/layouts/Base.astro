@@ -30,16 +30,16 @@ interface NavItem {
 const nav: NavItem[] = [
   { href: home, label: 'nav.heute' },
   { href: withBase('/topics'), label: 'nav.themen', hint: 'themen' },
-  // Straight to Karten rather than through the /ueben redirect; every /ueben page lights the link.
+  // Straight to Karten rather than through the /ueben redirect; every /ueben page lights the link,
+  // and so does Entdecken, Üben's fourth tab (UebenNav.astro).
   {
     href: withBase('/ueben/karten'),
     label: 'nav.ueben',
-    match: [withBase('/ueben'), withBase('/vocab'), withBase('/pruefung')],
+    match: [withBase('/ueben'), withBase('/vocab'), withBase('/pruefung'), withBase('/entdecken')],
   },
   { href: withBase('/referenz'), label: 'nav.referenz', hint: 'referenz' },
   { href: withBase('/progress'), label: 'nav.fortschritt', hint: 'fortschritt' },
-  // Entdecken is Über's second tab (UeberNav.astro), so its pages light this link.
-  { href: withBase('/about'), label: 'nav.ueber', match: [withBase('/entdecken')] },
+  { href: withBase('/about'), label: 'nav.ueber' },
 ];
 const current = Astro.url.pathname;
 function isActive(item: NavItem): boolean {
