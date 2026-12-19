@@ -87,7 +87,7 @@ describe('ProbeResults', () => {
       en: ['Held after a pause: 1 of 2', 'Topics to practise (1)'],
       ru: ['Удержалось после перерыва: 1 из 2', 'Темы для повторения (1)'],
       uk: ['Втрималося після перерви: 1 із 2', 'Теми для повторення (1)'],
-      de: ['Nach einer Pause gewusst: 1 von 2', 'Themen zum Üben (1)'],
+      de: ['Nach einer Pause noch gewusst: 1 von 2', 'Themen zum Üben (1)'],
     } as const;
     for (const lang of ['en', 'ru', 'uk', 'de'] as const) {
       const { container } = render(<ProbeResults {...props([akk, dat], attempts, lang)} />);

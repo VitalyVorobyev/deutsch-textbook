@@ -26,7 +26,7 @@ const UI = {
     en: 'Held after a pause: {held} of {total}',
     ru: 'Удержалось после перерыва: {held} из {total}',
     uk: 'Втрималося після перерви: {held} із {total}',
-    de: 'Nach einer Pause gewusst: {held} von {total}',
+    de: 'Nach einer Pause noch gewusst: {held} von {total}',
   },
   fold: {
     en: 'Topics to practise ({n})',
