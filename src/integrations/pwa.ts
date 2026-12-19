@@ -60,7 +60,7 @@ export function webManifest(base: string) {
     // Long-press / desktop jump list. Deliberately the three the daily loop starts from.
     shortcuts: [
       { name: 'Tagesplan', url: base },
-      { name: 'Wiederholen', url: `${base}ueben/wiederholen` },
+      { name: 'Wörter wiederholen', url: `${base}ueben/karten/woerter` },
       { name: 'Themen', url: `${base}topics` },
     ],
   };

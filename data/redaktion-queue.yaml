@@ -499,15 +499,6 @@ entries:
       - from: claude
         at: 2026-12-15
         text: "Rival glosses are detected within one deck and in EN only (duplicateGlossPairs), and nothing fails on one. All seven card reports of 2026-12-15 were cross-deck or RU-only. Counted over production-card entries with the yaml package: 17 groups of different headwords share an exact RU gloss (13 across decks), e.g. проверять → überprüfen / kontrollieren / prüfen, предлагать → anbieten / vorschlagen, этаж → Stock / Etage. First step: extend the check to RU and UK and across decks, exempting pairs that accept each other, then work the list."
-  - id: q-0056
-    type: finding
-    target:
-      file: src/lib/session-steps.ts
-    waiting: claude
-    thread:
-      - from: claude
-        at: 2026-12-15
-        text: planFormenStep, FORMEN_STEP_CARDS and the string key session.stepFormen keep Formen names although the step now deals Formen and Muster cards; a rename is cosmetic and touches the session resume state's readers.
   - id: q-0057
     type: finding
     target:

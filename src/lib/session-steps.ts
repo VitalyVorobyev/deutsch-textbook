@@ -24,13 +24,13 @@ export const STEP_ORDER: readonly SessionStep[] = [0, 1, 4, 2, 3];
  * src/lib/decks.ts). A Formen card asks up to three forms, so ten cards is about as long as the
  * vocabulary step. A heuristic, not a measured optimum.
  */
-export const FORMEN_STEP_CARDS = 10;
+export const PATTERN_STEP_CARDS = 10;
 
 /**
  * The pattern step's queue: the pattern family (Formen and Muster cards) through the one queue
  * rule, gated as the session's vocabulary step is, never spending the vocabulary ration (ADR 0029).
  */
-export function planFormenStep<C extends CardRef>(
+export function planPatternStep<C extends CardRef>(
   cards: readonly C[],
   gate: ReviewGate,
   ctx: ReviewContext,
@@ -38,8 +38,8 @@ export function planFormenStep<C extends CardRef>(
 ): ReviewPlanResult<C> {
   return planReview(cards, gate, ctx, {
     family: 'pattern',
-    maxDue: FORMEN_STEP_CARDS,
-    maxTotal: FORMEN_STEP_CARDS,
+    maxDue: PATTERN_STEP_CARDS,
+    maxTotal: PATTERN_STEP_CARDS,
     now,
   });
 }
@@ -47,13 +47,13 @@ export function planFormenStep<C extends CardRef>(
 /** Which steps today's session shows, in order. An empty pattern queue has no step at all. */
 export function sessionSteps({
   probes,
-  formenCards,
+  patternCards,
 }: {
   probes: boolean;
-  formenCards: number;
+  patternCards: number;
 }): SessionStep[] {
   return STEP_ORDER.filter(
-    (s) => (s !== 0 || probes) && (s !== 4 || formenCards > 0),
+    (s) => (s !== 0 || probes) && (s !== 4 || patternCards > 0),
   ) as SessionStep[];
 }
 

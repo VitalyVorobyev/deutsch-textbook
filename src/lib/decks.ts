@@ -294,7 +294,7 @@ export interface ReviewPlanResult<C extends CardRef = CardDef> {
  * Build a review queue: most-overdue due cards first (capped), then fresh
  * cards from eligible decks in curriculum-priority order (capped). Pure and
  * synchronous — every surface that shows or runs a review (Heute tile,
- * /ueben/wiederholen, the daily session) plans through here, so their
+ * the Karten runs and buttons, the daily session) plans through here, so their
  * numbers can never disagree. Without a gate the fresh pool is ungated and
  * shuffled (the per-deck page: studying a deck directly is an opt-in).
  */

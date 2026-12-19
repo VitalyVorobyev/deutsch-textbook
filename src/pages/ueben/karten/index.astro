@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Chrome from '../../../components/Chrome.astro';
+import UebenNav from '../../../components/UebenNav.astro';
+import KartenDue from '../../../components/srs/KartenDue';
+import { DeckMasterySummaries } from '../../../components/vocab/VocabMastery';
+import { getDeckLevels, getLevelDoors, getMusterCards, getTopicNodes } from '../../../lib/content';
+import { patternWordsOf } from '../../../lib/karten';
+import { hintAttrs } from '../../../lib/nav-hints';
+import { buildDeck, wordFieldContexts } from '../../../lib/srs';
+import { t } from '../../../lib/strings';
+import { withBase } from '../../../lib/url';
+import { deckWords } from '../../../lib/vocab-mastery';
+import { getCurriculum } from '@da/content/curriculum';
+
+// Every flashcard in one place: the two runs, one card family each (ADR 0029), and below them the
+// decks. The buttons count from card identities alone (src/lib/karten.ts) — the built cards weigh
+// megabytes and only the run needs them.
+const [vocab, fields, musterCards, nodes, deckLevels, doors] = await Promise.all([
+  getCollection('vocab'),
+  getCollection('wortfelder'),
+  getMusterCards(),
+  getTopicNodes(),
+  getDeckLevels(),
+  getLevelDoors(),
+]);
+const { spine } = getCurriculum();
+const gate = { spine, nodes, deckLevels, doors };
+
+const lexicalContexts = wordFieldContexts(fields.map((field) => field.data));
+const decks = vocab
+  .map((v) => ({ data: v.data, cards: buildDeck(v.data.id, v.data.entries, lexicalContexts) }))
+  .sort((a, b) => a.data.level.localeCompare(b.data.level) || a.data.title_de.localeCompare(b.data.title_de, 'de'));
+const levels = [...new Set(decks.map(({ data }) => data.level))];
+// Every deck's headwords: what the word button plans from and what each deck's mastery line reads.
+const wordDecks = decks.map(({ data, cards }) => deckWords(data.id, cards));
+const patterns = patternWordsOf([...decks.flatMap(({ cards }) => cards), ...musterCards]);
+
+const runs = [
+  { id: 'words', href: withBase('/ueben/karten/woerter'), label: 'karten.words', hint: 'woerter' },
+  { id: 'patterns', href: withBase('/ueben/karten/formen'), label: 'karten.patterns', hint: 'formen' },
+] as const;
+---
+
+<Base title="Karten">
+  <UebenNav active="karten" />
+  <!-- The active tab names the page; the description is its tooltip (docs/overview.md, "Page chrome"). -->
+  <h1 class="sr-only"><Chrome k="ueben.tabKarten" /></h1>
+
+  <div class="grid gap-3 sm:grid-cols-2">
+    {
+      runs.map((run) => (
+        <a
+          href={run.href}
+          {...hintAttrs(run.hint)}
+          class="group flex items-center justify-between gap-4 rounded-lg border border-stone-200 bg-white px-5 py-4 hover:border-amber-400 dark:border-stone-700 dark:bg-stone-800 dark:hover:border-amber-500"
+        >
+          <span>
+            <span class="block text-lg font-semibold"><Chrome k={run.label} /></span>
+            {/* Filled by KartenDue; empty until the store read is back, never a guessed 0. */}
+            <span data-karten-due={run.id} lang="de" class="mt-0.5 block min-h-5 text-sm text-stone-500 dark:text-stone-400" />
+          </span>
+          <span aria-hidden="true" class="text-xl text-amber-700 group-hover:translate-x-0.5 dark:text-amber-400">→</span>
+        </a>
+      ))
+    }
+  </div>
+
+  <!-- The deck list is reference, not the daily path: folded by default, and by level inside, so it
+       is a few lines on a phone rather than one card per deck. #decks opens it (the
+       /ueben/wortschatz redirect and the deck pages’ breadcrumb land there). -->
+  <details id="decks" class="group mt-8">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-stone-500 hover:text-amber-700 sm:min-h-0 dark:text-stone-400 dark:hover:text-amber-400">
+      <span aria-hidden="true" class="text-xs transition-transform group-open:rotate-90">▸</span>
+      <Chrome k="karten.decks" />
+    </summary>
+    <div class="mt-2 space-y-1">
+      {
+        levels.map((level) => {
+          const levelDecks = decks.filter(({ data }) => data.level === level);
+          return (
+            <details class="group/level">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm sm:min-h-9">
+                <span aria-hidden="true" class="text-xs text-stone-400 transition-transform group-open/level:rotate-90">▸</span>
+                <span class="font-semibold">{level}</span>
+                <span class="text-stone-400">{t('karten.deckCount', 'de').replace('{n}', String(levelDecks.length))}</span>
+              </summary>
+              <div class="mt-2 mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {levelDecks.map(({ data, cards }) => (
+                  <a
+                    href={withBase(`/vocab/${data.id}`)}
+                    class="rounded-lg border border-stone-200 bg-white p-4 hover:border-amber-400 dark:border-stone-700 dark:bg-stone-800 dark:hover:border-amber-500"
+                  >
+                    {/* No due count per deck in cards: the summary line below already says how many
+                        words are due, and a second count in a different unit cost an island per deck. */}
+                    <p lang="de" class="font-semibold">{data.title_de}</p>
+                    <p class="mt-0.5 text-sm text-stone-500 dark:text-stone-400">
+                      <span class="lang-en">{data.title_en}</span>
+                      <span class="lang-ru">{data.title_ru}</span>
+                      {data.title_uk && <span class="lang-uk">{data.title_uk}</span>}
+                    </p>
+                    <p class="mt-2 text-xs text-stone-400">
+                      {t('vocab.deckSize', 'de')
+                        .replace('{words}', String(data.entries.length))
+                        .replace('{cards}', String(cards.length))}
+                    </p>
+                    <div data-deck-summary={data.id} />
+                  </a>
+                ))}
+              </div>
+            </details>
+          );
+        })
+      }
+    </div>
+  </details>
+
+  <KartenDue client:only="react" decks={wordDecks} patterns={patterns} gate={gate} />
+  <DeckMasterySummaries client:only="react" decks={wordDecks} />
+</Base>
+
+<script>
+  // A link to #decks (the deck pages' breadcrumb, the old Wortschatz address) opens the fold.
+  function openDecks() {
+    if (location.hash === '#decks') document.querySelector<HTMLDetailsElement>('#decks')?.setAttribute('open', '');
+  }
+  openDecks();
+  window.addEventListener('hashchange', openDecks);
+</script>

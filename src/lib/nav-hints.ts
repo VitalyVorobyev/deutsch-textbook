@@ -40,10 +40,15 @@ export const NAV_HINTS = {
     ru: 'Ваша активность, результаты и владение словарём по этому профилю — всё хранится в этом браузере.',
     uk: 'Ваша активність, результати та володіння словником у цьому профілі — усе зберігається в цьому браузері.',
   },
-  wiederholen: {
-    en: 'Your daily review across all decks — due cards first, then a few new ones.',
-    ru: 'Ежедневное повторение по всем колодам — сначала карточки к повторению, затем немного новых.',
-    uk: 'Щоденне повторення за всіма колодами — спершу картки до повторення, потім кілька нових.',
+  karten: {
+    en: 'All your flashcards: words in both directions, the forms and patterns of words you already know, and every deck.',
+    ru: 'Все ваши карточки: слова в обоих направлениях, формы и конструкции уже знакомых слов и все колоды.',
+    uk: 'Усі ваші картки: слова в обох напрямках, форми й конструкції вже знайомих слів і всі колоди.',
+  },
+  woerter: {
+    en: 'Words across all decks, in both directions, some of them by ear — due cards first, then a few new ones.',
+    ru: 'Слова из всех колод в обоих направлениях, часть — на слух. Сначала карточки к повторению, затем немного новых.',
+    uk: 'Слова з усіх колод в обох напрямках, частина — на слух. Спершу картки до повторення, потім кілька нових.',
   },
   formen: {
     en: 'Typed from memory: the forms of words you already produce (a noun’s plural, a strong verb’s Präsens, Präteritum and Perfekt), and fixed patterns in a sentence — which preposition a verb takes, which verb goes with a noun, set phrases. Only due cards and a few new ones a day.',
@@ -54,11 +59,6 @@ export const NAV_HINTS = {
     en: 'A mixed session across all topics — constantly switching rules forces you to recognize which one applies, something practicing one topic at a time never trains.',
     ru: 'Смешанная тренировка по всем темам — постоянная смена правил учит распознавать, какое из них применить; при отработке тем по отдельности этот навык не развивается.',
     uk: 'Змішане заняття за всіма темами — постійна зміна правил змушує розпізнавати, яке з них застосувати; відпрацювання однієї теми за раз цієї навички не тренує.',
-  },
-  wortschatz: {
-    en: 'Flashcard decks built from the vocabulary base.',
-    ru: 'Колоды карточек, собранные из словарной базы.',
-    uk: 'Колоди карток, зібрані зі словникової бази.',
   },
   pruefung: {
     en: 'Exam preparation: the official Goethe practice sets for A1, A2 and B1 as timed runs, original A1 practice, and the Leben in Deutschland test. Results are for calibration and never change mastery.',

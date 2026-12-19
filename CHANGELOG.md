@@ -65,6 +65,14 @@ GitHub Release notes.
 
 ### Changed
 
+- **Üben is Karten · Training · Prüfung.** Karten is the one place for flashcards: two buttons,
+  *Wörter* and *Formen & Muster*, each saying how many cards are due, and below them all decks
+  with their mastery, folded by level. Wiederholen and Wortschatz are gone as separate tabs; old
+  links lead to the new places.
+- **Word cards mix themselves; the Tippen / Aufdecken / Hören switch is gone.** Both directions
+  stay as they were. About a quarter of the German-to-meaning cards now come as a listening card —
+  you hear the word and type it — and a card keeps its form for the whole day. Where the device
+  cannot speak, those cards are shown to read.
 - **Five of your reports are answered, and seven correct answers are now accepted.** The card
   for *Entschuldigung* no longer shows *die Entschuldigung* against «извините»; a prompt that asked
   for «одинаковые, но разные столы» now says what it means; a name in a Russian prompt comes with

@@ -4,7 +4,7 @@ import type { CardDef } from '../../lib/srs';
 import { planReview, type ReviewPlanResult } from '../../lib/decks';
 import {
   nextStep,
-  planFormenStep,
+  planPatternStep,
   sessionSteps,
   stepBefore,
   type SessionStep,
@@ -74,7 +74,7 @@ type Step = SessionStep;
 const STEP_LABELS: Record<Step, StringKey> = {
   0: 'session.stepProbes',
   1: 'session.stepReview',
-  4: 'session.stepFormen',
+  4: 'session.stepPattern',
   2: 'session.stepTraining',
   3: 'session.stepLearn',
 };
@@ -93,7 +93,7 @@ const UI = {
   summary: { en: 'Session summary', ru: 'Итог сессии' },
   delayedChecks: { en: 'Delayed checks', ru: 'Проверок через время' },
   cardsReviewed: { en: 'Cards reviewed', ru: 'Карточек повторено' },
-  formenReviewed: {
+  patternReviewed: {
     en: 'Form and pattern cards reviewed',
     ru: 'Карточек на формы и конструкции повторено',
   },
@@ -114,7 +114,9 @@ interface SessionResume {
    * drop the probe. The flag says which of the two it was.
    */
   probesDone?: boolean;
-  /** cards done in the Formen step (null = not reached or skipped) */
+  /** cards done in the pattern step (null = not reached or skipped) */
+  patternCount?: number | null;
+  /** the same count under its former name, in a resume point saved earlier today; read, never written */
   formenCount?: number | null;
 }
 
@@ -140,11 +142,13 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   const [failedToday, setFailedToday] = useState<ProbeFailureToday[] | null>(null);
   const [plan, setPlan] = useState<ReviewPlanResult | null>(null);
   const [reviewDone, setReviewDone] = useState(false);
-  // The Formen step's queue (pattern family), planned with step 1's from the same read; while
+  // The pattern step's queue (pattern family), planned with step 1's from the same read; while
   // null the session is still loading, and an empty one means the step does not exist today.
-  const [formenPlan, setFormenPlan] = useState<ReviewPlanResult | null>(null);
-  const [formenDone, setFormenDone] = useState(false);
-  const [formenCount, setFormenCount] = useState<number | null>(initial?.formenCount ?? null);
+  const [patternPlan, setPatternPlan] = useState<ReviewPlanResult | null>(null);
+  const [patternDone, setPatternDone] = useState(false);
+  const [patternCount, setPatternCount] = useState<number | null>(
+    initial?.patternCount ?? initial?.formenCount ?? null,
+  );
   // summary counters: null = step was skipped
   const [reviewedCount, setReviewedCount] = useState<number | null>(initial?.reviewedCount ?? null);
   const [trainedCount, setTrainedCount] = useState<number | null>(null);
@@ -286,8 +290,8 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
             }),
           );
           // Its own family and ration (ADR 0029). A word whose production card step 1 grades
-          // for the first time joins the Formen pool on a later plan, not in this session.
-          setFormenPlan(planFormenStep(cards, gate, ctx));
+          // for the first time joins the pattern pool on a later plan, not in this session.
+          setPatternPlan(planPatternStep(cards, gate, ctx));
         },
         () => {
           if (!cancelled) setLoadError(true);
@@ -299,10 +303,10 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   }, [cards, spine, nodes, deckLevels, doors, planRound]);
 
   // Step 0 exists only on days a probe is actually due — and today's budget allows one; the
-  // Formen step only on days its queue holds a card.
+  // The pattern step only on days its queue holds a card.
   const steps: Step[] = sessionSteps({
     probes: due !== null && due.length > 0 && probeCap > 0,
-    formenCards: formenPlan?.total ?? 0,
+    patternCards: patternPlan?.total ?? 0,
   });
   const afterReview = nextStep(steps, 1);
 
@@ -310,7 +314,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   // lookup too: advancing out of step 1 while it is still in flight would race the probe
   // step into existence just as the session moved past it.
   useEffect(() => {
-    if (step !== 1 || due === null || plan === null || formenPlan === null || plan.total > 0) {
+    if (step !== 1 || due === null || plan === null || patternPlan === null || plan.total > 0) {
       return;
     }
     const t = setTimeout(() => {
@@ -318,13 +322,13 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
       setStep(afterReview);
     }, 1600);
     return () => clearTimeout(t);
-  }, [step, plan, formenPlan, due, afterReview]);
+  }, [step, plan, patternPlan, due, afterReview]);
 
-  // A resume point in the Formen step whose queue is empty now (its last card was graded just
+  // A resume point in the pattern step whose queue is empty now (its last card was graded just
   // before a reload) moves on without a screen.
   useEffect(() => {
-    if (step === 4 && formenPlan !== null && formenPlan.total === 0) setStep(2);
-  }, [step, formenPlan]);
+    if (step === 4 && patternPlan !== null && patternPlan.total === 0) setStep(2);
+  }, [step, patternPlan]);
 
   const finishTraining = useCallback(
     ({ answered }: { answered: number; correct: number }) => {
@@ -362,8 +366,8 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   // of the day. Every day a probe came due, one reload would silently cancel it.
   useEffect(() => {
     if (step === 3 || due === null) return;
-    saveResume<SessionResume>(RESUME_SURFACE, { step, reviewedCount, probesDone, formenCount });
-  }, [step, reviewedCount, probesDone, formenCount, due]);
+    saveResume<SessionResume>(RESUME_SURFACE, { step, reviewedCount, probesDone, patternCount });
+  }, [step, reviewedCount, probesDone, patternCount, due]);
 
   function finishReview() {
     // accumulate across optional extra rounds
@@ -371,9 +375,9 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
     setReviewDone(true);
   }
 
-  function finishFormen() {
-    setFormenCount(formenPlan?.total ?? 0);
-    setFormenDone(true);
+  function finishPattern() {
+    setPatternCount(patternPlan?.total ?? 0);
+    setPatternDone(true);
   }
 
   function continueReview() {
@@ -395,7 +399,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
       ? 1
       : step === 1 && !reviewDone
         ? afterReview
-        : step === 4 && !formenDone
+        : step === 4 && !patternDone
           ? 2
           : step === 2
             ? 3
@@ -406,8 +410,8 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
     return <ProgressLoadError onRetry={() => setPlanRound((r) => r + 1)} />;
   }
 
-  // The step list waits for the Formen plan too, so the header never gains a step mid-view.
-  if (doneToday === null || due === null || formenPlan === null) {
+  // The step list waits for the pattern plan too, so the header never gains a step mid-view.
+  if (doneToday === null || due === null || patternPlan === null) {
     return <LoadingNote />;
   }
 
@@ -495,7 +499,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
           ) : plan.total === 0 ? (
             <p className="rounded-lg border border-stone-200 bg-white p-6 text-center text-sm text-stone-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300">
               <span lang={uiLang}>
-                {t(afterReview === 4 ? 'session.noCardsDueFormen' : 'session.noCardsDue', uiLang)}
+                {t(afterReview === 4 ? 'session.noCardsDuePattern' : 'session.noCardsDue', uiLang)}
               </span>
             </p>
           ) : (
@@ -535,14 +539,14 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
             </>
           ))}
 
-        {step === 4 && formenPlan !== null && formenPlan.total > 0 && (
+        {step === 4 && patternPlan !== null && patternPlan.total > 0 && (
           <>
             <FlashcardSession
-              cards={formenPlan.queue}
-              queue={formenPlan.queue}
-              onFinished={finishFormen}
+              cards={patternPlan.queue}
+              queue={patternPlan.queue}
+              onFinished={finishPattern}
             />
-            {formenDone && (
+            {patternDone && (
               <div className="mt-4 text-center">
                 <button
                   type="button"
@@ -654,8 +658,8 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
                 </li>
                 {steps.includes(4) && (
                   <li>
-                    {pick(lang, UI.formenReviewed)}:{' '}
-                    <span className="font-semibold">{formenCount ?? skippedLabel}</span>
+                    {pick(lang, UI.patternReviewed)}:{' '}
+                    <span className="font-semibold">{patternCount ?? skippedLabel}</span>
                   </li>
                 )}
                 <li>

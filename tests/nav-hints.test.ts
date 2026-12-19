@@ -21,11 +21,11 @@ afterEach(() => {
 
 describe('applyHints', () => {
   test('sets the title from the active explanation language', () => {
-    const a = link(hintAttrs('wiederholen'));
+    const a = link(hintAttrs('woerter'));
     applyHints(document, 'ru');
-    expect(a.title).toBe(NAV_HINTS.wiederholen.ru);
+    expect(a.title).toBe(NAV_HINTS.woerter.ru);
     applyHints(document, 'uk');
-    expect(a.title).toBe(NAV_HINTS.wiederholen.uk);
+    expect(a.title).toBe(NAV_HINTS.woerter.uk);
   });
 
   test('falls back to EN under de, with no language, and for a missing half', () => {

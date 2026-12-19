@@ -12,6 +12,9 @@
 import { afterAll, afterEach, beforeEach, beforeAll, describe, expect, mock, test } from 'bun:test';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ComponentType } from 'react';
+import { cardPresentation } from '../src/lib/card-presentation';
+import { localDateString } from '../src/lib/local-date';
+import { RETIRED_CARD_INPUT_KEY, retireCardInputMode } from '../src/lib/prefs';
 import type { CardDef } from '../src/lib/srs';
 import * as store from '../src/lib/store';
 
@@ -117,5 +120,71 @@ describe('grade() with a never-resolving store write', () => {
     const pending = journalPending();
     expect(pending).toHaveLength(1);
     expect(pending[0]).toMatchObject({ kind: 'grade', cardId: CARD_A.id });
+  });
+});
+
+// The input-mode switch is gone: its stored choice is removed on mount and never read, so a learner
+// who had chosen "reveal" or "listen" lands on the one presentation every card has now
+// (src/lib/card-presentation.ts) — a production card typed, whatever the key said.
+describe('the retired input-mode preference', () => {
+  for (const stored of ['reveal', 'listen', 'typed', 'garbage']) {
+    test(`a stored "${stored}" is removed, and a production card is typed`, async () => {
+      localStorage.setItem(RETIRED_CARD_INPUT_KEY, stored);
+      render(<FlashcardSession cards={[CARD_A]} queue={[CARD_A]} />);
+      expect(await screen.findByRole('textbox')).toBeTruthy();
+      expect(screen.queryByRole('button', { name: 'Reveal' })).toBeNull();
+      expect(localStorage.getItem(RETIRED_CARD_INPUT_KEY)).toBeNull();
+    });
+  }
+
+  test('a storage that refuses the removal is tolerated', () => {
+    expect(() =>
+      retireCardInputMode({
+        removeItem: () => {
+          throw new Error('SecurityError');
+        },
+      }),
+    ).not.toThrow();
+  });
+});
+
+// A recognition card the mix presents as heard today: dictation where the device can speak, read
+// and self-graded where it cannot.
+describe('a heard recognition card', () => {
+  const recognition = (de: string): CardDef => ({
+    ...card(de, 'gloss'),
+    id: `deck::${de}::de-x`,
+    dir: 'de-x',
+  });
+  const heard = Array.from({ length: 200 }, (_, i) => recognition(`Wort${i}`)).find(
+    (c) => cardPresentation(c, localDateString(), true) === 'listen',
+  )!;
+  const hadSpeech = 'speechSynthesis' in window;
+
+  afterEach(() => {
+    if (!hadSpeech) delete (window as { speechSynthesis?: unknown }).speechSynthesis;
+  });
+
+  test('is dictation when speech synthesis exists', async () => {
+    (window as { speechSynthesis?: unknown }).speechSynthesis ??= {
+      getVoices: () => [],
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      speak: () => {},
+      cancel: () => {},
+    };
+    render(<FlashcardSession cards={[heard]} queue={[heard]} />);
+    expect(await screen.findByRole('button', { name: '▶ Anhören' })).toBeTruthy();
+    expect(screen.getByRole('textbox')).toBeTruthy();
+    // The German word is the answer, so it is not on the front.
+    expect(screen.queryByText(heard.de)).toBeNull();
+  });
+
+  test('is read and self-graded without speech synthesis', async () => {
+    if (hadSpeech) return; // the fallback needs a window without speech; happy-dom has none
+    render(<FlashcardSession cards={[heard]} queue={[heard]} />);
+    expect(await screen.findByRole('button', { name: 'Reveal' })).toBeTruthy();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.getByText(heard.de)).toBeTruthy();
   });
 });

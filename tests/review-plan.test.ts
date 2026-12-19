@@ -270,7 +270,7 @@ const today = () => {
 describe('the daily new-card budget survives a reload', () => {
   test('a second queue on the same day introduces nothing more', () => {
     // The bug this pins: newLimit caps one queue *build*, and planReview re-runs on
-    // every mount. Reloading /ueben/wiederholen used to deal the next 15 fresh cards,
+    // every mount. Reloading the word-card run used to deal the next 15 fresh cards,
     // and the next, and the next — a debt FSRS then delivers for months.
     const pool = fresh(60);
     const first = planReview(pool, gate, ctx({}), { newLimit: 15 });
@@ -431,7 +431,7 @@ describe('gradeCard stamps introducedAt exactly once, and only on a real introdu
 
 // Heute's due tile plans from card refs (ids rebuilt from headwords), not from the built
 // cards, so the page stops inlining the corpus. The tile's numbers and the
-// queue /ueben/wiederholen deals must still be the same plan: same input order, same random
+// queue the word-card run deals must still be the same plan: same input order, same random
 // draws, same queue.
 describe('planReview over card refs', () => {
   /** A seeded Math.random, so two plans make the same shuffle draws. */

@@ -2,8 +2,6 @@
 
 Surfaces the learner uses, and the triaged learner feedback. The format and the ID rule are in the [backlog README](README.md).
 
-- **P25-1 · `/ueben/wortschatz` is ~22 viewport-heights at 390 px**, one card per deck. Group by
-  level with collapsed sections, or a filter row; the Fortschritt per-level summary is the precedent.
 - **P25-3 · Sub-44 px touch targets on the daily loop.** Re-measure at 390 px, then apply the
   `min-h-11 sm:min-h-0` pattern; one pass, no redesign.
 - **P24-5 · Cross-links and Referenz IA, what remains.** In-page anchor navigation for the long
@@ -83,7 +81,7 @@ Triaged from `feedback.md`, which holds only raw capture.
 
 - **F-16 · The daily session holds at most 15 cards**, and adds new ones only when fewer than 5
   are due (`SessionFlow`), so a new-cards-per-day setting above 15 is spent mostly on
-  `/ueben/wiederholen`. First step: decide whether the session's size follows the setting.
+  the Karten word run (`/ueben/karten/woerter`). First step: decide whether the session's size follows the setting.
 - **F-17 · The new-cards-per-day setting is device-local** (`da:newcards:<profileId>`), like the
   learning language. Travelling with the snapshot needs a snapshot schema version.
 - **F-18 · `temporal-nebensatz` stays weak although its drill exists** (33 of 82 attempts wrong,

@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Chrome from '../../../components/Chrome.astro';
+import UebenNav from '../../../components/UebenNav.astro';
+import { FlashcardSessionIsland } from '../../../components/session/CorpusIslands';
+import { getDeckLevels, getLevelDoors, getTopicNodes } from '../../../lib/content';
+import { corpusUrl } from '../../../lib/corpus-payload';
+import { getCurriculum } from '@da/content/curriculum';
+
+const [cardsUrl, nodes, deckLevels, doors] = await Promise.all([
+  corpusUrl('cards'),
+  getTopicNodes(),
+  getDeckLevels(),
+  getLevelDoors(),
+]);
+const { spine } = getCurriculum();
+---
+
+<Base title="Karten · Formen & Muster" preload={[cardsUrl]}>
+  <UebenNav active="karten" />
+  <!-- The pattern-card run started from the Karten page: Formen and Muster cards, fresh ones
+       interleaved, under the pattern family's own daily ration
+       (docs/adrs/0029-pattern-cards-are-a-second-card-family.md). The H1 is for the accessibility
+       tree only (docs/overview.md, "Page chrome"). -->
+  <h1 class="sr-only"><Chrome k="karten.patterns" /></h1>
+  <FlashcardSessionIsland
+    client:only="react"
+    cardsUrl={cardsUrl}
+    gate={{ spine, nodes, deckLevels, doors }}
+    family="pattern"
+    backHref="/ueben/karten"
+  />
+</Base>

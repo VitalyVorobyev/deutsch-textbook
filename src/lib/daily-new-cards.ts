@@ -1,7 +1,7 @@
 /**
  * How many never-seen cards a learner may be dealt in one day, across every gated surface
  * together. `newLimit` caps a single queue *build* and `planReview` re-runs on every mount, so
- * without a daily budget a reload of /ueben/wiederholen simply dealt the next 15 — five reloads,
+ * without a daily budget a reload of the word-card run simply dealt the next 15 — five reloads,
  * 75 new cards, and a review debt FSRS delivers for months.
  *
  * `DAILY_NEW_CARDS` is the default. A learner may choose another of `DAILY_NEW_CARD_CHOICES` per
