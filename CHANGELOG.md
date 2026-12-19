@@ -13,6 +13,11 @@ GitHub Release notes.
 
 ### Added
 
+- **Stammformen: every verb with its Präteritum.** Referenz → Verbformen is now one alphabetical
+  list of all 759 verbs of the course with Präsens, Präteritum and Perfekt side by side. Strong
+  and mixed verbs are marked on the form that changes (*fährt · fuhr · ist gefahren*); a chip
+  shows only the 274 irregular ones; the search finds a verb by any of its forms (*fuhr* finds
+  *fahren*) or by its meaning.
 - **Muster: 39 more verbs with their preposition, and eight new set phrases.** Every B1 verb the
   course teaches with a fixed preposition now has a pattern card (*sich wenden an*, *überreden
   zu*, *sich einigen auf*, *erhöhen um* …), and every speech act of the DTZ list has at least one
