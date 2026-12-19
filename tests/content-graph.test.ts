@@ -32,7 +32,7 @@ describe('content graph', () => {
     expect(graph.vocab.size).toBe(136);
     expect(graph.listening.size).toBe(176);
     expect(graph.documents.size).toBe(17);
-    expect(graph.discovery.size).toBe(12);
+    expect(graph.discovery.size).toBe(14);
     expect(graph.wortfelder.size).toBe(2);
     expect(graph.wortnetze.size).toBe(10);
     expect(graph.muster.size).toBe(3);
@@ -119,7 +119,7 @@ describe('content graph', () => {
       dokument: 17,
       drill: 31,
       einstufung: 3,
-      entdecken: 19,
+      entdecken: 23,
       hoertext: 176,
       'lesetext-extensiv': 23,
       'lesetext-intensiv': 75,
@@ -134,7 +134,7 @@ describe('content graph', () => {
       wortnetz: 10,
       wortschatz: 136,
     });
-    expect(graph.elements.length).toBe(1201);
+    expect(graph.elements.length).toBe(1205);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });

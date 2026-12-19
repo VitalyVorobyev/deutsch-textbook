@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **Entdecken: two new B1 pieces.** *Du oder Sie?* tells who offers the du, where nobody asks and
+  why there is almost no way back; *Die duale Ausbildung* explains how a company and a vocational
+  school train together, from the contract to the Meister. Both come with word help in four
+  languages.
 - **Entdecken is part of Üben, and Heute offers one piece a day.** The reading material is the
   fourth tab of *Üben* (Karten · Training · Prüfung · Entdecken) instead of a tab under *Über*.
   Below the day's work, *Heute* shows one optional line, *Zum Lesen*, with a piece at your level.
