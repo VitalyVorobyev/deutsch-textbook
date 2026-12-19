@@ -776,12 +776,18 @@ export const STRINGS = {
     ru: 'Сегодня повторять нечего',
     uk: 'Сьогодні повторювати нічого',
   },
-  // Heute's word-card tile: the link that starts the run.
+  // Heute's two card tiles: the link that starts each run.
   'karten.reviewWords': {
     de: 'Wörter wiederholen',
     en: 'Review words',
     ru: 'Повторить слова',
     uk: 'Повторити слова',
+  },
+  'karten.reviewPatterns': {
+    de: 'Formen & Muster wiederholen',
+    en: 'Review forms & patterns',
+    ru: 'Повторить формы и конструкции',
+    uk: 'Повторити форми й конструкції',
   },
   'karten.decks': { de: 'Alle Decks', en: 'All decks', ru: 'Все колоды', uk: 'Усі колоди' },
   // Colon style in ru/uk: it sidesteps numeral agreement ("5 колод", "2 колоды").

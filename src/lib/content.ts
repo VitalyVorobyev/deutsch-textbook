@@ -159,8 +159,9 @@ export async function getAllCards(): Promise<CardDef[]> {
 /**
  * Every Muster card (content/muster/), one per entry. Kept apart from `getAllCards` on purpose:
  * that list feeds vocabulary surfaces (deck summaries, due badges, the progress page), and a
- * Muster deck is not a vocabulary deck. Only the session corpus joins the two, where `planReview`
- * sorts cards by family.
+ * Muster deck is not a vocabulary deck. Only the session corpus and the pattern counts of Karten
+ * and Heute (`patternWordsOf`, src/lib/karten.ts) join the two, where `planReview` sorts cards by
+ * family.
  */
 export async function getMusterCards(): Promise<CardDef[]> {
   const decks = await getCollection('muster');

@@ -1,7 +1,15 @@
 /** Client-side preferences persisted in localStorage and mirrored as <html> attributes. */
 
-import { DAILY_NEW_CARDS, dailyNewCardsChoice, type DailyNewCards } from './daily-new-cards';
+import {
+  DAILY_NEW_CARDS,
+  PATTERN_DAILY_NEW_CARDS,
+  dailyNewCardsChoice,
+  patternDailyNewCardsChoice,
+  type DailyNewCards,
+  type PatternDailyNewCards,
+} from './daily-new-cards';
 import { getActiveProfileId } from './profile';
+import type { CardFamily } from './srs';
 import type { UiLang } from './strings';
 
 /**
@@ -111,6 +119,41 @@ export function setDailyNewCards(n: DailyNewCards): void {
     // storage blocked — the choice holds for this page only
   }
   window.dispatchEvent(new CustomEvent('da:newcardschange', { detail: n }));
+}
+
+/** Per-profile daily new pattern-card budget (Formen and Muster): `da:newpatterncards:<profileId>`.
+    Stored, scoped and read exactly as the word budget above, and as device-local. */
+export const NEW_PATTERN_CARDS_KEY = 'da:newpatterncards';
+
+export function newPatternCardsKeyFor(profileId: string): string {
+  return `${NEW_PATTERN_CARDS_KEY}:${profileId}`;
+}
+
+/** The active profile's daily new pattern-card budget; the default when nothing valid is stored. */
+export function getDailyNewPatternCards(): PatternDailyNewCards {
+  if (typeof localStorage === 'undefined') return PATTERN_DAILY_NEW_CARDS;
+  try {
+    return patternDailyNewCardsChoice(
+      localStorage.getItem(newPatternCardsKeyFor(getActiveProfileId())),
+    );
+  } catch {
+    return PATTERN_DAILY_NEW_CARDS;
+  }
+}
+
+/** Same event as the word budget: every surface that shows a card count re-plans on either. */
+export function setDailyNewPatternCards(n: PatternDailyNewCards): void {
+  try {
+    localStorage.setItem(newPatternCardsKeyFor(getActiveProfileId()), String(n));
+  } catch {
+    // storage blocked — the choice holds for this page only
+  }
+  window.dispatchEvent(new CustomEvent('da:newcardschange', { detail: n }));
+}
+
+/** The active profile's daily new-card budget for one card family. */
+export function getDailyNewCardsFor(family: CardFamily): number {
+  return family === 'pattern' ? getDailyNewPatternCards() : getDailyNewCards();
 }
 
 export function setTheme(theme: Theme): void {

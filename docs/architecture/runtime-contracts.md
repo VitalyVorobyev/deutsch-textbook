@@ -48,10 +48,18 @@ authoring rules.
   `src/lib/training.ts`): open production is done on its topic page, where the learner chose it.
 - Placement may advance the recommended path but never raises a topic’s measured tier.
 - Probe state is derived from the attempt log and served before contaminating practice.
-- Fresh-card introductions are budgeted per day, not per rendered queue. The budget is a
-  per-profile choice of 10, 15, 20 or 25 (`da:newcards:<profileId>`, `getDailyNewCards`), 15 when
-  nothing valid is stored (`DAILY_NEW_CARDS`, `src/lib/daily-new-cards.ts`). Every gated surface
-  passes it to `planReview` as `dailyNewCap`, and a gated queue may hold the whole budget at once.
+- Fresh-card introductions are budgeted per day and per card family, not per rendered queue.
+  Words: a per-profile choice of 5, 10, 15, 20, 30 or 40 (`da:newcards:<profileId>`,
+  `getDailyNewCards`), 15 when nothing valid is stored (`DAILY_NEW_CARDS`). Formen and Muster
+  together: a per-profile choice of 5, 10, 15, 20 or 30 (`da:newpatterncards:<profileId>`,
+  `getDailyNewPatternCards`), 5 when nothing valid is stored (`PATTERN_DAILY_NEW_CARDS`). Both
+  lists and parsers are in `src/lib/daily-new-cards.ts`; a stored value not on its list reads as
+  the default. Both keys are device-local and not in the snapshot. Every gated surface passes its
+  family's choice to `planReview` as `dailyNewCap` (`getDailyNewCardsFor(family)`): Heute's two
+  tiles and the Karten runs and buttons through `planCardRun`/`planKarten` (`src/lib/karten.ts`),
+  the session through `planVocabStep`/`planPatternStep` (`src/lib/session-steps.ts`). A gated
+  queue may hold the whole budget at once, and what one surface introduced today is spent for
+  every other (`introducedToday`).
 - Cards come in two families ([ADR 0029](../adrs/0029-pattern-cards-are-a-second-card-family.md)):
   vocabulary (`de-x`, `x-de`) and pattern — `formen`, built by `buildDeck` beside a production
   card, and `muster`, one per entry of an authored Muster deck (`content/muster/`,
@@ -59,7 +67,7 @@ authoring rules.
   is the "authored pattern decks" its consequences name — so it adds no decision. `planReview`
   plans one family per queue (`family`, default `vocab`), so no vocabulary queue deals a pattern
   card. Each family has its own daily budget counted over its own cards
-  (`introducedToday(…, family)`; pattern: `PATTERN_DAILY_NEW_CARDS`, shared by Formen and
+  (`introducedToday(…, family)`; pattern: the learner's pattern choice, shared by Formen and
   Muster). A fresh Formen card waits until its word's `x-de` card has been graded; a fresh Muster
   card waits until its entry's `level` is not above `reachedLevel` (the same gate as every fresh
   card). Fresh pattern cards are ordered by `orderPatternFresh` (`src/lib/pattern-pacing.ts`,
@@ -82,12 +90,17 @@ authoring rules.
   is graded, not the determiner. Vocabulary summaries — word mastery,
   `deckWords`/`deckCardRefs`, a topic's reviewed cards, "cards started" — read the vocabulary
   family alone (`directionFamily`, `cardIdFamily`), and Muster cards are never in `getAllCards`,
-  which those surfaces read; only the session corpus file joins the two. A pattern card writes
+  which those surfaces read; only the session corpus file and the compact pattern lists the
+  Karten page and Heute count from (`patternWordsOf`) join the two. A pattern card writes
   no attempt. The daily session deals pattern cards in their own step ("Formen & Muster") between
   the word cards and training (`planPatternStep`, `src/lib/session-steps.ts`: due first, then
-  fresh, at most `PATTERN_STEP_CARDS`), which exists only when that queue holds a card;
-  the Karten page's Formen & Muster run (`/ueben/karten/formen`) plans the same family uncapped,
-  and its button counts that plan (`planKarten`, `src/lib/karten.ts`). Heute's due tile counts
+  fresh), which exists only when that queue holds a card. Each card step holds its base length
+  (`VOCAB_STEP_CARDS` 15, `PATTERN_STEP_CARDS` 10) or its family's daily budget when that is
+  larger (`stepCards`), capping due cards and the whole step alike; the vocabulary step adds new
+  cards only when some but fewer than `VOCAB_STEP_MIN_DUE` are due. The Karten page's Formen &
+  Muster run (`/ueben/karten/formen`) plans the same family uncapped, and its button counts that
+  plan (`planKarten`, `src/lib/karten.ts`). Heute has two sibling tiles, Wörter and Formen &
+  Muster, each a `DueBadge` counting the run it links to (`planCardRun`); the word tile counts
   the vocabulary family alone,
   and `progress:audit` reports Formen cards and Muster cards (per kind) apart from the vocabulary
   card totals.

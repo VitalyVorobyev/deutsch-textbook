@@ -354,8 +354,12 @@ instructions a learner needs before acting (Checkpoint, Einstufung, the unverifi
 (`src/layouts/Base.astro`). Themen is one view, every topic in curriculum order grouped by level,
 and each level heading carries that level's checkpoint in one line — done with a retake, waiting
 with a way in anyway, or due; what to do next is Heute's card, and both ask `nextTopicFor`
-(`src/lib/mastery.ts`), so the goal route leads on both. Below the day's work Heute offers one
-optional Entdecken piece in a single line (`discoveryOfferFor`, `src/lib/discovery-offer.ts`):
+(`src/lib/mastery.ts`), so the goal route leads on both. Beside it Heute has two sibling card
+tiles, Wörter and Formen & Muster, each counting the run it links to by the plan that run makes
+(`planCardRun`, `src/lib/karten.ts`); each family's new cards a day are the learner's own choice
+in the profile menu
+([ADR 0032](adrs/0032-the-learner-chooses-each-card-familys-daily-budget.md)). Below the day's
+work Heute offers one optional Entdecken piece in a single line (`discoveryOfferFor`, `src/lib/discovery-offer.ts`):
 within the learner's reached level, highest level first, not read on an earlier day, rotating day by
 day so a piece passed over is not offered again tomorrow; absent once the day's piece is read or
 nothing is left. Read means the end of the text came into view after the time its German words take

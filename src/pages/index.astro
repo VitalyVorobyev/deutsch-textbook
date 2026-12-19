@@ -13,10 +13,12 @@ import {
   getCheckpoints,
   getDeckLevels,
   getLevelDoors,
+  getMusterCards,
   getPlacements,
   getTopicNodes,
 } from '../lib/content';
 import { getCurriculum } from '@da/content/curriculum';
+import { patternWordsOf } from '../lib/karten';
 import { probeFamilies } from '../lib/probes';
 import { withBase } from '../lib/url';
 import { decksOf } from '../lib/vocab-mastery';
@@ -26,6 +28,17 @@ const nodes = await getTopicNodes();
 const deckLevels = await getDeckLevels();
 const doors = await getLevelDoors();
 const { spine } = getCurriculum();
+const gate = { spine, nodes, deckLevels, doors };
+
+// The two card tiles count from card identities alone, as the Karten page's buttons do
+// (src/lib/karten.ts): word cards per deck, and the pattern family — Formen cards, built beside
+// the word cards, and Muster cards, which are never among them.
+const wordDecks = decksOf(cards);
+const patterns = patternWordsOf([...cards, ...(await getMusterCards())]);
+const cardTiles = [
+  { href: withBase('/ueben/karten/woerter'), label: 'karten.reviewWords', source: { decks: wordDecks } },
+  { href: withBase('/ueben/karten/formen'), label: 'karten.reviewPatterns', source: { patterns } },
+] as const;
 
 // Probe families are pure content, so they are derived at build time; the backlog card
 // island only joins them against the attempt log (probe state is never stored). Same
@@ -121,16 +134,22 @@ const discovery = (
 
   <ProbeBacklog client:only="react" families={families} spine={spine} nodes={nodes} doors={doors} />
 
-  <div class="mt-4 grid gap-4 sm:grid-cols-2">
-    <a
-      href={withBase('/ueben/karten/woerter')}
-      class="rounded-lg border border-stone-200 bg-white p-6 hover:border-amber-400 dark:border-stone-700 dark:bg-stone-800 dark:hover:border-amber-500"
-    >
-      <DueBadge client:only="react" decks={decksOf(cards)} variant="full" gate={{ spine, nodes, deckLevels, doors }} />
-      <p class="mt-3 text-sm font-semibold text-amber-700 dark:text-amber-400"><Chrome k="karten.reviewWords" /> →</p>
-    </a>
+  <!-- Two sibling card tiles, one per card family (ADR 0029), each counting the run it links to;
+       then the next topic. -->
+  <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      cardTiles.map((tile) => (
+        <a
+          href={tile.href}
+          class="rounded-lg border border-stone-200 bg-white p-6 hover:border-amber-400 dark:border-stone-700 dark:bg-stone-800 dark:hover:border-amber-500"
+        >
+          <DueBadge client:only="react" {...tile.source} variant="full" gate={gate} />
+          <p class="mt-3 text-sm font-semibold text-amber-700 dark:text-amber-400"><Chrome k={tile.label} /> →</p>
+        </a>
+      ))
+    }
 
-    <div class="rounded-lg border border-stone-200 bg-white p-6 dark:border-stone-700 dark:bg-stone-800">
+    <div class="rounded-lg border border-stone-200 bg-white p-6 sm:col-span-2 lg:col-span-1 dark:border-stone-700 dark:bg-stone-800">
       <NextTopic client:only="react" spine={spine} nodes={nodes} checkpoints={checkpoints} />
     </div>
   </div>

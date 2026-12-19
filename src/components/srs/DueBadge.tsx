@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { planReview, type ReviewGate, type ReviewPlanResult } from '../../lib/decks';
-import type { CardRef } from '../../lib/srs';
+import type { ReviewGate, ReviewPlanResult } from '../../lib/decks';
+import { patternCardRefs, planCardRun, type PatternWords } from '../../lib/karten';
+import type { CardFamily, CardRef } from '../../lib/srs';
 import {
   getAttempts,
   getCardStates,
@@ -9,7 +10,7 @@ import {
   withReadRetry,
 } from '../../lib/store';
 import { deckCardRefs, type DeckWords } from '../../lib/vocab-mastery';
-import { getDailyNewCards, pick } from '../../lib/prefs';
+import { getDailyNewCardsFor, pick } from '../../lib/prefs';
 import { t } from '../../lib/strings';
 import { useExplainLang, useProgressSyncRound, useUiLang } from '../hooks';
 
@@ -30,22 +31,31 @@ const UI = {
   },
 } as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
-interface Props {
-  /** The decks to count, as headwords: the badge plans from card ids alone. Handing it the built
-      cards inlined every gloss and example of the corpus into Heute — 9.2 MB to show a number. */
-  decks: DeckWords[];
+/**
+ * Which card family the badge counts, as compact card identities: the badge plans from card ids
+ * alone. Handing it the built cards inlined every gloss and example of the corpus into Heute —
+ * 9.2 MB to show a number. `decks` counts word cards (headwords per deck); `patterns` counts
+ * Formen and Muster cards (src/lib/karten.ts `patternWordsOf`), as the Karten button does.
+ */
+type Source = { decks: DeckWords[]; patterns?: never } | { patterns: PatternWords; decks?: never };
+
+type Props = Source & {
   /** compact renders just "n due" text; full renders the Today-page call to action */
   variant?: 'compact' | 'full';
   /** when set, the "new" count only counts eligible decks — must match the
       gate of the queue this badge advertises (the compact variant never
       shows fresh, so per-deck badges don't need it) */
   gate?: ReviewGate;
-}
+};
 
-export default function DueBadge({ decks, variant = 'compact', gate }: Props) {
+export default function DueBadge({ decks, patterns, variant = 'compact', gate }: Props) {
   const lang = useExplainLang();
   const uiLang = useUiLang();
-  const cards = useMemo(() => decks.flatMap(deckCardRefs), [decks]);
+  const family: CardFamily = patterns ? 'pattern' : 'vocab';
+  const cards = useMemo(
+    () => (patterns ? patternCardRefs(patterns) : (decks ?? []).flatMap(deckCardRefs)),
+    [decks, patterns],
+  );
   const [plan, setPlan] = useState<ReviewPlanResult<CardRef> | null>(null);
   const [started, setStarted] = useState(true);
   // A budget changed in the profile menu re-plans the badge on the page it was changed on.
@@ -75,15 +85,22 @@ export default function DueBadge({ decks, variant = 'compact', gate }: Props) {
     ).then(
       ([s, attempts, topics, goal]) => {
         setStarted(Object.keys(s).length > 0);
-        // The same daily budget the review page plans with, so the numbers agree.
-        const dailyNewCap = gate ? getDailyNewCards() : undefined;
-        setPlan(planReview(cards, gate, { attempts, cards: s, topics, goal }, { dailyNewCap }));
+        // The same plan, and the same daily budget, as the run the badge links to, so the
+        // numbers agree.
+        setPlan(
+          planCardRun(
+            cards,
+            gate,
+            { attempts, cards: s, topics, goal },
+            { family, dailyNewCap: getDailyNewCardsFor(family) },
+          ),
+        );
       },
       () => {
         setPlan(null);
       },
     );
-  }, [cards, gate, capRound, syncRound]);
+  }, [cards, family, gate, capRound, syncRound]);
 
   if (!plan) return null;
 

@@ -68,9 +68,10 @@ Every `ADR NNNN` mention anywhere in the repository must name an existing record
 | [`0026`](0026-a-cast-voice-is-shown-under-its-characters-name.md) | A cast voice is shown under its character's name; its id follows at the recast |
 | [`0027`](0027-a-learners-report-travels-with-the-snapshot.md) | A learner's report of a mistake is learner state, and it reaches the shared queue with the snapshot |
 | [`0028`](0028-an-exam-run-is-learner-state-and-travels-with-the-snapshot.md) | A finished exam run is learner state, and it travels with the snapshot |
-| [`0029`](0029-pattern-cards-are-a-second-card-family.md) | Pattern cards are a second card family, scheduled beside vocabulary and counted apart; card evidence only (its fresh-card order set by 0030) |
+| [`0029`](0029-pattern-cards-are-a-second-card-family.md) | Pattern cards are a second card family, scheduled beside vocabulary and counted apart; card evidence only (its fresh-card order set by 0030, its fixed daily ration superseded by 0032) |
 | [`0030`](0030-new-pattern-cards-follow-weak-focuses.md) | New pattern cards follow the learner's weak focuses, and every kind keeps a floor |
 | [`0031`](0031-heute-offers-one-entdecken-piece.md) | Heute offers one Entdecken piece a day, and a piece read to its end is remembered only to not offer it again |
+| [`0032`](0032-the-learner-chooses-each-card-familys-daily-budget.md) | The learner chooses each card family's daily budget, and the session's card steps follow it |
 
 The first eleven were accepted on 2026-10-18. They restate, as one foundational set, the decisions
 of an earlier series of 22 records. That series is in git history (`git show bae038e:docs/adrs/`),

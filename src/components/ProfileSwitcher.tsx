@@ -11,15 +11,22 @@ import {
 import {
   EXPLAIN_LANGS,
   getDailyNewCards,
+  getDailyNewPatternCards,
   pick,
   setDailyNewCards,
+  setDailyNewPatternCards,
   setExplainLang,
 } from '../lib/prefs';
-import { DAILY_NEW_CARD_CHOICES, type DailyNewCards } from '../lib/daily-new-cards';
+import {
+  DAILY_NEW_CARD_CHOICES,
+  PATTERN_DAILY_NEW_CARD_CHOICES,
+  type DailyNewCards,
+  type PatternDailyNewCards,
+} from '../lib/daily-new-cards';
 import { getSession, readSyncState, type RemoteSession } from '../lib/sync-remote';
 import { flushRemoteSync } from '../lib/autosync';
 import { markStartupSync, startupSyncExpected } from '../lib/sync-status';
-import { t } from '../lib/strings';
+import { t, type StringKey } from '../lib/strings';
 import { withBase } from '../lib/url';
 import { useExplainLang, useStartupSync, useUiLang } from './hooks';
 
@@ -102,10 +109,10 @@ const UI = {
     de: 'Neue Karten pro Tag',
   },
   newCardsHint: {
-    en: 'More new cards today means more reviews in the weeks ahead.',
-    ru: 'Чем больше новых карточек сегодня, тем больше повторений в ближайшие недели.',
-    uk: 'Що більше нових карток сьогодні, то більше повторень у найближчі тижні.',
-    de: 'Mehr neue Karten heute bedeuten mehr Wiederholungen in den nächsten Wochen.',
+    en: 'Each new card keeps coming back for months: twice the new cards, about twice the reviews.',
+    ru: 'Каждая новая карточка возвращается на повторение месяцами: вдвое больше новых — примерно вдвое больше повторений.',
+    uk: 'Кожна нова картка повертається на повторення місяцями: удвічі більше нових — приблизно вдвічі більше повторень.',
+    de: 'Jede neue Karte kommt monatelang wieder: doppelt so viele neue, etwa doppelt so viele Wiederholungen.',
   },
 } as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
@@ -168,6 +175,57 @@ function pullOncePerLoad(): void {
   );
 }
 
+/**
+ * One family's daily new-card budget in the profile menu: its name, then its choices as a radio
+ * row. Words and Formen & Muster render through this one control, so the two read as siblings.
+ */
+function BudgetChoice<N extends number>({
+  label,
+  uiLang,
+  choices,
+  value,
+  describedBy,
+  onChoose,
+}: {
+  label: StringKey;
+  uiLang: ReturnType<typeof useUiLang>;
+  choices: readonly N[];
+  value: N | undefined;
+  describedBy: string;
+  onChoose: (n: N) => void;
+}) {
+  return (
+    <div className="px-2 pb-1">
+      <p lang={uiLang} className="pb-0.5 text-[11px] text-stone-500 dark:text-stone-400">
+        {t(label, uiLang)}
+      </p>
+      <div
+        className="flex gap-1"
+        role="radiogroup"
+        aria-label={t(label, uiLang)}
+        aria-describedby={describedBy}
+      >
+        {choices.map((n) => (
+          <button
+            key={n}
+            type="button"
+            role="radio"
+            aria-checked={n === value}
+            onClick={() => onChoose(n)}
+            className={`flex-1 rounded px-1 py-1 text-xs font-semibold tabular-nums ${
+              n === value
+                ? 'bg-amber-600 text-white'
+                : 'text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700'
+            }`}
+          >
+            {n}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** How long the header keeps the offline note up after a failed pull. */
 const OFFLINE_NOTE_MS = 6_000;
 
@@ -188,6 +246,7 @@ export default function ProfileSwitcher() {
   const [menuSync, setMenuSync] = useState<SyncMenuStatus>({ kind: 'hidden' });
   const [now, setNow] = useState(0);
   const [newCards, setNewCards] = useState<DailyNewCards>();
+  const [newPatternCards, setNewPatternCards] = useState<PatternDailyNewCards>();
   const newCardsHintId = useId();
   const ref = useRef<HTMLDivElement>(null);
   const startupSync = useStartupSync();
@@ -222,6 +281,7 @@ export default function ProfileSwitcher() {
       setNow(Date.now());
       setMenuSync(syncMenuStatus(session, readSyncState(), activeId));
       setNewCards(getDailyNewCards());
+      setNewPatternCards(getDailyNewPatternCards());
     });
   }, [open, session, activeId]);
 
@@ -323,7 +383,7 @@ export default function ProfileSwitcher() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-20 mt-1 w-56 rounded-md border border-stone-200 bg-white p-1 shadow-lg dark:border-stone-700 dark:bg-stone-800"
+          className="absolute top-full right-0 z-20 mt-1 w-56 rounded-md border border-stone-200 bg-white p-1 shadow-lg dark:border-stone-700 dark:bg-stone-800"
         >
           <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-stone-400">
             {pick(lang, UI.profile)}
@@ -408,32 +468,28 @@ export default function ProfileSwitcher() {
             <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-stone-400">
               {pick(lang, UI.newCardsPerDay)}
             </p>
-            <div
-              className="flex gap-1 px-2"
-              role="radiogroup"
-              aria-label={pick(lang, UI.newCardsPerDay)}
-              aria-describedby={newCardsHintId}
-            >
-              {DAILY_NEW_CARD_CHOICES.map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  role="radio"
-                  aria-checked={n === newCards}
-                  onClick={() => {
-                    setDailyNewCards(n);
-                    setNewCards(n);
-                  }}
-                  className={`flex-1 rounded px-1.5 py-1 text-xs font-semibold tabular-nums ${
-                    n === newCards
-                      ? 'bg-amber-600 text-white'
-                      : 'text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700'
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
+            <BudgetChoice
+              label="karten.words"
+              uiLang={uiLang}
+              choices={DAILY_NEW_CARD_CHOICES}
+              value={newCards}
+              describedBy={newCardsHintId}
+              onChoose={(n) => {
+                setDailyNewCards(n);
+                setNewCards(n);
+              }}
+            />
+            <BudgetChoice
+              label="karten.patterns"
+              uiLang={uiLang}
+              choices={PATTERN_DAILY_NEW_CARD_CHOICES}
+              value={newPatternCards}
+              describedBy={newCardsHintId}
+              onChoose={(n) => {
+                setDailyNewPatternCards(n);
+                setNewPatternCards(n);
+              }}
+            />
             <p
               id={newCardsHintId}
               className="px-2 pt-1 pb-1 text-[11px] leading-snug text-stone-400"

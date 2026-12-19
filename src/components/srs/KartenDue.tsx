@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReviewGate, ReviewPlanResult } from '../../lib/decks';
 import { planKarten, type KartenPlans, type PatternWords } from '../../lib/karten';
-import { getDailyNewCards } from '../../lib/prefs';
+import { getDailyNewCards, getDailyNewPatternCards } from '../../lib/prefs';
 import type { CardRef } from '../../lib/srs';
 import {
   getAttempts,
@@ -41,8 +41,8 @@ function DueLine({ plan }: { plan: ReviewPlanResult<CardRef> }) {
 
 export default function KartenDue({ decks, patterns, gate }: Props) {
   const [plans, setPlans] = useState<KartenPlans | null>(null);
-  // A budget changed in the profile menu, or a cloud pull that merged another device's work,
-  // re-plans the lines on the page they were changed on — as Heute's tile does.
+  // A budget changed in the profile menu (either family), or a cloud pull that merged another
+  // device's work, re-plans the lines on the page they were changed on — as Heute's tiles do.
   const [capRound, setCapRound] = useState(0);
   const syncRound = useProgressSyncRound();
   useEffect(() => {
@@ -60,7 +60,13 @@ export default function KartenDue({ decks, patterns, gate }: Props) {
       ([cards, attempts, topics, goal]) => {
         if (!live) return;
         setPlans(
-          planKarten(decks, patterns, gate, { attempts, cards, topics, goal }, getDailyNewCards()),
+          planKarten(
+            decks,
+            patterns,
+            gate,
+            { attempts, cards, topics, goal },
+            { words: getDailyNewCards(), patterns: getDailyNewPatternCards() },
+          ),
         );
       },
       () => {

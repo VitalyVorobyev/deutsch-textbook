@@ -11,6 +11,14 @@ GitHub Release notes.
 
 ## [Unreleased]
 
+### Added
+
+- **Formen & Muster on Heute, and a daily amount you choose for each kind of card.** *Heute* shows
+  two matching tiles, *Wörter* and *Formen & Muster*, each with what is due and new today. In the
+  profile menu each has its own number of new cards a day: 5 to 40 for words (15 unless you change
+  it) and 5 to 30 for Formen & Muster (5 unless you change it; it was fixed at 5). The session's
+  card steps grow with the number you choose. A stored choice of 25 words now reads as 30.
+
 ### Fixed
 
 - The Windows installer builds again: two checks that failed only on Windows are corrected.

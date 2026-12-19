@@ -19,27 +19,69 @@ export type SessionStep = 0 | 1 | 2 | 3 | 4;
 export const STEP_ORDER: readonly SessionStep[] = [0, 1, 4, 2, 3];
 
 /**
- * Cards in the pattern step: due ones first, then fresh ones under the pattern family's own daily
- * ration (`PATTERN_DAILY_NEW_CARDS`), in the order the weak focuses set (`orderPatternFresh`,
- * src/lib/pattern-pacing.ts) — the same order the Karten run deals. A Formen card asks up to three forms, so ten cards is about as long as the
- * vocabulary step. A heuristic, not a measured optimum.
+ * The vocabulary step's length at the default budget: about as many cards as fit the ~15-minute
+ * session. New cards join it only as a top-up, when some but fewer than `VOCAB_STEP_MIN_DUE`
+ * cards are due. A heuristic, not a measured optimum.
+ */
+export const VOCAB_STEP_CARDS = 15;
+export const VOCAB_STEP_MIN_DUE = 5;
+
+/**
+ * The pattern step's length at the default budget. A Formen card asks up to three forms, so ten
+ * cards is about as long as the vocabulary step. A heuristic, not a measured optimum.
  */
 export const PATTERN_STEP_CARDS = 10;
 
 /**
+ * One rule sizes both card steps: a step holds its base length, or the learner's daily new-card
+ * budget for its family when that is larger — so a budget the learner raised is a longer step
+ * rather than new cards the session can never deal, and at the default budget the session is the
+ * length it always was. The step caps due cards and the whole queue alike.
+ */
+export function stepCards(base: number, dailyNewCap: number): number {
+  return Math.max(base, dailyNewCap);
+}
+
+/**
+ * The vocabulary step's queue: due cards first, most overdue first, then new ones as a top-up
+ * under the learner's word budget, in curriculum order.
+ */
+export function planVocabStep<C extends CardRef>(
+  cards: readonly C[],
+  gate: ReviewGate,
+  ctx: ReviewContext,
+  dailyNewCap: number,
+  now?: Date,
+): ReviewPlanResult<C> {
+  const length = stepCards(VOCAB_STEP_CARDS, dailyNewCap);
+  return planReview(cards, gate, ctx, {
+    dailyNewCap,
+    maxDue: length,
+    maxTotal: length,
+    freshPolicy: { kind: 'top-up', minDue: VOCAB_STEP_MIN_DUE },
+    now,
+  });
+}
+
+/**
  * The pattern step's queue: the pattern family (Formen and Muster cards) through the one queue
- * rule, gated as the session's vocabulary step is, never spending the vocabulary ration (ADR 0029).
+ * rule, gated as the vocabulary step is, never spending the vocabulary budget (ADR 0029) — due
+ * cards first, then new ones under the learner's pattern budget, in the order the weak focuses set
+ * (`orderPatternFresh`, src/lib/pattern-pacing.ts), the same order the Karten run deals.
  */
 export function planPatternStep<C extends CardRef>(
   cards: readonly C[],
   gate: ReviewGate,
   ctx: ReviewContext,
+  dailyNewCap: number,
   now?: Date,
 ): ReviewPlanResult<C> {
+  const length = stepCards(PATTERN_STEP_CARDS, dailyNewCap);
   return planReview(cards, gate, ctx, {
     family: 'pattern',
-    maxDue: PATTERN_STEP_CARDS,
-    maxTotal: PATTERN_STEP_CARDS,
+    dailyNewCap,
+    maxDue: length,
+    maxTotal: length,
     now,
   });
 }

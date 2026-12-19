@@ -11,7 +11,12 @@ import { describe, expect, test } from 'bun:test';
 import { focusIntroducedBy } from '@da/content/focus-tags';
 import type { MusterFile, VocabEntry } from '@da/schema';
 import { buildDeck, buildMusterDeck, gradeCard, Rating, type CardDef } from '../src/lib/srs';
-import { planReview, type ReviewContext, type ReviewGate } from '../src/lib/decks';
+import {
+  PATTERN_DAILY_NEW_CARDS,
+  planReview,
+  type ReviewContext,
+  type ReviewGate,
+} from '../src/lib/decks';
 import {
   PATTERN_FOCUS,
   PATTERN_KIND_FLOOR_DAYS,
@@ -367,7 +372,10 @@ describe('through planReview', () => {
   test('the session’s pattern step and the Karten run deal the same cards in the same order', () => {
     const states = { ...produced(vocab), ...yesterdayOfEach(cards) };
     const attempts = attemptsOn('praeteritum-vollverben', 5);
-    const step = freshOf(planPatternStep(cards, gate, ctx(states, attempts), now), states);
+    const step = freshOf(
+      planPatternStep(cards, gate, ctx(states, attempts), PATTERN_DAILY_NEW_CARDS, now),
+      states,
+    );
     const run = freshOf(
       planReview(cards, gate, ctx(states, attempts), { family: 'pattern', now }),
       states,
@@ -377,7 +385,7 @@ describe('through planReview', () => {
       patternWordsOf(cards),
       gate,
       ctx(states, attempts),
-      15,
+      { words: 15, patterns: PATTERN_DAILY_NEW_CARDS },
       now,
     ).patterns.queue.filter((c) => !states[c.id]);
     expect(step.map((c) => c.id)).toEqual(run.map((c) => c.id));

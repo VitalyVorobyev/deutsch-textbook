@@ -166,20 +166,23 @@ export interface ReviewPlanOpts {
   /**
    * Which card family this queue deals (src/lib/srs.ts `CardFamily`). `vocab` (default): the
    * recognition and production cards, exactly as before pattern cards existed. `pattern`: the
-   * Formen and Muster cards — their own daily ration (`PATTERN_DAILY_NEW_CARDS` unless `dailyNewCap`
-   * says otherwise) counted over pattern cards alone, and a fresh one only for a word whose
-   * production card has been graded. A queue never mixes the two.
+   * Formen and Muster cards — their own daily budget (the learner's pattern choice, passed as
+   * `dailyNewCap`; `PATTERN_DAILY_NEW_CARDS` when none is given) counted over pattern cards
+   * alone, and a fresh one only for a word whose production card has been graded. A queue never
+   * mixes the two.
    */
   family?: CardFamily;
   /**
    * Cap on never-graded cards mixed into this one queue. Defaults to the daily cap when there is
-   * one, so a learner who chose 25 a day can be dealt 25 in one sitting, and to 15 without one.
+   * one, so a learner who chose 40 a day can be dealt 40 in one sitting, and to the family's
+   * default without one.
    */
   newLimit?: number;
   /**
    * Cap on never-graded cards of this family introduced *today*, counted across surfaces from
-   * the card states themselves. Defaults to the family's cap (DAILY_NEW_CARDS, or
-   * PATTERN_DAILY_NEW_CARDS for `pattern`) whenever a `gate` is given,
+   * the card states themselves. Every gated surface passes the learner's choice for the family
+   * (`getDailyNewCardsFor`, src/lib/prefs.ts); without one it defaults to the family's default
+   * (DAILY_NEW_CARDS, or PATTERN_DAILY_NEW_CARDS for `pattern`) whenever a `gate` is given,
    * and to no cap without one — the same carve-out eligibility already makes: the
    * per-deck page is ungated because studying one deck directly is an explicit
    * opt-in, and it should not be rationed like the daily flow.
