@@ -2,9 +2,6 @@
 
 Surfaces the learner uses, and the triaged learner feedback. The format and the ID rule are in the [backlog README](README.md).
 
-- **P25-8 · Seven top-level nav tabs** (Heute, Themen, Entdecken, Referenz, Üben, Fortschritt,
-  Über; `src/layouts/Base.astro`) is still too many, by owner ruling; required before the release
-  that reports B1 complete. First step: inventory the seven and propose merges or demotions.
 - **P25-1 · `/ueben/wortschatz` is ~22 viewport-heights at 390 px**, one card per deck. Group by
   level with collapsed sections, or a filter row; the Fortschritt per-level summary is the precedent.
 - **P25-3 · Sub-44 px touch targets on the daily loop.** Re-measure at 390 px, then apply the
@@ -35,7 +32,7 @@ Surfaces the learner uses, and the triaged learner feedback. The format and the 
   included, are reachable only from their topic page (`src/pages/topics/[...slug].astro`; no other
   route renders `ReadingText`). An extensive reader is meant to be read straight through, so it
   wants a list a learner can browse by level. First step: decide whether it is a Lesen section in
-  Entdecken or its own route, against P25-8's limit on top-level tabs.
+  Entdecken (a sub-tab of Über) or a route of its own — not a new top-level tab.
 - **APP-1 · Schreiben helper.** A learner-facing Goethe A1 Schreiben scoring and strategy note lived in the
   dev docs (`git show 6979c33:docs/a1-goethe-schreiben-helper.md`). If it is wanted, it becomes an
   in-app page.

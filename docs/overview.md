@@ -348,6 +348,13 @@ rather than on every visit after it. Content headers stay visible — a topic, d
 discovery piece or reference table is named by its title, not by the navigation — and so do
 instructions a learner needs before acting (Checkpoint, Einstufung, the unverified-practice note).
 
+**Six top-level tabs:** Heute · Themen · Üben · Referenz · Fortschritt · Über
+(`src/layouts/Base.astro`). Themen is one view, every topic in curriculum order grouped by level,
+and each level heading carries that level's checkpoint in one line — done with a retake, waiting
+with a way in anyway, or due; what to do next is Heute's card, and both ask `nextTopicFor`
+(`src/lib/mastery.ts`), so the goal route leads on both. Entdecken is Über's second sub-tab
+(`src/components/UeberNav.astro`) and keeps its `/entdecken` routes, which light the Über link.
+
 **Two rows of navigation at most.** Üben has four tabs and stays at four, so they fit a 320 px
 phone without scrolling. Everything exam-shaped lives under Prüfung: its hub (`/pruefung`) is the
 map — one card per Goethe level and one for Leben in Deutschland — and every page below it says
