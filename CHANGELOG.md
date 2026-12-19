@@ -60,6 +60,10 @@ GitHub Release notes.
 
 ### Changed
 
+- **In twelve B1 topics, Anwenden is now written work only.** Dictations and speaking prompts
+  moved out of it into their own Hören and Sprechen sets under Aufgaben, so each step of a topic's
+  Übungen does one job; ten Anwenden sets got a title that names what is left in them. Your earlier
+  answers to the moved exercises still count.
 - **Six tabs instead of seven, and Themen is one list.** The Atlas map and the Lernpfad view are
   gone: Themen opens straight on the list of all topics, and each level's heading carries its
   checkpoint — how many lessons are left, or your result with a link to take it again. Heute now

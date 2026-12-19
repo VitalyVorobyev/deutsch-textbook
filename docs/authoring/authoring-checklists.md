@@ -47,6 +47,46 @@ New topic — a topic is not done until every line here is:
 
 ---
 
+## Topic shape (the target every topic converges on)
+
+A learner opening the Übungen tab of any topic should meet the same four steps doing the same jobs.
+A new topic ships in this shape; a shipped topic is brought to it when its sets are next touched.
+`bun run activity:audit --shape` prints, per level, how many topics conform to each rule and which
+rules each topic misses. It reports and never fails; a rule moves into `bun run validate` only once
+its count of deviating topics is zero. The bands are the named constants in `SHAPE_BANDS`
+(`packages/content/src/topic-shape.ts`) and are retuned there, from the report's distributions.
+
+| Step on the page | Rule id | The target |
+| --- | --- | --- |
+| Üben | `core` | exactly one Grundübung of 8–15 items |
+| Üben | `extension` | at most one extension set, for one named extra contrast or subskill |
+| Anwenden | `application-count` | exactly one application set |
+| Anwenden | `application-size` | 5–12 items |
+| Anwenden | `application-written` | written production only: no listening, speaking or document item; at least 2 `translate` and 1 `write` |
+| Aufgaben | `task-hoeren` | a Hören task |
+| Aufgaben | `task-sprechen` | a Sprechen task |
+| Aufgaben | `task-schreiben` | from A2: a Schreiben task |
+| Aufgaben | `task-lesen` | a Lesen task wherever the topic carries a document |
+| Gezielt wiederholen | `remediation` | at most 2 sets, each of at most 18 items, each for a confusion named by learner evidence |
+| whole topic | `total` | 25–45 teaching items (pretest and probes are not counted) |
+
+Why these and not more: the first three steps are what every topic teaches, in the order
+[ADR 0019](../adrs/0019-a-topics-exercises-are-three-steps.md) fixes; one set per job keeps the page
+readable and stops a topic growing by accretion; a task per skill is what makes Aufgaben more than
+Hören; and remediation is the only step whose size follows the learner, so it is capped rather than
+prescribed.
+
+Converge in this order, because each step makes the next one measurable:
+
+1. **Split the mixed application sets.** Move listening and speaking items out of Anwenden into task
+   sets with their `skill`, and shorten `MIXED_APPLICATION_PENDING` as each set leaves it. No new
+   German is written; `application-size` and `task-sprechen` are read again only after this.
+2. **Merge over-split remediation** where a topic holds more than two drills.
+3. **Fill thin topics** up to the `total` band — new items, authored and reviewed as any others.
+4. **Add Schreiben tasks** from A2 upward.
+
+---
+
 ## Lesson cycle (required)
 
 Each topic implements **pretest → model → explanation → scaffold → fade → transfer → delayed check**:

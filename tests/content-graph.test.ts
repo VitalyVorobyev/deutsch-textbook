@@ -27,7 +27,7 @@ describe('content graph', () => {
     // the graph agrees with it, because the graph deliberately does not throw on a bad file.
     expect(graph.notes).toEqual([]);
     expect(graph.topics.size).toBe(64);
-    expect(graph.sets.size).toBe(549);
+    expect(graph.sets.size).toBe(577);
     expect(graph.readings.size).toBe(98);
     expect(graph.vocab.size).toBe(136);
     expect(graph.listening.size).toBe(176);
@@ -122,7 +122,7 @@ describe('content graph', () => {
       'lesetext-extensiv': 23,
       'lesetext-intensiv': 75,
       'lid-lektion': 12,
-      praxis: 248,
+      praxis: 276,
       pretest: 64,
       probe: 186,
       pruefungspraxis: 12,
@@ -131,7 +131,7 @@ describe('content graph', () => {
       wortnetz: 10,
       wortschatz: 136,
     });
-    expect(graph.elements.length).toBe(1089);
+    expect(graph.elements.length).toBe(1117);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
@@ -142,12 +142,12 @@ describe('content graph', () => {
       byStage.set(element.stage, (byStage.get(element.stage) ?? 0) + 1);
     for (const stage of byStage.keys()) expect(LESSON_STAGES).toContain(stage);
 
-    expect(byStage.get('transfer')).toBe(173);
+    expect(byStage.get('transfer')).toBe(201);
     expect(byStage.get('geruest')).toBe(84);
     expect(byStage.get('nachpruefung')).toBe(189);
 
     const teaching = graph.elements.filter((element) => element.activity);
-    expect(teaching).toHaveLength(279);
+    expect(teaching).toHaveLength(307);
     expect(
       Object.fromEntries(
         LEARNING_ACTIVITIES.map((activity) => [
@@ -155,7 +155,7 @@ describe('content graph', () => {
           teaching.filter((element) => element.activity === activity).length,
         ]),
       ),
-    ).toEqual({ core: 64, extension: 23, application: 77, task: 84, remediation: 31 });
+    ).toEqual({ core: 64, extension: 23, application: 77, task: 112, remediation: 31 });
     expect(
       [...graph.topics.keys()].filter(
         (topic) =>
