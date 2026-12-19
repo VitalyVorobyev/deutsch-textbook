@@ -95,6 +95,23 @@ const groups: Group[] = [
     ],
   },
   {
+    title_de: 'Ein Wort, viele Aufgaben',
+    en: 'One word, many jobs',
+    ru: 'Одно слово — много работ',
+    uk: 'Одне слово — багато робіт',
+    de: '',
+    cards: [
+      {
+        href: '/referenz/lassen',
+        title: 'lassen',
+        en: 'Allow, have done, leave, give up, suggest — the forms, the patterns and the two rules.',
+        ru: 'Разрешить, поручить, оставить, бросить, предложить — формы, схемы и два правила.',
+        uk: 'Дозволити, доручити, залишити, кинути, запропонувати — форми, схеми та два правила.',
+        de: 'Erlauben, veranlassen, zurücklassen, aufgeben, vorschlagen — die Formen, die Satzmuster und die zwei Regeln.',
+      },
+    ],
+  },
+  {
     title_de: 'Wortverbindungen',
     en: 'Words that go together',
     ru: 'Слова, которые идут вместе',
@@ -124,23 +141,6 @@ const groups: Group[] = [
         ru: 'Готовые обороты, чтобы предложить, возразить, пожаловаться и попросить.',
         uk: 'Готові звороти, щоб запропонувати, заперечити, поскаржитися й попросити.',
         de: 'Feste Wendungen zum Vorschlagen, Widersprechen, Beschweren und Bitten.',
-      },
-    ],
-  },
-  {
-    title_de: 'Ein Wort, viele Aufgaben',
-    en: 'One word, many jobs',
-    ru: 'Одно слово — много работ',
-    uk: 'Одне слово — багато робіт',
-    de: '',
-    cards: [
-      {
-        href: '/referenz/lassen',
-        title: 'lassen',
-        en: 'Allow, have done, leave, give up, suggest — the forms, the patterns and the two rules.',
-        ru: 'Разрешить, поручить, оставить, бросить, предложить — формы, схемы и два правила.',
-        uk: 'Дозволити, доручити, залишити, кинути, запропонувати — форми, схеми та два правила.',
-        de: 'Erlauben, veranlassen, zurücklassen, aufgeben, vorschlagen — die Formen, die Satzmuster und die zwei Regeln.',
       },
     ],
   },
@@ -187,23 +187,30 @@ const groups: Group[] = [
     ],
   },
 ];
+/** The group that opens the second column from `lg` up: three groups on each side. */
+const SECOND_COLUMN_FROM = 3;
 ---
 
 <Base title="Referenz">
   <!-- The highlighted nav link names the page; the description is its tooltip (docs/overview.md, "Page chrome"). -->
   <h1 class="sr-only"><Chrome k="nav.referenz" /></h1>
-  {groups.map((group, i) => (
-    <section class={i === 0 ? '' : 'mt-10'}>
-      <h2 class="text-xl font-bold" lang="de">{group.title_de}</h2>
-      <p class="mt-0.5 text-xs font-semibold uppercase tracking-wide text-amber-700"><span class="lang-en">{group.en}</span><span class="lang-ru">{group.ru}</span><span class="lang-uk">{group.uk}</span><span class="lang-de">{group.de}</span></p>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2">
-        {group.cards.map((card) => (
-          <a href={withBase(card.href)} class="rounded-xl border border-stone-200 bg-white p-5 hover:border-amber-500 dark:border-stone-700 dark:bg-stone-800">
-            <h3 class="text-lg font-semibold">{card.title}</h3>
-            <p class="mt-1 text-sm text-stone-500"><span class="lang-en">{card.en}</span><span class="lang-ru">{card.ru}</span><span class="lang-uk">{card.uk}</span><span class="lang-de">{card.de}</span></p>
-          </a>
-        ))}
-      </div>
-    </section>
-  ))}
+  <!-- Two columns of compact lists from lg up: the whole index stays on one screen, so a page is found by looking, not by scrolling. -->
+  <div class="lg:columns-2 lg:gap-8">
+    {groups.map((group, i) => (
+      <section class:list={['mb-3 break-inside-avoid', i === SECOND_COLUMN_FROM && 'lg:break-before-column']}>
+        <h2 class="flex flex-wrap items-baseline gap-x-2 text-base font-bold">
+          <span lang="de">{group.title_de}</span>
+          <span class="text-xs font-semibold uppercase tracking-wide text-amber-700"><span class="lang-en">{group.en}</span><span class="lang-ru">{group.ru}</span><span class="lang-uk">{group.uk}</span><span class="lang-de">{group.de}</span></span>
+        </h2>
+        <div class="mt-1.5 divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white dark:divide-stone-700 dark:border-stone-700 dark:bg-stone-800">
+          {group.cards.map((card) => (
+            <a href={withBase(card.href)} class="block px-4 py-1 hover:bg-amber-50 dark:hover:bg-stone-700">
+              <h3 class="text-base font-semibold" lang="de">{card.title}</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400"><span class="lang-en">{card.en}</span><span class="lang-ru">{card.ru}</span><span class="lang-uk">{card.uk}</span><span class="lang-de">{card.de}</span></p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 </Base>

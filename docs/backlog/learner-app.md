@@ -2,8 +2,10 @@
 
 Surfaces the learner uses, and the triaged learner feedback. The format and the ID rule are in the [backlog README](README.md).
 
-- **P25-3 · Sub-44 px touch targets on the daily loop.** Re-measure at 390 px, then apply the
-  `min-h-11 sm:min-h-0` pattern; one pass, no redesign.
+- **P25-3 · Tablet touch targets.** `bun run app:audit` finds no target under 44 px at 390 px, but
+  at 768 px the `min-h-11 sm:min-h-0` pattern hands a touch tablet the desktop density (the header,
+  breadcrumbs, exercise buttons, Karten tabs). A `pointer-coarse:` variant instead of `sm:` would
+  follow the input device rather than the width.
 - **P24-5 · Cross-links and Referenz IA, what remains.** In-page anchor navigation for the long
   reference pages, and finer per-section edges where the data supports them
   ([ADR 0001](../adrs/0001-repository-is-the-content-database.md): add the datum, never a link).
@@ -57,8 +59,6 @@ Triaged from `feedback.md`, which holds only raw capture.
   (`content/exercises/a2/trennbare-verben.yaml`, `cloze-trennbar-untrennbar`). Re-author to one shape.
 - **F-10 · No topic teaches that an event noun takes *zu*** (*zur Führung*). First step:
   `bun scripts/grammar-depth.ts --thin` for a tag to recycle.
-- **F-11 · Mobile sweep.** A phone-width pass over Heute, Üben, a topic page and Fortschritt,
-  listing what a hand reaches; with P25-3.
 - **F-12 · Eight reflexive verbs ship two cards, one per Wortliste key** — an A2 bare key and a
   B1 `sich` key (`bewerben`, `bedanken`, `verlieben`, `beschweren`, `beeilen`, `freuen`, `kümmern`,
   `entscheiden`), all `cards: both`. Since the shown headword is derived (`shownHeadword`,

@@ -29,7 +29,7 @@ const tabs = [
         {...hintAttrs(tab.hint)}
         aria-current={tab.id === active ? 'page' : undefined}
         class:list={[
-          '-mb-px border-b-2 py-2 font-medium whitespace-nowrap',
+          '-mb-px border-b-2 py-3 font-medium whitespace-nowrap sm:py-2',
           tab.id === active
             ? 'border-amber-600 text-amber-700 dark:border-amber-400 dark:text-amber-400'
             : 'border-transparent text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100',

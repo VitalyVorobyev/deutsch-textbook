@@ -133,7 +133,7 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
               check();
             }}
             style={{ width: `${gapWidthCh(typed)}ch` }}
-            className="mx-1 min-h-10 max-w-full rounded border-b-2 border-stone-400 bg-transparent px-1 text-center outline-none focus:border-amber-500 sm:min-h-0"
+            className="mx-1 min-h-11 max-w-full rounded border-b-2 border-stone-400 bg-transparent px-1 text-center outline-none focus:border-amber-500 sm:min-h-0"
             autoCapitalize="off"
             autoCorrect="off"
             autoComplete="off"
@@ -180,7 +180,7 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
                 lang="de"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => insertChar(ch)}
-                className="min-h-10 w-10 rounded-md border border-stone-300 py-1 text-sm font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-200 dark:hover:bg-stone-700 sm:min-h-0 sm:w-9"
+                className="min-h-11 w-11 rounded-md sm:min-h-10 sm:w-10 border border-stone-300 py-1 text-sm font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-200 dark:hover:bg-stone-700 sm:min-h-0 sm:w-9"
               >
                 {ch}
               </button>

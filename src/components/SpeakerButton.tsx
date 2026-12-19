@@ -18,7 +18,7 @@ export default function SpeakerButton({ text, rate, slow = false, className = ''
       aria-label={slow ? 'Langsam anhören' : 'Anhören'}
       title={slow ? 'Langsam anhören' : 'Anhören'}
       onClick={() => speakGerman(text, { rate: rate ?? (slow ? SLOW_RATE : undefined) })}
-      className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-md align-middle text-base leading-none hover:bg-stone-100 sm:min-h-8 sm:min-w-8 dark:hover:bg-stone-700 ${className}`}
+      className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-md align-middle text-base leading-none hover:bg-stone-100 sm:min-h-8 sm:min-w-8 dark:hover:bg-stone-700 ${className}`}
     >
       {slow ? '🐢' : '🔊'}
     </button>

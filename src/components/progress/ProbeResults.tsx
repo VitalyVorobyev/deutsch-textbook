@@ -84,7 +84,7 @@ export function ProbeResults({ families, labels, topicPaths, attempts, lang }: P
                   {path ? (
                     <a
                       href={path}
-                      className="font-medium hover:text-amber-700 hover:underline dark:hover:text-amber-400"
+                      className="inline-flex min-h-11 items-center font-medium sm:min-h-0 hover:text-amber-700 hover:underline dark:hover:text-amber-400"
                     >
                       {title}
                     </a>

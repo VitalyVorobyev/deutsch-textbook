@@ -178,7 +178,7 @@ export default function TopicProgress(props: Props) {
           <button
             type="button"
             onClick={() => void setManual('reopened')}
-            className="rounded-md border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-600 hover:border-amber-500 dark:border-stone-600 dark:text-stone-300"
+            className="inline-flex min-h-11 items-center sm:min-h-0 rounded-md border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-600 hover:border-amber-500 dark:border-stone-600 dark:text-stone-300"
           >
             {pick(lang, UI.reopen)}
           </button>
@@ -187,7 +187,7 @@ export default function TopicProgress(props: Props) {
             <button
               type="button"
               onClick={() => void setManual('learned')}
-              className="rounded-md border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-600 hover:border-emerald-500 dark:border-stone-600 dark:text-stone-300"
+              className="inline-flex min-h-11 items-center sm:min-h-0 rounded-md border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-600 hover:border-emerald-500 dark:border-stone-600 dark:text-stone-300"
             >
               {pick(lang, UI.markLearned)}
             </button>
@@ -197,7 +197,7 @@ export default function TopicProgress(props: Props) {
           <button
             type="button"
             onClick={() => void setManual(null)}
-            className="text-xs text-stone-400 hover:text-stone-600 dark:hover:text-stone-200"
+            className="inline-flex min-h-11 items-center sm:min-h-0 text-xs text-stone-400 hover:text-stone-600 dark:hover:text-stone-200"
             title={pick(lang, UI.clearManual)}
           >
             ↺ {pick(lang, UI.auto)}

@@ -96,7 +96,7 @@ const formName = new Map(data.forms.map((form) => [form.id, form.name_de]));
       <section>
         <h3 lang="de" class="mb-4 text-xl font-bold">{axisLabels[group.axis]}</h3>
         <div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-700">
-          <table class="w-full min-w-[52rem] border-collapse text-sm">
+          <table class="stack-table w-full min-w-[52rem] border-collapse text-sm">
             <thead class="bg-stone-50 text-left dark:bg-stone-800">
               <tr>
                 <th class="px-4 py-3 font-semibold">Form</th>
@@ -126,7 +126,7 @@ const formName = new Map(data.forms.map((form) => [form.id, form.name_de]));
                           {taughtIn(form.focus).map((topic) => (
                             <a
                               href={withBase(topicPath(topic))}
-                              class="rounded border border-stone-200 px-1.5 py-0.5 text-[11px] text-stone-500 hover:border-amber-500 hover:text-amber-700 dark:border-stone-600 dark:text-stone-400"
+                              class="inline-flex min-h-11 items-center rounded border border-stone-200 px-1.5 py-0.5 text-[11px] sm:min-h-0 text-stone-500 hover:border-amber-500 hover:text-amber-700 dark:border-stone-600 dark:text-stone-400"
                             >
                               <span lang="de">{topic.title_de}</span>
                               <span class="ml-1 opacity-60">{topic.level}</span>
@@ -171,11 +171,11 @@ const formName = new Map(data.forms.map((form) => [form.id, form.name_de]));
           <span class="lang-ru">{paradigm.caption.ru}</span>
           {paradigm.caption.uk && <span class="lang-uk">{paradigm.caption.uk}</span>}
         </p>
-        <div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-700">
-          <table class="w-full min-w-[48rem] border-collapse text-sm">
+        <div class="scroll-hint overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-700">
+          <table class="w-full min-w-[48rem] border-collapse text-sm md:min-w-0">
             <thead class="bg-stone-50 text-left dark:bg-stone-800">
               <tr>
-                <th class="px-4 py-3 font-semibold">Form</th>
+                <th class="sticky left-0 z-10 bg-stone-50 px-4 py-3 font-semibold dark:bg-stone-800">Form</th>
                 {paradigm.verbs.map((verb) => (
                   <th class="px-4 py-3 font-semibold">
                     <span lang="de">{verb.infinitive}</span>
@@ -193,12 +193,12 @@ const formName = new Map(data.forms.map((form) => [form.id, form.name_de]));
             <tbody>
               {paradigm.rows.map((row) => (
                 <tr class="border-t border-stone-200 align-top dark:border-stone-700">
-                  <th class="px-4 py-3 text-left font-semibold">
+                  <th class="sticky left-0 z-10 bg-stone-50 px-4 py-3 text-left font-semibold dark:bg-stone-900">
                     <span lang="de">{formName.get(row.form)}</span>
                     <span lang="de" class="block text-[11px] font-normal text-stone-400">{row.person}</span>
                   </th>
                   {row.cells.map((cell) => (
-                    <td lang="de" class="px-4 py-3 whitespace-nowrap">{cell}</td>
+                    <td lang="de" class="px-4 py-3">{cell}</td>
                   ))}
                 </tr>
               ))}

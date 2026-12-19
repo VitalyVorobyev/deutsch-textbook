@@ -509,7 +509,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
           <button
             type="button"
             onClick={() => skip(skipTarget)}
-            className="text-xs text-stone-400 hover:text-stone-600 dark:hover:text-stone-300"
+            className="min-h-11 text-xs text-stone-400 hover:text-stone-600 dark:hover:text-stone-300 sm:min-h-0"
           >
             {t('action.skip', uiLang)}
           </button>

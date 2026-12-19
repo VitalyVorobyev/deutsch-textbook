@@ -56,7 +56,7 @@ const byLevel = [...new Set(verbs.map((v) => v.level))]
 ---
 
 <Base title="Verbformen">
-  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
+  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="-my-3 inline-flex min-h-11 items-center sm:my-0 sm:min-h-0 hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
   <header>
     <h1 class="text-3xl font-bold">Verbformen</h1>
     <p class="mt-2 max-w-2xl text-stone-500">
@@ -71,7 +71,7 @@ const byLevel = [...new Set(verbs.map((v) => v.level))]
     <section class="mt-10">
       <h2 class="mb-4 text-2xl font-bold">{group.level} · {group.rows.length} Verben</h2>
       <div class="overflow-x-auto">
-        <table class="w-full min-w-[36rem] border-collapse text-sm">
+        <table class="stack-table w-full min-w-[36rem] border-collapse text-sm">
           <thead>
             <tr class="border-b-2 border-stone-300 text-left align-bottom dark:border-stone-600">
               <th class="py-2 pr-4 font-semibold">Infinitiv</th>
@@ -89,7 +89,7 @@ const byLevel = [...new Set(verbs.map((v) => v.level))]
                   {r.ipa && <span class="mt-0.5 block text-xs text-stone-400">[{r.ipa}]</span>}
                 </td>
                 <td class="py-2 pr-4" lang="de">{r.praesens_3sg ?? '—'}</td>
-                <td class="py-2 pr-4 whitespace-nowrap" lang="de">{perfekt(r)}</td>
+                <td class="py-2 pr-4 lg:whitespace-nowrap" lang="de">{perfekt(r)}</td>
                 <td class="py-2">
                   <span class="lang-en">{r.en}</span>
                   <span class="lang-ru">{r.ru}</span>

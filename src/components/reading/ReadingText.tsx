@@ -223,7 +223,7 @@ export default function ReadingText({ readingId, reading, narration, scene }: Pr
           type="button"
           onClick={playAll}
           disabled={fallbackPlaying}
-          className="min-h-10 rounded-md bg-stone-800 px-4 text-sm font-semibold text-white disabled:opacity-50 dark:bg-stone-200 dark:text-stone-900"
+          className="min-h-11 rounded-md bg-stone-800 px-4 sm:min-h-10 text-sm font-semibold text-white disabled:opacity-50 dark:bg-stone-200 dark:text-stone-900"
         >
           {fallbackPlaying ? '…' : '▶ Gesamten Text anhören'}
         </button>

@@ -12,7 +12,7 @@ const data = wordUsesReferenceSchema.parse(entry.data);
 ---
 
 <Base title={data.word}>
-  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
+  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="-my-3 inline-flex min-h-11 items-center sm:my-0 sm:min-h-0 hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
   <header>
     <h1 lang="de" class="text-3xl font-bold tracking-tight">{data.word}</h1>
     <p class="mt-2 max-w-3xl text-stone-500 dark:text-stone-400">

@@ -123,7 +123,7 @@ const activeItem = nav.find(isActive);
           every page (it was 103 px on a phone, 83 px at 700 px). `relative` anchors the phone
           menu's panel to the full header width rather than to its button. */}
       <div class="relative mx-auto flex max-w-4xl items-center gap-x-3 px-4 py-1.5 md:gap-x-4 md:py-3">
-        <a href={home} class="shrink-0 text-base font-bold tracking-tight text-stone-900 sm:text-lg dark:text-stone-100">
+        <a href={home} class="inline-flex min-h-11 shrink-0 items-center text-base font-bold tracking-tight text-stone-900 sm:min-h-0 sm:text-lg dark:text-stone-100">
           Deutsch-<span class="text-amber-600 dark:text-amber-400">Atlas</span>
         </a>
         {/* ≥768px: the flat link row. Each link's tooltip is its page's description. */}
@@ -182,7 +182,7 @@ const activeItem = nav.find(isActive);
           <button
             type="button"
             id="theme-toggle"
-            class="rounded-md border border-stone-300 px-2.5 py-1.5 text-xs dark:border-stone-600 sm:px-2 sm:py-1"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-stone-300 px-2.5 py-1.5 text-xs dark:border-stone-600 sm:min-h-0 sm:min-w-0 sm:px-2 sm:py-1"
             aria-label="Toggle dark mode"
           >
             <span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span>
@@ -206,6 +206,9 @@ const activeItem = nav.find(isActive);
       import { setTheme } from '../lib/prefs';
       import { applyHints } from '../lib/nav-hints';
       import { initSiehe } from '../lib/siehe';
+      import { labelStackTables } from '../lib/stack-table';
+
+      labelStackTables();
 
       // Navigation state only; a refused sessionStorage costs the way back, never the page.
       try {
