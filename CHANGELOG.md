@@ -13,6 +13,11 @@ GitHub Release notes.
 
 ### Added
 
+- **Adjektivendungen & Partizipien, a new Referenz page.** The one question behind every ending
+  (does the article word already show the case?), the three tables with a real phrase in every
+  cell and the signal-carrying endings marked, the short *-en* rule, Partizip I and II before a
+  noun, comparative and superlative before a noun, and five typical mistakes. Topics that teach
+  adjective endings and participles link to it.
 - **Stammformen: every verb with its Präteritum.** Referenz → Verbformen is now one alphabetical
   list of all 759 verbs of the course with Präsens, Präteritum and Perfekt side by side. Strong
   and mixed verbs are marked on the form that changes (*fährt · fuhr · ist gefahren*); a chip
