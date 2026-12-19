@@ -306,7 +306,7 @@ function checkIpa(where: string, e: VocabEntry): void {
 
 // A reflexive verb's form fields must carry `sich`, because both consumers
 // *compose* a claim out of them: the flashcard back (`deDetail` in
-// src/lib/srs.ts) and the Verbformen reference page both render
+// src/lib/srs.ts) and the Stammformen reference page both render
 // `hat ${partizip2}`. A bare participle there does not merely omit the
 // pronoun — it teaches `hat gefreut`, and it collapses the minimal pairs the
 // decks are built on (`treffen`/`sich treffen`, `anziehen`/`sich anziehen`
@@ -324,7 +324,7 @@ function checkReflexiveForms(where: string, e: VocabEntry): void {
     if (value && !/\bsich\b/.test(value))
       fail(
         `${where} → "${e.de}"`,
-        `reflexive verb but ${field} "${value}" has no "sich" — the flashcard and Verbformen compose it into a form the learner is meant to produce`,
+        `reflexive verb but ${field} "${value}" has no "sich" — the flashcard and Stammformen compose it into a form the learner is meant to produce`,
       );
   }
 }

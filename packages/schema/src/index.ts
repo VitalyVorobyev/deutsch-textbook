@@ -169,7 +169,7 @@ export const IRREGULAR_T_VERBS = [
 ] as const;
 
 /** Inseparable prefixes, which may stack (`miss-ver-stehen`, `an-er-kennen` after its particle). */
-const INSEPARABLE_PREFIXES = [
+export const INSEPARABLE_PREFIXES = [
   'miss',
   'über',
   'unter',
@@ -184,13 +184,40 @@ const INSEPARABLE_PREFIXES = [
   'zer',
   'ent',
   'emp',
-];
+] as const;
 
 function isPrefixedForm(word: string, base: string): boolean {
   if (word === base) return true;
   return INSEPARABLE_PREFIXES.some(
     (p) => word.startsWith(p) && isPrefixedForm(word.slice(p.length), base),
   );
+}
+
+/**
+ * A verb's separable particle and the finite verb behind it, read off `praesens_3sg`: every
+ * token after the finite verb but `sich` is the particle (`kauft ein` → `ein` + `kaufen`,
+ * `gibt bekannt` → `bekannt` + `geben`, `lebt sich auseinander` → `auseinander` + `leben`).
+ * `spaced` says the infinitive writes the particle as a word of its own (`bekannt geben`).
+ * Undefined when the infinitive does not begin with the particle the present tense shows — the
+ * two fields disagree, and nothing built on them can be trusted.
+ */
+export function separableSplit(entry: {
+  de: string;
+  praesens_3sg?: string;
+}): { particle: string; finite: string; spaced: boolean } | undefined {
+  const infinitive = entry.de.replace(/^sich /, '');
+  const particle = (entry.praesens_3sg ?? '')
+    .split(' ')
+    .slice(1)
+    .filter((token) => token !== 'sich');
+  if (particle.length === 0) return { particle: '', finite: infinitive, spaced: false };
+  const spaced = `${particle.join(' ')} `;
+  const joined = particle.join('');
+  if (infinitive.startsWith(spaced))
+    return { particle: particle.join(' '), finite: infinitive.slice(spaced.length), spaced: true };
+  if (infinitive.startsWith(joined))
+    return { particle: joined, finite: infinitive.slice(joined.length), spaced: false };
+  return undefined;
 }
 
 /**
@@ -205,18 +232,7 @@ export function needsPraeteritum(entry: {
   praesens_3sg?: string;
 }): boolean {
   if (entry.partizip2?.endsWith('en')) return true;
-  const infinitive = entry.de.replace(/^sich /, '');
-  const particle = (entry.praesens_3sg ?? '')
-    .split(' ')
-    .slice(1)
-    .filter((token) => token !== 'sich');
-  let finite = infinitive;
-  if (particle.length > 0) {
-    const spaced = `${particle.join(' ')} `;
-    const joined = particle.join('');
-    if (infinitive.startsWith(spaced)) finite = infinitive.slice(spaced.length);
-    else if (infinitive.startsWith(joined)) finite = infinitive.slice(joined.length);
-  }
+  const finite = separableSplit(entry)?.finite ?? entry.de.replace(/^sich /, '');
   return IRREGULAR_T_VERBS.some((base) => isPrefixedForm(finite, base));
 }
 

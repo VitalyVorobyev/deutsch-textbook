@@ -1,106 +1,184 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import MusterFilter from '../../components/reference/MusterFilter.astro';
+import StammCell from '../../components/reference/StammCell.astro';
+import { buildStammformen } from '../../lib/stammformen';
 import { withBase } from '../../lib/url';
-import { shownHeadword } from '@da/schema/headword';
 
-// Derived at build time from the vocab decks: this table is generated from the
-// same YAML that builds the flashcards, so the forms here cannot drift from the
-// cards that teach the verbs. Nothing is hand-maintained.
+// Built from the vocab decks, the same fields the flashcards and the Formen card read, so a form
+// here cannot drift from the card that drills it. Where a deck gives no Präteritum, the verb is
+// weak by the schema's own rule and the form is derived (src/lib/stammformen.ts).
 const vocab = await getCollection('vocab');
-
-interface VerbRow {
-  /** the raw key — sorts the table, so no row moves */
-  key: string;
-  /** the infinitive as printed: `sich gewöhnen` for the key `gewöhnen` */
-  de: string;
-  ipa?: string;
-  praesens_3sg?: string;
-  partizip2?: string;
-  aux?: string;
-  valence?: string;
-  en: string;
-  ru: string;
-  uk?: string;
-  level: string;
-}
-
-const verbs: VerbRow[] = vocab.flatMap((v) =>
-  v.data.entries
-    .filter((e) => e.pos === 'verb')
-    .map((e) => ({
-      key: e.de,
-      de: shownHeadword(e),
-      ipa: e.ipa,
-      praesens_3sg: e.praesens_3sg,
-      partizip2: e.partizip2,
-      aux: e.aux,
-      valence: e.valence,
-      en: e.en,
-      ru: e.ru,
-      uk: e.uk,
-      level: v.data.level,
-    })),
-);
-
-// The Perfekt auxiliary as the course writes it (mirrors the flashcard back).
-const AUX_PREFIX: Record<string, string> = { haben: 'hat', sein: 'ist', 'haben/sein': 'hat/ist' };
-const perfekt = (r: VerbRow) => (r.partizip2 ? `${AUX_PREFIX[r.aux ?? 'haben']} ${r.partizip2}` : '—');
-
-const byLevel = [...new Set(verbs.map((v) => v.level))]
-  .sort()
-  .map((level) => ({
-    level,
-    rows: verbs.filter((v) => v.level === level).sort((a, b) => a.key.localeCompare(b.key, 'de')),
-  }));
+const groups = buildStammformen(vocab.map((v) => ({ level: v.data.level, entries: v.data.entries })));
+const count = groups.reduce((sum, g) => sum + g.rows.length, 0);
+const irregular = groups.reduce((sum, g) => sum + g.rows.filter((r) => r.irregular).length, 0);
+const zeitformen = withBase('/referenz/zeitformen');
 ---
 
-<Base title="Verbformen">
+<Base title="Stammformen">
   <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="-my-3 inline-flex min-h-11 items-center sm:my-0 sm:min-h-0 hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
   <header>
-    <h1 class="text-3xl font-bold">Verbformen</h1>
+    <h1 class="text-3xl font-bold">Stammformen</h1>
     <p class="mt-2 max-w-2xl text-stone-500">
-      <span class="lang-en">Every verb the course teaches, with its 3rd-person present and its Perfekt. The table is built from the vocabulary decks, so the forms here are exactly the ones on the flashcards. This page lists the verbs; <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/zeitformen')}>Zeitformen &amp; Modus</a> explains the forms themselves.</span>
-      <span class="lang-ru">Все глаголы курса с формой 3-го лица настоящего времени и Perfekt. Таблица собирается из словарных колод, поэтому формы здесь те же, что и на карточках. Эта страница перечисляет глаголы; сами формы объясняет <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/zeitformen')}>Zeitformen &amp; Modus</a>.</span>
-      <span class="lang-uk">Усі дієслова курсу з формою 3-ї особи теперішнього часу та Perfekt. Таблиця збирається зі словникових колод, тож форми тут ті самі, що й на картках. Ця сторінка перелічує дієслова; самі форми пояснює <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/zeitformen')}>Zeitformen &amp; Modus</a>.</span>
-      <span class="lang-de">Jedes Verb, das der Kurs unterrichtet, mit der 3. Person Präsens und dem Perfekt. Die Tabelle entsteht aus den Wortschatz-Decks, die Formen hier sind also genau die auf den Karten. Diese Seite listet die Verben auf; <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/zeitformen')}>Zeitformen &amp; Modus</a> erklärt die Formen selbst.</span>
+      <span class="lang-en">Every verb the course teaches, with its principal parts: the present (er/sie/es), the Präteritum and the Perfekt. Where the stem changes — the strong and mixed verbs — the form is marked; those are the forms to learn by heart, and every other verb follows the rule. Search by the infinitive or by any form: <em lang="de">fuhr</em> finds <em lang="de">fahren</em>. The list is built from the vocabulary decks, so its forms are exactly the ones on the flashcards. When each tense is used is explained in <a class="font-medium underline decoration-amber-500 underline-offset-2" href={zeitformen}>Zeitformen &amp; Modus</a>.</span>
+      <span class="lang-ru">Все глаголы курса и их основные формы: настоящее время (er/sie/es), Präteritum и Perfekt. Если корень меняется, как у сильных и смешанных глаголов, форма выделена — именно такие формы приходится заучивать, остальные строятся по правилу. Искать можно по инфинитиву или по любой форме: <em lang="de">fuhr</em> выведет на <em lang="de">fahren</em>. Список собран из словарных колод, поэтому формы в нём совпадают с карточками. Когда какое время употребляется, рассказано в разделе <a class="font-medium underline decoration-amber-500 underline-offset-2" href={zeitformen}>Zeitformen &amp; Modus</a>.</span>
+      <span class="lang-uk">Тут зібрано всі дієслова курсу з трьома основними формами — теперішнім часом (er/sie/es), Präteritum і Perfekt. Виділені форми — ті, де змінюється корінь: так поводяться сильні й змішані дієслова, і саме їх треба запам'ятати, а решту легко утворити за правилом. Шукати можна за інфінітивом чи будь-якою формою, наприклад за <em lang="de">fuhr</em> знайдеться <em lang="de">fahren</em>. Форми взято зі словникових колод, тож вони збігаються з картками. Як уживати кожен час, пояснює <a class="font-medium underline decoration-amber-500 underline-offset-2" href={zeitformen}>Zeitformen &amp; Modus</a>.</span>
+      <span class="lang-de">Hier stehen alle Verben des Kurses mit ihren Stammformen: 3. Person Präsens, Präteritum und Perfekt. Wo sich der Stamm ändert, bei den starken und gemischten Verben, ist die Form hervorgehoben. Diese Formen lernst du am besten auswendig; alle anderen bildest du nach der Regel. Du kannst nach dem Infinitiv oder nach jeder Form suchen: Mit <em>fuhr</em> findest du <em>fahren</em>. Die Liste entsteht aus den Wortschatz-Decks, die Formen sind also genau die auf deinen Karten. Wann du welche Zeitform brauchst, erklärt <a class="font-medium underline decoration-amber-500 underline-offset-2" href={zeitformen}>Zeitformen &amp; Modus</a>.</span>
     </p>
+    <p class="mt-1 text-xs text-stone-400">{count} Verben · {irregular} unregelmäßig</p>
   </header>
 
-  {byLevel.map((group) => (
-    <section class="mt-10">
-      <h2 class="mb-4 text-2xl font-bold">{group.level} · {group.rows.length} Verben</h2>
-      <div class="overflow-x-auto">
-        <table class="stack-table w-full min-w-[36rem] border-collapse text-sm">
-          <thead>
-            <tr class="border-b-2 border-stone-300 text-left align-bottom dark:border-stone-600">
-              <th class="py-2 pr-4 font-semibold">Infinitiv</th>
-              <th class="py-2 pr-4 font-semibold">Präsens<span class="ml-1 font-normal text-stone-400">er/sie/es</span></th>
-              <th class="py-2 pr-4 font-semibold">Perfekt</th>
-              <th class="py-2 font-semibold">Bedeutung</th>
-            </tr>
-          </thead>
-          <tbody>
-            {group.rows.map((r) => (
-              <tr class="border-b border-stone-100 align-top dark:border-stone-800">
-                <td class="py-2 pr-4">
-                  <span lang="de" class="font-semibold">{r.de}</span>
-                  {r.valence && <span class="ml-2 whitespace-nowrap rounded bg-stone-100 px-1.5 py-0.5 text-xs text-stone-500 dark:bg-stone-800 dark:text-stone-400">{r.valence}</span>}
-                  {r.ipa && <span class="mt-0.5 block text-xs text-stone-400">[{r.ipa}]</span>}
-                </td>
-                <td class="py-2 pr-4" lang="de">{r.praesens_3sg ?? '—'}</td>
-                <td class="py-2 pr-4 lg:whitespace-nowrap" lang="de">{perfekt(r)}</td>
-                <td class="py-2">
-                  <span class="lang-en">{r.en}</span>
-                  <span class="lang-ru">{r.ru}</span>
-                  {r.uk && <span class="lang-uk">{r.uk}</span>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  ))}
+  <MusterFilter toggle="referenz.irregularOnly" />
 
+  <nav data-filter-chips aria-label="Alphabet" class="mt-4 flex flex-wrap gap-1.5">
+    {groups.map((g) => (
+      <a href={`#${g.id}`} class="inline-flex min-w-11 sm:min-w-7 min-h-11 items-center justify-center rounded border border-stone-200 px-3 py-0.5 sm:min-h-0 sm:px-2 text-center text-xs text-stone-600 hover:border-amber-500 hover:text-amber-700 dark:border-stone-600 dark:text-stone-300">{g.letter}</a>
+    ))}
+  </nav>
+
+  <table class="stammformen mt-6 w-full text-sm">
+    <thead>
+      <tr><th>Infinitiv</th><th>Präsens<span>er/sie/es</span></th><th>Präteritum</th><th>Perfekt</th></tr>
+    </thead>
+    {groups.map((g) => (
+      <tbody data-filter-group>
+        <tr class="sf-letter"><th colspan="4" id={g.id} lang="de">{g.letter}</th></tr>
+        {g.rows.map((r) => (
+          <tr data-filter-row data-search={r.search} data-filter-flag={r.irregular ? '' : undefined}>
+            <th scope="row"><span lang="de" class="sf-inf">{r.infinitive}</span> <span class={`sf-lvl sf-${r.level}`}>{r.level}</span><span class="sf-m"><span class="lang-en">{r.en}</span><span class="lang-ru">{r.ru}</span>{r.uk && <span class="lang-uk">{r.uk}</span>}<span class="lang-de"></span></span></th>
+            <StammCell form={r.praesens} /><StammCell form={r.praeteritum} /><StammCell form={r.perfekt} />
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
 </Base>
+
+<style is:global>
+  /* Plain selectors rather than utility classes: the table has some 760 rows, and a class list per
+     cell would multiply the page's weight. The phone layout puts the infinitive and its meaning on
+     one line and the three forms on the next, in the header's order — no sideways scroll. */
+  .stammformen {
+    border-collapse: collapse;
+  }
+  .stammformen th,
+  .stammformen td {
+    padding: 0.5rem 1rem 0.5rem 0;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+  .stammformen thead th {
+    vertical-align: bottom;
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-stone-300);
+  }
+  .stammformen thead th span {
+    margin-left: 0.25rem;
+    font-weight: 400;
+    color: var(--color-stone-400);
+  }
+  .stammformen tbody tr {
+    border-bottom: 1px solid var(--color-stone-100);
+  }
+  .stammformen .sf-letter th {
+    padding-top: 1.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    scroll-margin-top: 5rem;
+    border-bottom: 2px solid var(--color-stone-300);
+  }
+  .stammformen .sf-inf {
+    font-weight: 600;
+  }
+  .stammformen .sf-lvl {
+    margin-left: 0.25rem;
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.375rem;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .stammformen .sf-A1 { background: var(--color-emerald-100); color: var(--color-emerald-800); }
+  .stammformen .sf-A2 { background: var(--color-amber-100); color: var(--color-amber-800); }
+  .stammformen .sf-B1 { background: var(--color-sky-100); color: var(--color-sky-800); }
+  .stammformen .sf-B2 { background: var(--color-violet-100); color: var(--color-violet-800); }
+  .stammformen .sf-m {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--color-stone-500);
+  }
+  .stammformen b {
+    font-weight: 600;
+    color: var(--color-amber-800);
+  }
+  [data-theme='dark'] .stammformen thead th,
+  [data-theme='dark'] .stammformen .sf-letter th {
+    border-color: var(--color-stone-600);
+  }
+  [data-theme='dark'] .stammformen tbody tr {
+    border-color: var(--color-stone-800);
+  }
+  [data-theme='dark'] .stammformen .sf-m {
+    color: var(--color-stone-400);
+  }
+  [data-theme='dark'] .stammformen b {
+    color: var(--color-amber-300);
+  }
+  [data-theme='dark'] .stammformen .sf-A1 { background: var(--color-emerald-950); color: var(--color-emerald-300); }
+  [data-theme='dark'] .stammformen .sf-A2 { background: var(--color-amber-950); color: var(--color-amber-300); }
+  [data-theme='dark'] .stammformen .sf-B1 { background: var(--color-sky-950); color: var(--color-sky-300); }
+  [data-theme='dark'] .stammformen .sf-B2 { background: var(--color-violet-950); color: var(--color-violet-300); }
+  /* Fixed columns, so the filter hiding rows never makes the table jump. */
+  @media (min-width: 40rem) {
+    .stammformen {
+      table-layout: fixed;
+    }
+    .stammformen thead th {
+      width: 21%;
+    }
+    .stammformen thead th:first-child {
+      width: 37%;
+    }
+  }
+  @media (max-width: 39.999rem) {
+    .stammformen,
+    .stammformen thead,
+    .stammformen tbody {
+      display: block;
+    }
+    .stammformen tr {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 0.375rem;
+      padding: 0.625rem 0;
+    }
+    .stammformen th,
+    .stammformen td {
+      padding: 0;
+    }
+    .stammformen tr > th:first-child {
+      flex-basis: 100%;
+    }
+    .stammformen tr > :not(:first-child) {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .stammformen tr > :not(:first-child, :nth-child(2))::before {
+      content: '· ';
+      font-weight: 400;
+      color: var(--color-stone-400);
+    }
+    .stammformen thead tr {
+      border-bottom: 2px solid var(--color-stone-300);
+    }
+    .stammformen thead th {
+      border: 0;
+    }
+    .stammformen .sf-letter th {
+      padding-top: 1rem;
+      border: 0;
+    }
+  }
+</style>
