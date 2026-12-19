@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
-import { recommendedNext, topicCompletion, type TopicNode } from '../../lib/mastery';
+import { nextTopicFor, topicCompletion, type TopicNode } from '../../lib/mastery';
 import { dueCheckpoint, type CheckpointRef } from '../../lib/checkpoint';
-import { getAttempts, getCardStates, getTopicsState, withReadRetry } from '../../lib/store';
+import {
+  getAttempts,
+  getCardStates,
+  getLearningGoal,
+  getTopicsState,
+  withReadRetry,
+} from '../../lib/store';
 import { hasSeenData } from '../../lib/write-journal';
 import ProgressLoadError from '../ProgressLoadError';
 import { pick } from '../../lib/prefs';
@@ -39,10 +45,11 @@ export default function NextTopic({ spine, nodes, checkpoints = NO_CHECKPOINTS }
   const syncRound = useProgressSyncRound();
 
   useEffect(() => {
-    void withReadRetry(() => Promise.all([getAttempts(), getCardStates(), getTopicsState()]), {
-      surface: 'heute/next-topic',
-    }).then(
-      ([attempts, cards, topics]) => {
+    void withReadRetry(
+      () => Promise.all([getAttempts(), getCardStates(), getTopicsState(), getLearningGoal()]),
+      { surface: 'heute/next-topic' },
+    ).then(
+      ([attempts, cards, topics, goal]) => {
         // A veteran profile reading back empty is a stalled store — recommending
         // unit 1 from it is the "shows no progress" defect. Error out instead.
         if (
@@ -55,7 +62,9 @@ export default function NextTopic({ spine, nodes, checkpoints = NO_CHECKPOINTS }
         }
         setLoadError(false);
         const ctx = { attempts, cards, topics };
-        setSuggestion(recommendedNext(spine, nodes, ctx) ?? null);
+        // Goal-aware, the same answer Themen marks "aktuell": a learner who set a goal
+        // sees the next open topic on its route, not the next one in spine order.
+        setSuggestion(nextTopicFor(spine, nodes, ctx, goal) ?? null);
         setMastered(nodes.filter((n) => topicCompletion(n, ctx).tier === 'mastered').length);
         setCheckpoint(dueCheckpoint(checkpoints, nodes, ctx) ?? null);
       },
