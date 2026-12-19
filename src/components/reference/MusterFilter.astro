@@ -1,0 +1,57 @@
+---
+/**
+ * The lookup box over a page of Muster rows: typing narrows every `[data-filter-row]` to those
+ * whose `data-search` holds the query, and hides a `[data-filter-group]` left with none. The box
+ * renders `hidden` and the script reveals it, so without JavaScript the page is the plain list
+ * and shows no control that does nothing. One small page script, no island. Anchor chips inside a
+ * `[data-filter-chips]` clear the filter before they jump.
+ */
+import { t } from '../../lib/strings';
+---
+
+<div data-muster-filter hidden class="mt-6">
+  <input
+    type="search"
+    autocomplete="off"
+    spellcheck="false"
+    lang="de"
+    placeholder={t('referenz.filter', 'de')}
+    aria-label={t('referenz.filter', 'de')}
+    class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm dark:border-stone-600 dark:bg-stone-800"
+  />
+  <p data-filter-empty hidden class="mt-3 text-sm text-stone-500">{t('referenz.noMatch', 'de')}</p>
+</div>
+
+<script>
+  import { matchesQuery } from '../../lib/search-key';
+
+  for (const box of document.querySelectorAll<HTMLElement>('[data-muster-filter]')) {
+    const input = box.querySelector('input');
+    const empty = box.querySelector<HTMLElement>('[data-filter-empty]');
+    if (!input || !empty) continue;
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-filter-row]')];
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-filter-group]')];
+    const apply = () => {
+      let shown = 0;
+      for (const row of rows) {
+        const match = matchesQuery(row.dataset.search ?? '', input.value);
+        row.hidden = !match;
+        if (match) shown += 1;
+      }
+      for (const group of groups)
+        group.hidden = group.querySelector('[data-filter-row]:not([hidden])') === null;
+      empty.hidden = shown > 0;
+    };
+    input.addEventListener('input', apply);
+    // An anchor chip jumps to a group the filter may have hidden: clear the filter first.
+    for (const chip of document.querySelectorAll('[data-filter-chips] a'))
+      chip.addEventListener('click', () => {
+        if (input.value === '') return;
+        input.value = '';
+        apply();
+      });
+    box.hidden = false;
+    // A value the browser restored on back navigation filters at once.
+    apply();
+  }
+</script>

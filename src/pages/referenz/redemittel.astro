@@ -1,0 +1,70 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MusterRow from '../../components/reference/MusterRow.astro';
+import MusterFilter from '../../components/reference/MusterFilter.astro';
+import { loadAnchorSources } from '@da/content/anchors';
+import { repoRoot } from '@da/content/repo-root';
+import { groupRedemittel } from '../../lib/muster-reference';
+import { withBase } from '../../lib/url';
+
+// Rendered from the Redemittel Muster deck, grouped by the Sprachhandlung each entry names
+// (`handlung`), under the Bereich and title the DTZ list gives it (data/handlungslisten/).
+const deck = await getEntry('muster', 'muster-redemittel');
+if (!deck) throw new Error('Missing Muster deck "muster-redemittel"');
+
+const sections = loadAnchorSources('handlung', repoRoot()).flatMap((source) =>
+  source.sections.map((section) => ({
+    id: section.id,
+    de: section.de,
+    entries: section.entries.map((entry) => ({ key: entry.key, de: entry.de })),
+  })),
+);
+const { groups, unassigned } = groupRedemittel(deck.data.entries, sections);
+const count = deck.data.entries.length;
+---
+
+<Base title="Redemittel">
+  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
+  <header>
+    <h1 class="text-3xl font-bold">Redemittel</h1>
+    <p class="mt-2 max-w-2xl text-stone-500">
+      <span class="lang-en">Ready-made phrases for the things you have to do in a conversation or a letter: suggest, disagree, complain, ask for help. They are grouped by those tasks, in the order of the DTZ list of language functions. Learn each phrase whole; the example shows where it fits.</span>
+      <span class="lang-ru">Готовые обороты для того, что приходится делать в разговоре или письме: предложить, возразить, пожаловаться, попросить о помощи. Они собраны по этим речевым действиям, в порядке списка DTZ. Учите оборот целиком — пример показывает, где он уместен.</span>
+      <span class="lang-uk">Готові звороти для того, що доводиться робити в розмові чи листі: запропонувати, заперечити, поскаржитися, попросити допомоги. Їх зібрано за цими мовленнєвими діями, у порядку списку DTZ. Учіть зворот цілком — приклад показує, де він доречний.</span>
+      <span class="lang-de">Feste Wendungen für das, was Sie im Gespräch oder im Brief tun: etwas vorschlagen, widersprechen, sich beschweren, um Hilfe bitten. Sie sind nach diesen Sprachhandlungen geordnet, in der Reihenfolge der DTZ-Liste. Lernen Sie jede Wendung als Ganzes; das Beispiel zeigt, wo sie passt.</span>
+    </p>
+    <p class="mt-1 text-xs text-stone-400">{count} Einträge</p>
+  </header>
+
+  <MusterFilter />
+
+  <nav data-filter-chips aria-label="Bereiche" class="mt-4 flex flex-wrap gap-1.5">
+    {groups.map((group) => (
+      <a href={`#${group.id}`} lang="de" class="rounded border border-stone-200 px-2 py-0.5 text-xs text-stone-600 hover:border-amber-500 hover:text-amber-700 dark:border-stone-600 dark:text-stone-300">{group.de}</a>
+    ))}
+  </nav>
+
+  {groups.map((group) => (
+    <section data-filter-group id={group.id} class="mt-10 scroll-mt-20">
+      <h2 lang="de" class="text-2xl font-bold">{group.de}</h2>
+      {group.handlungen.map((handlung) => (
+        <section data-filter-group class="mt-5">
+          <h3 lang="de" class="border-b-2 border-stone-300 pb-1 text-lg font-semibold dark:border-stone-600">{handlung.de}</h3>
+          <ul>
+            {handlung.entries.map((entry) => <MusterRow entry={entry} />)}
+          </ul>
+        </section>
+      ))}
+    </section>
+  ))}
+
+  {unassigned.length > 0 && (
+    <section data-filter-group id="weitere" class="mt-10 scroll-mt-20">
+      <h2 class="border-b-2 border-stone-300 pb-1 text-2xl font-bold dark:border-stone-600">Weitere Wendungen</h2>
+      <ul>
+        {unassigned.map((entry) => <MusterRow entry={entry} />)}
+      </ul>
+    </section>
+  )}
+</Base>
