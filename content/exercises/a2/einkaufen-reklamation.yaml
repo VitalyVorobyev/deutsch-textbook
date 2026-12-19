@@ -263,9 +263,14 @@ items:
     prompt_ru: "Куртка мне подходит по размеру, но моему мужу она не нравится."
     prompt_uk: "Куртка мені підходить за розміром, але моєму чоловікові вона не подобається."
     answer: "Die Jacke passt mir, aber sie gefällt meinem Mann nicht."
+    # The spoken demonstrative die for the jacket is as correct as sie; the graded passt mir
+    # is untouched.
     accept:
       - "Die Jacke passt mir, aber meinem Mann gefällt sie nicht."
+      - "Die Jacke passt mir, aber die gefällt meinem Mann nicht."
+      - "Die Jacke passt mir, aber meinem Mann gefällt die nicht."
     key_tokens: ["passt", "mir"]
+    revision: 2
     explain:
       en: "For the intended shop meaning, both clauses use the same frame: the jacket is the subject (passt, gefällt—third person singular), and the experiencer is dative (mir, meinem Mann). Ich passe die Jacke and Ich gefalle die Jacke do not express 'the jacket fits me / my husband likes it'. The dative slot can contain a pronoun or a noun phrase."
       ru: "В нужном здесь магазинном значении обе части строятся одинаково: куртка — подлежащее (passt, gefällt, третье лицо единственного числа), а человек стоит в Dativ (mir, meinem Mann). Ich passe die Jacke и Ich gefalle die Jacke не выражают смысл «куртка мне подходит / нравится мужу». Место Dativ может занимать местоимение или именная группа."

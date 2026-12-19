@@ -196,19 +196,24 @@ items:
     focus: du-sie
     instruction:
       en: "Translate into German. You are speaking to your manager, Ms Kaufmann."
-      ru: "Переведите на немецкий. Вы обращаетесь к своей начальнице, госпоже Кауфман."
-      uk: "Перекладіть німецькою. Ви звертаєтеся до своєї начальниці, пані Кауфман."
+      ru: "Переведите на немецкий. Вы обращаетесь к своей начальнице, госпоже Кауфман (Frau Kaufmann)."
+      uk: "Перекладіть німецькою. Ви звертаєтеся до своєї начальниці, пані Кауфман (Frau Kaufmann)."
     prompt_en: "Ms Kaufmann, could you take over my shift on Saturday?"
     prompt_ru: "Госпожа Кауфман, Вы не могли бы взять мою смену в субботу?"
     prompt_uk: "Пані Кауфман, Ви не могли б узяти мою зміну в суботу?"
     answer: "Frau Kaufmann, könnten Sie am Samstag meine Schicht übernehmen?"
     key_tokens: ["könnten", "Sie"]
+    # The RU/UK instruction spells the name in German: «Кауфман» does not say Kaufmann.
+    # bitte adds courtesy to the request and changes nothing könnten Sie grades.
     accept:
       - "Frau Kaufmann, könnten Sie meine Schicht am Samstag übernehmen?"
+      - "Frau Kaufmann, könnten Sie bitte am Samstag meine Schicht übernehmen?"
+      - "Frau Kaufmann, könnten Sie bitte meine Schicht am Samstag übernehmen?"
+    revision: 2
     explain:
-      en: "A surname decides the register: Frau Kaufmann takes Sie, with a capital S, and the verb form that goes with it is könnten (not könntest, which belongs to du). The polite könnten is what turns a demand into a request — Können Sie …? is merely a question about ability. The rest is the familiar bracket: the modal is the first thing after the address, and the infinitive übernehmen closes the question at the end."
-      ru: "Фамилия определяет регистр: к Frau Kaufmann обращаются на Sie — с большой буквы, — и соответствующая форма глагола здесь könnten (а не könntest, которая относится к du). Именно вежливое könnten превращает требование в просьбу: Können Sie …? — это лишь вопрос о способности. Всё остальное — знакомая рамка: модальный глагол идёт сразу после обращения, а инфинитив übernehmen закрывает вопрос в конце."
-      uk: "Прізвище визначає регістр: до Frau Kaufmann звертаються на Sie — з великої літери, — і відповідна форма дієслова тут könnten (а не könntest, яка стосується du). Саме ввічливе könnten перетворює вимогу на прохання: Können Sie …? — це лише питання про здатність. Усе інше — знайома рамка: модальне дієслово йде одразу після звертання, а інфінітив übernehmen закриває питання в кінці."
+      en: "A surname decides the register: Frau Kaufmann takes Sie, with a capital S, and the verb form that goes with it is könnten (not könntest, which belongs to du). Können Sie …? is a polite request too, but it says can you; could you is the softer könnten. The rest is the familiar bracket: the modal is the first thing after the address, and the infinitive übernehmen closes the question at the end."
+      ru: "Фамилия определяет регистр: к Frau Kaufmann обращаются на Sie — с большой буквы, — и соответствующая форма глагола здесь könnten (а не könntest, которая относится к du). Können Sie …? — тоже вежливая просьба, но это «Вы можете…?», а «Вы не могли бы…?» — более мягкое könnten. Всё остальное — знакомая рамка: модальный глагол идёт сразу после обращения, а инфинитив übernehmen закрывает вопрос в конце."
+      uk: "Прізвище визначає регістр: до Frau Kaufmann звертаються на Sie — з великої літери, — і відповідна форма дієслова тут könnten (а не könntest, яка стосується du). Können Sie …? — теж ввічливе прохання, але це «Ви можете…?», а «Ви не могли б…?» — м'якше könnten. Усе інше — знайома рамка: модальне дієслово йде одразу після звертання, а інфінітив übernehmen закриває питання в кінці."
 
   - id: uebersetzen-denn-termin
     outcomes: [arbeitszeit-aushandeln, berufliche-nachricht-schreiben]

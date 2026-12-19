@@ -123,7 +123,7 @@ items:
     outcomes: [anliegen-nennen]
     type: translate
     focus: hoeflich-konjunktiv
-    revision: 2
+    revision: 3
     instruction:
       en: "You are not at the citizens' office this time — you are at the counter of the post office. Say it politely."
       ru: "На этот раз вы не в бюргерамте, а у окошка на почте. Скажите это вежливо."
@@ -134,11 +134,16 @@ items:
     answer: "Ich würde gern einen Brief nach Polen schicken, weil mein Vater dort wohnt."
     # The graded chunk is würde gern; the reason clause is carrier material, so denn is
     # accepted beside weil rather than constrained away. Both are correct German here and
-    # neither is what hoeflich-konjunktiv measures.
+    # neither is what hoeflich-konjunktiv measures. A bare «письмо» / «лист» leaves the article
+    # free, so den Brief joins einen Brief.
     accept:
       - "Ich würde gerne einen Brief nach Polen schicken, weil mein Vater dort wohnt."
       - "Ich würde gern einen Brief nach Polen schicken, denn mein Vater wohnt dort."
       - "Ich würde gerne einen Brief nach Polen schicken, denn mein Vater wohnt dort."
+      - "Ich würde gern den Brief nach Polen schicken, weil mein Vater dort wohnt."
+      - "Ich würde gerne den Brief nach Polen schicken, weil mein Vater dort wohnt."
+      - "Ich würde gern den Brief nach Polen schicken, denn mein Vater wohnt dort."
+      - "Ich würde gerne den Brief nach Polen schicken, denn mein Vater wohnt dort."
     key_tokens: ["würde"]
     explain:
       en: "A different counter, the same chunk. You want to do something, so it is würde gern — and the infinitive schicken drops to the end of the main clause, in front of the comma. Then weil opens the reason and the conjugated verb wohnt lands at the very end of its own clause. Ich will einen Brief schicken says the same thing to a post-office clerk and says it bluntly; Ich hätte gern einen Brief would mean you want to be handed a letter, which is not what you came for."

@@ -41,10 +41,15 @@ items:
     outcomes: [identitaet-derselbe-ausdruecken]
     type: translate
     focus: derselbe-identitaet
-    instruction: {en: "Two neighbours bought separate but matching tables. Translate honestly.", ru: "Два соседа купили разные, но одинаковые столы. Переведите точно.", uk: "Двоє сусідів купили різні, але однакові столи. Перекладіть точно."}
+    instruction: {en: "Two neighbours bought separate but matching tables. Translate honestly.", ru: "Каждый из двух соседей купил себе стол, и столы одинаковые. Переведите точно.", uk: "Кожен із двох сусідів купив собі стіл, і столи однакові. Перекладіть точно."}
     prompt_en: "The neighbours have matching tables."
-    prompt_ru: "У соседей одинаковые, но разные столы."
-    prompt_uk: "У сусідів однакові, але різні столи."
+    prompt_ru: "У соседей одинаковые столы."
+    prompt_uk: "У сусідів однакові столи."
     answer: "Die Nachbarn haben gleiche Tische."
-    key_tokens: ["Nachbarn", "gleiche", "Tische"]
+    # «одинаковые столы» leaves the article free, and die gleichen Tische is the same
+    # two-object gleich the item grades.
+    accept:
+      - "Die Nachbarn haben die gleichen Tische."
+    key_tokens: ["Nachbarn", "gleiche", "gleichen", "Tische"]
+    revision: 2
     explain: {en: "Separate objects can be gleich, but not derselbe. The plural Tische makes the two-object reading explicit.", ru: "Разные предметы могут быть gleich, но не derselbe. Plural Tische явно показывает два объекта.", uk: "Різні предмети можуть бути gleich, але не derselbe. Plural Tische явно показує два об'єкти."}
