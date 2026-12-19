@@ -152,11 +152,15 @@ Findings on single files, below the material bar, live in the shared queue (`bun
 - **CON-16 · Topic shape: 64 of 64 topics miss at least one rule of the target shape**
   ([authoring-checklists.md](../authoring/authoring-checklists.md#topic-shape-the-target-every-topic-converges-on)),
   so the Übungen tab does a different job from topic to topic. Evidence:
-  `bun run activity:audit --shape`. Largest gaps: `application-written` (A1 11/12, A2 25/25,
-  B1 20/20 topics deviate — the sets still listed in `MIXED_APPLICATION_PENDING`), `task-sprechen`
-  (56 topics) and `task-schreiben` (51). First step: split the mixed application sets of one level
-  into application + task sets, B1 first (20 topics, every application set already single), then
-  re-read the report before authoring anything new.
+  `bun run activity:audit --shape`. Open, in order:
+  1. *Split the remaining mixed application sets* — the 41 still in `MIXED_APPLICATION_PENDING`
+     (A1 and A2 whole, 8 at B1). The 8 B1 sets each hold an `audio-comprehension` item whose
+     recording id is derived from the set (`checkListeningCollections`, `scripts/validate.ts`), so
+     moving the item means renaming its recording, and nothing has done that yet: decide the route
+     before touching them.
+  2. *B1 Anwenden is thin once split*: 12 of 20 topics fall under the 5-item floor
+     (`application-size`). New written items, authored and reviewed as any others.
+  3. `task-schreiben` (51 of 52 topics from A2) and `task-sprechen` (44 topics).
 - **CON-17 · Formen & Muster programme.** The pattern family covers verb principal parts, plurals,
   government, collocations and Redemittel, but nothing drills place and time prepositions,
   adjective endings, word order or confusable words, and Muster has no A1 or B2 entry. The
