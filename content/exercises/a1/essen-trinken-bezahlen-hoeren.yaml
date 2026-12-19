@@ -1,0 +1,68 @@
+topic: essen-trinken
+role: practice
+stage: transfer
+activity: task
+skill: hoeren
+title_de: "Im Café: die Rechnung"
+title:
+  en: "At the café: the bill"
+  ru: "В кафе: счёт"
+  uk: "У кафе: рахунок"
+items:
+  - id: audio-zahlen-was
+    outcomes: [essen-service-bezahlen]
+    type: audio-comprehension
+    source:
+      kind: tts
+      rate: 0.85
+      turns:
+        - { speaker: "Gast", text: "Zahlen, bitte!" }
+        - { speaker: "Kellnerin", text: "Gern. Das war ein Kaffee und ein Stück Kuchen. Zusammen oder getrennt?" }
+        - { speaker: "Gast", text: "Zusammen, bitte. Was macht das?" }
+        - { speaker: "Kellnerin", text: "Das macht fünf Euro neunzig." }
+        - { speaker: "Gast", text: "Hier sind sechs Euro. Stimmt so." }
+        - { speaker: "Kellnerin", text: "Vielen Dank!" }
+    recording: ls-essen-trinken-bezahlen-hoeren-01
+    question: "Was bezahlt der Gast?"
+    options:
+      - "Einen Kaffee und ein Stück Kuchen."
+      - "Eine Suppe und ein Wasser."
+      - "Zwei Kaffee und einen Kuchen."
+    correct: 0
+    translation:
+      en: What does the guest pay for?
+      ru: За что платит посетитель?
+      uk: За що платить відвідувач?
+    explain:
+      en: "The waitress repeats the order when she brings the bill: Das war ein Kaffee und ein Stück Kuchen. Listen for the two items after Das war."
+      ru: "Официантка повторяет заказ, когда называет счёт: Das war ein Kaffee und ein Stück Kuchen. Прислушайтесь к двум пунктам после Das war."
+      uk: "Офіціантка повторює замовлення, коли називає рахунок: Das war ein Kaffee und ein Stück Kuchen. Прислухайтеся до двох пунктів після Das war."
+
+  - id: audio-zahlen-preis
+    outcomes: [essen-service-bezahlen]
+    type: audio-comprehension
+    source:
+      kind: tts
+      rate: 0.85
+      turns:
+        - { speaker: "Gast", text: "Zahlen, bitte!" }
+        - { speaker: "Kellnerin", text: "Gern. Das war ein Kaffee und ein Stück Kuchen. Zusammen oder getrennt?" }
+        - { speaker: "Gast", text: "Zusammen, bitte. Was macht das?" }
+        - { speaker: "Kellnerin", text: "Das macht fünf Euro neunzig." }
+        - { speaker: "Gast", text: "Hier sind sechs Euro. Stimmt so." }
+        - { speaker: "Kellnerin", text: "Vielen Dank!" }
+    recording: ls-essen-trinken-bezahlen-hoeren-01
+    question: "Wie viel kostet alles zusammen?"
+    options:
+      - "Fünf Euro neunzig."
+      - "Sechs Euro neunzig."
+      - "Neun Euro fünfzig."
+    correct: 0
+    translation:
+      en: How much does everything cost together?
+      ru: Сколько стоит всё вместе?
+      uk: Скільки коштує все разом?
+    explain:
+      en: "The total comes after Das macht …: fünf Euro neunzig. The guest hands over six euros and says Stimmt so (keep the change) — in Germany you tip by rounding up when you pay, not by leaving money on the table."
+      ru: "Итог звучит после Das macht …: fünf Euro neunzig. Гость даёт шесть евро и говорит Stimmt so — «сдачи не надо»: в Германии чаевые обычно дают, округляя сумму при оплате, а не оставляя деньги на столе."
+      uk: "Підсумок звучить після Das macht …: fünf Euro neunzig. Гість дає шість євро і каже Stimmt so — «решти не треба»: у Німеччині чайові зазвичай дають, округлюючи суму під час оплати, а не залишаючи гроші на столі."

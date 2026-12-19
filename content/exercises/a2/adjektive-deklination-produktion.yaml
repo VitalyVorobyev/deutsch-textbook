@@ -4,9 +4,9 @@ stage: transfer
 activity: application
 title_de: "Anwenden — Beschreiben: Adjektive vor dem Nomen"
 title:
-  en: "Describing in context — listen, write, speak"
-  ru: "Описание в контексте — слушать, писать, говорить"
-  uk: "Опис у контексті — слухати, писати, говорити"
+  en: "Describing in context"
+  ru: "Описание в контексте"
+  uk: "Опис у контексті"
 items:
   - id: translate-grosses-problem
     outcomes: [adjektiv-wunsch-sagen]
@@ -44,36 +44,6 @@ items:
       en: "mit forces the dative and the dative is -en throughout, so the ending is settled before you have even thought about gender. Fronting the phrase — Mit dem schnellen Zug fahre ich — is equally good German and changes nothing about the ending."
       ru: "mit требует дательного, а в дательном везде -en, так что окончание определено ещё до того, как вы задумались о роде. Вынести группу вперёд — Mit dem schnellen Zug fahre ich — столь же правильный немецкий, и на окончание это никак не влияет."
       uk: "mit вимагає давального, а в давальному всюди -en, тож закінчення визначене ще до того, як ви замислилися про рід. Винести групу вперед — Mit dem schnellen Zug fahre ich — так само правильна німецька, і на закінчення це ніяк не впливає."
-
-  - id: audio-anzeige-wohnung
-    outcomes: [adjektiv-anzeige-verstehen]
-    type: audio-comprehension
-    focus: adjektiv-unbestimmt
-    source:
-      kind: tts
-      turns:
-        - speaker: "Vermieterin"
-          text: "Guten Tag, Sie haben wegen der Wohnung angerufen?"
-        - speaker: "Herr Adam"
-          text: "Ja, genau. Ich suche eine kleine Wohnung mit einem ruhigen Zimmer zum Arbeiten."
-        - speaker: "Vermieterin"
-          text: "Die Wohnung hat zwei Zimmer. Das größere Zimmer geht zur Straße, das kleinere zum Hof. Da ist es sehr ruhig."
-        - speaker: "Herr Adam"
-          text: "Und die Küche? Ist sie neu?"
-        - speaker: "Vermieterin"
-          text: "Die Küche ist alt, aber der Herd ist neu. Wir haben letzten Monat einen neuen Herd gekauft."
-    recording: ls-adjektive-deklination-produktion-01
-    question: "Was ist in der Wohnung neu?"
-    options: ["Der Herd", "Die Küche", "Das kleinere Zimmer", "Die Fenster"]
-    correct: 0
-    translation:
-      en: "Only the cooker is new — the landlady says the kitchen itself is old."
-      ru: "Новая только плита — хозяйка говорит, что сама кухня старая."
-      uk: "Нова лише плита — господиня каже, що сама кухня стара."
-    explain:
-      en: "The answer turns on one contrast the speaker makes explicitly: die Küche ist alt, aber der Herd ist neu. Both of those adjectives are predicative and bare, which is what makes them easy to hear. Then the same fact returns attributively — einen neuen Herd — with the ending the accusative demands. Hearing the same word in both shapes in two consecutive sentences is the point of the item."
-      ru: "Ответ держится на одном противопоставлении, которое собеседница проговаривает прямо: die Küche ist alt, aber der Herd ist neu. Оба прилагательных здесь предикативные и голые — потому их и легко расслышать. Затем тот же факт возвращается в определении — einen neuen Herd — с окончанием, которого требует винительный падеж. Услышать одно и то же слово в двух формах в двух соседних предложениях — и есть смысл задания."
-      uk: "Відповідь тримається на одному протиставленні, яке співрозмовниця проговорює прямо: die Küche ist alt, aber der Herd ist neu. Обидва прикметники тут предикативні й голі — тому їх і легко розчути. Потім той самий факт повертається в означенні — einen neuen Herd — із закінченням, якого вимагає знахідний відмінок. Почути одне й те саме слово у двох формах у двох сусідніх реченнях — і є сенс завдання."
 
   - id: mc-diskriminierung-ist-oder-nomen
     outcomes: [adjektiv-beschreiben]
@@ -126,35 +96,3 @@ items:
       en: "Read your own draft back looking only at the adjectives. Every one that sits after ist or sind should be bare; every one in front of a noun should carry an ending. In the model those are gemütlich, hell, dunkel, günstig and nett on one side, and ein großes Fenster, einen alten Tisch, ein helleres Zimmer on the other."
       ru: "Перечитайте свой текст, глядя только на прилагательные. Все, что стоят после ist или sind, должны быть голыми; все, что перед существительным, — с окончанием. В образце это gemütlich, hell, dunkel, günstig и nett с одной стороны и ein großes Fenster, einen alten Tisch, ein helleres Zimmer — с другой."
       uk: "Перечитайте свій текст, дивлячись лише на прикметники. Усі, що стоять після ist або sind, мають бути голими; усі, що перед іменником, — із закінченням. У зразку це gemütlich, hell, dunkel, günstig і nett з одного боку і ein großes Fenster, einen alten Tisch, ein helleres Zimmer — з іншого."
-
-  - id: speak-was-suchen-sie
-    outcomes: [adjektiv-wunsch-sagen]
-    type: speak
-    mode: spoken-interaction
-    prompt:
-      en: "You are at a furniture shop. Tell the assistant what you are looking for and answer the question \"Wie groß soll er sein?\""
-      ru: "Вы в мебельном магазине. Скажите продавцу, что вы ищете, и ответьте на вопрос «Wie groß soll er sein?»"
-      uk: "Ви в меблевому магазині. Скажіть продавцеві, що ви шукаєте, і дайте відповідь на питання «Wie groß soll er sein?»"
-    goal:
-      en: "Say what kind of thing you want, precisely enough that someone could fetch it for you."
-      ru: "Сказать, какая именно вещь вам нужна, — достаточно точно, чтобы её могли принести."
-      uk: "Сказати, яка саме річ вам потрібна, — досить точно, щоб її могли принести."
-    checklist:
-      - en: "Name the thing with at least one adjective in front of it (einen kleinen Tisch)."
-        ru: "Назовите предмет минимум с одним прилагательным перед ним (einen kleinen Tisch)."
-        uk: "Назвіть предмет щонайменше з одним прикметником перед ним (einen kleinen Tisch)."
-      - en: "Give a second detail — colour, price or size."
-        ru: "Добавьте вторую деталь — цвет, цену или размер."
-        uk: "Додайте другу деталь — колір, ціну або розмір."
-      - en: "Ask one question back."
-        ru: "Задайте один встречный вопрос."
-        uk: "Поставте одне зустрічне питання."
-    model_answer: "Guten Tag, ich suche einen kleinen Tisch für die Küche. Er soll nicht zu teuer sein — vielleicht bis achtzig Euro. Haben Sie auch einen runden Tisch? Ein heller Tisch wäre schön, aber das ist nicht so wichtig."
-    model_translation:
-      en: "Hello, I am looking for a small table for the kitchen. It should not be too expensive — maybe up to eighty euros. Do you also have a round table? A light-coloured table would be nice, but that is not so important."
-      ru: "Здравствуйте, я ищу маленький стол для кухни. Он не должен быть слишком дорогим — скажем, до восьмидесяти евро. У вас есть круглый стол? Светлый стол был бы кстати, но это не так важно."
-      uk: "Доброго дня, я шукаю маленький стіл для кухні. Він не має бути надто дорогим — скажімо, до вісімдесяти євро. У вас є круглий стіл? Світлий стіл був би доречним, але це не так важливо."
-    explain:
-      en: "Listen back for the two shapes. einen kleinen Tisch and einen runden Tisch are accusative objects of suchen and haben, so both take -en. Ein heller Tisch is the subject of a new sentence, and there the masculine nominative needs -er. Meanwhile teuer, after sein soll, stays bare."
-      ru: "Прослушайте запись и обратите внимание на две формы. einen kleinen Tisch и einen runden Tisch — винительные дополнения при suchen и haben, поэтому оба дают -en. Ein heller Tisch — подлежащее нового предложения, и там мужской именительный требует -er. А teuer после sein soll остаётся голым."
-      uk: "Прослухайте запис і зверніть увагу на дві форми. einen kleinen Tisch і einen runden Tisch — знахідні додатки при suchen і haben, тому обидва дають -en. Ein heller Tisch — підмет нового речення, і там чоловічий називний вимагає -er. А teuer після sein soll залишається голим."

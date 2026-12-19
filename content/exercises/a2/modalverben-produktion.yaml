@@ -4,9 +4,9 @@ stage: transfer
 activity: application
 title_de: "Anwenden — Modalverben"
 title:
-  en: "Production & listening — the gym rules"
-  ru: "Продукция и аудирование — правила фитнес-клуба"
-  uk: "Продукування та аудіювання — правила фітнес-клубу"
+  en: "The gym rules"
+  ru: "Правила фитнес-клуба"
+  uk: "Правила фітнес-клубу"
 items:
   - id: cloze-regeln-darf-muss
     outcomes: [modal-erlaubnis-notwendigkeit]
@@ -115,37 +115,6 @@ items:
       ru: "Перечитайте черновик и сверьте три правила друг с другом: одна обязанность (musst … tragen), один запрет (darfst nicht … essen) и одно необязательное действие (musst nicht kaufen). Если и запрет, и «необязательно» у вас начинаются с muss, значит, одно из правил говорит не то, что вы имели в виду. Затем проверьте, что каждое предложение заканчивается инфинитивом: именно там закрывается рамка."
       uk: "Перечитайте чернетку і звірте три правила одне з одним: один обов'язок (musst … tragen), одна заборона (darfst nicht … essen) і одна необов'язкова дія (musst nicht kaufen). Якщо і заборона, і «не обов'язково» у вас починаються з muss, значить, одне з правил каже не те, що ви мали на увазі. Потім перевірте, що кожне речення закінчується інфінітивом: саме там закривається рамка."
 
-  - id: sprechen-an-der-rezeption
-    outcomes: [modal-hoefliche-wuensche]
-    type: speak
-    mode: spoken-interaction
-    prompt:
-      en: "You are new at the gym. The trainer asks: „Haben Sie noch Fragen?“ Answer aloud."
-      ru: "Вы новичок в фитнес-клубе. Тренер спрашивает: «Haben Sie noch Fragen?» Ответьте вслух."
-      uk: "Ви новачок у фітнес-клубі. Тренерка запитує: «Haben Sie noch Fragen?» Дайте відповідь уголос."
-    goal:
-      en: "Ask two questions about the rules with modal verbs and say politely what you would like to do."
-      ru: "Задайте два вопроса о правилах с модальными глаголами и вежливо скажите, чего вы хотели бы."
-      uk: "Поставте два запитання про правила з модальними дієсловами і ввічливо скажіть, чого ви хотіли б."
-    checklist:
-      - en: "I asked at least one question with a modal verb: the modal first, the infinitive at the very end (Darf ich …? / Muss ich …?)."
-        ru: "Я задал(а) хотя бы один вопрос с модальным глаголом: модальный глагол в начале, инфинитив в самом конце (Darf ich …? / Muss ich …?)."
-        uk: "Я поставив(-ла) хоча б одне запитання з модальним дієсловом: модальне дієслово на початку, інфінітив у самому кінці (Darf ich …? / Muss ich …?)."
-      - en: "I addressed the trainer with Sie, not du — she is a member of staff."
-        ru: "Я обращался(-ась) к тренеру на Sie, а не на du: это сотрудница клуба."
-        uk: "Я звертався(-лася) до тренерки на Sie, а не на du: це працівниця клубу."
-      - en: "I said what I want with möchte, not with will."
-        ru: "Своё желание я выразил(а) через möchte, а не через will."
-        uk: "Своє бажання я висловив(-ла) через möchte, а не через will."
-    model_answer: "Guten Tag! Ich habe zwei Fragen. Darf ich im Trainingsraum Wasser trinken? Und muss ich Sportschuhe mitbringen? Ich möchte am Abend trainieren."
-    model_translation:
-      en: "Good afternoon! I have two questions. May I drink water in the training room? And do I have to bring sports shoes? I'd like to train in the evening."
-      ru: "Добрый день! У меня два вопроса. Можно ли пить воду в тренажёрном зале? И нужно ли приносить спортивную обувь? Я хотел бы тренироваться по вечерам."
-      uk: "Добрий день! У мене два запитання. Чи можна пити воду в тренажерному залі? І чи треба приносити спортивне взуття? Я хотів би тренуватися вечорами."
-    explain:
-      en: "In a yes/no question the modal jumps to the front and the infinitive still waits at the end: Darf ich hier Wasser trinken? Everything else sits between them. Two things mark you as a stranger at a counter faster than any grammar error: du to a member of staff, and ich will instead of ich möchte."
-      ru: "В общем вопросе модальный глагол выходит на первое место, а инфинитив всё равно ждёт в конце: Darf ich hier Wasser trinken? Всё остальное стоит между ними. Две вещи выдают чужака у стойки быстрее любой грамматической ошибки: обращение на du к сотруднику и ich will вместо ich möchte."
-      uk: "У загальному запитанні модальне дієслово виходить на перше місце, а інфінітив однаково чекає в кінці: Darf ich hier Wasser trinken? Усе інше стоїть між ними. Дві речі видають чужинця біля стійки швидше за будь-яку граматичну помилку: звертання на du до працівниці та ich will замість ich möchte."
   - id: uebersetzen-muessen
     outcomes: [modal-satzklammer]
     type: translate

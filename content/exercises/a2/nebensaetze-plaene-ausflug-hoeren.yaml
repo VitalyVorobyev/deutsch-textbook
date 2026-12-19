@@ -1,0 +1,50 @@
+topic: nebensaetze-plaene
+role: practice
+stage: transfer
+activity: task
+skill: hoeren
+title_de: "Ein Ausflug zum See: der Plan für Regen"
+title:
+  en: "A trip to the lake: the plan for rain"
+  ru: "Поездка на озеро: план на случай дождя"
+  uk: "Поїздка на озеро: план на випадок дощу"
+items:
+  # The rainy-day fallback in this conversation is NOT the one in the Lesetext. There
+  # Tobias proposes the museum; here the museum is shut and he proposes the cinema — and
+  # "Museum" is on the option list. An item whose key can be recovered from the reading
+  # measures memory of the reading, not listening, and this one used to ask the reading's
+  # own question (frage-bedingung) with the same three options and the same key. Now the
+  # remembered answer is the trap, and only the ear can get past it.
+  - id: hoeren-ausflug-planen
+    outcomes: [wenn-bedingung]
+    type: audio-comprehension
+    instruction:
+      en: "Nina, Yusuf and Tobias are planning a day trip. Their plan for rain is not the one you read in the Lesetext — listen, do not remember."
+      ru: "Нина, Юсуф и Тобиас планируют поездку. План на случай дождя здесь не тот, что был в тексте для чтения, — слушайте, а не вспоминайте."
+      uk: "Ніна, Юсуф і Тобіас планують поїздку. План на випадок дощу тут не той, що був у тексті для читання, — слухайте, а не пригадуйте."
+    source:
+      kind: tts
+      rate: 0.9
+      turns:
+        - { speaker: "Nina", text: "Am Sonntag fahren wir zum See. Kommst du mit, Yusuf?" }
+        - { speaker: "Yusuf", text: "Ich würde gern mitkommen, aber ich kann nicht, weil ich am Sonntag arbeiten muss." }
+        - { speaker: "Nina", text: "Schade! Und wenn wir am Samstag fahren?" }
+        - { speaker: "Yusuf", text: "Am Samstag habe ich Zeit. Aber ich glaube, dass es am Samstag regnet." }
+        - { speaker: "Tobias", text: "Das Museum ist am Samstag leider geschlossen. Aber ich habe eine Idee: Wenn es regnet, gehen wir ins Kino." }
+        - { speaker: "Nina", text: "Gute Idee! Und wenn die Sonne scheint, fahren wir zum See." }
+    recording: ls-nebensaetze-plaene-ausflug-hoeren-01
+    question: "Was machen die drei am Samstag, wenn es regnet?"
+    options:
+      - "Sie gehen ins Kino."
+      - "Sie gehen ins Museum."
+      - "Sie fahren zum See."
+    correct: 0
+    max_replays: 3
+    translation:
+      en: "What are the three of them doing on Saturday if it rains?"
+      ru: "Что все трое будут делать в субботу, если пойдёт дождь?"
+      uk: "Що всі троє робитимуть у суботу, якщо піде дощ?"
+    explain:
+      en: "Every word you need is in Tobias's turn, and the museum is in it too — as the thing that is ruled out: Das Museum ist am Samstag leider geschlossen. So he proposes something else: Wenn es regnet, gehen wir ins Kino. The lake is the good-weather plan, and Nina says so in the last line. If you picked the museum, you answered from the Lesetext instead of from the recording — and that is the habit this item exists to break. Listen once more to the shape of both conditions: the wenn-clause first, its verb at the very end (regnet, scheint), and the main verb straight after the comma — gehen wir, fahren wir."
+      ru: "Всё нужное звучит в реплике Тобиаса — и музей в ней тоже есть, но как раз в качестве отпавшего варианта: Das Museum ist am Samstag leider geschlossen. Поэтому он предлагает другое: Wenn es regnet, gehen wir ins Kino. Озеро — план на хорошую погоду, и об этом говорит Нина в последней фразе. Если вы выбрали музей, значит, ответили по тексту для чтения, а не по записи, — именно эту привычку задание и призвано сломать. Послушайте ещё раз, как устроены оба условия: сначала придаточное с wenn, глагол в самом его конце (regnet, scheint), а сразу после запятой — глагол главного предложения: gehen wir, fahren wir."
+      uk: "Усе потрібне звучить у репліці Тобіаса — і музей у ній теж є, але саме як варіант, що відпав: Das Museum ist am Samstag leider geschlossen. Тому він пропонує інше: Wenn es regnet, gehen wir ins Kino. Озеро — план на гарну погоду, і про це каже Ніна в останній фразі. Якщо ви вибрали музей, значить, відповіли за текстом для читання, а не за записом, — саме цю звичку завдання й покликане зламати. Послухайте ще раз, як влаштовані обидві умови: спочатку підрядне з wenn, дієслово в самому його кінці (regnet, scheint), а одразу після коми — дієслово головного речення: gehen wir, fahren wir."

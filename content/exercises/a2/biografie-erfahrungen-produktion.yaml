@@ -4,49 +4,10 @@ stage: transfer
 activity: application
 title_de: "Anwenden — Biografie & Erfahrungen"
 title:
-  en: "Practice — interviewing somebody, and writing their story"
-  ru: "Практика — интервью и портрет другого человека"
-  uk: "Практика — інтерв'ю та портрет іншої людини"
+  en: "Practice — writing somebody's story"
+  ru: "Практика — портрет другого человека"
+  uk: "Практика — портрет іншої людини"
 items:
-  # The graded fact is WHY he became a cook, and the trap is the answer that sounds
-  # like a life story: "he always wanted to be a cook". In the recording he says the
-  # opposite — zuerst wollte ich Lehrer werden — and the reason is the money. Neither
-  # the article nor the Lesetext mentions Herr Nowak at all, so nothing here can be
-  # answered from memory of the reading; the learner has to hear the wollte and the
-  # hatte and keep them apart.
-  - id: hoeren-interview-nowak
-    outcomes: [erfahrungen-fragen, lebensstationen-ordnen]
-    type: audio-comprehension
-    instruction:
-      en: "A radio reporter interviews Mr Nowak about his life. Listen for the reason he gives."
-      ru: "Радиожурналистка расспрашивает господина Новака о его жизни. Слушайте, какую причину он называет."
-      uk: "Радіожурналістка розпитує пана Новака про його життя. Слухайте, яку причину він називає."
-    source:
-      kind: tts
-      rate: 0.9
-      turns:
-        - { speaker: "Reporterin", text: "Herr Nowak, erzählen Sie doch mal: Wo sind Sie aufgewachsen?" }
-        - { speaker: "Herr Nowak", text: "Ich bin in einem Dorf in Polen aufgewachsen. Als Kind war ich fast immer draußen." }
-        - { speaker: "Reporterin", text: "Und was haben Sie nach der Schule gemacht?" }
-        - { speaker: "Herr Nowak", text: "Zuerst wollte ich Lehrer werden. Aber ich hatte kein Geld für die Universität. Deshalb habe ich eine Ausbildung als Koch gemacht." }
-        - { speaker: "Reporterin", text: "Und seit wann sind Sie in Deutschland?" }
-        - { speaker: "Herr Nowak", text: "Seit sechs Jahren. Vor sechs Jahren bin ich nach Hamburg gekommen, und heute habe ich ein kleines Restaurant." }
-    recording: ls-biografie-erfahrungen-produktion-01
-    question: "Warum hat Herr Nowak eine Ausbildung als Koch gemacht?"
-    options:
-      - "Er hatte kein Geld für die Universität."
-      - "Er wollte schon als Kind Koch werden."
-      - "Er konnte in Polen keine Arbeit finden."
-    correct: 0
-    translation:
-      en: "Why did Mr Nowak train as a cook?"
-      ru: "Почему господин Новак выучился на повара?"
-      uk: "Чому пан Новак вивчився на кухаря?"
-    explain:
-      en: "He says it in one sentence: Aber ich hatte kein Geld für die Universität. Deshalb habe ich eine Ausbildung als Koch gemacht. The answer about wanting to be a cook as a child is the story you expect — and he tells the opposite one: Zuerst wollte ich Lehrer werden, so cooking was never the childhood plan. The answer about finding no work in Poland is never mentioned at all; he left Poland six years ago, and the recording says nothing about looking for work there. Notice how much of his life runs on war, hatte and wollte, and how the events around them stay in the Perfekt: habe … gemacht, bin … gekommen."
-      ru: "Он говорит это одной фразой: Aber ich hatte kein Geld für die Universität. Deshalb habe ich eine Ausbildung als Koch gemacht. Ответ про мечту стать поваром в детстве — та история, которую ожидаешь услышать, но он рассказывает противоположную: Zuerst wollte ich Lehrer werden, значит поваром он в детстве стать не мечтал. Ответ про поиски работы в Польше не звучит вовсе: он уехал из Польши шесть лет назад, и о поисках работы там в записи нет ни слова. Обратите внимание, насколько его рассказ держится на war, hatte и wollte — а события вокруг них остаются в Perfekt: habe … gemacht, bin … gekommen."
-      uk: "Він каже це однією фразою: Aber ich hatte kein Geld für die Universität. Deshalb habe ich eine Ausbildung als Koch gemacht. Відповідь про мрію стати кухарем у дитинстві — та історія, яку очікуєш почути, але він розповідає протилежну: Zuerst wollte ich Lehrer werden, отже кухарем він у дитинстві стати не мріяв. Відповідь про пошуки роботи в Польщі не звучить зовсім: він виїхав із Польщі шість років тому, і про пошуки роботи там у записі немає жодного слова. Зверніть увагу, наскільки його розповідь тримається на war, hatte і wollte — а події навколо них залишаються в Perfekt: habe … gemacht, bin … gekommen."
-
   - id: mc-weil-wortstellung
     outcomes: [lebensstationen-ordnen]
     type: mc
@@ -190,42 +151,3 @@ items:
       en: "A portrait is the same grammar as your own story, moved into the third person — and the third person is where the Präteritum forms surprise people, because ich and er look identical: ich hatte, er hatte; ich wollte, er wollte; ich war, er war. No -t is added. Keep the two pasts apart: the things that happened are Perfekt (ist … geboren, ist … aufgewachsen, hat … gemacht, ist … gekommen), and the states are Präteritum (er wollte, er hatte, es war). One more detail worth copying from the model: weil sends its verb to the very end — weil er noch kein Deutsch konnte. Check your draft against all four points before you rewrite it."
       ru: "Портрет — это та же грамматика, что и рассказ о себе, только в третьем лице, а третье лицо как раз и удивляет: формы Präteritum у ich и er совпадают — ich hatte, er hatte; ich wollte, er wollte; ich war, er war. Никакого -t не прибавляется. Держите два прошедших врозь: то, что произошло, — Perfekt (ist … geboren, ist … aufgewachsen, hat … gemacht, ist … gekommen), а состояния — Präteritum (er wollte, er hatte, es war). И ещё одна деталь, которую стоит перенять у образца: weil отправляет свой глагол в самый конец — weil er noch kein Deutsch konnte. Прежде чем переписывать черновик, сверьте его со всеми четырьмя пунктами."
       uk: "Портрет — це та сама граматика, що й розповідь про себе, тільки в третій особі, а третя особа якраз і дивує: форми Präteritum у ich і er збігаються — ich hatte, er hatte; ich wollte, er wollte; ich war, er war. Жодного -t не додається. Тримайте два минулі окремо: те, що сталося, — Perfekt (ist … geboren, ist … aufgewachsen, hat … gemacht, ist … gekommen), а стани — Präteritum (er wollte, er hatte, es war). І ще одна деталь, яку варто перейняти зі зразка: weil відправляє своє дієслово в самий кінець — weil er noch kein Deutsch konnte. Перш ніж переписувати чернетку, звірте її з усіма чотирма пунктами."
-
-  - id: sprechen-interview-partner
-    outcomes: [erfahrungen-fragen, praeteritum-war-hatte]
-    type: speak
-    mode: spoken-interaction
-    instruction:
-      en: "Say it aloud — and if you can, listen to yourself: the checklist names what to listen for."
-      ru: "Скажите вслух — и, если можете, послушайте себя: чек-лист подсказывает, на что обращать внимание."
-      uk: "Скажіть уголос — і, якщо можете, послухайте себе: чек-лист підказує, на що звертати увагу."
-    prompt:
-      en: "It is the first day of a new German course. Elif is sitting next to you and you know nothing about her. Ask her about her life — and then tell her a little about your own. Speak both parts aloud."
-      ru: "Первый день нового курса немецкого. Рядом с вами сидит Элиф, и вы о ней ничего не знаете. Расспросите её о жизни, а потом немного расскажите о себе. Произнесите вслух обе роли."
-      uk: "Перший день нового курсу німецької. Поряд із вами сидить Еліф, і ви про неї нічого не знаєте. Розпитайте її про життя, а потім трохи розкажіть про себе. Промовте вголос обидві ролі."
-    goal:
-      en: "Ask at least three questions about her life, and answer the same kind of question about yourself in two or three sentences."
-      ru: "Задайте не меньше трёх вопросов о её жизни и в двух-трёх предложениях ответьте на такой же вопрос о себе."
-      uk: "Поставте щонайменше три питання про її життя і у двох-трьох реченнях дайте відповідь на таке саме питання про себе."
-    checklist:
-      - en: "I asked at least one question in the Perfekt (Wo bist du aufgewachsen? Was hast du nach der Schule gemacht?)."
-        ru: "Я задал(а) хотя бы один вопрос в Perfekt (Wo bist du aufgewachsen? Was hast du nach der Schule gemacht?)."
-        uk: "Я поставив(ла) хоча б одне питання в Perfekt (Wo bist du aufgewachsen? Was hast du nach der Schule gemacht?)."
-      - en: "I asked at least one question with war or hatte (Warst du schon einmal in Berlin? Hattest du als Kind ein Haustier?)."
-        ru: "Я задал(а) хотя бы один вопрос с war или hatte (Warst du schon einmal in Berlin? Hattest du als Kind ein Haustier?)."
-        uk: "Я поставив(ла) хоча б одне питання з war або hatte (Warst du schon einmal in Berlin? Hattest du als Kind ein Haustier?)."
-      - en: "I said how long or how long ago with seit or vor (seit zwei Jahren, vor drei Jahren)."
-        ru: "Я сказал(а), как долго или сколько лет назад, — через seit или vor (seit zwei Jahren, vor drei Jahren)."
-        uk: "Я сказав(ла), як довго або скільки років тому, — через seit або vor (seit zwei Jahren, vor drei Jahren)."
-      - en: "In my own answer I used war, hatte or konnte at least once, and kept the events in the Perfekt."
-        ru: "В своём ответе я хотя бы раз использовал(а) war, hatte или konnte, а события оставил(а) в Perfekt."
-        uk: "У своїй відповіді я хоча б раз використав(ла) war, hatte або konnte, а події залишив(ла) в Perfekt."
-    model_answer: "Hallo Elif! Wo bist du aufgewachsen? — Und was hast du nach der Schule gemacht? Hattest du damals schon einen Plan? — Ich bin vor drei Jahren nach Deutschland gekommen. Am Anfang war alles neu, und ich konnte fast kein Wort Deutsch. Seit zwei Jahren arbeite ich hier als Ingenieur."
-    model_translation:
-      en: "Hello Elif! Where did you grow up? — And what did you do after school? Did you already have a plan back then? — I came to Germany three years ago. At the beginning everything was new, and I could hardly speak a word of German. I have been working here as an engineer for two years."
-      ru: "Привет, Элиф! Где ты выросла? — А чем ты занималась после школы? У тебя уже тогда был план? — Я приехал в Германию три года назад. Поначалу всё было новым, и по-немецки я почти не мог сказать ни слова. Уже два года я работаю здесь инженером."
-      uk: "Привіт, Еліф! Де ти виросла? — А чим ти займалася після школи? У тебе вже тоді був план? — Я приїхав до Німеччини три роки тому. Спочатку все було новим, і німецькою я майже не міг сказати ні слова. Уже два роки я працюю тут інженером."
-    explain:
-      en: "An interview needs both pasts, and the questions show the split as clearly as the answers do. An event is asked for in the Perfekt — Wo bist du aufgewachsen? Was hast du nach der Schule gemacht? A state is asked for in the Präteritum — Warst du …? Hattest du …? The verb comes first in both, so the two shapes are easy to say once you have heard them. Your own turn works the same way: the arrival is Perfekt (bin … gekommen), the beginning is war, the German you did not have is konnte. And when you say how long you have been doing something now, seit takes the present tense: Seit zwei Jahren arbeite ich hier — not arbeitete, and not habe gearbeitet. Say the whole thing a second time and listen for war and hatte."
-      ru: "Интервью требует обоих прошедших, и вопросы показывают этот раздел не хуже ответов. О событии спрашивают в Perfekt — Wo bist du aufgewachsen? Was hast du nach der Schule gemacht? О состоянии спрашивают в Präteritum — Warst du …? Hattest du …? В обоих случаях глагол выходит вперёд, так что обе формы легко произнести, стоит их один раз услышать. Ваша собственная реплика устроена так же: приезд — Perfekt (bin … gekommen), начало — war, немецкий, которого не было, — konnte. А когда говорите, как долго что-то длится сейчас, seit требует настоящего времени: Seit zwei Jahren arbeite ich hier — не arbeitete и не habe gearbeitet. Произнесите всё второй раз и вслушайтесь в war и hatte."
-      uk: "Інтерв'ю вимагає обох минулих, і питання показують цей поділ не гірше за відповіді. Про подію запитують у Perfekt — Wo bist du aufgewachsen? Was hast du nach der Schule gemacht? Про стан запитують у Präteritum — Warst du …? Hattest du …? В обох випадках дієслово виходить уперед, тож обидві форми легко вимовити, варто їх один раз почути. Ваша власна репліка влаштована так само: приїзд — Perfekt (bin … gekommen), початок — war, німецька, якої не було, — konnte. А коли кажете, як довго щось триває зараз, seit вимагає теперішнього часу: Seit zwei Jahren arbeite ich hier — не arbeitete і не habe gearbeitet. Промовте все другий раз і вслухайтеся в war і hatte."

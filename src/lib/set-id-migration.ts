@@ -116,6 +116,80 @@ export const SET_ID_MIGRATION: Readonly<Record<string, string>> = {
  * holds the item, the old location never holds it again, and every chain ends.
  */
 export const ITEM_MOVES: Readonly<Record<string, string>> = {
+  'a1/alltag-zeit-produktion::tagesablauf-trennbar-sprechen': 'a1/alltag-zeit-sprechen',
+  'a1/essen-trinken-produktion::audio-zahlen-was': 'a1/essen-trinken-bezahlen-hoeren',
+  'a1/essen-trinken-produktion::audio-zahlen-preis': 'a1/essen-trinken-bezahlen-hoeren',
+  'a1/essen-trinken-produktion::vorlieben-sprechen': 'a1/essen-trinken-vorlieben-sprechen',
+  'a1/essen-trinken-produktion::im-cafe-bestellen-sprechen': 'a1/essen-trinken-sprechen',
+  'a1/essen-trinken-produktion::bezahlen-sprechen': 'a1/essen-trinken-sprechen',
+  'a1/freizeit-koennen-produktion::wochenende-sprechen': 'a1/freizeit-koennen-sprechen',
+  'a1/freizeit-koennen-produktion::hobbies-sprechen': 'a1/freizeit-koennen-sprechen',
+  'a1/menschen-familie-produktion::familie-kurz-vorstellen-sprechen':
+    'a1/menschen-familie-sprechen',
+  'a1/ort-richtung-praepositionen-produktion::sprechen-treffpunkt-aendern':
+    'a1/ort-richtung-praepositionen-sprechen',
+  'a1/praesens-wortstellung-produktion::fragen-partner-sprechen':
+    'a1/praesens-wortstellung-sprechen',
+  'a1/stadt-wege-produktion::weg-zur-post-sprechen': 'a1/stadt-wege-sprechen',
+  'a1/stadt-wege-produktion::verkehrsmittel-sprechen': 'a1/stadt-wege-verkehrsmittel-sprechen',
+  'a1/wohnen-produktion::wohnung-lage-sprechen': 'a1/wohnen-sprechen',
+  'a2/adjektive-deklination-produktion::audio-anzeige-wohnung':
+    'a2/adjektive-deklination-wohnung-hoeren',
+  'a2/adjektive-deklination-produktion::speak-was-suchen-sie': 'a2/adjektive-deklination-sprechen',
+  'a2/aemter-dienstleistungen-produktion::hoeren-diktat-unterlagen':
+    'a2/aemter-dienstleistungen-diktat',
+  'a2/aemter-dienstleistungen-produktion::sprechen-am-schalter':
+    'a2/aemter-dienstleistungen-sprechen',
+  'a2/alltag-tagesablauf-produktion::audio-wg-rhythmus': 'a2/alltag-tagesablauf-wg-hoeren',
+  'a2/alltag-tagesablauf-produktion::sprechen-wg-tagesablauf': 'a2/alltag-tagesablauf-sprechen',
+  'a2/arbeit-beruf-produktion::hoeren-diktat-anfangen': 'a2/arbeit-beruf-diktat',
+  'a2/arbeit-beruf-produktion::sprechen-aufgaben-beschreiben': 'a2/arbeit-beruf-sprechen',
+  'a2/arbeit-beruf-produktion::sprechen-schicht-tauschen': 'a2/arbeit-beruf-schicht-sprechen',
+  'a2/biografie-erfahrungen-produktion::hoeren-interview-nowak':
+    'a2/biografie-erfahrungen-interview-hoeren',
+  'a2/biografie-erfahrungen-produktion::sprechen-interview-partner':
+    'a2/biografie-erfahrungen-sprechen',
+  'a2/dativ-produktion::hoeren-kiste-lampe': 'a2/dativ-kiste-hoeren',
+  'a2/dativ-produktion::sprechen-lampe-zurueckbringen': 'a2/dativ-sprechen',
+  'a2/einkaufen-reklamation-produktion::sprechen-umtausch-sportladen':
+    'a2/einkaufen-reklamation-sprechen',
+  'a2/gesundheit-arzttermin-produktion::sprechen-beim-arzt': 'a2/gesundheit-arzttermin-sprechen',
+  'a2/gesundheit-arzttermin-produktion::sprechen-praxis-voicemail':
+    'a2/gesundheit-arzttermin-nachricht-sprechen',
+  'a2/infinitiv-mit-zu-produktion::audio-wochenendplaene': 'a2/infinitiv-mit-zu-wochenende-hoeren',
+  'a2/infinitiv-mit-zu-produktion::speak-wozu-lernen-sie-deutsch': 'a2/infinitiv-mit-zu-sprechen',
+  'a2/infinitiv-mit-zu-produktion::sprechen-kurs-entlastung':
+    'a2/infinitiv-mit-zu-formular-sprechen',
+  'a2/lernen-verstehen-produktion::sprechen-dreimal-nachfragen': 'a2/lernen-verstehen-sprechen',
+  'a2/lernen-verstehen-produktion::sprechen-lernweg': 'a2/lernen-verstehen-lernweg-sprechen',
+  'a2/man-und-besitz-produktion::audio-hausordnung': 'a2/man-und-besitz-hausordnung-hoeren',
+  'a2/man-und-besitz-produktion::speak-regeln-erklaeren': 'a2/man-und-besitz-sprechen',
+  'a2/modalverben-produktion::sprechen-an-der-rezeption': 'a2/modalverben-sprechen',
+  'a2/natur-wetter-produktion::diktat-wetter': 'a2/natur-wetter-diktat',
+  'a2/natur-wetter-produktion::sprechen-wetter': 'a2/natur-wetter-sprechen',
+  'a2/nebensaetze-plaene-produktion::hoeren-ausflug-planen': 'a2/nebensaetze-plaene-ausflug-hoeren',
+  'a2/nebensaetze-plaene-produktion::sprechen-grund-und-vorschlag':
+    'a2/nebensaetze-plaene-sprechen',
+  'a2/perfekt-haben-sein-produktion::hoeren-markus-wochenende':
+    'a2/perfekt-haben-sein-wochenende-hoeren',
+  'a2/perfekt-haben-sein-produktion::sprechen-kaffeeautomat': 'a2/perfekt-haben-sein-sprechen',
+  'a2/reisen-verkehr-produktion::sprechen-am-schalter': 'a2/reisen-verkehr-sprechen',
+  'a2/reisen-verkehr-produktion::sprechen-reise-berichten': 'a2/reisen-verkehr-sprechen',
+  'a2/relativsaetze-produktion::audio-wohnungssuche': 'a2/relativsaetze-wohnungssuche-hoeren',
+  'a2/relativsaetze-produktion::speak-etwas-erklaeren': 'a2/relativsaetze-sprechen',
+  'a2/termine-vereinbaren-produktion::sprechen-termin-verschieben':
+    'a2/termine-vereinbaren-sprechen',
+  'a2/trennbare-verben-produktion::hoeren-anruf-bahnhof': 'a2/trennbare-verben-anruf-hoeren',
+  'a2/trennbare-verben-produktion::sprechen-am-telefon': 'a2/trennbare-verben-sprechen',
+  'a2/verben-mit-kasus-produktion::sprechen-aufgaben-verteilen': 'a2/verben-mit-kasus-sprechen',
+  'a2/verben-mit-praepositionen-produktion::sprechen-plan-vergleichen':
+    'a2/verben-mit-praepositionen-sprechen',
+  'a2/verbindungen-folgen-produktion::audio-umzug-geschichte':
+    'a2/verbindungen-folgen-umzug-hoeren',
+  'a2/verbindungen-folgen-produktion::speak-warum-hier': 'a2/verbindungen-folgen-sprechen',
+  'a2/wohnen-umzug-produktion::hoeren-wohin-kommt-das-regal': 'a2/wohnen-umzug-regal-hoeren',
+  'a2/wohnen-umzug-produktion::sprechen-heizung-kaputt': 'a2/wohnen-umzug-sprechen',
+  'a2/zeit-praepositionen-produktion::sprechen-termin-erklaeren': 'a2/zeit-praepositionen-sprechen',
   'a2/freunde-feste-produktion::hoeren-diktat-mitbringen': 'a2/freunde-feste-diktat',
   'a2/freunde-feste-produktion::schreiben-einladung': 'a2/freunde-feste-schreiben',
   'a2/freunde-feste-produktion::sprechen-glueckwunsch-tischrede': 'a2/freunde-feste-sprechen',

@@ -1,0 +1,36 @@
+topic: gesundheit-arzttermin
+role: practice
+stage: transfer
+activity: task
+skill: sprechen
+title_de: "Die Praxis ist zu: eine Nachricht hinterlassen"
+title:
+  en: "The surgery is closed: leaving a message"
+  ru: "Приёмная закрыта: оставить сообщение"
+  uk: "Приймальня зачинена: залишити повідомлення"
+items:
+  - id: sprechen-praxis-voicemail
+    outcomes: [beschwerden-beschreiben]
+    type: speak
+    mode: spoken-production
+    prompt:
+      en: "The surgery is closed and its answerphone asks you to describe your problem. Leave a short voice message: identify yourself, describe two symptoms, say since when you have had them and leave your phone number."
+      ru: "Поликлиника закрыта, и автоответчик просит описать проблему. Оставьте короткое голосовое сообщение: представьтесь, назовите два симптома, скажите, с каких пор они длятся, и оставьте номер телефона."
+      uk: "Поліклініка зачинена, і автовідповідач просить описати проблему. Залиште коротке голосове повідомлення: відрекомендуйтеся, назвіть два симптоми, скажіть, відколи вони тривають, і залиште номер телефону."
+    goal:
+      en: "Give a complete, understandable symptom report without an interlocutor supplying the next question."
+      ru: "Дайте полное и понятное описание симптомов без подсказок собеседника."
+      uk: "Дайте повний і зрозумілий опис симптомів без підказок співрозмовника."
+    checklist:
+      - {en: "I gave my name and telephone number.", ru: "Я назвал(а) имя и номер телефона.", uk: "Я назвав (назвала) ім'я й номер телефону."}
+      - {en: "I described two symptoms with natural frames such as Ich habe … or Mir tut … weh.", ru: "Я описал(а) два симптома естественными оборотами вроде Ich habe … или Mir tut … weh.", uk: "Я описав (описала) два симптоми природними зворотами на кшталт Ich habe … або Mir tut … weh."}
+      - {en: "I used seit + present tense for a symptom that is still present.", ru: "Для продолжающегося симптома я использовал(а) seit + Präsens.", uk: "Для симптому, що триває, я використав (використала) seit + Präsens."}
+    model_answer: "Guten Tag, hier spricht Marina Kovalenko. Ich habe seit gestern Fieber, und mir tut der Hals weh. Außerdem huste ich viel. Bitte rufen Sie mich unter 0176 438 920 an. Vielen Dank."
+    model_translation:
+      en: "Hello, this is Marina Kovalenko. I have had a fever since yesterday and my throat hurts. I am also coughing a lot. Please call me on 0176 438 920. Thank you."
+      ru: "Здравствуйте, говорит Марина Коваленко. Со вчерашнего дня у меня температура и болит горло. Кроме того, я сильно кашляю. Перезвоните мне, пожалуйста, по номеру 0176 438 920. Спасибо."
+      uk: "Добрий день, говорить Марина Коваленко. Від учора в мене температура й болить горло. Крім того, я сильно кашляю. Передзвоніть мені, будь ласка, за номером 0176 438 920. Дякую."
+    explain:
+      en: "Unlike the consultation dialogue, a voicemail must be self-contained. The listener needs identity, symptoms, duration and a callback route. Keep an ongoing symptom in the present with seit: Ich habe seit gestern Fieber."
+      ru: "В отличие от диалога на приёме, голосовое сообщение должно быть самодостаточным. Слушателю нужны имя, симптомы, длительность и способ перезвонить. Продолжающийся симптом остаётся в Präsens с seit: Ich habe seit gestern Fieber."
+      uk: "На відміну від діалогу на прийомі, голосове повідомлення має бути самодостатнім. Слухачеві потрібні ім'я, симптоми, тривалість і спосіб передзвонити. Симптом, що триває, лишається в Präsens із seit: Ich habe seit gestern Fieber."

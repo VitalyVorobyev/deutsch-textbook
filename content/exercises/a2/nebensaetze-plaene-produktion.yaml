@@ -4,50 +4,10 @@ stage: transfer
 activity: application
 title_de: "Anwenden — Nebensätze & Pläne"
 title:
-  en: "Practice — planning the Sunday: listening, writing, speaking"
-  ru: "Практика — планируем воскресенье: аудирование, письмо, речь"
-  uk: "Практика — плануємо неділю: аудіювання, письмо, мовлення"
+  en: "Practice — planning the Sunday"
+  ru: "Практика — планируем воскресенье"
+  uk: "Практика — плануємо неділю"
 items:
-  # The rainy-day fallback in this conversation is NOT the one in the Lesetext. There
-  # Tobias proposes the museum; here the museum is shut and he proposes the cinema — and
-  # "Museum" is on the option list. An item whose key can be recovered from the reading
-  # measures memory of the reading, not listening, and this one used to ask the reading's
-  # own question (frage-bedingung) with the same three options and the same key. Now the
-  # remembered answer is the trap, and only the ear can get past it.
-  - id: hoeren-ausflug-planen
-    outcomes: [wenn-bedingung]
-    type: audio-comprehension
-    instruction:
-      en: "Nina, Yusuf and Tobias are planning a day trip. Their plan for rain is not the one you read in the Lesetext — listen, do not remember."
-      ru: "Нина, Юсуф и Тобиас планируют поездку. План на случай дождя здесь не тот, что был в тексте для чтения, — слушайте, а не вспоминайте."
-      uk: "Ніна, Юсуф і Тобіас планують поїздку. План на випадок дощу тут не той, що був у тексті для читання, — слухайте, а не пригадуйте."
-    source:
-      kind: tts
-      rate: 0.9
-      turns:
-        - { speaker: "Nina", text: "Am Sonntag fahren wir zum See. Kommst du mit, Yusuf?" }
-        - { speaker: "Yusuf", text: "Ich würde gern mitkommen, aber ich kann nicht, weil ich am Sonntag arbeiten muss." }
-        - { speaker: "Nina", text: "Schade! Und wenn wir am Samstag fahren?" }
-        - { speaker: "Yusuf", text: "Am Samstag habe ich Zeit. Aber ich glaube, dass es am Samstag regnet." }
-        - { speaker: "Tobias", text: "Das Museum ist am Samstag leider geschlossen. Aber ich habe eine Idee: Wenn es regnet, gehen wir ins Kino." }
-        - { speaker: "Nina", text: "Gute Idee! Und wenn die Sonne scheint, fahren wir zum See." }
-    recording: ls-nebensaetze-plaene-produktion-01
-    question: "Was machen die drei am Samstag, wenn es regnet?"
-    options:
-      - "Sie gehen ins Kino."
-      - "Sie gehen ins Museum."
-      - "Sie fahren zum See."
-    correct: 0
-    max_replays: 3
-    translation:
-      en: "What are the three of them doing on Saturday if it rains?"
-      ru: "Что все трое будут делать в субботу, если пойдёт дождь?"
-      uk: "Що всі троє робитимуть у суботу, якщо піде дощ?"
-    explain:
-      en: "Every word you need is in Tobias's turn, and the museum is in it too — as the thing that is ruled out: Das Museum ist am Samstag leider geschlossen. So he proposes something else: Wenn es regnet, gehen wir ins Kino. The lake is the good-weather plan, and Nina says so in the last line. If you picked the museum, you answered from the Lesetext instead of from the recording — and that is the habit this item exists to break. Listen once more to the shape of both conditions: the wenn-clause first, its verb at the very end (regnet, scheint), and the main verb straight after the comma — gehen wir, fahren wir."
-      ru: "Всё нужное звучит в реплике Тобиаса — и музей в ней тоже есть, но как раз в качестве отпавшего варианта: Das Museum ist am Samstag leider geschlossen. Поэтому он предлагает другое: Wenn es regnet, gehen wir ins Kino. Озеро — план на хорошую погоду, и об этом говорит Нина в последней фразе. Если вы выбрали музей, значит, ответили по тексту для чтения, а не по записи, — именно эту привычку задание и призвано сломать. Послушайте ещё раз, как устроены оба условия: сначала придаточное с wenn, глагол в самом его конце (regnet, scheint), а сразу после запятой — глагол главного предложения: gehen wir, fahren wir."
-      uk: "Усе потрібне звучить у репліці Тобіаса — і музей у ній теж є, але саме як варіант, що відпав: Das Museum ist am Samstag leider geschlossen. Тому він пропонує інше: Wenn es regnet, gehen wir ins Kino. Озеро — план на гарну погоду, і про це каже Ніна в останній фразі. Якщо ви вибрали музей, значить, відповіли за текстом для читання, а не за записом, — саме цю звичку завдання й покликане зламати. Послухайте ще раз, як влаштовані обидві умови: спочатку підрядне з wenn, дієслово в самому його кінці (regnet, scheint), а одразу після коми — дієслово головного речення: gehen wir, fahren wir."
-
   - id: cloze-vorfeld-verb-nach-komma
     outcomes: [nebensatz-vorfeld-stellung, wenn-bedingung]
     type: cloze
@@ -223,39 +183,3 @@ items:
       en: "Check your draft clause by clause before you rewrite it. Every weil-, dass- and wenn-clause must end with its conjugated verb: weil ich arbeiten muss (infinitive first, modal last), dass der Samstag besser ist, wenn das Wetter gut ist. And every sentence that begins with a wenn-clause must have its main verb right after the comma: fahren wir, gehen wir — never wir fahren. If a sentence breaks either rule, it is not a style problem, it is a grammar mistake, and it is the one thing this task is measuring."
       ru: "Прежде чем переписывать черновик, проверьте его по частям. Каждое придаточное с weil, dass и wenn обязано заканчиваться спрягаемым глаголом: weil ich arbeiten muss (сначала инфинитив, модальный — последним), dass der Samstag besser ist, wenn das Wetter gut ist. А каждое предложение, начатое с придаточного с wenn, обязано ставить глагол главного сразу после запятой: fahren wir, gehen wir — но не wir fahren. Нарушение любого из этих двух правил — не стилистическая шероховатость, а грамматическая ошибка, и именно её проверяет это задание."
       uk: "Перш ніж переписувати чернетку, перевірте її по частинах. Кожне підрядне з weil, dass і wenn зобов'язане закінчуватися відмінюваним дієсловом: weil ich arbeiten muss (спочатку інфінітив, модальне — останнім), dass der Samstag besser ist, wenn das Wetter gut ist. А кожне речення, почате з підрядного з wenn, зобов'язане ставити дієслово головного одразу після коми: fahren wir, gehen wir — але не wir fahren. Порушення будь-якого з цих двох правил — не стилістична шорсткість, а граматична помилка, і саме її перевіряє це завдання."
-
-  - id: sprechen-grund-und-vorschlag
-    outcomes: [weil-grund]
-    type: speak
-    mode: spoken-production
-    instruction:
-      en: "Say it aloud — and if you can, listen to yourself: the checklist names what to listen for."
-      ru: "Скажите вслух — и, если можете, послушайте себя: чек-лист подсказывает, на что обращать внимание."
-      uk: "Скажіть уголос — і, якщо можете, послухайте себе: чек-лист підказує, на що звертати увагу."
-    prompt:
-      en: "A colleague asks you: „Wir feiern am Freitag im Büro. Kommst du?“ You cannot come — on Friday you are picking your parents up from the station. Answer aloud."
-      ru: "Коллега спрашивает вас: «Wir feiern am Freitag im Büro. Kommst du?» Вы не можете прийти: в пятницу вы встречаете родителей на вокзале. Ответьте вслух."
-      uk: "Колега запитує вас: «Wir feiern am Freitag im Büro. Kommst du?» Ви не можете прийти: у п'ятницю ви зустрічаєте батьків на вокзалі. Відповідайте вголос."
-    goal:
-      en: "Turn the invitation down politely, give your reason, and propose something else."
-      ru: "Вежливо откажитесь, назовите причину и предложите другой вариант."
-      uk: "Ввічливо відмовтеся, назвіть причину і запропонуйте інший варіант."
-    checklist:
-      - en: "I said I would like to come, with Ich würde gern …"
-        ru: "Я сказал(а), что охотно пришёл(ла) бы, оборотом Ich würde gern …"
-        uk: "Я сказав(-ла), що охоче прийшов(-ла) би, зворотом Ich würde gern …"
-      - en: "I gave the reason in a weil-clause and the conjugated verb was the last word (… , weil ich meine Eltern abhole)."
-        ru: "Я назвал(а) причину придаточным с weil, и спрягаемый глагол оказался последним словом (… , weil ich meine Eltern abhole)."
-        uk: "Я назвав(-ла) причину підрядним з weil, і відмінюване дієслово виявилося останнім словом (… , weil ich meine Eltern abhole)."
-      - en: "I made a suggestion with a wenn-clause and put the main verb straight after the comma."
-        ru: "Я сделал(а) предложение с придаточным wenn и поставил(а) глагол главного сразу после запятой."
-        uk: "Я зробив(-ла) пропозицію з підрядним wenn і поставив(-ла) дієслово головного одразу після коми."
-    model_answer: "Ich würde gern kommen, aber am Freitag geht es leider nicht, weil ich meine Eltern vom Bahnhof abhole. Ich habe einen Vorschlag: Wenn ihr am Samstag feiert, komme ich gern mit. Ich glaube, dass der Samstag für alle gut ist."
-    model_translation:
-      en: "I would love to come, but Friday unfortunately does not work, because I am picking my parents up from the station. I have a suggestion: if you celebrate on Saturday, I will gladly join. I think Saturday is good for everyone."
-      ru: "Я бы с удовольствием пришёл, но в пятницу, к сожалению, не получится, потому что я встречаю родителей на вокзале. У меня есть предложение: если вы будете праздновать в субботу, я охотно приду. Думаю, что суббота удобна для всех."
-      uk: "Я б із задоволенням прийшов, але в п'ятницю, на жаль, не вийде, бо я зустрічаю батьків на вокзалі. У мене є пропозиція: якщо ви святкуватимете в суботу, я охоче прийду. Думаю, що субота зручна для всіх."
-    explain:
-      en: "Two things to listen for when you play yourself back. First, the last word of your weil-clause: it must be the conjugated verb — abhole, with the separable prefix back on the front of it, because a Nebensatz has no position 2 for it to leave behind. Second, the sentence that starts with Wenn: after the comma comes the verb, not the subject — komme ich, not ich komme. Say it a second time and hear that both walls hold."
-      ru: "Слушая запись, обратите внимание на две вещи. Во-первых, на последнее слово вашего придаточного с weil: это должен быть спрягаемый глагол — abhole, с приставкой, вернувшейся на место, ведь в придаточном нет второго места, которое она могла бы покинуть. Во-вторых, на предложение, начатое с Wenn: после запятой идёт глагол, а не подлежащее, — komme ich, а не ich komme. Произнесите ответ второй раз и проверьте на слух, что обе стенки стоят."
-      uk: "Слухаючи запис, зверніть увагу на дві речі. По-перше, на останнє слово вашого підрядного з weil: це має бути відмінюване дієслово — abhole, з префіксом, що повернувся на місце, адже в підрядному немає другого місця, яке він міг би покинути. По-друге, на речення, почате з Wenn: після коми йде дієслово, а не підмет, — komme ich, а не ich komme. Промовте відповідь удруге і перевірте на слух, що обидві стінки стоять."

@@ -8,12 +8,6 @@ title:
   ru: "Практика — в аптеке, советы, сообщение о болезни"
   uk: "Практика — в аптеці, поради, повідомлення про хворобу"
 items:
-  # The graded fact is the OINTMENT, not the tablets. The Lesetext already quotes the
-  # pharmacist's tablet instruction word for word and already quizzes it (frage-apotheker),
-  # so an item keyed on "dreimal täglich, nach dem Essen" can be answered without listening
-  # at all — it measures memory of the reading. Here that remembered answer is option 2,
-  # and the tablets are still spoken, so all three doses compete in the ear and only the
-  # one attached to die Salbe is right.
   - id: cloze-seit-vor-diskriminierung
     outcomes: [beschwerden-beschreiben]
     type: cloze
@@ -189,65 +183,3 @@ items:
       en: "A sick note in writing does four jobs, and the grammar of this unit does three of them. The complaint: Ich habe Fieber (haben + noun) or mir tut der Hals weh (body part as subject, you in the dative). The duration: seit drei Tagen — seit, because you are still ill, and the plural -n on Tagen. The trip to the doctor is finished, so it is Perfekt: bin ich zum Arzt gegangen, hat mich untersucht. Keep Sie throughout — this is your employer, not a friend. Check your draft against the four points before you rewrite it."
       ru: "Письменное сообщение о болезни решает четыре задачи, и три из них — грамматика этого урока. Жалоба: Ich habe Fieber (haben + существительное) или mir tut der Hals weh (часть тела — подлежащее, вы — в Dativ). Длительность: seit drei Tagen — seit, потому что вы больны и сейчас, плюс -n во множественном числе у Tagen. Визит к врачу уже позади, поэтому Perfekt: bin ich zum Arzt gegangen, hat mich untersucht. И на протяжении всего сообщения — Sie: это начальница, а не подруга. Прежде чем переписывать черновик, сверьте его с четырьмя пунктами."
       uk: "Письмове повідомлення про хворобу розв'язує чотири задачі, і три з них — граматика цього уроку. Скарга: Ich habe Fieber (haben + іменник) або mir tut der Hals weh (частина тіла — підмет, ви — в Dativ). Тривалість: seit drei Tagen — seit, бо ви хворі й зараз, плюс -n у множині в Tagen. Візит до лікаря вже позаду, тому Perfekt: bin ich zum Arzt gegangen, hat mich untersucht. І впродовж усього повідомлення — Sie: це начальниця, а не подруга. Перш ніж переписувати чернетку, звірте її з чотирма пунктами."
-
-  - id: sprechen-beim-arzt
-    outcomes: [beschwerden-beschreiben, ratschlag-geben]
-    type: speak
-    mode: spoken-interaction
-    instruction:
-      en: "Say it aloud — and if you can, listen to yourself: the checklist names what to listen for."
-      ru: "Скажите вслух — и, если можете, послушайте себя: чек-лист подсказывает, на что обращать внимание."
-      uk: "Скажіть уголос — і, якщо можете, послухайте себе: чек-лист підказує, на що звертати увагу."
-    prompt:
-      en: "You are at the surgery. You have had a sore throat and a fever since Friday. The doctor asks: „Guten Tag! Welche Beschwerden haben Sie?“ — and after your answer she says: „Sie sollten drei Tage zu Hause bleiben.“ Speak both of your turns aloud."
-      ru: "Вы в кабинете врача. С пятницы у вас болит горло и держится температура. Врач спрашивает: «Guten Tag! Welche Beschwerden haben Sie?» — а после вашего ответа говорит: «Sie sollten drei Tage zu Hause bleiben.» Произнесите вслух обе свои реплики."
-      uk: "Ви в кабінеті лікаря. З п'ятниці у вас болить горло і тримається температура. Лікарка питає: «Guten Tag! Welche Beschwerden haben Sie?» — а після вашої відповіді каже: «Sie sollten drei Tage zu Hause bleiben.» Вимовте вголос обидві свої репліки."
-    goal:
-      en: "Name your symptoms, say how long you have had them, and then react to the doctor's advice — accept it and ask one thing you still need."
-      ru: "Назовите жалобы, скажите, как долго они длятся, а затем отреагируйте на совет врача — согласитесь и спросите то, что вам ещё нужно."
-      uk: "Назвіть скарги, скажіть, як довго вони тривають, а потім відреагуйте на пораду лікаря — погодьтеся і спитайте те, що вам ще потрібно."
-    checklist:
-      - en: "I named at least one complaint with Mir tut … weh (dative pronoun) or Ich habe …"
-        ru: "Я назвал(а) хотя бы одну жалобу через Mir tut … weh (местоимение в Dativ) или Ich habe …"
-        uk: "Я назвав(-ла) хоча б одну скаргу через Mir tut … weh (займенник у Dativ) або Ich habe …"
-      - en: "I said how long, with seit + Dativ (seit Freitag, seit vier Tagen — with the plural -n)."
-        ru: "Я сказал(а), как долго, — через seit + Dativ (seit Freitag, seit vier Tagen — с -n во множественном числе)."
-        uk: "Я сказав(-ла), як довго, — через seit + Dativ (seit Freitag, seit vier Tagen — з -n у множині)."
-      - en: "I answered the advice instead of only saying ja, and I asked for the one thing I need (a sick note)."
-        ru: "Я ответил(а) на совет, а не ограничился(лась) словом ja, и попросил(а) то, что мне нужно (больничный)."
-        uk: "Я відповів(-ла) на пораду, а не обмежився(-лася) словом ja, і попросив(-ла) те, що мені потрібно (лікарняний)."
-    model_answer: "Guten Tag! Ich fühle mich nicht gut. Mir tut der Hals weh, und ich habe seit Freitag Fieber. — Gut, dann bleibe ich zu Hause. Brauche ich eine Krankschreibung für meinen Chef?"
-    model_translation:
-      en: "Good afternoon! I do not feel well. My throat hurts and I have had a fever since Friday. — All right, then I will stay at home. Do I need a sick note for my boss?"
-      ru: "Здравствуйте! Я чувствую себя нехорошо. У меня болит горло, и с пятницы держится температура. — Хорошо, тогда я останусь дома. Нужен ли мне больничный для начальника?"
-      uk: "Добрий день! Я почуваюся недобре. У мене болить горло, і з п'ятниці тримається температура. — Гаразд, тоді я залишуся вдома. Чи потрібен мені лікарняний для начальника?"
-    explain:
-      en: "A full turn at the doctor's has three parts, and you can build all three from this unit. How you feel: Ich fühle mich nicht gut — with the reflexive mich, which is not optional. What hurts: Mir tut der Hals weh — the body part is the subject and you are in the dative. Since when: seit Freitag. Then answer the advice like a person, not a form: agree (dann bleibe ich zu Hause — note that dann pushes the verb to position 2 and the subject behind it) and ask the one practical question you actually need answered. Say it a second time and listen for mir and mich."
-      ru: "Полноценная реплика в кабинете состоит из трёх частей, и все три можно построить средствами этого урока. Самочувствие: Ich fühle mich nicht gut — с возвратным mich, которое обязательно. Что болит: Mir tut der Hals weh — часть тела подлежащее, вы в Dativ. С каких пор: seit Freitag. А дальше отвечайте на совет как человек, а не как анкета: согласитесь (dann bleibe ich zu Hause — обратите внимание, что после dann глагол уходит на второе место, а подлежащее за него) и задайте тот практический вопрос, ответ на который вам действительно нужен. Произнесите всё второй раз и вслушайтесь в mir и mich."
-      uk: "Повноцінна репліка в кабінеті складається з трьох частин, і всі три можна побудувати засобами цього уроку. Самопочуття: Ich fühle mich nicht gut — зі зворотним mich, яке обов'язкове. Що болить: Mir tut der Hals weh — частина тіла підмет, ви в Dativ. Відколи: seit Freitag. А далі відповідайте на пораду як людина, а не як анкета: погодьтеся (dann bleibe ich zu Hause — зверніть увагу, що після dann дієслово йде на друге місце, а підмет за нього) і поставте те практичне питання, відповідь на яке вам справді потрібна. Вимовте все вдруге і вслухайтеся в mir та mich."
-
-  - id: sprechen-praxis-voicemail
-    outcomes: [beschwerden-beschreiben]
-    type: speak
-    mode: spoken-production
-    prompt:
-      en: "The surgery is closed and its answerphone asks you to describe your problem. Leave a short voice message: identify yourself, describe two symptoms, say since when you have had them and leave your phone number."
-      ru: "Поликлиника закрыта, и автоответчик просит описать проблему. Оставьте короткое голосовое сообщение: представьтесь, назовите два симптома, скажите, с каких пор они длятся, и оставьте номер телефона."
-      uk: "Поліклініка зачинена, і автовідповідач просить описати проблему. Залиште коротке голосове повідомлення: відрекомендуйтеся, назвіть два симптоми, скажіть, відколи вони тривають, і залиште номер телефону."
-    goal:
-      en: "Give a complete, understandable symptom report without an interlocutor supplying the next question."
-      ru: "Дайте полное и понятное описание симптомов без подсказок собеседника."
-      uk: "Дайте повний і зрозумілий опис симптомів без підказок співрозмовника."
-    checklist:
-      - {en: "I gave my name and telephone number.", ru: "Я назвал(а) имя и номер телефона.", uk: "Я назвав (назвала) ім'я й номер телефону."}
-      - {en: "I described two symptoms with natural frames such as Ich habe … or Mir tut … weh.", ru: "Я описал(а) два симптома естественными оборотами вроде Ich habe … или Mir tut … weh.", uk: "Я описав (описала) два симптоми природними зворотами на кшталт Ich habe … або Mir tut … weh."}
-      - {en: "I used seit + present tense for a symptom that is still present.", ru: "Для продолжающегося симптома я использовал(а) seit + Präsens.", uk: "Для симптому, що триває, я використав (використала) seit + Präsens."}
-    model_answer: "Guten Tag, hier spricht Marina Kovalenko. Ich habe seit gestern Fieber, und mir tut der Hals weh. Außerdem huste ich viel. Bitte rufen Sie mich unter 0176 438 920 an. Vielen Dank."
-    model_translation:
-      en: "Hello, this is Marina Kovalenko. I have had a fever since yesterday and my throat hurts. I am also coughing a lot. Please call me on 0176 438 920. Thank you."
-      ru: "Здравствуйте, говорит Марина Коваленко. Со вчерашнего дня у меня температура и болит горло. Кроме того, я сильно кашляю. Перезвоните мне, пожалуйста, по номеру 0176 438 920. Спасибо."
-      uk: "Добрий день, говорить Марина Коваленко. Від учора в мене температура й болить горло. Крім того, я сильно кашляю. Передзвоніть мені, будь ласка, за номером 0176 438 920. Дякую."
-    explain:
-      en: "Unlike the consultation dialogue, a voicemail must be self-contained. The listener needs identity, symptoms, duration and a callback route. Keep an ongoing symptom in the present with seit: Ich habe seit gestern Fieber."
-      ru: "В отличие от диалога на приёме, голосовое сообщение должно быть самодостаточным. Слушателю нужны имя, симптомы, длительность и способ перезвонить. Продолжающийся симптом остаётся в Präsens с seit: Ich habe seit gestern Fieber."
-      uk: "На відміну від діалогу на прийомі, голосове повідомлення має бути самодостатнім. Слухачеві потрібні ім'я, симптоми, тривалість і спосіб передзвонити. Симптом, що триває, лишається в Präsens із seit: Ich habe seit gestern Fieber."
