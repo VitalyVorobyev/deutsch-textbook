@@ -70,6 +70,13 @@ GitHub Release notes.
 
 ### Changed
 
+- **The app on a phone.** Every button, link and input is now at least 44 px tall at phone width;
+  reference tables (Präpositionen, Satzverbindungen, Verbformen, Da- & Wo-Wörter, the Uhrzeit
+  table) show each row as a labelled card instead of scrolling sideways; the Zeitformen grid keeps
+  its first column in place while you scroll it, and fits without scrolling from tablet width up;
+  long topic titles in Themen wrap instead of being cut off.
+- **Referenz opens on one screen.** The index is two columns of compact lists, so all fourteen
+  pages are visible at once on a desktop window.
 - **New Formen & Muster cards come in the order you need them.** Cards that practise something
   you are currently getting wrong are introduced first; every kind — plurals, verb forms, Rektion,
   Kollokationen, Redemittel — still brings a new card at least every three days. Verb forms now

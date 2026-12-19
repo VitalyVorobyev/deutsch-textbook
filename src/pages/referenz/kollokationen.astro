@@ -17,7 +17,7 @@ const count = deck.data.entries.length;
 ---
 
 <Base title="Kollokationen">
-  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
+  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="-my-3 inline-flex min-h-11 items-center sm:my-0 sm:min-h-0 hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
   <header>
     <h1 class="text-3xl font-bold">Kollokationen</h1>
     <p class="mt-2 max-w-2xl text-stone-500">
@@ -33,7 +33,7 @@ const count = deck.data.entries.length;
 
   <nav data-filter-chips aria-label="Alphabet" class="mt-4 flex flex-wrap gap-1.5">
     {letters.map((l) => (
-      <a href={`#${l.id}`} class="min-w-7 rounded border border-stone-200 px-2 py-0.5 text-center text-xs text-stone-600 hover:border-amber-500 hover:text-amber-700 dark:border-stone-600 dark:text-stone-300">{l.letter}</a>
+      <a href={`#${l.id}`} class="inline-flex min-w-11 sm:min-w-7 min-h-11 items-center justify-center rounded border border-stone-200 px-3 py-0.5 sm:min-h-0 sm:px-2 text-center text-xs text-stone-600 hover:border-amber-500 hover:text-amber-700 dark:border-stone-600 dark:text-stone-300">{l.letter}</a>
     ))}
   </nav>
 

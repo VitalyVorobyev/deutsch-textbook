@@ -2,12 +2,10 @@
 
 Surfaces the learner uses, and the triaged learner feedback. The format and the ID rule are in the [backlog README](README.md).
 
-- **P25-3 · Tablet touch targets and the Referenz index on one screen.** `bun run app:audit` finds
-  no target under 44 px at 390 px, but at 768 px the `min-h-11 sm:min-h-0` pattern hands a touch
-  tablet the desktop density (the header, breadcrumbs, exercise buttons, Karten tabs). A
-  `pointer-coarse:` variant instead of `sm:` would follow the input device rather than the width.
-  `/referenz` is 1376 px tall at 1440×760 (eleven cards in five groups); fitting it is a layout
-  decision (fewer groups, or a denser card), not a spacing fix.
+- **P25-3 · Tablet touch targets.** `bun run app:audit` finds no target under 44 px at 390 px, but
+  at 768 px the `min-h-11 sm:min-h-0` pattern hands a touch tablet the desktop density (the header,
+  breadcrumbs, exercise buttons, Karten tabs). A `pointer-coarse:` variant instead of `sm:` would
+  follow the input device rather than the width.
 - **P24-5 · Cross-links and Referenz IA, what remains.** In-page anchor navigation for the long
   reference pages, and finer per-section edges where the data supports them
   ([ADR 0001](../adrs/0001-repository-is-the-content-database.md): add the datum, never a link).
