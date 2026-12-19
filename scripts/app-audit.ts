@@ -80,6 +80,7 @@ const PAGES: AuditPage[] = [
   { name: 'Referenz', path: '/referenz', oneScreen: true },
   { name: 'Referenz · Zeitformen', path: '/referenz/zeitformen' },
   { name: 'Referenz · Präpositionen', path: '/referenz/praepositionen' },
+  { name: 'Referenz · Adjektivendungen', path: '/referenz/adjektivendungen' },
   { name: 'Referenz · Satzverbindungen', path: '/referenz/satzverbindungen' },
   { name: 'Referenz · Stammformen', path: '/referenz/verbformen' },
   { name: 'Referenz · kasus-praepositionen', path: '/referenz/kasus-praepositionen' },

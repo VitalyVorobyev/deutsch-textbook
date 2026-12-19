@@ -1,0 +1,100 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TaughtIn from '../../components/reference/TaughtIn.astro';
+import SectionMeta from '../../components/reference/SectionMeta.astro';
+import AdjectiveEndings from '../../components/reference/AdjectiveEndings.astro';
+import { adjektivendungenReferenceSchema, type Level } from '@da/schema';
+import { withBase } from '../../lib/url';
+
+const entry = await getEntry('referenceData', 'adjektivendungen');
+if (!entry) throw new Error('Missing canonical adjektivendungen reference data');
+const data = adjektivendungenReferenceSchema.parse(entry.data);
+
+/** The order is the pedagogy: the one decision first, the tables second. */
+const sections = [
+  { id: 'entscheidung', title: 'Eine Entscheidung', chip: 'Entscheidung' },
+  { id: 'tabellen', title: 'Drei Tabellen', chip: 'Tabellen' },
+  { id: 'en-zone', title: 'Die -en-Zone', chip: '-en-Zone' },
+  { id: 'partizipien', title: 'Partizipien als Adjektive', chip: 'Partizipien' },
+  { id: 'steigerung', title: 'Komparativ und Superlativ vor dem Nomen', chip: 'Steigerung' },
+  { id: 'fehler', title: 'Typische Fehler', chip: 'Fehler' },
+] as const;
+const title = Object.fromEntries(sections.map((s) => [s.id, s.title]));
+/** Level names sort in CEFR order, so the first after sorting is the lowest. */
+const lowest = (levels: Level[]) => [...levels].sort()[0]!;
+---
+
+<Base title="Adjektivendungen & Partizipien">
+  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="-my-3 inline-flex min-h-11 items-center sm:my-0 sm:min-h-0 hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
+
+  <header>
+    <h1 class="text-3xl font-bold tracking-tight">Adjektivendungen &amp; Partizipien</h1>
+    <p class="mt-2 max-w-3xl text-stone-500 dark:text-stone-400">
+      <span class="lang-en">{data.intro.en}</span>
+      <span class="lang-ru">{data.intro.ru}</span>
+      <span class="lang-uk">{data.intro.uk}</span>
+      <span class="lang-de">{data.intro.de}</span>
+    </p>
+    <TaughtIn source="adjektivendungen" />
+    <div class="mt-4 flex flex-wrap gap-2">
+      {sections.map((section) => (
+        <a href={`#${section.id}`} lang="de" class="inline-flex min-h-11 items-center rounded-full border border-stone-200 px-3 py-1 text-sm sm:min-h-0 hover:border-amber-500 hover:text-amber-700 dark:border-stone-600">{section.chip}</a>
+      ))}
+    </div>
+  </header>
+
+  <section id="entscheidung" class="mt-10 scroll-mt-6">
+    <h2 class="text-2xl font-bold">{title.entscheidung}</h2>
+    <SectionMeta level={data.decision.level} focus={data.decision.focus} />
+    <div class="mt-4"><AdjectiveEndings view="decision" /></div>
+  </section>
+
+  <section id="tabellen" class="mt-12 scroll-mt-6">
+    <h2 class="text-2xl font-bold">{title.tabellen}</h2>
+    <SectionMeta
+      level={lowest(data.paradigms.map((p) => p.level))}
+      focus={data.paradigms.flatMap((p) => p.focus)}
+    />
+    <p class="mb-6 mt-3 max-w-3xl text-sm text-stone-500">
+      <span class="lang-en">Each table is the decision above, worked out for every case. A badge beside a row or an article word means the course adds it at a later level.</span>
+      <span class="lang-ru">Каждая таблица — это то же решение, проведённое по всем падежам. Значок у строки или у артиклевого слова означает, что курс добавляет его на более позднем уровне.</span>
+      <span class="lang-uk">Кожна таблиця — те саме рішення, розписане для всіх відмінків. Позначка біля рядка чи артиклевого слова означає, що курс додає його на пізнішому рівні.</span>
+      <span class="lang-de">Jede Tabelle ist die Entscheidung von oben, für alle Kasus durchgespielt. Eine Markierung neben einer Zeile oder einem Artikelwort heißt: Der Kurs nimmt sie erst auf einem späteren Niveau dazu.</span>
+    </p>
+    <AdjectiveEndings view="paradigms" />
+  </section>
+
+  <section id="en-zone" class="mt-12 scroll-mt-6">
+    <h2 class="text-2xl font-bold">{title['en-zone']}</h2>
+    <SectionMeta level={data.en_zone.level} focus={data.en_zone.focus} />
+    <div class="mt-4"><AdjectiveEndings view="en-zone" /></div>
+  </section>
+
+  <section id="partizipien" class="mt-12 scroll-mt-6">
+    <h2 class="text-2xl font-bold">{title.partizipien}</h2>
+    <SectionMeta
+      level={data.participles.level}
+      focus={[...data.participles.focus, ...data.participles.extended.focus]}
+    />
+    <div class="mt-4"><AdjectiveEndings view="participles" /></div>
+  </section>
+
+  <section id="steigerung" class="mt-12 scroll-mt-6">
+    <h2 class="text-2xl font-bold">{title.steigerung}</h2>
+    <SectionMeta level={data.comparison.level} focus={data.comparison.focus} />
+    <div class="mt-4"><AdjectiveEndings view="comparison" /></div>
+  </section>
+
+  <section id="fehler" class="mt-12 scroll-mt-6">
+    <h2 class="text-2xl font-bold">{title.fehler}</h2>
+    <div class="mt-4"><AdjectiveEndings view="mistakes" /></div>
+  </section>
+
+  <p class="mt-12 text-stone-600 dark:text-stone-300">
+    <span class="lang-en">The articles themselves, in all four cases, are on <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/kasus-praepositionen')}>Kasus &amp; Präpositionen</a>.</span>
+    <span class="lang-ru">Сами артикли во всех четырёх падежах — на странице <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/kasus-praepositionen')}>Kasus &amp; Präpositionen</a>.</span>
+    <span class="lang-uk">Самі артиклі в усіх чотирьох відмінках — на сторінці <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/kasus-praepositionen')}>Kasus &amp; Präpositionen</a>.</span>
+    <span class="lang-de">Die Artikel selbst, in allen vier Kasus, findest du unter <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/kasus-praepositionen')}>Kasus &amp; Präpositionen</a>.</span>
+  </p>
+</Base>
