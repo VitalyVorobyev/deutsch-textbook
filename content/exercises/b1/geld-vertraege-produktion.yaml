@@ -1,6 +1,8 @@
-# B1.13 written application: two translations in frames the primary set does not use (a price
-# that is not known yet, before the work; a tariff condition rather than a payment deadline).
-# There is no `write` task, and that is the outcome list rather than an omission: this unit's two
+# B1.13 written application: translations in frames the primary set does not use (a price
+# that is not known yet, before the work; a tariff condition rather than a payment deadline; the
+# genitive behind a plural, a counter question with ob, a comparative before a tariff).
+# There is no `write` task, and that is the outcome list rather than an omission, so `bun run
+# activity:audit --shape` reports this set below the written band on purpose: this unit's two
 # non-reading outcomes are `vertrag-nachfragen` (spoken-interaction) and `kosten-vergleichen`
 # (spoken-production), so a written open task would claim a mode the frozen contract does not
 # give this unit.
@@ -11,12 +13,12 @@ topic: geld-vertraege
 role: practice
 stage: transfer
 activity: application
-title_de: "Vor der Unterschrift: zwei Sätze zum Vertrag"
+title_de: "Vor der Unterschrift: Sätze zum Vertrag"
 title:
-  en: "Before you sign: two sentences about the contract"
-  ru: "Перед подписью: два предложения о договоре"
-  uk: "Перед підписом: два речення про договір"
-  de: "Vor der Unterschrift: zwei Sätze zum Vertrag"
+  en: "Before you sign: sentences about the contract"
+  ru: "Перед подписью: предложения о договоре"
+  uk: "Перед підписом: речення про договір"
+  de: "Vor der Unterschrift: Sätze zum Vertrag"
 items:
   - id: uebersetzen-lieferung-genitiv
     outcomes: [rechnung-pruefen]
@@ -83,3 +85,118 @@ items:
       ru: "Оцениваются три якоря: kann, согласованный с der Tarif, и пара geändert werden, закрывающая предложение именно в этом порядке. Это и есть фраза, которую у стойки превращают в вопрос, и превращение механическое: из kann geändert werden получается Kann ich den Tarif einmal im Jahr ändern? Условие не называет человека — вопрос возвращает вас в него."
       uk: "Оцінюються три якорі: kann, узгоджений із der Tarif, і пара geändert werden, що закриває речення саме в цьому порядку. Це й є фраза, яку біля стійки перетворюють на питання, і перетворення механічне: з kann geändert werden виходить Kann ich den Tarif einmal im Jahr ändern? Умова не називає людину — питання повертає вас у неї."
       de: "Bewertet werden die drei Anker: kann, passend zu der Tarif, und das Paar geändert werden, das den Satz in dieser Reihenfolge schließt. Aus genau diesem Satz wird am Schalter eine Frage, und zwar mechanisch: Aus kann geändert werden wird Kann ich den Tarif einmal im Jahr ändern? Die Bedingung nennt niemanden; die Frage setzt dich wieder hinein."
+
+  # The genitive behind a plural noun, with the weak adjective ending of B1.2.
+  - id: uebersetzen-bedingungen-vertrag
+    outcomes: [vertrag-nachfragen]
+    type: translate
+    focus: genitiv-form
+    instruction:
+      en: "Say whose conditions they are with the genitive, not with von."
+      ru: "Скажите, чьи это условия, генитивом, а не через von."
+      uk: "Скажіть, чиї це умови, родовим відмінком, а не через von."
+      de: "Sag mit dem Genitiv, nicht mit von, wessen Bedingungen es sind."
+    prompt_en: "The conditions of the new contract are not clear to me."
+    prompt_ru: "Условия нового договора мне непонятны."
+    prompt_uk: "Умови нового договору мені незрозумілі."
+    answer: "Die Bedingungen des neuen Vertrags sind mir nicht klar."
+    accept:
+      # Vertrags or Vertrages, nicht klar or unklar, the subject or mir in position 1 — 2 × 2 × 2.
+      - "Mir sind die Bedingungen des neuen Vertrags nicht klar."
+      - "Die Bedingungen des neuen Vertrags sind mir unklar."
+      - "Mir sind die Bedingungen des neuen Vertrags unklar."
+      - "Die Bedingungen des neuen Vertrages sind mir nicht klar."
+      - "Mir sind die Bedingungen des neuen Vertrages nicht klar."
+      - "Die Bedingungen des neuen Vertrages sind mir unklar."
+      - "Mir sind die Bedingungen des neuen Vertrages unklar."
+    key_tokens: ["des", "neuen", "Vertrags", "Vertrages"]
+    explain:
+      en: "Graded is the genitive group: *des neuen Vertrags*. The masculine article becomes *des*, the adjective after it takes the weak *-en*, and the noun itself carries *-s* (or *-es*). *von dem neuen Vertrag* is what speech often does; a contract question in writing uses the genitive. The plural *Bedingungen* is the subject, so the verb is *sind*."
+      ru: "Оценивается группа в генитиве: *des neuen Vertrags*. Артикль мужского рода становится *des*, прилагательное после него берёт слабое *-en*, а само существительное получает *-s* (или *-es*). *von dem neuen Vertrag* часто звучит в речи; письменный вопрос по договору использует генитив. Русский родительный падеж есть, но окончание в нём одно — немецкий ставит его трижды: артикль, прилагательное, существительное."
+      uk: "Оцінюється група в генітиві: *des neuen Vertrags*. Артикль чоловічого роду стає *des*, прикметник після нього бере слабке *-en*, а сам іменник отримує *-s* (або *-es*). *von dem neuen Vertrag* часто звучить у мовленні; письмове питання щодо договору використовує генітив. Український родовий відмінок теж є, але закінчення в ньому одне — німецька ставить його тричі: артикль, прикметник, іменник."
+      de: "Bewertet wird die Genitivgruppe: *des neuen Vertrags*. Der maskuline Artikel wird zu *des*, das Adjektiv dahinter bekommt das schwache *-en*, und das Nomen selbst trägt *-s* (oder *-es*). *von dem neuen Vertrag* hört man oft im Gespräch; eine schriftliche Frage zum Vertrag nimmt den Genitiv. Subjekt ist der Plural *Bedingungen*, deshalb heißt das Verb *sind*."
+
+  # A2's embedded yes/no question at the counter, with a modal at the end.
+  - id: uebersetzen-ob-geraet
+    outcomes: [vertrag-nachfragen]
+    type: translate
+    focus: indirekte-frage
+    instruction:
+      en: "A polite question at the counter. For 'tell' take sagen."
+      ru: "Вежливый вопрос у стойки. Для «сказать» возьмите sagen."
+      uk: "Увічливе питання біля стійки. Для «сказати» візьміть sagen."
+      de: "Eine höfliche Frage am Schalter. Nimm das Verb sagen."
+    prompt_en: "Could you tell me whether I have to pay extra for the device?"
+    prompt_ru: "Не могли бы Вы сказать, нужно ли мне доплачивать за устройство?"
+    prompt_uk: "Чи не могли б Ви сказати, чи треба мені доплачувати за пристрій?"
+    answer: "Könnten Sie mir sagen, ob ich für das Gerät extra bezahlen muss?"
+    accept:
+      # with or without bitte, extra or zusätzlich before or after für das Gerät, bezahlen or
+      # zahlen — 2 × 2 × 2 × 2.
+      - "Könnten Sie mir sagen, ob ich extra für das Gerät bezahlen muss?"
+      - "Könnten Sie mir sagen, ob ich für das Gerät extra zahlen muss?"
+      - "Könnten Sie mir sagen, ob ich extra für das Gerät zahlen muss?"
+      - "Könnten Sie mir sagen, ob ich für das Gerät zusätzlich bezahlen muss?"
+      - "Könnten Sie mir sagen, ob ich zusätzlich für das Gerät bezahlen muss?"
+      - "Könnten Sie mir sagen, ob ich für das Gerät zusätzlich zahlen muss?"
+      - "Könnten Sie mir sagen, ob ich zusätzlich für das Gerät zahlen muss?"
+      - "Könnten Sie mir bitte sagen, ob ich für das Gerät extra bezahlen muss?"
+      - "Könnten Sie mir bitte sagen, ob ich extra für das Gerät bezahlen muss?"
+      - "Könnten Sie mir bitte sagen, ob ich für das Gerät extra zahlen muss?"
+      - "Könnten Sie mir bitte sagen, ob ich extra für das Gerät zahlen muss?"
+      - "Könnten Sie mir bitte sagen, ob ich für das Gerät zusätzlich bezahlen muss?"
+      - "Könnten Sie mir bitte sagen, ob ich zusätzlich für das Gerät bezahlen muss?"
+      - "Könnten Sie mir bitte sagen, ob ich für das Gerät zusätzlich zahlen muss?"
+      - "Könnten Sie mir bitte sagen, ob ich zusätzlich für das Gerät zahlen muss?"
+    key_tokens: ["ob", "muss"]
+    explain:
+      en: "Graded are *ob* and the clause-final *muss*. A yes/no question embedded in *Könnten Sie mir sagen, …* is opened by *ob* — never *wenn*, although English *if* does both jobs — and its conjugated verb goes last, behind the infinitive: *bezahlen muss*."
+      ru: "Оцениваются *ob* и *muss* в конце. Вопрос «да или нет» внутри *Könnten Sie mir sagen, …* открывается словом *ob*, а спрягаемый глагол уходит в конец, за инфинитив: *bezahlen muss*. Русское «нужно ли мне» ставит «ли» после слова, о котором спрашивают; немецкое *ob* всегда стоит в начале придаточного."
+      uk: "Оцінюються *ob* і *muss* у кінці. Питання «так чи ні» всередині *Könnten Sie mir sagen, …* відкривається словом *ob*, а відмінюване дієслово стає в кінець, після інфінітива: *bezahlen muss*. Українське «чи треба мені» теж починається з «чи» — це і є *ob*; а от дієслово німецька відсуває в самий кінець."
+      de: "Bewertet werden *ob* und das *muss* am Ende. Eine Ja-Nein-Frage in *Könnten Sie mir sagen, …* wird mit *ob* eingeleitet — nie mit *wenn* —, und ihr konjugiertes Verb steht zuletzt, hinter dem Infinitiv: *bezahlen muss*."
+
+  - id: uebersetzen-guenstigerer-tarif
+    outcomes: [kosten-vergleichen]
+    type: translate
+    focus: komparativ-attributiv
+    instruction:
+      en: "Translate. For 'choose' take wählen."
+      ru: "Переведите. Для «выбрать» возьмите wählen."
+      uk: "Перекладіть. Для «вибрати» візьміть wählen."
+      de: "Übersetze. Nimm das Verb wählen."
+    prompt_en: "This year we chose a cheaper plan."
+    prompt_ru: "В этом году мы выбрали более дешёвый тариф."
+    prompt_uk: "Цього року ми вибрали дешевший тариф."
+    answer: "Dieses Jahr haben wir einen günstigeren Tarif gewählt."
+    accept:
+      # günstiger, billiger or preiswerter; dieses Jahr or in diesem Jahr, first or after the
+      # verb; Perfekt or Präteritum — 3 × 2 × 2 × 2.
+      - "Wir haben dieses Jahr einen günstigeren Tarif gewählt."
+      - "Dieses Jahr wählten wir einen günstigeren Tarif."
+      - "Wir wählten dieses Jahr einen günstigeren Tarif."
+      - "In diesem Jahr haben wir einen günstigeren Tarif gewählt."
+      - "Wir haben in diesem Jahr einen günstigeren Tarif gewählt."
+      - "In diesem Jahr wählten wir einen günstigeren Tarif."
+      - "Wir wählten in diesem Jahr einen günstigeren Tarif."
+      - "Dieses Jahr haben wir einen billigeren Tarif gewählt."
+      - "Wir haben dieses Jahr einen billigeren Tarif gewählt."
+      - "Dieses Jahr wählten wir einen billigeren Tarif."
+      - "Wir wählten dieses Jahr einen billigeren Tarif."
+      - "In diesem Jahr haben wir einen billigeren Tarif gewählt."
+      - "Wir haben in diesem Jahr einen billigeren Tarif gewählt."
+      - "In diesem Jahr wählten wir einen billigeren Tarif."
+      - "Wir wählten in diesem Jahr einen billigeren Tarif."
+      - "Dieses Jahr haben wir einen preiswerteren Tarif gewählt."
+      - "Wir haben dieses Jahr einen preiswerteren Tarif gewählt."
+      - "Dieses Jahr wählten wir einen preiswerteren Tarif."
+      - "Wir wählten dieses Jahr einen preiswerteren Tarif."
+      - "In diesem Jahr haben wir einen preiswerteren Tarif gewählt."
+      - "Wir haben in diesem Jahr einen preiswerteren Tarif gewählt."
+      - "In diesem Jahr wählten wir einen preiswerteren Tarif."
+      - "Wir wählten in diesem Jahr einen preiswerteren Tarif."
+    key_tokens: ["günstigeren", "billigeren", "preiswerteren"]
+    explain:
+      en: "Graded is the comparative in front of the noun. It declines like any adjective on top of its *-er*: after *einen* in the masculine accusative it takes *-en* — *einen günstiger-en Tarif*. *einen günstiger Tarif* forgets the second ending, and *einen mehr günstigen Tarif* is the English *more* carried over: German builds the comparative with *-er*."
+      ru: "Оценивается сравнительная степень перед существительным. Она склоняется, как любое прилагательное, поверх своего *-er*: после *einen* в аккузативе мужского рода — *-en*: *einen günstiger-en Tarif*. *einen günstiger Tarif* теряет второе окончание, а *einen mehr günstigen Tarif* — калька с русского «более дешёвый»: немецкий строит сравнительную степень суффиксом *-er*."
+      uk: "Оцінюється вищий ступінь перед іменником. Він відмінюється, як будь-який прикметник, поверх свого *-er*: після *einen* в акузативі чоловічого роду — *-en*: *einen günstiger-en Tarif*. *einen günstiger Tarif* губить друге закінчення, а *einen mehr günstigen Tarif* — калька з «більш дешевий»: німецька будує вищий ступінь суфіксом *-er*."
+      de: "Bewertet wird der Komparativ vor dem Nomen. Er wird zusätzlich zu seinem *-er* wie jedes Adjektiv dekliniert: nach *einen* im Akkusativ Maskulin mit *-en* — *einen günstiger-en Tarif*. Bei *einen günstiger Tarif* fehlt die zweite Endung, und *einen mehr günstigen Tarif* gibt es nicht: Der Komparativ entsteht mit *-er*."

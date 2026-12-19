@@ -1,5 +1,5 @@
 # B1.6 written application. Fresh contexts, none of them a rehearsal of a primary-practice
-# sentence — a courtyard notice read cold, a notice-register translate, and the written product
+# sentence — a courtyard notice read cold, transfer translates, and the written product
 # story the outcomes claim. The story is minimal ceremony: attempt → model → done; its
 # `requirements` are guidance for comparing your own text against the model — the app cannot
 # verify free production, so it charges no steps for feedback it cannot give.
@@ -114,3 +114,69 @@ items:
       ru: "Сверяйте черновик со скелетом образца, а не с его словами. Постоянные факты идут в пассиве настоящего: werden gesammelt, wird gemacht, wird verkauft, werden zurückgenommen. Рядом стоят две продуктивные модели прошлого: wurde verkauft для письменного старого порядка, ist vergrößert worden для разговорной новости. Деятель не назван там, где он не важен; man появляется один раз — там, где действует сам читатель (bekommt man ihn). Проверьте рамку в своём тексте: в главном предложении werden на втором месте, причастие в конце; в придаточном спрягаемое werden уходит за причастие, в самый конец."
       uk: "Звіряйте чернетку зі скелетом зразка, а не з його словами. Постійні факти йдуть у пасиві теперішнього: werden gesammelt, wird gemacht, wird verkauft, werden zurückgenommen. Поруч стоять дві продуктивні моделі минулого: wurde verkauft для письмового старого порядку, ist vergrößert worden для розмовної новини. Виконавець не названий там, де він не важливий; man з'являється один раз — там, де діє сам читач (bekommt man ihn). Перевірте рамку у своєму тексті: у головному реченні werden на другому місці, дієприкметник у кінці; у підрядному відмінюване werden іде за дієприкметник, у самий кінець."
       de: "Vergleiche deinen Entwurf mit dem Gerüst des Musters, nicht mit seinen Wörtern. Die stehenden Tatsachen laufen im Präsens-Passiv — werden gesammelt, wird gemacht, wird verkauft, werden zurückgenommen. Die Vergangenheit zeigt zwei produktive Vorgaben nebeneinander: wurde verkauft für die schriftliche alte Routine, ist vergrößert worden für die gesprochene Neuigkeit. Ein Täter fehlt, wo er nicht wichtig ist; man kommt einmal vor, wo der Leser selbst handelt (bekommt man ihn). Prüf die Klammer in deinem Text: im Hauptsatz werden auf Position 2 und das Partizip zuletzt; im Nebensatz rückt das finite werden hinter das Partizip, ganz ans Ende."
+
+  # The written past passive around an A2 nicht … sondern.
+  - id: uebersetzen-waschmaschine-sondern
+    outcomes: [passiv-beschreiben]
+    type: translate
+    focus: passiv-vergangenheit
+    instruction:
+      en: "Translate as a written report: use the passive in the Präteritum."
+      ru: "Переведите как письменный отчёт: используйте пассив в Präteritum."
+      uk: "Перекладіть як письмовий звіт: використайте пасив у Präteritum."
+      de: "Übersetze als geschriebenen Bericht: Verwende das Passiv im Präteritum."
+    prompt_en: "Our old washing machine was not thrown away but repaired."
+    prompt_ru: "Нашу старую стиральную машину не выбросили, а отремонтировали."
+    prompt_uk: "Нашу стару пральну машину не викинули, а відремонтували."
+    answer: "Unsere alte Waschmaschine wurde nicht weggeworfen, sondern repariert."
+    accept:
+      # The second half may repeat its subject and auxiliary; the repeated wurde is the same
+      # decision twice, so it is pinned twice.
+      - "Unsere alte Waschmaschine wurde nicht weggeworfen, sondern sie wurde repariert."
+    key_tokens: ["wurde", "wurde", "repariert"]
+    explain:
+      en: "Graded are *wurde* and *repariert*. The written past passive is *wurde* + Partizip II: the machine is the subject, nobody is named, and the participles close each half. *war repariert* would describe the state afterwards, and *hat repariert* is the active. After *nicht weggeworfen* the replacement comes with *sondern*, because the first half was denied."
+      ru: "Оцениваются *wurde* и *repariert*. Письменный пассив прошедшего времени — *wurde* + Partizip II: машина стала подлежащим, деятель не назван, причастия закрывают каждую половину. *war repariert* описывало бы состояние после ремонта, а *hat repariert* — это актив. Русское «не выбросили, а отремонтировали» безлично — немецкий передаёт это пассивом, а «а» после отрицания — это *sondern*."
+      uk: "Оцінюються *wurde* і *repariert*. Письмовий пасив минулого часу — *wurde* + Partizip II: машина стала підметом, діяча не названо, дієприкметники закривають кожну половину. *war repariert* описувало б стан після ремонту, а *hat repariert* — це актив. Українське «не викинули, а відремонтували» безособове — німецька передає це пасивом, а «а» після заперечення — це *sondern*."
+      de: "Bewertet werden *wurde* und *repariert*. Das geschriebene Passiv der Vergangenheit ist *wurde* + Partizip II: Die Maschine ist das Subjekt, niemand wird genannt, und die Partizipien schließen jede Hälfte. *war repariert* würde den Zustand danach beschreiben, *hat repariert* ist das Aktiv. Nach *nicht weggeworfen* kommt der Ersatz mit *sondern*, weil die erste Hälfte verneint wurde."
+
+  - id: uebersetzen-je-laenger-geraet
+    outcomes: [konsum-vergleichen]
+    type: translate
+    focus: je-desto
+    instruction:
+      en: "Translate with je … desto and man."
+      ru: "Переведите с je … desto и man."
+      uk: "Перекладіть із je … desto і man."
+      de: "Übersetze mit je … desto und man."
+    prompt_en: "The longer you use a device, the better it is for the environment."
+    prompt_ru: "Чем дольше пользуешься прибором, тем лучше для окружающей среды."
+    prompt_uk: "Що довше користуєшся приладом, то краще для довкілля."
+    answer: "Je länger man ein Gerät benutzt, desto besser ist das für die Umwelt."
+    accept:
+      # benutzen, nutzen or verwenden; desto or umso; ist das, ist es, or no verb at all —
+      # «тем лучше для …» / «то краще для …» say it without one, and so does German
+      # (3 × 2 × 3). The verbless half has nothing in position 2 to get wrong.
+      - "Je länger man ein Gerät benutzt, desto besser ist es für die Umwelt."
+      - "Je länger man ein Gerät benutzt, desto besser für die Umwelt."
+      - "Je länger man ein Gerät benutzt, umso besser ist das für die Umwelt."
+      - "Je länger man ein Gerät benutzt, umso besser ist es für die Umwelt."
+      - "Je länger man ein Gerät benutzt, umso besser für die Umwelt."
+      - "Je länger man ein Gerät nutzt, desto besser ist das für die Umwelt."
+      - "Je länger man ein Gerät nutzt, desto besser ist es für die Umwelt."
+      - "Je länger man ein Gerät nutzt, desto besser für die Umwelt."
+      - "Je länger man ein Gerät nutzt, umso besser ist das für die Umwelt."
+      - "Je länger man ein Gerät nutzt, umso besser ist es für die Umwelt."
+      - "Je länger man ein Gerät nutzt, umso besser für die Umwelt."
+      - "Je länger man ein Gerät verwendet, desto besser ist das für die Umwelt."
+      - "Je länger man ein Gerät verwendet, desto besser ist es für die Umwelt."
+      - "Je länger man ein Gerät verwendet, desto besser für die Umwelt."
+      - "Je länger man ein Gerät verwendet, umso besser ist das für die Umwelt."
+      - "Je länger man ein Gerät verwendet, umso besser ist es für die Umwelt."
+      - "Je länger man ein Gerät verwendet, umso besser für die Umwelt."
+    key_tokens: ["benutzt", "nutzt", "verwendet", "ist"]
+    explain:
+      en: "Graded are the two verbs and where they stand. The je-half is a Nebensatz: its comparative comes straight after *je* and its verb goes to the end — *je länger man ein Gerät benutzt*. The desto-half is a main clause whose position 1 is *desto besser*, so the verb follows at once: *desto besser ist das*. English keeps subject-verb order in both halves; German keeps it in neither. The desto-half may also drop its verb (*desto besser für die Umwelt*), but where the verb is there, it comes straight after *desto besser*."
+      ru: "Оцениваются оба глагола и их места. Половина с je — придаточное: сравнительная степень идёт сразу за *je*, глагол уходит в конец — *je länger man ein Gerät benutzt*. Половина с desto — главное предложение, первое место в нём занимает *desto besser*, поэтому глагол идёт сразу: *desto besser ist das*. Во второй половине глагол можно и опустить — *desto besser für die Umwelt*, как и по-русски, — но если он есть, то стоит сразу после *desto besser*, а не в конце."
+      uk: "Оцінюються обидва дієслова та їхні місця. Половина з je — підрядне: вищий ступінь іде одразу за *je*, дієслово стає в кінець — *je länger man ein Gerät benutzt*. Половина з desto — головне речення, перше місце в ньому займає *desto besser*, тож дієслово йде одразу: *desto besser ist das*. У другій половині дієслово можна й пропустити — *desto besser für die Umwelt*, як і українською, — але якщо воно є, то стоїть одразу після *desto besser*, а не в кінці."
+      de: "Bewertet werden die beiden Verben und ihre Stelle. Die je-Hälfte ist ein Nebensatz: Der Komparativ kommt direkt nach *je*, das Verb geht ans Ende — *je länger man ein Gerät benutzt*. Die desto-Hälfte ist ein Hauptsatz, dessen Position 1 *desto besser* ist, also folgt das Verb sofort: *desto besser ist das*. Die desto-Hälfte darf ihr Verb auch weglassen (*desto besser für die Umwelt*); steht es aber da, dann direkt nach *desto besser*."

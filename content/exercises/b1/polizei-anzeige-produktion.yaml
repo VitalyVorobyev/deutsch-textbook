@@ -9,7 +9,8 @@ title:
   uk: "Застосування — скласти заяву"
   de: "Anwenden — die Anzeige machen"
 
-# Independent transfer: a stolen bicycle, what the officer said passed on, and a written report.
+# Independent transfer: a stolen bicycle, what the officer said passed on, a bag found, a
+# policewoman's question reported, and a written report.
 # Fresh contexts, no scaffolding, and nothing that re-skins a Grundübung item.
 #
 # Both thin tags get their second production context here — `indirekte-rede` in
@@ -125,3 +126,47 @@ items:
       ru: "Сверьте с образцом три вещи. Ваше переданное придаточное: стоит ли глагол в самом конце и удержались ли вы от того, чтобы подогнать его время под глагол передачи? Согласования времён в немецком нет. Ваше причастие: есть ли у него окончание и то ли это окончание, которого требуют артикль и падеж, — *das gestohlene* после определённого артикля, *mein gestohlenes* после притяжательного. И после заключительной формулы запятая перед именем не ставится: имя просто идёт следующей строкой."
       uk: "Звірте зі зразком три речі. Ваше передане підрядне: чи стоїть дієслово в самому кінці і чи втрималися ви від того, щоб підігнати його час під дієслово передавання? Узгодження часів у німецькій немає. Ваш дієприкметник: чи є в нього закінчення і чи те це закінчення, якого вимагають артикль і відмінок, — *das gestohlene* після означеного артикля, *mein gestohlenes* після присвійного. І після заключної формули кома перед іменем не ставиться: ім'я просто йде наступним рядком."
       de: "Prüfe drei Dinge am Muster. Dein wiedergegebener Satz: Steht das Verb ganz am Ende, und hast du seine Zeit nicht an das Verb des Sagens angepasst? Im Deutschen verschiebt man die Zeit nicht. Dein Partizip: Hat es eine Endung, und ist es die, die Artikel und Kasus verlangen — *das gestohlene* nach dem bestimmten Artikel, *mein gestohlenes* nach einem Possessivartikel? Und vor dem Namen steht nach der Schlussformel kein Komma; der Name folgt einfach in der nächsten Zeile."
+
+  # The participle as an attribute inside B1.6's past passive.
+  - id: uebersetzen-tasche-gefunden
+    outcomes: [anzeige-schreiben]
+    type: translate
+    focus: partizip-adjektiv
+    instruction:
+      en: "Translate as a written report: the passive in the Präteritum."
+      ru: "Переведите как письменный отчёт: пассив в Präteritum."
+      uk: "Перекладіть як письмовий звіт: пасив у Präteritum."
+      de: "Übersetze als geschriebenen Bericht: Passiv im Präteritum."
+    prompt_en: "My stolen bag was found in the park."
+    prompt_ru: "Мою украденную сумку нашли в парке."
+    prompt_uk: "Мою вкрадену сумку знайшли в парку."
+    answer: "Meine gestohlene Tasche wurde im Park gefunden."
+    accept:
+      - "Im Park wurde meine gestohlene Tasche gefunden."
+      # geklaut is the everyday word for the same theft, built the same way.
+      - "Meine geklaute Tasche wurde im Park gefunden."
+      - "Im Park wurde meine geklaute Tasche gefunden."
+    key_tokens: ["gestohlene", "geklaute"]
+    explain:
+      en: "Graded is *gestohlene*. Somebody stole the bag, so the attribute is the Partizip II — the bag had something done to it — and in front of a noun a participle is an adjective: after *meine* in the feminine nominative it takes *-e*. *gestohlen Tasche* forgets the ending; *stehlende Tasche* would make the bag the thief."
+      ru: "Оценивается *gestohlene*. Сумку кто-то украл, поэтому определение — Partizip II: с сумкой что-то сделали. А перед существительным причастие — это прилагательное: после *meine* в женском роде, именительном падеже, оно получает *-e*. *gestohlen Tasche* теряет окончание, а *stehlende Tasche* сделала бы вором саму сумку. Русское «украденную» в винительном не должно сбивать: в немецком сумка — подлежащее пассива, поэтому *meine gestohlene*."
+      uk: "Оцінюється *gestohlene*. Сумку хтось украв, тому означення — Partizip II: із сумкою щось зробили. А перед іменником дієприкметник — це прикметник: після *meine* в жіночому роді, називному відмінку, він отримує *-e*. *gestohlen Tasche* губить закінчення, а *stehlende Tasche* зробила б злодієм саму сумку. Українське «вкрадену» в знахідному не має збивати: у німецькій сумка — підмет пасиву, тому *meine gestohlene*."
+      de: "Bewertet wird *gestohlene*. Jemand hat die Tasche gestohlen, also ist das Attribut ein Partizip II — mit der Tasche ist etwas geschehen —, und vor einem Nomen ist ein Partizip ein Adjektiv: nach *meine* im Nominativ Feminin mit *-e*. Bei *gestohlen Tasche* fehlt die Endung; *die stehlende Tasche* wäre selbst der Dieb."
+
+  # A reported W-question: the question word opens the clause and the Perfekt stays.
+  - id: uebersetzen-wo-geparkt
+    outcomes: [aussage-wiedergeben]
+    type: translate
+    focus: indirekte-rede
+    prompt_en: "The policewoman asked me where I had parked the car."
+    prompt_ru: "Полицейская спросила меня, где я припарковал машину."
+    prompt_uk: "Поліцейська запитала мене, де я припаркував машину."
+    answer: "Die Polizistin hat mich gefragt, wo ich das Auto geparkt habe."
+    accept:
+      - "Die Polizistin fragte mich, wo ich das Auto geparkt habe."
+    key_tokens: ["wo", "habe"]
+    explain:
+      en: "Graded are *wo* and *habe*. A reported W-question keeps its own question word, and its verb goes to the end. The tense of the original stays: she asked *Wo haben Sie das Auto geparkt?*, so the report says *wo ich … geparkt habe*. English shifts back to *had parked*; German does not — *geparkt hatte* would place the parking before some other past event."
+      ru: "Оцениваются *wo* и *habe*. Передаваемый W-вопрос сохраняет своё вопросительное слово, а глагол уходит в конец. Время исходного вопроса остаётся: она спросила *Wo haben Sie das Auto geparkt?*, значит, в пересказе *wo ich … geparkt habe*. По-русски так же — «где я припарковал»; сбивает только английское *had parked*, которое тянет к *geparkt hatte*."
+      uk: "Оцінюються *wo* і *habe*. Переказане W-питання зберігає своє питальне слово, а дієслово стає в кінець. Час вихідного питання лишається: вона запитала *Wo haben Sie das Auto geparkt?*, отже, у переказі *wo ich … geparkt habe*. Українською так само — «де я припаркував»; збиває лише англійське *had parked*, яке тягне до *geparkt hatte*."
+      de: "Bewertet werden *wo* und *habe*. Eine wiedergegebene W-Frage behält ihr Fragewort, und ihr Verb geht ans Ende. Die Zeit der ursprünglichen Frage bleibt: Sie hat gefragt *Wo haben Sie das Auto geparkt?*, also heißt es im Bericht *wo ich … geparkt habe*. Mit *geparkt hatte* läge das Parken vor einem anderen Ereignis in der Vergangenheit."

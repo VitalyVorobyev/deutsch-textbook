@@ -159,11 +159,11 @@ Findings on single files, below the material bar, live in the shared queue (`bun
      reviewed as any others; the `speak` item then moves to `a1/erste-schritte-sprechen` with its
      `ITEM_MOVES` entry.
   2. *Anwenden is thin once split*: `application-size` (5–12 items) holds in 4 of 12 A1 topics,
-     11 of 25 A2 and 1 of 20 B1; `application-written` (at least 2 `translate` and 1 `write`) in
-     1 of 12 A1, 14 of 25 A2 and 12 of 20 B1 (`bun run activity:audit --shape` lists the topics).
-     At B1, `arbeit-bewerbung`'s letter went with the job ad into its Lesen task, and
-     `geld-vertraege` needs written items of another type than `write`, because the unit's contract
-     gives it no writing outcome. New written items, authored and reviewed as any others.
+     11 of 25 A2 and 20 of 20 B1; `application-written` (at least 2 `translate` and 1 `write`) in
+     1 of 12 A1, 14 of 25 A2 and 19 of 20 B1 (`bun run activity:audit --shape` lists the topics).
+     The B1 gap is `geld-vertraege`, which has five `translate` items and no `write` because the
+     unit's contract gives it no writing outcome: the rule or the contract decides it, not another
+     item. A1 and A2 need new written items, authored and reviewed as any others.
   3. `task-schreiben` (51 of 52 topics from A2) and `task-sprechen` (4 A1 topics: `akkusativ`,
      `artikel-genus`, `erste-schritte`, `wortbildung`).
 - **CON-17 · Formen & Muster programme.** The pattern family covers verb principal parts, plurals,

@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **B1: more written practice under Anwenden.** Every B1 topic's *Anwenden* now has five or six
+  items: 42 new translations and 2 writing tasks, each in an everyday situation (a letter to the
+  landlord, a hotel complaint, a report at work) and each asking for the topic's structure
+  together with one from an earlier topic.
 - **Adjektivendungen & Partizipien, a new Referenz page.** The one question behind every ending
   (does the article word already show the case?), the three tables with a real phrase in every
   cell and the signal-carrying endings marked, the short *-en* rule, Partizip I and II before a

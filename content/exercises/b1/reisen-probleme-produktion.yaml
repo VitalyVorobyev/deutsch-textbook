@@ -1,5 +1,7 @@
 # B1.8 written application. Fresh contexts, none a rehearsal of a primary-practice
-# sentence — a station notice read cold and the complaint letter the outcomes claim.
+# sentence — a station notice read cold, three transfer translates (a hotel lift, a dirty
+# room despite the price, a delay that did not happen) and the complaint letter the outcomes
+# claim.
 # The letter is minimal ceremony: attempt → model → done; `requirements` and
 # `checklist` are guidance for comparing your own production against the model — the
 # app cannot verify free production, so it charges no steps for feedback it cannot give.
@@ -85,3 +87,95 @@ items:
       ru: "Сверяйте черновик с ходами образца, а не со словами. Повод сидит в группе с wegen в первой строке, три предлога с родительным выстраивают отчёт (wegen eines Streiks, trotz meiner Reservierung, während der Fahrt), события идут в Perfekt, просьба носит Konjunktiv II в обеих половинах (würde … freuen, antworten könnten) — а последнее предложение возвращается в Indikativ, потому что срок — не пожелание."
       uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Привід сидить у групі з wegen у першому рядку, три прийменники з родовим вибудовують звіт (wegen eines Streiks, trotz meiner Reservierung, während der Fahrt), події йдуть у Perfekt, прохання носить Konjunktiv II в обох половинах (würde … freuen, antworten könnten) — а останнє речення повертається в Indikativ, бо термін — не побажання."
       de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Der Anlass steckt in einer wegen-Gruppe in Zeile eins, drei Genitiv-Präpositionen ordnen den Bericht (wegen eines Streiks, trotz meiner Reservierung, während der Fahrt), die Ereignisse laufen im Perfekt, die Bitte trägt Konjunktiv II in beiden Hälften (würde … freuen, antworten könnten) — und der letzte Satz kehrt in den Indikativ zurück, denn die Frist ist kein Wunsch."
+
+  - id: uebersetzen-aufzug-hotel
+    outcomes: [irreale-bedingung-nutzen]
+    type: translate
+    focus: irreale-bedingung
+    prompt_en: "If the hotel had a lift, I would book it again."
+    prompt_ru: "Если бы в отеле был лифт, я бы снова его забронировал."
+    prompt_uk: "Якби в готелі був ліфт, я б знову його забронював."
+    answer: "Wenn das Hotel einen Aufzug hätte, würde ich es wieder buchen."
+    accept:
+      # Aufzug or Lift; the condition with wenn, without it (verb first), or second; es or
+      # das Hotel; wieder or noch einmal. Both Konjunktiv forms are the same in all of them.
+      - "Wenn das Hotel einen Aufzug hätte, würde ich es noch einmal buchen."
+      - "Wenn das Hotel einen Aufzug hätte, würde ich das Hotel wieder buchen."
+      - "Wenn das Hotel einen Aufzug hätte, würde ich das Hotel noch einmal buchen."
+      - "Hätte das Hotel einen Aufzug, würde ich es wieder buchen."
+      - "Hätte das Hotel einen Aufzug, würde ich es noch einmal buchen."
+      - "Hätte das Hotel einen Aufzug, würde ich das Hotel wieder buchen."
+      - "Hätte das Hotel einen Aufzug, würde ich das Hotel noch einmal buchen."
+      - "Ich würde das Hotel wieder buchen, wenn es einen Aufzug hätte."
+      - "Ich würde das Hotel noch einmal buchen, wenn es einen Aufzug hätte."
+      - "Wenn das Hotel einen Lift hätte, würde ich es wieder buchen."
+      - "Wenn das Hotel einen Lift hätte, würde ich es noch einmal buchen."
+      - "Wenn das Hotel einen Lift hätte, würde ich das Hotel wieder buchen."
+      - "Wenn das Hotel einen Lift hätte, würde ich das Hotel noch einmal buchen."
+      - "Hätte das Hotel einen Lift, würde ich es wieder buchen."
+      - "Hätte das Hotel einen Lift, würde ich es noch einmal buchen."
+      - "Hätte das Hotel einen Lift, würde ich das Hotel wieder buchen."
+      - "Hätte das Hotel einen Lift, würde ich das Hotel noch einmal buchen."
+      - "Ich würde das Hotel wieder buchen, wenn es einen Lift hätte."
+      - "Ich würde das Hotel noch einmal buchen, wenn es einen Lift hätte."
+    key_tokens: ["hätte", "würde"]
+    explain:
+      en: "Graded are *hätte* and *würde*. The hotel has no lift, so the condition is unreal, and German marks both halves with the Konjunktiv II: *haben* keeps its one-word form *hätte*, the full verb *buchen* takes *würde* + infinitive. English marks only the main half with *would* and leaves *had* in the plain past — copy that, and the wenn-half stays indicative (*hatte*)."
+      ru: "Оцениваются *hätte* и *würde*. Лифта в отеле нет, условие нереальное, и немецкий отмечает Konjunktiv II обе половины: у *haben* есть своя форма в одно слово — *hätte*, а полнозначный *buchen* берёт *würde* + инфинитив. Русская частица «бы» стоит при прошедшем времени и выглядит одинаково в обеих половинах; немецкий же требует особую форму в каждой — *hatte* вместо *hätte* превращает условие в рассказ о прошлом."
+      uk: "Оцінюються *hätte* і *würde*. Ліфта в готелі немає, умова нереальна, і німецька позначає Konjunktiv II обидві половини: у *haben* є своя форма в одне слово — *hätte*, а повнозначне *buchen* бере *würde* + інфінітив. Українське «б» стоїть при минулому часі й однакове в обох половинах; німецька ж вимагає окремої форми в кожній — *hatte* замість *hätte* перетворює умову на розповідь про минуле."
+      de: "Bewertet werden *hätte* und *würde*. Das Hotel hat keinen Aufzug, die Bedingung ist also irreal, und beide Hälften stehen im Konjunktiv II: *haben* hat seine eigene Form in einem Wort, *hätte*, das Vollverb *buchen* nimmt *würde* + Infinitiv. Mit *hatte* im wenn-Satz würde der Satz von der Vergangenheit erzählen, statt sich etwas vorzustellen."
+
+  # Written complaint register: trotz with the genitive, and the weak adjective ending of B1.2.
+  - id: uebersetzen-trotz-preis
+    outcomes: [beschwerde-schreiben]
+    type: translate
+    focus: praeposition-genitiv
+    instruction:
+      en: "A sentence for a written complaint: use trotz with the genitive."
+      ru: "Фраза для письменной жалобы: используйте trotz с генитивом."
+      uk: "Фраза для письмової скарги: використайте trotz із генітивом."
+      de: "Ein Satz für eine schriftliche Beschwerde: Verwende trotz mit dem Genitiv."
+    prompt_en: "Despite the high price the hotel was dirty."
+    prompt_ru: "Несмотря на высокую цену, отель был грязным."
+    prompt_uk: "Попри високу ціну, готель був брудний."
+    answer: "Trotz des hohen Preises war das Hotel schmutzig."
+    accept:
+      - "Das Hotel war trotz des hohen Preises schmutzig."
+      - "Trotz des hohen Preises war das Hotel dreckig."
+      - "Das Hotel war trotz des hohen Preises dreckig."
+    key_tokens: ["des", "Preises"]
+    explain:
+      en: "Graded are *des* and *Preises*. In writing *trotz* governs the genitive, and a masculine noun then carries its own ending as well: *des Preises*, with *-es* because *Preis* ends in *s*. Between them the adjective takes the weak *-en* (*hohen*). *trotz* is a preposition, so it opens a noun group, not a clause; the main clause after it starts with its verb (*war das Hotel*)."
+      ru: "Оцениваются *des* и *Preises*. В письменной речи *trotz* управляет генитивом, и существительное мужского рода получает ещё и собственное окончание: *des Preises*, с *-es*, потому что *Preis* кончается на *s*. Прилагательное между ними берёт слабое *-en* (*hohen*). Русское «несмотря на» тянет к аккузативу (*trotz den hohen Preis*) — это и есть ошибка, которую ловит слово *des*."
+      uk: "Оцінюються *des* і *Preises*. У письмовій мові *trotz* керує генітивом, і іменник чоловічого роду отримує ще й власне закінчення: *des Preises*, із *-es*, бо *Preis* закінчується на *s*. Прикметник між ними бере слабке *-en* (*hohen*). Українське «попри» з акузативом підштовхує до *trotz den hohen Preis* — саме цю помилку ловить слово *des*."
+      de: "Bewertet werden *des* und *Preises*. In geschriebener Sprache verlangt *trotz* den Genitiv, und ein maskulines Nomen trägt dann auch selbst eine Endung: *des Preises*, mit *-es*, weil *Preis* auf *s* endet. Das Adjektiv dazwischen bekommt das schwache *-en* (*hohen*). *trotz dem hohen Preis* hört man im Gespräch, in einer Beschwerde schreibt man den Genitiv."
+
+  # ohne + Akkusativ (A1) in front of the one-word Konjunktiv II of sein.
+  - id: uebersetzen-ohne-verspaetung
+    outcomes: [panne-berichten]
+    type: translate
+    focus: konjunktiv2-form
+    prompt_en: "Without the delay we would already be in Cologne."
+    prompt_ru: "Если бы не опоздание, мы бы уже были в Кёльне."
+    prompt_uk: "Якби не запізнення, ми б уже були в Кельні."
+    answer: "Ohne die Verspätung wären wir schon in Köln."
+    accept:
+      # schon or bereits, ohne … in position 1 or after the verb, with or without die — 2 × 2 × 2.
+      - "Ohne die Verspätung wären wir bereits in Köln."
+      - "Wir wären ohne die Verspätung schon in Köln."
+      - "Wir wären ohne die Verspätung bereits in Köln."
+      - "Ohne Verspätung wären wir schon in Köln."
+      - "Ohne Verspätung wären wir bereits in Köln."
+      - "Wir wären ohne Verspätung schon in Köln."
+      - "Wir wären ohne Verspätung bereits in Köln."
+      # «Если бы не …» / «Якби не …» is a whole clause, and German may keep it one.
+      - "Wenn die Verspätung nicht wäre, wären wir schon in Köln."
+      - "Wenn die Verspätung nicht wäre, wären wir bereits in Köln."
+      - "Wenn der Zug keine Verspätung hätte, wären wir schon in Köln."
+      - "Wenn der Zug keine Verspätung hätte, wären wir bereits in Köln."
+    key_tokens: ["wären"]
+    explain:
+      en: "Graded is *wären*. *sein* has its own one-word Konjunktiv II: the Präteritum *waren* with an umlaut — *wären*. Without the umlaut the sentence reports a fact about the past. *ohne* takes the accusative (*die Verspätung*) and stands in for a whole unreal condition, so the main clause carries the Konjunktiv alone."
+      ru: "Оценивается *wären*. У *sein* есть собственный Konjunktiv II в одно слово: Präteritum *waren* с умляутом — *wären*. Без умляута предложение сообщает факт о прошлом. Русское «если бы не опоздание» — целое условие; немецкий сжимает его до *ohne die Verspätung* (*ohne* + аккузатив), и Konjunktiv остаётся только в главном предложении."
+      uk: "Оцінюється *wären*. У *sein* є власний Konjunktiv II в одне слово: Präteritum *waren* з умлаутом — *wären*. Без умлауту речення повідомляє факт про минуле. Українське «якби не запізнення» — ціла умова; німецька стискає її до *ohne die Verspätung* (*ohne* + акузатив), і Konjunktiv лишається тільки в головному реченні."
+      de: "Bewertet wird *wären*. *sein* hat einen eigenen Konjunktiv II in einem Wort: das Präteritum *waren* mit Umlaut — *wären*. Ohne Umlaut berichtet der Satz eine Tatsache aus der Vergangenheit. *ohne die Verspätung* (*ohne* + Akkusativ) steht hier für eine ganze irreale Bedingung, deshalb trägt der Hauptsatz den Konjunktiv allein."

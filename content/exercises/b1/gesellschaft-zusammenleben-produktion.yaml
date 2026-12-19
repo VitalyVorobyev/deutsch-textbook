@@ -1,6 +1,7 @@
 # B1.10 written application. Fresh contexts, none a rehearsal of a primary-practice
-# sentence — two translations in frames the primary set does not use (the concession
-# with a Perfekt at the wall, wo after a place) and the written note the outcomes claim.
+# sentence — translations in frames the primary set does not use (the concession
+# with a Perfekt at the wall, wo after a place, jeder with a garden rule, trotzdem after a
+# meeting) and the written note the outcomes claim.
 # The note is minimal ceremony: attempt → model → done; `requirements` and `checklist`
 # are guidance for comparing your own production against the model — the app cannot
 # verify free production, so it charges no steps for feedback it cannot give.
@@ -128,3 +129,82 @@ items:
       ru: "Сверяйте черновик с ходами образца, а не со словами. Сначала пересчитан зал, поэтому возражение попадает в уже известное большинство: fast alle с глаголом во множественном числе, niemand — в единственном. Затем уступка появляется дважды: один раз свёрнутая в obwohl, один раз разложенная через trotzdem. Поправка отвергает весь двор и ставит на его место переднюю половину, а финальное придаточное с was указывает на всё предложение целиком."
       uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Спершу перераховано залу, тому заперечення влучає у вже відому більшість: fast alle з дієсловом у множині, niemand — в однині. Потім поступка з'являється двічі: один раз згорнута в obwohl, один раз розкладена через trotzdem. Поправка відкидає все подвір'я і ставить на його місце передню половину, а фінальне підрядне з was указує на всю пропозицію загалом."
       de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Zuerst wird der Raum gezählt, damit der Einwand auf eine bekannte Mehrheit trifft: fast alle mit pluralem Verb, niemand mit singularem. Dann taucht das Zugeständnis zweimal auf, einmal in obwohl gefaltet, einmal über trotzdem verteilt. Die Korrektur verneint den ganzen Hof und setzt die vordere Hälfte an seine Stelle, und der was-Satz am Ende zeigt auf den ganzen Vorschlag."
+
+  # jeder with an A2 relative clause: one singular subject however many tenants it covers.
+  - id: uebersetzen-jeder-garten
+    outcomes: [kompromiss-vorschlagen]
+    type: translate
+    focus: indefinitpronomen-erweitert
+    instruction:
+      en: "Translate with jeder or alle."
+      ru: "Переведите с jeder или alle."
+      uk: "Перекладіть із jeder або alle."
+      de: "Übersetze mit jeder oder alle."
+    prompt_en: "Everyone who lives in the building may use the garden."
+    prompt_ru: "Каждый, кто живёт в доме, может пользоваться садом."
+    prompt_uk: "Кожен, хто живе в будинку, може користуватися садом."
+    answer: "Jeder, der im Haus wohnt, darf den Garten benutzen."
+    accept:
+      # jeder with singular verbs or alle with plural ones; wohnen or leben; dürfen or
+      # können for «может» / «може»; benutzen or nutzen — 2 × 2 × 2 × 2. The number of every
+      # verb follows the quantifier.
+      - "Jeder, der im Haus wohnt, darf den Garten nutzen."
+      - "Jeder, der im Haus wohnt, kann den Garten benutzen."
+      - "Jeder, der im Haus wohnt, kann den Garten nutzen."
+      - "Jeder, der im Haus lebt, darf den Garten benutzen."
+      - "Jeder, der im Haus lebt, darf den Garten nutzen."
+      - "Jeder, der im Haus lebt, kann den Garten benutzen."
+      - "Jeder, der im Haus lebt, kann den Garten nutzen."
+      - "Alle, die im Haus wohnen, dürfen den Garten benutzen."
+      - "Alle, die im Haus wohnen, dürfen den Garten nutzen."
+      - "Alle, die im Haus wohnen, können den Garten benutzen."
+      - "Alle, die im Haus wohnen, können den Garten nutzen."
+      - "Alle, die im Haus leben, dürfen den Garten benutzen."
+      - "Alle, die im Haus leben, dürfen den Garten nutzen."
+      - "Alle, die im Haus leben, können den Garten benutzen."
+      - "Alle, die im Haus leben, können den Garten nutzen."
+    key_tokens: ["Jeder", "darf", "kann", "dürfen", "können"]
+    explain:
+      en: "Graded are the quantifier and the verbs that agree with it. *jeder* covers every tenant but is grammatically singular: *jeder, der … wohnt, darf*. *alle* says the same thing as a plural: *alle, die … wohnen, dürfen*. English *everyone* is singular too; the trap is mixing the two — *jeder … dürfen* or *alle … darf*."
+      ru: "Оцениваются слово-квантор и глаголы, которые с ним согласуются. *jeder* охватывает всех жильцов, но грамматически стоит в единственном числе: *jeder, der … wohnt, darf*. *alle* говорит то же самое во множественном: *alle, die … wohnen, dürfen*. Русское «каждый» тоже единственного числа, но «все, кто живёт» смешивает числа — немецкий так не делает: после *alle* и относительное местоимение, и оба глагола стоят во множественном."
+      uk: "Оцінюються слово-квантор і дієслова, що з ним узгоджуються. *jeder* охоплює всіх мешканців, але граматично стоїть в однині: *jeder, der … wohnt, darf*. *alle* каже те саме в множині: *alle, die … wohnen, dürfen*. Українське «кожен» теж в однині, але «всі, хто живе» змішує числа — німецька так не робить: після *alle* і відносний займенник, і обидва дієслова стоять у множині."
+      de: "Bewertet werden das Mengenwort und die Verben, die sich nach ihm richten. *jeder* meint alle Mieter, ist aber grammatisch Singular: *jeder, der … wohnt, darf*. *alle* sagt dasselbe im Plural: *alle, die … wohnen, dürfen*. Falsch wird es, wenn man beides mischt — *jeder … dürfen* oder *alle … darf*."
+
+  # trotzdem after a Präteritum sentence, with an A2 Perfekt (bleiben takes sein) behind it.
+  - id: uebersetzen-trotzdem-versammlung
+    outcomes: [einwand-ausdruecken]
+    type: translate
+    focus: obwohl-trotzdem
+    instruction:
+      en: "Translate: the second half starts with trotzdem."
+      ru: "Переведите: вторая половина начинается с trotzdem."
+      uk: "Перекладіть: друга половина починається з trotzdem."
+      de: "Übersetze: Die zweite Hälfte beginnt mit trotzdem."
+    prompt_en: "The meeting was very long. Nevertheless everyone stayed until the end."
+    prompt_ru: "Собрание было очень долгим. Тем не менее все остались до конца."
+    prompt_uk: "Збори були дуже довгі. Попри це всі залишилися до кінця."
+    answer: "Die Versammlung war sehr lang. Trotzdem sind alle bis zum Ende geblieben."
+    accept:
+      # Versammlung or Treffen; a full stop or a comma before trotzdem; Perfekt or
+      # Präteritum; Ende or Schluss — 2 × 2 × 2 × 2.
+      - "Die Versammlung war sehr lang. Trotzdem blieben alle bis zum Ende."
+      - "Die Versammlung war sehr lang. Trotzdem sind alle bis zum Schluss geblieben."
+      - "Die Versammlung war sehr lang. Trotzdem blieben alle bis zum Schluss."
+      - "Die Versammlung war sehr lang, trotzdem sind alle bis zum Ende geblieben."
+      - "Die Versammlung war sehr lang, trotzdem blieben alle bis zum Ende."
+      - "Die Versammlung war sehr lang, trotzdem sind alle bis zum Schluss geblieben."
+      - "Die Versammlung war sehr lang, trotzdem blieben alle bis zum Schluss."
+      - "Das Treffen war sehr lang. Trotzdem sind alle bis zum Ende geblieben."
+      - "Das Treffen war sehr lang. Trotzdem blieben alle bis zum Ende."
+      - "Das Treffen war sehr lang. Trotzdem sind alle bis zum Schluss geblieben."
+      - "Das Treffen war sehr lang. Trotzdem blieben alle bis zum Schluss."
+      - "Das Treffen war sehr lang, trotzdem sind alle bis zum Ende geblieben."
+      - "Das Treffen war sehr lang, trotzdem blieben alle bis zum Ende."
+      - "Das Treffen war sehr lang, trotzdem sind alle bis zum Schluss geblieben."
+      - "Das Treffen war sehr lang, trotzdem blieben alle bis zum Schluss."
+    key_tokens: ["Trotzdem", "sind", "blieben"]
+    explain:
+      en: "Graded are *trotzdem* and the verb right behind it. *trotzdem* is an adverb, not a conjunction: it takes position 1 of its own main clause, so the conjugated verb comes next and the subject after it — *Trotzdem sind alle …*. After *obwohl* the verb would go to the end; after *trotzdem* it never does. *bleiben* takes *sein* in the Perfekt."
+      ru: "Оцениваются *trotzdem* и глагол сразу за ним. *trotzdem* — наречие, а не союз: оно занимает первое место своего главного предложения, поэтому дальше идёт спрягаемый глагол, а подлежащее — после него: *Trotzdem sind alle …*. После *obwohl* глагол ушёл бы в конец, после *trotzdem* — никогда. Русское «тем не менее» порядка слов не меняет, отсюда ошибка *Trotzdem alle sind …*. *bleiben* в Perfekt берёт *sein*."
+      uk: "Оцінюються *trotzdem* і дієслово одразу за ним. *trotzdem* — прислівник, а не сполучник: воно займає перше місце свого головного речення, тож далі йде відмінюване дієслово, а підмет — після нього: *Trotzdem sind alle …*. Після *obwohl* дієслово пішло б у кінець, після *trotzdem* — ніколи. Українське «попри це» порядку слів не змінює, звідси помилка *Trotzdem alle sind …*. *bleiben* у Perfekt бере *sein*."
+      de: "Bewertet werden *trotzdem* und das Verb direkt dahinter. *trotzdem* ist ein Adverb, keine Konjunktion: Es besetzt Position 1 seines eigenen Hauptsatzes, also folgt das konjugierte Verb und danach das Subjekt — *Trotzdem sind alle …*. Nach *obwohl* ginge das Verb ans Ende, nach *trotzdem* nie. *bleiben* bildet das Perfekt mit *sein*."
