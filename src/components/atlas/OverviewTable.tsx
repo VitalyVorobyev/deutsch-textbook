@@ -13,6 +13,7 @@ import { useUiLang } from '../hooks';
 import { EvidenceChipRow } from '../topic/EvidenceChips';
 import { PlacedMark, TierBadge } from '../topic/TierBadge';
 import { Filter, TopicDetail } from './TopicDetail';
+import { CheckpointRow, type CheckpointState } from './CheckpointRow';
 import {
   foldableMastered,
   overviewChips,
@@ -41,6 +42,8 @@ interface Props {
   nextId?: string;
   goal?: ActiveGoal;
   routeIds: Set<string>;
+  /** level → that level's checkpoint, shown in the level's heading */
+  checkpoints: ReadonlyMap<string, CheckpointState>;
   query: string;
   /** filters and the expanded row live in CurriculumPath — one resume entry */
   level: LevelFilter;
@@ -51,7 +54,6 @@ interface Props {
   onLevel: (value: LevelFilter) => void;
   onStatus: (value: StatusFilter) => void;
   onExpanded: (id?: string) => void;
-  onSelect: (id: string) => void;
   onGoal: (id?: string) => Promise<void>;
 }
 
@@ -94,6 +96,7 @@ export default function OverviewTable({
   nextId,
   goal,
   routeIds,
+  checkpoints,
   query,
   level,
   status,
@@ -103,7 +106,6 @@ export default function OverviewTable({
   onLevel,
   onStatus,
   onExpanded,
-  onSelect,
   onGoal,
 }: Props) {
   const uiLang = useUiLang();
@@ -158,13 +160,11 @@ export default function OverviewTable({
   const foldActive = !q && level === 'all' && status === 'all';
 
   function toggle(topic: CourseTopic) {
-    const open = expandedId === topic.id;
-    onExpanded(open ? undefined : topic.id);
-    if (!open) onSelect(topic.id);
+    onExpanded(expandedId === topic.id ? undefined : topic.id);
   }
 
   return (
-    <div className="mt-6">
+    <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-wrap items-center gap-4">
           <Filter
@@ -231,21 +231,31 @@ export default function OverviewTable({
               ? foldableMastered(rows.map((t) => completions.get(t.id)?.tier ?? 'untouched'))
               : new Set<number>();
             const run = hidden.size;
-            const visibleRows = run > 0 && folded ? rows.filter((_, i) => !hidden.has(i)) : rows;
+            // The expanded row stays out of the fold: the goal chip opens a row that may be mastered.
+            const visibleRows =
+              run > 0 && folded
+                ? rows.filter((row, i) => !hidden.has(i) || row.id === expandedId)
+                : rows;
+            const checkpoint = checkpoints.get(lvl);
             return (
               <section key={lvl} aria-labelledby={`overview-${lvl}`}>
-                <h2
-                  id={`overview-${lvl}`}
-                  lang={uiLang}
-                  className="flex items-baseline gap-2 border-b border-stone-200 bg-stone-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500 dark:border-stone-700 dark:bg-stone-900/60 dark:text-stone-400"
-                >
-                  {lvl}
-                  <span className="font-normal normal-case tracking-normal text-stone-400">
-                    {t('topics.masteredOf', uiLang)
-                      .replace('{done}', String(lvlMastered))
-                      .replace('{total}', String(lvlTotal))}
-                  </span>
-                </h2>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-stone-200 bg-stone-50 px-4 py-2 dark:border-stone-700 dark:bg-stone-900/60">
+                  <h2
+                    id={`overview-${lvl}`}
+                    lang={uiLang}
+                    className="flex items-baseline gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500 dark:text-stone-400"
+                  >
+                    {lvl}
+                    <span className="font-normal normal-case tracking-normal text-stone-400">
+                      {t('topics.masteredOf', uiLang)
+                        .replace('{done}', String(lvlMastered))
+                        .replace('{total}', String(lvlTotal))}
+                    </span>
+                  </h2>
+                  {/* The level's checkpoint, every state included: done (retake), waiting
+                  (open anyway), grown since the last attempt, or ready. */}
+                  {checkpoint && <CheckpointRow state={checkpoint} lang={lang} />}
+                </div>
                 <ul>
                   {/* Every mastered topic of the group folds into one quiet summary
                   row instead of n badge-only ones. Row numbers stay true to curriculum
@@ -422,7 +432,6 @@ function Row({
             lang={lang}
             isGoal={isGoal}
             onGoal={onGoal}
-            embedded
           />
         </div>
       )}

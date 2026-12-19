@@ -7,7 +7,7 @@ import { useUiLang } from '../hooks';
 import { TierBadge } from '../topic/TierBadge';
 import type { CourseTopic } from './course';
 
-/** Chrome keys for the strand names (ids from STRANDS in course.ts). */
+/** Chrome keys for the strand names. */
 export const STRAND_KEYS: Record<CurriculumStrand, StringKey> = {
   foundations: 'strand.foundations',
   grammar: 'strand.grammar',
@@ -23,9 +23,6 @@ interface TopicDetailProps {
   lang: ExplainLang;
   isGoal: boolean;
   onGoal: (id?: string) => Promise<void>;
-  /** drop the card chrome — the host (drawer, expanded row) provides it, and owns
-      the top padding: the drawer needs room for its close buttons, a row does not */
-  embedded?: boolean;
 }
 
 /** A topic's place in the atlas: outcomes, and what it needs / feeds / deepens. */
@@ -37,7 +34,6 @@ export function TopicDetail({
   lang,
   isGoal,
   onGoal,
-  embedded = false,
 }: TopicDetailProps) {
   const uiLang = useUiLang();
   const prereqs = topic.prerequisites
@@ -53,9 +49,7 @@ export function TopicDetail({
     .filter((candidate): candidate is CourseTopic => !!candidate);
   const breadcrumb = groupBreadcrumb(topic.group, groups);
   return (
-    <aside
-      className={`${embedded ? 'px-5' : 'rounded-lg border border-stone-200 bg-white p-5 dark:border-stone-700 dark:bg-stone-800'}`}
-    >
+    <aside className="px-5">
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-wide text-stone-400">
           {topic.level} · {t(STRAND_KEYS[topic.strand], uiLang)}
