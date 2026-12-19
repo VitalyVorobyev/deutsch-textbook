@@ -28,10 +28,10 @@ describe('applyHints', () => {
     expect(a.title).toBe(NAV_HINTS.woerter.uk);
   });
 
-  test('falls back to EN under de, with no language, and for a missing half', () => {
+  test('sets the German half under de, and falls back to EN with no language or a missing half', () => {
     const a = link(hintAttrs('themen'));
     applyHints(document, 'de');
-    expect(a.title).toBe(NAV_HINTS.themen.en);
+    expect(a.title).toBe(NAV_HINTS.themen.de);
     applyHints(document, undefined);
     expect(a.title).toBe(NAV_HINTS.themen.en);
     const partial = link({ 'data-hint-en': 'Only English' });
@@ -54,9 +54,9 @@ describe('applyHints', () => {
 });
 
 describe('NAV_HINTS', () => {
-  test('every hint has all three halves', () => {
+  test('every hint has all four halves', () => {
     const empty = Object.entries(NAV_HINTS).flatMap(([key, hint]) =>
-      (['en', 'ru', 'uk'] as const)
+      (['en', 'ru', 'uk', 'de'] as const)
         .filter((lang) => !hint[lang].trim())
         .map((lang) => `${key}.${lang}`),
     );

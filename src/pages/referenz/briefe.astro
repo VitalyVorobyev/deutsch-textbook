@@ -23,10 +23,11 @@ const registerClasses = {
   vertraut: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
 } as const;
 
+// German only: the channel is always shown in German, whatever the explanation language.
 const channelLabels = {
-  brief: { de: 'Brief', en: 'letter', ru: 'письмо' },
-  email: { de: 'E-Mail', en: 'e-mail', ru: 'эл. почта' },
-  nachricht: { de: 'Nachricht', en: 'message', ru: 'сообщение' },
+  brief: 'Brief',
+  email: 'E-Mail',
+  nachricht: 'Nachricht',
 } as const;
 
 const levelClasses: Record<string, string> = {
@@ -48,6 +49,7 @@ const sectionTitle = new Map(data.sections.map((section) => [section.id, section
       <span class="lang-en">The parts a German message is built from, in the order they appear — and three complete models at three registers. Choose <b>du</b> or <b>Sie</b> once and hold it to the last line.</span>
       <span class="lang-ru">Части, из которых строится немецкое сообщение, в порядке их следования — и три полных образца в трёх регистрах. Выберите <b>du</b> или <b>Sie</b> один раз и держитесь этого до последней строки.</span>
       <span class="lang-uk">Частини, з яких будується німецьке повідомлення, у порядку їхньої появи — і три повні зразки в трьох регістрах. Оберіть <b>du</b> або <b>Sie</b> один раз і тримайтеся цього до останнього рядка.</span>
+      <span class="lang-de">Die Teile, aus denen eine deutsche Nachricht besteht, in der Reihenfolge, in der sie vorkommen — und drei vollständige Beispiele auf drei Stilebenen. Entscheide dich einmal für <b>du</b> oder <b>Sie</b> und bleib dabei bis zur letzten Zeile.</span>
     </p>
   <TaughtIn source="briefe" /></header>
 
@@ -76,10 +78,11 @@ const sectionTitle = new Map(data.sections.map((section) => [section.id, section
                   <span class="lang-en">{registerLabels[item.register].en}</span>
                   <span class="lang-ru">{registerLabels[item.register].ru}</span>
                   <span class="lang-uk">{registerLabels[item.register].uk}</span>
+                  <span class="lang-de">{registerLabels[item.register].de}</span>
                 </span>
                 <span class={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${levelClasses[item.level]}`}>{item.level}</span>
                 <span class="text-xs text-stone-400">
-                  {item.channel.map((c) => channelLabels[c].de).join(' · ')}
+                  {item.channel.map((c) => channelLabels[c]).join(' · ')}
                 </span>
               </div>
               <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">
@@ -109,6 +112,7 @@ const sectionTitle = new Map(data.sections.map((section) => [section.id, section
       <span class="lang-en">The same six parts, walked end to end at three registers. Read them down the column: the message does not get shorter as it gets less formal, it gets different.</span>
       <span class="lang-ru">Те же шесть частей, пройденные целиком в трёх регистрах. Читайте по столбцу: чем менее формально сообщение, тем оно не короче, а другое.</span>
       <span class="lang-uk">Ті самі шість частин, пройдені від початку до кінця в трьох регістрах. Читайте згори вниз по стовпчику: менш формальне повідомлення не стає коротшим — воно стає іншим.</span>
+      <span class="lang-de">Dieselben sechs Teile, von Anfang bis Ende, auf drei Stilebenen. Lies sie spaltenweise von oben nach unten: Eine weniger förmliche Nachricht wird nicht kürzer, sondern anders.</span>
     </p>
     <div class="mt-5 grid gap-5 lg:grid-cols-3">
       {data.templates.map((template) => (
@@ -119,8 +123,9 @@ const sectionTitle = new Map(data.sections.map((section) => [section.id, section
               <span class="lang-en">{registerLabels[template.register].en}</span>
               <span class="lang-ru">{registerLabels[template.register].ru}</span>
               <span class="lang-uk">{registerLabels[template.register].uk}</span>
+              <span class="lang-de">{registerLabels[template.register].de}</span>
             </span>
-            <span class="text-xs text-stone-400">{channelLabels[template.channel].de}</span>
+            <span class="text-xs text-stone-400">{channelLabels[template.channel]}</span>
           </div>
           <p class="mt-1 text-sm text-stone-500">
             <span class="lang-en">{template.situation.en}</span>

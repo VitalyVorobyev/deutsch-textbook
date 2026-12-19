@@ -64,52 +64,60 @@ const checkpointB1 = checkpoints.find((c) => c.level === 'B1');
 
 const principles = [
   {
-    de: 'Aktives Abrufen',
+    term: 'Aktives Abrufen',
     en: 'Retrieval, not re-reading. Every exercise makes you produce the answer — you type the German rather than pick it from a list wherever typing is possible. Pulling a word out of memory is what strengthens it; recognising it on a page barely does.',
     ru: 'Активное припоминание, а не перечитывание. Каждое упражнение требует произвести ответ: там, где это возможно, немецкое слово вы печатаете, а не выбираете из списка. Память укрепляет именно извлечение слова, а не его узнавание на странице.',
     uk: 'Активне пригадування, а не перечитування. Кожна вправа вимагає відтворити відповідь: там, де можна друкувати, ви друкуєте німецьке слово, а не обираєте його зі списку. Слово закріплюється саме тоді, коли ви видобуваєте його з пам’яті; упізнавання на сторінці дає майже нічого.',
+    de: 'Jede Übung verlangt, dass du die Antwort selbst hervorbringst: Wo Tippen möglich ist, tippst du das deutsche Wort, statt es aus einer Liste zu wählen. Ein Wort festigt sich, wenn du es aus dem Gedächtnis holst — es auf einer Seite wiederzuerkennen, hilft kaum.',
   },
   {
-    de: 'Verteiltes Wiederholen',
+    term: 'Verteiltes Wiederholen',
     en: 'Spacing over cramming. Flashcards are scheduled by FSRS, a modern spaced-repetition algorithm, so a word comes back close to the moment you would have forgotten it. For the same reason a topic only counts as mastered once your practice spans at least two different days.',
     ru: 'Интервальное повторение вместо зубрёжки. Карточки планирует FSRS — современный алгоритм интервальных повторений, — поэтому слово возвращается примерно тогда, когда вы уже готовы его забыть. По той же причине тема считается освоенной, только если практика заняла не менее двух разных дней.',
     uk: 'Розподілене повторення замість зубріння. Картки планує FSRS — сучасний алгоритм інтервальних повторень, — тож слово повертається приблизно тоді, коли ви вже були б готові його забути. З тієї самої причини тема вважається опанованою лише тоді, коли ваша практика охоплює щонайменше два різні дні.',
+    de: 'Die Karten plant FSRS, ein moderner Algorithmus für verteiltes Wiederholen: Ein Wort kommt ungefähr dann zurück, wenn du es sonst vergessen würdest. Aus demselben Grund gilt ein Thema erst als gemeistert, wenn du an mindestens zwei verschiedenen Tagen geübt hast.',
   },
   {
-    de: 'Verschränktes Üben',
+    term: 'Verschränktes Üben',
     en: 'Interleaving. Mixed training deliberately shuffles topics instead of drilling one to exhaustion — blocked practice feels smoother and teaches less, because it lets you apply a rule without first having to choose it.',
     ru: 'Чередование тем. Смешанная тренировка намеренно перемешивает темы вместо того, чтобы «добивать» одну: блочная практика ощущается легче, но учит меньше — она позволяет применить правило, не выбирая его.',
     uk: 'Чергування тем. Змішане тренування навмисно перемішує теми, замість того щоб доводити одну до виснаження: блокова практика відчувається легшою і вчить менше, бо дозволяє застосувати правило, не обираючи його спершу.',
+    de: 'Das gemischte Training mischt die Themen absichtlich, statt eines bis zum Überdruss zu üben. Geblocktes Üben fühlt sich flüssiger an und bringt weniger, weil du eine Regel anwenden kannst, ohne sie vorher auswählen zu müssen.',
   },
   {
-    de: 'Erst raten, dann lernen',
+    term: 'Erst raten, dann lernen',
     en: 'Guess first, then learn. Each topic opens with a short pretest you are expected to get wrong. Trying and failing before an explanation measurably improves what the explanation then sticks to — so a pretest is never scored against you.',
     ru: 'Сначала попытка, потом объяснение. Каждая тема начинается с короткого претеста, в котором ошибаться нормально. Неудачная попытка до объяснения заметно улучшает усвоение самого объяснения — поэтому претест никогда не идёт в зачёт.',
     uk: 'Спершу спроба, потім пояснення. Кожна тема починається з короткого претесту, у якому помилятися нормально. Спроба й невдача перед поясненням помітно покращують те, що з цього пояснення потім засвоюється, — тому претест ніколи не зараховується вам у мінус.',
+    de: 'Jedes Thema beginnt mit einem kurzen Vortest, bei dem Fehler erwartet werden. Wer sich vor einer Erklärung versucht und dabei scheitert, behält nachweislich mehr von der Erklärung danach — deshalb zählt ein Vortest nie gegen dich.',
   },
   {
-    de: 'Erklärendes Feedback',
+    term: 'Erklärendes Feedback',
     en: 'A wrong answer teaches. Instead of a red cross, you get the rule you tripped over — in your explanation language, right where you tripped. Every error you make is also tagged with the confusion behind it, and those tags are what steer your future practice.',
     ru: 'Ошибка учит. Вместо красного крестика появляется правило, на котором вы споткнулись, — на вашем языке объяснений, прямо на месте ошибки. Каждая ошибка помечается стоящей за ней путаницей, и именно эти метки направляют вашу дальнейшую практику.',
     uk: 'Хибна відповідь учить. Замість червоного хрестика ви отримуєте правило, на якому спіткнулися, — вашою мовою пояснень, просто там, де це сталося. Кожна ваша помилка ще й позначається тією плутаниною, що стоїть за нею, і саме ці позначки скеровують вашу подальшу практику.',
+    de: 'Statt eines roten Kreuzes bekommst du die Regel, über die du gestolpert bist — in deiner Lernsprache, genau an der Stelle des Fehlers. Jeder Fehler wird außerdem mit der Verwechslung markiert, die dahintersteckt, und diese Markierungen steuern, was du als Nächstes übst.',
   },
   {
-    de: 'Verständlicher Input',
+    term: 'Verständlicher Input',
     en: 'Comprehensible input. Every topic carries a reading written at its own level, with the hard phrases glossed in place. Language is not only assembled from rules — a good deal of it is absorbed from text you can almost, but not quite, read effortlessly.',
     ru: 'Понятный ввод. У каждой темы есть текст для чтения, написанный на её уровне, со сносками к трудным местам. Язык не только собирается из правил — во многом он усваивается из текста, который вы почти, но не совсем, читаете без усилий.',
     uk: 'Зрозумілий вхідний матеріал. Кожна тема має текст для читання, написаний на її ж рівні, з поясненнями до складних місць просто в тексті. Мова не лише збирається з правил — чимала її частина засвоюється з тексту, який ви майже, але не зовсім, читаєте без зусиль.',
+    de: 'Zu jedem Thema gehört ein Lesetext auf seinem Niveau, mit Erklärungen zu schwierigen Stellen direkt im Text. Sprache setzt sich nicht nur aus Regeln zusammen — vieles nimmst du aus Texten auf, die du fast, aber nicht ganz mühelos lesen kannst.',
   },
   {
-    de: 'Ehrliche Messung',
+    term: 'Ehrliche Messung',
     en: 'Honest measurement. Free writing is saved as practice and never quietly counted as a correct answer, because nothing here can actually check it. Your mastery badge reflects what was really measured — you can tell the app you have learned something, and it will move you along without pretending that was evidence.',
     ru: 'Честное измерение. Свободное письмо сохраняется как практика и никогда не засчитывается как верный ответ: проверить его тут по-настоящему нечем. Значок освоения отражает только то, что действительно измерено. Вы можете отметить тему как выученную — приложение пойдёт дальше, но не станет выдавать это за доказательство.',
     uk: 'Чесне вимірювання. Вільне письмо зберігається як практика й ніколи потайки не зараховується як правильна відповідь: перевірити його тут насправді нічим. Значок опанування відображає лише те, що справді виміряно, — ви можете позначити тему як вивчену, і застосунок пропустить вас далі, не вдаючи, що це доказ.',
+    de: 'Freies Schreiben wird als Übung gespeichert und nie stillschweigend als richtige Antwort gezählt, weil hier nichts es wirklich prüfen kann. Dein Lernstand zeigt nur, was tatsächlich gemessen wurde. Du kannst der App sagen, dass du etwas gelernt hast — sie geht dann weiter, gibt das aber nicht als Nachweis aus.',
   },
   {
-    de: 'Kein Spielkram',
+    term: 'Kein Spielkram',
     en: 'No gamification. No streak you must not break, no coins, no leaderboard, no notifications. The dashboard exists to show you where you actually stand, not to manufacture a reason to come back.',
     ru: 'Никакой геймификации. Ни серии, которую нельзя прервать, ни монет, ни таблиц лидеров, ни уведомлений. Панель прогресса нужна, чтобы показать реальное положение дел, а не чтобы придумать повод вернуться.',
     uk: 'Жодної гейміфікації. Ні серії, яку не можна перервати, ні монет, ні таблиць лідерів, ні сповіщень. Панель прогресу існує, щоб показати, де ви насправді перебуваєте, а не щоб вигадати привід повернутися.',
+    de: 'Keine Serie, die du nicht abreißen lassen darfst, keine Münzen, keine Bestenliste, keine Benachrichtigungen. Die Fortschrittsseite soll zeigen, wo du wirklich stehst — nicht einen Grund erfinden, wiederzukommen.',
   },
 ];
 ---
@@ -133,11 +141,18 @@ const principles = [
       з інтервальним повторенням в одному місці. Кожне пояснення написане заново кожною мовою
       пояснень, а не перекладене нею, — а сам німецький текст залишається німецьким.
     </span>
+    <span class="lang-de">
+      Ein kostenloser Deutschkurs, der zuerst auf deinem Gerät arbeitet: Lehrbuch, interaktive
+      Übungen und Karten mit verteiltem Wiederholen an einem Ort. Jede Erklärung ist in jeder
+      Lernsprache eigens geschrieben, nicht in sie übersetzt — und das Deutsche selbst bleibt
+      Deutsch.
+    </span>
   </p>
   <p class="mt-3 max-w-prose text-sm text-stone-500 dark:text-stone-400">
     <span class="lang-en">Deutsch-Atlas is made by Vitaly Vorobyev. AI systems assist with drafts and generated assets; the course is human-directed and edited.</span>
     <span class="lang-ru">Deutsch-Atlas создаёт Виталий Воробьёв. Системы ИИ помогают с черновиками и созданием материалов; направление курса и редактура остаются за человеком.</span>
     <span class="lang-uk">Deutsch-Atlas створює Віталій Воробйов. Системи ШІ допомагають із чернетками та створенням матеріалів; напрям курсу й редактура залишаються за людиною.</span>
+    <span class="lang-de">Deutsch-Atlas macht Vitaly Vorobyev. KI-Systeme helfen bei Entwürfen und erzeugten Materialien; die Richtung des Kurses und die Redaktion liegen bei einem Menschen.</span>
   </p>
 
   <section class="mt-10">
@@ -145,6 +160,7 @@ const principles = [
       <span class="lang-en">How this course teaches</span>
       <span class="lang-ru">Как устроено обучение</span>
       <span class="lang-uk">Як навчає цей курс</span>
+      <span class="lang-de">Wie dieser Kurs unterrichtet</span>
     </h2>
     <p class="mt-2 max-w-prose text-sm text-stone-500 dark:text-stone-400">
       <span class="lang-en">
@@ -162,16 +178,22 @@ const principles = [
         просто здається продуктивним. Кілька з цих принципів навмисно незручні: заняття від них
         відчувається важчим, зате результат тримається довше.
       </span>
+      <span class="lang-de">
+        Der Aufbau folgt dem, was die Lernforschung tatsächlich stützt, nicht dem, was sich
+        produktiv anfühlt. Einige dieser Prinzipien sind absichtlich unbequem: Eine Session fühlt
+        sich damit schwerer an, aber das Ergebnis hält länger.
+      </span>
     </p>
 
     <dl class="mt-6 grid gap-5 sm:grid-cols-2">
       {principles.map((p) => (
         <div class="rounded-lg border border-stone-200 bg-white p-5 dark:border-stone-700 dark:bg-stone-800">
-          <dt lang="de" class="font-semibold">{p.de}</dt>
+          <dt lang="de" class="font-semibold">{p.term}</dt>
           <dd class="mt-2 text-sm text-stone-600 dark:text-stone-300">
             <span class="lang-en">{p.en}</span>
             <span class="lang-ru">{p.ru}</span>
             <span class="lang-uk">{p.uk}</span>
+            <span class="lang-de">{p.de}</span>
           </dd>
         </div>
       ))}
@@ -183,6 +205,7 @@ const principles = [
       <span class="lang-en">How complete the course is</span>
       <span class="lang-ru">Насколько курс завершён</span>
       <span class="lang-uk">Наскільки курс завершений</span>
+      <span class="lang-de">Wie vollständig der Kurs ist</span>
     </h2>
     <p class="mt-2 max-w-prose text-sm text-stone-500 dark:text-stone-400">
       <span class="lang-en">
@@ -200,13 +223,18 @@ const principles = [
         впевненості, що матеріал охоплено. Усі ці числа вимірюються за вмістом курсу щоразу, коли
         збирається ця сторінка.
       </span>
+      <span class="lang-de">
+        Eine ehrliche Antwort, denn ein halb fertiges Niveau ist schlimmer als ein fehlendes — du
+        würdest damit lernen in dem Glauben, es decke den Stoff ab. Diese Zahlen werden bei jedem
+        Erstellen dieser Seite aus den Kursinhalten gemessen.
+      </span>
     </p>
 
     <div class="mt-6 space-y-4">
       <article class="rounded-lg border-l-4 border-emerald-500 bg-emerald-50/60 p-5 dark:bg-emerald-950/25">
         <h3 class="font-bold">
           A1 — <span class="lang-en">complete</span><span class="lang-ru">завершён</span>
-          <span class="lang-uk">завершений</span>
+          <span class="lang-uk">завершений</span><span class="lang-de">vollständig</span>
         </h3>
         <p class="mt-2 max-w-prose text-sm text-stone-700 dark:text-stone-300">
           <span class="lang-en">
@@ -261,13 +289,31 @@ const principles = [
             {checkpointA1 && ` з ${checkpointA1.items.length} завдань`} перевіряє рівень
             повністю.
           </span>
+          <span class="lang-de">
+            Alle {a1.units} Einheiten sind geschrieben, von Erste Schritte bis Freizeit &amp; Können.
+            Jede hat einen diagnostischen Vortest, einen vollständigen Artikel, einen Lesetext auf
+            ihrem Niveau, Übungen in mehreren Aufgabentypen und ihren eigenen Wortschatz. Von den
+            {' '}{coverage.total} Stichwörtern der offiziellen A1-Wortliste des Goethe-Instituts sind
+            {' '}{coverage.cards + coverage.grammar} abgedeckt ({coverage.percent} %):
+            {' '}{coverage.onTimeCards} Stichwörter mit Karten sind bis zur A1-Grenze verfügbar,
+            {' '}{coverage.grammar} werden als Grammatik statt als Wortschatz behandelt.
+            {' '}{grammarA1.taught} von {grammarA1.total} Strukturen im A1-Grammatikinventar des Kurses
+            werden innerhalb von A1 eingeführt und geübt ({grammarA1.late} davon verspätet), und jede
+            wird mit einer Übungs- oder Wiederholungsaufgabe gemessen, die die geübte Verwechslung
+            benennt. Das Inventar wird mit der vom Goethe-Institut veröffentlichten A1-Strukturliste
+            abgeglichen; so wurden die {grammarA1.missing} offenen gefunden. Eigene
+            <a href={withBase('/pruefung/a1')} class="ml-1 text-sky-700 hover:underline dark:text-sky-400">Übungen zu Lesen, Schreiben und Sprechen</a>
+            im Goethe-Format sind enthalten; Prüfungsübungen zum Hören sind ausdrücklich
+            zurückgestellt. Ein kumulativer A1-Checkpoint{checkpointA1 && ` mit ${checkpointA1.items.length} Aufgaben`}
+            {' '}misst das Niveau von Anfang bis Ende.
+          </span>
         </p>
       </article>
 
       <article class="rounded-lg border-l-4 border-emerald-500 bg-emerald-50/60 p-5 dark:bg-emerald-950/25">
         <h3 class="font-bold">
           A2 — <span class="lang-en">complete</span><span class="lang-ru">завершён</span>
-          <span class="lang-uk">завершений</span>
+          <span class="lang-uk">завершений</span><span class="lang-de">vollständig</span>
         </h3>
         <p class="mt-2 max-w-prose text-sm text-stone-700 dark:text-stone-300">
           <span class="lang-en">
@@ -324,13 +370,34 @@ const principles = [
               перевіряє рівень повністю.`} Але це не означає, що, пройшовши курс, ви автоматично
             маєте A2: це твердження про вас, а не про зміст, і жоден курс не може зробити його за вас.
           </span>
+          <span class="lang-de">
+            Alle {a2.units} Einheiten sind geschrieben, von Dativ bis Ämter &amp; Dienstleistungen.
+            Jede hat einen diagnostischen Vortest, einen vollständigen Artikel, einen Lesetext auf
+            ihrem Niveau, Übungen in mehreren Aufgabentypen, darunter Hören, Schreiben und Sprechen,
+            und eine Abstandsprobe, die dieselbe Kompetenz Wochen später noch einmal abfragt.
+            {coverageA2 &&
+              ` Von den ${coverageA2.total} Stichwörtern der offiziellen A2-Wortliste des
+              Goethe-Instituts sind ${coverageA2.cards + coverageA2.grammar} abgedeckt
+              (${coverageA2.percent} %): ${coverageA2.cards} als Karten, ${coverageA2.grammar} als
+              Grammatik statt als Wortschatz.`}
+            {` ${grammarA2.taught} von ${grammarA2.total} Strukturen im A2-Grammatikinventar des Kurses
+              werden unterrichtet (${grammarA2.percent} %), und jede wird mit einer Übungs- oder
+              Wiederholungsaufgabe gemessen, die die geübte Verwechslung benennt — eine Struktur in
+              einem Checkpoint abzufragen heißt nicht, sie zu unterrichten. Das Inventar selbst wird
+              mit der vom Goethe-Institut veröffentlichten A2-Strukturliste abgeglichen; so wurden
+              die ${grammarA2.missing} offenen gefunden.`}
+            {checkpointA2 && ` Ein kumulativer A2-Checkpoint mit ${checkpointA2.items.length} Aufgaben
+              misst das Niveau von Anfang bis Ende.`} Das heißt aber nicht, dass du nach dem Kurs A2
+            hast — das ist eine Aussage über dich, nicht über den Inhalt, und kein Kurs kann sie für
+            dich treffen.
+          </span>
         </p>
       </article>
 
       <article class="rounded-lg border-l-4 border-emerald-500 bg-emerald-50/60 p-5 dark:bg-emerald-950/25">
         <h3 class="font-bold">
           B1 — <span class="lang-en">complete</span><span class="lang-ru">завершён</span>
-          <span class="lang-uk">завершений</span>
+          <span class="lang-uk">завершений</span><span class="lang-de">vollständig</span>
         </h3>
         <p class="mt-2 max-w-prose text-sm text-stone-700 dark:text-stone-300">
           <span class="lang-en">
@@ -388,6 +455,27 @@ const principles = [
             Довгострокова мета — B2, і курс побудовано так, щоб нові рівні додавалися, не зачіпаючи
             того, що ви вже вивчили.
           </span>
+          <span class="lang-de">
+            Alle {b1.units} Einheiten sind geschrieben. Jede ist aufgebaut wie eine A2-Einheit —
+            diagnostischer Vortest, Artikel, Lesetext auf ihrem Niveau, Übungen in mehreren
+            Aufgabentypen, eine Abstandsprobe und eigener Wortschatz. Jeder Artikel ist auf Deutsch
+            geschrieben; wer eine andere Lernsprache gewählt hat, findet unter jedem Abschnitt eine
+            Übersetzung und eine Erklärung zum Aufklappen.
+            {coverageB1 &&
+              ` Von den ${coverageB1.total} Stichwörtern der offiziellen B1-Wortliste des
+              Goethe-Instituts sind ${coverageB1.cards + coverageB1.grammar} abgedeckt
+              (${coverageB1.percent} %): ${coverageB1.cards} als Karten, ${coverageB1.grammar} als
+              Grammatik statt als Wortschatz.`}
+            {` ${grammarB1.taught} von ${grammarB1.total} Strukturen im B1-Grammatikinventar des Kurses
+              werden unterrichtet (${grammarB1.percent} %), und jede wird mit einer Übungs- oder
+              Wiederholungsaufgabe gemessen, die die geübte Verwechslung benennt — eine Struktur in
+              einem Checkpoint abzufragen heißt nicht, sie zu unterrichten.`}
+            {checkpointB1 && ` Ein kumulativer B1-Checkpoint mit ${checkpointB1.items.length} Aufgaben
+              misst das Niveau von Anfang bis Ende.`} Das heißt aber nicht, dass du nach dem Kurs B1
+            hast — das ist eine Aussage über dich, nicht über den Inhalt, und kein Kurs kann sie für
+            dich treffen. Das langfristige Ziel ist B2, und der Kurs ist so gebaut, dass neue Niveaus
+            dazukommen können, ohne zu stören, was du schon gelernt hast.
+          </span>
         </p>
       </article>
     </div>
@@ -417,6 +505,15 @@ const principles = [
         самими файлами під час збирання сторінки. Німецькомовна половина з’являється з рівня B1.
         Там, де половини немає, застосунок показує англійську.
       </span>
+      <span class="lang-de">
+        Jede Erklärung hat eine englische und eine russische Hälfte, und jede Hälfte — Englisch,
+        Russisch, Ukrainisch, Deutsch — wird aus dem deutschen Material geschrieben, nicht aus einer
+        anderen Hälfte übersetzt. Die ukrainische Hälfte ist freiwillig und kommt Datei für Datei
+        dazu; inzwischen gibt es sie in allen {ukCoverage.authored} von {ukCoverage.total}
+        Inhaltsdateien, gezählt aus den Dateien selbst, jedes Mal wenn diese Seite erstellt wird.
+        Eine deutschsprachige Hälfte wird ab B1 geschrieben. Wo eine Hälfte fehlt, zeigt die App die
+        englische.
+      </span>
     </p>
 
     <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -439,6 +536,7 @@ const principles = [
       <span class="lang-en">Your data</span>
       <span class="lang-ru">Ваши данные</span>
       <span class="lang-uk">Ваші дані</span>
+      <span class="lang-de">Deine Daten</span>
     </h2>
     <p class="mt-2 max-w-prose text-sm text-stone-600 dark:text-stone-300">
       <span class="lang-en">
@@ -466,6 +564,15 @@ const principles = [
         й синхронізуватиметься між вашими пристроями. Там само все можна вивантажити у JSON-файл і
         завантажити в іншому місці.
       </span>
+      <span class="lang-de">
+        Deine Antworten und der Plan deiner Karten liegen in diesem Browser (oder im eigenen Speicher
+        der Desktop-App), und mehrere Personen können ein Gerät mit völlig getrenntem Fortschritt
+        nutzen. Ein Konto ist freiwillig: Melde dich auf der Seite
+        {' '}<a href={withBase('/konto')} class="font-medium text-amber-700 hover:underline dark:text-amber-400">Konto</a>{' '}
+        an; sobald das Konto freigegeben ist, wird dein Fortschritt auch auf dem Server gespeichert
+        und zwischen deinen Geräten synchronisiert. Auf derselben Seite kannst du alles als
+        JSON-Datei exportieren und anderswo importieren.
+      </span>
     </p>
   </section>
 
@@ -474,6 +581,7 @@ const principles = [
       <span class="lang-en">Open source</span>
       <span class="lang-ru">Открытый исходный код</span>
       <span class="lang-uk">Відкритий вихідний код</span>
+      <span class="lang-de">Open Source</span>
     </h2>
     <p class="mt-2 max-w-prose text-sm text-stone-600 dark:text-stone-300">
       <span class="lang-en">
@@ -491,6 +599,11 @@ const principles = [
         який їх відображає, — відкритий. Якщо тут щось неправильно, ви можете побачити, як саме це
         написано, і повідомити про помилку.
       </span>
+      <span class="lang-de">
+        Das ganze Projekt — jeder Artikel, jede Übung, jeder Lesetext und jede Wortliste sowie die
+        App, die sie anzeigt — ist öffentlich. Wenn hier etwas falsch ist, kannst du genau
+        nachsehen, wie es geschrieben wurde, und es melden.
+      </span>
     </p>
     <div class="mt-5 flex flex-wrap gap-3">
       <a
@@ -502,6 +615,7 @@ const principles = [
         <span class="lang-en">View the project on GitHub →</span>
         <span class="lang-ru">Проект на GitHub →</span>
         <span class="lang-uk">Проєкт на GitHub →</span>
+        <span class="lang-de">Das Projekt auf GitHub ansehen →</span>
       </a>
       <a
         href={`${REPO}/issues`}
@@ -512,6 +626,7 @@ const principles = [
         <span class="lang-en">Report a mistake</span>
         <span class="lang-ru">Сообщить об ошибке</span>
         <span class="lang-uk">Повідомити про помилку</span>
+        <span class="lang-de">Fehler melden</span>
       </a>
     </div>
   </section>

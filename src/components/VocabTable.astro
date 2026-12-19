@@ -42,9 +42,11 @@ function forms(e: VocabEntry): string {
               global.css), so the header only claims Ukrainian when some entry
               actually carries it. The gloss and example columns have no
               .lang-de spans — a vocab entry has no German gloss by design —
-              but the bilingual `note` record below may carry a de half. */}
+              but the bilingual `note` record below may carry a de half. Under de the
+              column shows English, so its header names English in German. */}
           <span class="lang-en">English</span><span class="lang-ru">Русский</span>
           {entries.some((e) => e.uk) && <span class="lang-uk">Українська</span>}
+          <span class="lang-de">Englisch</span>
         </th>
         <th class="py-2 font-semibold">Beispiel</th>
       </tr>
@@ -71,6 +73,7 @@ function forms(e: VocabEntry): string {
                   <span class="lang-en">understand only — no production card</span>
                   <span class="lang-ru">только на понимание — без карточки на воспроизведение</span>
                   <span class="lang-uk">лише на розуміння — без картки на відтворення</span>
+                  <span class="lang-de">nur zum Verstehen — keine Karte zum Produzieren</span>
                 </span>
               )}
             </td>

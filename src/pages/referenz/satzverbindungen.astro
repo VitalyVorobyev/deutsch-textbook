@@ -40,6 +40,7 @@ const levelClasses: Record<string, string> = {
       <span class="lang-en">A map of the logical relations between statements—and the word order each German connector requires. The level badge shows the first Atlas stage at which productive use is expected; later forms are here for recognition and comparison.</span>
       <span class="lang-ru">Карта логических связей между высказываниями и порядка слов, которого требует каждая немецкая связка. Значок уровня показывает первую ступень Atlas, где ожидается активное употребление; более поздние формы уже показаны для узнавания и сравнения.</span>
       <span class="lang-uk">Карта логічних зв'язків між висловлюваннями — і порядку слів, якого вимагає кожен німецький сполучник. Позначка рівня показує перший щабель Atlas, на якому очікується активне вживання; пізніші форми подано тут для розпізнавання та порівняння.</span>
+      <span class="lang-de">Eine Übersicht über die logischen Beziehungen zwischen Aussagen — und über die Wortstellung, die jeder Konnektor im Deutschen verlangt. Die Niveau-Markierung zeigt die erste Atlas-Stufe, ab der du die Form aktiv verwenden sollst; spätere Formen stehen hier zum Erkennen und Vergleichen.</span>
     </p>
   <TaughtIn source="sentence-connectors" /></header>
 
@@ -48,19 +49,19 @@ const levelClasses: Record<string, string> = {
     <div class="mt-4 grid gap-3 sm:grid-cols-2">
       <div class="flex gap-3">
         <span class:list={['h-fit rounded px-2 py-1 text-xs font-bold', levelClasses.A1]}>A1</span>
-        <p class="text-sm"><span class="lang-en">basic joining words for everyday sentences</span><span class="lang-ru">базовые связки для повседневных предложений</span><span class="lang-uk">базові сполучники для щоденних речень</span></p>
+        <p class="text-sm"><span class="lang-en">basic joining words for everyday sentences</span><span class="lang-ru">базовые связки для повседневных предложений</span><span class="lang-uk">базові сполучники для щоденних речень</span><span class="lang-de">einfache Verbindungswörter für Alltagssätze</span></p>
       </div>
       <div class="flex gap-3">
         <span class:list={['h-fit rounded px-2 py-1 text-xs font-bold', levelClasses.A2]}>A2</span>
-        <p class="text-sm"><span class="lang-en">the current productive core: reasons, results, conditions and concession</span><span class="lang-ru">нынешнее активное ядро: причины, следствия, условия и уступка</span><span class="lang-uk">нинішнє активне ядро: причини, наслідки, умови та допуст</span></p>
+        <p class="text-sm"><span class="lang-en">the current productive core: reasons, results, conditions and concession</span><span class="lang-ru">нынешнее активное ядро: причины, следствия, условия и уступка</span><span class="lang-uk">нинішнє активне ядро: причини, наслідки, умови та допуст</span><span class="lang-de">der aktuelle aktive Kern: Grund, Folge, Bedingung und Einräumung</span></p>
       </div>
       <div class="flex gap-3">
         <span class:list={['h-fit rounded px-2 py-1 text-xs font-bold', levelClasses.B1]}>B1</span>
-        <p class="text-sm"><span class="lang-en">broader argument and more precise written connections</span><span class="lang-ru">более широкая аргументация и точные письменные связи</span><span class="lang-uk">ширша аргументація і точніші письмові зв'язки</span></p>
+        <p class="text-sm"><span class="lang-en">broader argument and more precise written connections</span><span class="lang-ru">более широкая аргументация и точные письменные связи</span><span class="lang-uk">ширша аргументація і точніші письмові зв'язки</span><span class="lang-de">breitere Argumentation und genauere Verbindungen im Schriftlichen</span></p>
       </div>
       <div class="flex gap-3">
         <span class:list={['h-fit rounded px-2 py-1 text-xs font-bold', levelClasses.B2]}>B2</span>
-        <p class="text-sm"><span class="lang-en">formal precision; mainly useful receptively before that stage</span><span class="lang-ru">формальная точность; до этого уровня прежде всего для узнавания</span><span class="lang-uk">формальна точність; до цього щабля корисна передусім для розпізнавання</span></p>
+        <p class="text-sm"><span class="lang-en">formal precision; mainly useful receptively before that stage</span><span class="lang-ru">формальная точность; до этого уровня прежде всего для узнавания</span><span class="lang-uk">формальна точність; до цього щабля корисна передусім для розпізнавання</span><span class="lang-de">formale Präzision; vor dieser Stufe vor allem zum Erkennen nützlich</span></p>
       </div>
     </div>
   </section>
@@ -71,6 +72,7 @@ const levelClasses: Record<string, string> = {
       <span class="lang-en">Start with the relation you mean, then check the sentence pattern.</span>
       <span class="lang-ru">Сначала определите нужную связь, затем проверьте структуру предложения.</span>
       <span class="lang-uk">Спершу визначте потрібний зв'язок, потім перевірте структуру речення.</span>
+      <span class="lang-de">Fang mit der Beziehung an, die du meinst, und prüf dann das Satzmuster.</span>
     </p>
     <div class="mt-5 grid gap-3 sm:grid-cols-2">
       {data.relations.map((relation) => (
@@ -101,17 +103,17 @@ const levelClasses: Record<string, string> = {
       <div>
         <p class="text-xs font-bold uppercase tracking-wide text-stone-500">Konjunktion</p>
         <p lang="de" class="mt-1 font-medium">aber ich <strong>komme</strong></p>
-        <p class="mt-1 text-sm text-stone-600 dark:text-stone-300"><span class="lang-en">Main-clause order stays intact.</span><span class="lang-ru">Порядок главного предложения сохраняется.</span><span class="lang-uk">Порядок слів головного речення залишається без змін.</span></p>
+        <p class="mt-1 text-sm text-stone-600 dark:text-stone-300"><span class="lang-en">Main-clause order stays intact.</span><span class="lang-ru">Порядок главного предложения сохраняется.</span><span class="lang-uk">Порядок слів головного речення залишається без змін.</span><span class="lang-de">Die Wortstellung des Hauptsatzes bleibt unverändert.</span></p>
       </div>
       <div>
         <p class="text-xs font-bold uppercase tracking-wide text-stone-500">Nebensatz</p>
         <p lang="de" class="mt-1 font-medium">weil ich <strong>komme</strong></p>
-        <p class="mt-1 text-sm text-stone-600 dark:text-stone-300"><span class="lang-en">The conjugated verb closes the clause.</span><span class="lang-ru">Спрягаемый глагол замыкает придаточное.</span><span class="lang-uk">Дієвідмінюване дієслово замикає підрядне речення.</span></p>
+        <p class="mt-1 text-sm text-stone-600 dark:text-stone-300"><span class="lang-en">The conjugated verb closes the clause.</span><span class="lang-ru">Спрягаемый глагол замыкает придаточное.</span><span class="lang-uk">Дієвідмінюване дієслово замикає підрядне речення.</span><span class="lang-de">Das konjugierte Verb steht am Ende des Nebensatzes.</span></p>
       </div>
       <div>
         <p class="text-xs font-bold uppercase tracking-wide text-stone-500">Adverb auf Position 1</p>
         <p lang="de" class="mt-1 font-medium">Deshalb <strong>komme</strong> ich</p>
-        <p class="mt-1 text-sm text-stone-600 dark:text-stone-300"><span class="lang-en">The connector fills position 1; the verb remains second.</span><span class="lang-ru">Связка занимает первое место; глагол остаётся вторым.</span><span class="lang-uk">Сполучник займає перше місце; дієслово залишається другим.</span></p>
+        <p class="mt-1 text-sm text-stone-600 dark:text-stone-300"><span class="lang-en">The connector fills position 1; the verb remains second.</span><span class="lang-ru">Связка занимает первое место; глагол остаётся вторым.</span><span class="lang-uk">Сполучник займає перше місце; дієслово залишається другим.</span><span class="lang-de">Der Konnektor steht auf Position 1; das Verb bleibt an zweiter Stelle.</span></p>
       </div>
     </div>
   </section>
@@ -197,6 +199,7 @@ const levelClasses: Record<string, string> = {
       <span class="lang-en">These are the choices where translation alone is least reliable.</span>
       <span class="lang-ru">Здесь перевод особенно плохо помогает выбрать правильную связку.</span>
       <span class="lang-uk">Саме тут переклад найменше допомагає обрати правильний сполучник.</span>
+      <span class="lang-de">Bei diesen Entscheidungen hilft eine Übersetzung allein am wenigsten.</span>
     </p>
     <div class="mt-6 grid gap-5">
       {data.comparisons.map((comparison) => (

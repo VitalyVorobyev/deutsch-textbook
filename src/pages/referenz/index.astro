@@ -15,12 +15,15 @@ interface Card {
   en: string;
   ru: string;
   uk: string;
+  de: string;
 }
 interface Group {
   title_de: string;
   en: string;
   ru: string;
   uk: string;
+  /** Empty: under `de` the German title above already says it. */
+  de: string;
   cards: Card[];
 }
 
@@ -30,6 +33,7 @@ const groups: Group[] = [
     en: 'Forms and paradigms',
     ru: 'Формы и парадигмы',
     uk: 'Форми та парадигми',
+    de: '',
     cards: [
       {
         href: '/referenz/kasus-praepositionen',
@@ -37,6 +41,7 @@ const groups: Group[] = [
         en: 'Articles, pronouns, and case-governing prepositions.',
         ru: 'Артикли, местоимения и управление падежами.',
         uk: 'Артиклі, займенники та прийменники, що керують відмінками.',
+        de: 'Artikel, Pronomen und die Präpositionen, die einen Kasus verlangen.',
       },
       {
         href: '/referenz/praepositionen',
@@ -44,6 +49,7 @@ const groups: Group[] = [
         en: 'Which preposition the place takes, which case follows — plus time, genitive and verb government.',
         ru: 'Какой предлог требует место, какой падеж за ним следует — плюс время, Genitiv и управление глаголов.',
         uk: 'Який прийменник вимагає місце, який відмінок за ним іде — плюс час, Genitiv і керування дієслів.',
+        de: 'Welche Präposition der Ort verlangt und welcher Kasus folgt — dazu Zeit, Genitiv und Verben mit fester Präposition.',
       },
       {
         href: '/referenz/zeitformen',
@@ -51,6 +57,7 @@ const groups: Group[] = [
         en: 'The whole verb system: six tenses, the moods, the passive — and where the look-alikes come apart.',
         ru: 'Вся глагольная система: шесть времён, наклонения, пассив — и где расходятся похожие формы.',
         uk: 'Уся дієслівна система: шість часів, способи, пасив — і де розходяться схожі форми.',
+        de: 'Das ganze Verbsystem: sechs Zeitformen, die Modi, das Passiv — und wo sich die ähnlich aussehenden Formen unterscheiden.',
       },
       {
         href: '/referenz/verbformen',
@@ -58,6 +65,7 @@ const groups: Group[] = [
         en: "Every verb's present and Perfekt, straight from the decks.",
         ru: 'Настоящее время и Perfekt каждого глагола — прямо из колод.',
         uk: 'Теперішній час і Perfekt кожного дієслова — просто з колод.',
+        de: 'Präsens und Perfekt jedes Verbs, direkt aus den Decks.',
       },
     ],
   },
@@ -66,6 +74,7 @@ const groups: Group[] = [
     en: 'Sentence structure',
     ru: 'Строение предложения',
     uk: 'Будова речення',
+    de: '',
     cards: [
       {
         href: '/referenz/satzverbindungen',
@@ -73,6 +82,7 @@ const groups: Group[] = [
         en: 'Logical relations, connector levels and the sentence pattern each one requires.',
         ru: 'Логические связи, уровни связок и требуемая структура предложения.',
         uk: "Логічні зв'язки, рівні сполучників і структура речення, якої вимагає кожен із них.",
+        de: 'Logische Beziehungen, die Niveaus der Konnektoren und das Satzmuster, das jeder verlangt.',
       },
       {
         href: '/referenz/da-wo-woerter',
@@ -80,6 +90,7 @@ const groups: Group[] = [
         en: 'Questions about things, references back, and person alternatives.',
         ru: 'Вопросы о предметах, отсылки и формы для людей.',
         uk: 'Запитання про предмети, відсилання до них і форми для людей.',
+        de: 'Fragen nach Sachen, Rückverweise und die Formen für Personen.',
       },
     ],
   },
@@ -88,6 +99,7 @@ const groups: Group[] = [
     en: 'One word, many jobs',
     ru: 'Одно слово — много работ',
     uk: 'Одне слово — багато робіт',
+    de: '',
     cards: [
       {
         href: '/referenz/lassen',
@@ -95,6 +107,7 @@ const groups: Group[] = [
         en: 'Allow, have done, leave, give up, suggest — the forms, the patterns and the two rules.',
         ru: 'Разрешить, поручить, оставить, бросить, предложить — формы, схемы и два правила.',
         uk: 'Дозволити, доручити, залишити, кинути, запропонувати — форми, схеми та два правила.',
+        de: 'Erlauben, veranlassen, zurücklassen, aufgeben, vorschlagen — die Formen, die Satzmuster und die zwei Regeln.',
       },
     ],
   },
@@ -103,6 +116,7 @@ const groups: Group[] = [
     en: 'Lookup tables',
     ru: 'Справочные таблицы',
     uk: 'Довідкові таблиці',
+    de: '',
     cards: [
       {
         href: '/referenz/zahlen-datum-zeit',
@@ -110,6 +124,7 @@ const groups: Group[] = [
         en: 'Numbers, ordinals, the clock and the calendar.',
         ru: 'Числа, порядковые числительные, время и календарь.',
         uk: 'Числа, порядкові числівники, час і календар.',
+        de: 'Zahlen, Ordnungszahlen, Uhrzeit und Kalender.',
       },
       {
         href: '/referenz/wortnetze',
@@ -117,6 +132,7 @@ const groups: Group[] = [
         en: 'Word families, close meanings and learner-safe memory bridges.',
         ru: 'Семьи слов, близкие значения и надёжные опоры для памяти.',
         uk: 'Родини слів, близькі значення та надійні опори для пам’яті.',
+        de: 'Wortfamilien, Wörter mit ähnlicher Bedeutung und verlässliche Merkbrücken.',
       },
     ],
   },
@@ -125,6 +141,7 @@ const groups: Group[] = [
     en: 'Written genres',
     ru: 'Письменные жанры',
     uk: 'Письмові жанри',
+    de: '',
     cards: [
       {
         href: '/referenz/briefe',
@@ -132,6 +149,7 @@ const groups: Group[] = [
         en: 'Greetings, sign-offs and register — with three complete models.',
         ru: 'Обращения, подписи и регистр — с тремя полными образцами.',
         uk: 'Звертання, підписи та регістр — із трьома повними зразками.',
+        de: 'Anrede, Grußformel und Stilebene — mit drei vollständigen Beispielen.',
       },
     ],
   },
@@ -144,12 +162,12 @@ const groups: Group[] = [
   {groups.map((group, i) => (
     <section class={i === 0 ? '' : 'mt-10'}>
       <h2 class="text-xl font-bold" lang="de">{group.title_de}</h2>
-      <p class="mt-0.5 text-xs font-semibold uppercase tracking-wide text-amber-700"><span class="lang-en">{group.en}</span><span class="lang-ru">{group.ru}</span><span class="lang-uk">{group.uk}</span></p>
+      <p class="mt-0.5 text-xs font-semibold uppercase tracking-wide text-amber-700"><span class="lang-en">{group.en}</span><span class="lang-ru">{group.ru}</span><span class="lang-uk">{group.uk}</span><span class="lang-de">{group.de}</span></p>
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         {group.cards.map((card) => (
           <a href={withBase(card.href)} class="rounded-xl border border-stone-200 bg-white p-5 hover:border-amber-500 dark:border-stone-700 dark:bg-stone-800">
             <h3 class="text-lg font-semibold">{card.title}</h3>
-            <p class="mt-1 text-sm text-stone-500"><span class="lang-en">{card.en}</span><span class="lang-ru">{card.ru}</span><span class="lang-uk">{card.uk}</span></p>
+            <p class="mt-1 text-sm text-stone-500"><span class="lang-en">{card.en}</span><span class="lang-ru">{card.ru}</span><span class="lang-uk">{card.uk}</span><span class="lang-de">{card.de}</span></p>
           </a>
         ))}
       </div>

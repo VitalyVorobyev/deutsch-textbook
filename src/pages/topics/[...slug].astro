@@ -204,6 +204,7 @@ const KIND_KEY: Record<string, StringKey> = {
       <span class="lang-en">{data.title_en}</span>
       <span class="lang-ru">{data.title_ru}</span>
       {data.title_uk && <span class="lang-uk">{data.title_uk}</span>}
+      <span class="lang-de"></span>
     </p>
     {
       prerequisites.length > 0 && (
@@ -240,6 +241,10 @@ const KIND_KEY: Record<string, StringKey> = {
             <span class="lang-uk">
               Спробуйте відповісти ще до читання: спроба вгадати наперед — навіть хибна — помітно
               покращує те, що ви запам'ятаєте зі статті.
+            </span>
+            <span class="lang-de">
+              Versuch zu antworten, bevor du den Artikel liest: Wenn du zuerst rätst, auch falsch,
+              behältst du nachweislich mehr davon.
             </span>
           </p>
         )}
@@ -343,6 +348,7 @@ const KIND_KEY: Record<string, StringKey> = {
           <span class="lang-en">Optional reading around this topic. Nothing here is graded or due.</span>
           <span class="lang-ru">Необязательное чтение вокруг темы. Ничего из этого не оценивается и не попадает в повторения.</span>
           <span class="lang-uk">Необов'язкове читання навколо теми. Ніщо з цього не оцінюється й не потрапляє в повторення.</span>
+          <span class="lang-de">Freiwillige Lektüre rund um dieses Thema. Nichts davon wird bewertet oder fällig.</span>
         </p>
         <div class="grid gap-3 sm:grid-cols-2">
           {discoveryPieces.map((piece) => (
