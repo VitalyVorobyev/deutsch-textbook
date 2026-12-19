@@ -1,11 +1,10 @@
 /**
- * ProbeResults.tsx gains an explicit line for the exhausted-and-failed family (R3,
- * docs/adrs/0003-the-evidence-model.md): every scheduled stage taken, at least
- * one of them wrong. `useUiLang` is pinned to 'de' (src/lib/hooks.ts), so the line
- * renders in German regardless of the `lang` (explanation-language) prop.
+ * ProbeResults renders one summary line — held checks of all checks taken — and, behind a
+ * closed fold, one plain link per topic whose checks did not hold. Nothing before the first
+ * check. `useUiLang` is not involved: the strings follow the explanation language.
  */
 import { afterEach, describe, expect, test } from 'bun:test';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render } from '@testing-library/react';
 import { ProbeResults } from '../src/components/progress/ProbeResults';
 import type { ProbeFamily } from '../src/lib/probes';
 import type { Attempt } from '../src/lib/store';
@@ -14,94 +13,87 @@ afterEach(cleanup);
 
 const at = (day: number, hour: number) => new Date(2026, 5, day, hour).getTime();
 
-const exhaustedFamily: ProbeFamily = {
-  setId: 'a1/probe-akkusativ',
-  topicId: 'akkusativ',
-  outcomes: ['akk-objekt-bilden'],
-  focus: 'akkusativ-artikel',
-  armingItemKeys: ['a1/akkusativ::x'],
-  items: [
-    { id: 'variant-a', outcomes: ['akk-objekt-bilden'] },
-    { id: 'variant-b', outcomes: ['akk-objekt-bilden'] },
-    { id: 'variant-c', outcomes: ['akk-objekt-bilden'] },
-  ],
-};
-
-const midLadderFamily: ProbeFamily = {
-  setId: 'a1/probe-dativ',
-  topicId: 'dativ',
-  outcomes: ['dativ-objekt-bilden'],
-  focus: 'dativ-artikel',
-  armingItemKeys: ['a1/dativ::x'],
-  items: [
-    { id: 'variant-a', outcomes: ['dativ-objekt-bilden'] },
-    { id: 'variant-b', outcomes: ['dativ-objekt-bilden'] },
-    { id: 'variant-c', outcomes: ['dativ-objekt-bilden'] },
-  ],
-};
-
-function attempt(
-  over: Partial<Attempt> & { setId: string; itemId: string; ts: number; correct: boolean },
-): Attempt {
-  return { itemType: 'translate', given: '', outcomes: [], ...over };
+function family(setId: string, topicId: string): ProbeFamily {
+  return {
+    setId,
+    topicId,
+    outcomes: ['o'],
+    focus: 'f',
+    armingItemKeys: [`${topicId}::x`],
+    items: [
+      { id: 'variant-a', outcomes: ['o'] },
+      { id: 'variant-b', outcomes: ['o'] },
+      { id: 'variant-c', outcomes: ['o'] },
+    ],
+  };
 }
 
-describe('ProbeResults exhausted-failed line', () => {
-  test('shows the named state for a family with no rungs left and a failure among them', () => {
-    const attempts: Attempt[] = [
-      attempt({ setId: exhaustedFamily.setId, itemId: 'variant-a', correct: true, ts: at(1, 9) }),
-      attempt({ setId: exhaustedFamily.setId, itemId: 'variant-b', correct: false, ts: at(8, 9) }),
-      attempt({ setId: exhaustedFamily.setId, itemId: 'variant-c', correct: true, ts: at(22, 9) }),
-    ];
-    render(
-      <ProbeResults
-        families={[exhaustedFamily]}
-        labels={{ [exhaustedFamily.setId]: 'Akkusativ' }}
-        topicPaths={{ akkusativ: '/topics/a1/akkusativ' }}
-        attempts={attempts}
-        lang="en"
-      />,
-    );
-    expect(
-      screen.getByText('gemessen, nicht bestanden — braucht eine neue Probefamilie'),
-    ).toBeDefined();
+function attempt(setId: string, itemId: string, ts: number, correct: boolean): Attempt {
+  return { setId, itemId, ts, correct, itemType: 'translate', given: '', outcomes: [] };
+}
+
+const akk = family('a1/probe-akkusativ', 'akkusativ');
+const akk2 = family('a1/probe-akkusativ-2', 'akkusativ');
+const dat = family('a1/probe-dativ', 'dativ');
+const labels = { [akk.setId]: 'Akkusativ', [akk2.setId]: 'Akkusativ', [dat.setId]: 'Dativ' };
+const topicPaths = { akkusativ: '/topics/a1/akkusativ', dativ: '/topics/a1/dativ' };
+
+const props = (families: ProbeFamily[], attempts: Attempt[], lang: 'en' | 'ru' | 'uk' | 'de') => ({
+  families,
+  labels,
+  topicPaths,
+  attempts,
+  lang,
+});
+
+describe('ProbeResults', () => {
+  test('renders nothing before any check is taken', () => {
+    const { container } = render(<ProbeResults {...props([akk], [], 'en')} />);
+    expect(container.innerHTML).toBe('');
   });
 
-  test('a family still mid-ladder (rungs remain) never shows the exhausted line', () => {
-    const attempts: Attempt[] = [
-      attempt({ setId: midLadderFamily.setId, itemId: 'variant-a', correct: false, ts: at(1, 9) }),
-    ];
-    render(
-      <ProbeResults
-        families={[midLadderFamily]}
-        labels={{ [midLadderFamily.setId]: 'Dativ' }}
-        topicPaths={{ dativ: '/topics/a1/dativ' }}
-        attempts={attempts}
-        lang="en"
-      />,
-    );
-    expect(
-      screen.queryByText('gemessen, nicht bestanden — braucht eine neue Probefamilie'),
-    ).toBeNull();
+  test('one summary line, no fold when every check held', () => {
+    const attempts = [attempt(akk.setId, 'variant-a', at(1, 9), true)];
+    const { container } = render(<ProbeResults {...props([akk], attempts, 'en')} />);
+    expect(container.textContent).toBe('Held after a pause: 1 of 1');
+    expect(container.querySelector('details')).toBeNull();
   });
 
-  test('a family with every stage passed never shows the exhausted line', () => {
-    const attempts: Attempt[] = [
-      attempt({ setId: exhaustedFamily.setId, itemId: 'variant-a', correct: true, ts: at(1, 9) }),
-      attempt({ setId: exhaustedFamily.setId, itemId: 'variant-b', correct: true, ts: at(8, 9) }),
-      attempt({ setId: exhaustedFamily.setId, itemId: 'variant-c', correct: true, ts: at(22, 9) }),
+  test('failed topics sit behind a closed fold, one link per topic', () => {
+    const attempts = [
+      attempt(akk.setId, 'variant-a', at(1, 9), false),
+      attempt(akk2.setId, 'variant-a', at(2, 9), false),
+      attempt(dat.setId, 'variant-a', at(3, 9), true),
     ];
-    render(
-      <ProbeResults
-        families={[exhaustedFamily]}
-        labels={{ [exhaustedFamily.setId]: 'Akkusativ' }}
-        topicPaths={{ akkusativ: '/topics/a1/akkusativ' }}
-        attempts={attempts}
-        lang="en"
-      />,
-    );
-    expect(
-      screen.queryByText('gemessen, nicht bestanden — braucht eine neue Probefamilie'),
-    ).toBeNull();
+    const { container } = render(<ProbeResults {...props([akk, akk2, dat], attempts, 'en')} />);
+    expect(container.textContent).toContain('Held after a pause: 1 of 3');
+    const details = container.querySelector('details')!;
+    expect(details.hasAttribute('open')).toBe(false);
+    expect(details.querySelector('summary')!.textContent).toContain('Topics to practise (1)');
+    const links = [...details.querySelectorAll('a')];
+    expect(links.length).toBe(1);
+    expect(links[0]!.getAttribute('href')).toBe('/topics/a1/akkusativ');
+    expect(links[0]!.textContent).toBe('Akkusativ');
+    // no stage chips, dates or badges
+    expect(container.textContent).not.toMatch(/✓|✗|due|\dd\b/);
+  });
+
+  test('every explanation language has its own text', () => {
+    const attempts = [
+      attempt(akk.setId, 'variant-a', at(1, 9), false),
+      attempt(dat.setId, 'variant-a', at(3, 9), true),
+    ];
+    const expected = {
+      en: ['Held after a pause: 1 of 2', 'Topics to practise (1)'],
+      ru: ['Удержалось после перерыва: 1 из 2', 'Темы для повторения (1)'],
+      uk: ['Втрималося після перерви: 1 із 2', 'Теми для повторення (1)'],
+      de: ['Nach einer Pause gewusst: 1 von 2', 'Themen zum Üben (1)'],
+    } as const;
+    for (const lang of ['en', 'ru', 'uk', 'de'] as const) {
+      const { container } = render(<ProbeResults {...props([akk, dat], attempts, lang)} />);
+      expect(container.textContent).toContain(expected[lang][0]);
+      expect(container.textContent).toContain(expected[lang][1]);
+      cleanup();
+    }
   });
 });

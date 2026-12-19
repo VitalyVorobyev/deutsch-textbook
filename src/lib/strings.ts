@@ -519,9 +519,7 @@ export const STRINGS = {
 
   // Probe-failure remediation (docs/adrs/0003-the-evidence-model.md).
   // `remediationTitle`/`remediationFailed` are the session-end card only (R1);
-  // `remediationExhausted` is shared verbatim with ProbeResults.tsx (R3 — "says the
-  // same" in both places), which is why it lives in the chrome table rather than as a
-  // per-file pick() record like the rest of that component's copy.
+  // `remediationExhausted` is the badge on the session-end card's family rows.
   'probe.remediationTitle': {
     de: 'Abstandsproben von heute',
     en: "Today's delayed checks",
