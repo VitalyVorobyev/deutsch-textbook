@@ -66,6 +66,7 @@ type Art =
   | 'entdecken'
   | 'referenz'
   | 'wortnetze'
+  | 'muster'
   | 'lid';
 
 type Kind = GraphPayload['elements'][number]['kind'];
@@ -93,6 +94,7 @@ const TAB_OF_KIND: Record<Kind, Art> = {
   referenz: 'referenz',
   wortfeld: 'wortnetze',
   wortnetz: 'wortnetze',
+  muster: 'muster',
   'lid-lektion': 'lid',
 };
 
@@ -106,6 +108,7 @@ const TABS: { id: Art; label: string }[] = [
   { id: 'entdecken', label: 'Entdecken' },
   { id: 'referenz', label: 'Referenz' },
   { id: 'wortnetze', label: 'Wortnetze' },
+  { id: 'muster', label: 'Muster' },
   { id: 'lid', label: 'LiD' },
 ];
 

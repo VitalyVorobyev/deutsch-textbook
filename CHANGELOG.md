@@ -13,6 +13,11 @@ GitHub Release notes.
 
 ### Added
 
+- **46 more verb-and-preposition patterns in Formen & Muster**, for the first time also at A1:
+  *sich erkundigen nach*, *verzichten auf*, *zweifeln an*, *sich wundern über*, *leiden unter*,
+  *kämpfen gegen* and *für*, and forty more, each with two or three sentences to type the
+  preposition and article into. Where Russian pulls toward the wrong preposition or case, a note
+  says so.
 - **Muster: fixed patterns typed into a sentence, in the same step as Formen.** The session step
   is now called *Formen & Muster*: beside a word's forms it asks for a pattern in a short sentence
   — the preposition and article a verb takes (*Ich warte ___ Bus* → *auf den*), the verb that goes

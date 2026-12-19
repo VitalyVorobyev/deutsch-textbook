@@ -34,6 +34,8 @@ import {
   visualDocumentSchema,
   vocabFileSchema,
   wordFieldSchema,
+  LEVELS,
+  musterFileSchema,
   wortnetzSchema,
   type AtlasGroup,
   type AtlasUnit,
@@ -41,6 +43,7 @@ import {
   type ExerciseSet,
   type Level,
   type ListeningArtifact,
+  type MusterFile,
   type Outcome,
   type Reading,
   type TopicManifest,
@@ -119,6 +122,12 @@ export interface VocabDeck {
   file: string;
 }
 
+export interface MusterDeck {
+  id: string;
+  data: MusterFile;
+  file: string;
+}
+
 export interface ContentGraph {
   root: string;
   /** Files that did not match their schema. Surfaced, never thrown — see the module doc. */
@@ -133,6 +142,8 @@ export interface ContentGraph {
   discovery: Map<string, { id: string; data: Discovery; file: string }>;
   wortfelder: Map<string, { id: string; data: WordField; file: string }>;
   wortnetze: Map<string, { id: string; data: Wortnetz; file: string }>;
+  /** `content/muster/<id>.yaml`: the authored pattern-card decks (rektion, kollokation, redemittel). */
+  muster: Map<string, MusterDeck>;
   /** `content/reference-data/<id>.yaml`, each behind one Referenz page, with the tags it covers. */
   referenceData: Map<string, { id: string; focus: string[]; file: string }>;
   /** `content/lid/lessons/<id>.mdx`, the Leben-in-Deutschland reading lessons. */
@@ -439,6 +450,13 @@ function build(root: string): ContentGraph {
     wortnetze.set(data.id, { id: data.id, data, file: rel(file) });
   }
 
+  const muster = new Map<string, MusterDeck>();
+  for (const file of listFiles(join(CONTENT, 'muster'), '.yaml')) {
+    const data = readYaml<MusterFile>(loader, file, musterFileSchema);
+    if (!data) continue;
+    muster.set(data.id, { id: data.id, data, file: rel(file) });
+  }
+
   // --- the atlas ----------------------------------------------------------
   const atlasFile = join(CONTENT, 'atlas.yaml');
   const atlas = (existsSync(atlasFile)
@@ -474,6 +492,7 @@ function build(root: string): ContentGraph {
     discovery,
     wortfelder,
     wortnetze,
+    muster,
     referenceData,
     lidLessons,
     listeningPlan,
@@ -711,6 +730,27 @@ function buildElements(graph: ContentGraph): void {
         touches: ['input'],
         depth: { items: 1, production: 0, parts: net.data.members?.length ?? 0 },
         title: net.data.title_de,
+      }),
+    );
+  }
+
+  // A Muster deck spans levels entry by entry; as one element it sits at the earliest level it
+  // teaches, where a learner first meets its cards. Every entry has one production frame set.
+  for (const deck of graph.muster.values()) {
+    // A malformed deck is read raw (see `coerce`): without entries it has no element to report.
+    const entries = deck.data.entries ?? [];
+    if (entries.length === 0) continue;
+    const rank = (level: Level) => LEVELS.indexOf(level);
+    const level = entries.map((e) => e.level as Level).sort((a, b) => rank(a) - rank(b))[0];
+    out.push(
+      element('muster', `${deck.id}#muster`, undefined, level, deck.file, {
+        touches: ['abruf', 'produktion'],
+        depth: {
+          items: entries.length,
+          production: entries.length,
+          parts: entries.reduce((n, e) => n + (e.frames?.length ?? 0), 0),
+        },
+        title: deck.data.title_de,
       }),
     );
   }

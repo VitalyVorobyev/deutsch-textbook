@@ -164,3 +164,20 @@ calibrated against a felt-difficulty list (backlog P24-9):
 
 Article surfaces run from 47 to 668 tokens, so one ahead token moves a short A1 article's share by
 two points; compare the pooled `all` column, not `artic`, when the article is short.
+
+## Pattern-card reach — `bun run muster:coverage [--json]`
+
+Formen cards are generated, so their denominators are vocabulary properties (verbs with an authored
+`praeteritum`, nouns with a real `plural`), and the numerator is whether `buildDeck` deals the card;
+`cards: recognition` entries are reported as their own row, not as missing. Muster cards are
+authored, so their denominators are outside the deck. **Rektion**: a vocabulary entry (verb,
+adjective or noun) whose `valence` names a preposition before a case (`auf + Akk`, `an / unter +
+Dat`) counts as covered when a rektion Muster entry has the same head lemma (`sich` dropped, case
+folded) and shares at least one preposition. **Redemittel**: distinct `handlung` keys against the
+Handlungen of `data/handlungslisten/`. **Kollokation** has no outside list: counts only.
+
+Blind spots, by construction: a Muster entry on a word whose vocabulary entry carries no prepositional
+`valence` (adjectives and nouns such as `zufrieden mit`, `Angst vor`) shows as unmatched on the
+Muster side and is invisible on the vocabulary side; one shared preposition covers a vocabulary
+entry that names several; a Muster entry's level is not compared with the vocabulary level. The
+rule is in `packages/content/src/muster-coverage.ts`; it is report-only and prints no composite.
