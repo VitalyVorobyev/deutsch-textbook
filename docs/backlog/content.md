@@ -153,17 +153,21 @@ Findings on single files, below the material bar, live in the shared queue (`bun
   ([authoring-checklists.md](../authoring/authoring-checklists.md#topic-shape-the-target-every-topic-converges-on)),
   so the Übungen tab does a different job from topic to topic. Evidence:
   `bun run activity:audit --shape`. Open, in order:
-  1. *Split the remaining mixed application sets* — the 41 still in `MIXED_APPLICATION_PENDING`
-     (A1 and A2 whole, 8 at B1). The 8 B1 sets each hold an `audio-comprehension` item whose
-     recording id is derived from the set (`checkListeningCollections`, `scripts/validate.ts`), so
-     moving the item means renaming its recording, and nothing has done that yet: decide the route
-     before touching them.
-  2. *B1 Anwenden is thin once split*: 12 of 20 topics fall under the 5-item floor
-     (`application-size`), and four split sets hold fewer than 2 `translate` or no `write` item
-     (`application-written`: `erfahrungen-erzaehlen`, `gesundheit-wohlbefinden`,
-     `regeln-verantwortung`, `reisen-probleme`). New written items, authored and reviewed as any
-     others.
-  3. `task-schreiben` (51 of 52 topics from A2) and `task-sprechen` (44 topics).
+  1. *Split the remaining mixed application sets* — the 33 still in `MIXED_APPLICATION_PENDING`,
+     A1 (9) and A2 (24). 13 of them hold an `audio-comprehension` item whose recording id is derived
+     from the set (`checkListeningCollections`, `scripts/validate.ts`): the item moves to a
+     `<topic>-<situation>-hoeren` task and its recording is renamed after it — files by `git mv`,
+     the plan, the record, the provenance `id` and `recast_pending` — with the audio bytes and the
+     provenance's `scene.slug` and `scene_sha256` untouched.
+  2. *B1 Anwenden is thin once split*: 19 of 20 topics fall under the 5-item floor
+     (`application-size`), and eight application sets hold fewer than 2 `translate` or no `write`
+     item (`application-written`): `erfahrungen-erzaehlen`, `gesundheit-wohlbefinden`,
+     `regeln-verantwortung`, `reisen-probleme`; `konsum-umwelt` and `meinung-medien` (one
+     `translate`); `arbeit-bewerbung`, whose letter went with the job ad into its Lesen task; and
+     `geld-vertraege` (two items, no `write`, because the unit's contract gives it no writing
+     outcome — it needs written items of another type). New written items, authored and reviewed as
+     any others.
+  3. `task-schreiben` (51 of 52 topics from A2) and `task-sprechen` (36 topics, all at A1 and A2).
 - **CON-17 · Formen & Muster programme.** The pattern family covers verb principal parts, plurals,
   government, collocations and Redemittel, but nothing drills place and time prepositions,
   adjective endings, word order or confusable words, and Muster has no A1 or B2 entry. The

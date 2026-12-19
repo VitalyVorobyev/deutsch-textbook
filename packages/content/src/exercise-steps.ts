@@ -148,14 +148,6 @@ export const MIXED_APPLICATION_PENDING: readonly string[] = [
   'a2/verbindungen-folgen-produktion',
   'a2/wohnen-umzug-produktion',
   'a2/zeit-praepositionen-produktion',
-  'b1/arbeit-bewerbung-produktion',
-  'b1/digitales-leben-produktion',
-  'b1/geld-vertraege-produktion',
-  'b1/gespraech-steuern-produktion',
-  'b1/informationen-vermitteln-produktion',
-  'b1/konsum-umwelt-produktion',
-  'b1/kultur-freizeit-produktion',
-  'b1/meinung-medien-produktion',
 ];
 
 /**

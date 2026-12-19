@@ -1,0 +1,43 @@
+# The dictation turns the etwas-Neues recognition item into a spelling decision. Its outcome is
+# erfahrung-praesentieren although dictation is sound→spelling and not a listening claim: this
+# unit owns no listening outcome, and the sentence is one a candidate says about themselves.
+topic: arbeit-bewerbung
+role: practice
+stage: transfer
+activity: task
+skill: hoeren
+title_de: "Die eigene Erfahrung: hören und schreiben"
+title:
+  en: "Your own experience: hear it, type it"
+  ru: "О своём опыте: услышать и записать"
+  uk: "Про власний досвід: почути й записати"
+  de: "Die eigene Erfahrung: hören und schreiben"
+items:
+  - id: hoeren-diktat-neues
+    outcomes: [erfahrung-praesentieren]
+    type: listen
+    focus: adjektiv-nomen
+    # Both of this item's own errors are one letter off the target — etwas neues (the
+    # capital) and etwas Neue (the strong -es) — so dictationSlip forgave each as a typo and
+    # adjektiv-nomen never saw them. An authored failed predicate now beats the slip
+    # (Listen.tsx), and case_sensitive is what lets a predicate see the capital at all.
+    # Everything else wrong in the sentence is a mishearing, not this tag: unknown.
+    focus_evidence:
+      case_sensitive: true
+      failed: ["\\betwas neu", "\\betwas Neu(e[mnr]?)?\\b"]
+      retained: ["\\betwas Neues\\b"]
+    instruction:
+      en: "Listen and type what you hear."
+      ru: "Прослушайте и напишите, что вы слышите."
+      uk: "Прослухайте і напишіть, що ви чуєте."
+      de: "Hör zu und tippe, was du hörst."
+    text: "Als Verkäufer habe ich immer etwas Neues gelernt."
+    translation:
+      en: "As a salesperson I always learned something new."
+      ru: "Работая продавцом, я всегда узнавал что-то новое."
+      uk: "Працюючи продавцем, я завжди дізнавався щось нове."
+    explain:
+      en: "Two decisions the ear cannot make for you. The -es of Neues is audible — it is the strong ending the missing das would have carried — but the capital N is not: after etwas, nichts and viel the adjective has become a noun, and German writes nouns large. Recognizing etwas Neues in a list of options is one thing; producing both the letter and the ending under dictation is the real skill."
+      ru: "Два решения, которые ухо за вас не примет. Окончание -es в Neues слышно — это сильное окончание, которое нёс бы пропавший артикль das, — а большая буква N не слышна: после etwas, nichts и viel прилагательное стало существительным, а существительные немецкий пишет с большой. Узнать etwas Neues среди готовых вариантов — одно; написать под диктовку и букву, и окончание — настоящее умение."
+      uk: "Два рішення, які вухо за вас не ухвалить. Закінчення -es у Neues чути — це сильне закінчення, яке ніс би зниклий артикль das, — а велика літера N не чутна: після etwas, nichts і viel прикметник став іменником, а іменники німецька пише з великої. Упізнати etwas Neues серед готових варіантів — одне; написати під диктовку і літеру, і закінчення — справжнє вміння."
+      de: "Zwei Entscheidungen, die das Ohr nicht für dich trifft. Das -es von Neues hört man — es ist die starke Endung, die der fehlende Artikel das getragen hätte —, den großen Buchstaben hört man nicht: Nach etwas, nichts und viel ist das Adjektiv ein Nomen geworden, und Nomen schreibt das Deutsche groß. etwas Neues unter Antwortmöglichkeiten wiederzuerkennen ist das eine; im Diktat Buchstabe und Endung selbst zu schreiben, ist das Können."

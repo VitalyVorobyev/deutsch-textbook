@@ -1,0 +1,48 @@
+# hoeren-durchsage carries passiv-vergangenheit because its comprehension turns on ist … worden
+# (already done) against werden/wird (still scheduled) — hearing the tense of the frame is the
+# miss the item can actually produce.
+topic: konsum-umwelt
+role: practice
+stage: transfer
+activity: task
+skill: hoeren
+title_de: "Eine Durchsage der Hausverwaltung"
+title:
+  en: "An announcement from the building management"
+  ru: "Объявление управляющей компании"
+  uk: "Оголошення керуючої компанії"
+  de: "Eine Durchsage der Hausverwaltung"
+items:
+  - id: hoeren-durchsage
+    outcomes: [hinweise-verstehen]
+    type: audio-comprehension
+    focus: passiv-vergangenheit
+    instruction:
+      en: "An announcement heard in the stairwell, not read. Listen for what has already been done — and what is only going to happen."
+      ru: "Объявление, которое вы слышите на лестнице, а не читаете. Слушайте, что уже сделано — а что только произойдёт."
+      uk: "Оголошення, яке ви чуєте на сходах, а не читаєте. Слухайте, що вже зроблено — а що лише станеться."
+      de: "Eine Durchsage im Treppenhaus, gehört und nicht gelesen. Achte darauf, was schon gemacht worden ist — und was erst passieren wird."
+    source:
+      kind: tts
+      rate: 0.9
+      turns:
+        - { speaker: "Hausverwaltung", text: "Liebe Nachbarinnen und Nachbarn, eine kurze Information der Hausverwaltung." }
+        - { speaker: "Hausverwaltung", text: "Die alten Fahrräder im Hof sind am Montag weggebracht worden." }
+        - { speaker: "Hausverwaltung", text: "Die neuen Tonnen werden erst am Freitag in den Hof gestellt." }
+        - { speaker: "Hausverwaltung", text: "Bis dahin wird der alte Container weiter benutzt." }
+    recording: ls-konsum-umwelt-durchsage-hoeren-01
+    question: "Was ist schon gemacht worden?"
+    options:
+      - "Die alten Fahrräder sind weggebracht worden."
+      - "Die neuen Tonnen sind in den Hof gestellt worden."
+      - "Der alte Container ist geleert worden."
+    correct: 0
+    translation:
+      en: "What has already been done?"
+      ru: "Что уже сделано?"
+      uk: "Що вже зроблено?"
+    explain:
+      en: "Every option names something from the announcement, so recognising the nouns decides nothing — the ear has to catch what each frame says. Sind … weggebracht worden is the spoken past passive — done. Werden … gestellt is present with a future date (erst am Freitag) — still coming, so the answer about die neuen Tonnen turns a plan into a fact. And the container is weiter benutzt, not geleert — nothing in the announcement empties it."
+      ru: "Каждый вариант называет что-то из объявления, поэтому узнать существительные мало — ухо должно поймать, что говорит каждая рамка. Sind … weggebracht worden — устный пассив прошедшего: сделано. Werden … gestellt — настоящее с будущей датой (erst am Freitag): ещё впереди, так что ответ про die neuen Tonnen выдаёт план за факт. А контейнер weiter benutzt, не geleert — его в объявлении никто не опорожняет."
+      uk: "Кожен варіант називає щось з оголошення, тому впізнати іменники замало — вухо має вловити, що каже кожна рамка. Sind … weggebracht worden — усний пасив минулого: зроблено. Werden … gestellt — теперішнє з майбутньою датою (erst am Freitag): ще попереду, тож відповідь про die neuen Tonnen видає план за факт. А контейнер weiter benutzt, не geleert — його в оголошенні ніхто не спорожняє."
+      de: "Jede Option nennt etwas aus der Durchsage — die Nomen wiederzuerkennen entscheidet also nichts; das Ohr muss hören, was jede Klammer sagt. Sind … weggebracht worden ist das gesprochene Vergangenheits-Passiv: erledigt. Werden … gestellt ist Präsens mit Zukunftsdatum (erst am Freitag): steht noch aus, und die Antwort über die neuen Tonnen macht aus einem Plan eine Tatsache. Und der Container wird weiter benutzt, nicht geleert — geleert wird er in der Durchsage nie."
