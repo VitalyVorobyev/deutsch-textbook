@@ -1,0 +1,15 @@
+---
+/**
+ * One form of a Stammformen row: the word that carries an irregular form is marked (`<b>`, amber
+ * in the page's stylesheet), the rest stays plain; a form the decks do not give is an em dash.
+ * Kept to bare markup — the page renders some 760 rows of three cells.
+ */
+import type { StammForm } from '../../lib/stammformen';
+
+interface Props {
+  form?: StammForm;
+}
+const { form } = Astro.props;
+---
+
+<td lang="de">{form ? <Fragment>{form.lead}{form.changed ? <b>{form.word}</b> : form.word}{form.tail}</Fragment> : '—'}</td>

@@ -5,20 +5,40 @@
  * renders `hidden` and the script reveals it, so without JavaScript the page is the plain list
  * and shows no control that does nothing. One small page script, no island. Anchor chips inside a
  * `[data-filter-chips]` clear the filter before they jump.
+ *
+ * With `toggle`, a pressable chip beside the box narrows further to the rows that carry
+ * `data-filter-flag` (Stammformen: the irregular verbs).
  */
-import { t } from '../../lib/strings';
+import { t, type StringKey } from '../../lib/strings';
+
+interface Props {
+  /** the label of an optional chip that keeps only `[data-filter-flag]` rows */
+  toggle?: StringKey;
+}
+const { toggle } = Astro.props;
 ---
 
 <div data-muster-filter hidden class="mt-6">
-  <input
-    type="search"
-    autocomplete="off"
-    spellcheck="false"
-    lang="de"
-    placeholder={t('referenz.filter', 'de')}
-    aria-label={t('referenz.filter', 'de')}
-    class="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:min-h-0 sm:text-sm dark:border-stone-600 dark:bg-stone-800"
-  />
+  <div class="flex flex-wrap items-center gap-2">
+    <input
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      lang="de"
+      placeholder={t('referenz.filter', 'de')}
+      aria-label={t('referenz.filter', 'de')}
+      class="min-h-11 min-w-0 flex-1 basis-56 rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:min-h-0 sm:text-sm dark:border-stone-600 dark:bg-stone-800"
+    />
+    {toggle && (
+      <button
+        type="button"
+        data-filter-toggle
+        aria-pressed="false"
+        lang="de"
+        class="inline-flex min-h-11 items-center rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-600 hover:border-amber-500 hover:text-amber-700 aria-pressed:border-amber-500 aria-pressed:bg-amber-50 aria-pressed:text-amber-800 sm:min-h-0 dark:border-stone-600 dark:text-stone-300 dark:aria-pressed:bg-amber-950 dark:aria-pressed:text-amber-300"
+      >{t(toggle, 'de')}</button>
+    )}
+  </div>
   <p data-filter-empty hidden class="mt-3 text-sm text-stone-500">{t('referenz.noMatch', 'de')}</p>
 </div>
 
@@ -29,12 +49,17 @@ import { t } from '../../lib/strings';
     const input = box.querySelector('input');
     const empty = box.querySelector<HTMLElement>('[data-filter-empty]');
     if (!input || !empty) continue;
+    const toggle = box.querySelector<HTMLButtonElement>('[data-filter-toggle]');
+    const flagged = () => toggle?.getAttribute('aria-pressed') === 'true';
     const rows = [...document.querySelectorAll<HTMLElement>('[data-filter-row]')];
     const groups = [...document.querySelectorAll<HTMLElement>('[data-filter-group]')];
     const apply = () => {
+      const onlyFlagged = flagged();
       let shown = 0;
       for (const row of rows) {
-        const match = matchesQuery(row.dataset.search ?? '', input.value);
+        const match =
+          matchesQuery(row.dataset.search ?? '', input.value) &&
+          (!onlyFlagged || row.dataset.filterFlag !== undefined);
         row.hidden = !match;
         if (match) shown += 1;
       }
@@ -43,11 +68,16 @@ import { t } from '../../lib/strings';
       empty.hidden = shown > 0;
     };
     input.addEventListener('input', apply);
+    toggle?.addEventListener('click', () => {
+      toggle.setAttribute('aria-pressed', String(!flagged()));
+      apply();
+    });
     // An anchor chip jumps to a group the filter may have hidden: clear the filter first.
     for (const chip of document.querySelectorAll('[data-filter-chips] a'))
       chip.addEventListener('click', () => {
-        if (input.value === '') return;
+        if (input.value === '' && !flagged()) return;
         input.value = '';
+        toggle?.setAttribute('aria-pressed', 'false');
         apply();
       });
     box.hidden = false;

@@ -302,6 +302,12 @@ export const STRINGS = {
     ru: 'Ничего не найдено.',
     uk: 'Нічого не знайдено.',
   },
+  'referenz.irregularOnly': {
+    de: 'nur unregelmäßige',
+    en: 'irregular only',
+    ru: 'только неправильные',
+    uk: 'лише неправильні',
+  },
 
   // Curriculum strand names (CurriculumStrand ids, STRAND_KEYS in TopicDetail.tsx).
   'strand.foundations': { de: 'Grundlagen', en: 'Foundations', ru: 'Основы', uk: 'Основи' },

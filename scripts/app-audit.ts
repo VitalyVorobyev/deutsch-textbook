@@ -81,7 +81,7 @@ const PAGES: AuditPage[] = [
   { name: 'Referenz · Zeitformen', path: '/referenz/zeitformen' },
   { name: 'Referenz · Präpositionen', path: '/referenz/praepositionen' },
   { name: 'Referenz · Satzverbindungen', path: '/referenz/satzverbindungen' },
-  { name: 'Referenz · Verbformen', path: '/referenz/verbformen' },
+  { name: 'Referenz · Stammformen', path: '/referenz/verbformen' },
   { name: 'Referenz · kasus-praepositionen', path: '/referenz/kasus-praepositionen' },
   { name: 'Referenz · briefe', path: '/referenz/briefe' },
   { name: 'Referenz · lassen', path: '/referenz/lassen' },
