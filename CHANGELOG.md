@@ -65,6 +65,10 @@ GitHub Release notes.
 
 ### Changed
 
+- **Every B1 topic now has Anwenden as written work only, and a Sprechen set of its own.** The
+  last eight topics followed the first twelve: their recordings, dictations and speaking prompts
+  sit under Aufgaben, and the job advertisement in *Arbeit und Bewerbung* is a Lesen task with
+  the application letter beside it. The recordings are the same; your earlier answers still count.
 - **Üben is Karten · Training · Prüfung.** Karten is the one place for flashcards: two buttons,
   *Wörter* and *Formen & Muster*, each saying how many cards are due, and below them all decks
   with their mastery, folded by level. Wiederholen and Wortschatz are gone as separate tabs; old
