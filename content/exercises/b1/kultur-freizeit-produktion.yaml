@@ -1,92 +1,25 @@
-# B1.12 production half: the transfer set. Fresh contexts, none a rehearsal of a
-# primary-practice sentence — a culture office heard on the phone rather than read off a
-# flyer, the dictation of the one line a plan must get exactly right, two translations in
-# frames the primary set does not use (a comparison of two evenings already had, a report
-# line about a half-empty hall), and the open tasks the outcomes claim. The written task
-# moves to a school concert in a different district and the spoken one to a colleague at
-# work, so neither can be answered out of the Kulturwoche flyer the primary set is built on.
-# Open tasks are minimal ceremony: attempt → model → done; `requirements` and `checklist`
-# are guidance for comparing your own production against the model — the app cannot verify
-# free production, so it charges no steps for feedback it cannot give, and both stay
+# B1.12 written application. Fresh contexts, none a rehearsal of a primary-practice sentence —
+# two translations in frames the primary set does not use (a comparison of two evenings already
+# had, a report line about a half-empty hall) and the report the outcomes claim, set at a school
+# concert in a different district so it cannot be answered out of the Kulturwoche flyer the
+# primary set is built on. The report is minimal ceremony: attempt → model → done; its
+# `requirements` are guidance for comparing your own production against the model — the app
+# cannot verify free production, so it charges no steps for feedback it cannot give, and it stays
 # untagged, because unverified production must never feed the weakness signal.
-# The listening item is untagged: its three options differ in the price and in which of
-# Beginn and Einlass the caller heard, so a wrong pick is a failure to hold two facts from
-# one turn, not a decode failure of any one structure. The dictation is untagged for the
-# same reason — what it drills is writing down a Treffpunkt line exactly, which is a genre
-# habit and no grammar tag's substance.
-# The speak item declares `mode: spoken-interaction`, following the corpus convention that
-# a speak task takes the mode of the outcome it serves: `veranstaltung-empfehlen` is a
-# spoken-interaction outcome, as `einwand-ausdruecken` and `kompromiss-vorschlagen` are at
-# B1.10, whose speak items are marked the same way.
-# Outcome discipline continues the primary set's channels (probe families arm from their
-# own explicit item lists, src/lib/probes.ts): the phone call on programm-verstehen, the
-# Treffpunkt line, the comparison and the spoken agreement on veranstaltung-empfehlen, the
-# report line and the written report on erlebnis-bewerten.
-# No `recording:` field: no reviewed artifact exists for this unit yet, so source.turns is
-# both the script a future take would be made from and today's TTS fallback.
+# Outcome discipline continues the primary set's channels (probe families arm from their own
+# explicit item lists, src/lib/probes.ts): the comparison on veranstaltung-empfehlen, the report
+# line and the written report on erlebnis-bewerten.
 topic: kultur-freizeit
 role: practice
 stage: transfer
 activity: application
+title_de: "Nach dem Konzert: Abende vergleichen, einen Erfahrungsbericht schreiben"
 title:
-  en: "Production — hear the box office, fix the meeting point, write it up"
-  ru: "Продукция — услышать кассу, назначить место встречи, написать отзыв"
-  uk: "Продукція — почути касу, призначити місце зустрічі, написати відгук"
-  de: "Produktion — die Kasse hören, den Treffpunkt festlegen, den Abend aufschreiben"
+  en: "After the concert: comparing evenings and writing a report"
+  ru: "После концерта: сравнить вечера и написать отзыв"
+  uk: "Після концерту: порівняти вечори й написати відгук"
+  de: "Nach dem Konzert: Abende vergleichen, einen Erfahrungsbericht schreiben"
 items:
-  - id: hoeren-kulturbuero
-    outcomes: [programm-verstehen]
-    type: audio-comprehension
-    instruction:
-      en: "A call to a culture office, heard and not read. Two facts about Sunday morning arrive in one turn — the price for the child and when the door opens."
-      ru: "Звонок в культурный центр, услышанный, а не прочитанный. Два факта про воскресное утро приходят в одной реплике — цена для ребёнка и когда открывают двери."
-      uk: "Дзвінок до культурного центру, почутий, а не прочитаний. Два факти про недільний ранок приходять в одній репліці — ціна для дитини і коли відчиняють двері."
-      de: "Ein Anruf im Kulturbüro, gehört und nicht gelesen. Zwei Angaben zum Sonntagvormittag stehen in einem Beitrag — der Preis für das Kind und die Öffnung der Tür."
-    source:
-      kind: tts
-      rate: 0.9
-      turns:
-        - { speaker: "Kulturbüro", text: "Kulturbüro Nordstadt, guten Tag." }
-        - { speaker: "Anruferin", text: "Guten Tag, ich möchte am Sonntag mit meiner Tochter zum Kinderprogramm kommen. Sie ist neun. Muss ich vorher reservieren?" }
-        - { speaker: "Kulturbüro", text: "Für das Kinderprogramm nicht. Beginn ist um halb elf, Einlass ab zehn. Kinder bis zwölf Jahre kommen gratis, Erwachsene zahlen vier Euro." }
-        - { speaker: "Anruferin", text: "Und die Führung am Nachmittag?" }
-        - { speaker: "Kulturbüro", text: "Da brauchen Sie eine Reservierung, und zwar bis Freitag. Die Plätze sind fast weg." }
-    recording: ls-kultur-freizeit-produktion-01
-    question: "Was zahlt die Tochter, und wann geht die Tür auf?"
-    options:
-      - "Sie zahlt nichts, und die Tür geht um zehn auf."
-      - "Sie zahlt vier Euro, und die Tür geht um halb elf auf."
-      - "Sie zahlt nichts, und die Tür geht um halb elf auf."
-    correct: 0
-    translation:
-      en: "What does the daughter pay, and when does the door open?"
-      ru: "Сколько платит дочь и когда открывают двери?"
-      uk: "Скільки платить донька і коли відчиняють двері?"
-    explain:
-      en: "One turn carries both answers and they sit in different halves of it. Einlass ab zehn is the door, halb elf is the start, so an answer that opens the door at halb elf has taken the start for the door — which is how people end up standing outside. And Kinder bis zwölf Jahre kommen gratis covers a nine-year-old, so the four euros belong to the adult ticket only."
-      ru: "Оба ответа несёт одна реплика, и лежат они в разных её половинах. Einlass ab zehn — это дверь, halb elf — начало, так что ответ, открывающий дверь в halb elf, принял начало за дверь; именно так люди и остаются снаружи. А Kinder bis zwölf Jahre kommen gratis покрывает девятилетнюю, так что четыре евро — это только взрослый билет."
-      uk: "Обидві відповіді несе одна репліка, і лежать вони в різних її половинах. Einlass ab zehn — це двері, halb elf — початок, тож відповідь, що відчиняє двері о halb elf, прийняла початок за двері; саме так люди й лишаються назовні. А Kinder bis zwölf Jahre kommen gratis покриває дев'ятирічну, тож чотири євро — це лише дорослий квиток."
-      de: "Ein Beitrag trägt beide Antworten, und sie stehen in verschiedenen Hälften davon. Einlass ab zehn ist die Tür, halb elf der Beginn — wer die Tür um halb elf aufgehen lässt, hat den Beginn für die Tür gehalten, und genau so steht man draußen. Und Kinder bis zwölf Jahre kommen gratis gilt für eine Neunjährige, die vier Euro betreffen also nur die Erwachsenenkarte."
-
-  - id: hoeren-diktat-treffpunkt
-    outcomes: [veranstaltung-empfehlen]
-    type: listen
-    instruction:
-      en: "Listen and type what you hear. Write numbers as words."
-      ru: "Прослушайте и напишите, что вы слышите. Числа пишите словами."
-      uk: "Прослухайте і напишіть, що ви чуєте. Числа пишіть словами."
-      de: "Hör zu und tippe, was du hörst."
-    text: "Treffpunkt ist um Viertel vor acht vor dem Saal."
-    translation:
-      en: "The meeting point is outside the hall at a quarter to eight."
-      ru: "Встречаемся без четверти восемь перед залом."
-      uk: "Зустрічаємося за чверть восьма перед залою."
-    explain:
-      en: "This is the line that decides whether two people end up in the same place, and it only works in full: a place and a time, both named, with no verb between them. Viertel vor acht is seven forty-five, not eight fifteen — vor counts backwards from the hour. And vor dem Saal is outside it; the seats are inside."
-      ru: "Именно эта строчка решает, окажутся ли двое в одном месте, и работает она только целиком: место и время, названные оба, без глагола между ними. Viertel vor acht — это 19:45, а не 20:15: vor отсчитывает назад от часа. А vor dem Saal — это перед залом, снаружи; места внутри."
-      uk: "Саме цей рядок вирішує, чи опиняться двоє в одному місці, і працює він лише цілком: місце й час, названі обидва, без дієслова між ними. Viertel vor acht — це 19:45, а не 20:15: vor відлічує назад від години. А vor dem Saal — це перед залою, назовні; місця всередині."
-      de: "Diese Zeile entscheidet, ob zwei Leute am selben Ort ankommen, und sie wirkt nur vollständig: ein Ort und eine Zeit, beide genannt, ohne Verb dazwischen. Viertel vor acht ist 19.45 Uhr, nicht 20.15 — vor zählt von der vollen Stunde zurück. Und vor dem Saal heißt davor; die Plätze sind drinnen."
-
   - id: uebersetzen-gemuetlicherer-abend
     # revision 2: the RU and UK prompts were predicative («вечер у нас вышел уютнее»), so
     # under an instruction asking for the comparison in front of the noun the frame was
@@ -208,50 +141,3 @@ items:
       ru: "Сверяйте черновик с ходами образца, а не со словами. Сначала факты и в Präteritum, включая полнозначные глаголы: gab, gefiel, sang, zahlte. Потом зал, потом одна похвала сразу с обоснованием, потом ровно одна оговорка — и только затем вывод. В конце нет пересказа программы: она у читателя и так есть."
       uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Спершу факти і в Präteritum, включно з повнозначними дієсловами: gab, gefiel, sang, zahlte. Потім зала, потім одна похвала одразу з обґрунтуванням, потім рівно одне застереження — і лише тоді висновок. У кінці немає переказу програми: вона в читача і так є."
       de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Zuerst die Fakten, im Präteritum, auch bei den Vollverben — gab, gefiel, sang, zahlte. Dann der Raum, dann ein Lob mit angehängter Begründung, dann genau eine Einschränkung und erst danach das Urteil. Am Ende wird das Programm nicht nacherzählt: Das hat die Leserin schon."
-
-  - id: sprechen-empfehlung-einigung
-    outcomes: [veranstaltung-empfehlen]
-    type: speak
-    mode: spoken-interaction
-    instruction:
-      en: "Speak both turns of the exchange aloud — then compare with the model."
-      ru: "Произнесите вслух обе реплики разговора — затем сравните с образцом."
-      uk: "Промовте вголос обидві репліки розмови — потім порівняйте зі зразком."
-      de: "Sprich beide Redebeiträge laut — vergleich dann mit dem Muster."
-    prompt:
-      en: "A colleague says: „Am Wochenende ist Kulturwoche. Hast du Lust mitzukommen?\" Recommend one of the events with a comparison in front of the noun and give your reason. Your colleague then prefers the other day. React: accept it or make one counter-proposal, settle the plan, and fix the meeting point and the time."
-      ru: "Коллега говорит: „Am Wochenende ist Kulturwoche. Hast du Lust mitzukommen?\" Порекомендуйте одно из событий, поставив сравнение перед существительным, и обоснуйте выбор. Коллега предпочитает другой день. Отреагируйте: согласитесь или сделайте одно встречное предложение, закройте договорённость и назначьте место встречи и время."
-      uk: "Колега каже: „Am Wochenende ist Kulturwoche. Hast du Lust mitzukommen?\" Порекомендуйте одну з подій, поставивши порівняння перед іменником, і обґрунтуйте вибір. Колега віддає перевагу іншому дню. Відреагуйте: погодьтеся або зробіть одну зустрічну пропозицію, закрийте домовленість і призначте місце зустрічі та час."
-      de: "Eine Kollegin sagt: „Am Wochenende ist Kulturwoche. Hast du Lust mitzukommen?\" Empfiehl eine der Veranstaltungen mit einem Vergleich vor dem Nomen und begründe sie. Deine Kollegin möchte lieber den anderen Tag. Reagier darauf: Nimm es an oder mach genau einen Gegenvorschlag, einige dich, und leg Treffpunkt und Uhrzeit fest."
-    goal:
-      en: "An agreement, not a wish: recommend, justify, react to the other person, and leave with a place and a time. The spoken outcome of this unit."
-      ru: "Договорённость, а не пожелание: порекомендовать, обосновать, отреагировать на собеседника и разойтись, зная место и время. Устный итог этой главы."
-      uk: "Домовленість, а не побажання: порекомендувати, обґрунтувати, відреагувати на співрозмовника й розійтися, знаючи місце й час. Усний підсумок цього розділу."
-      de: "Eine Einigung, kein Wunsch: empfehlen, begründen, auf die andere Person reagieren und mit Ort und Uhrzeit auseinandergehen. Das gesprochene Ergebnis dieser Einheit."
-    checklist:
-      - en: "Your recommendation named the thing, with the comparison in front of the noun: ein besseres Konzert, eine ruhigere Vorstellung, eine interessantere Führung — not just Das ist besser."
-        ru: "Ваша рекомендация назвала предмет, поставив сравнение перед существительным: ein besseres Konzert, eine ruhigere Vorstellung, eine interessantere Führung, — а не просто Das ist besser."
-        uk: "Ваша рекомендація назвала предмет, поставивши порівняння перед іменником: ein besseres Konzert, eine ruhigere Vorstellung, eine interessantere Führung, — а не просто Das ist besser."
-        de: "Deine Empfehlung hat die Sache benannt, mit dem Vergleich vor dem Nomen: ein besseres Konzert, eine ruhigere Vorstellung, eine interessantere Führung — nicht nur Das ist besser."
-      - en: "The reason came right after it, in a weil- or denn-clause: …, weil der kleine Saal gemütlicher ist. And your reaction was a counter-proposal with lieber, not a refusal."
-        ru: "Обоснование прозвучало сразу следом, в придаточном с weil или в предложении с denn: …, weil der kleine Saal gemütlicher ist. А ваша реакция была встречным предложением с lieber, а не отказом."
-        uk: "Обґрунтування прозвучало одразу слідом, у підрядному з weil або в реченні з denn: …, weil der kleine Saal gemütlicher ist. А ваша реакція була зустрічною пропозицією з lieber, а не відмовою."
-        de: "Die Begründung kam direkt danach, im weil- oder denn-Satz: …, weil der kleine Saal gemütlicher ist. Und deine Reaktion war ein Gegenvorschlag mit lieber, keine Absage."
-      - en: "You closed the plan out loud — Abgemacht, Dann machen wir das so — and named place and time separately: Treffpunkt ist vor dem Saal, um Viertel vor acht."
-        ru: "Вы закрыли договорённость вслух — Abgemacht, Dann machen wir das so — и назвали место и время по отдельности: Treffpunkt ist vor dem Saal, um Viertel vor acht."
-        uk: "Ви закрили домовленість уголос — Abgemacht, Dann machen wir das so — і назвали місце й час окремо: Treffpunkt ist vor dem Saal, um Viertel vor acht."
-        de: "Du hast den Plan hörbar geschlossen — Abgemacht, Dann machen wir das so — und Ort und Zeit einzeln genannt: Treffpunkt ist vor dem Saal, um Viertel vor acht."
-      - en: "Anything still open got a deadline: Ich sage dir bis Donnerstag Bescheid, ob ich noch zwei Karten bekomme. Bescheid belongs to the verb and closes the sentence, so the deadline stands before it."
-        ru: "Всё нерешённое получило срок: Ich sage dir bis Donnerstag Bescheid, ob ich noch zwei Karten bekomme. Bescheid принадлежит глаголу и закрывает предложение, поэтому срок стоит перед ним."
-        uk: "Усе невирішене дістало термін: Ich sage dir bis Donnerstag Bescheid, ob ich noch zwei Karten bekomme. Bescheid належить дієслову й закриває речення, тому термін стоїть перед ним."
-        de: "Für jede offene Frage steht ein Termin: Ich sage dir bis Donnerstag Bescheid, ob ich noch zwei Karten bekomme. Bescheid gehört zum Verb und schließt den Satz, die Frist steht also davor."
-    model_answer: "Ja, gern. Ich würde am Samstag ins Konzert gehen — das ist ein besseres Programm als der Film, und der kleine Saal hat eine gemütlichere Stimmung. — Ach, du kannst am Samstag nicht? Dann gehe ich lieber am Sonntag in die zweite Vorstellung, die ist ruhiger und fängt früher an. Abgemacht: Treffpunkt ist vor dem Saal, um Viertel vor acht. Karten gibt es noch an der Abendkasse; ich sage dir bis Donnerstag Bescheid, ob ich schon zwei reserviere."
-    model_translation:
-      en: "Yes, I would like to. I would go to the concert on Saturday — it is a better programme than the film, and the small hall has a cosier atmosphere. — Oh, you cannot make Saturday? Then I would rather go to the second showing on Sunday; it is quieter and starts earlier. Agreed: the meeting point is outside the hall, at a quarter to eight. There are still tickets at the box office; I will let you know by Thursday whether I book two in advance."
-      ru: "Да, с удовольствием. Я бы пошёл в субботу на концерт — это программа получше, чем фильм, а в малом зале атмосфера уютнее. — А, в субботу ты не можешь? Тогда я лучше пойду в воскресенье на второй сеанс, он спокойнее и начинается раньше. Договорились: встречаемся перед залом, без четверти восемь. Билеты ещё есть в вечерней кассе; до четверга я скажу, буду ли бронировать два."
-      uk: "Так, залюбки. Я пішов би в суботу на концерт — це краща програма, ніж фільм, а в малій залі атмосфера затишніша. — А, у суботу ти не можеш? Тоді я краще піду в неділю на другий сеанс, він спокійніший і починається раніше. Домовилися: зустрічаємося перед залою, за чверть восьма. Квитки ще є у вечірній касі; до четверга я скажу, чи бронюватиму два."
-    explain:
-      en: "Listen for the order the model works in. The recommendation names the thing before it praises it, and the comparison sits in front of the noun where the other person can answer it. The counter-proposal is one word — lieber — and it keeps the plan alive. Only then come the two things a plan cannot do without: a place and a time, said separately."
-      ru: "Слушайте порядок, в котором работает образец. Рекомендация сначала называет предмет и лишь потом хвалит его, а сравнение стоит перед существительным — там, где собеседнику есть что ответить. Встречное предложение — одно слово, lieber, и оно оставляет план живым. И только потом идут две вещи, без которых плана нет: место и время, названные по отдельности."
-      uk: "Слухайте порядок, у якому працює зразок. Рекомендація спершу називає предмет і лише потім хвалить його, а порівняння стоїть перед іменником — там, де співрозмовникові є що відповісти. Зустрічна пропозиція — одне слово, lieber, і воно лишає план живим. І лише потім ідуть дві речі, без яких плану немає: місце й час, названі окремо."
-      de: "Hör auf die Reihenfolge des Musters. Die Empfehlung benennt die Sache, bevor sie sie lobt, und der Vergleich steht vor dem Nomen, wo die andere Seite antworten kann. Der Gegenvorschlag ist ein einziges Wort — lieber — und hält den Plan am Leben. Erst danach kommen die zwei Dinge, ohne die ein Plan keiner ist: ein Ort und eine Zeit, einzeln genannt."

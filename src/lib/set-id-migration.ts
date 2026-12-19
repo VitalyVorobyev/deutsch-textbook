@@ -161,6 +161,39 @@ export const ITEM_MOVES: Readonly<Record<string, string>> = {
     'b1/versicherungen-behoerden-sprechen',
   'b1/versicherungen-behoerden-produktion::sprechen-frist':
     'b1/versicherungen-behoerden-frist-sprechen',
+  'b1/arbeit-bewerbung-produktion::lesen-stellenanzeige': 'b1/arbeit-bewerbung-dokument',
+  'b1/arbeit-bewerbung-produktion::schreiben-bewerbung': 'b1/arbeit-bewerbung-dokument',
+  'b1/arbeit-bewerbung-produktion::hoeren-interview-verstehen':
+    'b1/arbeit-bewerbung-interview-hoeren',
+  'b1/arbeit-bewerbung-produktion::hoeren-diktat-neues': 'b1/arbeit-bewerbung-diktat',
+  'b1/arbeit-bewerbung-produktion::sprechen-erfahrung': 'b1/arbeit-bewerbung-sprechen',
+  'b1/arbeit-bewerbung-produktion::sprechen-interview-turns': 'b1/arbeit-bewerbung-sprechen',
+  'b1/digitales-leben-produktion::hoeren-hilfe-anruf': 'b1/digitales-leben-hilfe-hoeren',
+  'b1/digitales-leben-produktion::hoeren-diktat-meldung': 'b1/digitales-leben-diktat',
+  'b1/digitales-leben-produktion::sprechen-mediennutzung': 'b1/digitales-leben-sprechen',
+  'b1/geld-vertraege-produktion::hoeren-anbieter-rechnung': 'b1/geld-vertraege-rechnung-hoeren',
+  'b1/geld-vertraege-produktion::hoeren-diktat-faelligkeit': 'b1/geld-vertraege-diktat',
+  'b1/geld-vertraege-produktion::sprechen-vertrag-nachfragen': 'b1/geld-vertraege-sprechen',
+  'b1/geld-vertraege-produktion::sprechen-tarife-vergleichen':
+    'b1/geld-vertraege-vergleich-sprechen',
+  'b1/gespraech-steuern-produktion::hoeren-besprechung': 'b1/gespraech-steuern-besprechung-hoeren',
+  'b1/gespraech-steuern-produktion::sprechen-besprechung': 'b1/gespraech-steuern-sprechen',
+  'b1/gespraech-steuern-produktion::sprechen-abschluss': 'b1/gespraech-steuern-nachricht-sprechen',
+  'b1/informationen-vermitteln-produktion::hoeren-nachricht-aufnehmen':
+    'b1/informationen-vermitteln-nachricht-hoeren',
+  'b1/informationen-vermitteln-produktion::hoeren-diktat-frage':
+    'b1/informationen-vermitteln-diktat',
+  'b1/informationen-vermitteln-produktion::sprechen-mitteilung-weitergeben':
+    'b1/informationen-vermitteln-sprechen',
+  'b1/konsum-umwelt-produktion::hoeren-durchsage': 'b1/konsum-umwelt-durchsage-hoeren',
+  'b1/konsum-umwelt-produktion::hoeren-diktat-je': 'b1/konsum-umwelt-diktat',
+  'b1/konsum-umwelt-produktion::sprechen-vergleich': 'b1/konsum-umwelt-sprechen',
+  'b1/kultur-freizeit-produktion::hoeren-kulturbuero': 'b1/kultur-freizeit-kulturbuero-hoeren',
+  'b1/kultur-freizeit-produktion::hoeren-diktat-treffpunkt': 'b1/kultur-freizeit-diktat',
+  'b1/kultur-freizeit-produktion::sprechen-empfehlung-einigung': 'b1/kultur-freizeit-sprechen',
+  'b1/meinung-medien-produktion::hoeren-radio-umfrage': 'b1/meinung-medien-umfrage-hoeren',
+  'b1/meinung-medien-produktion::hoeren-diktat-da': 'b1/meinung-medien-diktat',
+  'b1/meinung-medien-produktion::sprechen-meinung': 'b1/meinung-medien-sprechen',
 };
 
 /** The current id of a set, for an id that may predate a rename. */

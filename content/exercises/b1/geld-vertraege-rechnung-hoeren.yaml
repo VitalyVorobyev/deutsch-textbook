@@ -1,0 +1,48 @@
+# Untagged: its three options differ only in which of the amount and the date the caller heard
+# change, and the two are settled two turns apart, so a wrong pick is a failure to carry one fact
+# across the conversation, not a decode failure of any one structure.
+topic: geld-vertraege
+role: practice
+stage: transfer
+activity: task
+skill: hoeren
+title_de: "Anruf beim Kundendienst: die Rechnung"
+title:
+  en: "Calling customer service: the bill"
+  ru: "Звонок в службу поддержки: счёт"
+  uk: "Дзвінок до служби підтримки: рахунок"
+  de: "Anruf beim Kundendienst: die Rechnung"
+items:
+  - id: hoeren-anbieter-rechnung
+    outcomes: [rechnung-pruefen]
+    type: audio-comprehension
+    instruction:
+      en: "A call about a bill, heard and not read. One thing about the bill changes and one stays, and the two are settled in different turns."
+      ru: "Звонок по поводу счёта, услышанный, а не прочитанный. Одно в счёте меняется, другое остаётся, и решается это в разных репликах."
+      uk: "Дзвінок щодо рахунку, почутий, а не прочитаний. Одне в рахунку змінюється, інше лишається, і вирішується це в різних репліках."
+      de: "Ein Anruf wegen einer Rechnung, gehört und nicht gelesen. Eines ändert sich, eines bleibt — und beides wird in verschiedenen Beiträgen geklärt."
+    source:
+      kind: tts
+      rate: 0.9
+      turns:
+        - { speaker: "Kundendienst", text: "Kundendienst der Firma Lindner, guten Tag." }
+        - { speaker: "Anrufer", text: "Guten Tag, ich habe eine Frage zu meiner Rechnung. Der Gesamtbetrag ist hundertvierzig Euro, aber in Zeile drei steht eine Anfahrt für dreißig Euro. Im Kostenvoranschlag stand davon nichts." }
+        - { speaker: "Kundendienst", text: "Einen Moment, ich sehe nach. Sie haben recht, die Anfahrt ist dort nicht angegeben. Wir streichen die Zeile und schicken Ihnen morgen eine neue Rechnung über hundertzehn Euro." }
+        - { speaker: "Anrufer", text: "Und bis wann muss ich dann zahlen?" }
+        - { speaker: "Kundendienst", text: "Das Datum bleibt, wie es ist: fällig am siebzehnten Mai. Bitte überweisen Sie erst, wenn die neue Rechnung da ist." }
+    recording: ls-geld-vertraege-rechnung-hoeren-01
+    question: "Was ändert sich an der Rechnung, und was bleibt?"
+    options:
+      - "Der Betrag wird kleiner, das Datum bleibt der siebzehnte Mai."
+      - "Der Betrag bleibt, dafür wird das Datum später."
+      - "Beides ändert sich: ein neuer Betrag und ein neues Datum."
+    correct: 0
+    translation:
+      en: "What changes on the bill, and what stays?"
+      ru: "Что меняется в счёте, а что остаётся?"
+      uk: "Що змінюється в рахунку, а що лишається?"
+    explain:
+      en: "The two answers arrive two turns apart, and the arithmetic ties them together: the struck line was thirty euros, so hundertvierzig becomes hundertzehn. The date is settled only later, and it is settled the other way — das Datum bleibt, wie es ist, fällig am siebzehnten Mai. A corrected bill may keep its deadline or get a new one, which is exactly why the caller asks: here the new paper arrives with the old day on it."
+      ru: "Два ответа приходят с разницей в две реплики, а связывает их арифметика: вычеркнутая строка стоила тридцать евро, значит hundertvierzig превращается в hundertzehn. Дату решают только потом, и решают иначе — das Datum bleibt, wie es ist, fällig am siebzehnten Mai. Исправленный счёт может сохранить срок, а может получить новый, потому звонящий и спрашивает: здесь новая бумага приходит со старым днём."
+      uk: "Дві відповіді приходять із різницею у дві репліки, а пов'язує їх арифметика: викреслений рядок коштував тридцять євро, отже hundertvierzig перетворюється на hundertzehn. Дату вирішують лише потім, і вирішують інакше — das Datum bleibt, wie es ist, fällig am siebzehnten Mai. Виправлений рахунок може зберегти строк, а може дістати новий, тому той, хто телефонує, і питає: тут новий папір приходить зі старим днем."
+      de: "Die beiden Antworten kommen zwei Beiträge auseinander, und die Rechnung verbindet sie: Die gestrichene Zeile kostete dreißig Euro, aus hundertvierzig werden also hundertzehn. Das Datum wird erst danach geklärt, und zwar andersherum — das Datum bleibt, wie es ist, fällig am siebzehnten Mai. Eine korrigierte Rechnung kann ihre Frist behalten oder eine neue bekommen, und genau deshalb fragt der Anrufer."

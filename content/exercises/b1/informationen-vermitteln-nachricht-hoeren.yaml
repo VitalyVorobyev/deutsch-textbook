@@ -1,0 +1,48 @@
+# Untagged: its three options differ in which of the day and the deadline the caller changed,
+# and the two are settled two turns apart, so a wrong pick is a failure to carry one fact across
+# a conversation and not a decode failure of any structure.
+topic: informationen-vermitteln
+role: practice
+stage: transfer
+activity: task
+skill: hoeren
+title_de: "Eine Nachricht für Herrn Klein"
+title:
+  en: "A message for Mr Klein"
+  ru: "Сообщение для господина Кляйна"
+  uk: "Повідомлення для пана Кляйна"
+  de: "Eine Nachricht für Herrn Klein"
+items:
+  - id: hoeren-nachricht-aufnehmen
+    outcomes: [mitteilung-weitergeben]
+    type: audio-comprehension
+    instruction:
+      en: "A message you have to pass on, heard and not read. Two things change and one stays, and they are settled in different turns."
+      ru: "Сообщение, которое придётся передать, — услышанное, а не прочитанное. Две вещи меняются, одна остаётся, и решается это в разных репликах."
+      uk: "Повідомлення, яке доведеться передати, — почуте, а не прочитане. Дві речі змінюються, одна лишається, і вирішується це в різних репліках."
+      de: "Eine Nachricht, die du weitergeben musst — gehört, nicht gelesen. Zwei Dinge ändern sich, eines bleibt, und das wird in verschiedenen Beiträgen geklärt."
+    source:
+      kind: tts
+      rate: 0.9
+      turns:
+        - { speaker: "Frau Ritter", text: "Hallo, hier ist Frau Ritter von oben. Ich erreiche Herrn Klein nicht — können Sie ihm etwas ausrichten?" }
+        - { speaker: "Nachbar", text: "Natürlich, ich sage es ihm heute Abend." }
+        - { speaker: "Frau Ritter", text: "Die Handwerker kommen doch nicht am Dienstag, sondern erst am Donnerstag. Und er soll den Schlüssel bis Mittwoch im Büro abgeben." }
+        - { speaker: "Nachbar", text: "Also Donnerstag statt Dienstag, und der Schlüssel bis Mittwoch ins Büro. Habe ich das richtig verstanden?" }
+        - { speaker: "Frau Ritter", text: "Genau. Die Uhrzeit bleibt, wie sie war: acht Uhr morgens." }
+    recording: ls-informationen-vermitteln-nachricht-hoeren-01
+    question: "Was müssen Sie Herrn Klein weitergeben?"
+    options:
+      - "Die Handwerker kommen am Donnerstag um acht, und der Schlüssel muss bis Mittwoch ins Büro."
+      - "Die Handwerker kommen am Dienstag um acht, und der Schlüssel muss bis Donnerstag ins Büro."
+      - "Der Termin wurde auf acht Uhr verschoben, und der Schlüssel bleibt bei Herrn Klein."
+    correct: 0
+    translation:
+      en: "What do you have to pass on to Herr Klein?"
+      ru: "Что вы должны передать господину Кляйну?"
+      uk: "Що ви маєте передати панові Кляйну?"
+    explain:
+      en: "Three facts arrive and only two of them change. The day moves — nicht am Dienstag, sondern erst am Donnerstag — and the key gets a deadline of its own in the same turn, Mittwoch, which is neither the old day nor the new one. The time is settled two turns later and the other way: die Uhrzeit bleibt, wie sie war. Swapping Dienstag and Donnerstag is what happens when a listener keeps only one of the two dates; making acht Uhr the news drops the instruction the message was left for."
+      ru: "Приходят три факта, и меняются только два. День сдвигается — nicht am Dienstag, sondern erst am Donnerstag, — а в той же реплике у ключа появляется собственный срок, Mittwoch, который не совпадает ни со старым днём, ни с новым. Время решают двумя репликами позже и решают иначе: die Uhrzeit bleibt, wie sie war. Поменять местами Dienstag и Donnerstag — так бывает, когда в памяти остаётся только одна из дат; сделать новостью acht Uhr — значит потерять указание, ради которого сообщение и оставили."
+      uk: "Приходять три факти, і змінюються лише два. День зсувається — nicht am Dienstag, sondern erst am Donnerstag, — а в тій самій репліці в ключа з'являється власний строк, Mittwoch, який не збігається ні зі старим днем, ні з новим. Час вирішують двома репліками пізніше і вирішують інакше: die Uhrzeit bleibt, wie sie war. Поміняти місцями Dienstag і Donnerstag — так буває, коли в пам'яті лишається лише одна з дат; зробити новиною acht Uhr — означає згубити вказівку, заради якої повідомлення й лишили."
+      de: "Drei Tatsachen kommen, und nur zwei ändern sich. Der Tag rückt — nicht am Dienstag, sondern erst am Donnerstag —, und im selben Beitrag bekommt der Schlüssel eine eigene Frist, Mittwoch, die weder der alte noch der neue Tag ist. Die Uhrzeit wird zwei Beiträge später geklärt, und zwar andersherum: Sie bleibt, wie sie war. Dienstag und Donnerstag zu vertauschen passiert, wenn nur eines der Daten hängen bleibt; acht Uhr zur Neuigkeit zu machen verliert die Anweisung, wegen der die Nachricht überhaupt hinterlassen wurde."

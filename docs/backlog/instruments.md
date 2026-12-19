@@ -29,7 +29,7 @@ Graders, validators, measurements and the progress audit. The format and the ID 
   (a misspelt pin the predicates call `unknown`); no probe row moves. Decide whether such a miss
   belongs in the review queue before wiring it.
 - **INS-5 · A probe's arming contract pins a tag on an item that should not carry it.**
-  `b1/arbeit-bewerbung-produktion::hoeren-interview-verstehen` is a speaker-attribution listening
+  `b1/arbeit-bewerbung-interview-hoeren::hoeren-interview-verstehen` is a speaker-attribution listening
   item tagged `nomen-verb-verbindung` (its own explain says so), but it is in that probe family's
   `arming:` list, and the validator requires arming items to carry the family's focus. Removing it
   moves the family's clock: measure `armedAt` on a current snapshot before changing either.

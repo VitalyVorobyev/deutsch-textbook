@@ -2,63 +2,19 @@ topic: gespraech-steuern
 role: practice
 stage: transfer
 activity: application
-title_de: "Anwenden — mitreden, statt nur zuzuhören"
+title_de: "Die kurze Pause: ein Forumsbeitrag und zwei Sätze"
 title:
-  en: "Apply — join the conversation instead of only following it"
-  ru: "Применение — вступить в разговор, а не только слушать"
-  uk: "Застосування — вступити в розмову, а не лише слухати"
-  de: "Anwenden — mitreden, statt nur zu folgen"
+  en: "The short break: a forum post and two sentences"
+  ru: "Короткий перерыв: пост на форуме и два предложения"
+  uk: "Коротка перерва: допис на форумі й два речення"
+  de: "Die kurze Pause: ein Forumsbeitrag und zwei Sätze"
 
-# Independent transfer in three fresh contexts: a meeting heard and not read, a written
-# contribution to a course forum, and two spoken tasks. Nothing here re-skins a Grundübung item.
-#
-# Two speak items on purpose, and not for variety. The topic's outcomes claim two spoken modes
-# and each one has to be practised in the mode it names: sprechen-besprechung is
-# `mode: spoken-interaction` (breaking into somebody's turn and handing the floor on), and
-# sprechen-abschluss is `mode: spoken-production` (one uninterrupted contribution with a beginning
-# and an end). A single speak item would leave the other outcome claiming a mode nothing exercises.
-#
-# The honesty limit, stated in the article and repeated in both prompts: the app has no
-# interlocutor. Neither task simulates a partner, so what they measure is whether the chunk is
-# available under time pressure — not whether the learner can hold a conversation.
+# Independent transfer in fresh written contexts: a contribution to a course forum and two
+# translations. Nothing here re-skins a Grundübung item.
 #
 # Both tags get a second production context here: `konjunktionaladverb-inversion` in
 # uebersetzen-themenwechsel and `konjunktiv2-form` in uebersetzen-koennten.
 items:
-  - id: hoeren-besprechung
-    outcomes: [inhalt-steuern, zuhoeren-anknuepfen]
-    type: audio-comprehension
-    instruction:
-      en: "A short meeting, heard once and not written down. Listen for what each speaker does with the conversation, not for what it is about."
-      ru: "Короткое совещание, услышанное один раз и не записанное. Слушайте, что каждый говорящий делает с разговором, а не о чём он."
-      uk: "Коротка нарада, почута один раз і не записана. Слухайте, що кожен мовець робить із розмовою, а не про що вона."
-      de: "Eine kurze Besprechung, einmal gehört und nicht mitgeschrieben. Hör darauf, was jede Person mit dem Gespräch macht, nicht worum es geht."
-    source:
-      kind: tts
-      rate: 0.9
-      turns:
-        - { speaker: "Herr Blum", text: "Wir haben jetzt über die Pausen gesprochen. Gibt es dazu noch Fragen?" }
-        - { speaker: "Frau Kaya", text: "Entschuldigung, dürfte ich dazu kurz etwas sagen?" }
-        - { speaker: "Herr Blum", text: "Ja, bitte." }
-        - { speaker: "Frau Kaya", text: "Vor allem die kurze Pause am Vormittag ist ein Problem. Übrigens fehlt uns auch noch eine Antwort aus der Abteilung." }
-        - { speaker: "Herr Blum", text: "Danke, das schreibe ich auf. Frau Weber, wie sehen Sie das?" }
-    recording: ls-gespraech-steuern-produktion-01
-    question: "Was macht Frau Kaya am Ende ihres Beitrags?"
-    options:
-      - "Sie wechselt zu einem anderen Punkt."
-      - "Sie beendet die Besprechung."
-      - "Sie fordert Herrn Blum zum Sprechen auf."
-    correct: 0
-    translation:
-      en: "What does Frau Kaya do at the end of her contribution?"
-      ru: "Что делает госпожа Кая в конце своего высказывания?"
-      uk: "Що робить пані Кая наприкінці свого виступу?"
-    explain:
-      en: "Her last sentence begins with *Übrigens*, which announces that what follows belongs to a different point — the missing answer has nothing to do with the breaks they were discussing. Ending the meeting is Herr Blum's move, and it is not made here; inviting somebody to speak is also his, and he does it in the last turn, to Frau Weber. Two things are worth catching by ear: *Übrigens* is followed immediately by the verb (*fehlt*), and Frau Kaya's opening line is the Konjunktiv II request for the floor."
-      ru: "Её последняя фраза начинается с *Übrigens*, а это объявление, что дальше идёт другой пункт: недостающий ответ никак не связан с перерывами, о которых шла речь. Закончить совещание — ход господина Блума, и здесь он его не делает; предложить высказаться — тоже его ход, и он делает его в последней реплике, обращаясь к госпоже Вебер. Уловить на слух стоит две вещи: за *Übrigens* сразу идёт глагол (*fehlt*), а первая реплика госпожи Кая — это просьба о слове в Konjunktiv II."
-      uk: "Її остання фраза починається з *Übrigens*, а це оголошення, що далі йде інший пункт: відповідь, якої бракує, не стосується перерв, про які йшлося. Завершити нараду — хід пана Блума, і тут він його не робить; запропонувати висловитися — теж його хід, і він робить його в останній репліці, звертаючись до пані Вебер. Уловити на слух варто дві речі: за *Übrigens* одразу йде дієслово (*fehlt*), а перша репліка пані Кая — це прохання про слово в Konjunktiv II."
-      de: "Ihr letzter Satz beginnt mit *Übrigens*, und das kündigt an, dass das Folgende zu einem anderen Punkt gehört — die fehlende Antwort hat nichts mit den Pausen zu tun, über die sie gesprochen haben. Die Besprechung zu beenden ist Herrn Blums Schritt, und er macht ihn hier nicht; jemanden zum Sprechen aufzufordern ist auch seiner, und er tut es im letzten Beitrag, bei Frau Weber. Zwei Dinge lohnen sich zu hören: Nach *Übrigens* folgt sofort das Verb (*fehlt*), und Frau Kayas erster Satz ist die Bitte um das Wort im Konjunktiv II."
-
   - id: uebersetzen-themenwechsel
     outcomes: [inhalt-steuern]
     type: translate
@@ -163,94 +119,3 @@ items:
       ru: "Сверьте черновик с образцом по трём точкам. Сначала найдите свой зачин и свою концовку: если текст начинается прямо с жалобы и обрывается после последнего факта, читателю не понять, где началась ваша реплика и закончилась ли она. Затем проверьте предложение после *übrigens*: в образце *Übrigens **fehlt** uns …*, глагол вторым; *Übrigens uns fehlt …* — стандартный сбой. И третье — посмотрите на *vor allem*: всё сочетание *Vor allem für die Teilnehmer aus der Abteilung* является одним членом, поэтому глагол *ist* идёт сразу за ним. Последняя строка образца необязательна и делает кое-что сверх задания — передаёт слово."
       uk: "Звірте чернетку зі зразком за трьома точками. Спершу знайдіть свій зачин і свою кінцівку: якщо текст починається просто зі скарги й обривається після останнього факту, читачеві не зрозуміти, де почалася ваша репліка і чи вона завершилася. Потім перевірте речення після *übrigens*: у зразку *Übrigens **fehlt** uns …*, дієслово другим; *Übrigens uns fehlt …* — стандартний збій. І третє — подивіться на *vor allem*: усе сполучення *Vor allem für die Teilnehmer aus der Abteilung* є одним членом, тому дієслово *ist* іде одразу за ним. Останній рядок зразка необов'язковий і робить дещо понад завдання — передає слово."
       de: "Vergleiche deinen Entwurf in drei Punkten mit dem Muster. Erstens: Such deinen Anfang und deinen Schluss. Beginnt der Text direkt mit der Beschwerde und hört nach dem letzten Fakt auf, weiß die Leserin nicht, wo dein Beitrag begonnen hat oder ob er zu Ende ist. Zweitens: Prüfe den Satz nach *übrigens* — das Muster hat *Übrigens **fehlt** uns …*, Verb an zweiter Stelle; *Übrigens uns fehlt …* ist der typische Fehler. Drittens: Sieh dir *vor allem* an — der ganze Ausdruck *Vor allem für die Teilnehmer aus der Abteilung* ist ein Satzglied, also kommt das Verb *ist* direkt danach. Die letzte Zeile des Musters ist freiwillig und leistet etwas zusätzlich: Sie gibt das Wort weiter."
-
-  - id: sprechen-besprechung
-    # revision 2: the prompt said the colleague does not know that the department starts later,
-    # while the task and the model refer to it with ja as something everybody knows — the
-    # particle this topic teaches for shared knowledge. Now everybody was told and she has
-    # forgotten.
-    revision: 2
-    outcomes: [wort-nehmen-geben, zuhoeren-anknuepfen]
-    type: speak
-    mode: spoken-interaction
-    instruction:
-      en: "Say it aloud — and if you can, record yourself. Nobody answers back here, so what this measures is whether the phrase is available in time, not whether you can hold the conversation."
-      ru: "Скажите вслух — и, если можете, запишите себя. Здесь никто не отвечает, поэтому проверяется одно: успевает ли оборот прийти вовремя, а не умеете ли вы вести разговор."
-      uk: "Скажіть уголос — і, якщо можете, запишіть себе. Тут ніхто не відповідає, тому перевіряється одне: чи встигає зворот прийти вчасно, а не чи вмієте ви вести розмову."
-      de: "Sprich laut — und wenn du kannst, nimm dich auf. Hier antwortet niemand; gemessen wird also, ob dir der Ausdruck rechtzeitig einfällt, nicht, ob du das Gespräch führen kannst."
-    prompt:
-      en: "You are in a meeting at work. A colleague has been talking about the new break times for several minutes and is about to move on. Everybody was told last week that the department starts an hour later, but she seems to have forgotten. Break in politely, say your piece, refer to what everybody already knows, and hand the floor to the colleague who has not spoken yet."
-      ru: "Вы на совещании на работе. Коллега уже несколько минут говорит о новом расписании перерывов и вот-вот перейдёт дальше. На прошлой неделе всем сообщили, что отдел начинает на час позже, но она, похоже, об этом забыла. Вежливо вклиньтесь, скажите своё, сошлитесь на то, что известно всем, и передайте слово коллеге, который ещё не говорил."
-      uk: "Ви на нараді на роботі. Колега вже кілька хвилин говорить про новий розклад перерв і ось-ось перейде далі. Минулого тижня всім повідомили, що відділ починає на годину пізніше, але вона, здається, про це забула. Ввічливо вклиньтеся, скажіть своє, зішліться на те, що відоме всім, і передайте слово колезі, який ще не говорив."
-      de: "Du bist in einer Besprechung bei der Arbeit. Eine Kollegin spricht schon seit einigen Minuten über die neuen Pausenzeiten und will gleich weitermachen. Letzte Woche haben alle erfahren, dass die Abteilung eine Stunde später anfängt, aber sie scheint es vergessen zu haben. Unterbrich höflich, sag deinen Teil, erinnere an das, was alle schon wissen, und gib das Wort an den Kollegen oder die Kollegin weiter, der oder die noch nichts gesagt hat."
-    goal:
-      en: "Get into the conversation without anyone feeling interrupted, and get back out of it by giving the floor away."
-      ru: "Войти в разговор так, чтобы никто не почувствовал себя перебитым, и выйти из него, передав слово."
-      uk: "Увійти в розмову так, щоб ніхто не відчув себе перебитим, і вийти з неї, передавши слово."
-      de: "Komm ins Gespräch, ohne dass sich jemand unterbrochen fühlt, und komm wieder heraus, indem du das Wort weitergibst."
-    checklist:
-      - en: "I asked for the floor in Konjunktiv II: Dürfte ich … / Könnte ich … — not Darf ich."
-        ru: "Я попросил(а) слова в Konjunktiv II: Dürfte ich … / Könnte ich …, а не Darf ich."
-        uk: "Я попросив(ла) слова в Konjunktiv II: Dürfte ich … / Könnte ich …, а не Darf ich."
-        de: "Ich habe im Konjunktiv II um das Wort gebeten: Dürfte ich … / Könnte ich … — nicht Darf ich."
-      - en: "I referred to shared knowledge with the unstressed ja inside the sentence, or with Wie Sie wissen, … followed straight by the verb."
-        ru: "Я сослался(лась) на общее знание через безударное ja внутри предложения или через Wie Sie wissen, … , за которым сразу идёт глагол."
-        uk: "Я зіслався(лася) на спільне знання через ненаголошене ja всередині речення або через Wie Sie wissen, … , за яким одразу йде дієслово."
-        de: "Ich habe mit dem unbetonten ja im Satz an das gemeinsame Wissen erinnert, oder mit Wie Sie wissen, … und direkt danach dem Verb."
-      - en: "I handed the floor on with a question that names the person: Wie sehen Sie das, …?"
-        ru: "Я передал(а) слово вопросом, в котором названо имя: Wie sehen Sie das, …?"
-        uk: "Я передав(ла) слово питанням, у якому названо ім'я: Wie sehen Sie das, …?"
-        de: "Ich habe das Wort mit einer Frage weitergegeben, die die Person nennt: Wie sehen Sie das, …?"
-    model_answer: "Entschuldigung, dürfte ich dazu kurz etwas sagen? — Danke. Sie wissen ja, dass die Abteilung eine Stunde später anfängt. Vor allem für die Kollegen dort ist die neue Pause am Vormittag zu kurz. Ich würde deshalb gern eine andere Zeit vorschlagen. Das wäre alles von mir. Wie sehen Sie das, Frau Weber?"
-    model_translation:
-      en: "Excuse me, could I say something about that briefly? — Thank you. You know, of course, that the department starts an hour later. Above all for the colleagues there the new morning break is too short. So I would like to propose a different time. That would be all from me. What do you think, Frau Weber?"
-      ru: "Извините, можно мне коротко сказать об этом? — Спасибо. Вы ведь знаете, что отдел начинает на час позже. Прежде всего для тамошних коллег новый утренний перерыв слишком короткий. Поэтому я хотел бы предложить другое время. У меня всё. Что вы об этом думаете, госпожа Вебер?"
-      uk: "Перепрошую, чи можна мені коротко про це сказати? — Дякую. Ви ж знаєте, що відділ починає на годину пізніше. Насамперед для тамтешніх колег нова ранкова перерва надто коротка. Тому я хотів би запропонувати інший час. У мене все. Що ви про це думаєте, пані Вебер?"
-    explain:
-      en: "Play yourself back and check the first three seconds. That is where the whole task is decided: if the request for the floor did not come out as one piece, you were still building it while the colleague went on talking. *Entschuldigung, dürfte ich dazu kurz etwas sagen?* has to arrive whole. Then check the *ja* in *Sie wissen ja, dass …*: it must be unstressed and inside the sentence — stressing it turns a reminder into a contradiction. Finally, listen for whether you actually gave the floor away at the end, or simply stopped."
-      ru: "Прослушайте запись и проверьте первые три секунды. Именно там решается всё задание: если просьба о слове не вышла одним куском, значит вы ещё строили её, пока коллега продолжала говорить. *Entschuldigung, dürfte ich dazu kurz etwas sagen?* должно приходить целиком. Потом проверьте *ja* в *Sie wissen ja, dass …*: оно должно быть безударным и внутри предложения — под ударением напоминание превращается в возражение. И наконец, послушайте, действительно ли вы передали слово в конце или просто замолчали."
-      uk: "Прослухайте запис і перевірте перші три секунди. Саме там вирішується все завдання: якщо прохання про слово не вийшло одним шматком, значить ви ще будували його, поки колега продовжувала говорити. *Entschuldigung, dürfte ich dazu kurz etwas sagen?* має приходити цілком. Потім перевірте *ja* в *Sie wissen ja, dass …*: воно має бути ненаголошеним і всередині речення — під наголосом нагадування перетворюється на заперечення. І нарешті, послухайте, чи справді ви передали слово наприкінці, чи просто замовкли."
-      de: "Hör dich noch einmal an und prüfe die ersten drei Sekunden. Dort entscheidet sich die ganze Aufgabe: Kam die Bitte um das Wort nicht in einem Stück, hast du sie noch gebaut, während die Kollegin weitergesprochen hat. *Entschuldigung, dürfte ich dazu kurz etwas sagen?* muss ganz ankommen. Prüfe dann das *ja* in *Sie wissen ja, dass …*: Es muss unbetont im Satz stehen — betont macht es aus einer Erinnerung einen Widerspruch. Hör zum Schluss, ob du am Ende wirklich das Wort weitergegeben oder einfach aufgehört hast."
-
-  - id: sprechen-abschluss
-    outcomes: [beitrag-rahmen, hoeflich-ausweichen]
-    type: speak
-    mode: spoken-production
-    instruction:
-      en: "Say it aloud in one go — a short voice message, nobody answering."
-      ru: "Скажите вслух одним куском — короткое голосовое сообщение, никто не отвечает."
-      uk: "Скажіть уголос одним шматком — коротке голосове повідомлення, ніхто не відповідає."
-      de: "Sprich es laut in einem Zug — eine kurze Sprachnachricht, niemand antwortet."
-    prompt:
-      en: "Your neighbours' association asked you by phone about the courtyard. Leave them a voice message: open your contribution, give one example of the problem, say what matters most, and admit the one thing you cannot answer — the costs — without simply going quiet. Then close."
-      ru: "Соседское объединение спросило вас по телефону о дворе. Оставьте им голосовое сообщение: начните своё высказывание, приведите один пример проблемы, скажите, что важнее всего, и признайте то единственное, на что вы ответить не можете, — расходы, — не замолчав при этом. Потом закончите."
-      uk: "Сусідське об'єднання спитало вас телефоном про подвір'я. Залиште їм голосове повідомлення: почніть свій виступ, наведіть один приклад проблеми, скажіть, що найважливіше, і визнайте те єдине, на що ви відповісти не можете, — витрати, — не замовкнувши при цьому. Потім завершіть."
-      de: "Deine Hausgemeinschaft hat dich am Telefon nach dem Hof gefragt. Hinterlass eine Sprachnachricht: Eröffne deinen Beitrag, nenne ein Beispiel für das Problem, sag, was am wichtigsten ist, und gib die eine Sache zu, die du nicht beantworten kannst — die Kosten —, ohne einfach zu schweigen. Dann schließe ab."
-    goal:
-      en: "Say what you do know and what you do not, in a message the association can act on without calling you back."
-      ru: "Сказать и то, что вы знаете, и то, чего не знаете, так, чтобы объединению не пришлось перезванивать."
-      uk: "Сказати і те, що ви знаєте, і те, чого не знаєте, так, щоб об'єднанню не довелося передзвонювати."
-      de: "Sag, was du weißt und was nicht, in einer Nachricht, mit der die Hausgemeinschaft weiterarbeiten kann, ohne dich zurückzurufen."
-    checklist:
-      - en: "I marked the beginning and the end of my contribution, so the listener can hear where it stops."
-        ru: "Я отметил(а) начало и конец своего высказывания, чтобы слушателю было слышно, где оно кончается."
-        uk: "Я позначив(ла) початок і кінець свого виступу, щоб слухачеві було чути, де він завершується."
-        de: "Ich habe den Anfang und das Ende meines Beitrags markiert, sodass man hört, wo er aufhört."
-      - en: "I gave one example with zum Beispiel and marked the main thing with vor allem."
-        ru: "Я привёл(привела) один пример через zum Beispiel и выделил(а) главное через vor allem."
-        uk: "Я навів(навела) один приклад через zum Beispiel і виділив(ла) головне через vor allem."
-        de: "Ich habe ein Beispiel mit zum Beispiel genannt und das Wichtigste mit vor allem markiert."
-      - en: "Where I could not answer, I said so politely and offered the next step, instead of stopping at Ich weiß nicht."
-        ru: "Там, где ответить не мог(ла), я сказал(а) об этом вежливо и предложил(а) следующий шаг, а не остановился(лась) на Ich weiß nicht."
-        uk: "Там, де відповісти не міг(ла), я сказав(ла) про це ввічливо і запропонував(ла) наступний крок, а не спинився(лася) на Ich weiß nicht."
-        de: "Wo ich nicht antworten konnte, habe ich das höflich gesagt und den nächsten Schritt angeboten, statt bei Ich weiß nicht aufzuhören."
-    model_answer: "Guten Tag, ich möchte kurz etwas zum Hof sagen. Der Hof ist ja seit Mai eine Baustelle. Zum Beispiel können die Kinder am Nachmittag nicht mehr draußen spielen. Vor allem der Lärm am Abend stört viele Nachbarn. Zu den Kosten kann ich leider nichts sagen — da bin ich mir nicht sicher, ich frage nach und sage Ihnen morgen Bescheid. Das wäre alles von mir."
-    model_translation:
-      en: "Hello, I would like to say something briefly about the courtyard. The courtyard has been a building site since May, as you know. For example, the children can no longer play outside in the afternoon. Above all the noise in the evening bothers a lot of neighbours. I am afraid I cannot say anything about the costs — I am not sure about that, I will ask and let you know tomorrow. That would be all from me."
-      ru: "Здравствуйте, я хотел бы коротко сказать о дворе. Двор ведь с мая стройка. Например, дети больше не могут играть на улице во второй половине дня. Прежде всего многих соседей беспокоит шум по вечерам. О расходах я, к сожалению, ничего сказать не могу — тут я не уверен, я узнаю и завтра вам сообщу. У меня всё."
-      uk: "Добрий день, я хотів би коротко сказати про подвір'я. Подвір'я ж із травня будівельний майданчик. Наприклад, діти більше не можуть гратися надворі по обіді. Насамперед багатьох сусідів турбує шум увечері. Про витрати я, на жаль, нічого сказати не можу — тут я не впевнений, я дізнаюся і завтра вам повідомлю. У мене все."
-    explain:
-      en: "Two things to listen for. The first is the shape: play the recording and see whether you can hear the beginning and the end without knowing the content — *Ich möchte kurz etwas zum Hof sagen* and *Das wäre alles von mir* are what make that possible, and a message without them sounds like it was cut off. The second is the refusal. *Zu den Kosten kann ich leider nichts sagen* is not the end of the message: the model adds what it will do instead, and that pair is the difference between declining and stonewalling. Also check the *ja* in the second sentence — unstressed, inside the sentence, meaning *as you know*."
-      ru: "Слушать надо две вещи. Первая — форма: прослушайте запись и проверьте, слышны ли начало и конец без знания содержания. Возможным это делают *Ich möchte kurz etwas zum Hof sagen* и *Das wäre alles von mir*, а сообщение без них звучит как оборванное. Вторая — отказ. *Zu den Kosten kann ich leider nichts sagen* не является концом сообщения: образец добавляет, что он сделает взамен, и именно эта пара отличает уход от ответа от глухой стены. Проверьте ещё *ja* во втором предложении — безударное, внутри фразы, со значением «как вы знаете»."
-      uk: "Слухати треба дві речі. Перша — форма: прослухайте запис і перевірте, чи чути початок і кінець без знання змісту. Можливим це роблять *Ich möchte kurz etwas zum Hof sagen* і *Das wäre alles von mir*, а повідомлення без них звучить як обірване. Друга — відмова. *Zu den Kosten kann ich leider nichts sagen* не є кінцем повідомлення: зразок додає, що він зробить натомість, і саме ця пара відрізняє ухилення від глухої стіни. Перевірте ще *ja* в другому реченні — ненаголошене, всередині фрази, зі значенням «як ви знаєте»."
-      de: "Auf zwei Dinge sollst du hören. Das erste ist die Form: Spiel die Aufnahme ab und prüfe, ob man Anfang und Ende hört, ohne den Inhalt zu kennen — *Ich möchte kurz etwas zum Hof sagen* und *Das wäre alles von mir* machen das möglich, und ohne sie klingt eine Nachricht abgeschnitten. Das zweite ist die Absage. *Zu den Kosten kann ich leider nichts sagen* ist nicht das Ende der Nachricht: Das Muster sagt dazu, was es stattdessen tun wird, und dieses Paar ist der Unterschied zwischen einer höflichen Absage und einer Mauer. Prüfe auch das *ja* im zweiten Satz — unbetont, im Satz, mit der Bedeutung *wie Sie wissen*."

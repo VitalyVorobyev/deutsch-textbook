@@ -35,9 +35,7 @@ describe('semantic learning visuals', () => {
   });
 
   test('the job-ad extraction task uses the simulated document instead of quoting it', () => {
-    const exercise = YAML.parse(
-      source('content/exercises/b1/arbeit-bewerbung-produktion.yaml'),
-    ) as {
+    const exercise = YAML.parse(source('content/exercises/b1/arbeit-bewerbung-dokument.yaml')) as {
       stimulus?: string;
       items: Array<{ id: string; revision?: number; prompt?: string }>;
     };

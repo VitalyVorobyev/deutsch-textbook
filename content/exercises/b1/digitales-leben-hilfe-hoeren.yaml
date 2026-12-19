@@ -1,0 +1,48 @@
+# Untagged, unlike B1.10's tagged listening item, deliberately: its three options differ in
+# which step comes first, so a wrong pick is a failure to hold a sequence, not a decode failure of
+# any one structure.
+topic: digitales-leben
+role: practice
+stage: transfer
+activity: task
+skill: hoeren
+title_de: "Anruf bei der Stadtbibliothek: die App einrichten"
+title:
+  en: "Calling the city library: setting up the app"
+  ru: "Звонок в городскую библиотеку: настроить приложение"
+  uk: "Дзвінок до міської бібліотеки: налаштувати застосунок"
+  de: "Anruf bei der Stadtbibliothek: die App einrichten"
+items:
+  - id: hoeren-hilfe-anruf
+    outcomes: [anleitung-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A call to the library help desk, heard and not read. Two steps are named in one sentence — listen for which of them comes first."
+      ru: "Звонок в справочную библиотеки, услышанный, а не прочитанный. Два шага названы в одной фразе — слушайте, какой из них идёт первым."
+      uk: "Дзвінок до довідкової бібліотеки, почутий, а не прочитаний. Два кроки названо в одній фразі — слухайте, який з них іде першим."
+      de: "Ein Anruf bei der Bibliothekshilfe, gehört und nicht gelesen. Zwei Schritte stehen in einem Satz — hör darauf, welcher zuerst kommt."
+    source:
+      kind: tts
+      rate: 0.9
+      turns:
+        - { speaker: "Frau Roth", text: "Stadtbibliothek, guten Tag. Was kann ich für Sie tun?" }
+        - { speaker: "Anruferin", text: "Ich habe die App installiert, aber sie fragt nach einer Nummer, und ich weiß nicht, welche." }
+        - { speaker: "Frau Roth", text: "Das ist die Ausweisnummer, sie steht unten auf Ihrem Ausweis. Geben Sie zuerst die Nummer an und wählen Sie danach Ihre Stadt aus." }
+        - { speaker: "Anruferin", text: "Und wenn das Feld rot wird?" }
+        - { speaker: "Frau Roth", text: "Dann fehlt noch eine Angabe. Gehen Sie einfach zurück und tippen Sie die Nummer noch einmal ein." }
+    recording: ls-digitales-leben-hilfe-hoeren-01
+    question: "Was macht die Anruferin zuerst?"
+    options:
+      - "Sie gibt die Ausweisnummer an."
+      - "Sie wählt ihre Stadt aus."
+      - "Sie installiert die App noch einmal."
+    correct: 0
+    translation:
+      en: "What does the caller do first?"
+      ru: "Что звонящая делает первым?"
+      uk: "Що та, хто телефонує, робить першим?"
+    explain:
+      en: "Both steps arrive in one sentence, and the two adverbs decide their order: zuerst die Nummer angeben, danach die Stadt auswählen. Installing is behind her already — she says so in her first turn. That is the whole listening strategy for instructions: find the sequence words, then the verb that belongs to each of them."
+      ru: "Оба шага приходят в одной фразе, и порядок задают два наречия: zuerst die Nummer angeben, danach die Stadt auswählen. Установка уже позади — она сама говорит об этом в первой реплике. В этом и вся стратегия слушания инструкций: найти слова последовательности, а потом глагол при каждом из них."
+      uk: "Обидва кроки приходять в одній фразі, і порядок задають два прислівники: zuerst die Nummer angeben, danach die Stadt auswählen. Встановлення вже позаду — вона сама каже про це в першій репліці. У цьому й уся стратегія слухання інструкцій: знайти слова послідовності, а потім дієслово при кожному з них."
+      de: "Beide Schritte stehen in einem Satz, und die zwei Adverbien entscheiden ihre Reihenfolge: zuerst die Nummer angeben, danach die Stadt auswählen. Das Installieren liegt schon hinter ihr — das sagt sie in ihrem ersten Beitrag. Mehr braucht die Hörstrategie für Anleitungen nicht: erst die Ablaufwörter, dann das Verb dazu."
