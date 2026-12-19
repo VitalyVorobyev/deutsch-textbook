@@ -35,35 +35,57 @@ interface Props {
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  heading: { en: 'Your result', ru: 'Ваш результат' },
+  heading: { en: 'Your result', ru: 'Ваш результат', uk: 'Ваш результат', de: 'Dein Ergebnis' },
   lead: {
     en: 'Answer every task, then apply the result. Topics you pass leave the recommended path — you can still open and practice them any time.',
     ru: 'Ответьте на все задания, затем примените результат. Пройденные темы уходят с рекомендованного пути — открыть и порешать их можно в любой момент.',
+    uk: 'Дайте відповідь на всі завдання, а потім застосуйте результат. Складені теми зникають із рекомендованого шляху — відкрити їх і повправлятися можна будь-коли.',
+    de: 'Beantworte alle Aufgaben und übernimm dann das Ergebnis. Bestandene Themen fallen aus dem empfohlenen Weg heraus — öffnen und üben kannst du sie trotzdem jederzeit.',
   },
   willPlace: {
     en: '{n} of {total} topics would be marked as known. The rest stay on your path.',
     ru: 'Тем будет зачтено: {n} из {total}. Остальные останутся на вашем пути.',
+    uk: 'Буде зараховано тем: {n} із {total}. Решта залишиться на вашому шляху.',
+    de: '{n} von {total} Themen würden als bekannt eingestuft. Die übrigen bleiben auf deinem Weg.',
   },
   none: {
     en: 'No topic reached the pass mark yet — that is useful information, not failure. Every {level} lesson stays on your path.',
     ru: 'Пока ни одна тема не набрала проходной балл — это полезная информация, а не провал. Все уроки уровня {level} остаются на вашем пути.',
+    uk: 'Поки що жодна тема не набрала прохідного бала — це корисна інформація, а не провал. Усі уроки рівня {level} залишаються на вашому шляху.',
+    de: 'Noch kein Thema hat die Bestehensgrenze erreicht — das ist eine nützliche Auskunft, kein Scheitern. Alle Lektionen auf Niveau {level} bleiben auf deinem Weg.',
   },
   incomplete: {
     en: '{n} task(s) still unanswered. A topic is only marked as known once all of its tasks are answered.',
     ru: 'Осталось заданий без ответа: {n}. Тема засчитывается, только когда отвечены все её задания.',
+    uk: 'Завдань без відповіді: {n}. Тему зараховують лише тоді, коли відповіді дано на всі її завдання.',
+    de: 'Noch ohne Antwort: {n}. Ein Thema wird erst eingestuft, wenn alle seine Aufgaben beantwortet sind.',
   },
   appliedNote: {
     en: 'Applied. Your path now starts at the first topic you did not place out of.',
     ru: 'Применено. Ваш путь теперь начинается с первой темы, которую вы не сдали.',
+    uk: 'Застосовано. Тепер ваш шлях починається з першої теми, яку ви не склали.',
+    de: 'Übernommen. Dein Weg beginnt jetzt beim ersten Thema, das du nicht bestanden hast.',
   },
-  toPath: { en: 'To my path →', ru: 'К моему пути →' },
+  toPath: {
+    en: 'To my path →',
+    ru: 'К моему пути →',
+    uk: 'До мого шляху →',
+    de: 'Zu meinem Weg →',
+  },
   nextLevel: {
     en: 'You placed out of every {level} topic. Continue with the {next} placement test →',
     ru: 'Вы сдали все темы уровня {level}. Продолжить тестом уровня {next} →',
+    uk: 'Ви склали всі теми рівня {level}. Продовжити тестом рівня {next} →',
+    de: 'Du hast alle Themen auf Niveau {level} bestanden. Weiter mit dem Einstufungstest {next} →',
   },
-  passed: { en: 'known', ru: 'зачтено' },
-  stays: { en: 'stays on your path', ru: 'остаётся на пути' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  passed: { en: 'known', ru: 'зачтено', uk: 'зараховано', de: 'eingestuft' },
+  stays: {
+    en: 'stays on your path',
+    ru: 'остаётся на пути',
+    uk: 'лишається на шляху',
+    de: 'bleibt auf dem Weg',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 function TopicRow({ row, title }: { row: PlacementTopicResult; title: string }) {
   const lang = useExplainLang();

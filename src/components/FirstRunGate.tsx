@@ -16,51 +16,107 @@ import { useExplainLang, useUiLang } from './hooks';
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md).
     `{…}` placeholders are replaced by the caller. */
 const UI = {
-  welcome: { en: 'Welcome to Deutsch-Atlas', ru: 'Добро пожаловать в Deutsch-Atlas' },
-  whoLearning: { en: 'Who is learning?', ru: 'Кто занимается?' },
-  someoneElse: { en: 'Someone else', ru: 'Кто-то другой' },
+  welcome: {
+    en: 'Welcome to Deutsch-Atlas',
+    ru: 'Добро пожаловать в Deutsch-Atlas',
+    uk: 'Ласкаво просимо до Deutsch-Atlas',
+    de: 'Willkommen bei Deutsch-Atlas',
+  },
+  whoLearning: {
+    en: 'Who is learning?',
+    ru: 'Кто занимается?',
+    uk: 'Хто навчається?',
+    de: 'Wer lernt?',
+  },
+  someoneElse: { en: 'Someone else', ru: 'Кто-то другой', uk: 'Хтось інший', de: 'Jemand anderes' },
   claimSaved: {
     en: 'Progress is already saved in this browser. What should we call you? It will be kept under that name.',
     ru: 'В этом браузере уже сохранён прогресс. Как вас зовут? Он останется под этим именем.',
+    uk: 'У цьому браузері вже збережено прогрес. Як вас звати? Він залишиться під цим ім’ям.',
+    de: 'In diesem Browser ist schon ein Lernstand gespeichert. Wie sollen wir dich nennen? Er wird unter diesem Namen weitergeführt.',
   },
   callYou: {
     en: 'What should we call you? Your progress is stored only on this device.',
     ru: 'Как вас зовут? Прогресс хранится только на этом устройстве.',
+    uk: 'Як вас звати? Прогрес зберігається лише на цьому пристрої.',
+    de: 'Wie sollen wir dich nennen? Dein Lernstand wird nur auf diesem Gerät gespeichert.',
   },
   foundOnDevice: {
     en: 'Found on this device: {n} exercises answered.',
     ru: 'Найдено на этом устройстве: {n} выполненных упражнений.',
+    uk: 'Знайдено на цьому пристрої: виконаних вправ — {n}.',
+    de: 'Auf diesem Gerät gefunden: {n} beantwortete Aufgaben.',
   },
-  yourName: { en: 'Your name', ru: 'Ваше имя' },
-  keepProgress: { en: 'Keep this progress', ru: 'Продолжить с этим прогрессом' },
-  startLearning: { en: 'Start learning', ru: 'Начать учиться' },
-  startFresh: { en: 'Start fresh instead', ru: 'Начать с нуля' },
+  yourName: { en: 'Your name', ru: 'Ваше имя', uk: 'Ваше ім’я', de: 'Dein Name' },
+  keepProgress: {
+    en: 'Keep this progress',
+    ru: 'Продолжить с этим прогрессом',
+    uk: 'Продовжити з цим прогресом',
+    de: 'Mit diesem Lernstand weitermachen',
+  },
+  startLearning: {
+    en: 'Start learning',
+    ru: 'Начать учиться',
+    uk: 'Почати навчання',
+    de: 'Loslernen',
+  },
+  startFresh: {
+    en: 'Start fresh instead',
+    ru: 'Начать с нуля',
+    uk: 'Почати з нуля',
+    de: 'Lieber neu anfangen',
+  },
   reconnectHint: {
     en: 'Used Deutsch-Atlas on this device before? Enter the same name to reconnect your progress.',
     ru: 'Уже занимались на этом устройстве? Введите то же имя, чтобы вернуть прогресс.',
+    uk: 'Уже навчалися на цьому пристрої? Введіть те саме ім’я, щоб повернути свій прогрес.',
+    de: 'Du hast Deutsch-Atlas auf diesem Gerät schon benutzt? Gib denselben Namen ein, dann ist dein Lernstand wieder da.',
   },
-  noExercises: { en: 'no exercises yet', ru: 'пока без упражнений' },
+  noExercises: {
+    en: 'no exercises yet',
+    ru: 'пока без упражнений',
+    uk: 'поки без вправ',
+    de: 'noch keine Aufgaben',
+  },
   profileSummary: {
     en: '{n} exercises · last active {date}',
     ru: 'упражнений: {n} · последний раз {date}',
+    uk: 'вправ: {n} · востаннє {date}',
+    de: 'Aufgaben: {n} · zuletzt aktiv am {date}',
   },
-  orSignIn: { en: 'Or with an account', ru: 'Или с аккаунтом' },
+  orSignIn: {
+    en: 'Or with an account',
+    ru: 'Или с аккаунтом',
+    uk: 'Або з обліковим записом',
+    de: 'Oder mit einem Konto',
+  },
   cloudRecommend: {
     en: 'Recommended if you use more than one device: your progress keeps a second copy in the cloud.',
     ru: 'Рекомендуется, если у вас больше одного устройства: у прогресса появится вторая копия в облаке.',
+    uk: 'Радимо, якщо у вас більше ніж один пристрій: прогрес матиме другу копію в хмарі.',
+    de: 'Empfohlen, wenn du mehr als ein Gerät benutzt: Von deinem Lernstand gibt es dann eine zweite Kopie in der Cloud.',
   },
-  signedInAs: { en: 'Signed in as {email}.', ru: 'Вы вошли как {email}.' },
+  signedInAs: {
+    en: 'Signed in as {email}.',
+    ru: 'Вы вошли как {email}.',
+    uk: 'Ви ввійшли як {email}.',
+    de: 'Angemeldet als {email}.',
+  },
   connectHint: {
-    en: 'After you pick a name, connect this profile to the account under Fortschritt → Daten.',
-    ru: 'После выбора имени свяжите профиль с аккаунтом в разделе Fortschritt → Daten.',
+    en: 'After you pick a name, connect this profile to the account: open Account in the profile menu.',
+    ru: 'После выбора имени свяжите профиль с аккаунтом: откройте «Аккаунт» в меню профиля.',
+    uk: 'Коли виберете ім’я, під’єднайте профіль до облікового запису: відкрийте «Обліковий запис» у меню профілю.',
+    de: 'Wenn du einen Namen gewählt hast, verbinde dieses Profil mit dem Konto: Öffne „Konto“ im Profilmenü.',
   },
   // Same wording as AccountPanel's pending copy (ADR 0007): stated wherever the
   // pending state is reachable, and it changes nothing about local work.
   pendingGate: {
     en: 'Your account exists but is waiting to be approved. Nothing is stored in the cloud yet — keep learning, everything is saved on this device and will be uploaded once the account is approved.',
     ru: 'Аккаунт создан, но ожидает одобрения. В облаке пока ничего не хранится — продолжайте заниматься: всё сохраняется на этом устройстве и будет загружено после одобрения.',
+    uk: 'Обліковий запис створено, але він очікує схвалення. У хмарі поки нічого не зберігається — навчайтеся далі: усе зберігається на цьому пристрої й буде завантажено після схвалення.',
+    de: 'Dein Konto besteht, wartet aber auf die Freigabe. In der Cloud liegt noch nichts — lerne ruhig weiter: alles wird auf diesem Gerät gespeichert und nach der Freigabe hochgeladen.',
   },
-} as const satisfies Record<string, { en: string; ru: string }>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 const PROVIDER_LABEL: Record<string, string> = { google: 'Google', github: 'GitHub' };
 

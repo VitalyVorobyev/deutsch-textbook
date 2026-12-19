@@ -18,21 +18,52 @@ const UI = {
   modelHeading: {
     en: 'Model — compare content and form',
     ru: 'Пример — сравните содержание и форму',
+    uk: 'Зразок — порівняйте зміст і форму',
+    de: 'Mustertext — vergleiche Inhalt und Form',
   },
-  yourText: { en: 'Your text', ru: 'Ваш текст' },
+  yourText: {
+    en: 'Your text',
+    ru: 'Ваш текст',
+    uk: 'Ваш текст',
+    de: 'Dein Text',
+  },
   compareHint: {
     en: 'Compare your text with the task and the model — edit it right here if you like.',
     ru: 'Сравните свой текст с заданием и примером — при желании исправьте его прямо здесь.',
+    uk: 'Порівняйте свій текст із завданням і зразком — за бажання виправте його просто тут.',
+    de: 'Vergleiche deinen Text mit der Aufgabe und dem Mustertext — wenn du willst, überarbeite ihn gleich hier.',
   },
-  compareButton: { en: 'Compare with model', ru: 'Сравнить с примером' },
-  save: { en: 'Save', ru: 'Сохранить' },
+  compareButton: {
+    en: 'Compare with model',
+    ru: 'Сравнить с примером',
+    uk: 'Порівняти зі зразком',
+    de: 'Mit dem Mustertext vergleichen',
+  },
+  save: {
+    en: 'Save',
+    ru: 'Сохранить',
+    uk: 'Зберегти',
+    de: 'Speichern',
+  },
   savedNote: {
     en: 'The text is saved as writing practice, not as an automatically verified score.',
     ru: 'Текст сохранён как практика письма, а не автоматически проверенная оценка.',
+    uk: 'Текст збережено як практику письма, а не як автоматично перевірену оцінку.',
+    de: 'Der Text ist als Schreibübung gespeichert, nicht als automatisch geprüfte Bewertung.',
   },
-  placeholder: { en: 'Write your answer in German…', ru: 'Напишите ответ по-немецки…' },
-  draftSaved: { en: 'Draft saved on this device', ru: 'Черновик сохраняется на этом устройстве' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  placeholder: {
+    en: 'Write your answer in German…',
+    ru: 'Напишите ответ по-немецки…',
+    uk: 'Напишіть відповідь німецькою…',
+    de: 'Schreib deine Antwort auf Deutsch…',
+  },
+  draftSaved: {
+    en: 'Draft saved on this device',
+    ru: 'Черновик сохраняется на этом устройстве',
+    uk: 'Чернетка зберігається на цьому пристрої',
+    de: 'Der Entwurf wird auf diesem Gerät gespeichert',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /**
  * Deliberately minimal ceremony: the app cannot verify free writing, so it never

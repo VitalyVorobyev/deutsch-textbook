@@ -169,6 +169,14 @@ export interface ExplainText {
   de?: string;
 }
 
+/** The BCP 47 locale for dates and numbers written in an explanation-language sentence. */
+export const EXPLAIN_LOCALE = {
+  en: 'en-GB',
+  ru: 'ru-RU',
+  uk: 'uk-UA',
+  de: 'de-DE',
+} as const satisfies Record<ExplainLang, string>;
+
 /** Pick the current-language variant of an explanation text. */
 export function pick(lang: ExplainLang, text: ExplainText | undefined): string {
   if (!text) return '';

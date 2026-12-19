@@ -12,15 +12,20 @@ import {
   type CardStates,
   type SessionLogEntry,
 } from '../../lib/store';
-import { pick, type ExplainLang } from '../../lib/prefs';
+import { EXPLAIN_LOCALE, pick, type ExplainLang } from '../../lib/prefs';
 import { useExplainLang } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  title: { en: 'Activity', ru: 'Активность' },
-  dayStreak: { en: 'day streak', ru: 'дн. подряд' },
-  exercises: { en: 'exercises', ru: 'упр.' },
-  cards: { en: 'cards', ru: 'карт.' },
+  title: { en: 'Activity', ru: 'Активность', uk: 'Активність', de: 'Aktivität' },
+  dayStreak: { en: 'day streak', ru: 'дн. подряд', uk: 'дн. поспіль', de: 'T. in Folge' },
+  // German counts come after their noun, so one template serves every number without a plural.
+  dayCounts: {
+    en: '{exercises} exercises, {cards} cards',
+    ru: '{exercises} упр., {cards} карт.',
+    uk: '{exercises} впр., {cards} карт.',
+    de: 'Aufgaben: {exercises}, Karten: {cards}',
+  },
   gridLabel: {
     en: 'Activity by day — arrow keys move between days',
     ru: 'Активность по дням — стрелки переходят между днями',
@@ -39,11 +44,11 @@ const UI = {
     uk: 'Пізніші тижні',
     de: 'Spätere Wochen',
   },
-} as const satisfies Record<string, { en: string; ru: string; uk?: string; de?: string }>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /** The day a square stands for, in the reader's language: "Mon, 3 November 2026". */
 function heatmapDateLabel(date: string, lang: ExplainLang): string {
-  return parseLocalDate(date).toLocaleDateString(lang, {
+  return parseLocalDate(date).toLocaleDateString(EXPLAIN_LOCALE[lang], {
     weekday: 'short',
     day: 'numeric',
     month: 'long',
@@ -90,7 +95,7 @@ export function Heatmap({
   const lastDay = weeks[weeks.length - 1]![6]!;
   const rangeText = [firstDay, lastDay < todayStr ? lastDay : todayStr]
     .map((d) =>
-      parseLocalDate(d).toLocaleDateString(lang, {
+      parseLocalDate(d).toLocaleDateString(EXPLAIN_LOCALE[lang], {
         day: 'numeric',
         month: 'short',
         year: 'numeric',
@@ -109,7 +114,10 @@ export function Heatmap({
 
   const label = (date: string) => {
     const day = map.get(date);
-    return `${heatmapDateLabel(date, lang)}: ${day?.attempts ?? 0} ${pick(lang, UI.exercises)}, ${Math.max(day?.reviewed ?? 0, day?.cardReviews ?? 0)} ${pick(lang, UI.cards)}`;
+    const counts = pick(lang, UI.dayCounts)
+      .replace('{exercises}', String(day?.attempts ?? 0))
+      .replace('{cards}', String(Math.max(day?.reviewed ?? 0, day?.cardReviews ?? 0)));
+    return `${heatmapDateLabel(date, lang)}: ${counts}`;
   };
 
   function move(e: KeyboardEvent<HTMLDivElement>, date: string) {

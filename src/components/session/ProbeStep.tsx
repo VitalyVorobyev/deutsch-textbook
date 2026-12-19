@@ -51,15 +51,29 @@ const UI = {
   probeResult: {
     en: '— that is what survived the interval, not what you knew right after the lesson.',
     ru: '— это то, что осталось спустя время, а не сразу после занятия.',
+    uk: '— стільки втрималося після перерви, а не одразу після уроку.',
+    de: '— so viel ist nach dem Abstand geblieben, nicht direkt nach der Lektion.',
   },
-  delayedCheck: { en: 'Delayed check', ru: 'Проверка через время' },
-  interval: { en: '{n}-day interval', ru: 'спустя {n} дн.' },
-  overdue: { en: ' (+{n} late)', ru: ' (+{n})' },
+  delayedCheck: {
+    en: 'Delayed check',
+    ru: 'Проверка через время',
+    uk: 'Відкладена перевірка',
+    de: 'Abstandsprobe',
+  },
+  interval: {
+    en: '{n}-day interval',
+    ru: 'спустя {n} дн.',
+    uk: 'через {n} дн.',
+    de: 'nach {n} Tagen',
+  },
+  overdue: { en: ' (+{n} late)', ru: ' (+{n})', uk: ' (+{n})', de: ' (+{n} T. überfällig)' },
   fromMemory: {
     en: 'You have learned this before. Answer from memory — there are no hints.',
     ru: 'Вы это уже проходили. Отвечайте по памяти — подсказок не будет.',
+    uk: 'Ви це вже вивчали. Відповідайте з пам’яті — підказок не буде.',
+    de: 'Das hast du schon gelernt. Antworte aus dem Gedächtnis — es gibt keine Hinweise.',
   },
-} as const satisfies Record<string, { en: string; ru: string }>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 export default function ProbeStep({ due, sets, cap = MAX_PROBES_PER_SESSION, onFinished }: Props) {
   const lang = useExplainLang();

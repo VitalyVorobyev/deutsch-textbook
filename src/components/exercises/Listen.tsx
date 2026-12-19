@@ -19,9 +19,16 @@ const UI = {
   noTts: {
     en: 'Audio is not available on this device — copy the sentence instead.',
     ru: 'Аудио на этом устройстве недоступно — перепишите предложение.',
+    uk: 'Аудіо на цьому пристрої недоступне — перепишіть речення.',
+    de: 'Auf diesem Gerät gibt es kein Audio — schreib den Satz stattdessen ab.',
   },
-  placeholder: { en: 'Type what you hear…', ru: 'Напишите, что вы слышите…' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  placeholder: {
+    en: 'Type what you hear…',
+    ru: 'Напишите, что вы слышите…',
+    uk: 'Напишіть, що ви чуєте…',
+    de: 'Schreib, was du hörst…',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /**
  * Dictation: the sentence is spoken via browser TTS (replayable, with a slow

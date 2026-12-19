@@ -1,5 +1,5 @@
 import type { CheckpointSummary } from '../../lib/checkpoint';
-import { pick, type ExplainLang } from '../../lib/prefs';
+import { EXPLAIN_LOCALE, pick, type ExplainLang } from '../../lib/prefs';
 import type { PathCheckpoint } from './course';
 
 /** One level checkpoint's state, as the Themen list's level heading shows it. */
@@ -20,26 +20,50 @@ const UI = {
   result: {
     en: 'Latest result: {pct}% · {answered}/{total} tasks · {when}',
     ru: 'Последний результат: {pct}% · задания: {answered}/{total} · {when}',
+    uk: 'Останній результат: {pct}% · завдання: {answered}/{total} · {when}',
+    de: 'Letztes Ergebnis: {pct} % · Aufgaben: {answered}/{total} · {when}',
   },
-  retake: { en: 'Retake →', ru: 'Ещё раз →' },
-  blockedBy: { en: 'take {title} first', ru: 'сначала «{title}»' },
-  openAnyway: { en: 'Open anyway', ru: 'Всё равно открыть' },
+  retake: { en: 'Retake →', ru: 'Ещё раз →', uk: 'Ще раз →', de: 'Noch einmal →' },
+  blockedBy: {
+    en: 'take {title} first',
+    ru: 'сначала «{title}»',
+    uk: 'спершу «{title}»',
+    de: 'zuerst „{title}“',
+  },
+  openAnyway: {
+    en: 'Open anyway',
+    ru: 'Всё равно открыть',
+    uk: 'Однаково відкрити',
+    de: 'Trotzdem öffnen',
+  },
   newTasks: {
     en: 'new tasks: {answered} of {total} done',
     ru: 'новые задания: выполнено {answered} из {total}',
+    uk: 'нові завдання: виконано {answered} із {total}',
+    de: 'neue Aufgaben: {answered} von {total} erledigt',
   },
-  continueArrow: { en: 'Continue →', ru: 'Продолжить →' },
-  allLessonsDone: { en: 'all lessons done', ru: 'все уроки пройдены' },
-  startArrow: { en: 'Start →', ru: 'Начать →' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  continueArrow: { en: 'Continue →', ru: 'Продолжить →', uk: 'Продовжити →', de: 'Weiter →' },
+  allLessonsDone: {
+    en: 'all lessons done',
+    ru: 'все уроки пройдены',
+    uk: 'усі уроки пройдено',
+    de: 'alle Lektionen erledigt',
+  },
+  startArrow: { en: 'Start →', ru: 'Начать →', uk: 'Почати →', de: 'Starten →' },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
-/** Russian needs three plural forms where English needs two, so a flat `{n}` template cannot carry it. */
+/** Russian and Ukrainian need three plural forms where English and German need two, so a flat
+    `{n}` template cannot carry it. */
 function lessonsToGo(n: number, lang: ExplainLang): string {
   const ru = { one: 'урок', few: 'урока', many: 'уроков', other: 'урока' } as const;
-  const form = new Intl.PluralRules('ru').select(n) as keyof typeof ru;
+  const uk = { one: 'урок', few: 'уроки', many: 'уроків', other: 'уроку' } as const;
+  const ruForm = new Intl.PluralRules('ru').select(n) as keyof typeof ru;
+  const ukForm = new Intl.PluralRules('uk').select(n) as keyof typeof uk;
   return pick(lang, {
     en: `${n} lesson${n === 1 ? '' : 's'} to go`,
-    ru: `ещё ${n} ${ru[form] ?? ru.many}`,
+    ru: `ещё ${n} ${ru[ruForm] ?? ru.many}`,
+    uk: `ще ${n} ${uk[ukForm] ?? uk.many}`,
+    de: `noch ${n} ${n === 1 ? 'Lektion' : 'Lektionen'}`,
   });
 }
 
@@ -68,7 +92,7 @@ export function CheckpointRow({ state, lang }: { state: CheckpointState; lang: E
       .replace('{pct}', String(pct))
       .replace('{answered}', String(summary.answered))
       .replace('{total}', String(summary.total))
-      .replace('{when}', new Date(summary.lastTs).toLocaleDateString(lang));
+      .replace('{when}', new Date(summary.lastTs).toLocaleDateString(EXPLAIN_LOCALE[lang]));
   } else if (remaining > 0 || blockedBy) {
     status =
       remaining > 0

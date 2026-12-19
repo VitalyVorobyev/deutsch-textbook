@@ -53,8 +53,13 @@ const NO_CHECKPOINTS: PathCheckpoint[] = [];
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  loadingPath: { en: 'Loading your progress…', ru: 'Загружаем ваш прогресс…' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  loadingPath: {
+    en: 'Loading your progress…',
+    ru: 'Загружаем ваш прогресс…',
+    uk: 'Завантажуємо ваш прогрес…',
+    de: 'Dein Lernstand wird geladen …',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /**
  * Themen: every topic of the course in curriculum order, one list (OverviewTable), with each

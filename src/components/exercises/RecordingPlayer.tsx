@@ -18,20 +18,28 @@ const UI = {
   noAudio: {
     en: 'Audio unavailable: this task is scored as reading.',
     ru: 'Аудио недоступно: это задание проверяет чтение.',
+    uk: 'Аудіо недоступне: це завдання зараховується як читання.',
+    de: 'Kein Audio verfügbar: Diese Aufgabe wird als Leseaufgabe gewertet.',
   },
   replayTurn: {
     en: 'Play this line again',
     ru: 'Прослушать эту реплику ещё раз',
+    uk: 'Прослухати цю репліку ще раз',
+    de: 'Diese Zeile noch einmal anhören',
   },
   slower: {
     en: 'Slower',
     ru: 'Медленнее',
+    uk: 'Повільніше',
+    de: 'Langsamer',
   },
   afterAnswer: {
     en: 'Now listen as often as you like. Tap a line to hear it alone.',
     ru: 'Теперь слушайте сколько угодно. Нажмите на реплику, чтобы услышать только её.',
+    uk: 'Тепер слухайте скільки завгодно. Натисніть на репліку, щоб почути лише її.',
+    de: 'Jetzt kannst du so oft zuhören, wie du willst. Tippe auf eine Zeile, um nur sie zu hören.',
   },
-} as const satisfies Record<string, { en: string; ru: string }>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /**
  * How much slower the slow replay is. Pitch is preserved, so it is the same voice taking longer,

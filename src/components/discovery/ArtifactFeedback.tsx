@@ -9,17 +9,49 @@ import { useExplainLang } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  title: { en: 'How did this read?', ru: 'Как читалось?' },
+  title: {
+    en: 'How did this read?',
+    ru: 'Как читалось?',
+    uk: 'Як вам читалося?',
+    de: 'Wie war das zu lesen?',
+  },
   note: {
     en: 'This is editorial feedback, not a learning score.',
     ru: 'Это редакционная обратная связь, а не оценка знаний.',
+    uk: 'Це відгук для редакції, а не оцінка знань.',
+    de: 'Das ist eine Rückmeldung an die Redaktion, keine Bewertung deines Lernstands.',
   },
-  tooEasy: { en: 'Too easy', ru: 'Слишком легко' },
-  comfortable: { en: 'Comfortable', ru: 'Комфортно' },
-  tooHard: { en: 'Too hard', ru: 'Слишком сложно' },
-  useful: { en: 'Useful', ru: 'Полезно' },
-  wantsMore: { en: 'I want another', ru: 'Хочу ещё' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  tooEasy: {
+    en: 'Too easy',
+    ru: 'Слишком легко',
+    uk: 'Надто легко',
+    de: 'Zu leicht',
+  },
+  comfortable: {
+    en: 'Comfortable',
+    ru: 'Комфортно',
+    uk: 'Саме те',
+    de: 'Genau richtig',
+  },
+  tooHard: {
+    en: 'Too hard',
+    ru: 'Слишком сложно',
+    uk: 'Надто складно',
+    de: 'Zu schwer',
+  },
+  useful: {
+    en: 'Useful',
+    ru: 'Полезно',
+    uk: 'Корисно',
+    de: 'Nützlich',
+  },
+  wantsMore: {
+    en: 'I want another',
+    ru: 'Хочу ещё',
+    uk: 'Хочу ще таке',
+    de: 'Mehr davon',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 export default function ArtifactFeedback({ artifactId }: { artifactId: string }) {
   const lang = useExplainLang();

@@ -395,7 +395,8 @@ function Row({
               )}
             </span>
             <span className="block truncate text-xs text-stone-500 dark:text-stone-400">
-              {pick(lang, { en: topic.title_en, ru: topic.title_ru, uk: topic.title_uk })}
+              {/* Under de the German title is the title: no gloss beneath it. */}
+              {pick(lang, { en: topic.title_en, ru: topic.title_ru, uk: topic.title_uk, de: '' })}
             </span>
           </span>
           <span aria-hidden="true" className="ml-auto shrink-0 text-stone-400 sm:hidden">

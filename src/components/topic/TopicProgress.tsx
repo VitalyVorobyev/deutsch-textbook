@@ -41,14 +41,21 @@ const REQ_KEYS: Record<MasteryReq, StringKey> = {
 const UI = {
   // The ru values were German before the sweep (an authoring slip the inline
   // ternaries hid) — fixed here rather than preserved byte-exact.
-  reopen: { en: 'Reopen', ru: 'Открыть заново' },
-  markLearned: { en: 'Mark as learned', ru: 'Отметить как изученное' },
+  reopen: { en: 'Reopen', ru: 'Открыть заново', uk: 'Відкрити знову', de: 'Wieder öffnen' },
+  markLearned: {
+    en: 'Mark as learned',
+    ru: 'Отметить как изученное',
+    uk: 'Позначити як вивчене',
+    de: 'Als gelernt markieren',
+  },
   clearManual: {
     en: 'Clear manual state — use activity-based tier',
     ru: 'Сбросить ручной статус — по активности',
+    uk: 'Скинути ручний статус — за активністю',
+    de: 'Manuellen Stand zurücksetzen — wieder nach Aktivität bewerten',
   },
-  auto: { en: 'auto', ru: 'авто' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  auto: { en: 'auto', ru: 'авто', uk: 'авто', de: 'auto' },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 function reqValue(g: MasteryGap): string {
   if (g.req === 'accuracy') return `${g.have}%`;
@@ -57,22 +64,30 @@ function reqValue(g: MasteryGap): string {
 }
 
 /** Why this requirement is not met yet — the teaching moment behind the gate. */
-const REQ_HINT: Record<MasteryReq, { en: string; ru: string }> = {
+const REQ_HINT: Record<MasteryReq, { en: string; ru: string; uk: string; de: string }> = {
   attempts: {
     en: 'Answer at least 5 items from this topic — the pretest does not count.',
     ru: 'Решите хотя бы 5 заданий по теме — претест не считается.',
+    uk: 'Розв’яжіть щонайменше 5 завдань із цієї теми — претест не враховується.',
+    de: 'Löse mindestens 5 Aufgaben aus diesem Thema — „Was weißt du schon?“ zählt nicht mit.',
   },
   accuracy: {
     en: 'Fewer than 80% of your last 10 answers here were correct. Re-read the article and run the exercises again.',
     ru: 'В последних 10 ответах по теме меньше 80% верных. Перечитайте статью и пройдите упражнения ещё раз.',
+    uk: 'З ваших останніх 10 відповідей у цій темі правильних менше ніж 80 %. Перечитайте статтю й пройдіть вправи ще раз.',
+    de: 'Von deinen letzten 10 Antworten hier waren weniger als 80 % richtig. Lies den Artikel noch einmal und mach die Übungen erneut.',
   },
   days: {
     en: 'Come back on another day and answer one more item. The gap between sessions is what turns fluency into memory — accuracy inside a single sitting fades fast.',
     ru: 'Вернитесь в другой день и решите ещё одно задание. Именно перерыв между занятиями превращает беглость в память — точность внутри одного захода быстро исчезает.',
+    uk: 'Поверніться іншого дня й розв’яжіть ще одне завдання. Саме перерва між заняттями перетворює вправність на пам’ять — точність у межах одного підходу швидко зникає.',
+    de: 'Komm an einem anderen Tag wieder und löse noch eine Aufgabe. Erst der Abstand zwischen den Sessions macht aus flüssigem Antworten echtes Behalten — was in einer einzigen Sitzung klappt, verblasst schnell.',
   },
   cards: {
     en: "Review at least one flashcard from this topic's deck.",
     ru: 'Повторите хотя бы одну карточку из словаря темы.',
+    uk: 'Повторіть щонайменше одну картку з колоди цієї теми.',
+    de: 'Wiederhole mindestens eine Karte aus dem Deck dieses Themas.',
   },
 };
 

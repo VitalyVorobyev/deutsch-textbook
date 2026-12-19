@@ -39,31 +39,76 @@ const UI = {
   reenableTitle: {
     en: 'Turn local assistant hints back on',
     ru: 'Снова включить подсказки локального ассистента',
+    uk: 'Знову ввімкнути підказки локального асистента',
+    de: 'Hinweise des lokalen Assistenten wieder einschalten',
   },
-  title: { en: 'Local assistant', ru: 'Локальный ассистент' },
-  settings: { en: 'Assistant settings', ru: 'Настройки ассистента' },
-  model: { en: 'Model', ru: 'Модель' },
-  turnOff: { en: 'Turn the assistant off', ru: 'Выключить ассистента' },
-  reading: { en: 'The assistant is reading your text…', ru: 'Ассистент читает ваш текст…' },
-  noAnswer: { en: 'The assistant did not answer.', ru: 'Ассистент не ответил.' },
-  retry: { en: 'Try again', ru: 'Попробовать ещё раз' },
+  title: {
+    en: 'Local assistant',
+    ru: 'Локальный ассистент',
+    uk: 'Локальний асистент',
+    de: 'Lokaler Assistent',
+  },
+  settings: {
+    en: 'Assistant settings',
+    ru: 'Настройки ассистента',
+    uk: 'Налаштування асистента',
+    de: 'Einstellungen des Assistenten',
+  },
+  model: {
+    en: 'Model',
+    ru: 'Модель',
+    uk: 'Модель',
+    de: 'Modell',
+  },
+  turnOff: {
+    en: 'Turn the assistant off',
+    ru: 'Выключить ассистента',
+    uk: 'Вимкнути асистента',
+    de: 'Assistenten ausschalten',
+  },
+  reading: {
+    en: 'The assistant is reading your text…',
+    ru: 'Ассистент читает ваш текст…',
+    uk: 'Асистент читає ваш текст…',
+    de: 'Der Assistent liest deinen Text…',
+  },
+  noAnswer: {
+    en: 'The assistant did not answer.',
+    ru: 'Ассистент не ответил.',
+    uk: 'Асистент не відповів.',
+    de: 'Der Assistent hat nicht geantwortet.',
+  },
+  retry: {
+    en: 'Try again',
+    ru: 'Попробовать ещё раз',
+    uk: 'Спробувати ще раз',
+    de: 'Erneut versuchen',
+  },
   gone: {
     en: 'The assistant cannot produce useful hints right now — carry on without it.',
     ru: 'Ассистент сейчас не может дать полезные подсказки — продолжайте без него.',
+    uk: 'Зараз асистент не може дати корисних підказок — продовжуйте без нього.',
+    de: 'Der Assistent kann gerade keine brauchbaren Hinweise geben — mach ohne ihn weiter.',
   },
   nothingFlagged: {
     en: 'The assistant found nothing to flag.',
     ru: 'Ассистент не нашёл, к чему придраться.',
+    uk: 'Асистент не знайшов нічого, що варто позначити.',
+    de: 'Der Assistent hat nichts angemerkt.',
   },
   allResolved: {
     en: 'Your text no longer contains anything the assistant flagged.',
     ru: 'В тексте больше нет мест, которые ассистент отмечал.',
+    uk: 'У вашому тексті більше немає місць, які позначав асистент.',
+    de: 'In deinem Text ist nichts mehr, was der Assistent angemerkt hat.',
   },
   advisory: {
     en: 'The assistant never scores your writing and never affects progress.',
     ru: 'Ассистент не выставляет оценок и не влияет на прогресс.',
+    uk: 'Асистент ніколи не оцінює ваш текст і не впливає на прогрес.',
+    de: 'Der Assistent bewertet deinen Text nie und hat keinen Einfluss auf deinen Fortschritt.',
   },
-} as const satisfies Record<string, { en: string; ru: string }>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /** German labels stay always-visible, like every German content string. */
 const CATEGORY_LABELS: Record<WriteHintCategory, string> = {

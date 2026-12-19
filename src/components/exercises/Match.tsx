@@ -14,8 +14,8 @@ const rightKey = (r: RightSide): string => (typeof r === 'string' ? r : r.en);
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  errors: { en: 'Errors', ru: 'Ошибки' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  errors: { en: 'Errors', ru: 'Ошибки', uk: 'Помилки', de: 'Fehler' },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 export function Match({ item, lang, onResult, locked, onNext, nextLabel }: ItemProps<MatchItem>) {
   const rights = useMemo(() => shuffle(item.pairs.map((p) => p.right)), [item]);

@@ -8,11 +8,21 @@ import SpeakerButton from '../SpeakerButton';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  criterionMet: { en: 'Met', ru: 'Получилось' },
-  criterionNeedsWork: { en: 'Needs work', ru: 'Исправить' },
-  correctAnswer: { en: 'Correct answer: ', ru: 'Правильный ответ: ' },
-  alsoPossible: { en: 'Also possible:', ru: 'Также можно:' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  criterionMet: { en: 'Met', ru: 'Получилось', uk: 'Вдалося', de: 'Erfüllt' },
+  criterionNeedsWork: { en: 'Needs work', ru: 'Исправить', uk: 'Доопрацювати', de: 'Nachbessern' },
+  correctAnswer: {
+    en: 'Correct answer: ',
+    ru: 'Правильный ответ: ',
+    uk: 'Правильна відповідь: ',
+    de: 'Richtige Antwort: ',
+  },
+  alsoPossible: {
+    en: 'Also possible:',
+    ru: 'Также можно:',
+    uk: 'Також можна:',
+    de: 'Auch richtig:',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 export interface ItemResult {
   /** fully correct */

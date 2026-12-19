@@ -20,71 +20,139 @@ import AccountPanel from './AccountPanel';
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md).
     `{…}` placeholders are replaced by the caller. */
 const UI = {
-  writtenTo: { en: 'Written to {path}', ru: 'Сохранено в {path}' },
+  writtenTo: {
+    en: 'Written to {path}',
+    ru: 'Сохранено в {path}',
+    uk: 'Збережено в {path}',
+    de: 'Gespeichert unter {path}',
+  },
   writtenToCommit: {
     en: 'Written to {path} — commit it so the agent can tailor drills.',
     ru: 'Сохранено в {path} — закоммитьте, чтобы агент подобрал упражнения.',
+    uk: 'Збережено в {path} — закомітьте файл, щоб агент підібрав вправи.',
+    de: 'Gespeichert unter {path} — committe die Datei, damit der Agent passende Übungen zusammenstellen kann.',
   },
   downloadedDrop: {
     en: 'Snapshot saved. Drop it into progress/{id}/ in the repo so the agent can tailor drills.',
     ru: 'Снимок сохранён. Положите его в progress/{id}/ репозитория, чтобы агент подобрал упражнения.',
+    uk: 'Знімок збережено. Покладіть його в progress/{id}/ у репозиторії, щоб агент підібрав вправи.',
+    de: 'Sicherung gespeichert. Leg sie im Repository unter progress/{id}/ ab, damit der Agent passende Übungen zusammenstellen kann.',
   },
   replaceConfirm: {
     en: 'Replace ALL progress in this profile with the imported snapshot? This cannot be undone.',
     ru: 'Заменить ВЕСЬ прогресс этого профиля импортируемым снимком? Отменить нельзя.',
+    uk: 'Замінити ВЕСЬ прогрес цього профілю імпортованим знімком? Скасувати це буде неможливо.',
+    de: 'Den GESAMTEN Fortschritt dieses Profils durch die importierte Sicherung ersetzen? Das lässt sich nicht rückgängig machen.',
   },
-  replaced: { en: 'Progress replaced.', ru: 'Прогресс заменён.' },
-  merged: { en: 'Progress merged.', ru: 'Прогресс объединён.' },
+  replaced: {
+    en: 'Progress replaced.',
+    ru: 'Прогресс заменён.',
+    uk: 'Прогрес замінено.',
+    de: 'Fortschritt ersetzt.',
+  },
+  merged: {
+    en: 'Progress merged.',
+    ru: 'Прогресс объединён.',
+    uk: 'Прогрес об’єднано.',
+    de: 'Fortschritt zusammengeführt.',
+  },
   replacedSynced: {
     en: 'Progress replaced and uploaded.',
     ru: 'Прогресс заменён и отправлен в облако.',
+    uk: 'Прогрес замінено й надіслано в хмару.',
+    de: 'Fortschritt ersetzt und in die Cloud hochgeladen.',
   },
   mergedSynced: {
     en: 'Progress merged and uploaded.',
     ru: 'Прогресс объединён и отправлен в облако.',
+    uk: 'Прогрес об’єднано й надіслано в хмару.',
+    de: 'Fortschritt zusammengeführt und in die Cloud hochgeladen.',
   },
   datenLead: {
     en: 'Where your progress lives, and how to move or back it up — on this device always, in the cloud if you connect an account.',
     ru: 'Где хранится ваш прогресс и как его перенести или сохранить — на этом устройстве всегда, а в облаке — если подключить аккаунт.',
+    uk: 'Де зберігається ваш прогрес і як його перенести чи створити резервну копію: на цьому пристрої — завжди, у хмарі — якщо підключити обліковий запис.',
+    de: 'Wo dein Fortschritt gespeichert ist und wie du ihn überträgst oder sicherst: auf diesem Gerät immer, in der Cloud, wenn du ein Konto verbindest.',
   },
   importCloudNote: {
     en: 'If a cloud account is connected, the loaded file is uploaded automatically.',
     ru: 'Если подключён облачный аккаунт, загруженная копия автоматически отправится в облако.',
+    uk: 'Якщо підключено обліковий запис, імпортований файл автоматично потрапляє в хмару.',
+    de: 'Wenn ein Konto verbunden ist, wird die importierte Datei automatisch in die Cloud hochgeladen.',
   },
-  importFailed: { en: 'Import failed: {reason}', ru: 'Не удалось импортировать: {reason}' },
-  exportBtn: { en: 'Export progress', ru: 'Экспорт прогресса' },
-  importMergeBtn: { en: 'Import (merge)', ru: 'Импорт (объединить)' },
-  replaceBtn: { en: 'Replace…', ru: 'Заменить…' },
-  syncFolder: { en: 'Sync folder:', ru: 'Папка синхронизации:' },
-  changeBtn: { en: 'Change…', ru: 'Изменить…' },
+  importFailed: {
+    en: 'Import failed: {reason}',
+    ru: 'Не удалось импортировать: {reason}',
+    uk: 'Не вдалося імпортувати: {reason}',
+    de: 'Import fehlgeschlagen: {reason}',
+  },
+  exportBtn: {
+    en: 'Export progress',
+    ru: 'Экспорт прогресса',
+    uk: 'Експортувати прогрес',
+    de: 'Fortschritt exportieren',
+  },
+  importMergeBtn: {
+    en: 'Import (merge)',
+    ru: 'Импорт (объединить)',
+    uk: 'Імпорт (об’єднати)',
+    de: 'Importieren (zusammenführen)',
+  },
+  replaceBtn: {
+    en: 'Replace…',
+    ru: 'Заменить…',
+    uk: 'Замінити…',
+    de: 'Ersetzen…',
+  },
+  syncFolder: {
+    en: 'Sync folder:',
+    ru: 'Папка синхронизации:',
+    uk: 'Папка синхронізації:',
+    de: 'Sync-Ordner:',
+  },
+  changeBtn: {
+    en: 'Change…',
+    ru: 'Изменить…',
+    uk: 'Змінити…',
+    de: 'Ändern…',
+  },
   autoSyncTauri: {
     en: 'Auto-sync is on: every change writes a snapshot to the sync folder. Point it at your repo clone’s progress/ folder so the agent can tailor drills.',
     ru: 'Автосинхронизация включена: каждое изменение записывает снимок в папку синхронизации. Укажите папку progress/ клона репозитория, чтобы агент подбирал упражнения.',
+    uk: 'Автосинхронізацію ввімкнено: кожна зміна записує знімок у папку синхронізації. Вкажіть папку progress/ у клоні репозиторію, щоб агент підбирав вправи.',
+    de: 'Die automatische Synchronisierung ist an: Jede Änderung schreibt eine Sicherung in den Sync-Ordner. Wähle den Ordner progress/ in deinem Klon des Repositorys, damit der Agent passende Übungen zusammenstellen kann.',
   },
   autoSyncDev: {
     en: 'Auto-sync is on: while bun run dev is running, every change is written to progress/ automatically. Export is for the deployed site.',
     ru: 'Автосинхронизация включена: пока работает bun run dev, каждое изменение автоматически записывается в progress/. Экспорт нужен для задеплоенного сайта.',
+    uk: 'Автосинхронізацію ввімкнено: поки працює bun run dev, кожна зміна автоматично записується в progress/. Експорт потрібен для розгорнутого сайту.',
+    de: 'Die automatische Synchronisierung ist an: Solange bun run dev läuft, wird jede Änderung automatisch in progress/ geschrieben. Der Export ist für die veröffentlichte Website gedacht.',
   },
-} as const satisfies Record<string, { en: string; ru: string }>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /**
  * The import boundary validates with Zod, and a ZodError's `message` is a JSON dump of every
  * issue it found — useless to a learner who picked the wrong file. Say what actually happened.
  */
-function importErrorReason(error: unknown): { en: string; ru: string } {
+function importErrorReason(error: unknown): { en: string; ru: string; uk: string; de: string } {
   if (error instanceof SyntaxError) {
-    return { en: 'that file is not JSON.', ru: 'этот файл не является JSON.' };
+    return {
+      en: 'that file is not JSON.',
+      ru: 'этот файл не является JSON.',
+      uk: 'цей файл не у форматі JSON.',
+      de: 'Diese Datei ist kein JSON.',
+    };
   }
   if (error && typeof error === 'object' && 'issues' in error) {
     return {
       en: 'that file is not a valid Deutsch-Atlas progress snapshot.',
       ru: 'этот файл не является корректным снимком прогресса Deutsch-Atlas.',
+      uk: 'цей файл не є коректним знімком прогресу Deutsch-Atlas.',
+      de: 'Diese Datei ist keine gültige Deutsch-Atlas-Sicherung.',
     };
   }
-  return {
-    en: error instanceof Error ? error.message : String(error),
-    ru: error instanceof Error ? error.message : String(error),
-  };
+  const raw = error instanceof Error ? error.message : String(error);
+  return { en: raw, ru: raw, uk: raw, de: raw };
 }
 
 /**
@@ -310,7 +378,7 @@ export default function KontoPanel() {
                 </dt>
                 <dd className="text-right">
                   <span className="font-mono text-xs">{e.surface}</span>{' '}
-                  {new Date(e.at).toLocaleString()}{' '}
+                  {new Date(e.at).toLocaleString('de-DE')}{' '}
                   <span className="tabular-nums">
                     ({Math.round(e.waitedMs / 1000)} s, {e.attempts}×)
                   </span>{' '}
@@ -359,7 +427,7 @@ export default function KontoPanel() {
               <>
                 {' · '}
                 <span className="tabular-nums text-xs">
-                  {new Date(legacyStore.modifiedAt * 1000).toLocaleDateString()}
+                  {new Date(legacyStore.modifiedAt * 1000).toLocaleDateString('de-DE')}
                 </span>
               </>
             )}

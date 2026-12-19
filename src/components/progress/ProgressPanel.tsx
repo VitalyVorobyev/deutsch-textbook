@@ -37,11 +37,18 @@ const UI = {
   untouched: {
     en: 'Nothing to show yet. Answer your first exercise or review your first flashcard, and this page fills up: what you practised, on which days, and which confusions keep costing you points.',
     ru: 'Пока показывать нечего. Решите первое упражнение или повторите первую карточку — и эта страница заполнится: что вы отрабатывали, в какие дни и какие ошибки повторяются чаще всего.',
+    uk: 'Поки що тут порожньо. Виконайте першу вправу або повторіть першу картку — і ця сторінка заповниться: що ви відпрацьовували, у які дні та які плутанини найчастіше коштують вам балів.',
+    de: 'Hier gibt es noch nichts zu sehen. Löse deine erste Übung oder wiederhole deine erste Karte, dann füllt sich die Seite: was du geübt hast, an welchen Tagen und welche Verwechslungen dich immer wieder Punkte kosten.',
   },
-  answers: { en: 'Answers', ru: 'Ответов' },
-  accuracy: { en: 'Accuracy', ru: 'Точность' },
-  cardsStarted: { en: 'Cards started', ru: 'Карточек начато' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  answers: { en: 'Answers', ru: 'Ответов', uk: 'Відповідей', de: 'Antworten' },
+  accuracy: { en: 'Accuracy', ru: 'Точность', uk: 'Точність', de: 'Trefferquote' },
+  cardsStarted: {
+    en: 'Cards started',
+    ru: 'Карточек начато',
+    uk: 'Розпочато карток',
+    de: 'Begonnene Karten',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 interface Props {
   /** Every deck as headwords: the vocabulary bars need card identities, never card content.

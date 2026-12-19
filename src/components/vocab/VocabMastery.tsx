@@ -13,7 +13,7 @@ import {
   type WordMastery,
   type WordRollup,
 } from '../../lib/vocab-mastery';
-import { pick, type ExplainText } from '../../lib/prefs';
+import { pick } from '../../lib/prefs';
 import { t, type StringKey } from '../../lib/strings';
 import { useExplainLang, useUiLang } from '../hooks';
 import { Tip } from '../Tip';
@@ -25,15 +25,18 @@ const COLORS: Record<WordMastery, string> = {
   established: 'bg-sky-400 dark:bg-sky-700',
   strong: 'bg-emerald-500 dark:bg-emerald-700',
 };
-const LABELS: Record<WordMastery, { en: string; ru: string }> = {
-  new: { en: 'New', ru: 'Новые' },
-  learning: { en: 'Learning', ru: 'Изучаются' },
-  established: { en: 'Established', ru: 'Закрепляются' },
-  strong: { en: 'Strong', ru: 'Прочные' },
+const LABELS: Record<WordMastery, { en: string; ru: string; uk: string; de: string }> = {
+  new: { en: 'New', ru: 'Новые', uk: 'Нові', de: 'Neu' },
+  learning: { en: 'Learning', ru: 'Изучаются', uk: 'Вивчаються', de: 'Im Lernen' },
+  established: { en: 'Established', ru: 'Закрепляются', uk: 'Закріплюються', de: 'Gefestigt' },
+  strong: { en: 'Strong', ru: 'Прочные', uk: 'Міцні', de: 'Sicher' },
 };
 
 /** What each counted status means — the rule `wordMastery` applies, worded for the learner. */
-const DEFINITIONS: Record<Exclude<WordMastery, 'new'>, ExplainText> = {
+const DEFINITIONS: Record<
+  Exclude<WordMastery, 'new'>,
+  { en: string; ru: string; uk: string; de: string }
+> = {
   learning: {
     en: 'Learning — practised, but not yet past the learning steps in every direction',
     ru: 'Изучаются — уже в работе, но ещё не прошли этап заучивания во всех направлениях',
@@ -62,20 +65,39 @@ const NUMBER_COLORS: Record<(typeof COUNTED)[number], string> = {
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  legendAria: { en: 'Vocabulary status legend', ru: 'Легенда статусов слов' },
+  legendAria: {
+    en: 'Vocabulary status legend',
+    ru: 'Легенда статусов слов',
+    uk: 'Легенда статусів слів',
+    de: 'Legende: Lernstand der Wörter',
+  },
   uniqueWords: {
     en: 'These are the unique headwords in the course: two card directions count as one word.',
     ru: 'Показаны уникальные слова курса: два направления карточек считаются одним словом.',
+    uk: 'Тут показано окремі слова курсу: два напрямки карток рахуються як одне слово.',
+    de: 'Gezählt werden die einzelnen Wörter des Kurses: Die beiden Kartenrichtungen zählen als ein Wort.',
   },
-  currentlyAuthored: { en: 'currently authored', ru: 'сейчас в курсе' },
+  currentlyAuthored: {
+    en: 'currently authored',
+    ru: 'сейчас в курсе',
+    uk: 'зараз у курсі',
+    de: 'bisher im Kurs',
+  },
   // A `cards: recognition` word has one card, not two, so it can never show production
   // evidence. Saying so HERE matters more than in VocabTable.astro: an unowned completion
   // deck — exactly what recognition-only entries are for — is only ever reached through
   // /vocab/[id], which renders this component and not that table.
-  recognitionOnly: { en: 'understand only', ru: 'только на понимание' },
+  recognitionOnly: {
+    en: 'understand only',
+    ru: 'только на понимание',
+    uk: 'лише на розуміння',
+    de: 'nur verstehen',
+  },
   recognitionOnlyWhy: {
     en: 'One card only: this word is here to be understood, not produced.',
     ru: 'Только одна карточка: это слово нужно понимать, а не воспроизводить.',
+    uk: 'Лише одна картка: це слово треба розуміти, а не відтворювати.',
+    de: 'Nur eine Karte: Dieses Wort sollst du verstehen, nicht selbst verwenden.',
   },
   areaTotal: {
     en: 'Words in this area',
@@ -83,7 +105,7 @@ const UI = {
     uk: 'Слів у цьому розділі',
     de: 'Wörter in diesem Bereich',
   },
-} as const satisfies Record<string, ExplainText>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 function MasteryLegend() {
   const lang = useExplainLang();
@@ -345,7 +367,7 @@ export function VocabWordTable({ cards }: { cards: CardDef[] }) {
                           <p>
                             {t('vocab.dueDate', uiLang).replace(
                               '{date}',
-                              new Date(card.due).toLocaleDateString(),
+                              new Date(card.due).toLocaleDateString('de-DE'),
                             )}
                           </p>
                         )}

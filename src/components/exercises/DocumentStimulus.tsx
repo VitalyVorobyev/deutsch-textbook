@@ -6,9 +6,19 @@ import { useExplainLang, useUiLang } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  openFull: { en: 'Open document at full size', ru: 'Открыть документ крупно' },
-  textVersion: { en: 'Text version of the document', ru: 'Текстовая версия документа' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  openFull: {
+    en: 'Open document at full size',
+    ru: 'Открыть документ крупно',
+    uk: 'Відкрити документ у повному розмірі',
+    de: 'Dokument in voller Größe öffnen',
+  },
+  textVersion: {
+    en: 'Text version of the document',
+    ru: 'Текстовая версия документа',
+    uk: 'Текстова версія документа',
+    de: 'Textfassung des Dokuments',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 export default function DocumentStimulus({ document }: { document: VisualDocument }) {
   const lang = useExplainLang();
