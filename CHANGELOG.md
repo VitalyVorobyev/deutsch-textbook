@@ -13,6 +13,12 @@ GitHub Release notes.
 
 ### Added
 
+- **Entdecken is part of Üben, and Heute offers one piece a day.** The reading material is the
+  fourth tab of *Üben* (Karten · Training · Prüfung · Entdecken) instead of a tab under *Über*.
+  Below the day's work, *Heute* shows one optional line, *Zum Lesen*, with a piece at your level.
+  A piece you have read to its end is not offered again; one you only opened is. The offer changes
+  every day and is never part of the session. A snapshot written by this version needs this
+  version of the desktop app to be read.
 - **B1: more written practice under Anwenden.** Every B1 topic's *Anwenden* now has five or six
   items: 42 new translations and 2 writing tasks, each in an everyday situation (a letter to the
   landlord, a hotel complaint, a report at work) and each asking for the topic's structure
