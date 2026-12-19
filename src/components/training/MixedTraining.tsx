@@ -47,15 +47,27 @@ const SESSION_SIZE = 15;
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  building: { en: 'Building your session…', ru: 'Собираем тренировку…' },
+  building: {
+    en: 'Building your session…',
+    ru: 'Собираем тренировку…',
+    uk: 'Збираємо тренування…',
+    de: 'Dein Training wird zusammengestellt …',
+  },
   emptyHint: {
     en: 'Open a topic and read its article — its exercises will show up in training.',
     ru: 'Откройте тему и прочитайте статью — её упражнения появятся в тренировке.',
+    uk: 'Відкрийте тему й прочитайте статтю — її вправи з’являться в тренуванні.',
+    de: 'Öffne ein Thema und lies den Artikel — dann kommen seine Übungen ins Training.',
   },
-  byTopic: { en: 'Breakdown by topic:', ru: 'Результат по темам:' },
-  practice: { en: 'practice', ru: 'практика' },
-  results: { en: 'Results', ru: 'Результат' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  byTopic: {
+    en: 'Breakdown by topic:',
+    ru: 'Результат по темам:',
+    uk: 'Результат за темами:',
+    de: 'Ergebnis nach Themen:',
+  },
+  practice: { en: 'practice', ru: 'практика', uk: 'практика', de: 'Übung' },
+  results: { en: 'Results', ru: 'Результат', uk: 'Результат', de: 'Ergebnis' },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 interface Answered {
   uid: string;

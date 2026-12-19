@@ -25,9 +25,16 @@ const UI = {
   waiting: {
     en: '{n} delayed checks are waiting — more than one ordinary session serves.',
     ru: 'Отложенных проверок в очереди: {n} — больше, чем помещается в обычную сессию.',
+    uk: 'Відкладених перевірок у черзі: {n} — більше, ніж уміщається у звичайну сесію.',
+    de: '{n} Abstandsproben warten — mehr, als eine normale Session schafft.',
   },
-  clear: { en: 'Clear up to twelve in one visit', ru: 'Разобрать до двенадцати за один визит' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  clear: {
+    en: 'Clear up to twelve in one visit',
+    ru: 'Разобрать до двенадцати за один визит',
+    uk: 'Пройти до дванадцяти за один раз',
+    de: 'Bis zu zwölf auf einmal erledigen',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 interface Props {
   /** derived at build time from the content (probeFamilies in src/lib/probes.ts) */

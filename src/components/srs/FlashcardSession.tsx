@@ -43,12 +43,27 @@ import { useExplainLang, useUiLang } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  allDone: { en: 'All done for now!', ru: 'На сегодня всё!' },
-  cardsReviewed: { en: 'Cards reviewed', ru: 'Карточек повторено' },
-  noCardsDue: { en: 'No cards due for review.', ru: 'Нет карточек к повторению.' },
-  remaining: { en: 'Remaining', ru: 'Осталось' },
-  reveal: { en: 'Reveal', ru: 'Показать' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  allDone: {
+    en: 'All done for now!',
+    ru: 'На сегодня всё!',
+    uk: 'На сьогодні все!',
+    de: 'Für jetzt ist alles geschafft!',
+  },
+  cardsReviewed: {
+    en: 'Cards reviewed',
+    ru: 'Карточек повторено',
+    uk: 'Повторено карток',
+    de: 'Wiederholte Karten',
+  },
+  noCardsDue: {
+    en: 'No cards due for review.',
+    ru: 'Нет карточек к повторению.',
+    uk: 'Немає карток до повторення.',
+    de: 'Keine Karten fällig.',
+  },
+  remaining: { en: 'Remaining', ru: 'Осталось', uk: 'Залишилося', de: 'Noch übrig' },
+  reveal: { en: 'Reveal', ru: 'Показать', uk: 'Показати', de: 'Antwort zeigen' },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 interface Props {
   cards: CardDef[];

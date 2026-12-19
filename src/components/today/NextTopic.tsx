@@ -16,14 +16,31 @@ import { useExplainLang, useProgressSyncRound } from '../hooks';
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md).
     `{…}` placeholders are replaced by the caller. */
 const UI = {
-  nextTopic: { en: 'Suggested next topic', ru: 'Следующая тема' },
-  allLessons: { en: 'All lessons complete', ru: 'Все уроки пройдены' },
+  nextTopic: {
+    en: 'Suggested next topic',
+    ru: 'Следующая тема',
+    uk: 'Наступна тема',
+    de: 'Vorschlag für das nächste Thema',
+  },
+  allLessons: {
+    en: 'All lessons complete',
+    ru: 'Все уроки пройдены',
+    uk: 'Усі уроки пройдено',
+    de: 'Alle Lektionen abgeschlossen',
+  },
   measure: {
     en: 'Measure what you can already do at this level.',
     ru: 'Проверьте, что вы уже умеете на этом уровне.',
+    uk: 'Перевірте, що ви вже вмієте на цьому рівні.',
+    de: 'Prüf, was du auf diesem Niveau schon kannst.',
   },
-  masteredOf: { en: 'Topics mastered: {done} of {total}', ru: 'Освоено тем: {done} из {total}' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  masteredOf: {
+    en: 'Topics mastered: {done} of {total}',
+    ru: 'Освоено тем: {done} из {total}',
+    uk: 'Опановано тем: {done} із {total}',
+    de: 'Gemeisterte Themen: {done} von {total}',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 interface Props {
   /** topic ids in recommended-path order (getCurriculum().spine) */
@@ -93,12 +110,18 @@ export default function NextTopic({ spine, nodes, checkpoints = NO_CHECKPOINTS }
               {suggestion.title_de}
             </span>
             <span className="mt-0.5 block text-sm text-stone-500 dark:text-stone-400">
-              {pick(lang, {
-                en: suggestion.title_en,
-                ru: suggestion.title_ru,
-                uk: suggestion.title_uk,
-              })}{' '}
-              · {suggestion.level}
+              {/* Under de the German title above is the title: only the level follows it. */}
+              {[
+                pick(lang, {
+                  en: suggestion.title_en,
+                  ru: suggestion.title_ru,
+                  uk: suggestion.title_uk,
+                  de: '',
+                }),
+                suggestion.level,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
             </span>
           </a>
         </>

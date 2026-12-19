@@ -81,24 +81,50 @@ const STEP_LABELS: Record<Step, StringKey> = {
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  skipped: { en: 'skipped', ru: 'пропущено' },
+  skipped: { en: 'skipped', ru: 'пропущено', uk: 'пропущено', de: 'übersprungen' },
   doneTodayHint: {
     en: "Today's session is already done. Want to run another one anyway?",
     ru: 'Сессия на сегодня уже завершена. Хотите пройти ещё одну?',
+    uk: 'Сесію на сьогодні вже завершено. Хочете пройти ще одну?',
+    de: 'Die Session für heute ist schon erledigt. Möchtest du trotzdem noch eine machen?',
   },
   learnHint: {
     en: "Read the article and try the exercises on its page — that's your learning step for today.",
     ru: 'Прочитайте статью и выполните упражнения на её странице — это ваш учебный шаг на сегодня.',
+    uk: 'Прочитайте статтю й виконайте вправи на її сторінці — це ваш навчальний крок на сьогодні.',
+    de: 'Lies den Artikel und mach die Übungen auf seiner Seite — das ist heute dein Lernschritt.',
   },
-  summary: { en: 'Session summary', ru: 'Итог сессии' },
-  delayedChecks: { en: 'Delayed checks', ru: 'Проверок через время' },
-  cardsReviewed: { en: 'Cards reviewed', ru: 'Карточек повторено' },
+  summary: {
+    en: 'Session summary',
+    ru: 'Итог сессии',
+    uk: 'Підсумок сесії',
+    de: 'Zusammenfassung',
+  },
+  delayedChecks: {
+    en: 'Delayed checks',
+    ru: 'Проверок через время',
+    uk: 'Відкладених перевірок',
+    de: 'Abstandsproben',
+  },
+  cardsReviewed: {
+    en: 'Cards reviewed',
+    ru: 'Карточек повторено',
+    uk: 'Повторено карток',
+    de: 'Wiederholte Karten',
+  },
   patternReviewed: {
     en: 'Form and pattern cards reviewed',
     ru: 'Карточек на формы и конструкции повторено',
+    uk: 'Повторено карток на форми й конструкції',
+    de: 'Wiederholte Karten zu Formen & Mustern',
   },
-  itemsAnswered: { en: 'Exercise items answered', ru: 'Упражнений отвечено' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  itemsAnswered: {
+    en: 'Exercise items answered',
+    ru: 'Упражнений отвечено',
+    uk: 'Виконано вправ',
+    de: 'Beantwortete Aufgaben',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 const RESUME_SURFACE = 'session';
 

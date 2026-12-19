@@ -29,6 +29,7 @@ interface Figure {
   en: string;
   ru: string;
   uk: string;
+  de: string;
 }
 
 const figures: Record<View, Figure> = {
@@ -45,6 +46,7 @@ const figures: Record<View, Figure> = {
     en: 'Three versions of one sentence stand one below the other, in the same columns. The first column changes from row to row: Nina, then Heute, then Im Büro. The second column is the same in all three rows: the conjugated verb arbeitet. When Nina is not in the first column, she stands in the third, right after the verb.',
     ru: 'Три варианта одного предложения стоят друг под другом в одних и тех же колонках. Первая колонка меняется от строки к строке: Nina, затем Heute, затем Im Büro. Вторая колонка во всех трёх строках одна и та же — спрягаемый глагол arbeitet. Когда Nina не стоит в первой колонке, она оказывается в третьей, сразу после глагола.',
     uk: 'Три варіанти одного речення стоять одне під одним у тих самих колонках. Перша колонка змінюється від рядка до рядка: Nina, потім Heute, потім Im Büro. Друга колонка в усіх трьох рядках та сама — відмінюване дієслово arbeitet. Коли Nina не стоїть у першій колонці, вона опиняється в третій, одразу після дієслова.',
+    de: 'Drei Fassungen eines Satzes stehen untereinander in denselben Spalten. Die erste Spalte wechselt von Zeile zu Zeile: Nina, dann Heute, dann Im Büro. Die zweite Spalte ist in allen drei Zeilen gleich: das konjugierte Verb arbeitet. Wenn Nina nicht in der ersten Spalte steht, steht sie in der dritten, direkt nach dem Verb.',
   },
   separable: {
     title: 'anrufen: ruft … an',
@@ -60,6 +62,7 @@ const figures: Record<View, Figure> = {
     en: 'Three sentences with anrufen stand one below the other, in the same columns. In every row ruft is in the second column and the prefix an in the last one; a bracket joins the two. Only the space between them grows: nothing, then ihre Mutter, then heute Abend ihre Mutter.',
     ru: 'Три предложения с anrufen стоят друг под другом в одних и тех же колонках. В каждой строке ruft стоит во второй колонке, а приставка an — в последней; их соединяет скобка. Растёт только середина: сначала она пустая, потом в ней ihre Mutter, потом heute Abend ihre Mutter.',
     uk: 'Три речення з anrufen стоять одне під одним у тих самих колонках. У кожному рядку ruft стоїть у другій колонці, а префікс an — в останній; їх з’єднує дужка. Росте лише середина: спершу вона порожня, потім у ній ihre Mutter, потім heute Abend ihre Mutter.',
+    de: 'Drei Sätze mit anrufen stehen untereinander in denselben Spalten. In jeder Zeile steht ruft in der zweiten Spalte und die Vorsilbe an in der letzten; eine Klammer verbindet beide. Nur der Raum dazwischen wächst: zuerst nichts, dann ihre Mutter, dann heute Abend ihre Mutter.',
   },
   modal: {
     title: 'Modalverb und Infinitiv bilden eine Klammer',
@@ -75,6 +78,7 @@ const figures: Record<View, Figure> = {
     en: 'Three sentences stand one below the other, in the same columns. In every row the conjugated modal muss is in the second column and the infinitive arbeiten in the last one; a bracket joins the two. The rest of the sentence sits between them, and in the third row Am Samstag has moved to the front without changing either verb position.',
     ru: 'Три предложения стоят друг под другом в одних и тех же колонках. В каждой строке спрягаемый модальный глагол muss стоит во второй колонке, а инфинитив arbeiten — в последней; их соединяет скобка. Остальные слова помещаются между ними, а в третьей строке Am Samstag вынесено в начало — и оба глагола остались на своих местах.',
     uk: 'Три речення стоять одне під одним у тих самих колонках. У кожному рядку відмінюване модальне дієслово muss стоїть у другій колонці, а інфінітив arbeiten — в останній; їх з’єднує дужка. Решта слів уміщується між ними, а в третьому рядку Am Samstag винесено на початок — і обидва дієслова лишилися на своїх місцях.',
+    de: 'Drei Sätze stehen untereinander in denselben Spalten. In jeder Zeile steht das konjugierte Modalverb muss in der zweiten Spalte und der Infinitiv arbeiten in der letzten; eine Klammer verbindet beide. Der Rest des Satzes steht dazwischen. In der dritten Zeile ist Am Samstag nach vorn gerückt, und beide Verben bleiben trotzdem an ihrem Platz.',
   },
   perfekt: {
     title: 'Hilfsverb und Partizip bilden eine Klammer',
@@ -90,6 +94,7 @@ const figures: Record<View, Figure> = {
     en: 'Three sentences stand one below the other, in the same columns. In every row the auxiliary hat is in the second column and the participle aufgebaut in the last one; a bracket joins the two. The rest of the sentence sits between them, and in the third row Gestern has moved to the front without changing either verb position.',
     ru: 'Три предложения стоят друг под другом в одних и тех же колонках. В каждой строке вспомогательный глагол hat стоит во второй колонке, а причастие aufgebaut — в последней; их соединяет скобка. Остальные слова помещаются между ними, а в третьей строке Gestern вынесено в начало — и обе части сказуемого остались на своих местах.',
     uk: 'Три речення стоять одне під одним у тих самих колонках. У кожному рядку допоміжне дієслово hat стоїть у другій колонці, а дієприкметник aufgebaut — в останній; їх з’єднує дужка. Решта слів уміщується між ними, а в третьому рядку Gestern винесено на початок — і обидві частини присудка лишилися на своїх місцях.',
+    de: 'Drei Sätze stehen untereinander in denselben Spalten. In jeder Zeile steht das Hilfsverb hat in der zweiten Spalte und das Partizip II aufgebaut in der letzten; eine Klammer verbindet beide. Der Rest des Satzes steht dazwischen. In der dritten Zeile ist Gestern nach vorn gerückt, und beide Verbteile bleiben trotzdem an ihrem Platz.',
   },
   subordinate: {
     title: 'Im Nebensatz geht das Verb ans Ende',
@@ -109,6 +114,7 @@ const figures: Record<View, Figure> = {
     en: 'The same sentence stands twice, in the same columns. As a main clause, the conjugated verb muss is in the Position 2 column. As a weil clause, that slot is empty and drawn with a dashed outline; muss now stands in the last column, after arbeiten. Everything else has kept its place.',
     ru: 'Одно и то же предложение стоит дважды в одних и тех же колонках. В главном предложении спрягаемый глагол muss стоит в колонке «Position 2». В придаточном с weil это место пустое и обведено пунктиром, а muss стоит в последней колонке, после arbeiten. Все остальные слова остались на своих местах.',
     uk: 'Те саме речення стоїть двічі в тих самих колонках. У головному реченні відмінюване дієслово muss стоїть у колонці «Position 2». У підрядному з weil це місце порожнє й обведене пунктиром, а muss стоїть в останній колонці, після arbeiten. Усі інші слова лишилися на своїх місцях.',
+    de: 'Derselbe Satz steht zweimal in denselben Spalten. Als Hauptsatz steht das konjugierte Verb muss in der Spalte „Position 2“. Im Nebensatz mit weil ist dieser Platz leer und gestrichelt umrandet; muss steht jetzt in der letzten Spalte, nach arbeiten. Alle anderen Wörter bleiben an ihrem Platz.',
   },
   indirect: {
     title: 'Die Frage wird zum Nebensatz',
@@ -128,6 +134,7 @@ const figures: Record<View, Figure> = {
     en: 'The same question stands twice, in the same columns. Asked directly, the conjugated verb beginnt follows the question word wann in the Position 2 column. After Weißt du, the question word is still first, the verb slot is empty and drawn with a dashed outline, and beginnt stands in the last column.',
     ru: 'Один и тот же вопрос стоит дважды в одних и тех же колонках. В прямом вопросе спрягаемый глагол beginnt идёт сразу за вопросительным словом wann, в колонке «Position 2». После Weißt du вопросительное слово по-прежнему первое, место глагола пустое и обведено пунктиром, а beginnt стоит в последней колонке.',
     uk: 'Те саме питання стоїть двічі в тих самих колонках. У прямому питанні відмінюване дієслово beginnt іде одразу за питальним словом wann, у колонці «Position 2». Після Weißt du питальне слово так само перше, місце дієслова порожнє й обведене пунктиром, а beginnt стоїть в останній колонці.',
+    de: 'Dieselbe Frage steht zweimal in denselben Spalten. In der direkten Frage folgt das konjugierte Verb beginnt dem Fragewort wann, in der Spalte „Position 2“. Nach Weißt du steht das Fragewort weiterhin am Anfang, der Platz des Verbs ist leer und gestrichelt umrandet, und beginnt steht in der letzten Spalte.',
   },
   zu: {
     title: 'Der zu-Infinitiv steht am Ende',
@@ -141,6 +148,7 @@ const figures: Record<View, Figure> = {
     en: 'Two sentences stand one below the other, in the same columns. In both, the conjugated verb versucht is in the second column and the infinitive with zu in the last one. With kommen, zu is a separate word in front of the infinitive. With the separable verb aufstehen, zu is written inside the word, between auf and stehen.',
     ru: 'Два предложения стоят друг под другом в одних и тех же колонках. В обоих спрягаемый глагол versucht стоит во второй колонке, а инфинитив с zu — в последней. С kommen частица zu пишется отдельным словом перед инфинитивом. С отделяемым глаголом aufstehen она пишется внутри слова, между auf и stehen.',
     uk: 'Два речення стоять одне під одним у тих самих колонках. В обох відмінюване дієслово versucht стоїть у другій колонці, а інфінітив із zu — в останній. З kommen частка zu пишеться окремим словом перед інфінітивом. З відокремлюваним дієсловом aufstehen вона пишеться всередині слова, між auf і stehen.',
+    de: 'Zwei Sätze stehen untereinander in denselben Spalten. In beiden steht das konjugierte Verb versucht in der zweiten Spalte und der Infinitiv mit zu in der letzten. Bei kommen steht zu als eigenes Wort vor dem Infinitiv. Beim trennbaren Verb aufstehen steht zu im Wort, zwischen auf und stehen.',
   },
 };
 
@@ -190,6 +198,7 @@ const parts = (text: string) =>
     <p class="lang-en">{figure.en}</p>
     <p class="lang-ru">{figure.ru}</p>
     <p class="lang-uk">{figure.uk}</p>
+    <p class="lang-de">{figure.de}</p>
   </div>
 </LearningFigure>
 

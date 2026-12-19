@@ -48,6 +48,7 @@ const documents = Object.fromEntries(
       <span class="lang-en">Timed runs of the official Goethe-Institut practice sets: Hören, Lesen and Schreiben with the real answer sheets, Sprechen as task cards. The materials stay on this device and are never part of the public site. Results sync with your progress but never count toward mastery; the free Schreiben part is a self-assessment against the printed criteria.</span>
       <span class="lang-ru">Прогон официальных тренировочных комплектов Гёте-Института на время: Hören, Lesen и Schreiben с настоящими бланками ответов, Sprechen в виде карточек с заданиями. Материалы остаются на этом устройстве и не входят в публичный сайт. Результаты синхронизируются вместе с прогрессом, но на освоение тем не влияют; свободную часть Schreiben вы оцениваете сами по печатным критериям.</span>
       <span class="lang-uk">Проходження офіційних тренувальних комплектів Ґете-Інституту на час: Hören, Lesen і Schreiben зі справжніми бланками відповідей, Sprechen у вигляді карток із завданнями. Матеріали залишаються на цьому пристрої й не входять до публічного сайту. Результати синхронізуються разом із прогресом, але на опанування тем не впливають; вільну частину Schreiben ви оцінюєте самі за друкованими критеріями.</span>
+      <span class="lang-de">Die offiziellen Übungssätze des Goethe-Instituts mit Zeitlimit: Hören, Lesen und Schreiben mit den echten Antwortbögen, Sprechen als Aufgabenkarten. Die Materialien bleiben auf diesem Gerät und sind nie Teil der öffentlichen Website. Die Ergebnisse werden mit deinem Fortschritt synchronisiert, zählen aber nie für den Lernstand; den freien Teil Schreiben bewertest du selbst anhand der gedruckten Kriterien.</span>
     </p>
     <GoetheExamSimulator client:only="react" level={level} />
   </section>
@@ -64,6 +65,7 @@ const documents = Object.fromEntries(
           <span class="lang-en">Original tasks in the exam's formats, always available. Open writing and speaking are saved as unverified practice: compare your response with the model; they do not raise measured mastery.</span>
           <span class="lang-ru">Собственные задания в форматах экзамена, доступные всегда. Свободное письмо и говорение сохраняются как непроверенная практика: сравнивайте ответ с образцом; эти задания не повышают измеренное освоение.</span>
           <span class="lang-uk">Власні завдання у форматах іспиту, доступні завжди. Вільне письмо й говоріння зберігаються як неперевірена практика: порівнюйте відповідь зі зразком; ці завдання не підвищують виміряне опанування.</span>
+          <span class="lang-de">Eigene Aufgaben in den Prüfungsformaten, jederzeit verfügbar. Freies Schreiben und Sprechen werden als ungeprüfte Übung gespeichert: Vergleiche deine Antwort mit der Musterlösung; diese Aufgaben erhöhen den gemessenen Lernstand nicht.</span>
         </p>
         <UebungsSaetze client:only="react" saetze={saetze} documents={documents} />
       </section>

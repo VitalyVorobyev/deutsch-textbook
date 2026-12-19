@@ -60,23 +60,44 @@ const UI = {
   practiceSaved: {
     en: 'Practice saved; there is no automatic score.',
     ru: 'Практика сохранена; автоматической оценки нет.',
+    uk: 'Практику збережено; автоматичної оцінки немає.',
+    de: 'Übung gespeichert; eine automatische Bewertung gibt es nicht.',
   },
-  scoreHigh: { en: 'Great — this topic is sinking in.', ru: 'Отлично! Тема усваивается.' },
+  scoreHigh: {
+    en: 'Great — this topic is sinking in.',
+    ru: 'Отлично! Тема усваивается.',
+    uk: 'Чудово — тема засвоюється.',
+    de: 'Sehr gut — das Thema sitzt allmählich.',
+  },
   scoreLow: {
     en: 'Worth re-reading the article and trying again.',
     ru: 'Стоит повторить материал и попробовать ещё раз.',
+    uk: 'Варто ще раз перечитати пояснення до теми й спробувати знову.',
+    de: 'Lies die Erklärung zum Thema noch einmal und versuch es dann erneut.',
   },
-  tryAgain: { en: 'Try again', ru: 'Ещё раз' },
-  results: { en: 'Results', ru: 'Результат' },
+  tryAgain: {
+    en: 'Try again',
+    ru: 'Ещё раз',
+    uk: 'Ще раз',
+    de: 'Nochmal',
+  },
+  results: {
+    en: 'Results',
+    ru: 'Результат',
+    uk: 'Результат',
+    de: 'Ergebnis',
+  },
   recording: {
     en: 'One recording for every task in this set',
     ru: 'Одна запись для всех заданий этого блока',
+    uk: 'Один запис для всіх завдань цієї вправи',
+    de: 'Eine Aufnahme für alle Aufgaben dieser Übung',
   },
   readFirstHint: {
     en: 'Read the questions before you listen. They stay next to the recording while you answer, so you know what to listen for.',
     ru: 'Прочитайте вопросы, прежде чем слушать. Пока вы отвечаете, они остаются рядом с записью, и вы заранее знаете, что нужно услышать.',
     uk: 'Прочитайте запитання, перш ніж слухати. Поки ви відповідаєте, вони лишаються поруч із записом, тож ви наперед знаєте, що треба почути.',
-    de: 'Lesen Sie die Fragen, bevor Sie hören. Beim Antworten bleiben sie neben der Aufnahme.',
+    de: 'Lies die Fragen, bevor du hörst. Beim Antworten bleiben sie neben der Aufnahme, so weißt du, worauf du achten musst.',
   },
   listeningQuestions: {
     en: 'The listening questions',
@@ -84,7 +105,7 @@ const UI = {
     uk: 'Запитання до запису',
     de: 'Die Fragen zum Hörtext',
   },
-} as const satisfies Record<string, { en: string; ru: string; uk?: string; de?: string }>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /** The line under the listening questions that announces the set's remaining items. */
 function laterTasks(lang: ExplainLang, n: number): string {

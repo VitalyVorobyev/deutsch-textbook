@@ -19,6 +19,7 @@ const data = zeitformenReferenceSchema.parse(entry.data);
       <span class="lang-en">The whole verb system on one page: which forms exist, what each one is for, and where the ones that look alike come apart. The lessons teach these forms one at a time; this page is where they sit next to each other.</span>
       <span class="lang-ru">Вся глагольная система на одной странице: какие формы существуют, для чего нужна каждая и где расходятся те, что выглядят одинаково. Уроки объясняют формы по одной; здесь они стоят рядом.</span>
       <span class="lang-uk">Уся дієслівна система на одній сторінці: які форми існують, для чого потрібна кожна і де розходяться ті, що виглядають однаково. Уроки пояснюють форми по одній; тут вони стоять поряд.</span>
+      <span class="lang-de">Das ganze Verbsystem auf einer Seite: welche Formen es gibt, wofür jede da ist und wo sich die ähnlich aussehenden unterscheiden. Die Lektionen behandeln die Formen einzeln; hier stehen sie nebeneinander.</span>
     </p>
   </header>
 
@@ -28,6 +29,7 @@ const data = zeitformenReferenceSchema.parse(entry.data);
       <span class="lang-en">Every finite verb form answers these three questions at once, and each answer is chosen separately — three short choices rather than one long paradigm. The axes do not multiply out into a full grid, though: German fills some of the cells and leaves others empty, and the list below is the ones it fills.</span>
       <span class="lang-ru">Каждая личная форма глагола отвечает на эти три вопроса сразу, и каждый ответ выбирается отдельно: это три коротких выбора, а не одна длинная парадигма. Но оси не перемножаются в полную таблицу: часть клеток немецкий заполняет, часть оставляет пустыми — ниже перечислены именно заполненные.</span>
       <span class="lang-uk">Кожна особова форма дієслова відповідає на ці три питання водночас, і кожну відповідь обирають окремо: це три короткі вибори, а не одна довга парадигма. Але осі не перемножуються в повну таблицю: частину клітинок німецька заповнює, частину лишає порожніми — нижче перелічено саме заповнені.</span>
+      <span class="lang-de">Jede finite Verbform beantwortet diese drei Fragen zugleich, und jede Antwort wird für sich gewählt — drei kurze Entscheidungen statt eines langen Paradigmas. Ein volles Raster ergeben die drei Achsen allerdings nicht: Das Deutsche füllt manche Felder und lässt andere leer, und die Liste unten zeigt die gefüllten.</span>
     </p>
     <TenseSystem view="axes" />
   </section>
@@ -38,6 +40,7 @@ const data = zeitformenReferenceSchema.parse(entry.data);
       <span class="lang-en">The level badge is the first Atlas stage at which the form is expected productively; the lesson links under it are read from the course itself. Forms marked as later are here so the picture is complete, and are never a current target.</span>
       <span class="lang-ru">Значок уровня — первая ступень Atlas, на которой форма ожидается активно; ссылки на уроки под ним берутся из самого курса. Формы, помеченные как более поздние, показаны для полноты картины и не являются текущей целью.</span>
       <span class="lang-uk">Позначка рівня — перший щабель Atlas, на якому форма очікується активно; посилання на уроки під нею беруться із самого курсу. Форми, позначені як пізніші, показано для повноти картини, і вони не є поточною метою.</span>
+      <span class="lang-de">Die Niveau-Markierung zeigt die erste Atlas-Stufe, ab der die Form aktiv erwartet wird; die Links zu den Lektionen darunter stammen aus dem Kurs selbst. Formen mit „später“ stehen hier, damit das Bild vollständig ist, und sind nie ein aktuelles Ziel.</span>
     </p>
     <TenseSystem view="forms" />
   </section>
@@ -48,6 +51,7 @@ const data = zeitformenReferenceSchema.parse(entry.data);
       <span class="lang-en">Read down a column and you have one verb through the whole system; read across a row and you have one form across every verb type. A dash means the form does not exist — a modal verb has no ordinary imperative.</span>
       <span class="lang-ru">Читая столбец сверху вниз, вы видите один глагол во всей системе; читая строку, — одну форму у всех типов глаголов. Прочерк означает, что формы не существует: у модального глагола нет обычного повелительного наклонения.</span>
       <span class="lang-uk">Читаючи стовпець згори вниз, ви бачите одне дієслово в усій системі; читаючи рядок — одну форму в усіх типів дієслів. Риска означає, що форми не існує: у модального дієслова немає звичайного наказового способу.</span>
+      <span class="lang-de">Lies eine Spalte von oben nach unten, und du siehst ein Verb durch das ganze System; lies eine Zeile, und du siehst eine Form bei allen Verbtypen. Ein Strich bedeutet, dass es die Form nicht gibt — ein Modalverb hat keinen gewöhnlichen Imperativ.</span>
     </p>
     <TenseSystem view="paradigms" />
   </section>
@@ -58,6 +62,7 @@ const data = zeitformenReferenceSchema.parse(entry.data);
       <span class="lang-en">These are the places where the forms look alike and the tables alone will not help. Start here if the system feels crowded.</span>
       <span class="lang-ru">Здесь формы похожи друг на друга, и одни только таблицы не помогут. Если система кажется перегруженной, начните отсюда.</span>
       <span class="lang-uk">Тут форми схожі одна на одну, і самі лише таблиці не допоможуть. Якщо система здається перевантаженою, почніть звідси.</span>
+      <span class="lang-de">Hier sehen sich die Formen ähnlich, und die Tabellen allein helfen nicht weiter. Fang hier an, wenn dir das System zu voll vorkommt.</span>
     </p>
     <div class="mb-6 mt-4 flex flex-wrap gap-2">
       {data.comparisons.map((comparison) => (
@@ -71,5 +76,6 @@ const data = zeitformenReferenceSchema.parse(entry.data);
     <span class="lang-en">For the forms of an individual verb see <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/verbformen')}>Verbformen</a>.</span>
     <span class="lang-ru">Формы отдельного глагола смотрите в <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/verbformen')}>Verbformen</a>.</span>
     <span class="lang-uk">Форми окремого дієслова дивіться у <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/verbformen')}>Verbformen</a>.</span>
+    <span class="lang-de">Die Formen eines einzelnen Verbs findest du unter <a class="font-medium underline decoration-amber-500 underline-offset-2" href={withBase('/referenz/verbformen')}>Verbformen</a>.</span>
   </p>
 </Base>

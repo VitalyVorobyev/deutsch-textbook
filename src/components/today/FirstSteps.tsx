@@ -24,25 +24,36 @@ const UI = {
   loop: {
     en: 'Three moves, in a loop. Everything you do stays on this device.',
     ru: 'Три шага по кругу. Всё, что вы делаете, остаётся на этом устройстве.',
+    uk: 'Три кроки по колу. Усе, що ви робите, залишається на цьому пристрої.',
+    de: 'Drei Schritte, immer im Kreis. Alles, was du tust, bleibt auf diesem Gerät.',
   },
-  startWith: { en: 'Start with', ru: 'Начните с' },
+  startWith: { en: 'Start with', ru: 'Начните с', uk: 'Почніть із', de: 'Beginne mit' },
   placementHint: {
     en: 'Not starting from zero? Take the placement test and the topics you already know leave your path.',
     ru: 'Начинаете не с нуля? Пройдите тест на уровень — и темы, которые вы уже знаете, уйдут с вашего пути.',
+    uk: 'Починаєте не з нуля? Пройдіть тест на рівень — і теми, які ви вже знаєте, зникнуть із вашого шляху.',
+    de: 'Du fängst nicht bei null an? Mach den Einstufungstest — dann fallen die Themen, die du schon kannst, aus deinem Weg heraus.',
   },
   placementResumeHint: {
     en: 'Your placement test is unfinished — your answers are still there.',
     ru: 'Тест на уровень не завершён — ваши ответы сохранены.',
+    uk: 'Тест на рівень не завершено — ваші відповіді збережено.',
+    de: 'Dein Einstufungstest ist noch nicht fertig — deine Antworten sind gespeichert.',
   },
-} as const satisfies Record<string, { en: string; ru: string }>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /** Step names are chrome (German today); their explanations follow the explanation language. */
-const STEPS: Array<{ label: StringKey; text: { en: string; ru: string } }> = [
+const STEPS: Array<{
+  label: StringKey;
+  text: { en: string; ru: string; uk: string; de: string };
+}> = [
   {
     label: 'today.stepRead',
     text: {
-      en: 'Read a topic. Every rule is explained twice — in English and in Russian — while the German examples stay in German.',
-      ru: 'Прочитайте тему. Каждое правило объясняется дважды — по-английски и по-русски, — а немецкие примеры остаются на немецком.',
+      en: 'Read a topic. Every rule is explained in the language you chose, while the German examples stay in German.',
+      ru: 'Прочитайте тему. Каждое правило объясняется на выбранном вами языке, а немецкие примеры остаются на немецком.',
+      uk: 'Прочитайте тему. Кожне правило пояснено обраною вами мовою, а німецькі приклади лишаються німецькою.',
+      de: 'Lies ein Thema. Jede Regel wird in deiner Lernsprache erklärt, die Beispiele bleiben auf Deutsch.',
     },
   },
   {
@@ -50,6 +61,8 @@ const STEPS: Array<{ label: StringKey; text: { en: string; ru: string } }> = [
     text: {
       en: 'Answer the exercises. You type the German yourself, and a wrong answer explains the rule you tripped over instead of just marking it red.',
       ru: 'Решайте упражнения. Немецкий вы печатаете сами, а при ошибке появляется объяснение правила, а не просто красная пометка.',
+      uk: 'Виконуйте вправи. Німецьке ви друкуєте самі, а помилка не просто підсвічується червоним — з’являється пояснення правила, на якому ви спіткнулися.',
+      de: 'Mach die Übungen. Das Deutsche tippst du selbst, und bei einem Fehler wird nicht nur rot markiert: Du bekommst die Regel erklärt, über die du gestolpert bist.',
     },
   },
   {
@@ -57,6 +70,8 @@ const STEPS: Array<{ label: StringKey; text: { en: string; ru: string } }> = [
     text: {
       en: 'Review the flashcards. They come back exactly when you are about to forget them — that spacing is what turns practice into memory.',
       ru: 'Повторяйте карточки. Они возвращаются ровно тогда, когда вы вот-вот забудете слово, — именно этот интервал превращает практику в память.',
+      uk: 'Повторюйте картки. Вони повертаються саме тоді, коли ви ось-ось забудете слово, — саме ці проміжки перетворюють практику на пам’ять.',
+      de: 'Wiederhole die Karten. Sie kommen genau dann zurück, wenn du ein Wort gerade vergessen würdest — dieser Abstand macht aus Übung Erinnerung.',
     },
   },
 ];

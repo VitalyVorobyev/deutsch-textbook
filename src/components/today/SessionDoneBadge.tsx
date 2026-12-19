@@ -6,8 +6,13 @@ import { useExplainLang, useProgressSyncRound, useUiLang } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  repeatFine: { en: '— repeating is always fine', ru: '— можно повторить ещё раз' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  repeatFine: {
+    en: '— repeating is always fine',
+    ru: '— можно повторить ещё раз',
+    uk: '— можна пройти ще раз',
+    de: '— eine weitere Runde geht immer',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /** One quiet line inside the "Session starten" card once today's session is done. */
 export default function SessionDoneBadge() {

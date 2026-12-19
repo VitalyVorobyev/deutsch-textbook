@@ -61,7 +61,8 @@ export function TopicDetail({
       </p>
       <h2 className="mt-2 text-xl font-bold">{topic.title_de}</h2>
       <p className="mt-1 text-sm text-stone-500">
-        {pick(lang, { en: topic.title_en, ru: topic.title_ru, uk: topic.title_uk })}
+        {/* Under de the German title is the title: no gloss beneath it. */}
+        {pick(lang, { en: topic.title_en, ru: topic.title_ru, uk: topic.title_uk, de: '' })}
       </p>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-stone-600 dark:text-stone-300">
         {topic.outcomes.map((o: Outcome) => (

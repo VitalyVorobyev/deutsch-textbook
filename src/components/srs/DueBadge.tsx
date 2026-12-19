@@ -15,13 +15,20 @@ import { useExplainLang, useProgressSyncRound, useUiLang } from '../hooks';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  due: { en: 'due', ru: 'к повторению' },
-  cardsDue: { en: 'cards due for review', ru: 'карточек к повторению' },
+  due: { en: 'due', ru: 'к повторению', uk: 'до повторення', de: 'fällig' },
+  cardsDue: {
+    en: 'cards due for review',
+    ru: 'карточек к повторению',
+    uk: 'карток до повторення',
+    de: 'Karten fällig',
+  },
   notStarted: {
     en: 'Flashcards appear as soon as you open your first topic.',
     ru: 'Карточки появятся, как только вы откроете первую тему.',
+    uk: 'Картки з’являться, щойно ви відкриєте першу тему.',
+    de: 'Karten erscheinen, sobald du dein erstes Thema öffnest.',
   },
-} as const satisfies Record<string, { en: string; ru: string }>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 interface Props {
   /** The decks to count, as headwords: the badge plans from card ids alone. Handing it the built

@@ -29,14 +29,14 @@ const empty =
 
 const rows: {
   key: string;
-  label: { en: string; ru: string; uk: string };
+  label: { en: string; ru: string; uk: string; de: string };
   topics?: TopicChip[];
   pages?: ReferenzChip[];
 }[] = [
-  { key: 'referenz', label: { en: 'In the Referenz:', ru: 'В справочнике:', uk: 'У довіднику:' }, pages: referenz },
-  { key: 'buildsOn', label: { en: 'Builds on:', ru: 'Опирается на:', uk: 'Спирається на:' }, topics: buildsOn },
-  { key: 'deepens', label: { en: 'Deepens:', ru: 'Углубляет:', uk: 'Поглиблює:' }, topics: deepens },
-  { key: 'deepenedBy', label: { en: 'Deepened by:', ru: 'Углубляется в:', uk: 'Поглиблюється в:' }, topics: deepenedBy },
+  { key: 'referenz', label: { en: 'In the Referenz:', ru: 'В справочнике:', uk: 'У довіднику:', de: 'In der Referenz:' }, pages: referenz },
+  { key: 'buildsOn', label: { en: 'Builds on:', ru: 'Опирается на:', uk: 'Спирається на:', de: 'Aufbauend auf:' }, topics: buildsOn },
+  { key: 'deepens', label: { en: 'Deepens:', ru: 'Углубляет:', uk: 'Поглиблює:', de: 'Vertieft:' }, topics: deepens },
+  { key: 'deepenedBy', label: { en: 'Deepened by:', ru: 'Углубляется в:', uk: 'Поглиблюється в:', de: 'Wird vertieft durch:' }, topics: deepenedBy },
 ];
 ---
 
@@ -52,6 +52,7 @@ const rows: {
               <span class="lang-en">{row.label.en}</span>
               <span class="lang-ru">{row.label.ru}</span>
               <span class="lang-uk">{row.label.uk}</span>
+              <span class="lang-de">{row.label.de}</span>
             </span>
             {row.pages?.map((page) => (
               <a

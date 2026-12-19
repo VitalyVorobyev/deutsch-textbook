@@ -27,10 +27,17 @@ const UI = {
   extensiveNote: {
     en: 'A longer text, meant to be read for pleasure. Read it straight through once. Not knowing every word is fine — leave the glosses closed while the meaning still carries.',
     ru: 'Длинный текст для чтения ради удовольствия. Прочитайте его один раз, не останавливаясь. Незнакомые слова — это нормально: не открывайте подсказки, пока смысл понятен.',
+    uk: 'Довший текст, який читають для задоволення. Прочитайте його один раз від початку до кінця. Не знати кожного слова — нормально: не відкривайте підказки, поки зміст зрозумілий.',
+    de: 'Ein längerer Text, einfach zum Vergnügen. Lies ihn einmal ohne Pause durch. Du musst nicht jedes Wort kennen — lass die Erklärungen zu, solange du den Sinn noch verstehst.',
   },
-  comprehension: { en: 'comprehension questions correct.', ru: 'правильных ответов по тексту.' },
-  results: { en: 'Results', ru: 'Результат' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  comprehension: {
+    en: 'comprehension questions correct.',
+    ru: 'правильных ответов по тексту.',
+    uk: 'правильних відповідей до тексту.',
+    de: 'Fragen zum Text richtig beantwortet.',
+  },
+  results: { en: 'Results', ru: 'Результат', uk: 'Результат', de: 'Ergebnis' },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /**
  * Renders a credit line's URLs as links showing only the hostname — a full

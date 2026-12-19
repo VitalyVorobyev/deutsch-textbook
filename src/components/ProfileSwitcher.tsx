@@ -14,7 +14,6 @@ import {
   pick,
   setDailyNewCards,
   setExplainLang,
-  type ExplainText,
 } from '../lib/prefs';
 import { DAILY_NEW_CARD_CHOICES, type DailyNewCards } from '../lib/daily-new-cards';
 import { getSession, readSyncState, type RemoteSession } from '../lib/sync-remote';
@@ -27,34 +26,75 @@ import { useExplainLang, useStartupSync, useUiLang } from './hooks';
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md).
     `{label}` is replaced by the caller. */
 const UI = {
-  switchProfile: { en: 'Switch learner profile', ru: 'Сменить профиль' },
+  switchProfile: {
+    en: 'Switch learner profile',
+    ru: 'Сменить профиль',
+    uk: 'Змінити профіль',
+    de: 'Profil wechseln',
+  },
   deleteConfirm: {
     en: 'Delete profile “{label}” and all its progress?',
     ru: 'Удалить профиль «{label}» и весь его прогресс?',
+    uk: 'Видалити профіль «{label}» і весь його прогрес?',
+    de: 'Profil „{label}“ mit seinem ganzen Lernstand löschen?',
   },
-  profile: { en: 'Profile', ru: 'Профиль' },
-  deleteProfile: { en: 'Delete profile', ru: 'Удалить профиль' },
-  learningLanguage: { en: 'Learning language', ru: 'Язык обучения' },
-  name: { en: 'Name', ru: 'Имя' },
-  add: { en: 'Add', ru: 'Добавить' },
-  newProfile: { en: 'New profile', ru: 'Новый профиль' },
-  account: { en: 'Account', ru: 'Аккаунт' },
-  syncedAgo: { en: 'Synced {when}', ru: 'Синхронизировано {when}' },
-  justNow: { en: 'just now', ru: 'только что' },
-  minAgo: { en: '{n} min ago', ru: '{n} мин назад' },
-  hoursAgo: { en: '{n} h ago', ru: '{n} ч назад' },
-  daysAgo: { en: '{n} d ago', ru: '{n} дн назад' },
+  profile: { en: 'Profile', ru: 'Профиль', uk: 'Профіль', de: 'Profil' },
+  deleteProfile: {
+    en: 'Delete profile',
+    ru: 'Удалить профиль',
+    uk: 'Видалити профіль',
+    de: 'Profil löschen',
+  },
+  learningLanguage: {
+    en: 'Learning language',
+    ru: 'Язык обучения',
+    uk: 'Мова навчання',
+    de: 'Lernsprache',
+  },
+  name: { en: 'Name', ru: 'Имя', uk: 'Ім’я', de: 'Name' },
+  add: { en: 'Add', ru: 'Добавить', uk: 'Додати', de: 'Hinzufügen' },
+  newProfile: { en: 'New profile', ru: 'Новый профиль', uk: 'Новий профіль', de: 'Neues Profil' },
+  account: { en: 'Account', ru: 'Аккаунт', uk: 'Обліковий запис', de: 'Konto' },
+  syncedAgo: {
+    en: 'Synced {when}',
+    ru: 'Синхронизировано {when}',
+    uk: 'Синхронізовано {when}',
+    de: 'Synchronisiert {when}',
+  },
+  justNow: { en: 'just now', ru: 'только что', uk: 'щойно', de: 'gerade eben' },
+  minAgo: { en: '{n} min ago', ru: '{n} мин назад', uk: '{n} хв тому', de: 'vor {n} Min.' },
+  hoursAgo: { en: '{n} h ago', ru: '{n} ч назад', uk: '{n} год тому', de: 'vor {n} Std.' },
+  daysAgo: { en: '{n} d ago', ru: '{n} дн назад', uk: '{n} дн. тому', de: 'vor {n} T.' },
   syncPending: {
     en: 'Awaiting approval — everything stays on this device',
     ru: 'Ожидает одобрения — всё хранится на этом устройстве',
+    uk: 'Очікує схвалення — усе зберігається на цьому пристрої',
+    de: 'Wartet auf Freigabe — alles bleibt auf diesem Gerät',
   },
   syncBlocked: {
     en: 'Account blocked — not syncing',
     ru: 'Аккаунт заблокирован — без синхронизации',
+    uk: 'Обліковий запис заблоковано — синхронізації немає',
+    de: 'Konto gesperrt — keine Synchronisierung',
   },
-  syncUnbound: { en: 'Cloud sync not connected', ru: 'Облачная синхронизация не подключена' },
-  syncOtherProfile: { en: 'Syncing a different profile', ru: 'Синхронизируется другой профиль' },
-  syncNever: { en: 'Not synced yet', ru: 'Ещё не синхронизировано' },
+  syncUnbound: {
+    en: 'Cloud sync not connected',
+    ru: 'Облачная синхронизация не подключена',
+    uk: 'Синхронізацію з хмарою не під’єднано',
+    de: 'Cloud-Synchronisierung nicht verbunden',
+  },
+  syncOtherProfile: {
+    en: 'Syncing a different profile',
+    ru: 'Синхронизируется другой профиль',
+    uk: 'Синхронізується інший профіль',
+    de: 'Ein anderes Profil wird synchronisiert',
+  },
+  syncNever: {
+    en: 'Not synced yet',
+    ru: 'Ещё не синхронизировано',
+    uk: 'Ще не синхронізовано',
+    de: 'Noch nicht synchronisiert',
+  },
   newCardsPerDay: {
     en: 'New cards per day',
     ru: 'Новых карточек в день',
@@ -67,7 +107,7 @@ const UI = {
     uk: 'Що більше нових карток сьогодні, то більше повторень у найближчі тижні.',
     de: 'Mehr neue Karten heute bedeuten mehr Wiederholungen in den nächsten Wochen.',
   },
-} as const satisfies Record<string, ExplainText>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /**
  * The sync state the profile menu can show without a single network request

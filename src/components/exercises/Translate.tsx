@@ -21,11 +21,31 @@ type TranslateItem = z.infer<typeof translateItemSchema>;
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  placeholder: { en: 'Type the German sentence…', ru: 'Введите немецкое предложение…' },
-  correctionLabel: { en: 'Correction: ', ru: 'Исправленный вариант: ' },
-  spellingNote: { en: 'Watch the spelling: ', ru: 'Обратите внимание на написание: ' },
-  yourAnswer: { en: 'You wrote: ', ru: 'Вы написали: ' },
-} as const satisfies Record<string, { en: string; ru: string }>;
+  placeholder: {
+    en: 'Type the German sentence…',
+    ru: 'Введите немецкое предложение…',
+    uk: 'Напишіть німецьке речення…',
+    de: 'Schreib den deutschen Satz…',
+  },
+  correctionLabel: {
+    en: 'Correction: ',
+    ru: 'Исправленный вариант: ',
+    uk: 'Виправлений варіант: ',
+    de: 'Korrektur: ',
+  },
+  spellingNote: {
+    en: 'Watch the spelling: ',
+    ru: 'Обратите внимание на написание: ',
+    uk: 'Зверніть увагу на написання: ',
+    de: 'Achte auf die Schreibung: ',
+  },
+  yourAnswer: {
+    en: 'You wrote: ',
+    ru: 'Вы написали: ',
+    uk: 'Ви написали: ',
+    de: 'Du hast geschrieben: ',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 export function Translate({
   item,

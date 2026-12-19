@@ -12,8 +12,25 @@ import type { TopicNode } from '../../lib/mastery';
 import ProgressLoadError from '../ProgressLoadError';
 import { withBase } from '../../lib/url';
 import { useExplainLang } from '../hooks';
+import { pick } from '../../lib/prefs';
 import type { TrainingSet } from '../training/MixedTraining';
 import ProbeStep from './ProbeStep';
+
+/** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
+const UI = {
+  noneDue: {
+    en: 'No delayed checks are waiting right now — the backlog is clear.',
+    ru: 'Отложенных проверок сейчас нет — задолженность разобрана.',
+    uk: 'Відкладених перевірок зараз немає — черга порожня.',
+    de: 'Gerade wartet keine Abstandsprobe — der Rückstand ist abgearbeitet.',
+  },
+  budgetSpent: {
+    en: 'Probes measure cold-start memory, and fatigue would blur exactly that. The queue is not lost — it comes back tomorrow.',
+    ru: 'Проверки измеряют память на холодную голову — усталость исказила бы результат. Очередь не пропадёт: она вернётся завтра.',
+    uk: 'Перевірки міряють, що ви пам’ятаєте без розминки, а втома розмила б саме це. Черга не зникне — вона повернеться завтра.',
+    de: 'Abstandsproben messen, was du ohne Aufwärmen noch weißt — Müdigkeit würde genau das verfälschen. Die Warteschlange geht nicht verloren, sie ist morgen wieder da.',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /**
  * The probes-only catch-up run behind the Heute "Probe-Rückstand" card.
@@ -100,11 +117,7 @@ export default function ProbeCatchUp({
         <p lang="de" className="font-semibold">
           Keine Rückfragen fällig
         </p>
-        <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-          {lang === 'ru'
-            ? 'Отложенных проверок сейчас нет — задолженность разобрана.'
-            : 'No delayed checks are waiting right now — the backlog is clear.'}
-        </p>
+        <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">{pick(lang, UI.noneDue)}</p>
         <a
           href={withBase('/')}
           className="mt-4 inline-block rounded-md bg-amber-600 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-700"
@@ -122,9 +135,7 @@ export default function ProbeCatchUp({
           Für heute ist genug geprüft — der Rest ist morgen dran.
         </p>
         <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-          {lang === 'ru'
-            ? 'Проверки измеряют память на холодную голову — усталость исказила бы результат. Очередь не пропадёт: она вернётся завтра.'
-            : 'Probes measure cold-start memory, and fatigue would blur exactly that. The queue is not lost — it comes back tomorrow.'}
+          {pick(lang, UI.budgetSpent)}
         </p>
         <a
           href={withBase('/')}

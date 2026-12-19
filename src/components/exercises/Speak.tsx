@@ -10,28 +10,79 @@ type Stage = 'attempt' | 'compare';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
-  playing: { en: 'Playing your recording…', ru: 'Играет ваша запись…' },
-  listenBack: { en: 'Listen to your recording', ru: 'Прослушайте свою запись' },
-  record: { en: 'Record', ru: 'Записать' },
-  recordAgain: { en: 'Record again', ru: 'Записать ещё раз' },
-  stop: { en: 'Stop', ru: 'Остановить' },
+  playing: {
+    en: 'Playing your recording…',
+    ru: 'Играет ваша запись…',
+    uk: 'Відтворюється ваш запис…',
+    de: 'Deine Aufnahme wird abgespielt…',
+  },
+  listenBack: {
+    en: 'Listen to your recording',
+    ru: 'Прослушайте свою запись',
+    uk: 'Прослухати свій запис',
+    de: 'Hör dir deine Aufnahme an',
+  },
+  record: {
+    en: 'Record',
+    ru: 'Записать',
+    uk: 'Записати',
+    de: 'Aufnehmen',
+  },
+  recordAgain: {
+    en: 'Record again',
+    ru: 'Записать ещё раз',
+    uk: 'Записати ще раз',
+    de: 'Neu aufnehmen',
+  },
+  stop: {
+    en: 'Stop',
+    ru: 'Остановить',
+    uk: 'Зупинити',
+    de: 'Stopp',
+  },
   speakHint: {
     en: 'Say your answer out loud — recording is optional and plays back as soon as you stop.',
     ru: 'Скажите ответ вслух — запись по желанию, она проигрывается сразу после остановки.',
+    uk: 'Скажіть відповідь уголос — запис необов’язковий і відтворюється одразу, щойно ви його зупините.',
+    de: 'Sag deine Antwort laut — die Aufnahme ist freiwillig und wird abgespielt, sobald du sie stoppst.',
   },
   noRecording: {
     en: 'Recording is unavailable in this browser. Just say the answer aloud.',
     ru: 'Запись недоступна в этом браузере. Просто произнесите ответ вслух.',
+    uk: 'У цьому браузері запис недоступний. Просто скажіть відповідь уголос.',
+    de: 'In diesem Browser ist keine Aufnahme möglich. Sag die Antwort einfach laut.',
   },
-  yourRecording: { en: 'Your recording', ru: 'Ваша запись' },
-  showModel: { en: 'Show model', ru: 'Показать пример' },
-  modelResponse: { en: 'Model response', ru: 'Пример ответа' },
-  checkYourself: { en: 'Check for yourself', ru: 'Проверьте себя' },
+  yourRecording: {
+    en: 'Your recording',
+    ru: 'Ваша запись',
+    uk: 'Ваш запис',
+    de: 'Deine Aufnahme',
+  },
+  showModel: {
+    en: 'Show model',
+    ru: 'Показать пример',
+    uk: 'Показати зразок',
+    de: 'Musterantwort zeigen',
+  },
+  modelResponse: {
+    en: 'Model response',
+    ru: 'Пример ответа',
+    uk: 'Зразок відповіді',
+    de: 'Musterantwort',
+  },
+  checkYourself: {
+    en: 'Check for yourself',
+    ru: 'Проверьте себя',
+    uk: 'Перевірте себе',
+    de: 'Selbstkontrolle',
+  },
   privacyNote: {
     en: 'The recording stayed in this tab and does not affect your score.',
     ru: 'Запись осталась только в этой вкладке и не влияет на оценку.',
+    uk: 'Запис залишився лише в цій вкладці й не впливає на оцінку.',
+    de: 'Die Aufnahme ist nur in diesem Tab geblieben und hat keinen Einfluss auf deine Bewertung.',
   },
-} as const satisfies Record<string, { en: string; ru: string }>;
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /**
  * Deliberately minimal ceremony: the app cannot verify free speech, so it never
