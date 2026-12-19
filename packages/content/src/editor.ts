@@ -33,6 +33,7 @@ import {
   vocabFileSchema,
   wordFieldSchema,
   wortnetzSchema,
+  musterFileSchema,
 } from '@da/schema';
 
 export type SourceKind =
@@ -47,6 +48,7 @@ export type SourceKind =
   | 'reference'
   | 'wortfeld'
   | 'wortnetz'
+  | 'muster'
   | 'atlas'
   | 'grammar-inventory'
   | 'data'
@@ -101,6 +103,7 @@ const sourceKind = (path: string): SourceKind => {
   if (/^content\/reference-data\/.+\.yaml$/.test(path)) return 'reference';
   if (/^content\/wortfelder\/.+\.yaml$/.test(path)) return 'wortfeld';
   if (/^content\/wortnetze\/.+\.yaml$/.test(path)) return 'wortnetz';
+  if (/^content\/muster\/.+\.yaml$/.test(path)) return 'muster';
   if (path === 'content/atlas.yaml') return 'atlas';
   if (path === 'data/grammar-inventory.yaml') return 'grammar-inventory';
   if (/^data\/.+\.(?:yaml|yml|json)$/.test(path)) return 'data';
@@ -119,6 +122,7 @@ const schemaFor = (kind: SourceKind): Schema | undefined =>
       reference: referenceDataSchema,
       wortfeld: wordFieldSchema,
       wortnetz: wortnetzSchema,
+      muster: musterFileSchema,
       atlas: atlasSchema,
     } as Partial<Record<SourceKind, Schema>>
   )[kind];
