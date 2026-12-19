@@ -131,17 +131,36 @@ const REFERENZ_ROUTES: Record<string, { href: string; title: string }> = {
   briefe: { href: '/referenz/briefe', title: 'Briefe & Nachrichten' },
   zeitformen: { href: '/referenz/zeitformen', title: 'Zeitformen & Modus' },
   lassen: { href: '/referenz/lassen', title: 'lassen' },
+  praepositionen: { href: '/referenz/praepositionen', title: 'Präpositionen' },
 };
-const referenzLinks = (await getCollection('referenceData'))
-  .filter((r) => {
-    const keys =
-      r.data.id === 'zeitformen'
-        ? new Set(r.data.forms.flatMap((form) => form.focus))
-        : new Set((r.data as { focus?: string[] }).focus ?? []);
-    return introducedHere.some((tag) => keys.has(tag));
-  })
-  .map((r) => REFERENZ_ROUTES[r.data.id])
-  .filter((route) => route !== undefined);
+/** The pages rendered from a Muster deck, which carries no focus tags: the tags its rows serve. */
+const MUSTER_ROUTES: { href: string; title: string; focus: string[] }[] = [
+  {
+    href: '/referenz/rektion',
+    title: 'Rektion',
+    focus: [
+      'verb-praeposition',
+      'verb-praeposition-b1',
+      'verb-kasus',
+      'reflexiv-praeposition',
+      'nomen-praeposition',
+    ],
+  },
+  { href: '/referenz/kollokationen', title: 'Kollokationen', focus: ['nomen-verb-verbindung'] },
+];
+const referenzLinks = [
+  ...(await getCollection('referenceData'))
+    .filter((r) => {
+      const keys =
+        r.data.id === 'zeitformen'
+          ? new Set(r.data.forms.flatMap((form) => form.focus))
+          : new Set((r.data as { focus?: string[] }).focus ?? []);
+      return introducedHere.some((tag) => keys.has(tag));
+    })
+    .map((r) => REFERENZ_ROUTES[r.data.id])
+    .filter((route) => route !== undefined),
+  ...MUSTER_ROUTES.filter((route) => introducedHere.some((tag) => route.focus.includes(tag))),
+];
 
 const toChip = (id: string) => {
   const t = byId.get(id);

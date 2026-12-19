@@ -289,6 +289,19 @@ export const STRINGS = {
   'filter.all': { de: 'Alle', en: 'All', ru: 'Все', uk: 'Усі' },
   'filter.level': { de: 'Niveau', en: 'Level', ru: 'Уровень', uk: 'Рівень' },
   'filter.status': { de: 'Status', en: 'Status', ru: 'Статус', uk: 'Статус' },
+  // The lookup filter on the Referenz pages built from the Muster decks.
+  'referenz.filter': {
+    de: 'Wort oder Bedeutung suchen',
+    en: 'Search a word or meaning',
+    ru: 'Поиск слова или значения',
+    uk: 'Пошук слова або значення',
+  },
+  'referenz.noMatch': {
+    de: 'Kein Eintrag passt.',
+    en: 'No entry matches.',
+    ru: 'Ничего не найдено.',
+    uk: 'Нічого не знайдено.',
+  },
 
   // Curriculum strand names (CurriculumStrand ids, STRAND_KEYS in TopicDetail.tsx).
   'strand.foundations': { de: 'Grundlagen', en: 'Foundations', ru: 'Основы', uk: 'Основи' },

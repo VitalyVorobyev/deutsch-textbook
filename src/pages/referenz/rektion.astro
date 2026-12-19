@@ -1,0 +1,104 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MusterRow from '../../components/reference/MusterRow.astro';
+import MusterFilter from '../../components/reference/MusterFilter.astro';
+import { pronominalAdverbReferenceSchema } from '@da/schema';
+import { groupRektion } from '../../lib/muster-reference';
+import { withBase } from '../../lib/url';
+
+// Rendered from the Rektion Muster deck, the same entries the pattern cards drill: a row here
+// and its card cannot disagree. The vocabulary only says which heads are adjectives.
+const deck = await getEntry('muster', 'muster-rektion');
+if (!deck) throw new Error('Missing Muster deck "muster-rektion"');
+
+const vocab = await getCollection('vocab');
+const pos = new Map<string, string>();
+for (const v of vocab)
+  for (const e of v.data.entries) {
+    const lemma = e.de.replace(/^sich\s+/u, '');
+    if (!pos.has(lemma)) pos.set(lemma, e.pos);
+  }
+const sections = groupRektion(deck.data.entries, (lemma) => pos.get(lemma));
+
+// The question word and the da-word of each preposition (worauf? · darauf), where the
+// Da- & Wo-Wörter data has them.
+const adverbsEntry = await getEntry('referenceData', 'pronominal-adverbs');
+if (!adverbsEntry) throw new Error('Missing canonical pronominal-adverb reference data');
+const adverbs = new Map(
+  pronominalAdverbReferenceSchema
+    .parse(adverbsEntry.data)
+    .entries.map((row) => [row.preposition, `${row.question} · ${row.thing}`]),
+);
+
+const chips = [
+  ...sections.prepositional.map((g) => ({ id: g.id, label: g.label })),
+  { id: 'kasus', label: 'Kasus' },
+  { id: 'adjektive', label: 'Adjektive' },
+  { id: 'nomen', label: 'Nomen' },
+];
+const count = deck.data.entries.length;
+---
+
+<Base title="Rektion">
+  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
+  <header>
+    <h1 class="text-3xl font-bold">Verben, Adjektive und Nomen mit Präposition</h1>
+    <p class="mt-2 max-w-2xl text-stone-500">
+      <span class="lang-en">Which preposition and which case a verb, adjective or noun takes, found in seconds in the middle of an exercise. Type part of the word, or jump to a preposition. Every row is also a pattern card, shown here with one complete example.</span>
+      <span class="lang-ru">Какой предлог и какой падеж нужен глаголу, прилагательному или существительному — найти за секунды, не бросая упражнение. Начните вводить слово или перейдите к нужному предлогу. Каждая строка — это и карточка-образец; здесь она показана с одним полным примером.</span>
+      <span class="lang-uk">Який прийменник і який відмінок потрібен дієслову, прикметнику чи іменнику — знайти за секунди, не кидаючи вправу. Почніть уводити слово або перейдіть до потрібного прийменника. Кожен рядок — це й картка-зразок; тут її показано з одним повним прикладом.</span>
+      <span class="lang-de">Welche Präposition und welchen Kasus ein Verb, ein Adjektiv oder ein Nomen verlangt — in Sekunden gefunden, auch mitten in einer Übung. Tippe einen Teil des Wortes oder spring zu einer Präposition. Jede Zeile ist auch eine Musterkarte; hier steht sie mit einem vollständigen Beispielsatz.</span>
+    </p>
+    <p class="mt-1 text-xs text-stone-400">{count} Einträge</p>
+  </header>
+
+  <MusterFilter />
+
+  <nav data-filter-chips aria-label="Präpositionen" class="mt-4 flex flex-wrap gap-1.5">
+    {chips.map((chip) => (
+      <a href={`#${chip.id}`} lang="de" class="rounded border border-stone-200 px-2 py-0.5 text-xs text-stone-600 hover:border-amber-500 hover:text-amber-700 dark:border-stone-600 dark:text-stone-300">{chip.label}</a>
+    ))}
+  </nav>
+
+  <section data-filter-group class="mt-10">
+    <h2 class="text-2xl font-bold">Verben mit Präposition</h2>
+    {sections.prepositional.map((group) => (
+      <section data-filter-group id={group.id} class="mt-6 scroll-mt-20">
+        <h3 class="flex flex-wrap items-baseline gap-x-3 border-b-2 border-stone-300 pb-1 dark:border-stone-600">
+          <span lang="de" class="text-lg font-semibold">{group.label}</span>
+          {group.prep && adverbs.has(group.prep) && <span lang="de" class="text-sm font-normal text-stone-400">{adverbs.get(group.prep)}</span>}
+        </h3>
+        <ul>
+          {group.entries.map((entry) => <MusterRow entry={entry} prep={group.prep} />)}
+        </ul>
+      </section>
+    ))}
+  </section>
+
+  <section data-filter-group id="kasus" class="mt-12 scroll-mt-20">
+    <h2 class="text-2xl font-bold">Verben mit Kasus, ohne Präposition</h2>
+    {sections.bareCase.map((group) => (
+      <section data-filter-group id={group.id} class="mt-6 scroll-mt-20">
+        <h3 lang="de" class="border-b-2 border-stone-300 pb-1 text-lg font-semibold dark:border-stone-600">{group.label}</h3>
+        <ul>
+          {group.entries.map((entry) => <MusterRow entry={entry} />)}
+        </ul>
+      </section>
+    ))}
+  </section>
+
+  <section data-filter-group id="adjektive" class="mt-12 scroll-mt-20">
+    <h2 class="border-b-2 border-stone-300 pb-1 text-2xl font-bold dark:border-stone-600">Adjektive mit Präposition</h2>
+    <ul>
+      {sections.adjectives.map((entry) => <MusterRow entry={entry} />)}
+    </ul>
+  </section>
+
+  <section data-filter-group id="nomen" class="mt-12 scroll-mt-20">
+    <h2 class="border-b-2 border-stone-300 pb-1 text-2xl font-bold dark:border-stone-600">Nomen mit Präposition</h2>
+    <ul>
+      {sections.nouns.map((entry) => <MusterRow entry={entry} />)}
+    </ul>
+  </section>
+</Base>

@@ -37,11 +37,20 @@ place_types:
     wo: "auf + Dativ"
     woher: "von + Dativ"
     triple: "auf den Markt – auf dem Markt – vom Markt"
-  - label: "Person, Ziel als Punkt"
+  - label: "See, Meer, Haltestelle"
     meaning:
-      en: "a person, or a destination treated as a point you head for"
-      ru: "человек или цель, которую воспринимают как точку, к которой идут"
-      uk: "людина або ціль, яку сприймають як точку, до якої йдуть"
+      en: "a place you stand at the edge of — a lake, the sea, a stop; at the water, not in it"
+      ru: "место, у края которого стоят: озеро, море, остановка; у воды, а не в ней"
+      uk: "місце, біля краю якого стоять: озеро, море, зупинка; біля води, а не в ній"
+    wohin: "an + Akkusativ"
+    wo: "an + Dativ"
+    woher: "von + Dativ"
+    triple: "an den See – am See – vom See"
+  - label: "Person"
+    meaning:
+      en: "a person: you go to them, you are at their place, you come from them — never in"
+      ru: "человек: идут к нему, находятся у него, приходят от него — и никогда не in"
+      uk: "людина: ідуть до неї, перебувають у неї, приходять від неї — і ніколи не in"
     wohin: "zu + Dativ"
     wo: "bei + Dativ"
     woher: "von + Dativ"
@@ -64,6 +73,35 @@ place_types:
     wo: "zu Hause"
     woher: "von zu Hause"
     triple: "nach Hause – zu Hause – von zu Hause"
+  # Everyday places that fit no row cleanly, as the A1 article lists them: look them up,
+  # do not derive them. (The party is an ordinary Fest and takes auf, so it has no row.)
+  - label: "der Bahnhof"
+    meaning:
+      en: "an exception: Wo? takes an, not bei"
+      ru: "исключение: на Wo? здесь an, а не bei"
+      uk: "виняток: на Wo? тут an, а не bei"
+    wohin: "zu + Dativ"
+    wo: "an + Dativ"
+    woher: "von + Dativ"
+    triple: "zum Bahnhof – am Bahnhof – vom Bahnhof"
+  - label: "die Post"
+    meaning:
+      en: "two normal destinations; the place is auf der Post, the employer bei der Post"
+      ru: "две обычные формы цели; место — auf der Post, работодатель — bei der Post"
+      uk: "дві звичні форми цілі; місце — auf der Post, роботодавець — bei der Post"
+    wohin: "zu + Dativ / auf + Akkusativ"
+    wo: "auf + Dativ"
+    woher: "von + Dativ"
+    triple: "zur Post / auf die Post – auf der Post – von der Post"
+  - label: "die Arbeit"
+    meaning:
+      en: "Wo? takes bei; auf der Arbeit is also said"
+      ru: "на Wo? — bei; говорят и auf der Arbeit"
+      uk: "на Wo? — bei; кажуть і auf der Arbeit"
+    wohin: "zu + Dativ"
+    wo: "bei + Dativ"
+    woher: "von + Dativ"
+    triple: "zur Arbeit – bei der Arbeit – von der Arbeit"
 
 # Decision 2. The nine two-way prepositions, and the one question that decides the case.
 # The full nine-row minimal-pair table (with the verb pairs that carry the contrast) lives

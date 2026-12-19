@@ -1,0 +1,60 @@
+---
+/**
+ * One Muster entry as a lookup row: citation form, level, meaning, one example sentence with the
+ * pattern marked, and the entry's note. Stacked on a phone, two columns from `sm` up — never a
+ * wide table, so the page reads at 390 px without sideways scrolling.
+ *
+ * The meaning and the example's translation carry an empty `lang-de` sibling: a deck entry has no
+ * German gloss, and a German-medium reader is better served by the citation form and the German
+ * sentence alone than by an English fallback. The note is an explanation, so it falls back to
+ * English there like every other explanation on the site.
+ */
+import type { MusterEntry } from '@da/schema';
+import { fillFrame, filledText, frameFor } from '../../lib/muster-reference';
+import { searchKey } from '../../lib/search-key';
+
+interface Props {
+  entry: MusterEntry;
+  /** under a preposition's group: show a frame that uses this preposition */
+  prep?: string;
+  /** a da-/wo- pair shown after the citation (`darauf · worauf?`) */
+  extra?: string;
+}
+const { entry, prep, extra } = Astro.props;
+
+const frame = frameFor(entry.frames, prep);
+const filled = fillFrame(frame);
+const search = searchKey(
+  [entry.de, entry.en, entry.ru, entry.uk ?? '', filledText(filled)].join(' '),
+);
+
+const levelClasses: Record<string, string> = {
+  A1: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+  A2: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+  B1: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+};
+---
+
+<li
+  data-filter-row
+  data-search={search}
+  class="border-t border-stone-200 py-3 first:border-t-0 sm:grid sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-x-6 dark:border-stone-700"
+>
+  <div>
+    <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+      <span lang="de" class="font-semibold">{entry.de}</span>
+      <span class:list={['rounded px-1.5 py-0.5 text-[10px] font-bold', levelClasses[entry.level]]}>{entry.level}</span>
+      {extra && <span lang="de" class="text-xs text-stone-400">{extra}</span>}
+    </p>
+    <p class="mt-0.5 text-sm text-stone-500"><span class="lang-en">{entry.en}</span><span class="lang-ru">{entry.ru}</span>{entry.uk && <span class="lang-uk">{entry.uk}</span>}<span class="lang-de"></span></p>
+  </div>
+  <div class="mt-1.5 sm:mt-0">
+    <p lang="de" class="text-sm">{filled.before}<strong class="font-semibold text-amber-800 dark:text-amber-300">{filled.filled}</strong>{filled.after}</p>
+    <p class="mt-0.5 text-xs text-stone-500"><span class="lang-en">{frame.en}</span><span class="lang-ru">{frame.ru}</span>{frame.uk && <span class="lang-uk">{frame.uk}</span>}<span class="lang-de"></span></p>
+    {entry.note && (
+      <p class="mt-1.5 text-xs text-stone-600 dark:text-stone-400">
+        <span class="lang-en">{entry.note.en}</span><span class="lang-ru">{entry.note.ru}</span>{entry.note.uk && <span class="lang-uk">{entry.note.uk}</span>}{entry.note.de && <span class="lang-de">{entry.note.de}</span>}
+      </p>
+    )}
+  </div>
+</li>

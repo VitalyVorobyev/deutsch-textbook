@@ -131,3 +131,23 @@ Recorded so they are not re-triaged.
 - *herunter, herauf, herein, heraus, herüber* are not a curriculum gap: `a2/wohnen-umzug` teaches
   the hin-/her- pairs (article table, the `wohnen-umzug-richtungsadverbien` sets and
   `probe-richtungsadverbien`), and *herunter*, the one form on the Goethe lists (B1), is a B1 card.
+- **APP-5 · Referenz does not cover what the learner looks up most.** No page gives the Präteritum
+  of a verb, an adjective ending, the passive beyond the present, or word order; the weakest
+  retained competences sit exactly there (`bun run progress:audit --profile <slug>`). In order of
+  value, one page each:
+  1. *Stammformen* — `verbformen.astro` as one alphabetical, filterable list with Präsens,
+     Präteritum and Perfekt. `praeteritum` is authored on the strong and mixed verbs
+     (`bun run muster:coverage`, first row); the weak form is derived, and the `-ete` rule
+     (*arbeitete*, *öffnete*) needs a tested function.
+  2. *Adjektivendungen & Partizipien* — a new `reference-data` file: the three paradigms, the one
+     decision behind them, participles as adjectives.
+  3. *Passiv* — Perfekt with *worden*, the modal passive in a subordinate clause, Zustandspassiv
+     and the substitute forms, in the schema `zeitformen.yaml` already has.
+  4. *Wortstellung* — the field table (Vorfeld, verb, Mittelfeld, right bracket) over the clause
+     types, Mittelfeld order, the place of *nicht*.
+  5. *Artikel & Pronomen* — `kasus-praepositionen` narrowed to forms (possessive, reflexive,
+     relative, interrogative, n-Deklination), with everything prepositional on Präpositionen.
+  6. *Genus & Plural* — suffix and plural-type shares computed from the noun decks.
+  Then the connector relations Satzverbindungen lacks (time, purpose, result, paired connectors).
+  The example sentences in `praepositionen.yaml` `contractions[]` and `cases.yaml`
+  `prepositions.*[]` are plain strings with no translation; giving them one is a schema change.
