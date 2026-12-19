@@ -10,7 +10,7 @@ title:
   de: "Nach dem Unfall: der Bericht für die Versicherung"
 
 # Independent transfer: fresh contexts (a call home after the ambulance left, a cycling collision,
-# a written report to an insurer) and no scaffolding. Nothing here re-skins a Grundübung item.
+# a football injury, staying with an injured man, a written report to an insurer) and no scaffolding. Nothing here re-skins a Grundübung item.
 #
 # Both thin tags get a second production context here, which is what lifts them off the
 # single-file tail: `plusquamperfekt-nachdem` in uebersetzen-reihenfolge and
@@ -127,3 +127,77 @@ items:
       ru: "Сверьте черновик с образцом по трём точкам. Сначала найдите своё придаточное с *nachdem* и проверьте два его последних слова: причастие должно стоять перед вспомогательным, *abgebogen war*, и вспомогательным должно быть *war*, потому что *abbiegen* — смена направления. Затем возьмите самое длинное своё предложение и задайте каждому обстоятельству его вопрос по очереди — *wann*, *warum*, *wo* — и посмотрите, идут ли ответы в этом порядке; второе предложение образца и есть контрольный случай. Наконец проверьте травму: *mir die Schulter*, а не *meine Schulter*."
       uk: "Звірте чернетку зі зразком за трьома точками. Спершу знайдіть своє підрядне з *nachdem* і перевірте два його останні слова: дієприкметник має стояти перед допоміжним, *abgebogen war*, і допоміжним має бути *war*, бо *abbiegen* — зміна напрямку. Потім візьміть найдовше своє речення і поставте кожній обставині її питання по черзі — *wann*, *warum*, *wo* — і подивіться, чи йдуть відповіді в цьому порядку; друге речення зразка і є контрольний випадок. Нарешті перевірте травму: *mir die Schulter*, а не *meine Schulter*."
       de: "Vergleiche deinen Text in drei Punkten mit dem Muster. Such zuerst deinen *nachdem*-Satz und prüfe die letzten zwei Wörter: Das Partizip muss vor dem Hilfsverb stehen, *abgebogen war*, und das Hilfsverb muss *war* sein, weil *abbiegen* ein Richtungswechsel ist. Nimm dann deinen längsten Satz und stell jeder Angabe ihre Frage — *wann*, *warum*, *wo* —, und prüfe, ob die Antworten in dieser Reihenfolge kommen; der zweite Satz des Musters ist der Testfall. Prüfe zuletzt die Verletzung: *mir die Schulter*, nicht *meine Schulter*."
+
+  # A2's dative reflexive for a body part, inside a Perfekt.
+  - id: uebersetzen-fuss-verletzt
+    outcomes: [verletzung-benennen]
+    type: translate
+    focus: reflexiv-dativ
+    instruction:
+      en: "Name the body part with an article, as German usually does."
+      ru: "Назовите часть тела с артиклем, как обычно делает немецкий."
+      uk: "Назвіть частину тіла з артиклем, як зазвичай робить німецька."
+      de: "Nenn den Körperteil mit Artikel, wie es im Deutschen üblich ist."
+    prompt_en: "My son hurt his foot playing football."
+    prompt_ru: "Мой сын повредил ногу, когда играл в футбол."
+    prompt_uk: "Мій син пошкодив ногу, коли грав у футбол."
+    answer: "Mein Sohn hat sich beim Fußball den Fuß verletzt."
+    accept:
+      # beim Fußball or beim Fußballspielen, in the middle or in position 1 (where sich may
+      # stand before or after the subject) — 2 × 3.
+      - "Beim Fußball hat sich mein Sohn den Fuß verletzt."
+      - "Beim Fußball hat mein Sohn sich den Fuß verletzt."
+      - "Mein Sohn hat sich beim Fußballspielen den Fuß verletzt."
+      - "Beim Fußballspielen hat sich mein Sohn den Fuß verletzt."
+      - "Beim Fußballspielen hat mein Sohn sich den Fuß verletzt."
+      # The body part may also follow the Angabe, and sich am Fuß verletzen (accusative
+      # reflexive + an) is the other standard frame for the same injury.
+      - "Mein Sohn hat sich den Fuß beim Fußball verletzt."
+      - "Mein Sohn hat sich den Fuß beim Fußballspielen verletzt."
+      - "Mein Sohn hat sich beim Fußball am Fuß verletzt."
+      - "Beim Fußball hat sich mein Sohn am Fuß verletzt."
+    key_tokens: ["sich", "den"]
+    explain:
+      en: "Graded are *sich* and *den*. German says whose body it is with a dative reflexive and keeps the plain article for the body part: *sich den Fuß verletzen*, not *seinen Fuß*. English *his foot* points the other way. In the Perfekt *sich* stays near the front, right after the auxiliary or the subject."
+      ru: "Оцениваются *sich* и *den*. Чьё это тело, немецкий говорит возвратным местоимением в дативе, а часть тела получает обычный артикль: *sich den Fuß verletzen*, а не *seinen Fuß*. Русское «повредил ногу» вообще обходится без «свою» — немецкому нужно *sich*, иначе непонятно, чья нога. В Perfekt *sich* стоит в начале, сразу за вспомогательным глаголом или подлежащим."
+      uk: "Оцінюються *sich* і *den*. Чиє це тіло, німецька каже зворотним займенником у давальному, а частина тіла отримує звичайний артикль: *sich den Fuß verletzen*, а не *seinen Fuß*. Українське «пошкодив ногу» взагалі обходиться без «свою» — німецькій потрібне *sich*, інакше незрозуміло, чия нога. У Perfekt *sich* стоїть на початку, одразу за допоміжним дієсловом або підметом."
+      de: "Bewertet werden *sich* und *den*. Wessen Körper es ist, sagt das Deutsche mit einem Reflexivpronomen im Dativ, und der Körperteil bekommt den einfachen Artikel: *sich den Fuß verletzen*, nicht *seinen Fuß*. Im Perfekt steht *sich* weit vorn, direkt hinter dem Hilfsverb oder dem Subjekt."
+
+  # B1.1's nachdem-staircase, with B1.4's participle-as-noun (der Verletzte) in the main clause.
+  - id: uebersetzen-nachdem-verletzter
+    outcomes: [notruf-absetzen]
+    type: translate
+    focus: plusquamperfekt-nachdem
+    instruction:
+      en: "Translate with nachdem. For 'call the ambulance' take den Krankenwagen rufen."
+      ru: "Переведите с nachdem. Для «вызвать скорую» возьмите den Krankenwagen rufen."
+      uk: "Перекладіть із nachdem. Для «викликати швидку» візьміть den Krankenwagen rufen."
+      de: "Übersetze mit nachdem. Nimm die Wendung den Krankenwagen rufen."
+    prompt_en: "After I had called the ambulance, I stayed with the injured man."
+    prompt_ru: "После того как я вызвал скорую, я остался с пострадавшим."
+    prompt_uk: "Після того як я викликав швидку, я залишився з потерпілим."
+    answer: "Nachdem ich den Krankenwagen gerufen hatte, blieb ich bei dem Verletzten."
+    accept:
+      # der Verletzte or der verletzte Mann, bei dem or beim; Präteritum or Perfekt in the
+      # main clause; the nachdem-clause first or second — 4 × 2 × 2.
+      - "Nachdem ich den Krankenwagen gerufen hatte, bin ich bei dem Verletzten geblieben."
+      - "Ich blieb bei dem Verletzten, nachdem ich den Krankenwagen gerufen hatte."
+      - "Ich bin bei dem Verletzten geblieben, nachdem ich den Krankenwagen gerufen hatte."
+      - "Nachdem ich den Krankenwagen gerufen hatte, blieb ich beim Verletzten."
+      - "Nachdem ich den Krankenwagen gerufen hatte, bin ich beim Verletzten geblieben."
+      - "Ich blieb beim Verletzten, nachdem ich den Krankenwagen gerufen hatte."
+      - "Ich bin beim Verletzten geblieben, nachdem ich den Krankenwagen gerufen hatte."
+      - "Nachdem ich den Krankenwagen gerufen hatte, blieb ich bei dem verletzten Mann."
+      - "Nachdem ich den Krankenwagen gerufen hatte, bin ich bei dem verletzten Mann geblieben."
+      - "Ich blieb bei dem verletzten Mann, nachdem ich den Krankenwagen gerufen hatte."
+      - "Ich bin bei dem verletzten Mann geblieben, nachdem ich den Krankenwagen gerufen hatte."
+      - "Nachdem ich den Krankenwagen gerufen hatte, blieb ich beim verletzten Mann."
+      - "Nachdem ich den Krankenwagen gerufen hatte, bin ich beim verletzten Mann geblieben."
+      - "Ich blieb beim verletzten Mann, nachdem ich den Krankenwagen gerufen hatte."
+      - "Ich bin beim verletzten Mann geblieben, nachdem ich den Krankenwagen gerufen hatte."
+    key_tokens: ["gerufen", "hatte"]
+    explain:
+      en: "Graded are *gerufen hatte*. The call comes first, so it takes the Plusquamperfekt — *hatte* + Partizip II, with *hatte* at the end of the nachdem-clause — while the staying is in the Präteritum or Perfekt. *der Verletzte* is a participle used as a noun and declines like an adjective: *bei dem Verletzten*."
+      ru: "Оцениваются *gerufen hatte*. Звонок был раньше, поэтому он стоит в Plusquamperfekt — *hatte* + Partizip II, и *hatte* в конце придаточного с nachdem, — а «остался» — в Präteritum или Perfekt. Русское «после того как я вызвал» не различает ступеней прошлого, немецкий их различает. *der Verletzte* — причастие в роли существительного, склоняется как прилагательное: *bei dem Verletzten*."
+      uk: "Оцінюються *gerufen hatte*. Дзвінок був раніше, тому він стоїть у Plusquamperfekt — *hatte* + Partizip II, і *hatte* в кінці підрядного з nachdem, — а «залишився» — у Präteritum або Perfekt. Українське «після того як я викликав» не розрізняє сходинок минулого, німецька їх розрізняє. *der Verletzte* — дієприкметник у ролі іменника, відмінюється як прикметник: *bei dem Verletzten*."
+      de: "Bewertet werden *gerufen hatte*. Der Anruf kommt zuerst, also steht er im Plusquamperfekt — *hatte* + Partizip II, *hatte* am Ende des nachdem-Satzes —, das Bleiben im Präteritum oder Perfekt. *der Verletzte* ist ein Partizip als Nomen und wird wie ein Adjektiv dekliniert: *bei dem Verletzten*."

@@ -1,6 +1,6 @@
-# B1.14 written application. Fresh contexts throughout — two translations in frames the primary
+# B1.14 written application. Fresh contexts throughout — translations in frames the primary
 # set does not use (a question relayed rather than a statement; a written summary of an evening
-# that is over) and the message the outcomes claim, set at the cellar clearance so it cannot be
+# that is over; a parcel handed on; a landlady's question reported) and the message the outcomes claim, set at the cellar clearance so it cannot be
 # answered out of the lift and letterbox notices the primary set and the reading are built on.
 # Two recycled tags live here and each is the live runtime channel of a `deepens` edge:
 # `indirekte-frage` (lernen-verstehen — the embedded question whose verb falls to the end)
@@ -136,3 +136,48 @@ items:
       ru: "Сверяйте черновик с ходами образца, а не со словами. Каждая порция сведений приходит с названным источником впереди, поэтому читатель всегда знает, чьи это слова. Утверждение идёт придаточным с dass, вопрос — придаточным с ob, в обоих глагол у стены, и оба сохраняют время оригинала, потому что подвал ещё только предстоит освободить. Неуверенность получает отдельную фразу, а не прячется внутри пересказа: именно эта фраза не даёт чужой ошибке уйти дальше, чем ушёл тот, кто её сделал. И заканчивается сообщение сроком, по которому можно действовать."
       uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Кожна порція відомостей приходить із названим джерелом попереду, тому читач завжди знає, чиї це слова. Твердження йде підрядним із dass, питання — підрядним із ob, у обох дієслово біля стіни, і обидва зберігають час оригіналу, бо підвал іще тільки треба звільнити. Непевність дістає окрему фразу, а не ховається всередині переказу: саме ця фраза не дає чужій помилці піти далі, ніж пішов той, хто її зробив. І закінчується повідомлення строком, за яким можна діяти."
       de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Jede Information kommt mit ihrer Quelle davor, also weiß die Leserin immer, wessen Wort es ist. Die Aussage reist im dass-Satz, die Frage im ob-Satz, beide mit dem Verb an der Wand und beide in der Zeitform des Originals, denn der Keller ist noch zu räumen. Die Unsicherheit bekommt einen eigenen Satz, statt sich in den Bericht zu schleichen — genau dieser Satz hält einen weitergereichten Fehler auf. Und die Nachricht schließt mit einer Frist, mit der der andere arbeiten kann."
+
+  # The pronoun in front of a noun object and the Angabe, with B1.4's n-declension behind it.
+  - id: uebersetzen-paket-nachbar
+    outcomes: [mitteilung-weitergeben]
+    type: translate
+    focus: pronomen-stellung
+    instruction:
+      en: "'It' is das Paket. For 'give' take geben."
+      ru: "«Её» — это das Paket. Для «отдать» возьмите geben."
+      uk: "«Її» — це das Paket. Для «віддати» візьміть geben."
+      de: "„Es“ ist das Paket. Nimm das Verb geben."
+    prompt_en: "I'll give it to the neighbour (a man) tomorrow."
+    prompt_ru: "Я завтра отдам её соседу."
+    prompt_uk: "Я завтра віддам її сусідові."
+    answer: "Ich gebe es morgen dem Nachbarn."
+    accept:
+      - "Ich gebe es dem Nachbarn morgen."
+      - "Morgen gebe ich es dem Nachbarn."
+    key_tokens: ["es", "dem"]
+    explain:
+      en: "Graded are *es* and *dem*. A pronoun object is short and already known, so it stands in front of a noun object whatever the case — *es dem Nachbarn*, not *dem Nachbarn es* — and in front of the time phrase as well. English avoids the clash with *to* (*give it to the neighbour*); German has no preposition here, only the order. *Nachbar* belongs to the n-declension: *dem Nachbarn*."
+      ru: "Оцениваются *es* и *dem*. Местоимение-дополнение короткое и уже известное, поэтому стоит перед дополнением-существительным, в каком бы падеже оно ни было: *es dem Nachbarn*, а не *dem Nachbarn es*, — и перед обстоятельством времени тоже. Русский порядок дополнений свободен, а в немецком местоимение всегда идёт вперёд. «Посылка» по-русски женского рода, но *das Paket* — среднего, поэтому *es*. *Nachbar* склоняется по n-типу: *dem Nachbarn*."
+      uk: "Оцінюються *es* і *dem*. Займенник-додаток короткий і вже відомий, тому стоїть перед додатком-іменником, хоч би в якому відмінку той був: *es dem Nachbarn*, а не *dem Nachbarn es*, — і перед обставиною часу теж. Український порядок додатків вільний, а в німецькій займенник завжди йде наперед. «Посилка» українською жіночого роду, але *das Paket* — середнього, тому *es*. *Nachbar* відмінюється за n-типом: *dem Nachbarn*."
+      de: "Bewertet werden *es* und *dem*. Ein Pronomen als Objekt ist kurz und schon bekannt, deshalb steht es vor einem Nomen als Objekt, egal in welchem Kasus — *es dem Nachbarn*, nicht *dem Nachbarn es* — und auch vor der Zeitangabe. *Nachbar* gehört zur n-Deklination: *dem Nachbarn*."
+
+  # A reported yes/no question about a finished event: ob, and the Perfekt kept.
+  - id: uebersetzen-ob-brief
+    outcomes: [indirekt-berichten]
+    type: translate
+    focus: indirekte-rede
+    prompt_en: "The landlady asked whether we had received the letter."
+    prompt_ru: "Хозяйка квартиры спросила, получили ли мы письмо."
+    prompt_uk: "Власниця квартири запитала, чи отримали ми листа."
+    answer: "Die Vermieterin hat gefragt, ob wir den Brief bekommen haben."
+    accept:
+      # Perfekt or Präteritum for the asking, bekommen or erhalten — 2 × 2.
+      - "Die Vermieterin hat gefragt, ob wir den Brief erhalten haben."
+      - "Die Vermieterin fragte, ob wir den Brief bekommen haben."
+      - "Die Vermieterin fragte, ob wir den Brief erhalten haben."
+    key_tokens: ["ob", "haben"]
+    explain:
+      en: "Graded are *ob* and *haben*. A reported yes/no question opens with *ob* — never *wenn*, although English *whether/if* covers both. And the tense of the original question stays: she asked *Haben Sie den Brief bekommen?*, so the report says *ob wir … bekommen haben*. English shifts back to *had received*; German does not, and *bekommen hatten* would mean something happened before something else."
+      ru: "Оцениваются *ob* и *haben*. Передаваемый вопрос «да или нет» открывается словом *ob* — это русское «ли». А время исходного вопроса сохраняется: она спросила *Haben Sie den Brief bekommen?*, значит, в пересказе *ob wir … bekommen haben*. Русский тоже не сдвигает времена, и это помогает; ловушка — английское *had received*, которое тянет к *bekommen hatten*."
+      uk: "Оцінюються *ob* і *haben*. Переказане питання «так чи ні» відкривається словом *ob* — це українське «чи». А час вихідного питання зберігається: вона запитала *Haben Sie den Brief bekommen?*, отже, у переказі *ob wir … bekommen haben*. Українська теж не зсуває часів, і це допомагає; пастка — англійське *had received*, яке тягне до *bekommen hatten*."
+      de: "Bewertet werden *ob* und *haben*. Eine wiedergegebene Ja-Nein-Frage beginnt mit *ob*, nie mit *wenn*. Und die Zeit der ursprünglichen Frage bleibt: Sie hat gefragt *Haben Sie den Brief bekommen?*, also heißt es im Bericht *ob wir … bekommen haben*. Mit *bekommen hatten* würde man von einer Vorzeitigkeit erzählen, die es nicht gibt."

@@ -9,7 +9,8 @@ title:
   uk: "Завадив переїзд: відповідь установі"
   de: "Der Umzug kommt dazwischen: die Antwort ans Amt"
 
-# Independent transfer: a letter that has to be answered inside its deadline. Fresh contexts,
+# Independent transfer: a letter that has to be answered inside its deadline, a storm claim and
+# an insurer's leaflet. Fresh contexts,
 # no scaffolding, nothing that re-skins a Grundübung item.
 #
 # Both thin tags get their second production context here — `praeposition-genitiv` in
@@ -130,3 +131,80 @@ items:
       ru: "Сверьте черновик с образцом по трём точкам. Сначала найдите свой генитивный предлог и проверьте существительное после него: *wegen des Umzugs* и *innerhalb der Frist* — мужской род берёт *-s*, женский не берёт ничего. Затем посмотрите, как вы назвали документы: в образце один раз *die Unterlagen*, с артиклем, потому что это именно те, о которых просило письмо, и один раз *Nachweise* без артикля, потому что то предложение говорит о подтверждениях дохода вообще, а не о конкретных бумагах. Правило про то, что читатель уже знает, а не про множественное число. И третье: после *Mit freundlichen Grüßen* запятая не ставится — имя просто идёт следом."
       uk: "Звірте чернетку зі зразком за трьома точками. Спершу знайдіть свій родовий прийменник і перевірте іменник після нього: *wegen des Umzugs* та *innerhalb der Frist* — чоловічий рід бере *-s*, жіночий не бере нічого. Потім подивіться, як ви назвали документи: у зразку один раз *die Unterlagen*, з артиклем, бо це саме ті, про які просив лист, і один раз *Nachweise* без артикля, бо те речення говорить про підтвердження доходу загалом, а не про конкретні папери. Правило про те, що читач уже знає, а не про множину. І третє: після *Mit freundlichen Grüßen* кома не ставиться — ім'я просто йде слідом."
       de: "Vergleiche deinen Text in drei Punkten mit dem Muster. Such zuerst deine Präposition mit Genitiv und prüfe das Nomen danach: *wegen des Umzugs* und *innerhalb der Frist* — maskulin bekommt das *-s*, feminin bekommt nichts. Sieh dir dann an, wie du die Dokumente genannt hast: Das Muster hat einmal *die Unterlagen*, mit Artikel, weil das genau die sind, die der Brief verlangt hat, und einmal *Nachweise* ohne Artikel, weil dieser Satz von Nachweisen über das Einkommen allgemein spricht, nicht von bestimmten Papieren. Die Regel hängt davon ab, was der Leser schon kennt, nicht vom Plural. Und drittens: kein Komma nach *Mit freundlichen Grüßen* — der Name folgt einfach."
+
+  # während with the genitive in an insurance claim, with A2's auf + Akkusativ of movement.
+  - id: uebersetzen-sturm-baum
+    outcomes: [versicherung-klaeren]
+    type: translate
+    focus: praeposition-genitiv
+    instruction:
+      en: "For a written claim: use während with the genitive."
+      ru: "Для письменного заявления: используйте während с генитивом."
+      uk: "Для письмової заяви: використайте während із генітивом."
+      de: "Für eine schriftliche Schadensmeldung: Verwende während mit dem Genitiv."
+    prompt_en: "During the storm a tree fell on our car."
+    prompt_ru: "Во время бури на нашу машину упало дерево."
+    prompt_uk: "Під час бурі на нашу машину впало дерево."
+    answer: "Während des Sturms ist ein Baum auf unser Auto gefallen."
+    accept:
+      # Sturms, Sturmes or des Unwetters; Perfekt or Präteritum; während … in position 1 or
+      # after the verb — 3 × 2 × 2.
+      - "Während des Sturms fiel ein Baum auf unser Auto."
+      - "Ein Baum ist während des Sturms auf unser Auto gefallen."
+      - "Ein Baum fiel während des Sturms auf unser Auto."
+      - "Während des Sturmes ist ein Baum auf unser Auto gefallen."
+      - "Während des Sturmes fiel ein Baum auf unser Auto."
+      - "Ein Baum ist während des Sturmes auf unser Auto gefallen."
+      - "Ein Baum fiel während des Sturmes auf unser Auto."
+      - "Während des Unwetters ist ein Baum auf unser Auto gefallen."
+      - "Während des Unwetters fiel ein Baum auf unser Auto."
+      - "Ein Baum ist während des Unwetters auf unser Auto gefallen."
+      - "Ein Baum fiel während des Unwetters auf unser Auto."
+    key_tokens: ["des", "Sturms", "Sturmes", "Unwetters"]
+    explain:
+      en: "Graded are *des* and the noun's own ending. *während* governs the genitive, and a masculine noun then carries *-s* or *-es* itself: *während des Sturms*. The tree moves onto the car, so *auf* takes the accusative — *auf unser Auto*, not *auf unserem Auto*."
+      ru: "Оцениваются *des* и собственное окончание существительного. *während* управляет генитивом, и существительное мужского рода само получает *-s* или *-es*: *während des Sturms*. Русское «во время бури» тоже с родительным, но окончание в нём одно; немецкий ставит его и на артикль, и на существительное. Дерево падает на машину — движение, поэтому *auf* с аккузативом: *auf unser Auto*, а не *auf unserem Auto*."
+      uk: "Оцінюються *des* і власне закінчення іменника. *während* керує генітивом, і іменник чоловічого роду сам отримує *-s* або *-es*: *während des Sturms*. Українське «під час бурі» теж із родовим, але закінчення в ньому одне; німецька ставить його і на артикль, і на іменник. Дерево падає на машину — рух, тому *auf* з акузативом: *auf unser Auto*, а не *auf unserem Auto*."
+      de: "Bewertet werden *des* und die eigene Endung des Nomens. *während* verlangt den Genitiv, und ein maskulines Nomen trägt dann selbst *-s* oder *-es*: *während des Sturms*. Der Baum bewegt sich auf das Auto, deshalb steht *auf* mit dem Akkusativ — *auf unser Auto*, nicht *auf unserem Auto*."
+
+  # The adjective with no article in front of it, inside A1's modal bracket with a separable verb.
+  - id: uebersetzen-schwere-schaeden
+    outcomes: [versicherung-klaeren]
+    type: translate
+    focus: adjektiv-nullartikel
+    instruction:
+      en: "A line from an insurance leaflet (Sie). For 'call' take anrufen."
+      ru: "Строка из памятки страховой (Sie). Для «позвонить» возьмите anrufen."
+      uk: "Рядок із пам'ятки страхової (Sie). Для «зателефонувати» візьміть anrufen."
+      de: "Ein Satz aus einem Merkblatt der Versicherung (Sie). Nimm das Verb anrufen."
+    prompt_en: "In the case of serious damage you have to call us immediately."
+    prompt_ru: "При серьёзных повреждениях Вы должны сразу нам позвонить."
+    prompt_uk: "У разі серйозних пошкоджень Ви маєте одразу нам зателефонувати."
+    answer: "Bei schweren Schäden müssen Sie uns sofort anrufen."
+    accept:
+      # The damage in the plural (the RU/UK reading) or as an uncountable singular (the English
+      # one), schwer or groß, uns anrufen or bei uns anrufen, bei … in position 1 or after the
+      # verb — 2 × 2 × 2 × 2. The nouns are pinned with the adjectives: the error this item
+      # exists for is a pairing (bei schweren Schaden), and an unpinned noun would forgive it as
+      # a one-letter slip.
+      - "Sie müssen bei schweren Schäden uns sofort anrufen."
+      - "Bei schweren Schäden müssen Sie sofort bei uns anrufen."
+      - "Sie müssen bei schweren Schäden sofort bei uns anrufen."
+      - "Bei schwerem Schaden müssen Sie uns sofort anrufen."
+      - "Sie müssen bei schwerem Schaden uns sofort anrufen."
+      - "Bei schwerem Schaden müssen Sie sofort bei uns anrufen."
+      - "Sie müssen bei schwerem Schaden sofort bei uns anrufen."
+      - "Bei großen Schäden müssen Sie uns sofort anrufen."
+      - "Sie müssen bei großen Schäden uns sofort anrufen."
+      - "Bei großen Schäden müssen Sie sofort bei uns anrufen."
+      - "Sie müssen bei großen Schäden sofort bei uns anrufen."
+      - "Bei großem Schaden müssen Sie uns sofort anrufen."
+      - "Sie müssen bei großem Schaden uns sofort anrufen."
+      - "Bei großem Schaden müssen Sie sofort bei uns anrufen."
+      - "Sie müssen bei großem Schaden sofort bei uns anrufen."
+    key_tokens: ["schweren", "schwerem", "großen", "großem", "Schäden", "Schaden"]
+    explain:
+      en: "Graded are the adjective's ending and the noun it must match. With no article in front, the adjective carries the signal the article would have carried: *bei* wants the dative, so *bei schweren Schäden* in the plural (like *den*) and *bei schwerem Schaden* in the singular (like *dem*). The weak *-en* that follows an article is wrong in the singular here: *bei schweren Schaden*."
+      ru: "Оцениваются окончание прилагательного и существительное, с которым оно должно совпасть. Когда артикля нет, прилагательное берёт на себя сигнал, который нёс бы артикль: *bei* требует датива, поэтому во множественном *bei schweren Schäden* (как *den*), а в единственном *bei schwerem Schaden* (как *dem*). Слабое *-en*, которое стоит после артикля, в единственном числе здесь ошибка: *bei schweren Schaden*."
+      uk: "Оцінюються закінчення прикметника та іменник, з яким воно має збігтися. Коли артикля немає, прикметник бере на себе сигнал, який ніс би артикль: *bei* вимагає датива, тому в множині *bei schweren Schäden* (як *den*), а в однині *bei schwerem Schaden* (як *dem*). Слабке *-en*, що стоїть після артикля, в однині тут помилка: *bei schweren Schaden*."
+      de: "Bewertet werden die Endung des Adjektivs und das Nomen, zu dem sie passen muss. Ohne Artikel trägt das Adjektiv das Signal, das sonst der Artikel trägt: *bei* verlangt den Dativ, also im Plural *bei schweren Schäden* (wie *den*) und im Singular *bei schwerem Schaden* (wie *dem*). Das schwache *-en* nach einem Artikel ist im Singular hier falsch: *bei schweren Schaden*."

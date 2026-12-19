@@ -2,14 +2,14 @@ topic: gespraech-steuern
 role: practice
 stage: transfer
 activity: application
-title_de: "Die kurze Pause: ein Forumsbeitrag und zwei Sätze"
+title_de: "Die kurze Pause: ein Forumsbeitrag und Sätze"
 title:
-  en: "The short break: a forum post and two sentences"
-  ru: "Короткий перерыв: пост на форуме и два предложения"
-  uk: "Коротка перерва: допис на форумі й два речення"
-  de: "Die kurze Pause: ein Forumsbeitrag und zwei Sätze"
+  en: "The short break: a forum post and sentences"
+  ru: "Короткий перерыв: пост на форуме и предложения"
+  uk: "Коротка перерва: допис на форумі й речення"
+  de: "Die kurze Pause: ein Forumsbeitrag und Sätze"
 
-# Independent transfer in fresh written contexts: a contribution to a course forum and two
+# Independent transfer in fresh written contexts: a contribution to a course forum and four
 # translations. Nothing here re-skins a Grundübung item.
 #
 # Both tags get a second production context here: `konjunktionaladverb-inversion` in
@@ -119,3 +119,71 @@ items:
       ru: "Сверьте черновик с образцом по трём точкам. Сначала найдите свой зачин и свою концовку: если текст начинается прямо с жалобы и обрывается после последнего факта, читателю не понять, где началась ваша реплика и закончилась ли она. Затем проверьте предложение после *übrigens*: в образце *Übrigens **fehlt** uns …*, глагол вторым; *Übrigens uns fehlt …* — стандартный сбой. И третье — посмотрите на *vor allem*: всё сочетание *Vor allem für die Teilnehmer aus der Abteilung* является одним членом, поэтому глагол *ist* идёт сразу за ним. Последняя строка образца необязательна и делает кое-что сверх задания — передаёт слово."
       uk: "Звірте чернетку зі зразком за трьома точками. Спершу знайдіть свій зачин і свою кінцівку: якщо текст починається просто зі скарги й обривається після останнього факту, читачеві не зрозуміти, де почалася ваша репліка і чи вона завершилася. Потім перевірте речення після *übrigens*: у зразку *Übrigens **fehlt** uns …*, дієслово другим; *Übrigens uns fehlt …* — стандартний збій. І третє — подивіться на *vor allem*: усе сполучення *Vor allem für die Teilnehmer aus der Abteilung* є одним членом, тому дієслово *ist* іде одразу за ним. Останній рядок зразка необов'язковий і робить дещо понад завдання — передає слово."
       de: "Vergleiche deinen Entwurf in drei Punkten mit dem Muster. Erstens: Such deinen Anfang und deinen Schluss. Beginnt der Text direkt mit der Beschwerde und hört nach dem letzten Fakt auf, weiß die Leserin nicht, wo dein Beitrag begonnen hat oder ob er zu Ende ist. Zweitens: Prüfe den Satz nach *übrigens* — das Muster hat *Übrigens **fehlt** uns …*, Verb an zweiter Stelle; *Übrigens uns fehlt …* ist der typische Fehler. Drittens: Sieh dir *vor allem* an — der ganze Ausdruck *Vor allem für die Teilnehmer aus der Abteilung* ist ein Satzglied, also kommt das Verb *ist* direkt danach. Die letzte Zeile des Musters ist freiwillig und leistet etwas zusätzlich: Sie gibt das Wort weiter."
+
+  # The adverb in position 1 pushes the modal before its subject; behind it, the indirect
+  # W-question from digitales-leben (wer … schreibt) closes the sentence.
+  - id: uebersetzen-ausserdem-protokoll
+    outcomes: [inhalt-steuern]
+    type: translate
+    focus: konjunktionaladverb-inversion
+    instruction:
+      en: "Start with außerdem. For 'clarify' take klären."
+      ru: "Начните с außerdem. Для «выяснить» возьмите klären."
+      uk: "Почніть з außerdem. Для «з'ясувати» візьміть klären."
+      de: "Fang mit außerdem an. Nimm das Verb klären."
+    prompt_en: "Also, we still have to clarify who is taking the minutes."
+    prompt_ru: "Кроме того, нам ещё нужно выяснить, кто ведёт протокол."
+    prompt_uk: "Крім того, нам ще треба з'ясувати, хто веде протокол."
+    answer: "Außerdem müssen wir noch klären, wer das Protokoll schreibt."
+    accept:
+      # schreibt or führt; noch, auch noch or neither — 2 × 3.
+      - "Außerdem müssen wir auch noch klären, wer das Protokoll schreibt."
+      - "Außerdem müssen wir klären, wer das Protokoll schreibt."
+      - "Außerdem müssen wir noch klären, wer das Protokoll führt."
+      - "Außerdem müssen wir auch noch klären, wer das Protokoll führt."
+      - "Außerdem müssen wir klären, wer das Protokoll führt."
+    key_tokens: ["Außerdem", "müssen"]
+    explain:
+      en: "Graded are *Außerdem* and *müssen*. *Außerdem* is an adverb, not a conjunction: it takes position 1 itself, so the verb follows at once and the subject moves behind it — *Außerdem müssen wir*, never *Außerdem wir müssen*. English *Also, we …* keeps the subject first; German has room for one thing before the verb. In the *wer*-clause the verb goes to the end."
+      ru: "Оцениваются *Außerdem* и *müssen*. *Außerdem* — наречие, а не союз: оно само занимает первое место, поэтому сразу за ним идёт глагол, а подлежащее уходит за глагол: *Außerdem müssen wir*, а не *Außerdem wir müssen*. Русское «кроме того, нам нужно» ставит слова свободно; в немецком перед глаголом помещается только одно. В придаточном с *wer* глагол стоит в конце."
+      uk: "Оцінюються *Außerdem* і *müssen*. *Außerdem* — прислівник, а не сполучник: він сам займає перше місце, тому одразу за ним іде дієслово, а підмет переходить за дієслово: *Außerdem müssen wir*, а не *Außerdem wir müssen*. Українське «крім того, нам треба» розставляє слова вільно; у німецькій перед дієсловом уміщується лише одне. У підрядному з *wer* дієслово стоїть у кінці."
+      de: "Bewertet werden *Außerdem* und *müssen*. *Außerdem* ist ein Adverb, keine Konjunktion: Es besetzt selbst die Position 1, also folgt sofort das Verb, und das Subjekt rückt dahinter — *Außerdem müssen wir*, nie *Außerdem wir müssen*. Vor dem Verb ist nur Platz für ein Satzglied. Im *wer*-Satz steht das Verb am Ende."
+
+  # wäre as the polite frame for a request to change the agenda, with A2's zu-infinitive behind it.
+  - id: uebersetzen-waere-verschieben
+    outcomes: [inhalt-steuern]
+    type: translate
+    focus: konjunktiv2-form
+    instruction:
+      en: "Keep the frame 'would it be possible'. For 'move' take verschieben."
+      ru: "Сохраните рамку «было бы возможно». Для «перенести» возьмите verschieben."
+      uk: "Збережіть рамку «чи було б можливо». Для «перенести» візьміть verschieben."
+      de: "Behalte den Rahmen „wäre es möglich“. Nimm das Verb verschieben."
+    prompt_en: "Would it be possible to move the meeting to Thursday?"
+    prompt_ru: "Было бы возможно перенести совещание на четверг?"
+    prompt_uk: "Чи було б можливо перенести нараду на четвер?"
+    answer: "Wäre es möglich, die Besprechung auf Donnerstag zu verschieben?"
+    accept:
+      # wäre or the heavier würde … sein (both Konjunktiv II); Besprechung, Treffen, Sitzung or
+      # Meeting; auf Donnerstag or auf den Donnerstag — 2 × 4 × 2.
+      - "Wäre es möglich, die Besprechung auf den Donnerstag zu verschieben?"
+      - "Wäre es möglich, das Treffen auf Donnerstag zu verschieben?"
+      - "Wäre es möglich, das Treffen auf den Donnerstag zu verschieben?"
+      - "Wäre es möglich, die Sitzung auf Donnerstag zu verschieben?"
+      - "Wäre es möglich, die Sitzung auf den Donnerstag zu verschieben?"
+      - "Wäre es möglich, das Meeting auf Donnerstag zu verschieben?"
+      - "Wäre es möglich, das Meeting auf den Donnerstag zu verschieben?"
+      - "Würde es möglich sein, die Besprechung auf Donnerstag zu verschieben?"
+      - "Würde es möglich sein, die Besprechung auf den Donnerstag zu verschieben?"
+      - "Würde es möglich sein, das Treffen auf Donnerstag zu verschieben?"
+      - "Würde es möglich sein, das Treffen auf den Donnerstag zu verschieben?"
+      - "Würde es möglich sein, die Sitzung auf Donnerstag zu verschieben?"
+      - "Würde es möglich sein, die Sitzung auf den Donnerstag zu verschieben?"
+      - "Würde es möglich sein, das Meeting auf Donnerstag zu verschieben?"
+      - "Würde es möglich sein, das Meeting auf den Donnerstag zu verschieben?"
+    key_tokens: ["Wäre", "Würde"]
+    explain:
+      en: "Graded is the Konjunktiv II. The polite distance lives in the verb: for *sein* it is the one word *wäre*, with the umlaut — *War es möglich* asks about the past. *Würde es möglich sein* is correct too, only heavier: with *sein*, *haben* and the modals German usually takes the short form. The thing that would be possible follows as a *zu*-infinitive after the comma."
+      ru: "Оценивается Konjunktiv II. Вежливая дистанция заключена в глаголе: у *sein* это одно слово *wäre*, с умлаутом. *War es möglich* спрашивает о прошлом. *Würde es möglich sein* тоже верно, но тяжелее: у *sein*, *haben* и модальных глаголов немецкий обычно берёт короткую форму. Русское «было бы» строится из прошедшего времени и «бы»; немецкое *wäre* — это сразу и то и другое. Что именно было бы возможно, идёт после запятой инфинитивом с *zu*."
+      uk: "Оцінюється Konjunktiv II. Увічлива дистанція закладена в дієслові: у *sein* це одне слово *wäre*, з умлаутом. *War es möglich* питає про минуле. *Würde es möglich sein* теж правильне, але важче: у *sein*, *haben* і модальних дієслів німецька зазвичай бере коротку форму. Українське «було б» будується з минулого часу та «б»; німецьке *wäre* — це одразу і те, і те. Що саме було б можливо, іде після коми інфінітивом із *zu*."
+      de: "Bewertet wird der Konjunktiv II. Die höfliche Distanz steckt im Verb: Bei *sein* ist er das eine Wort *wäre*, mit Umlaut — *War es möglich* fragt nach der Vergangenheit. *Würde es möglich sein* ist auch richtig, nur schwerer: Bei *sein*, *haben* und den Modalverben nimmt man meistens die kurze Form. Was möglich wäre, folgt nach dem Komma als *zu*-Infinitiv."

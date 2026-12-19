@@ -1,4 +1,5 @@
-# B1.3 written application: one KII transfer translate and a Packungsangabe read cold.
+# B1.3 written application: transfer translates, a Packungsangabe read cold and a written reply
+# with advice.
 # empfehlungen-verstehen is measured on both halves of its can-do: the reading's
 # questions cover the recommendations half, and lesen-packungsangabe below covers the
 # Packungsangaben half.
@@ -65,3 +66,113 @@ items:
       ru: "Указания на упаковке говорят голыми инфинитивами — einnehmen, anwenden — и читаются как инструкции. Разбирайте по слотам: zweimal täglich (как часто), fünf Tropfen (сколько), vor dem Essen (когда), nicht länger als eine Woche (как долго, то есть höchstens — не более). Неверные варианты меняют местами ровно то, что путает торопливый читатель: дозу с частотой, vor с nach, höchstens с mindestens."
       uk: "Вказівки на упаковці говорять голими інфінітивами — einnehmen, anwenden — і читаються як інструкції. Розбирайте по слотах: zweimal täglich (як часто), fünf Tropfen (скільки), vor dem Essen (коли), nicht länger als eine Woche (як довго, тобто höchstens — не більше). Хибні варіанти міняють місцями рівно те, що плутає квапливий читач: дозу з частотою, vor із nach, höchstens із mindestens."
       de: "Packungstexte sprechen in bloßen Infinitiven — einnehmen, anwenden —, und man liest sie als Anweisung. Geh Feld für Feld vor: zweimal täglich (wie oft), fünf Tropfen (wie viel), vor dem Essen (wann), nicht länger als eine Woche (wie lange, also höchstens). Die falschen Antworten vertauschen genau das, was ein eiliger Leser vertauscht: Menge und Häufigkeit, vor und nach, höchstens und mindestens."
+
+  # The reflexive frame inside an A2 Perfekt: sich moves into the bracket with its case.
+  - id: uebersetzen-strassenlaerm
+    outcomes: [gewohnheiten-beschreiben]
+    type: translate
+    focus: reflexiv-praeposition
+    instruction:
+      en: "Translate. For 'get used to' take sich gewöhnen an."
+      ru: "Переведите. Для «привыкнуть к» возьмите sich gewöhnen an."
+      uk: "Перекладіть. Для «звикнути до» візьміть sich gewöhnen an."
+      de: "Übersetze. Nimm das Verb sich gewöhnen an."
+    prompt_en: "I haven't got used to the noise in the street yet."
+    prompt_ru: "Я ещё не привык к шуму на улице."
+    prompt_uk: "Я ще не звик до шуму на вулиці."
+    answer: "Ich habe mich noch nicht an den Lärm auf der Straße gewöhnt."
+    accept:
+      # Three names for the noise, each with noch nicht before or after the frame, or with
+      # the frame in position 1 — 3 × 3; an den is the same in all nine.
+      - "Ich habe mich an den Lärm auf der Straße noch nicht gewöhnt."
+      - "An den Lärm auf der Straße habe ich mich noch nicht gewöhnt."
+      - "Ich habe mich noch nicht an den Lärm von der Straße gewöhnt."
+      - "Ich habe mich an den Lärm von der Straße noch nicht gewöhnt."
+      - "An den Lärm von der Straße habe ich mich noch nicht gewöhnt."
+      - "Ich habe mich noch nicht an den Straßenlärm gewöhnt."
+      - "Ich habe mich an den Straßenlärm noch nicht gewöhnt."
+      - "An den Straßenlärm habe ich mich noch nicht gewöhnt."
+    key_tokens: ["mich", "an", "den"]
+    explain:
+      en: "Graded are *mich*, *an* and *den*. *sich gewöhnen an* is learned as one item, and its *an* takes the accusative — *an den Lärm*, never *an dem*: nothing here is a position, so the wo/wohin question does not arise. In the Perfekt the auxiliary is *haben*, and the reflexive pronoun stays right behind it: *habe mich … gewöhnt*."
+      ru: "Оцениваются *mich*, *an* и *den*. *sich gewöhnen an* учится одним куском, и его *an* требует аккузатива: *an den Lärm*, а не *an dem*, — никакого «где?» здесь нет, поэтому вопрос wo/wohin не встаёт. Русское «привыкнуть к» с дательным падежом тянет к *dem* — это и есть ловушка. В Perfekt вспомогательный глагол *haben*, а возвратное местоимение стоит сразу за ним: *habe mich … gewöhnt*."
+      uk: "Оцінюються *mich*, *an* і *den*. *sich gewöhnen an* вивчається одним шматком, і його *an* вимагає акузатива: *an den Lärm*, а не *an dem*, — жодного «де?» тут немає, тож питання wo/wohin не постає. Українське «звикнути до» з родовим не підказує ні того, ні іншого, тому відмінок треба запам'ятати разом із дієсловом. У Perfekt допоміжне дієслово *haben*, а зворотний займенник стоїть одразу за ним: *habe mich … gewöhnt*."
+      de: "Bewertet werden *mich*, *an* und *den*. *sich gewöhnen an* lernt man als ein Stück, und sein *an* verlangt den Akkusativ: *an den Lärm*, nie *an dem* — hier gibt es keinen Ort, also stellt sich die Frage wo oder wohin gar nicht. Im Perfekt ist das Hilfsverb *haben*, und das Reflexivpronomen steht direkt dahinter: *habe mich … gewöhnt*."
+
+  # lassen as "allow", the reading the article lists second.
+  - id: uebersetzen-sport-lassen
+    outcomes: [gewohnheiten-beschreiben]
+    type: translate
+    focus: lassen-verwendung
+    instruction:
+      en: "Translate with lassen for 'let'."
+      ru: "Переведите, передав «не разрешает» глаголом lassen."
+      uk: "Перекладіть, передавши «не дозволяє» дієсловом lassen."
+      de: "Übersetze mit lassen für „erlauben“."
+    prompt_en: "My doctor won't let me do any sport for two weeks."
+    prompt_ru: "Мой врач две недели не разрешает мне заниматься спортом."
+    prompt_uk: "Моя лікарка два тижні не дозволяє мені займатися спортом."
+    answer: "Meine Ärztin lässt mich zwei Wochen keinen Sport machen."
+    accept:
+      # "My doctor" leaves the gender open; the span bare, with lang or with für; Sport
+      # machen or treiben — 2 × 3 × 2.
+      - "Meine Ärztin lässt mich zwei Wochen lang keinen Sport machen."
+      - "Meine Ärztin lässt mich für zwei Wochen keinen Sport machen."
+      - "Meine Ärztin lässt mich zwei Wochen keinen Sport treiben."
+      - "Meine Ärztin lässt mich zwei Wochen lang keinen Sport treiben."
+      - "Meine Ärztin lässt mich für zwei Wochen keinen Sport treiben."
+      - "Mein Arzt lässt mich zwei Wochen keinen Sport machen."
+      - "Mein Arzt lässt mich zwei Wochen lang keinen Sport machen."
+      - "Mein Arzt lässt mich für zwei Wochen keinen Sport machen."
+      - "Mein Arzt lässt mich zwei Wochen keinen Sport treiben."
+      - "Mein Arzt lässt mich zwei Wochen lang keinen Sport treiben."
+      - "Mein Arzt lässt mich für zwei Wochen keinen Sport treiben."
+    key_tokens: ["lässt", "machen", "treiben"]
+    explain:
+      en: "Graded are *lässt* and the infinitive at the end. Here *lassen* means *allow*, and the person allowed is a plain accusative object (*mich*). The syntax is the modal one: *lässt* in position 2, the infinitive last and without *zu*. The negation sits on the activity — *keinen Sport* — so the sentence says what she does not allow."
+      ru: "Оцениваются *lässt* и инфинитив в конце. Здесь *lassen* значит «разрешать», а тот, кому разрешают, стоит в аккузативе: *mich*, хотя по-русски «мне». Синтаксис модальный: *lässt* на втором месте, инфинитив последним и без *zu*. Отрицание стоит при занятии — *keinen Sport*: врач не разрешает именно спорт."
+      uk: "Оцінюються *lässt* та інфінітив у кінці. Тут *lassen* означає «дозволяти», а той, кому дозволяють, стоїть в акузативі: *mich*, хоча українською «мені». Синтаксис модальний: *lässt* на другому місці, інфінітив останнім і без *zu*. Заперечення стоїть при занятті — *keinen Sport*: лікарка не дозволяє саме спорт."
+      de: "Bewertet werden *lässt* und der Infinitiv am Ende. Hier bedeutet *lassen* „erlauben“, und die Person, der etwas erlaubt wird, steht im Akkusativ: *mich*, nicht *mir*. Die Satzstellung ist die eines Modalverbs: *lässt* auf Position 2, der Infinitiv zuletzt und ohne *zu*. Die Verneinung steht beim Tun — *keinen Sport* —, denn genau das erlaubt die Ärztin nicht."
+
+  - id: schreiben-rat-ruecken
+    outcomes: [ratschlaege-formulieren]
+    type: write
+    instruction:
+      en: "Write the reply yourself — the list shows what to check it against."
+      ru: "Напишите ответ сами — список подскажет, что в нём проверить."
+      uk: "Напишіть відповідь самі — список підкаже, що в ній перевірити."
+      de: "Schreib die Antwort selbst — die Liste zeigt, woran du sie prüfen kannst."
+    prompt:
+      en: "A colleague you are on du terms with writes: „Seit drei Wochen habe ich Rückenschmerzen. Ich sitze den ganzen Tag am Computer und abends bin ich total müde.“ Write back with sympathy and advice."
+      ru: "Коллега, с которой вы на «ты», пишет: „Seit drei Wochen habe ich Rückenschmerzen. Ich sitze den ganzen Tag am Computer und abends bin ich total müde.“ Ответьте ей с сочувствием и советом."
+      uk: "Колега, з якою ви на «ти», пише: „Seit drei Wochen habe ich Rückenschmerzen. Ich sitze den ganzen Tag am Computer und abends bin ich total müde.“ Дайте їй відповідь зі співчуттям і порадою."
+      de: "Eine Kollegin, mit der du per du bist, schreibt: „Seit drei Wochen habe ich Rückenschmerzen. Ich sitze den ganzen Tag am Computer und abends bin ich total müde.“ Schreib ihr zurück, mit Mitgefühl und mit Ratschlägen."
+    goal:
+      en: "A short, friendly reply that gives advice gently — not orders — and points to a doctor if it does not get better."
+      ru: "Короткий дружеский ответ, в котором советы звучат мягко, а не как приказы, и есть совет пойти к врачу, если лучше не станет."
+      uk: "Коротка дружня відповідь, у якій поради звучать м'яко, а не як накази, і є порада піти до лікаря, якщо не покращає."
+      de: "Eine kurze, freundliche Antwort, die sanft rät statt zu befehlen und auf einen Arzt verweist, falls es nicht besser wird."
+    requirements:
+      - en: "React to the problem and ask one question about it."
+        ru: "Отреагируйте на проблему и задайте о ней один вопрос."
+        uk: "Відреагуйте на проблему й поставте про неї одне питання."
+        de: "Reagiere auf das Problem und stell eine Frage dazu."
+      - en: "Give at least two pieces of advice in the Konjunktiv II (du solltest …, an deiner Stelle würde ich …, du könntest …)."
+        ru: "Дайте не меньше двух советов в Konjunktiv II (du solltest …, an deiner Stelle würde ich …, du könntest …)."
+        uk: "Дайте щонайменше дві поради в Konjunktiv II (du solltest …, an deiner Stelle würde ich …, du könntest …)."
+        de: "Gib mindestens zwei Ratschläge im Konjunktiv II (du solltest …, an deiner Stelle würde ich …, du könntest …)."
+      - en: "Suggest a visit to the doctor with lassen (… untersuchen lassen)."
+        ru: "Предложите сходить к врачу через lassen (… untersuchen lassen)."
+        uk: "Запропонуйте піти до лікаря через lassen (… untersuchen lassen)."
+        de: "Schlag einen Arztbesuch mit lassen vor (… untersuchen lassen)."
+    min_words: 50
+    model_answer: "Hallo, das tut mir wirklich leid! Rückenschmerzen sind sehr unangenehm. Hast du auch nachts Schmerzen? An deiner Stelle würde ich jede Stunde kurz aufstehen und ein paar Schritte gehen. Nach der Arbeit solltest du dich bewegen, zum Beispiel schwimmen oder spazieren gehen. Vielleicht könntest du auch einen besseren Stuhl bekommen. Wenn es nicht besser wird, solltest du dich beim Arzt untersuchen lassen. Gute Besserung!"
+    model_translation:
+      en: "Hi, I'm really sorry! Back pain is very unpleasant. Does it hurt at night too? In your place I would get up briefly every hour and walk a few steps. After work you should move, for example swim or go for a walk. Maybe you could also get a better chair. If it doesn't get better, you should have yourself examined by a doctor. Get well soon!"
+      ru: "Привет, мне правда очень жаль! Боль в спине — это очень неприятно. А ночью тоже болит? На твоём месте я бы каждый час ненадолго вставала и делала несколько шагов. После работы тебе стоит двигаться, например плавать или гулять. Может, тебе ещё дадут стул получше? Если лучше не станет, тебе стоит показаться врачу. Выздоравливай!"
+      uk: "Привіт, мені справді дуже шкода! Біль у спині — це дуже неприємно. А вночі теж болить? На твоєму місці я б щогодини ненадовго вставала й робила кілька кроків. Після роботи тобі варто рухатися, наприклад плавати чи гуляти. Може, тобі ще дадуть кращий стілець? Якщо не покращає, тобі варто показатися лікареві. Одужуй!"
+    explain:
+      en: "Read your reply for its tone first: every piece of advice should be softened, never an order. The model uses three forms of the same Konjunktiv II — *würde ich* for what you would do yourself, *solltest* for a recommendation, *könntest* for a possibility. In the doctor sentence *lassen* stands where a modal would, with the bare infinitive at the end: *solltest du dich … untersuchen lassen* — two infinitives, and *lassen* comes last."
+      ru: "Сначала проверьте тон: каждый совет должен звучать мягко, а не как приказ. В образце три формы одного Konjunktiv II: *würde ich* — что сделали бы вы сами, *solltest* — рекомендация, *könntest* — возможность. В предложении про врача *lassen* ведёт себя как модальный глагол, инфинитив в конце: *solltest du dich … untersuchen lassen* — два инфинитива, и *lassen* стоит последним. Русское «показаться врачу» по-немецки строится только так."
+      uk: "Спершу перевірте тон: кожна порада має звучати м'яко, а не як наказ. У зразку три форми одного Konjunktiv II: *würde ich* — що зробили б ви самі, *solltest* — рекомендація, *könntest* — можливість. У реченні про лікаря *lassen* поводиться як модальне дієслово, інфінітив у кінці: *solltest du dich … untersuchen lassen* — два інфінітиви, і *lassen* стоїть останнім. Українське «показатися лікареві» німецькою будується тільки так."
+      de: "Prüf zuerst den Ton: Jeder Rat soll weich klingen, nie wie ein Befehl. Das Muster benutzt drei Formen desselben Konjunktiv II — *würde ich* für das, was du selbst tun würdest, *solltest* für eine Empfehlung, *könntest* für eine Möglichkeit. Im Satz mit dem Arzt steht *lassen* wie ein Modalverb, der Infinitiv am Ende: *solltest du dich … untersuchen lassen* — zwei Infinitive, und *lassen* kommt zuletzt."

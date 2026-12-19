@@ -1,5 +1,6 @@
 # B1.4 written application. Fresh contexts, none of them a rehearsal of a primary-practice
-# sentence — two written transfer sentences and a discrimination cloze.
+# sentence — three written transfer sentences, a discrimination cloze and an e-mail to the
+# employer.
 # Two notes on the tags. cloze-n-deklination-grenze is the faded discrimination check: every
 # other scored n-declension slot in this unit hands the learner a noun that is in the family, so
 # appending -(e)n blindly would score full marks — this one mixes Praktikant with a feminine and
@@ -101,3 +102,84 @@ items:
       ru: "Три существительных после артикля с падежом — и двигается только одно. Praktikant из n-склонения: лицо мужского рода на -ant, поэтому датив даёт ему -en. Kollegin — женского рода, а женский род в эту семью не входит никогда, как бы ни склонялся его мужской напарник: der Kollege → dem Kollegen, но die Kollegin → der Kollegin, окончание нетронуто. А Käse — тот случай, на который правило переносят чаще всего: предмет мужского рода на -e, обычный, den Käse, никакого n. Если вы приписали -(e)n трижды, вы шли за артиклем, а не за существительным: артикль сообщает падеж, а класс существительного — покажет ли этот падеж себя на нём. (Абстрактные der Name, der Buchstabe, der Gedanke — исключение внутри исключения: они -(e)n берут, а в генитиве добавляют ещё -s.)"
       uk: "Три іменники після артикля з відмінком — і рухається лише один. Praktikant із n-відміни: особа чоловічого роду на -ant, тому давальний дає йому -en. Kollegin — жіночого роду, а жіночий рід до цієї родини не входить ніколи, хоч би як відмінювався його чоловічий напарник: der Kollege → dem Kollegen, але die Kollegin → der Kollegin, закінчення недоторкане. А Käse — той випадок, на який правило переносять найчастіше: предмет чоловічого роду на -e, звичайний, den Käse, жодного n. Якщо ви дописали -(e)n тричі, ви йшли за артиклем, а не за іменником: артикль повідомляє відмінок, а клас іменника — чи покаже цей відмінок себе на ньому. (Абстрактні der Name, der Buchstabe, der Gedanke — виняток усередині винятку: вони -(e)n беруть, а в родовому додають ще -s.)"
       de: "Drei Nomen nach einem Artikel mit Kasus — und nur eines bewegt sich. Praktikant gehört zur n-Deklination, männliche Person auf -ant, also gibt der Dativ ihm sein -en. Kollegin ist feminin, und kein Femininum gehört je zur Familie, so sehr sein maskuliner Partner auch dekliniert: der Kollege → dem Kollegen, aber die Kollegin → der Kollegin, Endung unberührt. Und Käse ist der Fall, auf den die Regel am häufigsten übertragen wird: eine maskuline Sache auf -e, regelmäßig, den Käse, nirgends ein n. Wer dreimal -(e)n angehängt hat, ist dem Artikel gefolgt statt dem Nomen — der Artikel nennt den Kasus, die Klasse des Nomens entscheidet, ob man ihn ihm ansieht. (Die Abstrakta der Name, der Buchstabe, der Gedanke sind die Ausnahme in der Ausnahme: Sie nehmen das -(e)n, im Genitiv zusätzlich ein -s.)"
+
+  # The fixed pair after an A2 weil-clause in position 1: the main clause opens with stehe.
+  - id: uebersetzen-verfuegung-april
+    outcomes: [interview-fragen-beantworten]
+    type: translate
+    focus: nomen-verb-verbindung
+    instruction:
+      en: "Start with the reason, introduced by weil, and use zur Verfügung stehen."
+      ru: "Начните с причины, введённой союзом weil, и используйте zur Verfügung stehen."
+      uk: "Почніть із причини, введеної сполучником weil, і використайте zur Verfügung stehen."
+      de: "Beginne mit dem Grund, eingeleitet mit weil, und verwende zur Verfügung stehen."
+    prompt_en: "Because my course ends in March, I am at your disposal from April."
+    prompt_ru: "Так как мой курс заканчивается в марте, с апреля я в Вашем распоряжении."
+    prompt_uk: "Оскільки мій курс закінчується в березні, з квітня я у Вашому розпорядженні."
+    answer: "Weil mein Kurs im März endet, stehe ich Ihnen ab April zur Verfügung."
+    accept:
+      # Three ways for the course to end, with or without Ihnen — 3 × 2; the main clause
+      # opens with stehe in all six.
+      - "Weil mein Kurs im März aufhört, stehe ich Ihnen ab April zur Verfügung."
+      - "Weil mein Kurs im März zu Ende ist, stehe ich Ihnen ab April zur Verfügung."
+      - "Weil mein Kurs im März endet, stehe ich ab April zur Verfügung."
+      - "Weil mein Kurs im März aufhört, stehe ich ab April zur Verfügung."
+      - "Weil mein Kurs im März zu Ende ist, stehe ich ab April zur Verfügung."
+      # zu Ihrer Verfügung is the same pair with the possessor inside it.
+      - "Weil mein Kurs im März endet, stehe ich ab April zu Ihrer Verfügung."
+      - "Weil mein Kurs im März aufhört, stehe ich ab April zu Ihrer Verfügung."
+      - "Weil mein Kurs im März zu Ende ist, stehe ich ab April zu Ihrer Verfügung."
+    key_tokens: ["stehe", "Verfügung"]
+    # The tag is the verb the noun brings, not the verb's position after the weil-clause:
+    # sein or haben with the noun fails it; stehe with Verfügung keeps it, wherever it stands.
+    focus_evidence:
+      failed: ["(?<!\\p{L})(?:bin|habe) ich (?:\\p{L}+ )*?zur verfügung(?!\\p{L})", "(?<!\\p{L})ich (?:bin|habe) (?:\\p{L}+ )*?zur verfügung(?!\\p{L})"]
+      retained: ["(?<!\\p{L})stehe(?!\\p{L})", "(?<!\\p{L})verfügung(?!\\p{L})"]
+    explain:
+      en: "Graded are *stehe* and *Verfügung*. In *zur Verfügung stehen* the noun carries the meaning and the verb is fixed to it — not *sein*, not *haben*, and English *available* or *at your disposal* gives no hint of *stehen*. The fronted weil-clause already fills position 1, so the main clause starts with its verb, *stehe ich*, and the pair closes the sentence: *… zur Verfügung*."
+      ru: "Оцениваются *stehe* и *Verfügung*. В *zur Verfügung stehen* смысл несёт существительное, а глагол к нему прикреплён: не *sein* и не *haben*, и русское «в Вашем распоряжении» про *stehen* ничего не подсказывает. Придаточное с weil уже заняло первое место, поэтому главное предложение начинается с глагола — *stehe ich*, — а пара закрывает предложение: *… zur Verfügung*."
+      uk: "Оцінюються *stehe* і *Verfügung*. У *zur Verfügung stehen* зміст несе іменник, а дієслово до нього прикріплене: не *sein* і не *haben*, і українське «у Вашому розпорядженні» про *stehen* нічого не підказує. Підрядне з weil уже зайняло перше місце, тож головне речення починається з дієслова — *stehe ich*, — а пара закриває речення: *… zur Verfügung*."
+      de: "Bewertet werden *stehe* und *Verfügung*. In *zur Verfügung stehen* trägt das Nomen die Bedeutung, und das Verb gehört fest dazu — nicht *sein*, nicht *haben*. Der weil-Satz füllt schon Position 1, also beginnt der Hauptsatz mit seinem Verb, *stehe ich*, und das Paar schließt den Satz: *… zur Verfügung*."
+
+  - id: schreiben-termin-verschieben
+    outcomes: [bewerbung-schreiben]
+    type: write
+    instruction:
+      en: "Write the e-mail yourself — the list shows what to check it against."
+      ru: "Напишите письмо сами — список подскажет, что в нём проверить."
+      uk: "Напишіть листа самі — список підкаже, що в ньому перевірити."
+      de: "Schreib die E-Mail selbst — die Liste zeigt, woran du sie prüfen kannst."
+    prompt:
+      en: "Herr Weber has invited you to a job interview on Tuesday at ten. You want the job, but on Tuesday you are still working at your old job. Answer his e-mail."
+      ru: "Herr Weber пригласил вас на собеседование во вторник в десять. Работа вам нужна, но во вторник вы ещё работаете на старом месте. Ответьте на его письмо."
+      uk: "Herr Weber запросив вас на співбесіду у вівторок о десятій. Робота вам потрібна, але у вівторок ви ще працюєте на старому місці. Дайте відповідь на його листа."
+      de: "Herr Weber hat dich für Dienstag um zehn zu einem Vorstellungsgespräch eingeladen. Du möchtest die Stelle, aber am Dienstag arbeitest du noch an deiner alten Stelle. Beantworte seine E-Mail."
+    goal:
+      en: "A short formal e-mail that keeps the invitation alive: thanks, a reason, a new suggestion and one question."
+      ru: "Короткое официальное письмо, которое не даёт приглашению пропасть: благодарность, причина, новое предложение и один вопрос."
+      uk: "Короткий офіційний лист, який не дає запрошенню пропасти: подяка, причина, нова пропозиція й одне питання."
+      de: "Eine kurze formelle E-Mail, die die Einladung nicht verloren gehen lässt: Dank, ein Grund, ein neuer Vorschlag und eine Frage."
+    requirements:
+      - en: "Open and close formally (Sehr geehrter Herr Weber, … Mit freundlichen Grüßen) and thank him for the invitation."
+        ru: "Начните и закончите официально (Sehr geehrter Herr Weber, … Mit freundlichen Grüßen) и поблагодарите за приглашение."
+        uk: "Почніть і закінчіть офіційно (Sehr geehrter Herr Weber, … Mit freundlichen Grüßen) і подякуйте за запрошення."
+        de: "Beginne und schließe formell (Sehr geehrter Herr Weber, … Mit freundlichen Grüßen) und bedanke dich für die Einladung."
+      - en: "Give the reason with weil and suggest another day politely (Könnten wir …?)."
+        ru: "Назовите причину через weil и вежливо предложите другой день (Könnten wir …?)."
+        uk: "Назвіть причину через weil і ввічливо запропонуйте інший день (Könnten wir …?)."
+        de: "Nenne den Grund mit weil und schlag höflich einen anderen Tag vor (Könnten wir …?)."
+      - en: "Ask one question and use at least one fixed noun–verb pair (eine Frage stellen, Bescheid geben)."
+        ru: "Задайте один вопрос и используйте хотя бы одно устойчивое сочетание «существительное + глагол» (eine Frage stellen, Bescheid geben)."
+        uk: "Поставте одне питання й використайте хоча б одне стале сполучення «іменник + дієслово» (eine Frage stellen, Bescheid geben)."
+        de: "Stell eine Frage und verwende mindestens eine feste Nomen-Verb-Verbindung (eine Frage stellen, Bescheid geben)."
+    min_words: 50
+    model_answer: "Sehr geehrter Herr Weber, vielen Dank für Ihre Einladung zum Vorstellungsgespräch. Ich komme sehr gern. Leider kann ich am Dienstag um zehn Uhr nicht kommen, weil ich an diesem Tag noch im Supermarkt arbeite. Könnten wir das Gespräch vielleicht auf Donnerstag verschieben? Ich möchte Ihnen außerdem eine Frage stellen: Soll ich mein Zeugnis mitbringen? Bitte geben Sie mir kurz Bescheid. Mit freundlichen Grüßen"
+    model_translation:
+      en: "Dear Mr Weber, thank you very much for your invitation to the interview. I will be very glad to come. Unfortunately I cannot come on Tuesday at ten, because I am still working at the supermarket that day. Could we perhaps move the interview to Thursday? I would also like to ask you a question: should I bring my reference? Please let me know briefly. Yours sincerely"
+      ru: "Уважаемый господин Вебер, большое спасибо за приглашение на собеседование. Я с удовольствием приду. К сожалению, во вторник в десять я прийти не смогу, потому что в этот день я ещё работаю в супермаркете. Не могли бы мы перенести собеседование на четверг? Кроме того, я хотела бы задать Вам вопрос: нужно ли мне принести характеристику? Пожалуйста, сообщите мне коротко. С уважением"
+      uk: "Шановний пане Вебер, щиро дякую за запрошення на співбесіду. Я з радістю прийду. На жаль, у вівторок о десятій я прийти не зможу, бо цього дня ще працюю в супермаркеті. Чи не могли б ми перенести співбесіду на четвер? Крім того, я хотіла б поставити Вам запитання: чи треба мені принести характеристику? Будь ласка, коротко повідомте мене. З повагою"
+    explain:
+      en: "Check three places. The weil-clause ends with its verb (*… noch im Supermarkt arbeite*). The suggestion is a question in the Konjunktiv II — *Könnten wir …* — which leaves the decision with Herr Weber; *Wir verschieben das Gespräch* would decide for him. And the fixed pairs come whole: *eine Frage stellen*, *Bescheid geben* — the verb belongs to the noun, so it is never *fragen eine Frage* or *Bescheid sagen* in a letter like this."
+      ru: "Проверьте три места. Придаточное с weil заканчивается глаголом (*… noch im Supermarkt arbeite*). Предложение — вопрос в Konjunktiv II: *Könnten wir …* оставляет решение за господином Вебером, а *Wir verschieben das Gespräch* решило бы за него. И устойчивые пары берутся целиком: *eine Frage stellen*, *Bescheid geben* — глагол принадлежит существительному, поэтому русское «задать вопрос» не переводится через *geben* или *machen*."
+      uk: "Перевірте три місця. Підрядне з weil закінчується дієсловом (*… noch im Supermarkt arbeite*). Пропозиція — питання в Konjunktiv II: *Könnten wir …* залишає рішення за паном Вебером, а *Wir verschieben das Gespräch* вирішило б за нього. І сталі пари беруться цілими: *eine Frage stellen*, *Bescheid geben* — дієслово належить іменникові, тому українське «поставити запитання» не перекладається словом *setzen* чи *machen*."
+      de: "Prüf drei Stellen. Der weil-Satz endet mit seinem Verb (*… noch im Supermarkt arbeite*). Der Vorschlag ist eine Frage im Konjunktiv II — *Könnten wir …* lässt die Entscheidung bei Herrn Weber; *Wir verschieben das Gespräch* würde für ihn entscheiden. Und die festen Paare kommen ganz: *eine Frage stellen*, *Bescheid geben* — das Verb gehört zum Nomen und lässt sich nicht aus einer anderen Sprache ableiten."

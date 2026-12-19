@@ -1,4 +1,4 @@
-# B1.2 written application: two fresh-context transfer translates and the written report.
+# B1.2 written application: fresh-context transfer translates and the written report.
 topic: leben-veraendern
 role: practice
 stage: transfer
@@ -107,3 +107,70 @@ items:
       ru: "Сверяйте черновик со скелетом образца, а не с его словами. Письменный регистр открывается в Präteritum (gab auf, zog — повествовательное прошедшее из B1.1) и говорит «чей» генитивом: des Viertels, der neuen Wohnung. Точные придаточные — für die ich mich entschieden habe, mit dem ich fahre, denen ich geholfen habe: пара или дативное местоимение в начале, глагол у стены. Компаративы держат окончания перед существительными: eine größere Küche, ein helleres Wohnzimmer, der längere Weg. И отчёт взвешивает: ein Nachteil против плюсов, а trotzdem выносит вердикт."
       uk: "Звіряйте чернетку зі скелетом зразка, а не з його словами. Письмовий регістр відкривається в Präteritum (gab auf, zog — оповідне минуле з B1.1) і каже «чий» родовим відмінком: des Viertels, der neuen Wohnung. Точні підрядні — für die ich mich entschieden habe, mit dem ich fahre, denen ich geholfen habe: пара або дативний займенник на початку, дієслово біля стіни. Компаративи тримають закінчення перед іменниками: eine größere Küche, ein helleres Wohnzimmer, der längere Weg. І звіт зважує: ein Nachteil проти плюсів, а trotzdem виносить вердикт."
       de: "Vergleiche deinen Entwurf mit dem Gerüst des Musters, nicht mit seinen Wörtern. Das Schreibregister beginnt im Präteritum (gab auf, zog — das Erzählpräteritum aus B1.1) und beantwortet die Frage wessen? mit dem Genitiv: des Viertels, der neuen Wohnung. Die genauen Nebensätze heißen für die ich mich entschieden habe, mit dem ich fahre, denen ich geholfen habe — das Paar oder das Dativpronomen vorn, das Verb an der Wand. Die Komparative behalten ihre Endungen vor dem Nomen: eine größere Küche, ein helleres Wohnzimmer, der längere Weg. Und der Bericht wägt ab: ein Nachteil gegen die Vorteile, und das Wort trotzdem gibt am Ende den Ausschlag."
+
+  # A2's seit + Dativ carries the topic's declined comparative.
+  - id: uebersetzen-kuerzerer-weg
+    outcomes: [veraenderung-berichten]
+    type: translate
+    focus: komparativ-attributiv
+    instruction:
+      en: "Translate. Keep 'I have …', so the comparative stands in front of the noun."
+      ru: "Переведите. Сохраните «у меня есть …», чтобы сравнительная степень стояла перед существительным."
+      uk: "Перекладіть. Збережіть «у мене є …», щоб вищий ступінь стояв перед іменником."
+      de: "Übersetze. Bleib bei „ich habe …“, damit der Komparativ vor dem Nomen steht."
+    prompt_en: "Since the move I have a shorter way to work."
+    prompt_ru: "После переезда у меня более короткая дорога на работу."
+    prompt_uk: "Після переїзду в мене коротша дорога на роботу."
+    answer: "Seit dem Umzug habe ich einen kürzeren Weg zur Arbeit."
+    accept:
+      # seit in front or behind the verb, and der Weg zur Arbeit or the compound — 2 × 2.
+      - "Ich habe seit dem Umzug einen kürzeren Weg zur Arbeit."
+      - "Seit dem Umzug habe ich einen kürzeren Arbeitsweg."
+      - "Ich habe seit dem Umzug einen kürzeren Arbeitsweg."
+      # «После переезда» / «Після переїзду» read literally give nach, which is German too.
+      - "Nach dem Umzug habe ich einen kürzeren Weg zur Arbeit."
+      - "Ich habe nach dem Umzug einen kürzeren Weg zur Arbeit."
+      - "Nach dem Umzug habe ich einen kürzeren Arbeitsweg."
+      - "Ich habe nach dem Umzug einen kürzeren Arbeitsweg."
+    key_tokens: ["kürzeren"]
+    explain:
+      en: "Graded is *kürzeren*. In front of a noun the comparative is an adjective like any other: *kurz → kürzer*, and then the ending the article asks for — after *einen* in the accusative masculine, *-en*. So the word carries two suffixes, *kürz-er-en*. The bare *einen kürzer Weg* forgets the second one. *seit* (or *nach*) takes the dative — *seit dem Umzug* — and the verb stays in the present, because the shorter way is still true."
+      ru: "Оценивается *kürzeren*. Перед существительным сравнительная степень — обычное прилагательное: *kurz → kürzer*, а дальше окончание, которого требует артикль, — после *einen* в аккузативе мужского рода *-en*. У слова два суффикса: *kürz-er-en*. Русское «более короткая» склоняет только одно слово, поэтому так легко написать *einen kürzer Weg* и потерять окончание. *seit* (как и *nach*) требует датива — *seit dem Umzug*, — а глагол стоит в настоящем: короткая дорога есть и сейчас."
+      uk: "Оцінюється *kürzeren*. Перед іменником вищий ступінь — звичайний прикметник: *kurz → kürzer*, а далі закінчення, якого вимагає артикль, — після *einen* в акузативі чоловічого роду *-en*. У слова два суфікси: *kürz-er-en*. Українське «коротша» має одне закінчення, тож легко написати *einen kürzer Weg* і загубити друге. *seit* (як і *nach*) вимагає датива — *seit dem Umzug*, — а дієслово стоїть у теперішньому: коротка дорога є й тепер."
+      de: "Bewertet wird *kürzeren*. Vor einem Nomen ist der Komparativ ein ganz normales Adjektiv: *kurz → kürzer*, und dazu kommt die Endung, die der Artikel verlangt — nach *einen* im Akkusativ Maskulin *-en*. Das Wort hat also zwei Endungen hintereinander: *kürz-er-en*. Bei *einen kürzer Weg* fehlt die zweite. *seit* (wie *nach*) verlangt den Dativ — *seit dem Umzug* —, und das Verb steht im Präsens, weil der kürzere Weg heute noch gilt."
+
+  # The relative pronoun takes its case from helfen, an A2 dative verb.
+  - id: uebersetzen-nachbarin-kaffee
+    outcomes: [relativsatz-praezisieren]
+    type: translate
+    focus: relativpronomen-dativ
+    instruction:
+      en: "Translate. Use a relative clause."
+      ru: "Переведите. Используйте относительное придаточное."
+      uk: "Перекладіть. Використайте відносне підрядне."
+      de: "Übersetze. Verwende einen Relativsatz."
+    prompt_en: "The neighbour (a woman) we helped with the move has invited us for coffee."
+    prompt_ru: "Соседка, которой мы помогли при переезде, пригласила нас на кофе."
+    prompt_uk: "Сусідка, якій ми допомогли з переїздом, запросила нас на каву."
+    answer: "Die Nachbarin, der wir beim Umzug geholfen haben, hat uns zum Kaffee eingeladen."
+    accept:
+      # Perfekt, Präteritum or (the help came first) Plusquamperfekt in the relative clause,
+      # Perfekt or Präteritum in the main clause, zum Kaffee or auf einen Kaffee — 3 × 2 × 2;
+      # der stays the same in all twelve.
+      - "Die Nachbarin, der wir beim Umzug halfen, hat uns zum Kaffee eingeladen."
+      - "Die Nachbarin, der wir beim Umzug geholfen hatten, hat uns zum Kaffee eingeladen."
+      - "Die Nachbarin, der wir beim Umzug geholfen haben, lud uns zum Kaffee ein."
+      - "Die Nachbarin, der wir beim Umzug halfen, lud uns zum Kaffee ein."
+      - "Die Nachbarin, der wir beim Umzug geholfen hatten, lud uns zum Kaffee ein."
+      - "Die Nachbarin, der wir beim Umzug geholfen haben, hat uns auf einen Kaffee eingeladen."
+      - "Die Nachbarin, der wir beim Umzug halfen, hat uns auf einen Kaffee eingeladen."
+      - "Die Nachbarin, der wir beim Umzug geholfen hatten, hat uns auf einen Kaffee eingeladen."
+      - "Die Nachbarin, der wir beim Umzug geholfen haben, lud uns auf einen Kaffee ein."
+      - "Die Nachbarin, der wir beim Umzug halfen, lud uns auf einen Kaffee ein."
+      - "Die Nachbarin, der wir beim Umzug geholfen hatten, lud uns auf einen Kaffee ein."
+    key_tokens: ["der"]
+    explain:
+      en: "Graded is *der*. The relative pronoun takes its gender from *die Nachbarin* but its case from its own clause, and there *helfen* wants a dative: *wir helfen der Nachbarin* → *die Nachbarin, der wir … geholfen haben*. *die* would make her the object of an accusative verb. English drops the pronoun (*the neighbour we helped*); German cannot, and the one word shows the case."
+      ru: "Оценивается *der*. Род относительное местоимение берёт у *die Nachbarin*, а падеж — у своего придаточного, где *helfen* требует датива: *wir helfen der Nachbarin* → *die Nachbarin, der wir … geholfen haben*. Русское «которой» тоже в дательном — опасность в другом: рука пишет *die*, потому что у слова *Nachbarin* артикль *die*. Но артикль показывает только род, а падеж задаёт *helfen*."
+      uk: "Оцінюється *der*. Рід відносний займенник бере від *die Nachbarin*, а відмінок — від свого підрядного, де *helfen* вимагає датива: *wir helfen der Nachbarin* → *die Nachbarin, der wir … geholfen haben*. Українське «якій» теж у давальному — небезпека в іншому: рука пише *die*, бо в слова *Nachbarin* артикль *die*. Але артикль показує лише рід, а відмінок задає *helfen*."
+      de: "Bewertet wird *der*. Das Relativpronomen nimmt das Genus von *die Nachbarin*, den Kasus aber aus seinem eigenen Satz, und dort verlangt *helfen* den Dativ: *wir helfen der Nachbarin* → *die Nachbarin, der wir … geholfen haben*. Mit *die* wäre sie das Objekt eines Akkusativverbs. Dass *der* hier feminin ist, sieht man nur am Dativ — genau deshalb lohnt sich der Blick auf das Verb im Relativsatz."

@@ -1,6 +1,6 @@
 # B1.12 written application. Fresh contexts, none a rehearsal of a primary-practice sentence —
-# two translations in frames the primary set does not use (a comparison of two evenings already
-# had, a report line about a half-empty hall) and the report the outcomes claim, set at a school
+# translations in frames the primary set does not use (a comparison of two evenings already
+# had, a report line about a half-empty hall, advice about an exhibition, a film that began) and the report the outcomes claim, set at a school
 # concert in a different district so it cannot be answered out of the Kulturwoche flyer the
 # primary set is built on. The report is minimal ceremony: attempt → model → done; its
 # `requirements` are guidance for comparing your own production against the model — the app
@@ -141,3 +141,69 @@ items:
       ru: "Сверяйте черновик с ходами образца, а не со словами. Сначала факты и в Präteritum, включая полнозначные глаголы: gab, gefiel, sang, zahlte. Потом зал, потом одна похвала сразу с обоснованием, потом ровно одна оговорка — и только затем вывод. В конце нет пересказа программы: она у читателя и так есть."
       uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Спершу факти і в Präteritum, включно з повнозначними дієсловами: gab, gefiel, sang, zahlte. Потім зала, потім одна похвала одразу з обґрунтуванням, потім рівно одне застереження — і лише тоді висновок. У кінці немає переказу програми: вона в читача і так є."
       de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Zuerst die Fakten, im Präteritum, auch bei den Vollverben — gab, gefiel, sang, zahlte. Dann der Raum, dann ein Lob mit angehängter Begründung, dann genau eine Einschränkung und erst danach das Urteil. Am Ende wird das Programm nicht nacherzählt: Das hat die Leserin schon."
+
+  # B1.3's advice form doing a recommendation's work.
+  - id: uebersetzen-ausstellung-empfehlen
+    outcomes: [veranstaltung-empfehlen]
+    type: translate
+    focus: konjunktiv2-ratschlag
+    instruction:
+      en: "A recommendation to a friend (du). For 'visit' take besuchen."
+      ru: "Совет другу (du). Для «сходить на» возьмите besuchen."
+      uk: "Порада другові (du). Для «сходити на» візьміть besuchen."
+      de: "Eine Empfehlung an einen Freund (du). Nimm das Verb besuchen."
+    prompt_en: "You should definitely visit the new exhibition at the town museum."
+    prompt_ru: "Тебе обязательно стоит сходить на новую выставку в городском музее."
+    prompt_uk: "Тобі обов'язково варто сходити на нову виставку в міському музеї."
+    answer: "Du solltest unbedingt die neue Ausstellung im Stadtmuseum besuchen."
+    accept:
+      - "Du solltest die neue Ausstellung im Stadtmuseum unbedingt besuchen."
+      - "Du solltest auf jeden Fall die neue Ausstellung im Stadtmuseum besuchen."
+      - "Du solltest die neue Ausstellung im Stadtmuseum auf jeden Fall besuchen."
+    # Only the advice form is graded, as in uebersetzen-transfer-zucker of B1.3: a different
+    # verb for the visit (dir … ansehen) is vocabulary, not a Konjunktiv error.
+    key_tokens: ["solltest"]
+    explain:
+      en: "Graded is *solltest*. A recommendation borrows the advice form: *solltest*, the Konjunktiv II of *sollen*, in position 2, and the infinitive at the very end. The indicative *sollst* would pass on an instruction from somebody else, which is not what a friend's tip is. *unbedingt* makes it strong without making it an order."
+      ru: "Оценивается *solltest*. Рекомендация берёт форму совета: *solltest*, Konjunktiv II от *sollen*, на втором месте, а инфинитив — в самом конце. Индикатив *sollst* передавал бы чьё-то указание, а не дружеский совет: по-русски это разница между «тебе стоит» и «ты должен». *unbedingt* усиливает совет, не превращая его в приказ."
+      uk: "Оцінюється *solltest*. Рекомендація бере форму поради: *solltest*, Konjunktiv II від *sollen*, на другому місці, а інфінітив — у самому кінці. Індикатив *sollst* передавав би чиюсь вказівку, а не дружню пораду: українською це різниця між «тобі варто» і «ти мусиш». *unbedingt* підсилює пораду, не перетворюючи її на наказ."
+      de: "Bewertet wird *solltest*. Eine Empfehlung leiht sich die Ratschlagform: *solltest*, der Konjunktiv II von *sollen*, auf Position 2, der Infinitiv ganz am Ende. Der Indikativ *sollst* würde eine Anweisung von jemand anderem weitergeben — das ist kein Tipp unter Freunden. *unbedingt* macht den Rat stark, ohne einen Befehl daraus zu machen."
+
+  # A sentence for the Erfahrungsbericht: B1.1's sobald with a Präteritum on both sides.
+  - id: uebersetzen-sobald-film
+    outcomes: [erlebnis-bewerten]
+    type: translate
+    focus: temporal-nebensatz
+    instruction:
+      en: "Translate as written narrative (Präteritum), with sobald."
+      ru: "Переведите как письменный рассказ (Präteritum), с sobald."
+      uk: "Перекладіть як письмову розповідь (Präteritum), із sobald."
+      de: "Übersetze als geschriebene Erzählung (Präteritum), mit sobald."
+    prompt_en: "As soon as the film began, everyone went quiet."
+    prompt_ru: "Как только начался фильм, все затихли."
+    prompt_uk: "Щойно почався фільм, усі затихли."
+    answer: "Sobald der Film begann, wurden alle still."
+    accept:
+      # beginnen or anfangen, still or ruhig, and the sobald-clause first or second — 2 × 2 × 2.
+      - "Alle wurden still, sobald der Film begann."
+      - "Sobald der Film begann, wurden alle ruhig."
+      - "Alle wurden ruhig, sobald der Film begann."
+      - "Sobald der Film anfing, wurden alle still."
+      - "Alle wurden still, sobald der Film anfing."
+      - "Sobald der Film anfing, wurden alle ruhig."
+      - "Alle wurden ruhig, sobald der Film anfing."
+      # The start comes first, so a Plusquamperfekt after sobald is correct as well.
+      - "Sobald der Film begonnen hatte, wurden alle still."
+      - "Alle wurden still, sobald der Film begonnen hatte."
+      - "Sobald der Film begonnen hatte, wurden alle ruhig."
+      - "Alle wurden ruhig, sobald der Film begonnen hatte."
+      - "Sobald der Film angefangen hatte, wurden alle still."
+      - "Alle wurden still, sobald der Film angefangen hatte."
+      - "Sobald der Film angefangen hatte, wurden alle ruhig."
+      - "Alle wurden ruhig, sobald der Film angefangen hatte."
+    key_tokens: ["Sobald", "begann", "anfing"]
+    explain:
+      en: "Graded are *sobald* and the clause-final verb. *sobald* opens a Nebensatz, so *begann* goes to the end of it, and when the clause comes first the main clause opens with its verb: *wurden alle still*. A written review tells its evening in the Präteritum — *begann* is strong (no *-te*), and *anfangen* splits off nothing at the end of a Nebensatz: *sobald der Film anfing*."
+      ru: "Оцениваются *sobald* и глагол в конце придаточного. *sobald* открывает Nebensatz, *begann* уходит в его конец, а если придаточное стоит первым, главное начинается со своего глагола: *wurden alle still*. Письменный отзыв рассказывает вечер в Präteritum: *begann* — сильный глагол (без *-te*), а *anfangen* в конце придаточного не распадается: *sobald der Film anfing*."
+      uk: "Оцінюються *sobald* і дієслово в кінці підрядного. *sobald* відкриває Nebensatz, *begann* стає в його кінець, а коли підрядне стоїть першим, головне починається своїм дієсловом: *wurden alle still*. Письмовий відгук розповідає вечір у Präteritum: *begann* — сильне дієслово (без *-te*), а *anfangen* у кінці підрядного не розпадається: *sobald der Film anfing*."
+      de: "Bewertet werden *sobald* und das Verb am Ende des Nebensatzes. *sobald* öffnet einen Nebensatz, *begann* geht an sein Ende, und steht der Nebensatz vorn, beginnt der Hauptsatz mit seinem Verb: *wurden alle still*. Ein geschriebener Bericht erzählt den Abend im Präteritum — *begann* ist stark (kein *-te*), und *anfangen* trennt sich am Ende eines Nebensatzes nicht: *sobald der Film anfing*."

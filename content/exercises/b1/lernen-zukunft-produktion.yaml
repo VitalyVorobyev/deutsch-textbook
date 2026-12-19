@@ -1,5 +1,5 @@
 # B1.9 written application. Fresh contexts, none a rehearsal of a primary-practice
-# sentence — a school notice read cold, two translations, and the written plan with
+# sentence — a school notice read cold, three translations, and the written plan with
 # conditions the outcomes claim. The plan is minimal ceremony: attempt → model → done;
 # `requirements` and `checklist` are guidance for comparing your own production against
 # the model — the app cannot verify free production, so it charges no steps for
@@ -8,9 +8,9 @@
 # wrong pick is a comprehension error about what the notice says, never a falls/wenn
 # error — a false tag would send expectancy training after a confusion the learner does
 # not have. The write task stays untagged — unverified production must not feed the
-# weakness signal. The two translate items are tagged: each grades one nameable
+# weakness signal. The translate items are tagged: each grades one nameable
 # confusion in a fresh frame (the second-subject damit, the ohne-clause with zu inside a
-# separable verb).
+# separable verb, statt … zu with a course).
 # Outcome discipline continues the primary set's arming channels (probe families arm
 # by outcome, src/lib/probes.ts): purpose-clause work on ziele-begruenden, the
 # falls-condition work on plan-formulieren, the zu-family on beratung-verstehen.
@@ -149,3 +149,38 @@ items:
       ru: "Сверяйте черновик с ходами образца, а не со словами. Цель носит um … zu, потому что учится и говорит один человек; второе предложение переключается на damit, как только подлежащим становится der Unterricht. Обещания идут в презенсе и одном werden. Дальше два условия сидят на противоположных концах шкалы ожидания — wenn для календаря, falls для полного курса, — а строки дисциплины закрывает семья с zu: statt … zu и ohne … zu, каждый со своим инфинитивом у стены."
       uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Мета носить um … zu, бо вчиться і говорить одна людина; друге речення перемикається на damit, щойно підметом стає der Unterricht. Обіцянки йдуть у презенсі та одному werden. Далі дві умови сидять на протилежних кінцях шкали очікування — wenn для календаря, falls для повного курсу, — а рядки дисципліни закриває родина з zu: statt … zu і ohne … zu, кожен зі своїм інфінітивом біля стіни."
       de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Das Ziel trägt um … zu, weil eine Person lernt und spricht; der zweite Satz wechselt zu damit, sobald der Unterricht zum Subjekt wird. Die Zusagen laufen im Präsens und mit einem werden. Dann sitzen die zwei Bedingungen an den Enden der Erwartungsskala — wenn für den Kalender, falls für den vollen Kurs —, und die Disziplin-Zeilen schließt die zu-Familie: statt … zu und ohne … zu, jeder Infinitiv an der Wand."
+
+  # statt … zu in position 1 (A2's fronted clause: the main clause opens with its verb).
+  - id: uebersetzen-statt-allein
+    outcomes: [plan-formulieren]
+    type: translate
+    focus: ohne-statt-zu
+    instruction:
+      en: "Translate with statt … zu."
+      ru: "Переведите со statt … zu."
+      uk: "Перекладіть зі statt … zu."
+      de: "Übersetze mit statt … zu."
+    prompt_en: "Instead of studying alone, I'm doing a course in the autumn."
+    prompt_ru: "Вместо того чтобы учиться одному, осенью я пройду курс."
+    prompt_uk: "Замість того щоб учитися самому, восени я пройду курс."
+    answer: "Statt allein zu lernen, mache ich im Herbst einen Kurs."
+    accept:
+      # statt or anstatt, einen Kurs machen or besuchen, and the infinitive clause in front
+      # or behind (with the time phrase in position 1 or after the verb) — 2 × 2 × 3.
+      - "Statt allein zu lernen, besuche ich im Herbst einen Kurs."
+      - "Anstatt allein zu lernen, mache ich im Herbst einen Kurs."
+      - "Anstatt allein zu lernen, besuche ich im Herbst einen Kurs."
+      - "Im Herbst mache ich einen Kurs, statt allein zu lernen."
+      - "Ich mache im Herbst einen Kurs, statt allein zu lernen."
+      - "Im Herbst besuche ich einen Kurs, statt allein zu lernen."
+      - "Ich besuche im Herbst einen Kurs, statt allein zu lernen."
+      - "Im Herbst mache ich einen Kurs, anstatt allein zu lernen."
+      - "Ich mache im Herbst einen Kurs, anstatt allein zu lernen."
+      - "Im Herbst besuche ich einen Kurs, anstatt allein zu lernen."
+      - "Ich besuche im Herbst einen Kurs, anstatt allein zu lernen."
+    key_tokens: ["zu", "lernen"]
+    explain:
+      en: "Graded are *zu* and *lernen*. *statt … zu* names the alternative that does not happen; it borrows the subject of the main clause (I study, I do the course), so it needs none of its own, and it closes with *zu* + infinitive. English *instead of studying* has no particle — the hand then drops the *zu*. Fronted, the whole clause fills position 1, and the main clause opens with its verb: *mache ich*."
+      ru: "Оцениваются *zu* и *lernen*. *statt … zu* называет альтернативу, которой не будет; подлежащее он берёт у главного предложения (учусь я и на курс иду я), поэтому своего ему не нужно, а заканчивается он на *zu* + инфинитив. Русское «вместо того чтобы учиться» тоже с инфинитивом, но без частицы — *zu* легко потерять. Вынесенный вперёд оборот занимает первое место, и главное предложение начинается с глагола: *mache ich*."
+      uk: "Оцінюються *zu* і *lernen*. *statt … zu* називає альтернативу, якої не буде; підмет він бере від головного речення (учуся я і на курс іду я), тож свого йому не треба, а закінчується він на *zu* + інфінітив. Українське «замість того щоб учитися» теж з інфінітивом, але без частки — *zu* легко загубити. Винесений наперед зворот займає перше місце, і головне речення починається з дієслова: *mache ich*."
+      de: "Bewertet werden *zu* und *lernen*. *statt … zu* nennt die Alternative, die ausbleibt; das Subjekt borgt es vom Hauptsatz (ich lerne, ich mache den Kurs), braucht also kein eigenes, und es endet mit *zu* + Infinitiv. Steht der Infinitivsatz vorn, füllt er Position 1, und der Hauptsatz beginnt mit seinem Verb: *mache ich*."

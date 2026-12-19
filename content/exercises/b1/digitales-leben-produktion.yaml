@@ -1,6 +1,7 @@
 # B1.11 written application. Fresh contexts, none a rehearsal of a primary-practice
-# sentence — two translations in frames the primary set does not use (a manual step with an
-# instrument, a consequence with no modal in it) and the fault report the outcomes claim, set at
+# sentence — translations in frames the primary set does not use (a manual step with an
+# instrument, a consequence with no modal in it, an embedded why-question, a passive about a
+# password e-mail) and the fault report the outcomes claim, set at
 # a borrowed library tablet so it cannot be answered from the app the primary set is built on.
 # The report is minimal ceremony: attempt → model → done; its `requirements` are guidance for
 # comparing your own production against the model — the app cannot verify free production, so it
@@ -13,12 +14,12 @@ topic: digitales-leben
 role: practice
 stage: transfer
 activity: application
-title_de: "Das Leihtablet streikt: zwei Sätze und eine Störungsmeldung"
+title_de: "Das Leihtablet streikt: Sätze und eine Störungsmeldung"
 title:
-  en: "The borrowed tablet is playing up: two sentences and a fault report"
-  ru: "Библиотечный планшет капризничает: два предложения и сообщение о неисправности"
-  uk: "Бібліотечний планшет вередує: два речення й повідомлення про несправність"
-  de: "Das Leihtablet streikt: zwei Sätze und eine Störungsmeldung"
+  en: "The borrowed tablet is playing up: sentences and a fault report"
+  ru: "Библиотечный планшет капризничает: предложения и сообщение о неисправности"
+  uk: "Бібліотечний планшет вередує: речення й повідомлення про несправність"
+  de: "Das Leihtablet streikt: Sätze und eine Störungsmeldung"
 items:
   - id: uebersetzen-passiv-tasten
     outcomes: [anleitung-verstehen]
@@ -112,3 +113,71 @@ items:
       ru: "Сверяйте черновик с ходами образца, а не со словами. Три факта идут по порядку — что я сделал, что произошло, как часто, — и только потом цитата: та единственная строчка, которую поддержка может найти в справочнике. Следствие приходит последним, в придаточном с sodass, а единственный вопрос в конце — косвенный: Könnten Sie mir sagen, ob …"
       uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Три факти йдуть по порядку — що я зробив, що сталося, як часто, — і лише потім цитата: той єдиний рядок, який підтримка може знайти в довіднику. Наслідок приходить останнім, у підрядному з sodass, а єдине питання в кінці — непряме: Könnten Sie mir sagen, ob …"
       de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Die drei Fakten kommen der Reihe nach — was ich gemacht habe, was passiert ist, wie oft —, und erst danach das Zitat, die einzige Zeile, die der Support nachschlagen kann. Die Folge steht zuletzt im sodass-Satz, und die eine Frage am Ende ist indirekt."
+
+  # A2's indirect question with a reflexive verb and a modal at the end, as a request for help.
+  - id: uebersetzen-warum-anmelden
+    outcomes: [technikproblem-schildern]
+    type: translate
+    focus: indirekte-frage
+    instruction:
+      en: "Translate as a polite question to the support desk. For 'tell' take sagen."
+      ru: "Переведите как вежливый вопрос в службу поддержки. Для «сказать» возьмите sagen."
+      uk: "Перекладіть як увічливе питання до служби підтримки. Для «сказати» візьміть sagen."
+      de: "Übersetze als höfliche Frage an die Hilfe. Nimm das Verb sagen."
+    prompt_en: "Could you tell me why I can no longer log in?"
+    prompt_ru: "Не могли бы Вы сказать, почему я больше не могу войти в систему?"
+    prompt_uk: "Чи не могли б Ви сказати, чому я більше не можу увійти в систему?"
+    answer: "Könnten Sie mir sagen, warum ich mich nicht mehr anmelden kann?"
+    accept:
+      # warum or wieso, with or without bitte, anmelden or einloggen — 2 × 2 × 2.
+      - "Könnten Sie mir sagen, warum ich mich nicht mehr einloggen kann?"
+      - "Könnten Sie mir bitte sagen, warum ich mich nicht mehr anmelden kann?"
+      - "Könnten Sie mir bitte sagen, warum ich mich nicht mehr einloggen kann?"
+      - "Könnten Sie mir sagen, wieso ich mich nicht mehr anmelden kann?"
+      - "Könnten Sie mir sagen, wieso ich mich nicht mehr einloggen kann?"
+      - "Könnten Sie mir bitte sagen, wieso ich mich nicht mehr anmelden kann?"
+      - "Könnten Sie mir bitte sagen, wieso ich mich nicht mehr einloggen kann?"
+    key_tokens: ["warum", "wieso", "kann"]
+    explain:
+      en: "Graded are *warum* and the clause-final *kann*. Inside *Könnten Sie mir sagen, …* the question becomes a Nebensatz: *warum* opens it and the conjugated verb goes to the very end, behind the infinitive — *anmelden kann*. The direct question *Warum kann ich mich …?* has the verb second; the embedded one never does. The reflexive *mich* stays near the front of the clause."
+      ru: "Оцениваются *warum* и *kann* в конце. Внутри *Könnten Sie mir sagen, …* вопрос становится придаточным: его открывает *warum*, а спрягаемый глагол уходит в самый конец, за инфинитив — *anmelden kann*. В прямом вопросе *Warum kann ich mich …?* глагол второй, в косвенном — никогда. Русский порядок в «почему я не могу войти» одинаков в обоих случаях, поэтому рука оставляет *kann* после *ich*. Возвратное *mich* стоит в начале придаточного."
+      uk: "Оцінюються *warum* і *kann* у кінці. Усередині *Könnten Sie mir sagen, …* питання стає підрядним: його відкриває *warum*, а відмінюване дієслово стає в самий кінець, після інфінітива — *anmelden kann*. У прямому питанні *Warum kann ich mich …?* дієслово друге, у непрямому — ніколи. Український порядок у «чому я не можу увійти» однаковий в обох випадках, тож рука лишає *kann* після *ich*. Зворотне *mich* стоїть на початку підрядного."
+      de: "Bewertet werden *warum* und das *kann* am Ende. In *Könnten Sie mir sagen, …* wird die Frage zum Nebensatz: *warum* leitet ihn ein, und das konjugierte Verb geht ganz ans Ende, hinter den Infinitiv — *anmelden kann*. In der direkten Frage *Warum kann ich mich …?* steht das Verb an zweiter Stelle, in der indirekten nie. Das Reflexivpronomen *mich* steht weit vorn im Nebensatz."
+
+  - id: uebersetzen-passwort-email
+    outcomes: [anleitung-verstehen]
+    type: translate
+    focus: passiv-bildung
+    instruction:
+      en: "Translate with the passive."
+      ru: "Переведите пассивом."
+      uk: "Перекладіть пасивом."
+      de: "Übersetze mit dem Passiv."
+    prompt_en: "Your password is sent to you by e-mail."
+    prompt_ru: "Пароль Вам присылают по электронной почте."
+    prompt_uk: "Пароль Вам надсилають електронною поштою."
+    answer: "Ihr Passwort wird Ihnen per E-Mail geschickt."
+    accept:
+      # Ihr or das Passwort («Пароль» / «Пароль» name no owner); three verbs for sending; the
+      # subject or the dative in position 1 — 2 × 3 × 2, and per Mail beside per E-Mail.
+      - "Ihnen wird Ihr Passwort per E-Mail geschickt."
+      - "Ihr Passwort wird Ihnen per E-Mail gesendet."
+      - "Ihnen wird Ihr Passwort per E-Mail gesendet."
+      - "Ihr Passwort wird Ihnen per E-Mail zugeschickt."
+      - "Ihnen wird Ihr Passwort per E-Mail zugeschickt."
+      - "Ihr Passwort wird Ihnen per Mail geschickt."
+      - "Ihnen wird Ihr Passwort per Mail geschickt."
+      - "Das Passwort wird Ihnen per E-Mail geschickt."
+      - "Ihnen wird das Passwort per E-Mail geschickt."
+      - "Das Passwort wird Ihnen per E-Mail gesendet."
+      - "Ihnen wird das Passwort per E-Mail gesendet."
+      - "Das Passwort wird Ihnen per E-Mail zugeschickt."
+      - "Ihnen wird das Passwort per E-Mail zugeschickt."
+      - "Das Passwort wird Ihnen per Mail geschickt."
+      - "Ihnen wird das Passwort per Mail geschickt."
+    key_tokens: ["wird", "geschickt", "gesendet", "zugeschickt"]
+    explain:
+      en: "Graded are *wird* and the participle at the end. In the werden-passive the thing that arrives — *Ihr Passwort* — is the subject, *wird* stands in position 2 and agrees with it, and the participle closes the sentence. The person who receives it stays a dative, *Ihnen*, exactly as in the active *Man schickt Ihnen …*."
+      ru: "Оцениваются *wird* и причастие в конце. В пассиве с werden подлежащим становится то, что приходит, — *Ihr Passwort*; *wird* стоит на втором месте и согласуется с ним, причастие закрывает предложение. Получатель остаётся в дативе — *Ihnen*, как и в активе *Man schickt Ihnen …*. Русское «присылают» безлично; немецкий пассив делает пароль подлежащим."
+      uk: "Оцінюються *wird* і дієприкметник у кінці. У пасиві з werden підметом стає те, що надходить, — *Ihr Passwort*; *wird* стоїть на другому місці й узгоджується з ним, дієприкметник закриває речення. Отримувач лишається в дативі — *Ihnen*, як і в активі *Man schickt Ihnen …*. Українське «надсилають» безособове; німецький пасив робить пароль підметом."
+      de: "Bewertet werden *wird* und das Partizip am Ende. Im werden-Passiv ist das, was ankommt — *Ihr Passwort* —, das Subjekt; *wird* steht auf Position 2 und richtet sich danach, das Partizip schließt den Satz. Wer es bekommt, bleibt im Dativ, *Ihnen*, genau wie im Aktiv *Man schickt Ihnen …*."

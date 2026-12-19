@@ -10,7 +10,7 @@ title:
   de: "Schule und Studium: ein Brief ins Ausland"
 
 # Independent transfer: a school decision explained in writing to somebody who does not live in
-# Germany, and two sentences that carry the topic's two confusions into fresh situations.
+# Germany, and four sentences that carry the topic's two confusions into fresh situations.
 # Nothing here re-skins a Grundübung item.
 #
 # Both thin tags get their second file here — `falls-wenn` in uebersetzen-falls-gymnasium and
@@ -137,3 +137,96 @@ items:
       ru: "Проверьте два придаточных, на которых стоит эта тема. Условие: *falls* и глагол в самом конце, а после запятой главное предложение открывается своим глаголом, потому что вынесенное условие уже заняло первую позицию. Цель: в образце нарочно стоят обе формы — у *damit die Lehrerin … erklärt* есть второй деятель, и сжаться она не могла бы, а *um ein gutes Zeugnis zu bekommen* держит одного деятеля и потому может. Затем ещё раз прочтите названия учреждений: в письме на другом языке они остаются немецкими, потому что переводить их не во что."
       uk: "Перевірте два підрядні, на яких стоїть ця тема. Умова: *falls* і дієслово в самому кінці, а після коми головне речення відкривається своїм дієсловом, бо винесена умова вже зайняла першу позицію. Мета: у зразку навмисне стоять обидві форми — у *damit die Lehrerin … erklärt* є другий діяч, і стиснутися вона не могла б, а *um ein gutes Zeugnis zu bekommen* тримає одного діяча і тому може. Потім ще раз прочитайте назви закладів: у листі іншою мовою вони лишаються німецькими, бо перекладати їх нема в що."
       de: "Prüfe die zwei Sätze, die dieses Thema tragen. Die Bedingung: *falls* und ein Verb ganz am Ende, und nach dem Komma beginnt der Hauptsatz mit seinem eigenen Verb, weil die vorangestellte Bedingung schon Position 1 füllt. Der Zweck: Das Modell benutzt mit Absicht beide Formen — *damit die Lehrerin … erklärt* hat eine zweite handelnde Person und lässt sich nicht verkürzen, *um ein gutes Zeugnis zu bekommen* hat nur eine und darf es deshalb. Lies dann die Namen der Einrichtungen noch einmal: Sie bleiben deutsch, auch für eine Leserin im Ausland, weil es keine Entsprechung gibt, in die man sie übersetzen könnte."
+
+  # One subject in both halves, so um … zu — the damit-um-zu choice from the side the other
+  # translate here does not take.
+  - id: uebersetzen-um-fachhochschule
+    outcomes: [lernziel-begruenden]
+    type: translate
+    focus: damit-um-zu
+    instruction:
+      en: "Both halves have the same subject: build the purpose the way German prefers then."
+      ru: "У обеих половин одно подлежащее: постройте цель так, как немецкий предпочитает в этом случае."
+      uk: "В обох половин один підмет: побудуйте мету так, як німецька віддає перевагу в такому разі."
+      de: "Beide Hälften haben dasselbe Subjekt: Bilde den Zweck so, wie man es dann im Deutschen meistens tut."
+    prompt_en: "I'm learning English in the evenings so that I can study at a university of applied sciences later."
+    prompt_ru: "Я по вечерам учу английский, чтобы потом учиться в Fachhochschule."
+    prompt_uk: "Я вечорами вчу англійську, щоб потім навчатися у Fachhochschule."
+    answer: "Ich lerne abends Englisch, um später an einer Fachhochschule zu studieren."
+    accept:
+      # abends or am Abend, an einer or an der Fachhochschule, zu studieren or studieren zu
+      # können (the English "can" kept), the time phrase fronted or the purpose first —
+      # 2 × 2 × 2 × 3.
+      - "Abends lerne ich Englisch, um später an einer Fachhochschule zu studieren."
+      - "Um später an einer Fachhochschule zu studieren, lerne ich abends Englisch."
+      - "Ich lerne abends Englisch, um später an einer Fachhochschule studieren zu können."
+      - "Abends lerne ich Englisch, um später an einer Fachhochschule studieren zu können."
+      - "Um später an einer Fachhochschule studieren zu können, lerne ich abends Englisch."
+      - "Ich lerne abends Englisch, um später an der Fachhochschule zu studieren."
+      - "Abends lerne ich Englisch, um später an der Fachhochschule zu studieren."
+      - "Um später an der Fachhochschule zu studieren, lerne ich abends Englisch."
+      - "Ich lerne abends Englisch, um später an der Fachhochschule studieren zu können."
+      - "Abends lerne ich Englisch, um später an der Fachhochschule studieren zu können."
+      - "Um später an der Fachhochschule studieren zu können, lerne ich abends Englisch."
+      - "Ich lerne am Abend Englisch, um später an einer Fachhochschule zu studieren."
+      - "Am Abend lerne ich Englisch, um später an einer Fachhochschule zu studieren."
+      - "Um später an einer Fachhochschule zu studieren, lerne ich am Abend Englisch."
+      - "Ich lerne am Abend Englisch, um später an einer Fachhochschule studieren zu können."
+      - "Am Abend lerne ich Englisch, um später an einer Fachhochschule studieren zu können."
+      - "Um später an einer Fachhochschule studieren zu können, lerne ich am Abend Englisch."
+      - "Ich lerne am Abend Englisch, um später an der Fachhochschule zu studieren."
+      - "Am Abend lerne ich Englisch, um später an der Fachhochschule zu studieren."
+      - "Um später an der Fachhochschule zu studieren, lerne ich am Abend Englisch."
+      - "Ich lerne am Abend Englisch, um später an der Fachhochschule studieren zu können."
+      - "Am Abend lerne ich Englisch, um später an der Fachhochschule studieren zu können."
+      - "Um später an der Fachhochschule studieren zu können, lerne ich am Abend Englisch."
+    key_tokens: ["um", "zu", "studieren"]
+    explain:
+      en: "Graded are *um*, *zu* and *studieren*. The learner and the future student are the same person, so the purpose is an infinitive: *um … zu studieren*, with no subject of its own; *studieren zu können* keeps the English *can* and is just as good. English *so that I can* invites *damit ich … studieren kann*; that is not wrong German, but it is the form for two different people, and with one subject German prefers *um … zu*, as the instruction says."
+      ru: "Оцениваются *um*, *zu* и *studieren*. Учит английский и будет учиться один и тот же человек, поэтому цель — инфинитив: *um … zu studieren*, без собственного подлежащего; *studieren zu können* сохраняет «смогу» и тоже верно. Русское «чтобы» одно на оба случая; в немецком *damit* нужно, когда у половин разные подлежащие, а при одном подлежащем немецкий предпочитает *um … zu*, как и сказано в задании."
+      uk: "Оцінюються *um*, *zu* і *studieren*. Вчить англійську і навчатиметься та сама людина, тому мета — інфінітив: *um … zu studieren*, без власного підмета; *studieren zu können* зберігає «зможу» і теж правильне. Українське «щоб» одне на обидва випадки; у німецькій *damit* потрібне, коли в половин різні підмети, а за одного підмета німецька віддає перевагу *um … zu*, як і сказано в завданні."
+      de: "Bewertet werden *um*, *zu* und *studieren*. Wer Englisch lernt und wer studieren will, ist dieselbe Person, also steht der Zweck im Infinitiv: *um … zu studieren*, ohne eigenes Subjekt; *studieren zu können* ist genauso richtig. *damit ich … studieren kann* ist nicht falsch, aber die Form für zwei verschiedene Personen; bei einem Subjekt nimmt man lieber *um … zu*, wie die Aufgabe sagt."
+
+  # falls with A1's du-imperative in the main clause: the condition first, then the request.
+  - id: uebersetzen-falls-zeugnis
+    outcomes: [bildungsweg-erklaeren]
+    type: translate
+    focus: falls-wenn
+    instruction:
+      en: "Advice to a friend (du). Attach the condition with falls."
+      ru: "Совет другу (du). Присоедините условие союзом falls."
+      uk: "Порада другові (du). Приєднайте умову сполучником falls."
+      de: "Ein Rat an eine Freundin (du). Schließ die Bedingung mit falls an."
+    prompt_en: "If you have questions about the school report, just call the teacher (a woman)."
+    prompt_ru: "Если у тебя вдруг будут вопросы по табелю, просто позвони учительнице."
+    prompt_uk: "Якщо в тебе раптом будуть питання щодо табеля, просто зателефонуй учительці."
+    answer: "Falls du Fragen zum Zeugnis hast, ruf die Lehrerin einfach an."
+    accept:
+      # Fragen or eine Frage; einfach before or after die Lehrerin; the imperative with the
+      # condition first (with or without dann) or second — 2 × 2 × 3 — and the advising
+      # statement (rufst du … an) after a fronted condition, 2 × 2 × 2.
+      - "Falls du Fragen zum Zeugnis hast, dann ruf die Lehrerin einfach an."
+      - "Ruf die Lehrerin einfach an, falls du Fragen zum Zeugnis hast."
+      - "Falls du Fragen zum Zeugnis hast, ruf einfach die Lehrerin an."
+      - "Falls du Fragen zum Zeugnis hast, dann ruf einfach die Lehrerin an."
+      - "Ruf einfach die Lehrerin an, falls du Fragen zum Zeugnis hast."
+      - "Falls du Fragen zum Zeugnis hast, rufst du die Lehrerin einfach an."
+      - "Falls du Fragen zum Zeugnis hast, dann rufst du die Lehrerin einfach an."
+      - "Falls du Fragen zum Zeugnis hast, rufst du einfach die Lehrerin an."
+      - "Falls du Fragen zum Zeugnis hast, dann rufst du einfach die Lehrerin an."
+      - "Falls du eine Frage zum Zeugnis hast, ruf die Lehrerin einfach an."
+      - "Falls du eine Frage zum Zeugnis hast, dann ruf die Lehrerin einfach an."
+      - "Ruf die Lehrerin einfach an, falls du eine Frage zum Zeugnis hast."
+      - "Falls du eine Frage zum Zeugnis hast, ruf einfach die Lehrerin an."
+      - "Falls du eine Frage zum Zeugnis hast, dann ruf einfach die Lehrerin an."
+      - "Ruf einfach die Lehrerin an, falls du eine Frage zum Zeugnis hast."
+      - "Falls du eine Frage zum Zeugnis hast, rufst du die Lehrerin einfach an."
+      - "Falls du eine Frage zum Zeugnis hast, dann rufst du die Lehrerin einfach an."
+      - "Falls du eine Frage zum Zeugnis hast, rufst du einfach die Lehrerin an."
+      - "Falls du eine Frage zum Zeugnis hast, dann rufst du einfach die Lehrerin an."
+    key_tokens: ["Falls", "hast"]
+    explain:
+      en: "Graded are *falls* and the clause-final *hast*. *falls* names a case that may or may not come up, and its verb goes to the end like after *wenn*. An imperative after the condition keeps its own verb-first shape: *…, ruf die Lehrerin an* — the fronted condition does not change that, and the separable *an* still closes the sentence."
+      ru: "Оцениваются *falls* и *hast* в конце придаточного. *falls* называет случай, который может наступить, а может и нет, и глагол уходит в конец, как после *wenn*. Повелительное наклонение после условия сохраняет свой порядок с глаголом впереди: *…, ruf die Lehrerin an*, — а отделяемая приставка *an* по-прежнему закрывает предложение. Русское «если вдруг» и есть оттенок *falls*."
+      uk: "Оцінюються *falls* і *hast* у кінці підрядного. *falls* називає випадок, який може настати, а може й ні, і дієслово стає в кінець, як після *wenn*. Наказовий спосіб після умови зберігає свій порядок із дієсловом попереду: *…, ruf die Lehrerin an*, — а відокремлюваний префікс *an* і далі закриває речення. Українське «якщо раптом» і є відтінок *falls*."
+      de: "Bewertet werden *falls* und das *hast* am Ende des Nebensatzes. *falls* nennt einen Fall, der eintreten kann oder auch nicht, und sein Verb steht am Ende wie nach *wenn*. Ein Imperativ nach der Bedingung behält seine eigene Form mit dem Verb vorn: *…, ruf die Lehrerin an* — die vorangestellte Bedingung ändert daran nichts, und das trennbare *an* schließt den Satz."

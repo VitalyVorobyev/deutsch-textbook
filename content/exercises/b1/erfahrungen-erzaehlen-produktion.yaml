@@ -1,4 +1,4 @@
-# B1.1 written application: one fresh-context transfer translate and the written story.
+# B1.1 written application: fresh-context transfer translates and the written story.
 topic: erfahrungen-erzaehlen
 role: practice
 stage: transfer
@@ -81,3 +81,94 @@ items:
       ru: "Сверяйте черновик со скелетом образца, а не с его словами. Повествование — полнозначные глаголы в Präteritum: verlor, suchte, fand, rief an, trank, öffneten, lag. Шаг назад — nachdem + Plusquamperfekt (durchsucht hatte), и каждое временное придаточное ставит глагол в конец (auf sie wartete, sie kam). Последнее предложение переходит в настоящее с Seitdem, потому что привычка держится до сих пор — та же логика seit, что и на A2."
       uk: "Звіряйте чернетку зі скелетом зразка, а не з його словами. Оповідь — повнозначні дієслова в Präteritum: verlor, suchte, fand, rief an, trank, öffneten, lag. Крок назад — nachdem + Plusquamperfekt (durchsucht hatte), і кожне часове підрядне ставить дієслово в кінець (auf sie wartete, sie kam). Останнє речення переходить у теперішнє з Seitdem, бо звичка тримається досі — та сама логіка seit, що й на A2."
       de: "Vergleiche deinen Entwurf mit dem Gerüst des Musters, nicht mit seinen Wörtern. Die Erzählung läuft auf Vollverben im Präteritum — verlor, suchte, fand, rief an, trank, öffneten, lag. Der Schritt zurück ist nachdem + Plusquamperfekt (durchsucht hatte), und jeder temporale Nebensatz parkt sein Verb am Ende (auf sie wartete, sie kam). Der letzte Satz wechselt mit Seitdem ins Präsens, weil die Gewohnheit bis heute gilt — dieselbe seit-Logik wie auf A2."
+
+  # The topic's Präteritum inside an A2 weil-clause: two strong forms, one in each clause.
+  - id: uebersetzen-kollegin-buero
+    outcomes: [praeteritum-erzaehlen]
+    type: translate
+    focus: praeteritum-vollverben
+    instruction:
+      en: "Translate as a written report (Präteritum). For 'phoned' take anrufen."
+      ru: "Переведите как письменный отчёт (Präteritum). Для «позвонила» возьмите anrufen."
+      uk: "Перекладіть як письмовий звіт (Präteritum). Для «зателефонувала» візьміть anrufen."
+      de: "Übersetze als geschriebenen Bericht (Präteritum). Nimm das Verb anrufen."
+    prompt_en: "Our new colleague phoned because she couldn't find the office."
+    prompt_ru: "Наша новая коллега позвонила, потому что не нашла офис."
+    prompt_uk: "Наша нова колега зателефонувала, бо не знайшла офіс."
+    answer: "Unsere neue Kollegin rief an, weil sie das Büro nicht fand."
+    accept:
+      # weil or denn (the connector is carrier material here), and the reason as fand or as
+      # the modal Präteritum konnte … finden that "couldn't find" also invites — 2 × 2.
+      - "Unsere neue Kollegin rief an, weil sie das Büro nicht finden konnte."
+      - "Unsere neue Kollegin rief an, denn sie fand das Büro nicht."
+      - "Unsere neue Kollegin rief an, denn sie konnte das Büro nicht finden."
+      # The not-finding came first, so a Plusquamperfekt reason is correct as well, and da is
+      # grammatical after the main clause too.
+      - "Unsere neue Kollegin rief an, weil sie das Büro nicht gefunden hatte."
+      - "Unsere neue Kollegin rief an, da sie das Büro nicht fand."
+    key_tokens: ["rief", "fand"]
+    explain:
+      en: "Graded are *rief* and *fand*: both verbs are strong, so the Präteritum changes the vowel and adds no *-te* — never *rufte* or *findete*. *anrufen* splits in the main clause (*rief … an*), and the reason, being a weil-clause, sends *fand* to the very end, after *nicht*."
+      ru: "Оцениваются *rief* и *fand*. Оба глагола сильные: в Präteritum у них меняется корневая гласная, а суффикса *-te* нет, поэтому *rufte* и *findete* не существуют. *anrufen* в главном предложении распадается (*rief … an*), а в придаточном с weil *fand* уходит в самый конец, за *nicht*."
+      uk: "Оцінюються *rief* і *fand*. Обидва дієслова сильні: у Präteritum вони міняють кореневий голосний і не беруть *-te* — форм *rufte* чи *findete* немає. *anrufen* у головному реченні розпадається (*rief … an*), а в підрядному з weil *fand* стає в самий кінець, після *nicht*."
+      de: "Bewertet werden *rief* und *fand*. Beide Verben sind stark: Im Präteritum wechselt der Stammvokal, und ein *-te* kommt nicht dazu — *rufte* oder *findete* gibt es nicht. *anrufen* trennt sich im Hauptsatz (*rief … an*), und im weil-Satz steht *fand* ganz am Ende, hinter *nicht*."
+
+  - id: uebersetzen-heizung-nachdem
+    outcomes: [vorzeitigkeit-ausdruecken]
+    type: translate
+    focus: plusquamperfekt-nachdem
+    instruction:
+      en: "Translate as written narrative, with nachdem. For 'caretaker' take der Hausmeister."
+      ru: "Переведите как письменный рассказ, с nachdem. Для «завхоза» возьмите der Hausmeister."
+      uk: "Перекладіть як письмову розповідь, з nachdem. Для «завгоспа» візьміть der Hausmeister."
+      de: "Übersetze als geschriebene Erzählung, mit nachdem. Nimm das Wort der Hausmeister."
+    prompt_en: "After the caretaker had repaired the heating, it was finally warm in the flat again."
+    prompt_ru: "После того как завхоз починил отопление, в квартире наконец снова стало тепло."
+    prompt_uk: "Після того як завгосп полагодив опалення, у квартирі нарешті знову стало тепло."
+    answer: "Nachdem der Hausmeister die Heizung repariert hatte, war es in der Wohnung endlich wieder warm."
+    accept:
+      # The main clause after the fronted nachdem-clause, or first; war or wurde for «стало»;
+      # the place before or after the adverbs — the nachdem-clause is identical in every one.
+      - "Nachdem der Hausmeister die Heizung repariert hatte, war es endlich wieder warm in der Wohnung."
+      - "Nachdem der Hausmeister die Heizung repariert hatte, wurde es in der Wohnung endlich wieder warm."
+      - "Nachdem der Hausmeister die Heizung repariert hatte, wurde es endlich wieder warm in der Wohnung."
+      - "In der Wohnung war es endlich wieder warm, nachdem der Hausmeister die Heizung repariert hatte."
+      - "Es war in der Wohnung endlich wieder warm, nachdem der Hausmeister die Heizung repariert hatte."
+      - "In der Wohnung wurde es endlich wieder warm, nachdem der Hausmeister die Heizung repariert hatte."
+      - "Es wurde in der Wohnung endlich wieder warm, nachdem der Hausmeister die Heizung repariert hatte."
+    key_tokens: ["repariert", "hatte"]
+    explain:
+      en: "Graded are *repariert hatte*. The repair comes first and the warmth follows, so the earlier step takes the Plusquamperfekt — *hatte* + Partizip II — while the main clause stays in the Präteritum. Inside the nachdem-clause the conjugated *hatte* goes last, after the participle. *es* fills the subject slot of *warm sein* and moves behind the verb when the clause is fronted: *war es*."
+      ru: "Оцениваются *repariert hatte*. Сначала ремонт, потом тепло: более раннее действие ставится в Plusquamperfekt (*hatte* + Partizip II), главное предложение остаётся в Präteritum. В придаточном с nachdem спрягаемое *hatte* стоит последним, после причастия. Русскому «стало тепло» подлежащее не нужно, немецкому нужно — *es*, и после вынесенного придаточного оно встаёт за глагол: *war es*."
+      uk: "Оцінюються *repariert hatte*. Спершу ремонт, потім тепло: раніша дія стоїть у Plusquamperfekt (*hatte* + Partizip II), головне речення лишається в Präteritum. У підрядному з nachdem відмінюване *hatte* стоїть останнім, після дієприкметника. Українському «стало тепло» підмет не потрібен, німецькому потрібен — *es*, і після винесеного підрядного він стає за дієслово: *war es*."
+      de: "Bewertet werden *repariert hatte*. Zuerst die Reparatur, dann die Wärme: Der frühere Schritt steht im Plusquamperfekt (*hatte* + Partizip II), der Hauptsatz bleibt im Präteritum. Im nachdem-Satz steht das konjugierte *hatte* zuletzt, hinter dem Partizip. *es* füllt bei *warm sein* die Subjektstelle und rückt hinter das Verb, wenn der Nebensatz vorne steht: *war es*."
+
+  - id: uebersetzen-bevor-buero
+    outcomes: [praeteritum-erzaehlen]
+    type: translate
+    focus: temporal-nebensatz
+    instruction:
+      en: "Translate as written narrative (Präteritum). For 'leave' take verlassen."
+      ru: "Переведите как письменный рассказ (Präteritum). Для «уйти из» возьмите verlassen."
+      uk: "Перекладіть як письмову розповідь (Präteritum). Для «піти з» візьміть verlassen."
+      de: "Übersetze als geschriebene Erzählung (Präteritum). Nimm das Verb verlassen."
+    prompt_en: "Before I left the office, I switched off all the computers."
+    prompt_ru: "Прежде чем уйти из офиса, я выключил все компьютеры."
+    prompt_uk: "Перш ніж піти з офісу, я вимкнув усі комп'ютери."
+    answer: "Bevor ich das Büro verließ, machte ich alle Computer aus."
+    accept:
+      # ausmachen or ausschalten, Computer or Rechner, and the bevor-clause in front or
+      # behind — 2 × 2 × 2.
+      - "Bevor ich das Büro verließ, schaltete ich alle Computer aus."
+      - "Ich machte alle Computer aus, bevor ich das Büro verließ."
+      - "Ich schaltete alle Computer aus, bevor ich das Büro verließ."
+      - "Bevor ich das Büro verließ, machte ich alle Rechner aus."
+      - "Bevor ich das Büro verließ, schaltete ich alle Rechner aus."
+      - "Ich machte alle Rechner aus, bevor ich das Büro verließ."
+      - "Ich schaltete alle Rechner aus, bevor ich das Büro verließ."
+    key_tokens: ["Bevor", "verließ"]
+    explain:
+      en: "Graded are *bevor* and the clause-final *verließ*. *bevor* opens a Nebensatz, so its verb goes last, and when that clause comes first the main clause opens with its own verb (*machte ich*). The English *before leaving* has no subject; the German clause needs one — *bevor ich … verließ* — and no Plusquamperfekt: the later action is in the bevor-clause, so both clauses stay in the Präteritum."
+      ru: "Оцениваются *bevor* и *verließ* в конце придаточного. *bevor* открывает Nebensatz, глагол уходит в конец, а если придаточное стоит первым, главное начинается со своего глагола (*machte ich*). Русское «прежде чем уйти» обходится без подлежащего, немецкому придаточному оно нужно: *bevor ich … verließ*. Plusquamperfekt здесь не нужен — в придаточном с bevor стоит более позднее действие, и оба предложения остаются в Präteritum."
+      uk: "Оцінюються *bevor* і *verließ* у кінці підрядного. *bevor* відкриває Nebensatz, дієслово йде в кінець, а коли підрядне стоїть першим, головне починається своїм дієсловом (*machte ich*). Українське «перш ніж піти» обходиться без підмета, німецькому підрядному він потрібен: *bevor ich … verließ*. Plusquamperfekt тут не потрібен — у підрядному з bevor стоїть пізніша дія, тож обидва речення лишаються в Präteritum."
+      de: "Bewertet werden *bevor* und das *verließ* am Ende des Nebensatzes. *bevor* öffnet einen Nebensatz, das Verb geht ans Ende, und steht der Nebensatz vorne, beginnt der Hauptsatz mit seinem eigenen Verb (*machte ich*). Der Nebensatz braucht ein eigenes Subjekt — *bevor ich … verließ* — und kein Plusquamperfekt: Im bevor-Satz steht die spätere Handlung, darum bleiben beide Sätze im Präteritum."

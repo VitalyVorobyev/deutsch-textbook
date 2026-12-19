@@ -1,5 +1,5 @@
 # B1.5 written application. Fresh contexts, none of them a rehearsal of a primary-practice
-# sentence — a local notice read cold, a written transfer sentence, a discrimination cloze, a
+# sentence — a local notice read cold, two written transfer sentences, a discrimination cloze, a
 # discrimination mc, and the written Stellungnahme the outcomes claim. The Stellungnahme is
 # minimal ceremony: attempt → model → done; its `requirements` are guidance for comparing your
 # own text against the model — the app cannot verify free production, so it charges no steps for
@@ -165,3 +165,34 @@ items:
       ru: "Сверяйте черновик со скелетом образца, а не с его словами. Он открывается рамкой, а не текстом в роли подлежащего: In dem Beitrag … geht es um. Два довода приходят в двух своих формах: вынесенное вперёд Da fast alle Menschen heute wenig Zeit haben, … — это общее знание, и потому главное предложение открывается формой lesen sie, — и финальное weil sonst niemand die Nachrichten kontrolliert, где мысль новая и глагол остаётся в конце. Взвешивание сделано трижды и ни разу голым aber: zwar praktisch, aber …, nicht nur auf dem Handy, sondern auch …, entweder … oder. Widersprechen требует Dativ без предлога (dieser Aussage), а davon в Ob eine Meldung stimmt, hängt aber genau davon ab — это da-слово, указывающее назад на источник: машина с A2 выполняет работу этой главы."
       uk: "Звіряйте чернетку зі скелетом зразка, а не з його словами. Він відкривається рамкою, а не текстом у ролі підмета: In dem Beitrag … geht es um. Два докази приходять у двох своїх формах: винесене вперед Da fast alle Menschen heute wenig Zeit haben, … — це спільне знання, і тому головне речення відкривається формою lesen sie, — і фінальне weil sonst niemand die Nachrichten kontrolliert, де думка нова і дієслово лишається в кінці. Зважування зроблено тричі і жодного разу голим aber: zwar praktisch, aber …, nicht nur auf dem Handy, sondern auch …, entweder … oder. Widersprechen вимагає Dativ без прийменника (dieser Aussage), а davon в Ob eine Meldung stimmt, hängt aber genau davon ab — це da-слово, що вказує назад на джерело: машина з A2 виконує роботу цього розділу."
       de: "Vergleiche deinen Entwurf mit dem Gerüst des Musters, nicht mit seinen Wörtern. Es beginnt mit der Verbindung, nicht mit dem Text als Subjekt: In dem Beitrag … geht es um. Die beiden Gründe kommen in ihren zwei Formen — das vorangestellte Da fast alle Menschen heute wenig Zeit haben, …, allgemein bekannt und deshalb mit lesen sie im Hauptsatz, und das abschließende weil sonst niemand die Nachrichten kontrolliert, der neue Punkt, mit dem Verb am Ende. Abgewogen wird dreimal und nie mit einem bloßen aber: zwar praktisch, aber …, nicht nur auf dem Handy, sondern auch …, entweder … oder. Widersprechen verlangt den Dativ ohne Präposition (dieser Aussage), und das davon in Ob eine Meldung stimmt, hängt aber genau davon ab ist das da-Wort, das auf die Quelle zurückzeigt."
+
+  # The two-part frame around two A2 comparatives, with an A2 relative clause in front.
+  - id: uebersetzen-app-nicht-nur
+    outcomes: [argumente-verbinden]
+    type: translate
+    focus: zweiteilige-konnektoren
+    instruction:
+      en: "Translate with nicht nur … sondern auch."
+      ru: "Переведите с nicht nur … sondern auch."
+      uk: "Перекладіть із nicht nur … sondern auch."
+      de: "Übersetze mit nicht nur … sondern auch."
+    prompt_en: "The app my son installed is not only cheaper but also faster."
+    prompt_ru: "Приложение, которое установил мой сын, не только дешевле, но и быстрее."
+    prompt_uk: "Застосунок, який установив мій син, не лише дешевший, а й швидший."
+    answer: "Die App, die mein Sohn installiert hat, ist nicht nur billiger, sondern auch schneller."
+    accept:
+      # Perfekt or Präteritum in the relative clause, billiger or günstiger, and the second
+      # half shortened or as a full clause — 2 × 2 × 2.
+      - "Die App, die mein Sohn installiert hat, ist nicht nur günstiger, sondern auch schneller."
+      - "Die App, die mein Sohn installierte, ist nicht nur billiger, sondern auch schneller."
+      - "Die App, die mein Sohn installierte, ist nicht nur günstiger, sondern auch schneller."
+      - "Die App, die mein Sohn installiert hat, ist nicht nur billiger, sondern sie ist auch schneller."
+      - "Die App, die mein Sohn installiert hat, ist nicht nur günstiger, sondern sie ist auch schneller."
+      - "Die App, die mein Sohn installierte, ist nicht nur billiger, sondern sie ist auch schneller."
+      - "Die App, die mein Sohn installierte, ist nicht nur günstiger, sondern sie ist auch schneller."
+    key_tokens: ["nur", "sondern"]
+    explain:
+      en: "Graded are *nur* and *sondern*. Both things are true, so the frame is *nicht nur … sondern auch*, and the first half chooses its partner: after *nicht nur* comes *sondern*, never *aber*, because the *nicht* is a negation that *sondern* answers. The connector is coordinating — nothing moves, and the second half may stay as short as *sondern auch schneller*."
+      ru: "Оцениваются *nur* и *sondern*. Верно и то, и другое, поэтому рамка — *nicht nur … sondern auch*, и первая половина выбирает себе пару: после *nicht nur* идёт *sondern*, а не *aber*, потому что *nicht* — это отрицание, на которое отвечает *sondern*. Русское «не только …, но и» подсказывает *aber* («но») — это и есть ловушка. Союз сочинительный: порядок слов не меняется, и вторая половина может остаться короткой — *sondern auch schneller*."
+      uk: "Оцінюються *nur* і *sondern*. Правдиве і те, і те, тож рамка — *nicht nur … sondern auch*, і перша половина обирає собі пару: після *nicht nur* іде *sondern*, а не *aber*, бо *nicht* — це заперечення, на яке відповідає *sondern*. Українське «не лише …, а й» тут навіть допомагає: «а» ближче до *sondern*, ніж «але». Сполучник сурядний: порядок слів не змінюється, і друга половина може лишитися короткою — *sondern auch schneller*."
+      de: "Bewertet werden *nur* und *sondern*. Beides stimmt, also heißt der Rahmen *nicht nur … sondern auch*, und die erste Hälfte wählt ihren Partner: Nach *nicht nur* kommt *sondern*, nie *aber*, denn das *nicht* ist eine Verneinung, auf die *sondern* antwortet. Der Konnektor ist koordinierend — nichts verschiebt sich, und die zweite Hälfte darf so kurz bleiben wie *sondern auch schneller*."

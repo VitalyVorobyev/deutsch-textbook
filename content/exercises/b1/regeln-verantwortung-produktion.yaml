@@ -1,5 +1,6 @@
 # B1.7 written application. Fresh contexts, none a rehearsal of a primary-practice
-# sentence — a laundry-room notice read cold, a polite negotiation opener, and the
+# sentence — a laundry-room notice read cold, a polite negotiation opener, two transfer
+# translates (a form to sign, a printer that broke down), and the
 # written message to the Hausverwaltung the outcomes claim. The message is minimal
 # ceremony: attempt → model → done; `requirements` and `checklist` are guidance for
 # comparing your own production against the model — the app cannot verify free
@@ -111,3 +112,57 @@ items:
       ru: "Сверяйте черновик с ходами образца, а не со словами. Правило возвращается модальным пассивом (darf nicht benutzt werden), два следствия подвешены на sodass с глаголами у стены (abstellen kann, brauche), одно muss nicht освобождает, а не запрещает, и предложение — вопрос, на который читатель может согласиться: Könnten … abgestellt werden не называет исполнителя, так что никто не получает приказов."
       uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Правило повертається модальним пасивом (darf nicht benutzt werden), два наслідки підвішені на sodass з дієсловами біля стіни (abstellen kann, brauche), одне muss nicht звільняє, а не забороняє, і пропозиція — питання, на яке читач може погодитися: Könnten … abgestellt werden не називає виконавця, тож ніхто не отримує наказів."
       de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Die Regel kehrt im Modalpassiv zurück (darf nicht benutzt werden), zwei Folgen hängen an sodass mit den Verben an der Wand (abstellen kann, brauche), ein muss nicht befreit statt zu verbieten, und der Vorschlag ist eine Frage, die der Leser bewilligen kann — Könnten … abgestellt werden nennt keinen Täter, also wird niemand herumkommandiert."
+
+  - id: uebersetzen-formular-freitag
+    outcomes: [pflichten-verstehen]
+    type: translate
+    focus: passiv-modal
+    instruction:
+      en: "Translate with the werden-passive after a modal. For 'sign' take unterschreiben."
+      ru: "Переведите пассивом с werden после модального глагола. Для «подписать» возьмите unterschreiben."
+      uk: "Перекладіть пасивом із werden після модального дієслова. Для «підписати» візьміть unterschreiben."
+      de: "Übersetze mit dem werden-Passiv nach einem Modalverb. Nimm das Verb unterschreiben."
+    prompt_en: "The form has to be signed by Friday."
+    prompt_ru: "Бланк нужно подписать до пятницы."
+    prompt_uk: "Бланк треба підписати до п'ятниці."
+    answer: "Das Formular muss bis Freitag unterschrieben werden."
+    accept:
+      - "Bis Freitag muss das Formular unterschrieben werden."
+      - "Das Formular muss bis zum Freitag unterschrieben werden."
+      - "Bis zum Freitag muss das Formular unterschrieben werden."
+    key_tokens: ["muss", "unterschrieben", "werden"]
+    explain:
+      en: "Graded are *muss*, *unterschrieben* and *werden*. The modal is the only conjugated verb and agrees with *das Formular*; the clause then closes with the passive infinitive, Partizip II first and *werden* last — *unterschrieben werden*. English *has to be signed* puts the auxiliary before the participle, which is exactly the order German reverses."
+      ru: "Оцениваются *muss*, *unterschrieben* и *werden*. Модальный глагол — единственный спрягаемый и согласуется с *das Formular*; закрывает предложение пассивный инфинитив: сначала Partizip II, последним *werden* — *unterschrieben werden*. Русское «нужно подписать» безлично и без подлежащего, поэтому рука тянется к *man muss … unterschreiben*; задание просит пассив, где бланк становится подлежащим."
+      uk: "Оцінюються *muss*, *unterschrieben* і *werden*. Модальне дієслово — єдине відмінюване й узгоджується з *das Formular*; закриває речення пасивний інфінітив: спершу Partizip II, останнім *werden* — *unterschrieben werden*. Українське «треба підписати» безособове й без підмета, тож рука тягнеться до *man muss … unterschreiben*; завдання просить пасив, де бланк стає підметом."
+      de: "Bewertet werden *muss*, *unterschrieben* und *werden*. Das Modalverb ist das einzige konjugierte Verb und richtet sich nach *das Formular*; den Satz schließt der Infinitiv Passiv, zuerst das Partizip II, zuletzt *werden* — *unterschrieben werden*. Ein konjugiertes *wird* hat nach dem Modalverb keinen Platz, denn nach einem Modalverb ist jedes weitere Verb ein Infinitiv."
+
+  # sodass after a main clause in the Präteritum, with A2's niemand and modal past.
+  - id: uebersetzen-drucker-sodass
+    outcomes: [folgen-benennen]
+    type: translate
+    focus: sodass-folge
+    instruction:
+      en: "Attach the consequence with sodass. For 'print' take drucken."
+      ru: "Присоедините следствие союзом sodass. Для «распечатать» возьмите drucken."
+      uk: "Приєднайте наслідок сполучником sodass. Для «роздрукувати» візьміть drucken."
+      de: "Schließ die Folge mit sodass an. Nimm das Verb drucken."
+    prompt_en: "The printer was broken, so nobody could print the documents."
+    prompt_ru: "Принтер был сломан, так что никто не мог распечатать документы."
+    prompt_uk: "Принтер був зламаний, тож ніхто не міг роздрукувати документи."
+    answer: "Der Drucker war kaputt, sodass niemand die Unterlagen drucken konnte."
+    accept:
+      # sodass or so dass, Unterlagen or Dokumente, niemand or keiner — 2 × 2 × 2.
+      - "Der Drucker war kaputt, sodass niemand die Dokumente drucken konnte."
+      - "Der Drucker war kaputt, sodass keiner die Unterlagen drucken konnte."
+      - "Der Drucker war kaputt, sodass keiner die Dokumente drucken konnte."
+      - "Der Drucker war kaputt, so dass niemand die Unterlagen drucken konnte."
+      - "Der Drucker war kaputt, so dass niemand die Dokumente drucken konnte."
+      - "Der Drucker war kaputt, so dass keiner die Unterlagen drucken konnte."
+      - "Der Drucker war kaputt, so dass keiner die Dokumente drucken konnte."
+    key_tokens: ["sodass", "konnte"]
+    explain:
+      en: "Graded are *sodass* and the clause-final *konnte*. *sodass* is a conjunction like *weil*: it opens a Nebensatz, so the conjugated modal goes to the very end, behind its infinitive — *drucken konnte*. *deshalb* would start a new main clause with the verb second (*deshalb konnte niemand …*); *sodass* keeps the result inside the same sentence."
+      ru: "Оцениваются *sodass* и *konnte* в конце. *sodass* — союз, как *weil*: он открывает придаточное, и спрягаемый модальный глагол уходит в самый конец, за инфинитив — *drucken konnte*. Русское «так что» не меняет порядка слов, поэтому рука пишет *sodass niemand konnte …* — а это порядок для *deshalb*, который открывает новое главное предложение (*deshalb konnte niemand …*)."
+      uk: "Оцінюються *sodass* і *konnte* в кінці. *sodass* — сполучник, як *weil*: він відкриває підрядне, і відмінюване модальне дієслово стає в самий кінець, після інфінітива — *drucken konnte*. Українське «тож» порядку слів не змінює, тому рука пише *sodass niemand konnte …* — а це порядок для *deshalb*, який відкриває нове головне речення (*deshalb konnte niemand …*)."
+      de: "Bewertet werden *sodass* und das *konnte* am Ende. *sodass* ist eine Konjunktion wie *weil*: Es öffnet einen Nebensatz, und das konjugierte Modalverb geht ganz ans Ende, hinter seinen Infinitiv — *drucken konnte*. *deshalb* würde einen neuen Hauptsatz mit dem Verb auf Position 2 beginnen (*deshalb konnte niemand …*); *sodass* hält die Folge im selben Satz."

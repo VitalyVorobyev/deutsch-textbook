@@ -9,7 +9,8 @@ title:
   uk: "Застосування — рішення"
   de: "Anwenden — die Entscheidung"
 
-# Independent transfer: a flat that smells, a landlord who forbids something, and the learner's
+# Independent transfer: a flat that smells, a landlord who forbids something, a childhood rule,
+# a wish for more sport, and the learner's
 # own decision written down. Fresh contexts, no scaffolding, and nothing that
 # re-skins a Grundübung item.
 #
@@ -132,3 +133,90 @@ items:
       ru: "Сверьте с образцом три вещи. Два ваших *lassen*: одно должно организовывать то, что делает кто-то другой (*beraten lassen*), а другое — прекращать (*das Rauchen sein lassen*); в перфекте сам *lassen* остаётся инфинитивом. Ваше нереальное условие: помечены обе половины, а *würde* стоит только там, где глагол полнозначный. И слова поля: *süchtig* требует *nach* с дативом, а после *sein* существительное-разряд обычно идёт без артикля — *ich bin Nichtraucherin*, как с названием профессии."
       uk: "Звірте зі зразком три речі. Два ваші *lassen*: одне має організовувати те, що робить хтось інший (*beraten lassen*), а друге — припиняти (*das Rauchen sein lassen*); у перфекті сам *lassen* лишається інфінітивом. Ваша нереальна умова: позначені обидві половини, а *würde* стоїть лише там, де дієслово повнозначне. І слова поля: *süchtig* потребує *nach* з давальним, а після *sein* іменник-розряд зазвичай іде без артикля — *ich bin Nichtraucherin*, як із назвою професії."
       de: "Prüfe drei Dinge am Muster. Deine zwei *lassen*: Eins sollte etwas organisieren, das jemand anders macht (*beraten lassen*), und eins sollte etwas beenden (*das Rauchen sein lassen*) — und im Perfekt bleibt *lassen* selbst ein Infinitiv. Deine irreale Bedingung: beide Hälften markiert, und *würde* nur dort, wo das Verb ein Vollverb ist. Und die Wörter aus dem Wortfeld: *süchtig* steht mit *nach* und Dativ, und nach *sein* steht ein Nomen für eine Gruppe meistens ohne Artikel — *ich bin Nichtraucherin*, wie bei einem Beruf."
+
+  # The Perfekt of lassen with a second verb: the infinitive stays (Ersatzinfinitiv), in the
+  # "allow" job the core set gives in the Präsens only.
+  - id: uebersetzen-cola-lassen
+    outcomes: [folgen-abwaegen]
+    type: translate
+    focus: lassen-verwendung
+    instruction:
+      en: "Use lassen, in the Perfekt."
+      ru: "Используйте lassen в Perfekt."
+      uk: "Використайте lassen у Perfekt."
+      de: "Verwende lassen im Perfekt."
+    prompt_en: "My parents never let me drink cola as a child."
+    prompt_ru: "Родители в детстве никогда не разрешали мне пить колу."
+    prompt_uk: "Батьки в дитинстві ніколи не дозволяли мені пити колу."
+    answer: "Meine Eltern haben mich als Kind nie Cola trinken lassen."
+    accept:
+      # als Kind in position 1, where mich may stand before or after the subject.
+      - "Als Kind haben mich meine Eltern nie Cola trinken lassen."
+      - "Als Kind haben meine Eltern mich nie Cola trinken lassen."
+    key_tokens: ["trinken", "lassen"]
+    # focus_evidence fails the lassen-Perfekt built wrong — gelassen, or an inserted zu that no
+    # pin can see — and retains trinken lassen at the end. A Präteritum ließen or an erlauben
+    # paraphrase ignores the instruction but is not this confusion, so it is charged to nothing.
+    focus_evidence:
+      failed: ["(?<!\\p{L})gelassen(?!\\p{L})", "(?<!\\p{L})zu trinken(?!\\p{L})", "(?<!\\p{L})getrunken(?!\\p{L})"]
+      retained: ["(?<!\\p{L})trinken lassen$"]
+    explain:
+      en: "Graded are *trinken lassen*. With a second verb, the Perfekt of *lassen* keeps the infinitive — *haben … trinken lassen*, not *gelassen* — exactly as the modals do (*haben … trinken dürfen*). *Gelassen* belongs to *lassen* standing alone: *Ich habe die Cola im Auto gelassen*. And the second verb is a bare infinitive: no *zu*."
+      ru: "Оцениваются *trinken lassen*. Если при *lassen* есть второй глагол, в Perfekt оно остаётся инфинитивом — *haben … trinken lassen*, а не *gelassen*, — точно как модальные глаголы (*haben … trinken dürfen*). *Gelassen* бывает, только когда *lassen* стоит одно: *Ich habe die Cola im Auto gelassen*. Русское «не разрешали» — отдельный глагол; в немецком разрешение выражает само *lassen*, и второй глагол идёт без *zu*."
+      uk: "Оцінюються *trinken lassen*. Якщо при *lassen* є друге дієслово, у Perfekt воно лишається інфінітивом — *haben … trinken lassen*, а не *gelassen*, — точнісінько як модальні дієслова (*haben … trinken dürfen*). *Gelassen* буває, лише коли *lassen* стоїть саме: *Ich habe die Cola im Auto gelassen*. Українське «не дозволяли» — окреме дієслово; у німецькій дозвіл виражає саме *lassen*, і друге дієслово йде без *zu*."
+      de: "Bewertet wird *trinken lassen*. Mit einem zweiten Verb bleibt *lassen* im Perfekt ein Infinitiv — *haben … trinken lassen*, nicht *gelassen* —, genau wie die Modalverben (*haben … trinken dürfen*). *Gelassen* braucht man nur, wenn *lassen* allein steht: *Ich habe die Cola im Auto gelassen*. Und das zweite Verb ist ein reiner Infinitiv, ohne *zu*."
+
+  # The irreal condition with the Konjunktiv II of a modal (müsste, from reisen-probleme's
+  # konjunktiv2-form) in the condition and würde + Infinitiv in the consequence.
+  - id: uebersetzen-sport-muesste
+    outcomes: [folgen-abwaegen]
+    type: translate
+    focus: irreale-bedingung
+    instruction:
+      en: "Translate. For 'have to' take müssen."
+      ru: "Переведите. Для «надо» возьмите müssen."
+      uk: "Перекладіть. Для «треба» візьміть müssen."
+      de: "Übersetze. Nimm das Verb müssen."
+    prompt_en: "If I didn't have to work so much, I would do sport more often."
+    prompt_ru: "Если бы мне не надо было так много работать, я бы чаще занимался спортом."
+    prompt_uk: "Якби мені не треба було так багато працювати, я б частіше займався спортом."
+    answer: "Wenn ich nicht so viel arbeiten müsste, würde ich öfter Sport machen."
+    accept:
+      # Sport machen or treiben; öfter, häufiger or mehr; the condition first, second or
+      # wenn-less with the verb first — 2 × 3 × 3.
+      - "Ich würde öfter Sport machen, wenn ich nicht so viel arbeiten müsste."
+      - "Müsste ich nicht so viel arbeiten, würde ich öfter Sport machen."
+      - "Wenn ich nicht so viel arbeiten müsste, würde ich häufiger Sport machen."
+      - "Ich würde häufiger Sport machen, wenn ich nicht so viel arbeiten müsste."
+      - "Müsste ich nicht so viel arbeiten, würde ich häufiger Sport machen."
+      - "Wenn ich nicht so viel arbeiten müsste, würde ich mehr Sport machen."
+      - "Ich würde mehr Sport machen, wenn ich nicht so viel arbeiten müsste."
+      - "Müsste ich nicht so viel arbeiten, würde ich mehr Sport machen."
+      - "Wenn ich nicht so viel arbeiten müsste, würde ich öfter Sport treiben."
+      - "Ich würde öfter Sport treiben, wenn ich nicht so viel arbeiten müsste."
+      - "Müsste ich nicht so viel arbeiten, würde ich öfter Sport treiben."
+      - "Wenn ich nicht so viel arbeiten müsste, würde ich häufiger Sport treiben."
+      - "Ich würde häufiger Sport treiben, wenn ich nicht so viel arbeiten müsste."
+      - "Müsste ich nicht so viel arbeiten, würde ich häufiger Sport treiben."
+      - "Wenn ich nicht so viel arbeiten müsste, würde ich mehr Sport treiben."
+      - "Ich würde mehr Sport treiben, wenn ich nicht so viel arbeiten müsste."
+      - "Müsste ich nicht so viel arbeiten, würde ich mehr Sport treiben."
+      # The consequence may open with dann after a fronted condition.
+      - "Wenn ich nicht so viel arbeiten müsste, dann würde ich öfter Sport machen."
+      - "Müsste ich nicht so viel arbeiten, dann würde ich öfter Sport machen."
+      - "Wenn ich nicht so viel arbeiten müsste, dann würde ich häufiger Sport machen."
+      - "Müsste ich nicht so viel arbeiten, dann würde ich häufiger Sport machen."
+      - "Wenn ich nicht so viel arbeiten müsste, dann würde ich mehr Sport machen."
+      - "Müsste ich nicht so viel arbeiten, dann würde ich mehr Sport machen."
+      - "Wenn ich nicht so viel arbeiten müsste, dann würde ich öfter Sport treiben."
+      - "Müsste ich nicht so viel arbeiten, dann würde ich öfter Sport treiben."
+      - "Wenn ich nicht so viel arbeiten müsste, dann würde ich häufiger Sport treiben."
+      - "Müsste ich nicht so viel arbeiten, dann würde ich häufiger Sport treiben."
+      - "Wenn ich nicht so viel arbeiten müsste, dann würde ich mehr Sport treiben."
+      - "Müsste ich nicht so viel arbeiten, dann würde ich mehr Sport treiben."
+    key_tokens: ["müsste", "würde"]
+    explain:
+      en: "Graded are *müsste* and *würde*. Both halves are unreal, so both carry the Konjunktiv II. A modal has its own one-word form — *müsste*, with the umlaut, which the Präteritum *musste* lacks — while a full verb like *machen* takes *würde* + Infinitiv. *Wenn ich nicht so viel arbeiten musste* is a past fact, not a wish."
+      ru: "Оцениваются *müsste* и *würde*. Обе половины нереальны, поэтому обе стоят в Konjunktiv II. У модального глагола своя форма из одного слова — *müsste*, с умлаутом, которого нет у Präteritum *musste*, — а полнозначный *machen* берёт *würde* + инфинитив. Русское «бы» одно на всё предложение; в немецком сослагательность отмечена в каждой половине. *Wenn ich nicht so viel arbeiten musste* — это факт из прошлого, а не мечта."
+      uk: "Оцінюються *müsste* і *würde*. Обидві половини нереальні, тому обидві стоять у Konjunktiv II. Модальне дієслово має власну форму з одного слова — *müsste*, з умлаутом, якого немає в Präteritum *musste*, — а повнозначне *machen* бере *würde* + інфінітив. Українське «б» одне на все речення; у німецькій умовність позначена в кожній половині. *Wenn ich nicht so viel arbeiten musste* — це факт із минулого, а не мрія."
+      de: "Bewertet werden *müsste* und *würde*. Beide Hälften sind irreal, also stehen beide im Konjunktiv II. Ein Modalverb hat eine eigene Form aus einem Wort — *müsste*, mit dem Umlaut, den das Präteritum *musste* nicht hat —, ein Vollverb wie *machen* nimmt *würde* + Infinitiv. *Wenn ich nicht so viel arbeiten musste* erzählt eine Tatsache aus der Vergangenheit, keinen Wunsch."
