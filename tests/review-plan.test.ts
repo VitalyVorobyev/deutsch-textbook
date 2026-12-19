@@ -335,22 +335,7 @@ describe("the daily new-card budget is the learner's choice", () => {
   test('nothing stored, or anything that is not a choice, reads as the default of 15', () => {
     expect(DAILY_NEW_CARDS).toBe(15);
     expect([...DAILY_NEW_CARD_CHOICES]).toEqual([5, 10, 15, 20, 30, 40]);
-    // '25' was a choice once and is not now: a stale stored value falls back, never strands.
-    for (const stored of [
-      null,
-      undefined,
-      '',
-      'abc',
-      '0',
-      '12',
-      '25',
-      '-10',
-      '30.0',
-      '1e1',
-      25,
-      50,
-      15.5,
-    ])
+    for (const stored of [null, undefined, '', 'abc', '0', '12', '-10', '30.0', '1e1', 50, 15.5])
       expect(dailyNewCardsChoice(stored)).toBe(15);
   });
 

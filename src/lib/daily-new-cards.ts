@@ -42,8 +42,18 @@ function storedChoice<N extends number>(stored: unknown, choices: readonly N[], 
 
 /** A stored daily word-card choice, read back; the default for anything not on the list. */
 export function dailyNewCardsChoice(stored: unknown): DailyNewCards {
+  if (stored === RETIRED_WORD_CHOICE || stored === String(RETIRED_WORD_CHOICE))
+    return RETIRED_WORD_CHOICE_READS_AS;
   return storedChoice(stored, DAILY_NEW_CARD_CHOICES, DAILY_NEW_CARDS);
 }
+
+/**
+ * 25 was a word-card choice and is no longer on the list. A learner who chose it asked for more
+ * than the default, so the stored value reads as the next choice up rather than dropping them back
+ * to 15 without a word.
+ */
+const RETIRED_WORD_CHOICE = 25;
+const RETIRED_WORD_CHOICE_READS_AS: DailyNewCards = 30;
 
 /** A stored daily pattern-card choice, read back; the default for anything not on the list. */
 export function patternDailyNewCardsChoice(stored: unknown): PatternDailyNewCards {

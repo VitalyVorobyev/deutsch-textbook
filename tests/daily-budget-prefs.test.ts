@@ -61,9 +61,14 @@ describe('the daily budgets per profile', () => {
 
   test('a stale or hand-edited stored value falls back to the default', () => {
     localStorage.setItem(newPatternCardsKeyFor('one'), '7');
-    localStorage.setItem(newCardsKeyFor('one'), '25');
+    localStorage.setItem(newCardsKeyFor('one'), '12');
     expect(getDailyNewPatternCards()).toBe(5);
     expect(getDailyNewCards()).toBe(15);
+  });
+
+  test('the retired word choice 25 reads as 30, not as the default', () => {
+    localStorage.setItem(newCardsKeyFor('one'), '25');
+    expect(getDailyNewCards()).toBe(30);
   });
 
   test('changing either budget tells the open counts to re-plan', () => {
