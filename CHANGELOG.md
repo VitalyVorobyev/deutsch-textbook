@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **Entdecken: the first two B2 pieces.** *Die Freiwillige Feuerwehr* shows how a duty of the
+  state rests on volunteers, what the law asks of employers and why weekday mornings are the weak
+  spot; *Wörter auf Wanderschaft* follows borrowed words from the Romans' *Fenster* to the *Handy*
+  and reports the quarrel about Anglicisms. Both come with word help in four languages.
 - **Entdecken: two new B1 pieces.** *Du oder Sie?* tells who offers the du, where nobody asks and
   why there is almost no way back; *Die duale Ausbildung* explains how a company and a vocational
   school train together, from the contract to the Meister. Both come with word help in four
