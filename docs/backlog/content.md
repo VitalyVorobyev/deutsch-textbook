@@ -149,3 +149,36 @@ Course content: articles, items, probes, vocabulary, readings and their language
 
 Findings on single files, below the material bar, live in the shared queue (`bun run queue`,
 [ADR 0014](../adrs/0014-material-governance.md)), not here.
+- **CON-16 · Topic shape: 64 of 64 topics miss at least one rule of the target shape**
+  ([authoring-checklists.md](../authoring/authoring-checklists.md#topic-shape-the-target-every-topic-converges-on)),
+  so the Übungen tab does a different job from topic to topic. Evidence:
+  `bun run activity:audit --shape`. Largest gaps: `application-written` (A1 11/12, A2 25/25,
+  B1 20/20 topics deviate — the sets still listed in `MIXED_APPLICATION_PENDING`), `task-sprechen`
+  (56 topics) and `task-schreiben` (51). First step: split the mixed application sets of one level
+  into application + task sets, B1 first (20 topics, every application set already single), then
+  re-read the report before authoring anything new.
+- **CON-17 · Formen & Muster programme.** The pattern family covers verb principal parts, plurals,
+  government, collocations and Redemittel, but nothing drills place and time prepositions,
+  adjective endings, word order or confusable words, and Muster has no A1 or B2 entry. The
+  learner's weakest retention sits exactly there (`bun run progress:audit --profile <slug>`:
+  `praeteritum-vollverben`, `partizip-adjektiv`, `passiv-modal`, `verb-kasus`, `wo-wohin`,
+  `adjektiv-unbestimmt`). In order, one PR each:
+  1. *Coverage instrument* — cards per kind against a denominator (vocab entries with a
+     preposition in `valence`, the Handlungen of `data/handlungslisten/goethe-dtz.yaml`, strong and
+     mixed verbs, the meaning-contrast nets in `content/wortnetze/`), and `content/muster/` loaded
+     into the content graph.
+  2. *Pacing* — new pattern cards ordered by the learner's weak focuses, then level; the daily
+     ration (`PATTERN_DAILY_NEW_CARDS`, `src/lib/daily-new-cards.ts`) becomes a setting. More
+     cards without this only lengthen the queue.
+  3. *Grow the three decks* — Rektion to every vocab entry whose `valence` names a preposition,
+     plus noun and adjective government; Redemittel to every DTZ Handlung; A1 entries; B2 allowed
+     in `MUSTER_LEVELS` and authored.
+  4. *New kinds*, each a schema and grader change under an ADR amending
+     [0029](../adrs/0029-pattern-cards-are-a-second-card-family.md): `praeposition` (wo/wohin,
+     two-way, *am/im/um*, *bis/zwischen*), `deklination` (adjective and participle endings),
+     `satzbau` (connector and verb position, passive with a modal), `kontrast` (*kennen/wissen*
+     pairs from the Wortnetze).
+  5. *Formen extensions* — Partizip II of separable and mixed verbs, Konjunktiv II forms, du/ihr
+     stem changes.
+  Word formation, number and date dictation and a trainer built from the learner's own errors each
+  need a decision first; they are not part of this entry.

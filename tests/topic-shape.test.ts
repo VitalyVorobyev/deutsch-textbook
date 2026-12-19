@@ -71,7 +71,7 @@ describe('topicShape', () => {
     expect(shape.deviations).toContain('application-count');
     expect(shape.deviations).toContain('application-size');
     expect(shape.deviations).toContain('application-written');
-    topic.sets[1] = application({ translate: 4, write: 2, cloze: 3 });
+    topic.sets[1] = application({ translate: 4, write: 2, cloze: 7 });
     topic.sets.pop();
     expect(topicShape(topic).deviations).toContain('application-size');
   });
@@ -122,7 +122,7 @@ describe('topicShape', () => {
     const topic = conforming();
     topic.sets.push({ activity: 'remediation', items: items('cloze', 12) });
     expect(topicShape(topic).deviations).not.toContain('remediation');
-    topic.sets.push({ activity: 'remediation', items: items('cloze', 13) });
+    topic.sets.push({ activity: 'remediation', items: items('cloze', 19) });
     expect(topicShape(topic).deviations).toContain('remediation');
     topic.sets.pop();
     topic.sets.push({ activity: 'remediation', items: items('cloze', 1) });

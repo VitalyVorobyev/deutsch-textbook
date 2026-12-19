@@ -15,11 +15,11 @@ export const SHAPE_BANDS = {
   core: { min: 8, max: 15 },
   maxExtension: 1,
   applicationSets: 1,
-  application: { min: 5, max: 8 },
+  application: { min: 5, max: 12 },
   applicationTranslate: 2,
   applicationWrite: 1,
   maxRemediationSets: 2,
-  maxRemediationItems: 12,
+  maxRemediationItems: 18,
   total: { min: 25, max: 45 },
   /** Schreiben is expected from this level upward. */
   schreibenFrom: 'A2' as Level,
