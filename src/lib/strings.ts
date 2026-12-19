@@ -34,7 +34,7 @@ export const STRINGS = {
   'nav.ueben': { de: 'Üben', en: 'Practice', ru: 'Практика', uk: 'Практика' },
   'nav.fortschritt': { de: 'Fortschritt', en: 'Progress', ru: 'Прогресс', uk: 'Прогрес' },
   'nav.ueber': { de: 'Über', en: 'About', ru: 'О курсе', uk: 'Про курс' },
-  // Fallback label for the <640px nav disclosure on pages outside the eight
+  // Fallback label for the <768px nav disclosure on pages outside the top-level
   // tabs (/install, /konto); the trigger otherwise shows the active tab.
   'nav.menu': { de: 'Navigation', en: 'Navigation', ru: 'Навигация', uk: 'Навігація' },
 
@@ -299,10 +299,9 @@ export const STRINGS = {
   // Shared filters (Themen tabs, vocabulary tables).
   'filter.all': { de: 'Alle', en: 'All', ru: 'Все', uk: 'Усі' },
   'filter.level': { de: 'Niveau', en: 'Level', ru: 'Уровень', uk: 'Рівень' },
-  'filter.strand': { de: 'Strang', en: 'Strand', ru: 'Направление', uk: 'Напрям' },
   'filter.status': { de: 'Status', en: 'Status', ru: 'Статус', uk: 'Статус' },
 
-  // Curriculum strand names (ids in course.ts).
+  // Curriculum strand names (CurriculumStrand ids, STRAND_KEYS in TopicDetail.tsx).
   'strand.foundations': { de: 'Grundlagen', en: 'Foundations', ru: 'Основы', uk: 'Основи' },
   'strand.grammar': { de: 'Grammatik', en: 'Grammar', ru: 'Грамматика', uk: 'Граматика' },
   'strand.communication': {
@@ -410,56 +409,12 @@ export const STRINGS = {
   'account.owner': { de: 'Eigentümer', en: 'Owner', ru: 'Владелец', uk: 'Власник' },
 
   // Themen island (CurriculumPath / TopicDetail / OverviewTable).
-  'topics.tabPath': {
-    de: 'Lernpfad',
-    en: 'Learning path',
-    ru: 'Учебный путь',
-    uk: 'Навчальний шлях',
-  },
-  'topics.tabAtlas': { de: 'Atlas', en: 'Atlas', ru: 'Атлас', uk: 'Атлас' },
-  'topics.tabOverview': { de: 'Alle Themen', en: 'All topics', ru: 'Все темы', uk: 'Усі теми' },
-  'topics.viewsAria': {
-    de: 'Themenansicht',
-    en: 'Topics view',
-    ru: 'Вид списка тем',
-    uk: 'Вигляд списку тем',
-  },
   'topics.goal': { de: 'Ziel', en: 'Goal', ru: 'Цель', uk: 'Мета' },
   'topics.clearGoalAria': {
     de: 'Lernziel löschen',
     en: 'Clear the learning goal',
     ru: 'Сбросить учебную цель',
     uk: 'Скинути навчальну мету',
-  },
-  'topics.allMastered': {
-    de: 'Alle verfügbaren Themen sind gemeistert.',
-    en: 'All available topics are mastered.',
-    ru: 'Все доступные темы освоены.',
-    uk: 'Усі доступні теми опановано.',
-  },
-  'topics.nextStep': {
-    de: 'Nächster Schritt',
-    en: 'Next step',
-    ru: 'Следующий шаг',
-    uk: 'Наступний крок',
-  },
-  'topics.goalRouteTitle': {
-    de: 'Weg zu deinem Ziel',
-    en: 'The way to your goal',
-    ru: 'Путь к вашей цели',
-    uk: 'Шлях до вашої мети',
-  },
-  'topics.howPathTitle': {
-    de: 'So funktioniert der Lernpfad',
-    en: 'How the learning path works',
-    ru: 'Как устроен учебный путь',
-    uk: 'Як влаштовано навчальний шлях',
-  },
-  'topics.pathExplainer': {
-    de: 'Der nächste Schritt folgt dem Lehrplan und deinem gemessenen Lernstand. Im Atlas kannst du stattdessen ein eigenes Ziel wählen.',
-    en: 'The next step follows the curriculum and your measured progress. In the Atlas you can pick a goal of your own instead.',
-    ru: 'Следующий шаг определяется учебным планом и вашим измеренным прогрессом. В Атласе можно вместо этого выбрать собственную цель.',
-    uk: 'Наступний крок визначається навчальним планом і вашим виміряним прогресом. В Атласі можна натомість обрати власну мету.',
   },
   // Per-tier next-action labels (TIER_ACTION_KEYS in OverviewTable.tsx).
   'topics.actionStart': { de: 'Starten', en: 'Start', ru: 'Начать', uk: 'Почати' },
@@ -488,38 +443,7 @@ export const STRINGS = {
   // The folded mastered topics of an overview level group: "✓ 7 gemeistert — anzeigen".
   'topics.foldShow': { de: 'anzeigen', en: 'show', ru: 'показать', uk: 'показати' },
   'topics.foldHide': { de: 'ausblenden', en: 'hide', ru: 'скрыть', uk: 'приховати' },
-  'topics.prereqCountOne': {
-    de: '{n} Voraussetzung',
-    en: '{n} prerequisite',
-    ru: 'предварительных тем: {n}',
-    uk: 'попередніх тем: {n}',
-  },
-  'topics.prereqCountMany': {
-    de: '{n} Voraussetzungen',
-    en: '{n} prerequisites',
-    ru: 'предварительных тем: {n}',
-    uk: 'попередніх тем: {n}',
-  },
-  'topics.unlocksCount': {
-    de: 'öffnet {n}',
-    en: 'unlocks {n}',
-    ru: 'открывает {n}',
-    uk: 'відкриває {n}',
-  },
   'topics.current': { de: 'aktuell', en: 'current', ru: 'сейчас', uk: 'зараз' },
-  'topics.openDetails': {
-    de: 'Details öffnen ↑',
-    en: 'Open details ↑',
-    ru: 'Открыть детали ↑',
-    uk: 'Відкрити деталі ↑',
-  },
-  'topics.collapse': { de: 'Einklappen', en: 'Collapse', ru: 'Свернуть', uk: 'Згорнути' },
-  'topics.closeDetailsAria': {
-    de: 'Details schließen',
-    en: 'Close details',
-    ru: 'Закрыть детали',
-    uk: 'Закрити деталі',
-  },
   'topics.relPrereqs': {
     de: 'Voraussetzungen',
     en: 'Prerequisites',
@@ -585,14 +509,6 @@ export const STRINGS = {
     uk: 'Немає тем із таким фільтром.',
   },
 
-  // Checkpoint card (Lernpfad).
-  'checkpoint.start': {
-    de: 'Checkpoint starten →',
-    en: 'Start the checkpoint →',
-    ru: 'Начать контрольную точку →',
-    uk: 'Розпочати контрольну точку →',
-  },
-
   // Probe backlog card (Heute).
   'probe.backlogTitle': {
     de: 'Probe-Rückstand',
@@ -603,9 +519,7 @@ export const STRINGS = {
 
   // Probe-failure remediation (docs/adrs/0003-the-evidence-model.md).
   // `remediationTitle`/`remediationFailed` are the session-end card only (R1);
-  // `remediationExhausted` is shared verbatim with ProbeResults.tsx (R3 — "says the
-  // same" in both places), which is why it lives in the chrome table rather than as a
-  // per-file pick() record like the rest of that component's copy.
+  // `remediationExhausted` is the badge on the session-end card's family rows.
   'probe.remediationTitle': {
     de: 'Abstandsproben von heute',
     en: "Today's delayed checks",

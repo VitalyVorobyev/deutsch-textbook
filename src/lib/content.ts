@@ -109,7 +109,7 @@ export async function getTrainingSets(): Promise<TrainingSet[]> {
  * The learner-facing view of every topic, from the manifests.
  *
  * `primaryPractice` used to be re-derived here as "the first `role: practice` set in `exercises:`",
- * which made reordering a topic's page a silent change to what advances the Lernpfad. The manifest
+ * which made reordering a topic's page a silent change to what advances the recommended path. The manifest
  * declares it; this only has to look up the item ids.
  */
 export async function getTopicNodes(): Promise<TopicNode[]> {
@@ -247,7 +247,7 @@ async function levelSets(
     .sort((a, b) => a.level.localeCompare(b.level));
 }
 
-/** Every `role: checkpoint` set — the /checkpoint/[level] route, Heute, Lernpfad, Fortschritt. */
+/** Every `role: checkpoint` set — the /checkpoint/[level] route, Heute, Themen, Fortschritt. */
 export function getCheckpoints(): Promise<CheckpointDescriptor[]> {
   return levelSets('checkpoint', 'checkpoint', (level) => `Checkpoint ${level}`);
 }

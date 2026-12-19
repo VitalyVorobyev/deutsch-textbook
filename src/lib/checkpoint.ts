@@ -23,9 +23,9 @@ export interface CheckpointRef {
 /**
  * Every current item id has an attempt. **Exported because it is the one rule**: a checkpoint
  * that grew (A2 went from 20 to 22 items) is due again, and every surface that draws one has
- * to agree. The Lernpfad card used to show a ✓ on the mere existence of a summary — true when
- * "attempted at all" meant "done", and wrong the moment the set could grow underneath it, which
- * left Heute reoffering a checkpoint the Lernpfad had already ticked off.
+ * to agree. A ✓ on the mere existence of a summary is true only while "attempted at all" means
+ * "done", and wrong the moment the set grows underneath it — Heute would reoffer a checkpoint
+ * that Themen had already ticked off.
  */
 export function checkpointCovered(
   checkpoint: Pick<CheckpointRef, 'setId' | 'items'>,
@@ -62,11 +62,10 @@ export function dueCheckpoint<T extends CheckpointRef>(
  * The earlier-level checkpoint whose current items are still incomplete, if there is one.
  *
  * `dueCheckpoint` already refuses to *offer* A2 while A1 is unstarted, but every surface
- * that renders a checkpoint has to agree with it. The Lernpfad used to decide each card
- * on its own level's `levelRemaining`, so a learner who finished A2's lessons would see
- * the A2 checkpoint invitingly ready while the A1 one sat unopened — the two screens
- * would have disagreed about what to do next, which is precisely what one suggestion
- * function is supposed to prevent.
+ * that renders a checkpoint has to agree with it. Deciding each one on its own level's
+ * `levelRemaining` alone would show a learner who finished A2's lessons the A2 checkpoint
+ * invitingly ready while the A1 one sat unopened — two screens disagreeing about what to do
+ * next, which is precisely what one suggestion function is supposed to prevent.
  */
 export function blockedByEarlier<T extends CheckpointRef>(
   checkpoint: T,

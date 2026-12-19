@@ -4,6 +4,7 @@ import {
   goalRoute,
   lessonCompleted,
   masteryGaps,
+  nextTopicFor,
   pathDone,
   recommendedForGoal,
   recommendedNext,
@@ -249,5 +250,32 @@ describe('measured mastery', () => {
     expect(recommendedForGoal('goal', ['basis', 'words', 'grammar', 'goal'], nodes, ctx)?.id).toBe(
       'basis',
     );
+  });
+
+  test('nextTopicFor follows the goal route first, then the spine', () => {
+    // States every field the answer depends on: a spine whose first topic is NOT on the goal's
+    // route, so a goal-blind answer ('basis') and a goal-aware one ('grammar') differ.
+    const grammar = { ...node, id: 'grammar', prerequisites: [] };
+    const goal = { ...node, id: 'goal', prerequisites: ['grammar'] };
+    const nodes = [node, grammar, goal];
+    const spine = ['basis', 'grammar', 'goal'];
+    const fresh: TopicContext = { attempts: [], cards: {}, topics: {} };
+
+    expect(nextTopicFor(spine, nodes, fresh)?.id).toBe('basis');
+    expect(nextTopicFor(spine, nodes, fresh, { topicId: 'goal' })?.id).toBe('grammar');
+    // A cleared goal is stored as a marker without a topic id: it means "no goal".
+    expect(nextTopicFor(spine, nodes, fresh, {})?.id).toBe('basis');
+    // An unknown goal (a retired topic id) falls back to the spine.
+    expect(nextTopicFor(spine, nodes, fresh, { topicId: 'retired' })?.id).toBe('basis');
+
+    // A goal route already behind the learner falls back to the spine as well.
+    const routeDone: TopicContext = {
+      attempts: [],
+      cards: {},
+      topics: { grammar: { manual: 'learned' }, goal: { manual: 'learned' } },
+    };
+    expect(pathDone(grammar, routeDone)).toBe(true);
+    expect(pathDone(goal, routeDone)).toBe(true);
+    expect(nextTopicFor(spine, nodes, routeDone, { topicId: 'goal' })?.id).toBe('basis');
   });
 });

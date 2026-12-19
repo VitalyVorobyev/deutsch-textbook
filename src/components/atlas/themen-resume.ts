@@ -1,30 +1,18 @@
 /**
- * The Themen page's "where was I" state — filters, search, selection, expanded
- * panels and scroll offset — persisted through src/lib/resume.ts (surface
- * 'themen') so that switching to another main-nav tab and back lands on the
- * same spot. Day expiry and profile scoping come from resume.ts; this module
- * owns the shape and the restore-side validation. This is deliberately *not*
- * the `da:topics-view` preference: the active tab is durable, everything here
- * is ephemeral and restarts clean the next local day.
+ * The Themen page's "where was I" state — filters, search, the expanded row and scroll offset —
+ * persisted through src/lib/resume.ts (surface 'themen') so that switching to another main-nav
+ * tab and back lands on the same spot. Day expiry and profile scoping come from resume.ts; this
+ * module owns the shape and the restore-side validation.
  *
- * A stored value is learner-editable input: every field is validated against
- * what actually exists (levels, topic ids, group ids) before it is applied,
- * and anything unrecognised silently falls back to its default.
+ * A stored value is learner-editable input: every field is validated against what actually
+ * exists (levels, topic ids) before it is applied, and anything unrecognised silently falls back
+ * to its default. An older entry may carry an `atlas` block, the state of a retired Atlas view;
+ * it is ignored here, so the next save drops it.
  */
-import type { CurriculumStrand } from '@da/schema';
-import { STRANDS, type LevelFilter, type StatusFilter } from './course';
-
-export type DrawerState = 'closed' | 'collapsed' | 'open';
+import type { LevelFilter, StatusFilter } from './course';
 
 export interface ThemenResume {
   query: string;
-  atlas: {
-    level: LevelFilter;
-    strand: CurriculumStrand | 'all';
-    selectedId?: string;
-    expandedGroup?: string;
-    drawer: DrawerState;
-  };
   overview: {
     level: LevelFilter;
     status: StatusFilter;
@@ -37,17 +25,28 @@ export interface ThemenResume {
 export interface ThemenResumeContext {
   levels: ReadonlySet<string>;
   topicIds: ReadonlySet<string>;
-  groupIds: ReadonlySet<string>;
 }
 
 export const THEMEN_RESUME_DEFAULTS: ThemenResume = {
   query: '',
-  atlas: { level: 'all', strand: 'all', drawer: 'closed' },
   overview: { level: 'all', status: 'all' },
   scrollY: 0,
 };
 
-const DRAWER_STATES: readonly DrawerState[] = ['closed', 'collapsed', 'open'];
+/**
+ * localStorage key that once held a choice between Themen views. Themen has a single view, so a
+ * stored value means nothing; it is removed on load rather than left behind.
+ */
+export const RETIRED_VIEW_KEY = 'da:topics-view';
+
+export function retireTopicsView(storage: Pick<Storage, 'removeItem'>): void {
+  try {
+    storage.removeItem(RETIRED_VIEW_KEY);
+  } catch {
+    /* storage refused — a stale key is harmless, nothing reads it */
+  }
+}
+
 // Mirrors OverviewTable's STATUSES filter ids ('all' | 'open' | Tier).
 const STATUS_FILTERS: readonly StatusFilter[] = [
   'all',
@@ -65,7 +64,6 @@ function record(value: unknown): Record<string, unknown> {
 /** Never trust a stored shape — validate field by field, default the rest. */
 export function sanitizeThemenResume(saved: unknown, ctx: ThemenResumeContext): ThemenResume {
   const s = record(saved);
-  const atlas = record(s.atlas);
   const overview = record(s.overview);
 
   const level = (value: unknown): LevelFilter =>
@@ -77,20 +75,6 @@ export function sanitizeThemenResume(saved: unknown, ctx: ThemenResumeContext): 
 
   return {
     query: typeof s.query === 'string' ? s.query.slice(0, 200) : '',
-    atlas: {
-      level: level(atlas.level),
-      strand:
-        typeof atlas.strand === 'string' && (STRANDS as readonly string[]).includes(atlas.strand)
-          ? (atlas.strand as CurriculumStrand)
-          : 'all',
-      selectedId: knownId(atlas.selectedId, ctx.topicIds),
-      expandedGroup: knownId(atlas.expandedGroup, ctx.groupIds),
-      drawer:
-        typeof atlas.drawer === 'string' &&
-        (DRAWER_STATES as readonly string[]).includes(atlas.drawer)
-          ? (atlas.drawer as DrawerState)
-          : 'closed',
-    },
     overview: {
       level: level(overview.level),
       status:

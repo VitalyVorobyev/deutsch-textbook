@@ -12,7 +12,7 @@ import {
   type CardFamily,
   type CardRef,
 } from './srs';
-import { goalRoute, pathDone, recommendedForGoal, recommendedNext } from './mastery';
+import { goalRoute, nextTopicFor, pathDone } from './mastery';
 import { aboveReachedLevel, reachedLevel, type LevelDoor } from './level-gate';
 import { DAILY_NEW_CARDS, PATTERN_DAILY_NEW_CARDS } from './daily-new-cards';
 import { shuffle } from './shuffle';
@@ -98,9 +98,7 @@ export function prioritizeFreshCards<C extends CardRef>(
       .filter((node) => !pathDone(node, ctx))
       .flatMap((node) => node.vocabIds),
   );
-  const next = goal?.topicId
-    ? (recommendedForGoal(goal.topicId, spine, nodes, ctx) ?? recommendedNext(spine, nodes, ctx))
-    : recommendedNext(spine, nodes, ctx);
+  const next = nextTopicFor(spine, nodes, ctx, goal);
   const nextDecks = new Set(next?.vocabIds ?? []);
   // A learner who placed out of every topic has no next lesson, so `next.level` is
   // undefined and the level bands below can never match — every deck would fall to the last band and

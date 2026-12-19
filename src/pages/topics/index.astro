@@ -20,8 +20,8 @@ const units = curriculum.units.map((unit) => ({
   }),
 }));
 
-// Every checkpoint the content owns; the Lernpfad shows each one's state (done,
-// due, or "n lessons to go"). A new checkpoint YAML appears here by itself.
+// Every checkpoint the content owns; each level heading shows its state (done, due,
+// or "n lessons to go"). A new checkpoint YAML appears here by itself.
 const checkpoints = (await getCheckpoints()).map(({ setId, level, path, title, items }) => ({
   setId,
   level,

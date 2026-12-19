@@ -60,6 +60,16 @@ GitHub Release notes.
 
 ### Changed
 
+- **Six tabs instead of seven, and Themen is one list.** The Atlas map and the Lernpfad view are
+  gone: Themen opens straight on the list of all topics, and each level's heading carries its
+  checkpoint — how many lessons are left, or your result with a link to take it again. Heute now
+  suggests the next topic on the way to your learning goal, as Lernpfad did. Entdecken has moved
+  under Über as its second tab; its pages and links are where they were.
+- **Fortschritt says in one line how much held after a pause** — *Nach einer Pause noch gewusst:
+  x von y* — in English, Russian, Ukrainian or German. The topics that did not hold are folded
+  beneath it as links to practise; the per-stage chips and dates are gone.
+- **Über describes your data as it is now**: an account is optional and lives on Konto, where
+  export and import are too.
 - **Seven flashcards now say which word they want, and two exercises accept your correct answer.**
   The cards for *Guten Tag!*, *verreisen*, *beschäftigen*, *stammen*, *geöffnet*, *mitteilen* and
   *melden* had a prompt that a neighbouring word answered just as well (*Hallo*, *losfahren*,

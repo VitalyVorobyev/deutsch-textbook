@@ -1,4 +1,4 @@
-/** Shared shapes, labels and row logic for the Themen island (CurriculumPath + its views). */
+/** Shared shapes and row logic for the Themen island (CurriculumPath + OverviewTable). */
 import type { CurriculumStrand, Outcome } from '@da/schema';
 import type { Tier, TopicEvidence, TopicNode } from '../../lib/mastery';
 import type { CheckpointItemRef } from '../../lib/checkpoint';
@@ -31,20 +31,9 @@ export interface PathCheckpoint {
 }
 
 export type ActiveGoal = LearningGoal & { topicId: string };
-export type View = 'path' | 'atlas' | 'overview';
 export type LevelFilter = 'all' | 'A1' | 'A2' | 'B1' | 'B2';
 /** `open` is every tier below mastered — "what's still left for me". */
 export type StatusFilter = 'all' | 'open' | Tier;
-
-/** Display order of the strands. Labels are chrome now — STRAND_KEYS in
-    TopicDetail.tsx maps these ids into the strings table (the per-tier action
-    labels moved the same way, to TIER_ACTION_KEYS in OverviewTable.tsx). */
-export const STRANDS: readonly CurriculumStrand[] = [
-  'foundations',
-  'grammar',
-  'communication',
-  'vocabulary',
-];
 
 /** Fewer mastered rows than this stay unfolded: replacing a single row with a one-row
     summary hides information without saving space. */

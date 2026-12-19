@@ -27,7 +27,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, mock, test } from 'bun:test';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import type { ComponentType } from 'react';
-import type { CourseTopic, CourseUnit } from '../src/components/atlas/course';
+import type { CourseTopic, CourseUnit, PathCheckpoint } from '../src/components/atlas/course';
 import type { AtlasGroup } from '@da/schema';
 import * as store from '../src/lib/store';
 
@@ -81,7 +81,12 @@ afterAll(() => {
   getLearningGoal.mockImplementation(real.getLearningGoal as never);
 });
 
-let CurriculumPath: ComponentType<{ units: CourseUnit[]; groups: AtlasGroup[]; spine: string[] }>;
+let CurriculumPath: ComponentType<{
+  units: CourseUnit[];
+  groups: AtlasGroup[];
+  spine: string[];
+  checkpoints?: PathCheckpoint[];
+}>;
 
 beforeAll(async () => {
   ({ default: CurriculumPath } = await import('../src/components/atlas/CurriculumPath'));
@@ -175,9 +180,9 @@ describe('CurriculumPath when the read fails', () => {
     allReadsResolveEmpty();
     act(() => retry.click());
 
-    // The view tablist only renders past the `ctx === null` gate, so its presence IS
+    // The topic list only renders past the `ctx === null` gate, so a topic title IS
     // "the retry worked" — and the reads were genuinely issued again.
-    expect(await screen.findByRole('tablist')).toBeTruthy();
+    expect(await screen.findByText(topic.title_de)).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
     expect(getAttempts.mock.calls.length).toBeGreaterThan(before);
   });
@@ -199,15 +204,100 @@ describe('CurriculumPath when the read fails', () => {
 
   test('an empty read for a genuinely new profile still renders the course', async () => {
     // The other side of the same gate, so it cannot be satisfied by erroring on every
-    // empty read: with no markers set, empty means what it says. The view tablist only
-    // renders past the `ctx === null` gate, so its presence IS "the page loaded"
-    // (the atlas panel itself stays empty here — this fixture ships no groups).
+    // empty read: with no markers set, empty means what it says. The topic list only
+    // renders past the `ctx === null` gate, so a topic title IS "the page loaded".
     allReadsResolveEmpty();
 
     renderPath();
 
-    expect(await screen.findByRole('tablist')).toBeTruthy();
+    expect(await screen.findByText(topic.title_de)).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.queryByText(/Загружаем ваш прогресс|Loading your progress/)).toBeNull();
+  });
+});
+
+describe('CurriculumPath with state stored by retired views', () => {
+  for (const stored of ['atlas', 'path', 'overview', 'relations']) {
+    test(`a stored "${stored}" view loads the topic list and is removed`, async () => {
+      localStorage.setItem('da:topics-view', stored);
+      allReadsResolveEmpty();
+
+      renderPath();
+
+      expect(await screen.findByText(topic.title_de)).toBeTruthy();
+      expect(screen.queryByRole('alert')).toBeNull();
+      expect(localStorage.getItem('da:topics-view')).toBeNull();
+    });
+  }
+
+  test('a resume entry carrying the Atlas view block restores its list state and drops the block', async () => {
+    localStorage.setItem(
+      'da:resume:test:themen',
+      JSON.stringify({
+        date: store.localDateString(),
+        state: {
+          query: 'Test',
+          atlas: { level: 'A1', strand: 'grammar', selectedId: 't1', drawer: 'open' },
+          overview: { level: 'A1', status: 'all' },
+          scrollY: 0,
+        },
+      }),
+    );
+    allReadsResolveEmpty();
+
+    renderPath();
+
+    expect(await screen.findByText(topic.title_de)).toBeTruthy();
+    expect((screen.getByPlaceholderText(/Thema suchen/) as HTMLInputElement).value).toBe('Test');
+    const saved = JSON.parse(localStorage.getItem('da:resume:test:themen') ?? '{}');
+    expect(saved.state.query).toBe('Test');
+    expect(saved.state.atlas).toBeUndefined();
+  });
+});
+
+describe('CurriculumPath checkpoint row', () => {
+  const checkpoint = {
+    level: 'A1',
+    title: 'Checkpoint A1',
+    path: '/checkpoint/a1',
+    setId: 'a1/checkpoint-a1',
+    items: [{ id: 'c1', type: 'cloze', outcomes: [] }],
+  };
+
+  test('a level with lessons left shows its checkpoint as waiting, with a way in anyway', async () => {
+    allReadsResolveEmpty();
+
+    render(<CurriculumPath units={[unit]} groups={[]} spine={['t1']} checkpoints={[checkpoint]} />);
+
+    expect(await screen.findByText('Checkpoint A1')).toBeTruthy();
+    expect(screen.getByText('1 lesson to go')).toBeTruthy();
+    const link = screen.getByRole('link', { name: 'Open anyway' });
+    expect(link.getAttribute('href')).toBe('/checkpoint/a1');
+  });
+
+  test('a covered checkpoint shows its score and a retake', async () => {
+    allReadsResolveEmpty();
+    // One attempt on the checkpoint's only item: the summary exists and every current item is
+    // covered, which is the "done" branch whatever the level's lessons say.
+    getAttempts.mockImplementation(() =>
+      Promise.resolve([
+        {
+          setId: 'a1/checkpoint-a1',
+          itemId: 'c1',
+          itemType: 'cloze',
+          correct: true,
+          given: 'x',
+          ts: Date.UTC(2026, 0, 2),
+        },
+      ] as store.Attempt[]),
+    );
+
+    render(<CurriculumPath units={[unit]} groups={[]} spine={['t1']} checkpoints={[checkpoint]} />);
+
+    expect(await screen.findByText('Checkpoint A1')).toBeTruthy();
+    expect(screen.getByText('✓ 100%')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Retake →' }).getAttribute('href')).toBe(
+      '/checkpoint/a1',
+    );
   });
 });

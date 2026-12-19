@@ -9,7 +9,7 @@ import { shuffle } from './shuffle';
 import { AGAIN_GAP_UNFAMILIAR, requeueAfter } from './requeue';
 import { normalizeTranslation } from '@da/grading/cloze';
 
-/** A set a topic owns: the only kind training, probes and the Lernpfad serve. */
+/** A set a topic owns: the only kind training, probes and the recommended path serve. */
 export type TopicOwnedSet = TrainingSet & { topicId: string };
 
 /** Level-owned sets (checkpoints, placements, exam practice) have pages of their own and are

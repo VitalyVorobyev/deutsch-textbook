@@ -345,3 +345,19 @@ export function recommendedForGoal(
 ): TopicNode | undefined {
   return goalRoute(topicId, spine, nodes).find((node) => !pathDone(node, ctx));
 }
+
+/**
+ * The one answer to "which topic next?" that every surface gives: the first open topic on the
+ * route to the learner's goal, or — with no goal, or a goal whose route is already behind them —
+ * the first open topic in spine order. Heute, Themen and the fresh-card order all ask this, so
+ * they cannot point at different topics.
+ */
+export function nextTopicFor(
+  spine: string[],
+  nodes: TopicNode[],
+  ctx: TopicContext,
+  goal?: { topicId?: string },
+): TopicNode | undefined {
+  const toGoal = goal?.topicId ? recommendedForGoal(goal.topicId, spine, nodes, ctx) : undefined;
+  return toGoal ?? recommendedNext(spine, nodes, ctx);
+}
