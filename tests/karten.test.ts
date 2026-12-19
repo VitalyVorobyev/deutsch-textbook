@@ -19,7 +19,7 @@ import {
 import type { TopicNode } from '../src/lib/mastery';
 import type { StoredCard } from '../src/lib/store';
 import { decksOf } from '../src/lib/vocab-mastery';
-import { patternCardRefs, patternWordsOf, planKarten } from '../src/lib/karten';
+import { patternCardRefs, patternWordsOf, planCardRun, planKarten } from '../src/lib/karten';
 
 const node: TopicNode = {
   id: 'basis',
@@ -127,7 +127,14 @@ describe('planKarten', () => {
   states['muster-rektion::rektion-0::muster'] = dueOld();
 
   test('each button counts what its run deals from the built cards', () => {
-    const plans = planKarten(decksOf(words), patternWordsOf(cards), gate, ctx(states), 15, now);
+    const plans = planKarten(
+      decksOf(words),
+      patternWordsOf(cards),
+      gate,
+      ctx(states),
+      { words: 15, patterns: PATTERN_DAILY_NEW_CARDS },
+      now,
+    );
     const wordRun = planReview(cards, gate, ctx(states), { dailyNewCap: 15, family: 'vocab', now });
     const patternRun = planReview(cards, gate, ctx(states), { family: 'pattern', now });
 
@@ -146,12 +153,50 @@ describe('planKarten', () => {
     expect(plans.patterns.queue.every((c) => c.dir === 'formen' || c.dir === 'muster')).toBe(true);
   });
 
-  test('the word count spends the learner’s daily budget, the pattern count its own ration', () => {
-    const small = planKarten(decksOf(words), patternWordsOf(cards), gate, ctx(states), 10, now);
-    const large = planKarten(decksOf(words), patternWordsOf(cards), gate, ctx(states), 25, now);
-    expect(small.words.freshCount).toBe(10);
-    expect(large.words.freshCount).toBe(16);
-    expect(small.patterns.freshCount).toBe(PATTERN_DAILY_NEW_CARDS);
-    expect(large.patterns.freshCount).toBe(PATTERN_DAILY_NEW_CARDS);
+  test('each count spends its own family’s daily budget, never the other’s', () => {
+    const plan = (caps: { words: number; patterns: number }) =>
+      planKarten(decksOf(words), patternWordsOf(cards), gate, ctx(states), caps, now);
+    // 16 fresh word cards and 11 fresh pattern cards (10 Formen, 1 Muster at A1) are on offer.
+    const words5 = plan({ words: 5, patterns: 5 });
+    const words40 = plan({ words: 40, patterns: 5 });
+    expect(words5.words.freshCount).toBe(5);
+    expect(words40.words.freshCount).toBe(16);
+    expect(words5.patterns.freshCount).toBe(5);
+    expect(words40.patterns.freshCount).toBe(5);
+    const patterns10 = plan({ words: 5, patterns: 10 });
+    const patterns30 = plan({ words: 5, patterns: 30 });
+    expect(patterns10.patterns.freshCount).toBe(10);
+    expect(patterns30.patterns.freshCount).toBe(11);
+    expect(patterns10.words.freshCount).toBe(5);
+    expect(patterns30.words.freshCount).toBe(5);
+  });
+});
+
+describe('planCardRun', () => {
+  const words = nouns(30);
+  const cards = [...words, ...buildMusterDeck(muster)];
+  const states: Record<string, StoredCard> = {};
+  for (let i = 0; i < 30; i++) states[`deck::Wort${i}::x-de`] = notDue();
+
+  test('a gated run deals the learner’s chosen budget for its family', () => {
+    for (const cap of [5, 10, 20, 30]) {
+      const run = planCardRun(cards, gate, ctx(states), {
+        family: 'pattern',
+        dailyNewCap: cap,
+        now,
+      });
+      expect(run.freshCount).toBe(cap);
+      expect(run.queue.every((c) => c.dir === 'formen' || c.dir === 'muster')).toBe(true);
+    }
+  });
+
+  test('an ungated run (one deck studied directly) is not rationed by the choice', () => {
+    const run = planCardRun(cards, undefined, ctx(states), {
+      family: 'vocab',
+      dailyNewCap: 5,
+      now,
+    });
+    expect(run.freshCount).toBe(planReview(cards, undefined, ctx(states), { now }).freshCount);
+    expect(run.freshCount).toBe(15);
   });
 });

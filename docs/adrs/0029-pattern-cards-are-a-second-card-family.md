@@ -1,6 +1,6 @@
 # ADR 0029: Pattern cards are a second card family, scheduled beside vocabulary and counted apart
 
-Status: accepted · 2026-12-15
+Status: accepted · 2026-12-15 · its fixed small daily ration superseded by [0032](0032-the-learner-chooses-each-card-familys-daily-budget.md) · 2026-12-19
 
 ## Context
 

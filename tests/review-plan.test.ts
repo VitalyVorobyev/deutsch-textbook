@@ -9,7 +9,10 @@ import type { TopicNode } from '../src/lib/mastery';
 import {
   DAILY_NEW_CARD_CHOICES,
   DAILY_NEW_CARDS,
+  PATTERN_DAILY_NEW_CARD_CHOICES,
+  PATTERN_DAILY_NEW_CARDS,
   dailyNewCardsChoice,
+  patternDailyNewCardsChoice,
 } from '../src/lib/daily-new-cards';
 import { gradeCard, Rating, type CardDef } from '../src/lib/srs';
 import type { StoredCard } from '../src/lib/store';
@@ -331,9 +334,30 @@ describe('the daily new-card budget survives a reload', () => {
 describe("the daily new-card budget is the learner's choice", () => {
   test('nothing stored, or anything that is not a choice, reads as the default of 15', () => {
     expect(DAILY_NEW_CARDS).toBe(15);
-    expect([...DAILY_NEW_CARD_CHOICES]).toEqual([10, 15, 20, 25]);
-    for (const stored of [null, undefined, '', 'abc', '0', '12', '-10', '25.0', '1e1', 30, 15.5])
+    expect([...DAILY_NEW_CARD_CHOICES]).toEqual([5, 10, 15, 20, 30, 40]);
+    // '25' was a choice once and is not now: a stale stored value falls back, never strands.
+    for (const stored of [
+      null,
+      undefined,
+      '',
+      'abc',
+      '0',
+      '12',
+      '25',
+      '-10',
+      '30.0',
+      '1e1',
+      25,
+      50,
+      15.5,
+    ])
       expect(dailyNewCardsChoice(stored)).toBe(15);
+  });
+
+  test('the word choices span an eightfold range around the default', () => {
+    expect(Math.min(...DAILY_NEW_CARD_CHOICES)).toBe(5);
+    expect(Math.max(...DAILY_NEW_CARD_CHOICES)).toBe(40);
+    expect(DAILY_NEW_CARD_CHOICES).toContain(DAILY_NEW_CARDS);
   });
 
   test('every offered choice reads back as itself, stored as text or as a number', () => {
@@ -343,11 +367,24 @@ describe("the daily new-card budget is the learner's choice", () => {
     }
   });
 
+  test('the pattern budget reads back the same way, with its own choices and default of 5', () => {
+    expect(PATTERN_DAILY_NEW_CARDS).toBe(5);
+    expect([...PATTERN_DAILY_NEW_CARD_CHOICES]).toEqual([5, 10, 15, 20, 30]);
+    for (const n of PATTERN_DAILY_NEW_CARD_CHOICES) {
+      expect(patternDailyNewCardsChoice(String(n))).toBe(n);
+      expect(patternDailyNewCardsChoice(n)).toBe(n);
+    }
+    // a word-only choice is not a pattern choice, nor is anything unparsable
+    for (const stored of [null, undefined, '', 'abc', '0', '40', 40, '25', '7', '10.0', 12.5])
+      expect(patternDailyNewCardsChoice(stored)).toBe(5);
+  });
+
   test('a gated plan with no cap given deals exactly the default, as before the setting', () => {
     expect(planReview(fresh(60), gate, ctx({})).freshCount).toBe(15);
   });
 
-  test('a chosen budget sizes the queue too, so 25 a day is 25 in one sitting', () => {
+  test('a chosen budget sizes the queue too, so 40 a day is 40 in one sitting', () => {
+    expect(planReview(fresh(60), gate, ctx({}), { dailyNewCap: 40 }).freshCount).toBe(40);
     expect(planReview(fresh(60), gate, ctx({}), { dailyNewCap: 25 }).freshCount).toBe(25);
     expect(planReview(fresh(60), gate, ctx({}), { dailyNewCap: 10 }).freshCount).toBe(10);
     // and the day stays rationed at the chosen number

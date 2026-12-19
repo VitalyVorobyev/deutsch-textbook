@@ -7,7 +7,8 @@ import {
   type CardFamily,
   type Grade,
 } from '../../lib/srs';
-import { planReview, type ReviewGate } from '../../lib/decks';
+import type { ReviewGate } from '../../lib/decks';
+import { planCardRun } from '../../lib/karten';
 import {
   getAttempts,
   getCardStates,
@@ -19,7 +20,7 @@ import {
 import { gradeCardDurably, hasSeenData } from '../../lib/write-journal';
 import { recordMiss, requeueAfter, type MissRecord } from '../../lib/requeue';
 import ProgressLoadError from '../ProgressLoadError';
-import { cardMeaning, getDailyNewCards, pick, retireCardInputMode } from '../../lib/prefs';
+import { cardMeaning, getDailyNewCardsFor, pick, retireCardInputMode } from '../../lib/prefs';
 import { cardPresentation } from '../../lib/card-presentation';
 import { localDateString } from '../../lib/local-date';
 import { withBase } from '../../lib/url';
@@ -192,13 +193,15 @@ export default function FlashcardSession({
             return;
           }
           setStates(s);
-          // Gated: the learner's daily budget, which also sizes this queue. Ungated (one deck
-          // studied directly) stays unrationed, as planReview defaults it. The learner's choice
-          // is a vocabulary budget: a pattern queue keeps its family's own ration (ADR 0029).
-          const dailyNewCap = gate && family === 'vocab' ? getDailyNewCards() : undefined;
+          // Gated: the learner's daily budget for this family, which also sizes this queue.
+          // Ungated (one deck studied directly) stays unrationed (`planCardRun`).
           setQueue(
-            planReview(cards, gate, { attempts, cards: s, topics, goal }, { dailyNewCap, family })
-              .queue,
+            planCardRun(
+              cards,
+              gate,
+              { attempts, cards: s, topics, goal },
+              { family, dailyNewCap: getDailyNewCardsFor(family) },
+            ).queue,
           );
         },
         () => {

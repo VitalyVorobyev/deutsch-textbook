@@ -1,10 +1,11 @@
 import { logSessionDurably } from '../../lib/write-journal';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CardDef } from '../../lib/srs';
-import { planReview, type ReviewPlanResult } from '../../lib/decks';
+import type { ReviewPlanResult } from '../../lib/decks';
 import {
   nextStep,
   planPatternStep,
+  planVocabStep,
   sessionSteps,
   stepBefore,
   type SessionStep,
@@ -35,7 +36,7 @@ import {
   type ProbeFailureToday,
 } from '../../lib/probes';
 import { remediationSetFor } from '../../lib/training';
-import { getDailyNewCards, pick } from '../../lib/prefs';
+import { getDailyNewCards, getDailyNewPatternCards, pick } from '../../lib/prefs';
 import { t, type StringKey } from '../../lib/strings';
 import { useExplainLang, useUiLang } from '../hooks';
 import FlashcardSession from '../srs/FlashcardSession';
@@ -55,10 +56,6 @@ interface Props {
   doors: readonly LevelDoor[];
 }
 
-/** hard cap on flashcards in step 1 — keeps the whole session ~15 min */
-const MAX_CARDS = 15;
-/** new cards are mixed in only when fewer due cards than this */
-const MIN_DUE = 5;
 /** exercise items in step 2 */
 const TRAINING_COUNT = 8;
 
@@ -283,7 +280,8 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   }, [families, spine, nodes, doors]);
 
   // Plan step 1: most-overdue due cards first (capped), new cards only when
-  // little is due — and only from eligible decks (see planReview in decks.ts).
+  // little is due — and only from eligible decks (`planVocabStep`, src/lib/session-steps.ts).
+  // Each card step is sized by its family's daily budget (`stepCards`).
   useEffect(() => {
     let cancelled = false;
     void whenStartupSyncSettled()
@@ -307,17 +305,10 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
           setLoadError(false);
           const gate = { spine, nodes, deckLevels, doors };
           const ctx = { attempts, cards: states, topics, goal };
-          setPlan(
-            planReview(cards, gate, ctx, {
-              dailyNewCap: getDailyNewCards(),
-              maxDue: MAX_CARDS,
-              maxTotal: MAX_CARDS,
-              freshPolicy: { kind: 'top-up', minDue: MIN_DUE },
-            }),
-          );
+          setPlan(planVocabStep(cards, gate, ctx, getDailyNewCards()));
           // Its own family and ration (ADR 0029). A word whose production card step 1 grades
           // for the first time joins the pattern pool on a later plan, not in this session.
-          setPatternPlan(planPatternStep(cards, gate, ctx));
+          setPatternPlan(planPatternStep(cards, gate, ctx, getDailyNewPatternCards()));
         },
         () => {
           if (!cancelled) setLoadError(true);

@@ -10,7 +10,7 @@
  */
 import { planReview, type ReviewContext, type ReviewGate, type ReviewPlanResult } from './decks';
 import { patternKind, type PatternShape } from './pattern-pacing';
-import { cardId, type CardRef, type MusterRank } from './srs';
+import { cardId, type CardFamily, type CardRef, type MusterRank } from './srs';
 import { deckCardRefs, type DeckWords } from './vocab-mastery';
 
 /**
@@ -77,22 +77,50 @@ export interface KartenPlans {
   patterns: ReviewPlanResult<CardRef>;
 }
 
+/** The learner's daily new-card budget per family (src/lib/prefs.ts `getDailyNewCardsFor`). */
+export interface DailyCaps {
+  words: number;
+  patterns: number;
+}
+
 /**
- * Both buttons' plans, with the options of the run each starts: the word run spends the learner's
- * daily budget (`dailyNewCap`), the pattern run its family's own ration (planReview's default
- * under a gate). Neither run caps its length, so neither plan does.
+ * One card run's plan: the Karten runs, their buttons and Heute's two tiles all plan through
+ * here, so a family's count is the same wherever it is shown. Gated, the run spends that family's
+ * daily budget (`dailyNewCap`), which also sizes it. Ungated — one deck studied directly — it
+ * stays unrationed, as `planReview` defaults it. Neither run caps its length.
  */
+export function planCardRun<C extends CardRef>(
+  cards: readonly C[],
+  gate: ReviewGate | undefined,
+  ctx: ReviewContext,
+  { family, dailyNewCap, now }: { family: CardFamily; dailyNewCap: number; now?: Date },
+): ReviewPlanResult<C> {
+  return planReview(cards, gate, ctx, {
+    family,
+    dailyNewCap: gate ? dailyNewCap : undefined,
+    now,
+  });
+}
+
+/** Both buttons' plans, with the options of the run each starts. */
 export function planKarten(
   decks: readonly DeckWords[],
   patterns: PatternWords,
   gate: ReviewGate,
   ctx: ReviewContext,
-  dailyNewCap: number,
+  caps: DailyCaps,
   now?: Date,
 ): KartenPlans {
-  const words = decks.flatMap(deckCardRefs);
   return {
-    words: planReview(words, gate, ctx, { dailyNewCap, family: 'vocab', now }),
-    patterns: planReview(patternCardRefs(patterns), gate, ctx, { family: 'pattern', now }),
+    words: planCardRun(decks.flatMap(deckCardRefs), gate, ctx, {
+      family: 'vocab',
+      dailyNewCap: caps.words,
+      now,
+    }),
+    patterns: planCardRun(patternCardRefs(patterns), gate, ctx, {
+      family: 'pattern',
+      dailyNewCap: caps.patterns,
+      now,
+    }),
   };
 }
