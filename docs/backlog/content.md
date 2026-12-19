@@ -159,7 +159,10 @@ Findings on single files, below the material bar, live in the shared queue (`bun
      moving the item means renaming its recording, and nothing has done that yet: decide the route
      before touching them.
   2. *B1 Anwenden is thin once split*: 12 of 20 topics fall under the 5-item floor
-     (`application-size`). New written items, authored and reviewed as any others.
+     (`application-size`), and four split sets hold fewer than 2 `translate` or no `write` item
+     (`application-written`: `erfahrungen-erzaehlen`, `gesundheit-wohlbefinden`,
+     `regeln-verantwortung`, `reisen-probleme`). New written items, authored and reviewed as any
+     others.
   3. `task-schreiben` (51 of 52 topics from A2) and `task-sprechen` (44 topics).
 - **CON-17 · Formen & Muster programme.** The pattern family covers verb principal parts, plurals,
   government, collocations and Redemittel, but nothing drills place and time prepositions,
