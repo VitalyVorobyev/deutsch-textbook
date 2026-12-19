@@ -70,6 +70,11 @@ GitHub Release notes.
 
 ### Changed
 
+- **New Formen & Muster cards come in the order you need them.** Cards that practise something
+  you are currently getting wrong are introduced first; every kind — plurals, verb forms, Rektion,
+  Kollokationen, Redemittel — still brings a new card at least every three days. Verb forms now
+  get a fifth of the new cards, where plurals used to take most of them. The daily session and
+  Karten deal the same cards in the same order.
 - **The app's own text now exists in all four learning languages.** With Ukrainian or German
   chosen as the language of explanations, hints, feedback lines, the session summary,
   Fortschritt, Karten, Training, the first-steps guide, Konto, Über, the Referenz introductions and
