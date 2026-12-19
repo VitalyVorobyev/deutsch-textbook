@@ -67,7 +67,8 @@ function lessonsToGo(n: number, lang: ExplainLang): string {
   });
 }
 
-const LINK = 'shrink-0 whitespace-nowrap font-semibold hover:underline';
+const LINK =
+  'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-semibold hover:underline sm:min-h-0';
 
 /**
  * A level checkpoint in one quiet line: done (with a retake), waiting on lessons or on a lower

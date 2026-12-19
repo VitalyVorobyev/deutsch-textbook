@@ -57,8 +57,6 @@ const VIEWPORTS = [
   { name: '1440', width: 1440, height: 760, touch: false },
 ] as const;
 
-const MIN_TARGET = 44;
-
 interface AuditPage {
   /** shown in the report */
   name: string;
@@ -84,6 +82,12 @@ const PAGES: AuditPage[] = [
   { name: 'Referenz · Präpositionen', path: '/referenz/praepositionen' },
   { name: 'Referenz · Satzverbindungen', path: '/referenz/satzverbindungen' },
   { name: 'Referenz · Verbformen', path: '/referenz/verbformen' },
+  { name: 'Referenz · kasus-praepositionen', path: '/referenz/kasus-praepositionen' },
+  { name: 'Referenz · briefe', path: '/referenz/briefe' },
+  { name: 'Referenz · lassen', path: '/referenz/lassen' },
+  { name: 'Referenz · wortnetze', path: '/referenz/wortnetze' },
+  { name: 'Referenz · da-wo-woerter', path: '/referenz/da-wo-woerter' },
+  { name: 'Referenz · zahlen-datum-zeit', path: '/referenz/zahlen-datum-zeit' },
   { name: 'Über', path: '/about' },
   { name: 'Entdecken', path: '/entdecken' },
   { name: 'Konto', path: '/konto' },
@@ -400,7 +404,10 @@ async function measure(page: Page): Promise<RawMeasure> {
         const lab = el.closest('label');
         if (lab) box = lab.getBoundingClientRect();
       }
-      if (el.tagName === 'A' && getComputedStyle(el).display === 'inline') {
+      if (
+        (el.tagName === 'A' || el.tagName === 'BUTTON') &&
+        getComputedStyle(el).display.startsWith('inline')
+      ) {
         const parent = el.parentElement;
         const own = (el.textContent ?? '').trim().length;
         if (parent && (parent.textContent ?? '').trim().length > own + 8) continue;

@@ -138,7 +138,7 @@ export function Filter<T extends string>({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="ml-2 rounded-md border border-stone-300 bg-white px-3 py-1.5 text-stone-800 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-100"
+        className="ml-2 min-h-11 rounded-md border border-stone-300 bg-white px-3 py-1.5 text-stone-800 sm:min-h-0 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-100"
       >
         {options.map(([id, text]) => (
           <option key={id} value={id}>

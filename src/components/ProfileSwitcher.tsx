@@ -304,7 +304,7 @@ export default function ProfileSwitcher() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 rounded-md border border-stone-300 px-2.5 py-1.5 text-xs font-semibold dark:border-stone-600 sm:px-2 sm:py-1"
+        className="flex min-h-11 items-center gap-1.5 rounded-md border border-stone-300 px-2.5 py-1.5 sm:min-h-0 text-xs font-semibold dark:border-stone-600 sm:px-2 sm:py-1"
         aria-haspopup="menu"
         aria-expanded={open}
         title={pick(lang, UI.switchProfile)}

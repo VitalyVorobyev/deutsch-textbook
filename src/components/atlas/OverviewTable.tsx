@@ -191,7 +191,7 @@ export default function OverviewTable({
               value={query}
               onChange={(e) => onQuery(e.target.value)}
               placeholder={`${t('topics.search', uiLang)}…`}
-              className="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-stone-800 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-100"
+              className="min-h-11 rounded-md border border-stone-300 bg-white px-3 py-1.5 text-stone-800 sm:min-h-0 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-100"
             />
           </label>
         </div>
@@ -267,7 +267,7 @@ export default function OverviewTable({
                         onClick={toggleFold}
                         aria-expanded={!folded}
                         lang={uiLang}
-                        className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+                        className="flex min-h-11 w-full items-center gap-3 px-4 py-2 text-left text-sm sm:min-h-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
                       >
                         <span
                           aria-hidden="true"
@@ -370,14 +370,14 @@ function Row({
           aria-expanded={expanded}
           aria-controls={panelId}
           id={tabId}
-          className="flex w-full min-w-0 items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:w-auto sm:flex-1"
+          className="flex min-h-11 w-full min-w-0 items-center gap-3 text-left sm:min-h-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:w-auto sm:flex-1"
         >
           <span className="w-6 shrink-0 text-right text-xs tabular-nums text-stone-400">
             {index}
           </span>
           <span className="min-w-0">
             <span lang="de" className="flex items-center gap-1.5 font-medium">
-              <span className="truncate">{topic.title_de}</span>
+              <span className="sm:truncate">{topic.title_de}</span>
               {current && (
                 <span className="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-900 dark:text-amber-200">
                   {t('topics.current', uiLang)}
@@ -394,7 +394,7 @@ function Row({
                 </span>
               )}
             </span>
-            <span className="block truncate text-xs text-stone-500 dark:text-stone-400">
+            <span className="block text-xs text-stone-500 sm:truncate dark:text-stone-400">
               {/* Under de the German title is the title: no gloss beneath it. */}
               {pick(lang, { en: topic.title_en, ru: topic.title_ru, uk: topic.title_uk, de: '' })}
             </span>
@@ -412,7 +412,7 @@ function Row({
         <a
           href={topic.path}
           lang={uiLang}
-          className="shrink-0 whitespace-nowrap text-sm font-semibold text-amber-700 hover:underline focus-visible:outline-2 focus-visible:outline-amber-500 dark:text-amber-400"
+          className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap text-sm font-semibold text-amber-700 hover:underline sm:min-h-0 focus-visible:outline-2 focus-visible:outline-amber-500 dark:text-amber-400"
         >
           {t(TIER_ACTION_KEYS[tier], uiLang)} →
         </a>

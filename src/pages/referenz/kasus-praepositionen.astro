@@ -13,7 +13,7 @@ const genitive = ((prepositions?.data as { genitive?: { form: string }[] })?.gen
 ---
 
 <Base title="Kasus & Präpositionen">
-  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
+  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="-my-3 inline-flex min-h-11 items-center sm:my-0 sm:min-h-0 hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
   <header><h1 class="text-3xl font-bold">Kasus & Präpositionen</h1><p class="mt-2 text-stone-500"><span class="lang-en">The compact system for comparison. Lessons teach each part; this page only puts the forms next to each other.</span><span class="lang-ru">Компактная система для сравнения. Уроки объясняют части по отдельности; здесь формы просто собраны рядом.</span><span class="lang-uk">Компактна система для порівняння. Уроки пояснюють частини окремо; тут форми просто зібрані поряд.</span><span class="lang-de">Das kompakte System zum Vergleichen. Die Lektionen behandeln jeden Teil einzeln; diese Seite stellt nur die Formen nebeneinander.</span></p><TaughtIn source="cases" /></header>
   <section class="mt-10"><h2 class="mb-4 text-2xl font-bold">Artikel</h2><CaseTable view="articles-alle" /></section>
   <section class="mt-10"><h2 class="mb-4 text-2xl font-bold">Personalpronomen</h2><div class="grid gap-6 md:grid-cols-2"><div><h3 class="mb-3 font-semibold">Akkusativ</h3><CaseTable view="pronouns-akk" /></div><div><h3 class="mb-3 font-semibold">Dativ</h3><CaseTable view="pronouns-dat" /></div></div></section>

@@ -99,7 +99,7 @@ export function TableFill({
                           setValues((v) => ({ ...v, [cellKey(r, c)]: e.target.value }))
                         }
                         disabled={checked}
-                        className={`w-full min-w-16 rounded border-b-2 bg-transparent px-1 py-1.5 text-base outline-none sm:min-w-20 sm:py-0.5 sm:text-sm ${
+                        className={`min-h-11 w-full min-w-16 rounded sm:min-h-0 border-b-2 bg-transparent px-1 py-1.5 text-base outline-none sm:min-w-20 sm:py-0.5 sm:text-sm ${
                           checked
                             ? cellOk(r, c)
                               ? 'border-green-500 text-green-700 dark:text-green-400'

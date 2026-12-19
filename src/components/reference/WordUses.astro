@@ -96,7 +96,7 @@ const receptiveLabel = {
   <h2 class="text-2xl font-bold" lang="de">Die Aufgaben von {data.word}</h2>
   <div class="mb-6 mt-4 flex flex-wrap gap-2">
     {data.uses.map((use) => (
-      <a href={`#${use.id}`} lang="de" class="rounded-full border border-stone-200 px-3 py-1 text-sm hover:border-amber-500 hover:text-amber-700 dark:border-stone-600">{use.title.de}</a>
+      <a href={`#${use.id}`} lang="de" class="inline-flex min-h-11 items-center rounded-full border border-stone-200 px-3 py-1 text-sm sm:min-h-0 hover:border-amber-500 hover:text-amber-700 dark:border-stone-600">{use.title.de}</a>
     ))}
   </div>
   <div class="grid gap-5">

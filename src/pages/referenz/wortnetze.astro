@@ -18,7 +18,7 @@ const memberDe = (member: (typeof networks)[number]['members'][number]) =>
 ---
 
 <Base title="Wortnetze">
-  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
+  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="-my-3 inline-flex min-h-11 items-center sm:my-0 sm:min-h-0 hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
 
   <header>
     <h1 class="text-3xl font-bold">Wortnetze</h1>
@@ -32,7 +32,7 @@ const memberDe = (member: (typeof networks)[number]['members'][number]) =>
 
   <div class="mt-8 flex flex-wrap gap-2">
     {networks.map((network) => (
-      <a href={`#${network.id}`} class="rounded-full border border-stone-200 px-3 py-1.5 text-sm hover:border-amber-500 dark:border-stone-700">
+      <a href={`#${network.id}`} class="inline-flex min-h-11 items-center rounded-full border border-stone-200 px-3 py-1.5 text-sm sm:min-h-0 hover:border-amber-500 dark:border-stone-700">
         <span class="mr-1 text-xs font-bold text-amber-700">{network.level}</span>
         {network.title_de}
       </a>
