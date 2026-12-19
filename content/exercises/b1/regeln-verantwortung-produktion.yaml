@@ -71,31 +71,6 @@ items:
       uk: "Ввічлива формула з A2 на перемовній роботі: Könnten пом'якшує Können — з питання про можливість виходить пропозиція, від якої співрозмовник може відмовитися без конфлікту, а саме це тримає перемовини відкритими. Оцінюється лише форма кон'юнктива; zusammen і gemeinsam однаково правильні. Це регістр розділу про відомства, повторно використаний біля дверей коменданта."
       de: "Der Höflichkeits-Chunk aus A2 bei der Verhandlungsarbeit: Könnten macht aus der Fähigkeitsfrage Können einen Vorschlag, den die andere Seite ohne Streit ablehnen kann — genau das hält ein Gespräch offen. Bewertet wird allein die Konjunktivform; zusammen und gemeinsam sind gleich richtig. Es ist das Register der Amts-Einheit, wiederverwendet an der Tür des Hausmeisters."
 
-  - id: hoeren-diktat
-    revision: 2
-    outcomes: [pflichten-verstehen]
-    type: listen
-    focus: passiv-modal
-    instruction:
-      en: "Listen and type what you hear."
-      ru: "Прослушайте и напишите, что вы слышите."
-      uk: "Прослухайте і напишіть, що ви чуєте."
-      de: "Hör zu und tippe, was du hörst."
-    text: "Es wird gebaut, sodass der Weg gesperrt werden muss."
-    # sodass and so dass sound the same, and the course accepts both spellings everywhere
-    # else; without this a heard-perfect so dass was a miss charged to passiv-modal.
-    accept:
-      - "Es wird gebaut, so dass der Weg gesperrt werden muss."
-    translation:
-      en: "Building work is going on, so the path has to be closed."
-      ru: "Идёт стройка, так что дорожку приходится перекрывать."
-      uk: "Триває будівництво, так що доріжку доводиться перекривати."
-    explain:
-      en: "Nine words, and the last three are the whole lesson: inside a Nebensatz the chain stacks gesperrt werden muss — participle, then the infinitive werden, then the conjugated modal at the very end, exactly the Feinheiten row of the article. Fingers that type gesperrt muss werden heard the words and restored the main-clause order."
-      ru: "Девять слов, и последние три — весь урок: внутри придаточного цепочка складывается как gesperrt werden muss — причастие, затем инфинитив werden, затем спрягаемый модальный в самом конце, ровно строка из Feinheiten статьи. Пальцы, напечатавшие gesperrt muss werden, услышали слова, но вернули порядок главного предложения."
-      uk: "Дев'ять слів, і останні три — весь урок: усередині підрядного ланцюжок складається як gesperrt werden muss — дієприкметник, потім інфінітив werden, потім відмінюване модальне в самому кінці, рівно рядок із Feinheiten статті. Пальці, що надрукували gesperrt muss werden, почули слова, але повернули порядок головного речення."
-      de: "Neun Wörter, und die letzten drei sind die ganze Lektion: Im Nebensatz stapelt sich die Kette gesperrt werden muss — Partizip, dann der Infinitiv werden, dann das konjugierte Modalverb ganz am Ende, genau die Feinheiten-Zeile des Artikels. Wer gesperrt muss werden tippt, hat die Wörter gehört und die Hauptsatz-Ordnung wiederhergestellt."
-
   - id: schreiben-nachricht
     outcomes: [folgen-benennen]
     type: write
@@ -142,46 +117,3 @@ items:
       ru: "Сверяйте черновик с ходами образца, а не со словами. Правило возвращается модальным пассивом (darf nicht benutzt werden), два следствия подвешены на sodass с глаголами у стены (abstellen kann, brauche), одно muss nicht освобождает, а не запрещает, и предложение — вопрос, на который читатель может согласиться: Könnten … abgestellt werden не называет исполнителя, так что никто не получает приказов."
       uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Правило повертається модальним пасивом (darf nicht benutzt werden), два наслідки підвішені на sodass з дієсловами біля стіни (abstellen kann, brauche), одне muss nicht звільняє, а не забороняє, і пропозиція — питання, на яке читач може погодитися: Könnten … abgestellt werden не називає виконавця, тож ніхто не отримує наказів."
       de: "Vergleiche deinen Entwurf mit den Zügen des Musters, nicht mit seinen Wörtern. Die Regel kehrt im Modalpassiv zurück (darf nicht benutzt werden), zwei Folgen hängen an sodass mit den Verben an der Wand (abstellen kann, brauche), ein muss nicht befreit statt zu verbieten, und der Vorschlag ist eine Frage, die der Leser bewilligen kann — Könnten … abgestellt werden nennt keinen Täter, also wird niemand herumkommandiert."
-
-  - id: sprechen-aushandeln
-    outcomes: [loesung-aushandeln]
-    type: speak
-    mode: spoken-interaction
-    instruction:
-      en: "Speak your part aloud, twice: answer the first turn, then react to the reply."
-      ru: "Произнесите свою часть вслух, дважды: ответьте на первую реплику, затем отреагируйте на ответ."
-      uk: "Промовте свою частину вголос, двічі: дайте відповідь на першу репліку, потім відреагуйте на відповідь."
-      de: "Sprich deinen Part laut, zweimal: Antworte auf die erste Replik, dann reagiere auf die Antwort."
-    prompt:
-      en: "The caretaker stops you in the hallway: „Mehrere Nachbarn haben sich beschwert: Nach 22 Uhr darf nicht gebohrt werden — auch nicht am Wochenende.“ Answer him: apologize briefly, give your reason (you have just moved in), and propose a solution. — Then the caretaker replies: „Na gut. Aber am Sonntag muss es im Haus ganz ruhig bleiben. Einverstanden?“ React to this reply too and close the agreement."
-      ru: "Комендант останавливает вас в коридоре: „Mehrere Nachbarn haben sich beschwert: Nach 22 Uhr darf nicht gebohrt werden — auch nicht am Wochenende.“ Ответьте ему: коротко извинитесь, назовите причину (вы только что переехали) и предложите решение. — Затем комендант отвечает: „Na gut. Aber am Sonntag muss es im Haus ganz ruhig bleiben. Einverstanden?“ Отреагируйте и на этот ответ и закрепите договорённость."
-      uk: "Комендант зупиняє вас у коридорі: „Mehrere Nachbarn haben sich beschwert: Nach 22 Uhr darf nicht gebohrt werden — auch nicht am Wochenende.“ Дайте йому відповідь: коротко перепросіть, назвіть причину (ви щойно переїхали) і запропонуйте рішення. — Потім комендант відповідає: „Na gut. Aber am Sonntag muss es im Haus ganz ruhig bleiben. Einverstanden?“ Відреагуйте й на цю відповідь і закріпіть домовленість."
-      de: "Der Hausmeister spricht dich im Flur an: „Mehrere Nachbarn haben sich beschwert: Nach 22 Uhr darf nicht gebohrt werden — auch nicht am Wochenende.“ Antworte ihm: Entschuldige dich kurz, nenn deinen Grund (du bist gerade umgezogen) und schlag eine Lösung vor. — Danach antwortet der Hausmeister: „Na gut. Aber am Sonntag muss es im Haus ganz ruhig bleiben. Einverstanden?“ Reagiere auch auf diese Antwort und mach die Einigung fest."
-    goal:
-      en: "A two-turn negotiation: accept the rule, give your reason, propose something concrete — then close the deal on the caretaker's condition."
-      ru: "Переговоры в две реплики: принять правило, назвать причину, предложить конкретное решение — а затем закрепить договорённость на условии коменданта."
-      uk: "Перемовини у дві репліки: прийняти правило, назвати причину, запропонувати конкретне рішення — а потім закріпити домовленість на умові коменданта."
-      de: "Eine Verhandlung über zwei Repliken: die Regel annehmen, den Grund nennen, etwas Konkretes vorschlagen — und dann die Einigung zur Bedingung des Hausmeisters festmachen."
-    checklist:
-      - en: "You restated the rule instead of fighting it — Ich weiß, nach 22 Uhr darf nicht gebohrt werden — and your reason hung on sodass or weil with the verb at the clause end: Wir sind gerade umgezogen, sodass noch viele Möbel aufgebaut werden müssen."
-        ru: "Вы пересказали правило, а не спорили с ним — Ich weiß, nach 22 Uhr darf nicht gebohrt werden, — а причина подвешена на sodass или weil с глаголом в конце придаточного: Wir sind gerade umgezogen, sodass noch viele Möbel aufgebaut werden müssen."
-        uk: "Ви переказали правило, а не сперечалися з ним — Ich weiß, nach 22 Uhr darf nicht gebohrt werden, — а причина підвішена на sodass або weil з дієсловом у кінці підрядного: Wir sind gerade umgezogen, sodass noch viele Möbel aufgebaut werden müssen."
-        de: "Du hast die Regel wiedergegeben statt gegen sie zu reden — Ich weiß, nach 22 Uhr darf nicht gebohrt werden — und dein Grund hing an sodass oder weil mit dem Verb am Satzende: Wir sind gerade umgezogen, sodass noch viele Möbel aufgebaut werden müssen."
-      - en: "The proposal left the doer open with the modal passive or a Könnten-question: Vielleicht kann das Bohren am Samstagvormittag erledigt werden? / Könnten wir …?"
-        ru: "Предложение не называло исполнителя — модальный пассив или вопрос с Könnten: Vielleicht kann das Bohren am Samstagvormittag erledigt werden? / Könnten wir …?"
-        uk: "Пропозиція не називала виконавця — модальний пасив або питання з Könnten: Vielleicht kann das Bohren am Samstagvormittag erledigt werden? / Könnten wir …?"
-        de: "Der Vorschlag ließ den Täter offen — Modalpassiv oder Könnten-Frage: Vielleicht kann das Bohren am Samstagvormittag erledigt werden? / Könnten wir …?"
-      - en: "Your second turn answered the condition, not just the mood: Einverstanden — am Sonntag machen wir gar nichts, or Können wir uns darauf einigen? A negotiation ends when the condition is repeated and accepted."
-        ru: "Вторая реплика ответила на условие, а не только на настроение: Einverstanden — am Sonntag machen wir gar nichts или Können wir uns darauf einigen? Переговоры заканчиваются, когда условие повторено и принято."
-        uk: "Друга репліка відповіла на умову, а не лише на настрій: Einverstanden — am Sonntag machen wir gar nichts або Können wir uns darauf einigen? Перемовини закінчуються, коли умову повторено і прийнято."
-        de: "Deine zweite Replik hat auf die Bedingung geantwortet, nicht nur auf die Stimmung: Einverstanden — am Sonntag machen wir gar nichts, oder Können wir uns darauf einigen? Eine Verhandlung endet, wenn die Bedingung wiederholt und angenommen ist."
-    model_answer: "Entschuldigen Sie bitte — das war ich, und es tut mir leid. Wir sind letzte Woche umgezogen, sodass noch viele Möbel aufgebaut werden müssen. Ich habe nicht auf die Uhr geschaut. Vielleicht kann das Bohren am Samstagvormittag erledigt werden? Dann bleibt es abends und nachts ruhig. — Ja, einverstanden, das ist fair. Am Sonntag machen wir gar nichts, versprochen. Und sagen Sie den Nachbarn bitte, dass es mir leidtut. Danke für Ihr Verständnis!"
-    model_translation:
-      en: "I am sorry — that was me, and I apologize. We moved in last week, so a lot of furniture still has to be assembled. I did not watch the clock. Perhaps the drilling can be done on Saturday morning? Then the evenings and nights stay quiet. — Yes, agreed, that is fair. On Sunday we will do nothing at all, promise. And please tell the neighbours I am sorry. Thank you for your understanding!"
-      ru: "Извините, пожалуйста, — это был я, и мне жаль. Мы переехали на прошлой неделе, так что ещё нужно собрать много мебели. Я не следил за временем. Может быть, сверлить можно будет в субботу до обеда? Тогда вечером и ночью будет тихо. — Да, согласен, это честно. В воскресенье мы не будем делать вообще ничего, обещаю. И передайте, пожалуйста, соседям, что мне жаль. Спасибо за понимание!"
-      uk: "Вибачте, будь ласка, — це був я, і мені прикро. Ми переїхали минулого тижня, так що ще треба зібрати багато меблів. Я не стежив за часом. Можливо, свердлити можна буде в суботу до обіду? Тоді ввечері й уночі буде тихо. — Так, згоден, це чесно. У неділю ми не робитимемо взагалі нічого, обіцяю. І перекажіть, будь ласка, сусідам, що мені прикро. Дякую за розуміння!"
-    explain:
-      en: "The model makes the moves the checklist names, in order: apology, the reason hung on sodass with the chain aufgebaut werden müssen at its wall, a proposal that names no doer (kann … erledigt werden), and a close that accepts the caretaker's condition and repeats it in its own words. Say it a second time and listen for those three verb endings."
-      ru: "Образец делает ходы из чек-листа по порядку: извинение, причина на sodass с цепочкой aufgebaut werden müssen у стены, предложение без исполнителя (kann … erledigt werden) и финал, который принимает условие коменданта и повторяет его своими словами. Произнесите текст второй раз и вслушайтесь в эти три глагольных конца."
-      uk: "Зразок робить ходи з чек-листа по порядку: вибачення, причина на sodass з ланцюжком aufgebaut werden müssen біля стіни, пропозиція без виконавця (kann … erledigt werden) і фінал, що приймає умову коменданта і повторює її своїми словами. Промовте текст удруге і вслухайтеся в ці три дієслівні кінці."
-      de: "Das Muster macht die Züge der Checkliste der Reihe nach: Entschuldigung, der Grund an sodass mit der Kette aufgebaut werden müssen an der Wand, ein Vorschlag ohne Täter (kann … erledigt werden) und ein Schluss, der die Bedingung des Hausmeisters annimmt und mit eigenen Worten wiederholt. Sprich den Text ein zweites Mal und hör auf diese drei Verb-Enden."

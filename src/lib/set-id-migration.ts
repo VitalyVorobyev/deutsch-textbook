@@ -120,6 +120,47 @@ export const ITEM_MOVES: Readonly<Record<string, string>> = {
   'a2/freunde-feste-produktion::schreiben-einladung': 'a2/freunde-feste-schreiben',
   'a2/freunde-feste-produktion::sprechen-glueckwunsch-tischrede': 'a2/freunde-feste-sprechen',
   'a2/freunde-feste-produktion::sprechen-gruppenchat-absprache': 'a2/freunde-feste-sprechen',
+  'b1/bildungswege-produktion::diktat-anmeldung': 'b1/bildungswege-diktat',
+  'b1/bildungswege-produktion::sprechen-kita': 'b1/bildungswege-sprechen',
+  'b1/erfahrungen-erzaehlen-produktion::hoeren-diktat-zug': 'b1/erfahrungen-erzaehlen-diktat',
+  'b1/erfahrungen-erzaehlen-produktion::sprechen-nacherzaehlen':
+    'b1/erfahrungen-erzaehlen-sprechen',
+  'b1/gesellschaft-zusammenleben-produktion::hoeren-diktat': 'b1/gesellschaft-zusammenleben-diktat',
+  'b1/gesellschaft-zusammenleben-produktion::sprechen-einwand':
+    'b1/gesellschaft-zusammenleben-sprechen',
+  'b1/gesellschaft-zusammenleben-produktion::sprechen-kompromiss':
+    'b1/gesellschaft-zusammenleben-sprechen',
+  'b1/gesundheit-wohlbefinden-produktion::hoeren-diktat-garten':
+    'b1/gesundheit-wohlbefinden-diktat',
+  'b1/gesundheit-wohlbefinden-produktion::sprechen-beschwerden-apotheke':
+    'b1/gesundheit-wohlbefinden-sprechen',
+  'b1/gesundheit-wohlbefinden-produktion::sprechen-ratschlag-freundin':
+    'b1/gesundheit-wohlbefinden-rat-sprechen',
+  'b1/gesundheit-wohlbefinden-produktion::sprechen-gewohnheiten':
+    'b1/gesundheit-wohlbefinden-gewohnheiten-sprechen',
+  'b1/leben-veraendern-produktion::hoeren-diktat-haus': 'b1/leben-veraendern-diktat',
+  'b1/leben-veraendern-produktion::sprechen-wohnungsvergleich': 'b1/leben-veraendern-sprechen',
+  'b1/lernen-zukunft-produktion::hoeren-diktat': 'b1/lernen-zukunft-diktat',
+  'b1/lernen-zukunft-produktion::sprechen-ziele': 'b1/lernen-zukunft-sprechen',
+  'b1/lernen-zukunft-produktion::sprechen-abendkurs': 'b1/lernen-zukunft-sprechen',
+  'b1/polizei-anzeige-produktion::diktat-anzeige': 'b1/polizei-anzeige-diktat',
+  'b1/polizei-anzeige-produktion::sprechen-schalter': 'b1/polizei-anzeige-sprechen',
+  'b1/polizei-anzeige-produktion::sprechen-weitergeben': 'b1/polizei-anzeige-sprechen',
+  'b1/regeln-verantwortung-produktion::hoeren-diktat': 'b1/regeln-verantwortung-diktat',
+  'b1/regeln-verantwortung-produktion::sprechen-aushandeln': 'b1/regeln-verantwortung-sprechen',
+  'b1/reisen-probleme-produktion::hoeren-diktat': 'b1/reisen-probleme-diktat',
+  'b1/reisen-probleme-produktion::sprechen-panne': 'b1/reisen-probleme-sprechen',
+  'b1/reisen-probleme-produktion::sprechen-was-waere-wenn': 'b1/reisen-probleme-sprechen',
+  'b1/sucht-lebensstil-produktion::diktat-sein-lassen': 'b1/sucht-lebensstil-diktat',
+  'b1/sucht-lebensstil-produktion::sprechen-gewohnheit': 'b1/sucht-lebensstil-sprechen',
+  'b1/unfall-notruf-produktion::diktat-notruf': 'b1/unfall-notruf-diktat',
+  'b1/unfall-notruf-produktion::sprechen-notruf': 'b1/unfall-notruf-sprechen',
+  'b1/unfall-notruf-produktion::sprechen-hergang': 'b1/unfall-notruf-hergang-sprechen',
+  'b1/versicherungen-behoerden-produktion::diktat-frist': 'b1/versicherungen-behoerden-diktat',
+  'b1/versicherungen-behoerden-produktion::sprechen-schalter':
+    'b1/versicherungen-behoerden-sprechen',
+  'b1/versicherungen-behoerden-produktion::sprechen-frist':
+    'b1/versicherungen-behoerden-frist-sprechen',
 };
 
 /** The current id of a set, for an id that may predate a rename. */
