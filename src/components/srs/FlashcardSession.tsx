@@ -62,7 +62,7 @@ const UI = {
     de: 'Keine Karten fällig.',
   },
   remaining: { en: 'Remaining', ru: 'Осталось', uk: 'Залишилося', de: 'Noch übrig' },
-  reveal: { en: 'Reveal', ru: 'Показать', uk: 'Показати', de: 'Aufdecken' },
+  reveal: { en: 'Reveal', ru: 'Показать', uk: 'Показати', de: 'Antwort zeigen' },
 } as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 interface Props {
