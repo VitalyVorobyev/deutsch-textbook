@@ -30,11 +30,11 @@ interface NavItem {
 const nav: NavItem[] = [
   { href: home, label: 'nav.heute' },
   { href: withBase('/topics'), label: 'nav.themen', hint: 'themen' },
-  { href: withBase('/entdecken'), label: 'nav.entdecken', hint: 'entdecken' },
-  { href: withBase('/referenz'), label: 'nav.referenz', hint: 'referenz' },
   { href: withBase('/ueben'), label: 'nav.ueben', match: [withBase('/vocab'), withBase('/pruefung')] },
+  { href: withBase('/referenz'), label: 'nav.referenz', hint: 'referenz' },
   { href: withBase('/progress'), label: 'nav.fortschritt', hint: 'fortschritt' },
-  { href: withBase('/about'), label: 'nav.ueber' },
+  // Entdecken is Über's second tab (UeberNav.astro), so its pages light this link.
+  { href: withBase('/about'), label: 'nav.ueber', match: [withBase('/entdecken')] },
 ];
 const current = Astro.url.pathname;
 function isActive(item: NavItem): boolean {
