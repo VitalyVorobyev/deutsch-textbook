@@ -74,6 +74,10 @@ GitHub Release notes.
 
 ### Changed
 
+- **A1 and A2 topics: Anwenden is written work, speaking and listening are their own tasks.** In
+  32 topics the speaking and listening items that sat inside *Anwenden* now appear under
+  *Aufgaben* as 54 named tasks (*Im Café: die Rechnung*, *Mein Morgen: laut erzählen* …). Every A2
+  topic now has a Sprechen task. Your answers, card states and delayed checks moved with the items.
 - **The app on a phone.** Every button, link and input is now at least 44 px tall at phone width;
   reference tables (Präpositionen, Satzverbindungen, Verbformen, Da- & Wo-Wörter, the Uhrzeit
   table) show each row as a labelled card instead of scrolling sideways; the Zeitformen grid keeps

@@ -8,30 +8,6 @@ title:
   ru: "Практика — встречаем Бена на вокзале"
   uk: "Практика — зустрічаємо Бена на вокзалі"
 items:
-  - id: hoeren-anruf-bahnhof
-    outcomes: [trennbar-erkennen]
-    type: audio-comprehension
-    source:
-      kind: tts
-      rate: 0.9
-      turns:
-        - { speaker: "Anna", text: "Hallo Ben! Wann kommst du in München an?" }
-        - { speaker: "Ben", text: "Mein Zug fährt um drei Uhr in Hamburg ab. In Nürnberg steige ich um. Um sieben Uhr komme ich in München an." }
-        - { speaker: "Anna", text: "Bis sechs Uhr arbeite ich noch. Dann hole ich dich am Bahnhof ab." }
-        - { speaker: "Ben", text: "Super, danke! Ich rufe dich aus dem Zug noch einmal an." }
-    recording: ls-trennbare-verben-produktion-01
-    question: "Wann kommt Ben in München an?"
-    options: ["um sieben Uhr", "um drei Uhr", "um sechs Uhr"]
-    correct: 0
-    translation:
-      en: "When does Ben arrive in Munich?"
-      ru: "Когда Бен приезжает в Мюнхен?"
-      uk: "Коли Бен приїжджає до Мюнхена?"
-    explain:
-      en: "All three times are spoken, and each belongs to a different verb: the train leaves Hamburg at three (fährt … ab), Anna works until six, and Ben arrives at seven (kommt … an). abfahren and ankommen are opposites — the prefix carries the whole meaning, and it comes at the very end of the sentence, so you have to listen to the end."
-      ru: "В диалоге звучат все три времени, и каждое относится к своему глаголу: поезд отходит из Гамбурга в три (fährt … ab), Анна работает до шести, а Бен приезжает в семь (kommt … an). abfahren и ankommen — противоположности, и весь смысл несёт приставка, которая стоит в самом конце предложения: дослушивать нужно до конца."
-      uk: "У діалозі звучать усі три часи, і кожен стосується свого дієслова: потяг відходить із Гамбурга о третій (fährt … ab), Анна працює до шостої, а Бен приїжджає о сьомій (kommt … an). abfahren і ankommen — протилежності, і весь зміст несе префікс, який стоїть у самому кінці речення: дослухати треба до кінця."
-
   - id: uebersetzen-bezahlen-fahrkarte
     outcomes: [trennbar-erkennen]
     type: translate
@@ -154,40 +130,6 @@ items:
       ru: "Все предложения здесь — одна и та же рамка. Там, где спрягается сам отделяемый глагол, приставка ждёт в конце: fährt … ab, komme … an, rufe … an. Там, где спрягается модальный глагол, отделяемый стоит в конце нетронутым инфинитивом: Kannst du mich … abholen?"
       uk: "Усі речення тут — одна й та сама рамка. Там, де відмінюється саме відокремлюване дієслово, префікс чекає в кінці: fährt … ab, komme … an, rufe … an. Там, де відмінюється модальне дієслово, відокремлюване стоїть у кінці неторканим інфінітивом: Kannst du mich … abholen?"
 
-  - id: sprechen-am-telefon
-    outcomes: [trennbar-tagesablauf]
-    type: speak
-    mode: spoken-interaction
-    prompt:
-      en: "Anna calls you from the station: „Hallo! Ich bin schon am Bahnhof. Wann kommt dein Zug an?“ Answer aloud."
-      ru: "Анна звонит вам с вокзала: «Hallo! Ich bin schon am Bahnhof. Wann kommt dein Zug an?» Ответьте вслух."
-      uk: "Анна дзвонить вам із вокзалу: «Hallo! Ich bin schon am Bahnhof. Wann kommt dein Zug an?» Дайте відповідь уголос."
-    goal:
-      en: "Give her your arrival time and arrange where she picks you up."
-      ru: "Назовите время прибытия и договоритесь, где она вас встретит."
-      uk: "Назвіть час прибуття і домовтеся, де вона вас зустріне."
-    checklist:
-      - en: "I named my arrival time with ankommen and put the prefix an at the end (Mein Zug kommt um … an)."
-        ru: "Я назвал(а) время прибытия с ankommen и поставил(а) приставку an в конец (Mein Zug kommt um … an)."
-        uk: "Я назвав(-ла) час прибуття з ankommen і поставив(-ла) префікс an у кінець (Mein Zug kommt um … an)."
-      - en: "I said where I get off or where I wait (Ich steige am Gleis … aus)."
-        ru: "Я сказал(а), где выхожу или где жду (Ich steige am Gleis … aus)."
-        uk: "Я сказав(-ла), де виходжу або де чекаю (Ich steige am Gleis … aus)."
-      - en: "I asked her to pick me up with a modal, so abholen stayed whole at the end (Kannst du mich … abholen?)."
-        ru: "Я попросил(а) встретить меня, использовав модальный глагол, поэтому abholen остался целым в конце (Kannst du mich … abholen?)."
-        uk: "Я попросив(-ла) зустріти мене, використавши модальне дієслово, тому abholen залишився цілим у кінці (Kannst du mich … abholen?)."
-      - en: "I spoke in whole sentences and finished each one — the prefix comes last, so I did not stop early."
-        ru: "Я говорил(а) законченными предложениями и договаривал(а) их до конца — приставка стоит последней, поэтому обрывать фразу нельзя."
-        uk: "Я говорив(-ла) закінченими реченнями і промовляв(-ла) їх до кінця — префікс стоїть останнім, тому обривати фразу не можна."
-    model_answer: "Hallo Anna! Mein Zug kommt um sieben Uhr an. Ich steige am Gleis vier aus. Kannst du mich am Ausgang abholen?"
-    model_translation:
-      en: "Hello Anna! My train arrives at seven. I get off at platform four. Can you pick me up at the exit?"
-      ru: "Привет, Анна! Мой поезд приезжает в семь часов. Я выхожу на четвёртом пути. Ты можешь встретить меня у выхода?"
-      uk: "Привіт, Анно! Мій потяг приїжджає о сьомій годині. Я виходжу на четвертій колії. Ти можеш зустріти мене біля виходу?"
-    explain:
-      en: "Spoken German keeps the same bracket as written German, and the prefix is stressed: kommt um sieben Uhr AN, steige am Gleis vier AUS. Say the whole sentence to its end — the last word is what carries the meaning."
-      ru: "В устной речи рамка та же, что и в письменной, а приставка ударная: kommt um sieben Uhr AN, steige am Gleis vier AUS. Договаривайте предложение до конца — именно последнее слово несёт смысл."
-      uk: "В усному мовленні рамка та сама, що й у письмовому, а префікс наголошений: kommt um sieben Uhr AN, steige am Gleis vier AUS. Промовляйте речення до кінця — саме останнє слово несе зміст."
   - id: uebersetzen-ruft-an
     outcomes: [trennbar-satz]
     type: translate

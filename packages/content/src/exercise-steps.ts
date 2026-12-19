@@ -114,41 +114,7 @@ export function skillMisfits(
  * items to the topic's tasks. The list only shrinks: `exerciseStepProblems` fails a new mixed set
  * and an entry that no longer mixes, and `tests/exercise-steps.test.ts` holds its length.
  */
-export const MIXED_APPLICATION_PENDING: readonly string[] = [
-  'a1/alltag-zeit-produktion',
-  'a1/erste-schritte-produktion',
-  'a1/essen-trinken-produktion',
-  'a1/freizeit-koennen-produktion',
-  'a1/menschen-familie-produktion',
-  'a1/ort-richtung-praepositionen-produktion',
-  'a1/praesens-wortstellung-produktion',
-  'a1/stadt-wege-produktion',
-  'a1/wohnen-produktion',
-  'a2/adjektive-deklination-produktion',
-  'a2/aemter-dienstleistungen-produktion',
-  'a2/alltag-tagesablauf-produktion',
-  'a2/arbeit-beruf-produktion',
-  'a2/biografie-erfahrungen-produktion',
-  'a2/dativ-produktion',
-  'a2/einkaufen-reklamation-produktion',
-  'a2/gesundheit-arzttermin-produktion',
-  'a2/infinitiv-mit-zu-produktion',
-  'a2/lernen-verstehen-produktion',
-  'a2/man-und-besitz-produktion',
-  'a2/modalverben-produktion',
-  'a2/natur-wetter-produktion',
-  'a2/nebensaetze-plaene-produktion',
-  'a2/perfekt-haben-sein-produktion',
-  'a2/reisen-verkehr-produktion',
-  'a2/relativsaetze-produktion',
-  'a2/termine-vereinbaren-produktion',
-  'a2/trennbare-verben-produktion',
-  'a2/verben-mit-kasus-produktion',
-  'a2/verben-mit-praepositionen-produktion',
-  'a2/verbindungen-folgen-produktion',
-  'a2/wohnen-umzug-produktion',
-  'a2/zeit-praepositionen-produktion',
-];
+export const MIXED_APPLICATION_PENDING: readonly string[] = ['a1/erste-schritte-produktion'];
 
 /**
  * Every one-kind-of-work problem in a corpus of sets, as `<file>: <message>` lines. Retired sets
