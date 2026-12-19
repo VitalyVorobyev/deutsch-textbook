@@ -65,6 +65,11 @@ GitHub Release notes.
 
 ### Changed
 
+- **The app's own text now exists in all four learning languages.** With Ukrainian or German
+  chosen as the language of explanations, hints, feedback lines, the session summary,
+  Fortschritt, Karten, Training, the first-steps guide, Konto, Über, the Referenz introductions and
+  the descriptions of figures used to fall back to English; they are now written in Ukrainian and
+  German. Topic articles and exercises keep the languages they were written in.
 - **Every B1 topic now has Anwenden as written work only, and a Sprechen set of its own.** The
   last eight topics followed the first twelve: their recordings, dictations and speaking prompts
   sit under Aufgaben, and the job advertisement in *Arbeit und Bewerbung* is a Lesen task with
