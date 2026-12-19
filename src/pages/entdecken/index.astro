@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Chrome from '../../components/Chrome.astro';
-import UeberNav from '../../components/UeberNav.astro';
+import UebenNav from '../../components/UebenNav.astro';
 import { withBase } from '../../lib/url';
 
 const pieces = await getCollection('discovery', ({ data }) => data.status === 'reviewed');
@@ -17,9 +17,9 @@ const byLevel = LEVELS.map((level) => ({
 ---
 
 <Base title="Entdecken">
-  <!-- The highlighted sub-tab names the page; the description is its tooltip (docs/overview.md, "Page chrome"). -->
+  <UebenNav active="entdecken" />
+  <!-- The highlighted Üben tab names the page; the description is its tooltip (docs/overview.md, "Page chrome"). -->
   <h1 class="sr-only"><Chrome k="nav.entdecken" /></h1>
-  <UeberNav active="entdecken" />
   {byLevel.map((group, i) => <section class={i === 0 ? '' : 'mt-8'}>
     <h2 class="text-sm font-bold uppercase tracking-wide text-amber-700">{group.level}</h2>
     <div class="mt-3 grid gap-4 sm:grid-cols-2">

@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Chrome from '../components/Chrome.astro';
-import UeberNav from '../components/UeberNav.astro';
 import { getCheckpoints } from '../lib/content';
 import { getCurriculum } from '@da/content/curriculum';
 import { goetheCoverage, hasManifest, ukHalfCoverage } from '@da/content/coverage';
@@ -123,7 +122,6 @@ const principles = [
 ---
 
 <Base title="Über Deutsch-Atlas">
-  <UeberNav active="ueber" />
   <h1 class="text-3xl font-bold tracking-tight"><Chrome k="about.pageTitle" /></h1>
   <p class="mt-2 max-w-prose text-stone-500 dark:text-stone-400">
     <span class="lang-en">

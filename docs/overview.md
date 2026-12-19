@@ -248,7 +248,7 @@ provenance, model-lock and export-safeguard decision.
 `src/lib/store.ts`; same-day UI resume state lives separately in localStorage.
 `src/lib/managed-store.ts` owns connection and transaction recovery; the ordered localStorage
 journal protects grades, attempts, session completion and Leben-in-Deutschland answers ([ADR 0006](adrs/0006-local-first-durable-learner-state.md)). Snapshot validation
-and explicit v1–v10 migrations live in `src/lib/snapshot-schema.ts`, with deterministic merge
+and explicit v1–v11 migrations live in `src/lib/snapshot-schema.ts`, with deterministic merge
 semantics in `src/lib/snapshot-merge.ts`. Snapshot v7 relocates the A1 Wortliste card identities
 through the committed old-id → new-id inventory; collision merging preserves the most advanced
 FSRS record and never duplicates a direction. Snapshot v8 adds the `lid` key — the LiD trainer's
@@ -260,7 +260,9 @@ Snapshot v9 adds `reports` — the learner's in-app reports of a mistake, a unio
 Snapshot v10 adds `examRuns` — finished runs of the Prüfung pages' official and own exam sets,
 merged by run id with a later self-assessment winning, calibration that feeds no mastery
 ([ADR 0028](adrs/0028-an-exam-run-is-learner-state-and-travels-with-the-snapshot.md)); v1–v9
-migrate to none.
+migrate to none. Snapshot v11 adds `discoveryRead` — the day each Entdecken piece was first
+read to its end, merged by piece with the earlier day winning, used only by Heute's daily offer
+([ADR 0031](adrs/0031-heute-offers-one-entdecken-piece.md)); v1–v10 migrate to none.
 
 The web app exports snapshots. Development middleware and the Tauri filesystem path can
 automatically write them to `progress/<profile>/`. `bun run progress:audit` reads the latest
@@ -352,10 +354,15 @@ instructions a learner needs before acting (Checkpoint, Einstufung, the unverifi
 (`src/layouts/Base.astro`). Themen is one view, every topic in curriculum order grouped by level,
 and each level heading carries that level's checkpoint in one line — done with a retake, waiting
 with a way in anyway, or due; what to do next is Heute's card, and both ask `nextTopicFor`
-(`src/lib/mastery.ts`), so the goal route leads on both. Entdecken is Über's second sub-tab
-(`src/components/UeberNav.astro`) and keeps its `/entdecken` routes, which light the Über link.
+(`src/lib/mastery.ts`), so the goal route leads on both. Below the day's work Heute offers one
+optional Entdecken piece in a single line (`discoveryOfferFor`, `src/lib/discovery-offer.ts`):
+within the learner's reached level, highest level first, not read on an earlier day, rotating day by
+day so a piece passed over is not offered again tomorrow; absent once the day's piece is read or
+nothing is left. Read means the end of the text came into view after the time its German words take
+at a fast reading speed (`isRead`, `src/lib/discovery-read.ts`), not a page opened
+([ADR 0031](adrs/0031-heute-offers-one-entdecken-piece.md)).
 
-**Two rows of navigation at most.** Üben has three tabs — Karten · Training · Prüfung
+**Two rows of navigation at most.** Üben has four tabs — Karten · Training · Prüfung · Entdecken
 (`src/components/UebenNav.astro`) — and no row below them. Karten (`/ueben/karten`) is every
 flashcard on one page: two start buttons, Wörter and Formen & Muster, one card family each
 ([ADR 0029](adrs/0029-pattern-cards-are-a-second-card-family.md)), each with the count of the run it
@@ -363,7 +370,9 @@ starts (`planKarten`, `src/lib/karten.ts`), and the deck list folded below them,
 is its own page (`/ueben/karten/woerter`, `/ueben/karten/formen`) with a link back to Karten.
 Everything exam-shaped lives under Prüfung: its hub (`/pruefung`) is the map — one card per Goethe
 level and one for Leben in Deutschland — and every page below it says where it sits with a
-breadcrumb (`src/components/PruefungCrumbs.astro`), never a third row of tabs.
+breadcrumb (`src/components/PruefungCrumbs.astro`), never a third row of tabs. Entdecken is reading
+practice — optional real-world material, grouped by level — and keeps its `/entdecken` routes,
+which light the Üben link; a piece page shows the tab row above its own title.
 
 **A word card has no input mode to choose.** A production card (`x-de`) is typed. A recognition
 card (`de-x`) is read — the German word shown, the meaning recalled and self-graded — or, for a

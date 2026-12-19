@@ -29,11 +29,11 @@ const legacy = (version: number) => ({
   cards: {},
 });
 
-describe('snapshot v10', () => {
-  test('migrates every supported version through an explicit v10 boundary', () => {
-    for (const version of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+describe('snapshot v11', () => {
+  test('migrates every supported version through an explicit v11 boundary', () => {
+    for (const version of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
       const migrated = parseProgressSnapshot(legacy(version));
-      expect(migrated.version).toBe(10);
+      expect(migrated.version).toBe(11);
       expect(migrated.attempts).toHaveLength(1);
       expect(migrated.sessions).toEqual([]);
       expect(migrated.topics).toEqual({});
@@ -41,13 +41,14 @@ describe('snapshot v10', () => {
       expect(migrated.lid).toEqual({ cards: {}, answers: [], exams: [] });
       expect(migrated.reports).toEqual([]);
       expect(migrated.examRuns).toEqual([]);
+      expect(migrated.discoveryRead).toEqual({});
     }
   });
 
   test('rejects malformed nested progress instead of shallowly accepting it', () => {
     expect(() => parseProgressSnapshot({ ...legacy(6), attempts: [{ correct: true }] })).toThrow();
     expect(() => parseProgressSnapshot({ ...legacy(6), cards: { x: { reps: 1 } } })).toThrow();
-    expect(() => parseProgressSnapshot(legacy(11))).toThrow();
+    expect(() => parseProgressSnapshot(legacy(12))).toThrow();
   });
 
   test('carries placement across the v5 boundary in both directions', () => {

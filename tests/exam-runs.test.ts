@@ -79,7 +79,7 @@ const own = (setId: string, startedAt: number, over: Partial<OwnExamRun> = {}): 
 describe('snapshot v10 exam runs', () => {
   test('a v9 file migrates to v10 with no runs, and cannot smuggle any past its version', () => {
     const parsed = parseProgressSnapshot(v9);
-    expect(parsed.version).toBe(10);
+    expect(parsed.version).toBe(11);
     expect(parsed.examRuns).toEqual([]);
     expect(parseProgressSnapshot({ ...v9, examRuns: [official()] }).examRuns).toEqual([]);
   });
@@ -96,7 +96,11 @@ describe('snapshot v10 exam runs', () => {
     ];
     const snapshot = { ...v9, version: 10, examRuns };
     const parsed = parseProgressSnapshot(JSON.parse(JSON.stringify(snapshot)));
-    expect(parsed).toEqual(JSON.parse(JSON.stringify(snapshot)));
+    expect(parsed).toEqual({
+      ...JSON.parse(JSON.stringify(snapshot)),
+      version: 11,
+      discoveryRead: {},
+    });
     expect(parseProgressSnapshot({ ...v9, version: 10 }).examRuns).toEqual([]);
   });
 

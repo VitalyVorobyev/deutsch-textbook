@@ -733,6 +733,8 @@ export const STRINGS = {
   'evidence.spaced': { de: '2 Tage', en: '2 days', ru: '2 дня', uk: '2 дні' },
   'evidence.vocab': { de: 'Vokabeln', en: 'Vocab', ru: 'Слова', uk: 'Слова' },
   // Static pages: Heute, Session, Üben, topic/vocab/discovery furniture, footer.
+  // Heute's one optional Entdecken piece (ZumLesen.tsx).
+  'today.zumLesen': { de: 'Zum Lesen', en: 'To read', ru: 'Почитать', uk: 'Почитати' },
   'today.startSession': {
     de: 'Session starten →',
     en: 'Start session →',

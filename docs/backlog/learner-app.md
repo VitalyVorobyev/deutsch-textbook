@@ -32,7 +32,7 @@ Surfaces the learner uses, and the triaged learner feedback. The format and the 
   included, are reachable only from their topic page (`src/pages/topics/[...slug].astro`; no other
   route renders `ReadingText`). An extensive reader is meant to be read straight through, so it
   wants a list a learner can browse by level. First step: decide whether it is a Lesen section in
-  Entdecken (a sub-tab of Über) or a route of its own — not a new top-level tab.
+  Entdecken (Üben's fourth tab) or a route of its own — not a new top-level tab.
 - **APP-1 · Schreiben helper.** A learner-facing Goethe A1 Schreiben scoring and strategy note lived in the
   dev docs (`git show 6979c33:docs/a1-goethe-schreiben-helper.md`). If it is wanted, it becomes an
   in-app page.
