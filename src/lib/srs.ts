@@ -5,6 +5,7 @@ import { shownHeadword } from '@da/schema/headword';
 import { shuffle } from './shuffle';
 import { localDateString } from './local-date';
 import type { StoredCard } from './store';
+import { rektionShapes, type PatternShape } from './pattern-pacing';
 
 export { Rating } from 'ts-fsrs';
 export type { Grade };
@@ -143,6 +144,10 @@ export interface CardDef {
   /** Muster cards only: the frames and the answer side. `de` is then the entry's id, the key of
       its card id, and `en`/`ru`/`uk` are the citation form's gloss. */
   muster?: MusterCardData;
+  /** Pattern cards only: which part of its kind the card trains, the key of the focus tags whose
+      weakness orders it among fresh cards (`PATTERN_FOCUS`, src/lib/pattern-pacing.ts). Derived
+      from the content at build time, never stored. */
+  shapes?: readonly PatternShape[];
 }
 
 export interface LexicalContext {
@@ -333,6 +338,7 @@ export function buildDeck(
           id: cardId(deckId, e.de, 'formen'),
           dir: 'formen',
           forms,
+          shapes: [forms[0]!.key === 'plural' ? 'formenPlural' : 'formenVerb'],
         });
       }
     }
@@ -360,6 +366,7 @@ export function buildMusterDeck(file: MusterFile): CardDef[] {
     exampleRu: '',
     pos: file.kind,
     note: entry.note,
+    shapes: file.kind === 'rektion' ? rektionShapes(entry.de, entry.level) : [file.kind],
     muster: {
       kind: file.kind,
       level: entry.level,
@@ -516,7 +523,7 @@ export function introducedToday(
  * over it so a surface that only counts (Heute's due tile) can plan from ids alone instead of
  * inlining every gloss and example of the corpus.
  */
-export type CardRef = Pick<CardDef, 'id' | 'deckId' | 'de' | 'dir'> & {
+export type CardRef = Pick<CardDef, 'id' | 'deckId' | 'de' | 'dir' | 'shapes'> & {
   /** a Muster card's kind, level and file order — its fresh order and level gate */
   muster?: MusterRank;
 };

@@ -20,8 +20,8 @@ export const STEP_ORDER: readonly SessionStep[] = [0, 1, 4, 2, 3];
 
 /**
  * Cards in the pattern step: due ones first, then fresh ones under the pattern family's own daily
- * ration (`PATTERN_DAILY_NEW_CARDS`), Formen and Muster interleaved (`interleavePatternFresh`,
- * src/lib/decks.ts). A Formen card asks up to three forms, so ten cards is about as long as the
+ * ration (`PATTERN_DAILY_NEW_CARDS`), in the order the weak focuses set (`orderPatternFresh`,
+ * src/lib/pattern-pacing.ts) — the same order the Karten run deals. A Formen card asks up to three forms, so ten cards is about as long as the
  * vocabulary step. A heuristic, not a measured optimum.
  */
 export const PATTERN_STEP_CARDS = 10;

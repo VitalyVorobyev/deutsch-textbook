@@ -21,13 +21,13 @@ import {
 } from '../src/lib/srs';
 import {
   DAILY_NEW_CARDS,
-  orderMusterFresh,
   PATTERN_DAILY_NEW_CARDS,
   planReview,
   type ReviewContext,
   type ReviewGate,
 } from '../src/lib/decks';
 import { checkMuster, gapOpensSentence, rektionTwins } from '../src/lib/typing';
+import { orderPatternFresh } from '../src/lib/pattern-pacing';
 import type { TopicNode } from '../src/lib/mastery';
 import type { StoredCard, TopicState } from '../src/lib/store';
 
@@ -355,7 +355,7 @@ describe('planReview: Muster cards in the pattern family', () => {
     expect(plan.freshCount).toBe(PATTERN_DAILY_NEW_CARDS);
   });
 
-  test('fresh Formen and Muster cards alternate, so hundreds of Formen starve neither', () => {
+  test('fresh pattern cards rotate across the kinds, so hundreds of Formen starve none', () => {
     const words = nouns(200);
     // Every word's production card graded on an earlier day: 200 Formen cards are eligible.
     const states: Record<string, StoredCard> = {};
@@ -367,9 +367,9 @@ describe('planReview: Muster cards in the pattern family', () => {
     });
     const fresh = plan.queue.filter((c) => !states[c.id]);
     expect(fresh).toHaveLength(PATTERN_DAILY_NEW_CARDS);
-    // Formen leads on a tie (no pattern card started), then they alternate.
-    expect(fresh.map((c) => c.dir)).toEqual(['formen', 'muster', 'formen', 'muster', 'formen']);
-    // and Muster leads once Formen has the longer history
+    // No pattern card started: one of each kind, in kind order (plurals, then the Muster kinds).
+    expect(fresh.map((c) => c.dir)).toEqual(['formen', 'muster', 'muster', 'muster', 'formen']);
+    // A plural started ten days ago: the kinds never started lead, then the plural
     const formenStarted = { ...states, [words.find((c) => c.dir === 'formen')!.id]: dueOld() };
     const next = planReview([...words, ...muster], gate, ctx(formenStarted), {
       now,
@@ -378,7 +378,7 @@ describe('planReview: Muster cards in the pattern family', () => {
     });
     expect(next.queue.filter((c) => !formenStarted[c.id]).map((c) => c.dir)).toEqual([
       'muster',
-      'formen',
+      'muster',
       'muster',
       'formen',
       'muster',
@@ -386,7 +386,7 @@ describe('planReview: Muster cards in the pattern family', () => {
   });
 
   test('Muster kinds rotate, the kind with the fewest cards started leading', () => {
-    expect(orderMusterFresh(muster).map((c) => c.muster!.kind)).toEqual([
+    expect(orderPatternFresh(muster, muster, {}, [], now).map((c) => c.muster!.kind)).toEqual([
       'rektion',
       'kollokation',
       'redemittel',
@@ -397,12 +397,19 @@ describe('planReview: Muster cards in the pattern family', () => {
       'kollokation',
       'redemittel',
     ]);
-    const started = new Map([
-      ['rektion', 2],
-      ['kollokation', 1],
-    ]);
+    const started = {
+      [muster[0].id]: dueOld(),
+      [muster[1].id]: dueOld(),
+      [muster[3].id]: dueOld(),
+    };
     expect(
-      orderMusterFresh(muster, started)
+      orderPatternFresh(
+        muster.filter((c) => !started[c.id]),
+        muster,
+        started,
+        [],
+        now,
+      )
         .slice(0, 3)
         .map((c) => c.muster!.kind),
     ).toEqual(['redemittel', 'kollokation', 'rektion']);
@@ -417,7 +424,7 @@ describe('planReview: Muster cards in the pattern family', () => {
 
   test('within a kind: lower level first, then file order', () => {
     const mixed = buildMusterDeck(deck('muster-rek', 'rektion', ['B1', 'A2', 'A1', 'A2']));
-    expect(orderMusterFresh(mixed).map((c) => c.de)).toEqual([
+    expect(orderPatternFresh(mixed, mixed, {}, [], now).map((c) => c.de)).toEqual([
       'rektion-2',
       'rektion-1',
       'rektion-3',
