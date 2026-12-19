@@ -11,6 +11,10 @@ GitHub Release notes.
 
 ## [Unreleased]
 
+### Fixed
+
+- The Windows installer builds again: two checks that failed only on Windows are corrected.
+
 ## [0.7.0] — 2026-12-19
 
 ### Added

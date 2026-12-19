@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test';
+import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import {
   PROGRESS_SYNCED_EVENT,
   SYNC_STATE_EVENT,
@@ -14,6 +14,13 @@ const settledWithin = (promise: Promise<void>, ms: number): Promise<boolean> =>
   Promise.race([promise.then(() => true), Bun.sleep(ms).then(() => false)]);
 
 const bind = () => localStorage.setItem(SYNC_STATE_KEY, JSON.stringify({ profileId: 'p' }));
+
+/** Tests share one process: a file that ran earlier may have left a bound profile behind, and
+    every test here starts from its own statement of who is bound. */
+beforeEach(() => {
+  resetStartupSync();
+  localStorage.clear();
+});
 
 afterEach(() => {
   resetStartupSync();

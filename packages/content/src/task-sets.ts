@@ -224,6 +224,10 @@ function checkTaskSet(
   }
 }
 
+/** A file's path from the checkout root with forward slashes on every platform, so a problem
+    names the same file on Windows as everywhere else. */
+const repoPath = (root: string, path: string): string => relative(root, path).split(sep).join('/');
+
 const listYaml = (dir: string): string[] =>
   existsSync(dir)
     ? readdirSync(dir, { recursive: true, encoding: 'utf8' })
@@ -246,7 +250,7 @@ export function loadTaskSetCorpus(root: string): TaskSetCorpus {
       .split(sep)
       .join('/')
       .replace(/\.yaml$/, '');
-    sets.set(id, { file: relative(root, path), data: parsed.data });
+    sets.set(id, { file: repoPath(root, path), data: parsed.data });
   }
   const topics = new Map<string, { file: string; data: { elements: TopicElements } }>();
   for (const path of listYaml(join(root, 'content', 'topics'))) {
@@ -254,7 +258,7 @@ export function loadTaskSetCorpus(root: string): TaskSetCorpus {
     const raw = YAML.parse(readFileSync(path, 'utf8')) as { id?: string; elements?: unknown };
     const elements = topicElementsSchema.safeParse(raw?.elements);
     if (!raw?.id || !elements.success) continue;
-    topics.set(raw.id, { file: relative(root, path), data: { elements: elements.data } });
+    topics.set(raw.id, { file: repoPath(root, path), data: { elements: elements.data } });
   }
   const recordings = new Map<string, { data: { level: string; speakers: string[] } }>();
   for (const path of listYaml(join(root, 'content', 'listening'))) {
