@@ -1,0 +1,49 @@
+---
+/**
+ * A reference section's level badge and taught-in chips. The level is the data's claim (held by the
+ * validator to the earliest teaching topic); the chips are derived from the focus tags through
+ * `focusIntroducedBy`, the same edge TaughtIn draws for a whole page.
+ */
+import type { Level } from '@da/schema';
+import { focusIntroducedBy } from '@da/content/focus-tags';
+import { getCurriculum } from '@da/content/curriculum';
+import { topicPath, withBase } from '../../lib/url';
+
+interface Props {
+  level: Level;
+  focus: string[];
+}
+const { level, focus } = Astro.props;
+
+const topics = new Map(getCurriculum().nodes.map((t) => [t.id, t]));
+const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2'];
+const taughtIn = [...new Set(focus.map((tag) => focusIntroducedBy[tag]).filter(Boolean))]
+  .map((id) => topics.get(id!))
+  .filter((topic) => topic !== undefined)
+  .sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
+
+const levelClasses: Record<Level, string> = {
+  A1: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+  A2: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+  B1: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+  B2: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300',
+};
+---
+
+<p class="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
+  <span class:list={['rounded px-1.5 py-0.5 text-[10px] font-bold', levelClasses[level]]}>
+    <span class="lang-en">from {level}</span>
+    <span class="lang-ru">с уровня {level}</span>
+    <span class="lang-uk">з рівня {level}</span>
+    <span class="lang-de">ab {level}</span>
+  </span>
+  {taughtIn.map((topic) => (
+    <a
+      href={withBase(topicPath(topic))}
+      class="inline-flex min-h-11 items-center rounded border border-stone-200 px-1.5 py-0.5 text-[11px] text-stone-500 hover:border-amber-500 hover:text-amber-700 sm:min-h-0 dark:border-stone-600 dark:text-stone-400"
+    >
+      <span lang="de">{topic.title_de}</span>
+      <span class="ml-1 opacity-60">{topic.level}</span>
+    </a>
+  ))}
+</p>

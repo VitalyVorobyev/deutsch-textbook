@@ -1,0 +1,480 @@
+id: adjektivendungen
+
+# Adjective endings and participles on one page. Schema: adjektivendungenReferenceSchema
+# (packages/schema/src/index.ts).
+#
+# The order is the pedagogy: the one decision first, the tables second. Each section names the
+# focus tags whose drills teach it, and `level` is the first level at which the course expects
+# it; the validator holds every level to the earliest topic that introduces one of the tags, and
+# the page reads the teaching topics out of `focusIntroducedBy`, so no topic name is written here.
+#
+# Levels, from the articles and data/grammar-inventory.yaml:
+#   - after der- and ein-words, Nominativ to Dativ: A2 (adjektiv-bestimmt, adjektiv-unbestimmt);
+#     the Genitiv row of those tables arrives with the full genitive at B1 (genitiv-form).
+#   - without an article word: B1 (adjektiv-nullartikel); its Genitiv row is B2, where the
+#     system article and its Feinheiten table first show it (adjektiv-nach-mengenwort).
+#   - alle, beide, manche, viele, einige, wenige, mehrere, viel/wenig: B2 (adjektiv-nach-mengenwort).
+#   - comparative before a noun and short participles: B1; extended participle attributes: B2,
+#     recognition only (partizip-erweitert — the article says "lesen können, aber nicht selbst
+#     bilden").
+#
+# Every cell of the three tables is re-derived from the signal rule in
+# tests/adjektivendungen.test.ts. `signal: true` marks a cell where the adjective itself carries
+# the case-and-gender signal; the page highlights exactly those.
+
+focus:
+  - adjektiv-praedikativ
+  - adjektiv-bestimmt
+  - adjektiv-unbestimmt
+  - adjektiv-nullartikel
+  - adjektiv-nach-mengenwort
+  - komparativ-attributiv
+  - partizip-adjektiv
+  - partizip-erweitert
+
+intro:
+  de: "Alle Adjektivendungen auf einer Seite: die eine Frage, aus der sie folgen, die drei Tabellen und was Partizipien und Steigerungsformen vor dem Nomen daraus machen. Die Lektionen bauen das von A2 bis B2 Schritt für Schritt auf; hier steht es zum Nachschlagen beisammen."
+  en: "Every adjective ending on one page: the single question they all follow from, the three tables, and what participles and comparatives do with them in front of a noun. The lessons build this up step by step from A2 to B2; here it all sits together for lookup."
+  ru: "Все окончания прилагательных на одной странице: один вопрос, из которого они вытекают, три таблицы и то, как по тем же правилам склоняются причастия и степени сравнения перед существительным. Уроки выстраивают эту систему постепенно, от A2 до B2; здесь она собрана целиком, чтобы быстро найти нужную форму."
+  uk: "Усі закінчення прикметників на одній сторінці: одне питання, з якого вони випливають, три таблиці та те, як за тими самими правилами відмінюються дієприкметники й ступені порівняння перед іменником. Уроки будують цю систему поступово, від A2 до B2; тут вона зібрана докупи, щоб швидко знайти потрібну форму."
+
+decision:
+  level: A2
+  focus: [adjektiv-bestimmt, adjektiv-unbestimmt]
+  explanation:
+    de: "Jede Nomengruppe zeigt Kasus, Genus und Numerus genau einmal, und zwar mit dem Signal, das du vom bestimmten Artikel kennst: dem letzten Buchstaben von der, das, die, den, dem, des. Hat das Artikelwort davor dieses Signal schon, bekommt das Adjektiv nur noch eine schwache Endung, -e oder -en. Zeigt es niemand – weil das Artikelwort keine Endung hat oder ganz fehlt –, trägt das Adjektiv das Signal selbst."
+    en: "A German noun group marks its case, gender and number once, with a signal you already know from the definite article: the last letter of der, das, die, den, dem, des. When the article word in front already carries that signal, the adjective is left with a weak ending, -e or -en. When nothing carries it — because the article word has no ending, or there is no article word — the adjective takes the signal over."
+    ru: "В русском прилагательное всегда само показывает род и падеж. В немецком — только когда больше некому. Именная группа отмечает падеж, род и число один раз, и этот сигнал знаком вам по определённому артиклю: последняя буква der, das, die, den, dem, des. Если сигнал уже стоит на артиклевом слове, прилагательное получает слабое окончание: -e или -en. Если его нет — у артиклевого слова нет окончания или самого слова нет, — сигнал несёт прилагательное."
+    uk: "Сигнал відмінка, роду й числа в німецькій іменній групі стоїть один раз — це остання літера означеного артикля: der, das, die, den, dem, des. Хто його несе? Якщо артиклеве слово, прикметник задовольняється слабким закінченням -e чи -en. Якщо артиклеве слово без закінчення або його немає зовсім, сигнал переходить до прикметника. В українській прикметник показує рід і відмінок завжди, у німецькій — лише тоді, коли більше нікому."
+  signals: [der, das, die, den, dem, des]
+  triple:
+    - de: "der gute Wein"
+      en: "the good wine"
+      ru: "то самое хорошее вино"
+      uk: "те саме добре вино"
+      carrier: artikel
+      note:
+        de: "der zeigt das -r, also bekommt das Adjektiv nur -e."
+        en: "der shows the -r, so the adjective only needs -e."
+        ru: "-r уже стоит на der — прилагательному хватает -e."
+        uk: "-r уже є в der, тож прикметникові досить -e."
+    - de: "ein guter Wein"
+      en: "a good wine"
+      ru: "(какое-то) хорошее вино"
+      uk: "(якесь) добре вино"
+      carrier: adjektiv
+      note:
+        de: "ein hat keine Endung, also holt sich das Adjektiv das -r."
+        en: "ein has no ending, so the adjective picks up the -r."
+        ru: "У ein окончания нет — -r переходит к прилагательному."
+        uk: "ein не має закінчення — -r переходить до прикметника."
+    - de: "guter Wein"
+      en: "good wine (in general)"
+      ru: "хорошее вино (вообще)"
+      uk: "добре вино (загалом)"
+      carrier: adjektiv
+      note:
+        de: "Es gibt kein Artikelwort: Das Adjektiv trägt das -r allein."
+        en: "There is no article word at all: the adjective carries the -r alone."
+        ru: "Артиклевого слова нет — -r несёт само прилагательное."
+        uk: "Артиклевого слова немає — -r несе сам прикметник."
+
+paradigms:
+  - id: nach-der
+    title:
+      de: "Nach der, dieser, jeder …"
+      en: "After der-words"
+      ru: "После der и похожих слов"
+      uk: "Після der і подібних слів"
+    level: A2
+    focus: [adjektiv-bestimmt]
+    adjective: gut
+    explanation:
+      de: "Das Artikelwort zeigt das Signal in jedem Feld, also hat das Adjektiv nur -e und -en. Deshalb ist hier kein Feld markiert."
+      en: "The article word shows the signal in every cell, so the adjective only ever has -e or -en. That is why no cell in this table is highlighted."
+      ru: "Артиклевое слово показывает сигнал в каждой клетке, поэтому у прилагательного только -e и -en. Ни одна клетка этой таблицы не выделена."
+      uk: "Тут сигнал щоразу несе артиклеве слово, а прикметник має тільки -e або -en. Тому жодну клітинку не виділено."
+    words:
+      - de: "der · die · das"
+        level: A2
+      - de: "dieser · jeder · welcher"
+        level: A2
+        note:
+          de: "jeder nur im Singular; im Plural steht alle."
+          en: "jeder is singular only; its plural is alle."
+          ru: "jeder бывает только в единственном числе, во множественном — alle."
+          uk: "jeder має лише однину; у множині вживають alle."
+      - de: "derselbe · dieselbe · dasselbe"
+        level: A2
+        note:
+          de: "in einem Wort, der zweite Teil wie in dieser Tabelle: denselben Arzt."
+          en: "written as one word; the second half follows this table: denselben Arzt."
+          ru: "пишется слитно, вторая часть склоняется по этой таблице: denselben Arzt."
+          uk: "пишеться разом, друга частина відмінюється за цією таблицею: denselben Arzt."
+      - de: "alle · beide (Plural)"
+        level: B2
+        note:
+          de: "wie die: alle guten Freunde."
+          en: "behave like die: alle guten Freunde."
+          ru: "ведут себя как die: alle guten Freunde."
+          uk: "поводяться як die: alle guten Freunde."
+      - de: "manche (Plural)"
+        level: B2
+        note:
+          de: "beides kommt vor: manche guten oder manche gute Freunde."
+          en: "both forms occur: manche guten or manche gute Freunde."
+          ru: "встречаются обе формы: manche guten и manche gute Freunde."
+          uk: "трапляються обидві форми: manche guten і manche gute Freunde."
+    rows:
+      - case: Nominativ
+        level: A2
+        cells:
+          m: { ending: "-e", phrase: "der gute Wein" }
+          f: { ending: "-e", phrase: "die gute Suppe" }
+          n: { ending: "-e", phrase: "das gute Brot" }
+          pl: { ending: "-en", phrase: "die guten Äpfel" }
+      - case: Akkusativ
+        level: A2
+        cells:
+          m: { ending: "-en", phrase: "den guten Wein" }
+          f: { ending: "-e", phrase: "die gute Suppe" }
+          n: { ending: "-e", phrase: "das gute Brot" }
+          pl: { ending: "-en", phrase: "die guten Äpfel" }
+      - case: Dativ
+        level: A2
+        cells:
+          m: { ending: "-en", phrase: "dem guten Wein" }
+          f: { ending: "-en", phrase: "der guten Suppe" }
+          n: { ending: "-en", phrase: "dem guten Brot" }
+          pl: { ending: "-en", phrase: "den guten Äpfeln" }
+      - case: Genitiv
+        level: B1
+        cells:
+          m: { ending: "-en", phrase: "des guten Weins" }
+          f: { ending: "-en", phrase: "der guten Suppe" }
+          n: { ending: "-en", phrase: "des guten Brotes" }
+          pl: { ending: "-en", phrase: "der guten Äpfel" }
+
+  - id: nach-ein
+    title:
+      de: "Nach ein, kein, mein …"
+      en: "After ein-words"
+      ru: "После ein, kein, mein …"
+      uk: "Після ein, kein, mein …"
+    level: A2
+    focus: [adjektiv-unbestimmt]
+    adjective: gut
+    explanation:
+      de: "Fast überall wie nach der, denn einen, einem und einer zeigen das Signal genauso gut. Nur in drei Feldern hat ein selbst keine Endung: im Nominativ maskulin und im Nominativ und Akkusativ neutral. Dort übernimmt das Adjektiv: ein guter Wein, ein gutes Brot."
+      en: "Almost everywhere this is the der-table again, because einen, einem and einer show the signal just as clearly as den, dem and der. Only three cells differ — the ones where ein itself has no ending: masculine nominative, and neuter nominative and accusative. There the adjective steps in: ein guter Wein, ein gutes Brot."
+      ru: "Почти везде таблица совпадает с предыдущей: einen, einem, einer показывают сигнал так же ясно, как den, dem, der. Различаются только три клетки — там, где у самого ein нет окончания: именительный мужского рода, именительный и винительный среднего. В них сигнал берёт прилагательное: ein guter Wein, ein gutes Brot."
+      uk: "Відмінностей від попередньої таблиці лише три, і всі там, де ein стоїть без закінчення: називний чоловічого роду, називний і знахідний середнього. Там сигнал переходить до прикметника — ein guter Wein, ein gutes Brot. Усюди інде einen, einem, einer показують відмінок не гірше, ніж den, dem, der."
+    words:
+      - de: "ein · kein"
+        level: A2
+      - de: "mein · dein · sein · ihr · unser · euer · Ihr"
+        level: A2
+      - de: "keine · meine (Plural)"
+        level: A2
+        note:
+          de: "ein hat keinen Plural; die Plural-Spalte zeigt kein."
+          en: "ein has no plural, so the plural column uses kein."
+          ru: "У ein нет множественного числа, поэтому в его столбце стоит kein."
+          uk: "ein не має множини, тому в стовпці множини стоїть kein."
+    rows:
+      - case: Nominativ
+        level: A2
+        cells:
+          m: { ending: "-er", phrase: "ein guter Wein", signal: true }
+          f: { ending: "-e", phrase: "eine gute Suppe" }
+          n: { ending: "-es", phrase: "ein gutes Brot", signal: true }
+          pl: { ending: "-en", phrase: "keine guten Äpfel" }
+      - case: Akkusativ
+        level: A2
+        cells:
+          m: { ending: "-en", phrase: "einen guten Wein" }
+          f: { ending: "-e", phrase: "eine gute Suppe" }
+          n: { ending: "-es", phrase: "ein gutes Brot", signal: true }
+          pl: { ending: "-en", phrase: "keine guten Äpfel" }
+      - case: Dativ
+        level: A2
+        cells:
+          m: { ending: "-en", phrase: "einem guten Wein" }
+          f: { ending: "-en", phrase: "einer guten Suppe" }
+          n: { ending: "-en", phrase: "einem guten Brot" }
+          pl: { ending: "-en", phrase: "keinen guten Äpfeln" }
+      - case: Genitiv
+        level: B1
+        cells:
+          m: { ending: "-en", phrase: "eines guten Weins" }
+          f: { ending: "-en", phrase: "einer guten Suppe" }
+          n: { ending: "-en", phrase: "eines guten Brotes" }
+          pl: { ending: "-en", phrase: "keiner guten Äpfel" }
+
+  - id: ohne-artikel
+    title:
+      de: "Ohne Artikelwort"
+      en: "With no article word"
+      ru: "Без артиклевого слова"
+      uk: "Без артиклевого слова"
+    level: B1
+    focus: [adjektiv-nullartikel]
+    adjective: gut
+    explanation:
+      de: "Es gibt kein Artikelwort, also nimmt das Adjektiv die Endung, die der Artikel hätte: der → guter, dem → gutem, die → gute. Die eine Ausnahme ist der Genitiv maskulin und neutral: Dort trägt schon das Nomen das -s, und das Adjektiv hat -en."
+      en: "With no article word, the adjective takes the ending the article would have had: der → guter, dem → gutem, die → gute. The one exception is the masculine and neuter genitive, where the noun already carries the -s and the adjective falls back to -en."
+      ru: "Артиклевого слова нет, и прилагательное получает то окончание, которое было бы у артикля: der → guter, dem → gutem, die → gute. Исключение одно — родительный падеж мужского и среднего рода: -s уже стоит на существительном, и прилагательному остаётся -en."
+      uk: "Прикметник бере закінчення, яке мав би артикль: der → guter, dem → gutem, die → gute. Виняток один: у родовому відмінку чоловічого й середнього роду -s уже несе іменник, тож у прикметника -en."
+    words:
+      - de: "ohne Artikel: Wein, Wasser, Äpfel …"
+        level: B1
+        note:
+          de: "vor Stoffen, Unzählbarem und dem Plural ohne Artikel."
+          en: "before substances, uncountables and plurals used without an article."
+          ru: "перед названиями веществ, неисчисляемым и множественным числом без артикля."
+          uk: "перед назвами речовин, незлічуваним і множиною без артикля."
+      - de: "zwei, drei … (Zahlen)"
+        level: B1
+        note:
+          de: "Zahlen haben keine Endung: zwei gute Freunde."
+          en: "numbers have no ending: zwei gute Freunde."
+          ru: "у числительных нет окончания: zwei gute Freunde."
+          uk: "числівники не мають закінчення: zwei gute Freunde."
+      - de: "viele · einige · wenige · mehrere (Plural)"
+        level: B2
+        note:
+          de: "sind selbst Adjektive, beide bekommen dieselbe Endung: viele gute Freunde."
+          en: "are adjectives themselves, so both words take the same ending: viele gute Freunde."
+          ru: "сами ведут себя как прилагательные, и оба слова получают одно окончание: viele gute Freunde."
+          uk: "самі поводяться як прикметники, тож обидва слова мають однакове закінчення: viele gute Freunde."
+      - de: "viel · wenig (Singular)"
+        level: B2
+        note:
+          de: "bleiben ohne Endung: viel freie Zeit."
+          en: "stay without an ending: viel freie Zeit."
+          ru: "остаются без окончания: viel freie Zeit."
+          uk: "залишаються без закінчення: viel freie Zeit."
+    rows:
+      - case: Nominativ
+        level: B1
+        cells:
+          m: { ending: "-er", phrase: "guter Wein", signal: true }
+          f: { ending: "-e", phrase: "gute Suppe", signal: true }
+          n: { ending: "-es", phrase: "gutes Brot", signal: true }
+          pl: { ending: "-e", phrase: "gute Äpfel", signal: true }
+      - case: Akkusativ
+        level: B1
+        cells:
+          m: { ending: "-en", phrase: "guten Wein", signal: true }
+          f: { ending: "-e", phrase: "gute Suppe", signal: true }
+          n: { ending: "-es", phrase: "gutes Brot", signal: true }
+          pl: { ending: "-e", phrase: "gute Äpfel", signal: true }
+      - case: Dativ
+        level: B1
+        cells:
+          m: { ending: "-em", phrase: "gutem Wein", signal: true }
+          f: { ending: "-er", phrase: "guter Suppe", signal: true }
+          n: { ending: "-em", phrase: "gutem Brot", signal: true }
+          pl: { ending: "-en", phrase: "guten Äpfeln", signal: true }
+      - case: Genitiv
+        level: B2
+        cells:
+          m: { ending: "-en", phrase: "guten Weins" }
+          f: { ending: "-er", phrase: "guter Suppe", signal: true }
+          n: { ending: "-en", phrase: "guten Brotes" }
+          pl: { ending: "-er", phrase: "guter Äpfel", signal: true }
+
+en_zone:
+  level: A2
+  focus: [adjektiv-bestimmt, adjektiv-unbestimmt]
+  explanation:
+    de: "Die meisten Lernenden merken sich nicht drei Tabellen, sondern eine kurze Regel: Steht ein Artikelwort davor, endet das Adjektiv im ganzen Dativ, im ganzen Genitiv und im Plural auf -en, dazu im Akkusativ maskulin. Unterschiede gibt es nur in fünf Feldern – im Nominativ Singular und im Akkusativ feminin und neutral. Dort steht nach der-Wörtern -e, nach ein-Wörtern -er, -e oder -es."
+    en: "Most learners don't carry three tables around; they carry one short rule. After any article word, the adjective ends in -en throughout the dative, the genitive and the plural, and in the masculine accusative too. Only five cells differ: the nominative singular of all three genders, and the feminine and neuter accusative. There a der-word leaves -e, and an ein-word leaves -er, -e or -es."
+    ru: "Большинство учащихся держат в голове не три таблицы, а одно короткое правило. После любого артиклевого слова в дательном, в родительном и во множественном числе окончание всегда -en — и ещё в винительном мужского рода. Особые только пять клеток: именительный единственного числа во всех трёх родах и винительный женского и среднего. В них после der-слов стоит -e, после ein-слов — -er, -e или -es."
+    uk: "Три таблиці тримати в голові важко, тож більшість учнів користується коротким правилом. Є артиклеве слово — і в давальному, родовому, у множині, а також у знахідному чоловічого роду прикметник закінчується на -en. Решта — п’ять клітинок: називний однини всіх трьох родів і знахідний жіночого та середнього. Тут після der-слів -e, після ein-слів -er, -e чи -es."
+  without_article:
+    de: "Ohne Artikelwort gilt die Regel nicht: Dann zeigt das Adjektiv sein Signal auch im Dativ und im Plural – mit gutem Wein, gute Äpfel."
+    en: "The rule needs an article word. Without one, the adjective shows its signal in the dative and the plural as well: mit gutem Wein, gute Äpfel."
+    ru: "Без артиклевого слова правило не работает: тогда сигнал на прилагательном виден и в дательном, и во множественном числе — mit gutem Wein, gute Äpfel."
+    uk: "Без артиклевого слова правило не діє: прикметник показує сигнал і в давальному, і в множині — mit gutem Wein, gute Äpfel."
+
+participles:
+  level: B1
+  focus: [partizip-adjektiv]
+  explanation:
+    de: "Ein Partizip vor dem Nomen ist ein Adjektiv: Es bekommt genau die Endungen aus den drei Tabellen. Zu entscheiden ist nur, welches Partizip passt. Tut das Nomen die Handlung selbst, steht das Partizip I; wird oder wurde sie mit ihm getan, steht das Partizip II. Die Probe ist der Relativsatz dahinter."
+    en: "A participle in front of a noun is an adjective and takes exactly the endings in the three tables. The only decision is which participle. If the noun does the action itself, use Partizip I; if the action is or was done to it, use Partizip II. To check, unpack it into the relative clause it stands for."
+    ru: "Причастие перед существительным — это прилагательное, и окончания у него те же, что в трёх таблицах. Выбрать нужно лишь само причастие. Если действие совершает само существительное, ставится Partizip I; если действие совершают над ним — Partizip II. Проверка — развернуть причастие в придаточное. Русские причастия различают то же самое: «спящая кошка», но «закрытая дверь»."
+    uk: "Перед іменником дієприкметник поводиться як прикметник — закінчення беремо з тих самих трьох таблиць. Вибирати доводиться тільки форму. Іменник сам виконує дію — Partizip I; дію виконують над ним — Partizip II. Перевірити найпростіше підрядним реченням: українська норма й сама часто замінює активний дієприкметник реченням «який…», а в німецькій Partizip I перед іменником — звичайна форма."
+  kinds:
+    - name_de: "Partizip I"
+      formula: "Infinitiv + -d: schlafen → schlafend"
+      meaning:
+        de: "Das Nomen tut es selbst, jetzt oder zur selben Zeit: aktiv, nicht abgeschlossen."
+        en: "The noun is doing it itself, now or at the same time: active and ongoing."
+        ru: "Действие совершает само существительное, сейчас или одновременно: активно, не завершено."
+        uk: "Дію виконує сам іменник, зараз або одночасно: активно, не завершено."
+      test: "die Katze, die schläft"
+      examples:
+        - de: "die schlafende Katze"
+          en: "the sleeping cat"
+          ru: "спящая кошка"
+          uk: "спляча кішка"
+        - de: "die wartenden Gäste"
+          en: "the guests who are waiting"
+          ru: "гости, которые ждут"
+          uk: "гості, які чекають"
+        - de: "am kommenden Wochenende"
+          en: "next weekend"
+          ru: "в ближайшие выходные"
+          uk: "найближчими вихідними"
+    - name_de: "Partizip II"
+      formula: "die Form aus dem Perfekt: schließen → geschlossen"
+      meaning:
+        de: "Mit dem Nomen wurde etwas gemacht, meist ist es abgeschlossen: passiv oder ein erreichter Zustand."
+        en: "Something has been done to the noun, usually finished: passive, or a state that has been reached."
+        ru: "Над существительным что-то сделали, обычно действие завершено: пассив или достигнутое состояние."
+        uk: "Над іменником щось зробили, зазвичай дію завершено: пасив або досягнутий стан."
+      test: "die Tür, die geschlossen wurde"
+      examples:
+        - de: "die geschlossene Tür"
+          en: "the closed door"
+          ru: "закрытая дверь"
+          uk: "зачинені двері"
+        - de: "das gekochte Ei"
+          en: "the boiled egg"
+          ru: "варёное яйцо"
+          uk: "варене яйце"
+        - de: "das bestellte Essen"
+          en: "the food that was ordered"
+          ru: "заказанная еда"
+          uk: "замовлена їжа"
+      note:
+        de: "Vor dem Nomen geht das nur bei Verben mit Akkusativobjekt (das gekochte Ei) und bei sein-Verben, die eine Veränderung mit Endpunkt nennen (der angekommene Zug). Von warten oder schlafen gibt es kein solches Attribut."
+        en: "This only works for verbs with an accusative object (das gekochte Ei) and for sein-verbs that name a change with an end point (der angekommene Zug). Verbs like warten or schlafen have no such attribute."
+        ru: "Так можно только с глаголами, у которых есть прямое дополнение в Akkusativ (das gekochte Ei), и с глаголами на sein, называющими изменение с конечной точкой (der angekommene Zug). У warten или schlafen такого определения нет."
+        uk: "Це можливо лише з дієсловами, що мають додаток в Akkusativ (das gekochte Ei), і з sein-дієсловами, які називають зміну з кінцевою точкою (der angekommene Zug). Від warten чи schlafen такого означення немає."
+  endings:
+    - "die geschlossene Tür"
+    - "eine geschlossene Tür"
+    - "vor der geschlossenen Tür"
+    - "ein geschlossenes Fenster"
+    - "bei geschlossenen Fenstern"
+  extended:
+    level: B2
+    status: receptive
+    focus: [partizip-erweitert]
+    explanation:
+      de: "In Zeitungen und Behördentexten wächst das Attribut: Zwischen Artikel und Partizip stehen Angaben, die sonst im Relativsatz stehen. Lies vom Artikel bis zum Nomen und mach daraus einen Relativsatz. Verstehen musst du solche Attribute, selbst bilden nicht."
+      en: "In newspapers and official texts the attribute grows: between the article and the participle sit the details that would otherwise be in a relative clause. Read from the article to the noun and unpack it into that clause. You need to understand these, not build them."
+      ru: "В газетах и официальных текстах определение разрастается: между артиклем и причастием стоят уточнения, которые в обычной речи ушли бы в придаточное. Читайте от артикля до существительного и разворачивайте всё в придаточное. Понимать такие конструкции нужно, строить самому — нет. По-русски им часто соответствует причастный оборот: «заказанная в интернете книга»."
+      uk: "У газетах і офіційних текстах означення розростається: між артиклем і дієприкметником стоять подробиці, які в розмові пішли б у підрядне речення. Читайте від артикля до іменника й перекладайте все підрядним реченням. Розпізнавати такі звороти треба, самому будувати — ні."
+    examples:
+      - de: "das im Internet bestellte Buch"
+        relative: "das Buch, das im Internet bestellt wurde"
+        en: "the book that was ordered online"
+        ru: "заказанная в интернете книга"
+        uk: "книжка, замовлена в інтернеті"
+      - de: "die seit einer Stunde wartenden Gäste"
+        relative: "die Gäste, die seit einer Stunde warten"
+        en: "the guests who have been waiting for an hour"
+        ru: "гости, которые ждут уже час"
+        uk: "гості, які чекають уже годину"
+
+comparison:
+  level: B1
+  focus: [komparativ-attributiv]
+  explanation:
+    de: "Vor dem Nomen sind Komparativ und Superlativ ganz normale Adjektivstämme: Erst kommt -er oder -(e)st, danach die Endung aus den Tabellen – ein besser-er Plan, der best-e Plan. Nach ein stehen im Nominativ maskulin also zwei -er hintereinander, und das ist richtig. Den Superlativ findest du vor dem Nomen fast immer nach dem bestimmten Artikel oder einem Possessivartikel; die Form mit am steht nie vor einem Nomen. Der Kurs übt den Komparativ, der Superlativ folgt derselben Regel."
+    en: "Before a noun, comparatives and superlatives are ordinary adjective stems: first -er or -(e)st, then the ending from the tables — ein besser-er Plan, der best-e Plan. So after ein, the masculine nominative ends in two -er in a row, and that is correct, not a typo. A superlative before a noun almost always follows der or a possessive; the am form never stands in front of a noun. The course drills the comparative; the superlative follows the same rule."
+    ru: "Перед существительным сравнительная и превосходная степени — обычные основы прилагательного: сначала -er или -(e)st, потом окончание из таблиц: ein besser-er Plan, der best-e Plan. Поэтому в именительном мужского рода после ein подряд идут два -er — это не опечатка. Превосходная степень перед существительным почти всегда стоит после определённого артикля или притяжательного слова, а форма с am перед существительным не ставится никогда. В курсе отрабатывается сравнительная степень; превосходная подчиняется тому же правилу."
+    uk: "Спершу ступінь, потім відмінок: до основи додаємо -er або -(e)st, а вже за ними — закінчення з таблиць (ein besser-er Plan, der best-e Plan). Тож у називному чоловічого роду після ein два -er стоять поспіль, і так правильно. Найвищий ступінь перед іменником майже завжди йде після означеного артикля або присвійного слова; форма з am перед іменником не буває. У курсі тренують вищий ступінь, а найвищий підпорядковується тому самому правилу."
+  stems:
+    - { base: gut, komparativ: "besser-", superlativ: "best-" }
+    - { base: groß, komparativ: "größer-", superlativ: "größt-" }
+    - { base: alt, komparativ: "älter-", superlativ: "ältest-" }
+    - { base: schnell, komparativ: "schneller-", superlativ: "schnellst-" }
+  examples:
+    - de: "Hast du einen besseren Plan?"
+      en: "Do you have a better plan?"
+      ru: "У тебя есть план получше?"
+      uk: "Маєш кращий план?"
+    - de: "Ein schnellerer Zug fährt um acht."
+      en: "A faster train leaves at eight."
+      ru: "Есть поезд быстрее — он отходит в восемь."
+      uk: "Швидший потяг вирушає о восьмій."
+    - de: "Das ist der beste Plan."
+      en: "That is the best plan."
+      ru: "Это лучший план."
+      uk: "Це найкращий план."
+    - de: "Mein ältester Freund wohnt in Hamburg."
+      en: "My oldest friend lives in Hamburg."
+      ru: "Мой самый давний друг живёт в Гамбурге."
+      uk: "Мій найдавніший друг живе в Гамбурзі."
+
+mistakes:
+  - level: A2
+    focus: [adjektiv-praedikativ]
+    wrong: "Die Suppe ist warme."
+    right:
+      de: "Die Suppe ist warm."
+      en: "The soup is warm."
+      ru: "Суп тёплый."
+      uk: "Суп теплий."
+    reason:
+      de: "Nach sein, werden und bleiben hat das Adjektiv nie eine Endung."
+      en: "After sein, werden and bleiben an adjective never takes an ending."
+      ru: "По-русски прилагательное согласуется и в сказуемом (суп тёплый, каша тёплая); в немецком после sein, werden, bleiben окончания нет никогда."
+      uk: "Українською прикметник узгоджується й у присудку (суп теплий, каша тепла); німецькою після sein, werden, bleiben закінчення не буває."
+  - level: A2
+    focus: [adjektiv-unbestimmt]
+    wrong: "Das ist ein gute Plan."
+    right:
+      de: "Das ist ein guter Plan."
+      en: "That is a good plan."
+      ru: "Это хороший план."
+      uk: "Це добрий план."
+    reason:
+      de: "ein zeigt das Maskulinum nicht, also muss das Adjektiv es zeigen: -er."
+      en: "ein doesn't show that Plan is masculine, so the adjective has to: -er."
+      ru: "По ein не видно, что Plan мужского рода, — это показывает прилагательное: -er."
+      uk: "ein не показує, що Plan чоловічого роду, тож це робить прикметник: -er."
+  - level: B1
+    focus: [adjektiv-nullartikel]
+    wrong: "Ich koche mit frische Gemüse."
+    right:
+      de: "Ich koche mit frischem Gemüse."
+      en: "I cook with fresh vegetables."
+      ru: "Я готовлю из свежих овощей."
+      uk: "Я готую зі свіжих овочів."
+    reason:
+      de: "Es gibt kein Artikelwort: Das Adjektiv trägt das Dativsignal selbst, das -m von dem."
+      en: "There is no article word, so the adjective carries the dative signal itself — the -m of dem."
+      ru: "Артиклевого слова нет, поэтому сигнал дательного несёт прилагательное: -m, как в dem."
+      uk: "Артиклевого слова немає, тож сигнал давального несе прикметник: -m, як у dem."
+  - level: B1
+    focus: [komparativ-attributiv]
+    wrong: "Ich brauche einen größer Koffer."
+    right:
+      de: "Ich brauche einen größeren Koffer."
+      en: "I need a bigger suitcase."
+      ru: "Мне нужен чемодан побольше."
+      uk: "Мені потрібна більша валіза."
+    reason:
+      de: "-er macht den Komparativ, ist aber noch keine Endung; die Endung kommt danach."
+      en: "In English bigger is finished. In German the -er only makes the comparative, and the case ending still has to follow."
+      ru: "-er образует сравнительную степень, но окончанием не является: падежное окончание всё равно добавляется после него."
+      uk: "-er утворює вищий ступінь, але закінченням не є: відмінкове закінчення однаково додається після нього."
+  - level: B1
+    focus: [partizip-adjektiv]
+    wrong: "Die gewarteten Gäste bekommen einen Kaffee."
+    right:
+      de: "Die wartenden Gäste bekommen einen Kaffee."
+      en: "The waiting guests get a coffee."
+      ru: "Гости, которые ждут, получают кофе."
+      uk: "Гості, які чекають, отримують каву."
+    reason:
+      de: "Die Gäste warten selbst, also Partizip I. Von warten gibt es ohnehin kein Partizip II vor dem Nomen."
+      en: "The guests are doing the waiting, so it is Partizip I — and warten has no Partizip II that can stand before a noun anyway."
+      ru: "Ждут сами гости — значит, Partizip I. К тому же у warten нет Partizip II, который мог бы стоять перед существительным."
+      uk: "Чекають самі гості, отже, Partizip I. До того ж Partizip II від warten перед іменником не вживається."

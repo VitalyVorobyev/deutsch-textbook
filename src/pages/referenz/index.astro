@@ -60,6 +60,14 @@ const groups: Group[] = [
         de: 'Das ganze Verbsystem: sechs Zeitformen, die Modi, das Passiv — und wo sich die ähnlich aussehenden Formen unterscheiden.',
       },
       {
+        href: '/referenz/adjektivendungen',
+        title: 'Adjektivendungen & Partizipien',
+        en: 'One decision, three tables — plus participles and comparatives.',
+        ru: 'Одно решение, три таблицы — плюс причастия и степени сравнения.',
+        uk: 'Одне рішення, три таблиці — плюс дієприкметники й ступені порівняння.',
+        de: 'Eine Entscheidung, drei Tabellen — dazu Partizipien und Steigerung.',
+      },
+      {
         href: '/referenz/verbformen',
         title: 'Stammformen',
         en: 'Present, Präteritum and Perfekt of every verb, irregular forms marked.',
@@ -187,8 +195,8 @@ const groups: Group[] = [
     ],
   },
 ];
-/** The group that opens the second column from `lg` up: three groups on each side. */
-const SECOND_COLUMN_FROM = 3;
+/** The group that opens the second column from `lg` up: the cards split seven and seven. */
+const SECOND_COLUMN_FROM = 2;
 ---
 
 <Base title="Referenz">
@@ -197,14 +205,14 @@ const SECOND_COLUMN_FROM = 3;
   <!-- Two columns of compact lists from lg up: the whole index stays on one screen, so a page is found by looking, not by scrolling. -->
   <div class="lg:columns-2 lg:gap-8">
     {groups.map((group, i) => (
-      <section class:list={['mb-3 break-inside-avoid', i === SECOND_COLUMN_FROM && 'lg:break-before-column']}>
+      <section class:list={['mb-3 break-inside-avoid lg:mb-2', i === SECOND_COLUMN_FROM && 'lg:break-before-column']}>
         <h2 class="flex flex-wrap items-baseline gap-x-2 text-base font-bold">
           <span lang="de">{group.title_de}</span>
           <span class="text-xs font-semibold uppercase tracking-wide text-amber-700"><span class="lang-en">{group.en}</span><span class="lang-ru">{group.ru}</span><span class="lang-uk">{group.uk}</span><span class="lang-de">{group.de}</span></span>
         </h2>
         <div class="mt-1.5 divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white dark:divide-stone-700 dark:border-stone-700 dark:bg-stone-800">
           {group.cards.map((card) => (
-            <a href={withBase(card.href)} class="block px-4 py-1 hover:bg-amber-50 dark:hover:bg-stone-700">
+            <a href={withBase(card.href)} class="block px-4 py-1 hover:bg-amber-50 lg:py-0.5 dark:hover:bg-stone-700">
               <h3 class="text-base font-semibold" lang="de">{card.title}</h3>
               <p class="text-xs text-stone-500 dark:text-stone-400"><span class="lang-en">{card.en}</span><span class="lang-ru">{card.ru}</span><span class="lang-uk">{card.uk}</span><span class="lang-de">{card.de}</span></p>
             </a>

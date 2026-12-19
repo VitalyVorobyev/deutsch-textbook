@@ -131,18 +131,16 @@ Recorded so they are not re-triaged.
 - *herunter, herauf, herein, heraus, herüber* are not a curriculum gap: `a2/wohnen-umzug` teaches
   the hin-/her- pairs (article table, the `wohnen-umzug-richtungsadverbien` sets and
   `probe-richtungsadverbien`), and *herunter*, the one form on the Goethe lists (B1), is a B1 card.
-- **APP-5 · Referenz does not cover what the learner looks up most.** No page gives an adjective
-  ending, the passive beyond the present, or word order; the weakest retained competences sit
-  there (`bun run progress:audit --profile <slug>`). In order of value, one page each:
-  1. *Adjektivendungen & Partizipien* — a new `reference-data` file: the three paradigms, the one
-     decision behind them, participles as adjectives.
-  2. *Passiv* — Perfekt with *worden*, the modal passive in a subordinate clause, Zustandspassiv
+- **APP-5 · Referenz does not cover what the learner looks up most.** No page gives the passive
+  beyond the present or word order (`bun run progress:audit --profile <slug>` names the weak
+  competences). In order of value, one page each:
+  1. *Passiv* — Perfekt with *worden*, the modal passive in a subordinate clause, Zustandspassiv
      and the substitute forms, in the schema `zeitformen.yaml` already has.
-  3. *Wortstellung* — the field table (Vorfeld, verb, Mittelfeld, right bracket) over the clause
+  2. *Wortstellung* — the field table (Vorfeld, verb, Mittelfeld, right bracket) over the clause
      types, Mittelfeld order, the place of *nicht*.
-  4. *Artikel & Pronomen* — `kasus-praepositionen` narrowed to forms (possessive, reflexive,
+  3. *Artikel & Pronomen* — `kasus-praepositionen` narrowed to forms (possessive, reflexive,
      relative, interrogative, n-Deklination), with everything prepositional on Präpositionen.
-  5. *Genus & Plural* — suffix and plural-type shares computed from the noun decks.
+  4. *Genus & Plural* — suffix and plural-type shares computed from the noun decks.
   Then the connector relations Satzverbindungen lacks (time, purpose, result, paired connectors).
   The example sentences in `praepositionen.yaml` `contractions[]` and `cases.yaml`
   `prepositions.*[]` are plain strings with no translation; giving them one is a schema change.

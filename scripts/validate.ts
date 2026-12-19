@@ -31,6 +31,7 @@ import {
   listeningPlanSchema,
   listeningAudioPath,
   type ReferenceData,
+  type Level,
   type Discovery,
   type ExerciseSet,
   type Reading,
@@ -1002,6 +1003,60 @@ for (const { file, data } of references.values()) {
         `form "${form.id}" claims ${form.level}, but the earliest topic teaching any of its ` +
           `focus tags is ${LEVELS[earliest]} — a reference page may show later language early, never earlier`,
       );
+  }
+}
+
+// The Adjektivendungen page badges every section with the level at which the course first expects
+// it — the same claim Zeitformen makes per form, held the same way: a section's tags must be real,
+// its level may not precede the earliest topic teaching any of them, and a table row (a Genitiv
+// added later) may not claim an earlier level than its table. Every section's tags also appear in
+// the page-level `focus`, which is the edge the topics read to link here.
+for (const { file, data } of references.values()) {
+  if (data.id !== 'adjektivendungen') continue;
+  const pageFocus = new Set(data.focus);
+  const sections: { name: string; level: Level; focus: string[] }[] = [
+    { name: 'decision', ...data.decision },
+    ...data.paradigms.map((p) => ({ name: `paradigm "${p.id}"`, ...p })),
+    { name: 'en_zone', ...data.en_zone },
+    { name: 'participles', ...data.participles },
+    { name: 'participles.extended', ...data.participles.extended },
+    { name: 'comparison', ...data.comparison },
+    ...data.mistakes.map((m, i) => ({ name: `mistake ${i + 1}`, ...m })),
+  ];
+  for (const section of sections) {
+    let earliest: number | undefined;
+    for (const tag of section.focus) {
+      if (!pageFocus.has(tag))
+        fail(file, `${section.name} names focus "${tag}", which the page-level focus lacks`);
+      const topic = topics.get(focusIntroducedBy[tag] ?? '');
+      if (!topic) {
+        fail(file, `${section.name}: focus "${tag}" is not introduced by any topic`);
+        continue;
+      }
+      const rank = LEVELS.indexOf(topic.data.level);
+      if (earliest === undefined || rank < earliest) earliest = rank;
+    }
+    if (earliest !== undefined && LEVELS.indexOf(section.level) < earliest)
+      fail(
+        file,
+        `${section.name} claims ${section.level}, but the earliest topic teaching its focus tags is ` +
+          `${LEVELS[earliest]} — a reference page may show later language early, never earlier`,
+      );
+  }
+  for (const paradigm of data.paradigms) {
+    const floor = LEVELS.indexOf(paradigm.level);
+    for (const row of paradigm.rows)
+      if (LEVELS.indexOf(row.level) < floor)
+        fail(
+          file,
+          `paradigm "${paradigm.id}" ${row.case} row claims ${row.level}, before its table's ${paradigm.level}`,
+        );
+    for (const word of paradigm.words)
+      if (LEVELS.indexOf(word.level) < floor)
+        fail(
+          file,
+          `paradigm "${paradigm.id}" word "${word.de}" claims ${word.level}, before its table's ${paradigm.level}`,
+        );
   }
 }
 

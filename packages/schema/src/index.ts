@@ -2291,6 +2291,204 @@ export const wordUsesReferenceSchema = z
   });
 export type WordUsesReference = z.infer<typeof wordUsesReferenceSchema>;
 
+/**
+ * Adjective endings and participles on one page (content/reference-data/adjektivendungen.yaml).
+ *
+ * The course teaches the endings in four steps — after der and ein at A2, without an article at
+ * B1, the comparative and the participles before a noun at B1, the system and the quantifiers at
+ * B2 — and each step has its own table in its own article. This page puts them in the order of
+ * the one decision behind them: does the article word already show the case-and-gender signal?
+ *
+ * The shape is stricter than the other reference files on purpose. A paradigm table is exactly
+ * where a missing cell or an untranslated example survives unnoticed, so every table must have
+ * its four cases in order and all sixteen cells, and every German example carries EN, RU and UK.
+ * Each section names the focus tags that teach it; the validator holds its `level` to the first
+ * level that teaches any of them (the Zeitformen rule), and `tests/adjektivendungen.test.ts`
+ * re-derives every cell from the signal rule.
+ */
+const fullExampleSchema = referenceExampleSchema.extend({ uk: z.string().min(1) });
+/** an explanation the page shows in every explanation language, German-medium included */
+const fourLanguageSchema = bilingualSchema.extend({
+  uk: z.string().min(1),
+  de: z.string().min(1),
+});
+const fourTitleSchema = z.object({
+  de: z.string().min(1),
+  en: z.string().min(1),
+  ru: z.string().min(1),
+  uk: z.string().min(1),
+});
+/** recognition only: shown so the picture is complete, never claimed as a production target */
+const adjectiveStatusSchema = z.enum(['productive', 'receptive']);
+
+export const ADJECTIVE_CASES = ['Nominativ', 'Akkusativ', 'Dativ', 'Genitiv'] as const;
+export const ADJECTIVE_GENDERS = ['m', 'f', 'n', 'pl'] as const;
+export const ADJECTIVE_PARADIGMS = ['nach-der', 'nach-ein', 'ohne-artikel'] as const;
+
+const adjectiveCellSchema = z.object(
+  {
+    ending: z.enum(['-e', '-en', '-er', '-es', '-em']),
+    /** a short noun group showing the ending, e.g. "dem guten Wein" */
+    phrase: z.string().min(1),
+    /** true where the adjective itself carries the case-and-gender signal */
+    signal: z.boolean().default(false),
+  },
+  {
+    error: (issue) =>
+      issue.input === undefined ? 'missing cell: a paradigm table has all 16 cells' : undefined,
+  },
+);
+
+const adjectiveParadigmSchema = z.object({
+  id: z.enum(ADJECTIVE_PARADIGMS),
+  title: fourTitleSchema,
+  level: levelSchema,
+  focus: z.array(slug).min(1),
+  /** the adjective every cell declines, so the phrases differ only where the ending does */
+  adjective: z.string().min(1),
+  explanation: fourLanguageSchema,
+  /** the article words that select this table */
+  words: z
+    .array(
+      z.object({
+        de: z.string().min(1),
+        level: levelSchema,
+        note: fourLanguageSchema.optional(),
+      }),
+    )
+    .min(1),
+  rows: z.array(
+    z.object({
+      case: z.enum(ADJECTIVE_CASES),
+      /** later than the table's own level where the course adds the case later (Genitiv) */
+      level: levelSchema,
+      cells: z.object({
+        m: adjectiveCellSchema,
+        f: adjectiveCellSchema,
+        n: adjectiveCellSchema,
+        pl: adjectiveCellSchema,
+      }),
+    }),
+  ),
+});
+
+export const adjektivendungenReferenceSchema = z
+  .object({
+    id: z.literal('adjektivendungen'),
+    /** Focus tags this page tabulates — the derived Referenz→topic edge (ADR 0001). */
+    focus: z.array(slug).min(1),
+    intro: fourLanguageSchema,
+    /** Section 1: the one question all three tables answer. */
+    decision: z.object({
+      level: levelSchema,
+      focus: z.array(slug).min(1),
+      explanation: fourLanguageSchema,
+      /** the definite-article forms whose last letter is the signal */
+      signals: z.array(z.string().min(2)).min(1),
+      /** one noun, three article situations: der gute Wein · ein guter Wein · guter Wein */
+      triple: z
+        .array(
+          fullExampleSchema.extend({
+            carrier: z.enum(['artikel', 'adjektiv']),
+            note: fourLanguageSchema,
+          }),
+        )
+        .length(3),
+    }),
+    /** Section 2: the three paradigms, in the order nach-der, nach-ein, ohne-artikel. */
+    paradigms: z.array(adjectiveParadigmSchema).length(3),
+    /** Section 3: the quick rule; its grid is derived on the page from the first two tables. */
+    en_zone: z.object({
+      level: levelSchema,
+      focus: z.array(slug).min(1),
+      explanation: fourLanguageSchema,
+      /** what changes without an article word, where the quick rule stops working */
+      without_article: fourLanguageSchema,
+    }),
+    /** Section 4: Partizip I and II before a noun. */
+    participles: z.object({
+      level: levelSchema,
+      focus: z.array(slug).min(1),
+      explanation: fourLanguageSchema,
+      kinds: z
+        .array(
+          z.object({
+            name_de: z.enum(['Partizip I', 'Partizip II']),
+            formula: z.string().min(1),
+            meaning: fourLanguageSchema,
+            /** the relative clause behind the attribute: die Katze, die schläft */
+            test: z.string().min(1),
+            examples: z.array(fullExampleSchema).min(2),
+            note: fourLanguageSchema.optional(),
+          }),
+        )
+        .length(2),
+      /** one participle through several cells, to show the endings are the adjective's */
+      endings: z.array(z.string().min(1)).min(2),
+      extended: z.object({
+        level: levelSchema,
+        status: adjectiveStatusSchema,
+        focus: z.array(slug).min(1),
+        explanation: fourLanguageSchema,
+        examples: z
+          .array(
+            fullExampleSchema.extend({
+              /** the attribute unpacked into the relative clause it stands for */
+              relative: z.string().min(1),
+            }),
+          )
+          .min(1),
+      }),
+    }),
+    /** Section 5: comparative and superlative before a noun. */
+    comparison: z.object({
+      level: levelSchema,
+      focus: z.array(slug).min(1),
+      explanation: fourLanguageSchema,
+      stems: z
+        .array(
+          z.object({
+            base: z.string().min(1),
+            komparativ: z.string().min(1),
+            superlativ: z.string().min(1),
+          }),
+        )
+        .min(2),
+      examples: z.array(fullExampleSchema).min(2),
+    }),
+    /** Section 6: the mistakes a Russian- or English-speaking learner makes. */
+    mistakes: z
+      .array(
+        z.object({
+          level: levelSchema,
+          focus: z.array(slug).min(1),
+          wrong: z.string().min(1),
+          right: fullExampleSchema,
+          reason: fourLanguageSchema,
+        }),
+      )
+      .min(3)
+      .max(5),
+  })
+  .superRefine((data, ctx) => {
+    for (const [p, paradigm] of data.paradigms.entries()) {
+      if (paradigm.id !== ADJECTIVE_PARADIGMS[p])
+        ctx.addIssue({
+          code: 'custom',
+          path: ['paradigms', p, 'id'],
+          message: `table ${p + 1} must be "${ADJECTIVE_PARADIGMS[p]}" — the page reads them in this order`,
+        });
+      const cases = paradigm.rows.map((row) => row.case).join(', ');
+      if (cases !== ADJECTIVE_CASES.join(', '))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['paradigms', p, 'rows'],
+          message: `rows are [${cases}]; a paradigm table has the four cases ${ADJECTIVE_CASES.join(', ')} in this order, 16 cells`,
+        });
+    }
+  });
+export type AdjektivendungenReference = z.infer<typeof adjektivendungenReferenceSchema>;
+
 export const referenceDataSchema = z.discriminatedUnion('id', [
   caseReferenceSchema,
   pronominalAdverbReferenceSchema,
@@ -2300,6 +2498,7 @@ export const referenceDataSchema = z.discriminatedUnion('id', [
   briefeReferenceSchema,
   zeitformenReferenceSchema,
   wordUsesReferenceSchema,
+  adjektivendungenReferenceSchema,
 ]);
 export type ReferenceData = z.infer<typeof referenceDataSchema>;
 

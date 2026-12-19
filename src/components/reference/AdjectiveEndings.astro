@@ -1,0 +1,437 @@
+---
+/**
+ * The Adjektivendungen reference (adjektivendungenReferenceSchema), in six independently
+ * embeddable blocks, in the order the page teaches them: the decision, the three tables, the -en
+ * zone, participles, comparatives, mistakes.
+ *
+ * The -en-zone grid is derived here rather than written in the YAML: it is computed from the first
+ * two tables, so the quick rule can never disagree with the tables it summarises. Each section's
+ * level badge and taught-in chips come from SectionMeta.astro.
+ *
+ * The paradigm tables are a compact five-column grid that fits a 390 px phone without sideways
+ * scrolling: short case and gender labels below `sm`, the ending large and the phrase small.
+ */
+import { getEntry } from 'astro:content';
+import {
+  ADJECTIVE_CASES,
+  ADJECTIVE_GENDERS,
+  adjektivendungenReferenceSchema,
+  type Level,
+} from '@da/schema';
+
+type View = 'decision' | 'paradigms' | 'en-zone' | 'participles' | 'comparison' | 'mistakes';
+interface Props {
+  view: View;
+}
+const { view } = Astro.props;
+
+const entry = await getEntry('referenceData', 'adjektivendungen');
+if (!entry) throw new Error('Missing canonical adjektivendungen reference data');
+const data = adjektivendungenReferenceSchema.parse(entry.data);
+
+const levelClasses: Record<Level, string> = {
+  A1: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+  A2: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+  B1: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+  B2: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300',
+};
+const badge = 'inline-block rounded px-1.5 py-0.5 text-[10px] font-bold leading-none';
+
+const CASE_SHORT: Record<(typeof ADJECTIVE_CASES)[number], string> = {
+  Nominativ: 'Nom',
+  Akkusativ: 'Akk',
+  Dativ: 'Dat',
+  Genitiv: 'Gen',
+};
+const GENDER_LABEL: Record<(typeof ADJECTIVE_GENDERS)[number], { short: string; long: string }> = {
+  m: { short: 'm', long: 'maskulin' },
+  f: { short: 'f', long: 'feminin' },
+  n: { short: 'n', long: 'neutral' },
+  pl: { short: 'Pl', long: 'Plural' },
+};
+
+/** Split a phrase so the adjective's ending can be emphasised: "dem guten Wein" → [dem gut, en, Wein]. */
+function splitEnding(phrase: string, stem: string, ending: string) {
+  const suffix = ending.replace(/^-/, '');
+  const words = phrase.split(' ');
+  const i = words.findIndex((w) => w === stem + suffix);
+  if (i < 0) return { before: phrase, ending: '', after: '' };
+  return {
+    before: [...words.slice(0, i), stem].join(' '),
+    ending: suffix,
+    after: words.slice(i + 1).join(' '),
+  };
+}
+
+const stem = data.paradigms[0]!.adjective;
+
+/** The quick rule's grid: an ending shared by both article tables, or the pair where they differ. */
+const [derTable, einTable] = data.paradigms;
+const zone = ADJECTIVE_CASES.map((c, r) => ({
+  case: c,
+  cells: ADJECTIVE_GENDERS.map((g) => {
+    const der = derTable!.rows[r]!.cells[g].ending;
+    const ein = einTable!.rows[r]!.cells[g].ending;
+    return { der, ein, en: der === '-en' && ein === '-en' };
+  }),
+}));
+
+const receptiveLabel = {
+  en: 'recognise only',
+  ru: 'только узнавать',
+  uk: 'лише впізнавати',
+  de: 'rezeptiv',
+};
+---
+
+{view === 'decision' && (
+  <div>
+    <p class="max-w-3xl leading-relaxed">
+      <span class="lang-en">{data.decision.explanation.en}</span>
+      <span class="lang-ru">{data.decision.explanation.ru}</span>
+      <span class="lang-uk">{data.decision.explanation.uk}</span>
+      <span class="lang-de">{data.decision.explanation.de}</span>
+    </p>
+    <p lang="de" class="mt-4 flex flex-wrap gap-2 font-mono text-lg">
+      {data.decision.signals.map((form) => (
+        <span class="rounded bg-stone-100 px-2 py-0.5 dark:bg-stone-800">{form.slice(0, -1)}<strong class="text-amber-700 dark:text-amber-400">{form.slice(-1)}</strong></span>
+      ))}
+    </p>
+    <div class="mt-5 grid gap-3 sm:grid-cols-3">
+      {data.decision.triple.map((item) => {
+        const words = item.de.split(' ');
+        const adjIndex = words.findIndex((w) => w.startsWith(stem));
+        return (
+          <div class:list={['rounded-xl border p-4', item.carrier === 'adjektiv' ? 'border-amber-300 bg-amber-50 dark:border-amber-700 dark:bg-amber-950/30' : 'border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-800']}>
+            <p lang="de" class="text-xl font-semibold">
+              {words.map((word, i) => {
+                if (item.carrier === 'artikel' && i === 0)
+                  return <>{word.slice(0, -1)}<strong class="text-amber-700 dark:text-amber-400">{word.slice(-1)}</strong>{' '}</>;
+                if (item.carrier === 'adjektiv' && i === adjIndex)
+                  return <>{stem}<strong class="text-amber-700 dark:text-amber-400">{word.slice(stem.length)}</strong>{' '}</>;
+                return <>{word}{i < words.length - 1 ? ' ' : ''}</>;
+              })}
+            </p>
+            <p class="mt-1 text-xs text-stone-500">
+              <span class="lang-en">{item.en}</span>
+              <span class="lang-ru">{item.ru}</span>
+              <span class="lang-uk">{item.uk}</span>
+            </p>
+            <p class="mt-2 text-sm text-stone-700 dark:text-stone-300">
+              <span class="lang-en">{item.note.en}</span>
+              <span class="lang-ru">{item.note.ru}</span>
+              <span class="lang-uk">{item.note.uk}</span>
+              <span class="lang-de">{item.note.de}</span>
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+)}
+
+{view === 'paradigms' && (
+  <div class="space-y-10">
+    <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-3 w-3 rounded-sm border border-amber-400 bg-amber-100 dark:border-amber-600 dark:bg-amber-900/60"></span>
+        <span class="lang-en">the adjective carries the signal</span>
+        <span class="lang-ru">сигнал несёт прилагательное</span>
+        <span class="lang-uk">сигнал несе прикметник</span>
+        <span class="lang-de">Das Adjektiv trägt das Signal.</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-3 w-3 rounded-sm border border-stone-200 bg-white dark:border-stone-600 dark:bg-stone-800"></span>
+        <span class="lang-en">weak ending: the article word carries it</span>
+        <span class="lang-ru">слабое окончание: сигнал на артиклевом слове</span>
+        <span class="lang-uk">слабке закінчення: сигнал на артиклевому слові</span>
+        <span class="lang-de">schwache Endung: Das Artikelwort trägt es.</span>
+      </span>
+    </p>
+    {data.paradigms.map((paradigm) => (
+      <section id={paradigm.id} class="scroll-mt-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <h3 lang="de" class="text-xl font-bold">{paradigm.title.de}</h3>
+          <span class:list={[badge, levelClasses[paradigm.level]]}>{paradigm.level}</span>
+        </div>
+        <p class="mt-0.5 text-xs font-semibold uppercase tracking-wide text-amber-700">
+          <span class="lang-en">{paradigm.title.en}</span>
+          <span class="lang-ru">{paradigm.title.ru}</span>
+          <span class="lang-uk">{paradigm.title.uk}</span>
+        </p>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+          <span class="lang-en">{paradigm.explanation.en}</span>
+          <span class="lang-ru">{paradigm.explanation.ru}</span>
+          <span class="lang-uk">{paradigm.explanation.uk}</span>
+          <span class="lang-de">{paradigm.explanation.de}</span>
+        </p>
+        <ul class="mt-3 grid gap-1 text-sm sm:grid-cols-2">
+          {paradigm.words.map((word) => (
+            <li class="flex flex-wrap items-baseline gap-x-2">
+              <strong lang="de">{word.de}</strong>
+              {word.level !== paradigm.level && <span class:list={[badge, levelClasses[word.level]]}>{word.level}</span>}
+              {word.note && (
+                <span class="text-xs text-stone-500">
+                  <span class="lang-en">{word.note.en}</span>
+                  <span class="lang-ru">{word.note.ru}</span>
+                  <span class="lang-uk">{word.note.uk}</span>
+                  <span class="lang-de">{word.note.de}</span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-4 overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700">
+          <table class="w-full table-fixed border-collapse text-sm">
+            <thead class="bg-stone-50 text-left dark:bg-stone-800">
+              <tr>
+                <th class="w-12 px-1.5 py-2 font-semibold sm:w-32 sm:px-3"><span class="sr-only">Kasus</span></th>
+                {ADJECTIVE_GENDERS.map((g) => (
+                  <th lang="de" class="px-1.5 py-2 font-semibold sm:px-3">
+                    <span class="sm:hidden">{GENDER_LABEL[g].short}</span>
+                    <span class="hidden sm:inline">{GENDER_LABEL[g].long}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {paradigm.rows.map((row) => (
+                <tr class="border-t border-stone-200 align-top dark:border-stone-700">
+                  <th lang="de" class="bg-stone-50 px-1.5 py-2 text-left text-xs font-semibold dark:bg-stone-800 sm:px-3 sm:text-sm">
+                    <abbr title={row.case} class="no-underline sm:hidden">{CASE_SHORT[row.case]}</abbr>
+                    <span class="hidden sm:inline">{row.case}</span>
+                    {row.level !== paradigm.level && <span class:list={[badge, 'mt-1 block w-fit sm:ml-1.5 sm:mt-0 sm:inline-block', levelClasses[row.level]]}>{row.level}</span>}
+                  </th>
+                  {ADJECTIVE_GENDERS.map((g) => {
+                    const cell = row.cells[g];
+                    const parts = splitEnding(cell.phrase, paradigm.adjective, cell.ending);
+                    return (
+                      <td lang="de" class:list={['px-1.5 py-2 sm:px-3', cell.signal && 'bg-amber-50 dark:bg-amber-950/40']}>
+                        <span class:list={['block font-mono text-base font-bold leading-tight sm:text-lg', cell.signal ? 'text-amber-700 dark:text-amber-400' : 'text-stone-500 dark:text-stone-400']}>{cell.ending}</span>
+                        <span class="mt-0.5 block text-xs leading-snug text-stone-700 sm:text-sm dark:text-stone-300">{parts.before}<strong class:list={[cell.signal ? 'text-amber-700 dark:text-amber-400' : 'text-stone-900 dark:text-stone-100']}>{parts.ending}</strong>{parts.after && ' '}{parts.after}</span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+  </div>
+)}
+
+{view === 'en-zone' && (
+  <div>
+    <p class="max-w-3xl leading-relaxed">
+      <span class="lang-en">{data.en_zone.explanation.en}</span>
+      <span class="lang-ru">{data.en_zone.explanation.ru}</span>
+      <span class="lang-uk">{data.en_zone.explanation.uk}</span>
+      <span class="lang-de">{data.en_zone.explanation.de}</span>
+    </p>
+    <div class="mt-4 max-w-xl overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700">
+      <table class="w-full table-fixed border-collapse text-sm">
+        <thead class="bg-stone-50 text-left dark:bg-stone-800">
+          <tr>
+            <th class="w-12 px-1.5 py-2 sm:w-28 sm:px-3"><span class="sr-only">Kasus</span></th>
+            {ADJECTIVE_GENDERS.map((g) => (
+              <th lang="de" class="px-1.5 py-2 font-semibold sm:px-3">
+                <span class="sm:hidden">{GENDER_LABEL[g].short}</span>
+                <span class="hidden sm:inline">{GENDER_LABEL[g].long}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {zone.map((row) => (
+            <tr class="border-t border-stone-200 dark:border-stone-700">
+              <th lang="de" class="bg-stone-50 px-1.5 py-2 text-left text-xs font-semibold dark:bg-stone-800 sm:px-3 sm:text-sm">
+                <abbr title={row.case} class="no-underline sm:hidden">{CASE_SHORT[row.case]}</abbr>
+                <span class="hidden sm:inline">{row.case}</span>
+              </th>
+              {row.cells.map((cell) => (
+                <td lang="de" class:list={['whitespace-nowrap px-1.5 py-2 font-mono sm:px-3', cell.en ? 'text-stone-400' : 'bg-amber-50 font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-300']}>
+                  {cell.en ? '-en' : cell.der === cell.ein ? cell.der : <>{cell.der}<span class="font-normal text-stone-400">/</span>{cell.ein}</>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-xs text-stone-500">
+      <span class="lang-en">Where two endings stand, the first follows a der-word and the second an ein-word.</span>
+      <span class="lang-ru">Где стоят два окончания, первое — после der-слова, второе — после ein-слова.</span>
+      <span class="lang-uk">Де стоять два закінчення, перше — після der-слова, друге — після ein-слова.</span>
+      <span class="lang-de">Wo zwei Endungen stehen, gilt die erste nach der-Wörtern, die zweite nach ein-Wörtern.</span>
+    </p>
+    <p class="mt-4 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm dark:border-amber-800 dark:bg-amber-950/40">
+      <span class="lang-en">{data.en_zone.without_article.en}</span>
+      <span class="lang-ru">{data.en_zone.without_article.ru}</span>
+      <span class="lang-uk">{data.en_zone.without_article.uk}</span>
+      <span class="lang-de">{data.en_zone.without_article.de}</span>
+    </p>
+  </div>
+)}
+
+{view === 'participles' && (
+  <div>
+    <p class="max-w-3xl leading-relaxed">
+      <span class="lang-en">{data.participles.explanation.en}</span>
+      <span class="lang-ru">{data.participles.explanation.ru}</span>
+      <span class="lang-uk">{data.participles.explanation.uk}</span>
+      <span class="lang-de">{data.participles.explanation.de}</span>
+    </p>
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+      {data.participles.kinds.map((kind) => (
+        <article class="rounded-xl border border-stone-200 bg-white p-5 dark:border-stone-700 dark:bg-stone-800">
+          <h3 lang="de" class="text-lg font-bold">{kind.name_de}</h3>
+          <p class="mt-1"><code lang="de" class="text-xs">{kind.formula}</code></p>
+          <p class="mt-3 text-sm leading-relaxed">
+            <span class="lang-en">{kind.meaning.en}</span>
+            <span class="lang-ru">{kind.meaning.ru}</span>
+            <span class="lang-uk">{kind.meaning.uk}</span>
+            <span class="lang-de">{kind.meaning.de}</span>
+          </p>
+          <p lang="de" class="mt-2 text-sm text-stone-500">= {kind.test}</p>
+          <ul class="mt-3 space-y-2">
+            {kind.examples.map((example) => (
+              <li class="rounded-lg bg-stone-50 px-3 py-2 dark:bg-stone-900/60">
+                <span lang="de" class="block font-medium">{example.de}</span>
+                <span class="block text-xs text-stone-500">
+                  <span class="lang-en">{example.en}</span>
+                  <span class="lang-ru">{example.ru}</span>
+                  <span class="lang-uk">{example.uk}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          {kind.note && (
+            <p class="mt-3 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+              <span class="lang-en">{kind.note.en}</span>
+              <span class="lang-ru">{kind.note.ru}</span>
+              <span class="lang-uk">{kind.note.uk}</span>
+              <span class="lang-de">{kind.note.de}</span>
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+    <p class="mt-4 text-sm text-stone-600 dark:text-stone-300">
+      <span class="lang-en">Same endings as any adjective:</span>
+      <span class="lang-ru">Окончания те же, что у любого прилагательного:</span>
+      <span class="lang-uk">Закінчення ті самі, що в будь-якого прикметника:</span>
+      <span class="lang-de">Dieselben Endungen wie bei jedem Adjektiv:</span>
+    </p>
+    <p lang="de" class="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-medium">
+      {data.participles.endings.map((phrase, i) => (
+        <span>{phrase}{i < data.participles.endings.length - 1 && <span class="ml-3 text-stone-300" aria-hidden="true">·</span>}</span>
+      ))}
+    </p>
+
+    <article class="mt-6 rounded-xl border border-dashed border-stone-300 p-5 dark:border-stone-600">
+      <div class="flex flex-wrap items-center gap-2">
+        <h3 lang="de" class="text-lg font-bold">Erweiterte Attribute</h3>
+        <span class:list={[badge, levelClasses[data.participles.extended.level]]}>{data.participles.extended.level}</span>
+        {data.participles.extended.status === 'receptive' && (
+          <span class="rounded bg-stone-100 px-2 py-0.5 text-[10px] uppercase tracking-wide text-stone-500 dark:bg-stone-700 dark:text-stone-300">
+            <span class="lang-en">{receptiveLabel.en}</span>
+            <span class="lang-ru">{receptiveLabel.ru}</span>
+            <span class="lang-uk">{receptiveLabel.uk}</span>
+            <span class="lang-de">{receptiveLabel.de}</span>
+          </span>
+        )}
+      </div>
+      <p class="mt-3 text-sm leading-relaxed">
+        <span class="lang-en">{data.participles.extended.explanation.en}</span>
+        <span class="lang-ru">{data.participles.extended.explanation.ru}</span>
+        <span class="lang-uk">{data.participles.extended.explanation.uk}</span>
+        <span class="lang-de">{data.participles.extended.explanation.de}</span>
+      </p>
+      <ul class="mt-3 space-y-2">
+        {data.participles.extended.examples.map((example) => (
+          <li class="rounded-lg bg-stone-50 px-3 py-2 dark:bg-stone-900/60">
+            <span lang="de" class="block font-medium">{example.de}</span>
+            <span lang="de" class="block text-sm text-stone-500">= {example.relative}</span>
+            <span class="block text-xs text-stone-500">
+              <span class="lang-en">{example.en}</span>
+              <span class="lang-ru">{example.ru}</span>
+              <span class="lang-uk">{example.uk}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  </div>
+)}
+
+{view === 'comparison' && (
+  <div>
+    <p class="max-w-3xl leading-relaxed">
+      <span class="lang-en">{data.comparison.explanation.en}</span>
+      <span class="lang-ru">{data.comparison.explanation.ru}</span>
+      <span class="lang-uk">{data.comparison.explanation.uk}</span>
+      <span class="lang-de">{data.comparison.explanation.de}</span>
+    </p>
+    <div class="mt-4 max-w-md overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700">
+      <table lang="de" class="w-full border-collapse text-sm">
+        <thead class="bg-stone-50 text-left dark:bg-stone-800">
+          <tr>
+            <th class="px-3 py-2 font-semibold">Grundform</th>
+            <th class="px-3 py-2 font-semibold">Komparativ</th>
+            <th class="px-3 py-2 font-semibold">Superlativ</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.comparison.stems.map((row) => (
+            <tr class="border-t border-stone-200 dark:border-stone-700">
+              <td class="px-3 py-2">{row.base}</td>
+              <td class="px-3 py-2 font-mono">{row.komparativ}<span class="text-amber-700 dark:text-amber-400">…</span></td>
+              <td class="px-3 py-2 font-mono">{row.superlativ}<span class="text-amber-700 dark:text-amber-400">…</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      {data.comparison.examples.map((example) => (
+        <div class="rounded-lg bg-stone-50 p-3 dark:bg-stone-900/60">
+          <p lang="de" class="font-medium">{example.de}</p>
+          <p class="mt-1 text-xs text-stone-500">
+            <span class="lang-en">{example.en}</span>
+            <span class="lang-ru">{example.ru}</span>
+            <span class="lang-uk">{example.uk}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
+{view === 'mistakes' && (
+  <div class="grid gap-3">
+    {data.mistakes.map((mistake) => (
+      <article class="rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-700 dark:bg-stone-800">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <p lang="de" class="text-stone-500"><span aria-hidden="true">❌ </span><s>{mistake.wrong}</s></p>
+            <p lang="de" class="mt-1 font-medium"><span aria-hidden="true">✅ </span>{mistake.right.de}</p>
+            <p class="mt-0.5 text-xs text-stone-500">
+              <span class="lang-en">{mistake.right.en}</span>
+              <span class="lang-ru">{mistake.right.ru}</span>
+              <span class="lang-uk">{mistake.right.uk}</span>
+            </p>
+          </div>
+          <span class:list={[badge, levelClasses[mistake.level]]}>{mistake.level}</span>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+          <span class="lang-en">{mistake.reason.en}</span>
+          <span class="lang-ru">{mistake.reason.ru}</span>
+          <span class="lang-uk">{mistake.reason.uk}</span>
+          <span class="lang-de">{mistake.reason.de}</span>
+        </p>
+      </article>
+    ))}
+  </div>
+)}
