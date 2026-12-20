@@ -114,7 +114,6 @@ describe('chrome strings table', () => {
     expect(t('reading.questions', 'de')).toBe('Fragen zum Text');
     expect(t('reading.gist', 'de')).toBe('Worum geht es?');
     // Flashcard furniture.
-    expect(t('flashcards.dirListen', 'de')).toBe('🔊 Hören → Schreiben');
     expect(t('flashcards.typePlaceholder', 'de')).toBe('Auf Deutsch …');
     expect(t('flashcards.typedCorrect', 'de')).toBe('✓ Richtig!');
     expect(t('flashcards.typedWrong', 'de')).toBe('✗ Falsch');

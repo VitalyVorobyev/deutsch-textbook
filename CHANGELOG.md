@@ -19,6 +19,18 @@ GitHub Release notes.
   it) and 5 to 30 for Formen & Muster (5 unless you change it; it was fixed at 5). The session's
   card steps grow with the number you choose. A stored choice of 25 words now reads as 30.
 
+### Changed
+
+- **Word cards no longer turn into dictation.** A card that shows a German word is always read:
+  you recall the meaning, reveal it and grade yourself. Listening stays in the listening exercises
+  and the exam practice.
+- **A quieter topic header.** The status badge sits on one line with the level and kind. What is
+  still missing for *Gemeistert* opens from a small **?** beside the badge — tap it on a phone or
+  tablet, hover it with a mouse — instead of a box above the title. *Als gelernt markieren* is a
+  plain text button.
+- In the profile menu, the note on how new cards add to later reviews is behind a **?** next to
+  *Neue Karten pro Tag*.
+
 ### Fixed
 
 - The Windows installer builds again: two checks that failed only on Windows are corrected.

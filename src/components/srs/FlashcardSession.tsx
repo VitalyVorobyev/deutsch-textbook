@@ -22,7 +22,6 @@ import { recordMiss, requeueAfter, type MissRecord } from '../../lib/requeue';
 import ProgressLoadError from '../ProgressLoadError';
 import { cardMeaning, getDailyNewCardsFor, pick, retireCardInputMode } from '../../lib/prefs';
 import { cardPresentation } from '../../lib/card-presentation';
-import { localDateString } from '../../lib/local-date';
 import { withBase } from '../../lib/url';
 import { t, type StringKey } from '../../lib/strings';
 import {
@@ -33,7 +32,6 @@ import {
   shownAnswer,
   type AnswerVerdict,
 } from '../../lib/typing';
-import { SLOW_RATE, speakGerman, ttsAvailable } from '../../lib/speech';
 import SpeakerButton from '../SpeakerButton';
 import LoadingNote from '../LoadingNote';
 import ReportMistake from '../ReportMistake';
@@ -123,10 +121,6 @@ export default function FlashcardSession({
   const [loadError, setLoadError] = useState(false);
   const [loadRound, setLoadRound] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const canTts = ttsAvailable();
-  // The day the presentation mix is read for, fixed at mount: a session that runs past midnight
-  // keeps showing each card in the form it began with.
-  const [day] = useState(() => localDateString());
   const [typed, setTyped] = useState('');
   const [verdict, setVerdict] = useState<AnswerVerdict | null>(null);
   const [stats, setStats] = useState<SessionStats>({ reviewed: 0, again: 0 });
@@ -137,8 +131,6 @@ export default function FlashcardSession({
   const submitTs = useRef(0);
   // ensures onFinished fires at most once per mounted session
   const finishedFired = useRef(false);
-  // iOS allows programmatic TTS only after one user-gesture speak — track it
-  const hasPlayedManually = useRef(false);
   // This session's misses per card: the retry gap shrinks with each one (src/lib/requeue.ts).
   const misses = useRef(new Map<string, MissRecord>());
   // The frame each Muster card was first shown with this session: a retry after "Again" shows the
@@ -214,32 +206,16 @@ export default function FlashcardSession({
   }, [cards, gate, presetQueue, loadRound, family]);
 
   const card = queue?.[0];
-  // Production (x-de) cards are typed; a share of recognition (de-x) cards is heard and typed as
-  // dictation, the rest are read and self-graded (src/lib/card-presentation.ts). A production card
-  // is never heard — hearing the answer would spoil recall.
-  const presentation = card ? cardPresentation(card, day, canTts) : 'read';
-  const listening = presentation === 'listen';
-  const typing = presentation !== 'read';
+  // Production (x-de) cards are typed; recognition (de-x) cards are read and self-graded
+  // (src/lib/card-presentation.ts).
+  const typing = card ? cardPresentation(card) === 'typed' : false;
   const answered = typing ? verdict !== null : revealed;
-  // The direction label only where nothing else on the card says it: a German word on the front
-  // is plainly German, and the typed answer's placeholder already reads "Auf Deutsch …". A heard
-  // card has no front, so the label is its only cue.
-  const dirLabel: StringKey | null = listening ? 'flashcards.dirListen' : null;
   const suggested: Grade = verdict?.kind === 'correct' ? Rating.Good : Rating.Again;
 
   // Focus the answer field whenever a typed card is waiting for input.
   useEffect(() => {
     if (typing && verdict === null) inputRef.current?.focus();
   }, [typing, verdict, card?.id]);
-
-  // Dictation auto-play for each new card — only after the learner has tapped
-  // play once (iOS unlocks speechSynthesis on the first user-gesture speak).
-  useEffect(() => {
-    if (listening && verdict === null && card && hasPlayedManually.current) {
-      speakGerman(shownAnswer(card));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [card?.id, listening, verdict === null]);
 
   // Keyboard grading once the back side is visible: number keys pick a grade
   // (bounded to GRADE_BUTTONS so 3/4 don't index past the array),
@@ -313,17 +289,15 @@ export default function FlashcardSession({
   // The meaning side: compact EN plus the explanation-language gloss when one
   // exists; otherwise full EN. `en · ru` today, `en · uk` where a wave authored
   // it, EN alone under 'uk' without a gloss and always under 'de'.
-  // Used by the x-de front and the de-x back only; the de-x front stays the
-  // German answer, and dictation keeps its behavior (the German side is the
-  // hidden audio prompt, so the visible "front" after answering is the
-  // meaning). Display-only: card identity never carries a gloss language.
+  // Used by the x-de front and the de-x back only; the de-x front is the
+  // German answer. Display-only: card identity never carries a gloss language.
   const meaning = cardMeaning(lang, {
     en: card.en,
     enCompact: card.enCompact,
     ru: card.ru,
     uk: card.uk,
   });
-  const front = card.dir === 'de-x' && !listening ? answerDe : meaning;
+  const front = card.dir === 'de-x' ? answerDe : meaning;
   // The way back to the Karten page, on a run started there; the daily session passes no href.
   const backLink = backHref ? (
     <a
@@ -410,8 +384,7 @@ export default function FlashcardSession({
   const givenNorm = normalizeTyped(typed);
   const hint = verdict ? verdictHint(verdict, answerDe, givenNorm) : null;
 
-  // Back side only: on an x-de card, and on a de-x card in dictation mode, the
-  // Lautschrift on the front would give the answer away.
+  // Back side only: on an x-de card the Lautschrift on the front would give the answer away.
   const backDetails = (
     <>
       {(card.ipa || card.deDetail) && (
@@ -542,45 +515,15 @@ export default function FlashcardSession({
         />
       ) : (
         <div className="rounded-lg border border-stone-200 bg-white p-3 dark:border-stone-700 dark:bg-stone-800 sm:p-8">
-          {dirLabel && (
-            <p className="text-center text-xs uppercase tracking-wide text-stone-400">
-              {t(dirLabel, uiLang)}
-            </p>
-          )}
-          {listening && verdict === null ? (
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  hasPlayedManually.current = true;
-                  speakGerman(answerDe);
-                }}
-                className="min-h-11 rounded-md bg-stone-800 px-5 py-2 font-semibold text-white hover:bg-stone-700 sm:min-h-0 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
-              >
-                {t('action.play', uiLang)}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  hasPlayedManually.current = true;
-                  speakGerman(answerDe, { rate: SLOW_RATE });
-                }}
-                className="min-h-11 rounded-md border border-stone-300 px-4 py-2 text-sm font-semibold hover:border-amber-500 sm:min-h-0 dark:border-stone-600"
-              >
-                {t('action.playSlow', uiLang)}
-              </button>
-            </div>
-          ) : (
-            <p
-              lang={card.dir === 'de-x' && !listening ? 'de' : undefined}
-              className={`${dirLabel ? 'mt-3 sm:mt-4' : ''} text-center text-xl font-bold sm:text-3xl`}
-            >
-              {front}
-              {card.dir === 'de-x' && !listening && (
-                <SpeakerButton text={answerDe} className="ml-2 text-stone-400" />
-              )}
-            </p>
-          )}
+          <p
+            lang={card.dir === 'de-x' ? 'de' : undefined}
+            className="text-center text-xl font-bold sm:text-3xl"
+          >
+            {front}
+            {card.dir === 'de-x' && (
+              <SpeakerButton text={answerDe} className="ml-2 text-stone-400" />
+            )}
+          </p>
 
           {typing ? (
             verdict === null ? (

@@ -112,11 +112,10 @@ authoring rules.
   session-dealt attempt counts as practice, so neither may open a level; nor does the next
   lesson's level, since finishing the B1 path is not starting B2. Graded cards stay due.
 - A vocabulary card's presentation is derived, never stored or chosen: production (`x-de`)
-  typed; recognition (`de-x`) read and self-graded, or heard and typed as dictation for the
-  share `LISTEN_SHARE` picked by a stable hash of card id and local day (`cardPresentation`,
-  `src/lib/card-presentation.ts`), read wherever `ttsAvailable()` is false. Either form grades
-  the same card id through the same `grade()` — one FSRS state per direction, no attempt, no
-  record of the form — so presentation never changes which cards are due. The former input-mode
+  typed; recognition (`de-x`) read and self-graded (`cardPresentation`,
+  `src/lib/card-presentation.ts`); no card is dictated. Either form grades the same card id
+  through the same `grade()` — one FSRS state per direction, no attempt, no record of the form —
+  so presentation never changes which cards are due. The former input-mode
   key `da:cardinput` is removed on mount (`retireCardInputMode`) and never read; it was never
   part of the snapshot.
 - A page load's cloud pull is announced and waited for (`src/lib/sync-status.ts`). The header

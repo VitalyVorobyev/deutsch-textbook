@@ -20,6 +20,7 @@ import {
 import { pick } from '../../lib/prefs';
 import { t, type StringKey } from '../../lib/strings';
 import { useExplainLang, useUiLang } from '../hooks';
+import { HelpTip } from '../Tip';
 import { PlacedMark, SelfAssessedMark, TierBadge } from './TierBadge';
 
 interface Props {
@@ -58,7 +59,7 @@ const UI = {
 } as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 function reqValue(g: MasteryGap): string {
-  if (g.req === 'accuracy') return `${g.have}%`;
+  if (g.req === 'accuracy') return `${g.have} / ${g.need} %`;
   if (g.req === 'cards') return `${g.have}`;
   return `${g.have}/${g.need}`;
 }
@@ -168,69 +169,72 @@ export default function TopicProgress(props: Props) {
   const missing = gaps.filter((g) => !g.met);
   const showGaps = done.auto === 'practiced' && missing.length > 0;
 
+  // A fragment: the island's wrapper is `display: contents`, so these join the header's chip
+  // row and sit on its line. What is still missing for "Gemeistert" is help, not content — it
+  // waits behind the "?" beside the badge.
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-2">
+    <>
+      <span className="inline-flex items-center gap-2">
         <TierBadge tier={done.tier} manual={done.manual === 'reopened'} />
-        {selfLearned && <SelfAssessedMark />}
-        {done.placement && <PlacedMark />}
-        {isMastered ? (
+        {showGaps && (
+          <HelpTip label={t('mastery.missingHeader', uiLang).replace(/:$/, '')}>
+            <p lang={uiLang} className="font-semibold">
+              {t('mastery.missingHeader', uiLang)}
+            </p>
+            <ul className="mt-1.5 space-y-0.5">
+              {gaps.map((g) => (
+                <li key={g.req} className="flex items-baseline justify-between gap-4">
+                  <span
+                    className={
+                      g.met
+                        ? 'text-emerald-300 dark:text-emerald-700'
+                        : 'font-semibold text-amber-300 dark:text-amber-700'
+                    }
+                  >
+                    <span aria-hidden="true">{g.met ? '✓' : '✗'}</span>{' '}
+                    <span lang={uiLang}>{t(REQ_KEYS[g.req], uiLang)}</span>
+                  </span>
+                  <span className="shrink-0 tabular-nums opacity-80">{reqValue(g)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 border-t border-stone-600 pt-2 text-stone-300 dark:border-stone-300 dark:text-stone-600">
+              {pick(lang, REQ_HINT[missing[0]!.req])}
+            </p>
+          </HelpTip>
+        )}
+      </span>
+      {selfLearned && <SelfAssessedMark />}
+      {done.placement && <PlacedMark />}
+      {isMastered ? (
+        <button
+          type="button"
+          onClick={() => void setManual('reopened')}
+          className="inline-flex min-h-11 items-center text-xs font-medium text-stone-500 underline-offset-2 hover:text-amber-700 hover:underline sm:min-h-0 dark:text-stone-400 dark:hover:text-amber-400"
+        >
+          {pick(lang, UI.reopen)}
+        </button>
+      ) : (
+        !selfLearned && (
           <button
             type="button"
-            onClick={() => void setManual('reopened')}
-            className="inline-flex min-h-11 items-center sm:min-h-0 rounded-md border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-600 hover:border-amber-500 dark:border-stone-600 dark:text-stone-300"
+            onClick={() => void setManual('learned')}
+            className="inline-flex min-h-11 items-center text-xs font-medium text-stone-500 underline-offset-2 hover:text-emerald-700 hover:underline sm:min-h-0 dark:text-stone-400 dark:hover:text-emerald-400"
           >
-            {pick(lang, UI.reopen)}
+            {pick(lang, UI.markLearned)}
           </button>
-        ) : (
-          !selfLearned && (
-            <button
-              type="button"
-              onClick={() => void setManual('learned')}
-              className="inline-flex min-h-11 items-center sm:min-h-0 rounded-md border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-600 hover:border-emerald-500 dark:border-stone-600 dark:text-stone-300"
-            >
-              {pick(lang, UI.markLearned)}
-            </button>
-          )
-        )}
-        {done.manual && (
-          <button
-            type="button"
-            onClick={() => void setManual(null)}
-            className="inline-flex min-h-11 items-center sm:min-h-0 text-xs text-stone-400 hover:text-stone-600 dark:hover:text-stone-200"
-            title={pick(lang, UI.clearManual)}
-          >
-            ↺ {pick(lang, UI.auto)}
-          </button>
-        )}
-      </div>
-
-      {showGaps && (
-        <div className="max-w-prose rounded-md border border-stone-200 bg-stone-50 px-3 py-2 text-xs dark:border-stone-700 dark:bg-stone-800/60">
-          <p lang={uiLang} className="font-medium text-stone-600 dark:text-stone-300">
-            {t('mastery.missingHeader', uiLang)}
-          </p>
-          <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-            {gaps.map((g) => (
-              <li
-                key={g.req}
-                className={
-                  g.met
-                    ? 'text-emerald-700 dark:text-emerald-400'
-                    : 'font-medium text-stone-600 dark:text-stone-300'
-                }
-              >
-                <span aria-hidden="true">{g.met ? '✓' : '✗'}</span>{' '}
-                <span lang={uiLang}>{t(REQ_KEYS[g.req], uiLang)}</span>{' '}
-                <span className="tabular-nums opacity-70">{reqValue(g)}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-1.5 text-stone-500 dark:text-stone-400">
-            {pick(lang, REQ_HINT[missing[0]!.req])}
-          </p>
-        </div>
+        )
       )}
-    </div>
+      {done.manual && (
+        <button
+          type="button"
+          onClick={() => void setManual(null)}
+          className="inline-flex min-h-11 items-center text-xs text-stone-400 hover:text-stone-600 sm:min-h-0 dark:hover:text-stone-200"
+          title={pick(lang, UI.clearManual)}
+        >
+          ↺ {pick(lang, UI.auto)}
+        </button>
+      )}
+    </>
   );
 }

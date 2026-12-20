@@ -184,12 +184,6 @@ export const STRINGS = {
   },
 
   // Flashcard session furniture.
-  'flashcards.dirListen': {
-    de: '🔊 Hören → Schreiben',
-    en: '🔊 Listen → write',
-    ru: '🔊 Слушать → писать',
-    uk: '🔊 Слухати → писати',
-  },
   'flashcards.dirFormen': { de: 'Formen', en: 'Forms', ru: 'Формы', uk: 'Форми' },
   'flashcards.dirMuster': { de: 'Muster', en: 'Pattern', ru: 'Конструкция', uk: 'Конструкція' },
   'flashcards.musterGap': { de: 'Lücke', en: 'Gap', ru: 'Пропуск', uk: 'Пропуск' },

@@ -29,6 +29,7 @@ import { markStartupSync, startupSyncExpected } from '../lib/sync-status';
 import { t, type StringKey } from '../lib/strings';
 import { withBase } from '../lib/url';
 import { useExplainLang, useStartupSync, useUiLang } from './hooks';
+import { HelpTip } from './Tip';
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md).
     `{label}` is replaced by the caller. */
@@ -465,9 +466,12 @@ export default function ProfileSwitcher() {
           </div>
 
           <div className="mt-1 border-t border-stone-200 pt-1 dark:border-stone-700">
-            <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-stone-400">
-              {pick(lang, UI.newCardsPerDay)}
-            </p>
+            <div className="flex items-center gap-2 px-2 py-1">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-stone-400">
+                {pick(lang, UI.newCardsPerDay)}
+              </p>
+              <HelpTip label={pick(lang, UI.newCardsPerDay)}>{pick(lang, UI.newCardsHint)}</HelpTip>
+            </div>
             <BudgetChoice
               label="karten.words"
               uiLang={uiLang}
@@ -490,10 +494,8 @@ export default function ProfileSwitcher() {
                 setNewPatternCards(n);
               }}
             />
-            <p
-              id={newCardsHintId}
-              className="px-2 pt-1 pb-1 text-[11px] leading-snug text-stone-400"
-            >
+            {/* Read by the choices' aria-describedby; sighted learners open the "?" above. */}
+            <p id={newCardsHintId} className="sr-only">
               {pick(lang, UI.newCardsHint)}
             </p>
           </div>
