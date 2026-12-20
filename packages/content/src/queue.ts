@@ -244,6 +244,9 @@ export interface AppReport {
   given?: string;
   lang?: string;
   path?: string;
+  category?: 'mistake' | 'remark';
+  quote?: string;
+  section?: string;
 }
 
 /** The reports whose id the queue has never filed, open or closed. */
@@ -309,17 +312,81 @@ const localDate = (ts: number): string => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
-/** The report's text, then one line naming what it was filed against. */
-export function reportNoteText(report: AppReport): string {
+/**
+ * A source line as the page shows it, near enough to find a quote in: Markdown emphasis, code
+ * ticks, link targets, JSX/HTML tags, heading, quote, list and table markers dropped, whitespace
+ * collapsed. Line by line, so a match maps back to its line.
+ */
+function plainLine(line: string): string {
+  return line
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*`]/g, '')
+    .replace(/^\s*(#{1,6}|>|[-+]|\d+\.)\s+/, '')
+    .replace(/\|/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** The source file a queue target names, when it names one under `content/`. */
+function targetSource(root: string, graph: ContentGraph, target: QueueTarget): string | undefined {
+  const file = target.topic ? graph.topics.get(target.topic)?.article : target.file;
+  return file && exists(root, file) ? file : undefined;
+}
+
+/**
+ * Where a report's quote sits in the file it is filed against, as `file:line` — the line its first
+ * words are on. A quote that spans lines still matches, since lines are joined; one that is not in
+ * the file (a figure's label, a table built by a component) gives `undefined`.
+ */
+export function quoteLocation(
+  root: string,
+  graph: ContentGraph,
+  target: QueueTarget,
+  quote: string,
+): string | undefined {
+  const file = targetSource(root, graph, target);
+  if (!file) return undefined;
+  const starts: number[] = [];
+  let text = '';
+  for (const line of readFileSync(join(root, file), 'utf8').split('\n')) {
+    starts.push(text.length);
+    text += `${plainLine(line)} `;
+  }
+  const wanted = quote.replace(/…$/, '').replace(/\s+/g, ' ').trim();
+  let at = text.indexOf(wanted);
+  if (at < 0 && wanted.length > 40) at = text.indexOf(wanted.slice(0, 40));
+  if (at < 0) return undefined;
+  let line = 0;
+  while (line + 1 < starts.length && starts[line + 1]! <= at) line++;
+  return `${file}:${line + 1}`;
+}
+
+/**
+ * The report's text; the quoted page text with its section and, where found, its source line; then
+ * one line naming what it was filed against.
+ */
+export function reportNoteText(report: AppReport, location?: string): string {
   const ref = report.ref;
+  const quote = report.quote
+    ? [
+        `> ${report.quote}`,
+        `(${[report.section && `section: ${report.section}`, location ?? 'quote not found in the source'].filter(Boolean).join(' · ')})`,
+      ].join('\n')
+    : undefined;
   const parts = [
+    ...(report.category === 'remark' ? ['remark'] : []),
     `${ref.kind} ${ref.id}${ref.revision ? ` (revision ${ref.revision})` : ''}`,
     ...(report.given !== undefined && report.given !== '' ? [`given: ${report.given}`] : []),
     ...(report.path && report.path !== ref.id ? [`on ${report.path}`] : []),
     ...(report.lang ? [`lang ${report.lang}`] : []),
     localDate(report.ts),
   ];
-  return `${report.text.trim()}\n\n[app report · ${parts.join(' · ')}]`;
+  return [
+    report.text.trim(),
+    ...(quote ? [quote] : []),
+    `[app report · ${parts.join(' · ')}]`,
+  ].join('\n\n');
 }
 
 /**
@@ -341,12 +408,14 @@ export function fileReports(
   const added: QueueEntry[] = [];
   for (const report of fresh) {
     if (filed.has(report.id)) continue;
+    const target = reportTarget(root, graph, report, locate);
+    const location = report.quote ? quoteLocation(root, graph, target, report.quote) : undefined;
     const entry: QueueEntry = {
       id: nextId({ ...queue, entries: [...queue.entries, ...added] }),
       type: 'finding',
-      target: reportTarget(root, graph, report, locate),
+      target,
       waiting: firstTurn('owner', 'finding'),
-      thread: [{ from: 'owner', at: localDate(report.ts), text: reportNoteText(report) }],
+      thread: [{ from: 'owner', at: localDate(report.ts), text: reportNoteText(report, location) }],
       report: report.id,
     };
     added.push(entry);

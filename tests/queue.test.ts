@@ -17,6 +17,7 @@ import {
   loadQueue,
   ownerQueueAction,
   queueProblems,
+  quoteLocation,
   reportTarget,
   unfiledReportNotice,
   unfiledReports,
@@ -35,6 +36,11 @@ beforeAll(() => {
 });
 afterAll(() => rmSync(ROOT, { recursive: true, force: true }));
 const reset = () => rmSync(join(ROOT, QUEUE_FILE), { force: true });
+/** The local calendar day of a timestamp, as a filed report's note writes it. */
+const localDay = (ts: number) => {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 describe('the shared queue', () => {
   test("who acts first: the owner's entries and Claude's findings wait for Claude", () => {
@@ -245,6 +251,59 @@ describe('reports from the learner app (ADR 0027)', () => {
     expect(loadQueue(ROOT).reports_filed).toEqual(['r1', 'r2']);
     const next = fileReports(ROOT, [report('r3', 3, { kind: 'page', id: '/session' })], GRAPH);
     expect(next.map((e) => [e.id, e.target])).toEqual([['q-0004', { page: '/session' }]]);
+  });
+
+  test('a quoted report names the source line of its quote, its section, and remark', () => {
+    reset();
+    const ARTICLE = 'content/topics/a2/k.mdx';
+    mkdirSync(join(ROOT, 'content/topics/a2'), { recursive: true });
+    writeFileSync(
+      join(ROOT, ARTICLE),
+      [
+        '### Ein paar, wenige oder wenig',
+        '',
+        '<Ru>',
+        'Существительное сначала определяет возможную ветку. Счётные предметы стоят во',
+        'множественном числе с *ein paar* или *wenige*.',
+        '</Ru>',
+        '',
+        '| Gemeint ist … | Form |',
+        '| eine kleine Menge | **wenig** + Singular |',
+      ].join('\n'),
+    );
+    const graph = {
+      topics: new Map([['k', { article: ARTICLE }]]),
+    } as unknown as ContentGraph;
+    const at = (quote: string) => quoteLocation(ROOT, graph, { topic: 'k' }, quote);
+    // a quote across a line break, through emphasis, and in a table cell
+    expect(at('стоят во множественном числе с ein paar или wenige')).toBe(`${ARTICLE}:4`);
+    expect(at('eine kleine Menge wenig + Singular')).toBe(`${ARTICLE}:9`);
+    expect(at('Ein paar, wenige oder wenig')).toBe(`${ARTICLE}:1`);
+    expect(at('Ein Satz, den es nicht gibt')).toBeUndefined();
+    expect(quoteLocation(ROOT, graph, { page: '/session' }, 'Ein paar')).toBeUndefined();
+
+    const [entry] = fileReports(
+      ROOT,
+      [
+        {
+          ...report('q1', 1, { kind: 'page', id: '/topics/a2/k' }, '/topics/a2/k'),
+          category: 'remark',
+          quote: 'Существительное сначала определяет возможную ветку.',
+          section: 'Ein paar, wenige oder wenig',
+          lang: 'ru',
+        },
+      ],
+      graph,
+    );
+    expect(entry!.target).toEqual({ topic: 'k' });
+    expect(entry!.thread[0]!.text).toBe(
+      [
+        'Bericht q1',
+        '> Существительное сначала определяет возможную ветку.\n' +
+          `(section: Ein paar, wenige oder wenig · ${ARTICLE}:4)`,
+        `[app report · remark · page /topics/a2/k · lang ru · ${localDay(1)}]`,
+      ].join('\n\n'),
+    );
   });
 
   test('the validator reports an entry whose report id is missing from the ledger', () => {

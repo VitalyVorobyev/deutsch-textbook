@@ -10,8 +10,15 @@
 export const REPORT_KINDS = ['item', 'card', 'page'] as const;
 export type ReportKind = (typeof REPORT_KINDS)[number];
 
+/** A wrong statement or answer, or a remark that is not a mistake (a suggestion, a doubt). */
+export const REPORT_CATEGORIES = ['mistake', 'remark'] as const;
+export type ReportCategory = (typeof REPORT_CATEGORIES)[number];
+
 /** The longest report text the app accepts, after trimming. */
 export const REPORT_TEXT_MAX = 2000;
+
+/** The longest quote of selected page text a report keeps; a longer selection is cut there. */
+export const REPORT_QUOTE_MAX = 500;
 
 export interface ReportRef {
   kind: ReportKind;
@@ -37,6 +44,12 @@ export interface LearnerReport {
   lang?: string;
   /** The page it was filed from. */
   path?: string;
+  /** A mistake or a remark; a report without one predates the choice and reads as a mistake. */
+  category?: ReportCategory;
+  /** The page text the learner selected to report, whitespace collapsed, at most `REPORT_QUOTE_MAX`. */
+  quote?: string;
+  /** The heading of the page section the quote sits under, when there is one. */
+  section?: string;
 }
 
 /** The item reference of a report: the same `<setId>:<itemId>` the progress audit reads. */
@@ -51,6 +64,13 @@ export function newReportId(): string {
   if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** A selection as a report keeps it: whitespace collapsed, cut at `REPORT_QUOTE_MAX`, or `null`. */
+export function reportQuote(raw: string): string | null {
+  const quote = raw.replace(/\s+/g, ' ').trim();
+  if (!quote) return null;
+  return quote.length > REPORT_QUOTE_MAX ? `${quote.slice(0, REPORT_QUOTE_MAX - 1)}…` : quote;
 }
 
 /** The trimmed text, or `null` when there is nothing to send or too much of it. */

@@ -11,7 +11,13 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import * as store from '../src/lib/store';
 import { __resetProfileStateCacheForTests } from '../src/lib/profile';
 import { parseProgressSnapshot } from '../src/lib/snapshot-schema';
-import { mergeReports, reportText, type LearnerReport } from '../src/lib/reports';
+import {
+  REPORT_QUOTE_MAX,
+  mergeReports,
+  reportQuote,
+  reportText,
+  type LearnerReport,
+} from '../src/lib/reports';
 
 const v8 = {
   version: 8,
@@ -46,7 +52,7 @@ describe('snapshot v9 reports', () => {
     ];
     const snapshot = { ...v8, version: 9, reports };
     const parsed = parseProgressSnapshot(JSON.parse(JSON.stringify(snapshot)));
-    expect(parsed).toEqual({ ...snapshot, version: 11, examRuns: [], discoveryRead: {} });
+    expect(parsed).toEqual({ ...snapshot, version: 12, examRuns: [], discoveryRead: {} });
   });
 
   test('a v9 file without reports reads as none', () => {
@@ -64,6 +70,43 @@ describe('snapshot v9 reports', () => {
     expect(bad({ ...report('r1', 1), ref: { kind: 'item', id: '' } })).toThrow();
     expect(bad({ ...report('r1', 1), id: '' })).toThrow();
     expect(bad(report('r1', 1, { text: 'x'.repeat(2000) }))).not.toThrow();
+  });
+});
+
+describe('snapshot v12 reports', () => {
+  const quoted = report('r4', 4, {
+    ref: { kind: 'page', id: '/topics/a2/einkaufen-reklamation' },
+    category: 'remark',
+    quote: 'Существительное сначала определяет возможную ветку.',
+    section: 'Ein paar, wenige oder wenig: kleine Mengen unterscheiden',
+  });
+
+  test('a v12 file round-trips the category, quote and section of a report', () => {
+    const snapshot = { ...v8, version: 12, reports: [quoted], examRuns: [], discoveryRead: {} };
+    expect(parseProgressSnapshot(JSON.parse(JSON.stringify(snapshot)))).toEqual(snapshot);
+  });
+
+  test('a v11 file cannot smuggle them past its version', () => {
+    const [parsed] = parseProgressSnapshot({ ...v8, version: 11, reports: [quoted] }).reports;
+    expect(parsed).toEqual(report('r4', 4, { ref: quoted.ref }));
+  });
+
+  test('an unknown category or an overlong quote rejects the snapshot', () => {
+    const bad = (over: Record<string, unknown>) => () =>
+      parseProgressSnapshot({ ...v8, version: 12, reports: [{ ...quoted, ...over }] });
+    expect(bad({ category: 'praise' })).toThrow();
+    expect(bad({ quote: 'x'.repeat(REPORT_QUOTE_MAX + 1) })).toThrow();
+    expect(bad({ quote: '' })).toThrow();
+  });
+});
+
+describe('reportQuote', () => {
+  test('collapses whitespace, refuses nothing, and cuts a long selection at the limit', () => {
+    expect(reportQuote('  Ich habe\n  wenig   Zeit. ')).toBe('Ich habe wenig Zeit.');
+    expect(reportQuote(' \n ')).toBeNull();
+    const long = reportQuote('a'.repeat(REPORT_QUOTE_MAX + 50))!;
+    expect(long).toHaveLength(REPORT_QUOTE_MAX);
+    expect(long.endsWith('…')).toBe(true);
   });
 });
 

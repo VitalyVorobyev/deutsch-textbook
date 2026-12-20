@@ -1049,9 +1049,9 @@ export async function logLidExam(run: LidExamRun): Promise<void> {
 // ---------------------------------------------------------------------------
 
 export interface ProgressSnapshot {
-  /** written as 11; import accepts v1-v11 through explicit migration (v1-v7 gain an empty `lid`,
+  /** written as 12; import accepts v1-v12 through explicit migration (v1-v7 gain an empty `lid`,
       v1-v8 an empty `reports`, v1-v9 an empty `examRuns`, v1-v10 an empty `discoveryRead`). */
-  version: 11;
+  version: 12;
   exportedAt: string;
   /** profile label, informational only */
   profile?: string;
@@ -1065,7 +1065,8 @@ export interface ProgressSnapshot {
       and push the stripped copy, where a v8 snapshot makes that client refuse instead. */
   lid: LidState;
   /** The learner's reports of mistakes (ADR 0027) — the reason for v9, for the same reason as
-      `lid`: a v8 client refuses a v9 file instead of stripping the reports and pushing that. */
+      `lid`: a v8 client refuses a v9 file instead of stripping the reports and pushing that. A
+      report's category, quote and section are the reason for v12, for the same reason. */
   reports: LearnerReport[];
   /** Finished runs on the Prüfung pages (ADR 0028) — the reason for v10, as for `reports`. */
   examRuns: ExamRun[];
@@ -1076,7 +1077,7 @@ export interface ProgressSnapshot {
 
 export async function exportSnapshot(profile?: string): Promise<ProgressSnapshot> {
   return {
-    version: 11,
+    version: 12,
     exportedAt: new Date().toISOString(),
     profile,
     attempts: await getAttempts(),

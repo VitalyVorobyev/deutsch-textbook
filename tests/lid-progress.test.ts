@@ -237,10 +237,10 @@ describe('snapshot v8', () => {
     feedback: { berlin: { artifactId: 'berlin', useful: true, ts: 7 } },
   };
 
-  test('v7 migrates to v11 with an empty lid and nothing else changed', () => {
+  test('v7 migrates to v12 with an empty lid and nothing else changed', () => {
     expect(parseProgressSnapshot(v7)).toEqual({
       ...v7,
-      version: 11,
+      version: 12,
       lid: { cards: {}, answers: [], exams: [] },
       reports: [],
       examRuns: [],
@@ -262,7 +262,7 @@ describe('snapshot v8', () => {
     const parsed = parseProgressSnapshot(JSON.parse(JSON.stringify(snapshot)));
     expect(parsed).toEqual({
       ...snapshot,
-      version: 11,
+      version: 12,
       reports: [],
       examRuns: [],
       discoveryRead: {},

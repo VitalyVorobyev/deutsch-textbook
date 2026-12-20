@@ -5,6 +5,7 @@ import FirstRunGate from '../components/FirstRunGate';
 import UpdatePrompt from '../components/UpdatePrompt';
 import PersistenceAlert from '../components/PersistenceAlert';
 import ReportMistake from '../components/ReportMistake';
+import SelectionReport from '../components/SelectionReport';
 import { withBase } from '../lib/url';
 import { t, type StringKey } from '../lib/strings';
 import { hintAttrs, type HintKey } from '../lib/nav-hints';
@@ -201,6 +202,7 @@ const activeItem = nav.find(isActive);
       {/* Anything an exercise or a card cannot name: the report names this page (ADR 0027). */}
       <ReportMistake client:only="react" target={{ kind: 'page' }} className="mx-auto mt-2 max-w-md px-4" />
     </footer>
+    <SelectionReport client:only="react" />
 
     <script>
       import { setTheme } from '../lib/prefs';

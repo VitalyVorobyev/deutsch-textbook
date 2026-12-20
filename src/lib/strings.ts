@@ -1582,6 +1582,15 @@ export const STRINGS = {
     uk: 'Повідомити про помилку',
   },
   'report.send': { de: 'Senden', en: 'Send', ru: 'Отправить', uk: 'Надіслати' },
+  'report.mistake': { de: 'Fehler', en: 'Mistake', ru: 'Ошибка', uk: 'Помилка' },
+  'report.remark': { de: 'Anmerkung', en: 'Remark', ru: 'Замечание', uk: 'Зауваження' },
+  'report.selection': { de: 'Anmerken', en: 'Comment', ru: 'Отметить', uk: 'Позначити' },
+  'report.selectionTitle': {
+    de: 'Zum markierten Text',
+    en: 'On the selected text',
+    ru: 'О выделенном тексте',
+    uk: 'Про виділений текст',
+  },
 
   'footer.tagline': {
     de: 'Deutsch-Atlas von Vitaly Vorobyev · KI-unterstützt, menschlich gestaltet und redigiert',
