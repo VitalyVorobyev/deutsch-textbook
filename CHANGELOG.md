@@ -13,6 +13,11 @@ GitHub Release notes.
 
 ### Added
 
+- **Comment on any text.** Select words anywhere in a page — an explanation, an example, an
+  exercise — and a small **Anmerken** button appears under them. It opens a short form that quotes
+  what you selected, lets you choose *Fehler* or *Anmerkung*, and takes your note. Every *Fehler
+  melden* box now has the same choice. Reports still leave the device with your next sync.
+
 - **Formen & Muster on Heute, and a daily amount you choose for each kind of card.** *Heute* shows
   two matching tiles, *Wörter* and *Formen & Muster*, each with what is due and new today. In the
   profile menu each has its own number of new cards a day: 5 to 40 for words (15 unless you change

@@ -201,7 +201,10 @@ describe('snapshot v11 discoveryRead', () => {
 
   test('a v11 file round-trips its record, and one without it reads as none', () => {
     const snapshot = { ...v10, version: 11, discoveryRead: { 'a1/eins': TODAY } };
-    expect(parseProgressSnapshot(JSON.parse(JSON.stringify(snapshot)))).toEqual(snapshot);
+    expect(parseProgressSnapshot(JSON.parse(JSON.stringify(snapshot)))).toEqual({
+      ...snapshot,
+      version: 12,
+    });
     expect(parseProgressSnapshot({ ...v10, version: 11 }).discoveryRead).toEqual({});
   });
 
