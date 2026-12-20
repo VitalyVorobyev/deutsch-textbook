@@ -1,0 +1,300 @@
+---
+import LearningFigure from './LearningFigure.astro';
+---
+
+<LearningFigure id="kleine-mengen-flow" title="Wie viele oder wie viel?" sourceClass="simulated">
+  <div slot="visual" class="flow-stage" aria-hidden="true">
+    <div class="start-node">
+      <span>zuerst das Nomen</span>
+      <strong>Stücke oder eine Menge?</strong>
+    </div>
+
+    <div class="branch-stem">
+      <svg viewBox="0 0 64 44" role="presentation">
+        <path d="M32 2v16M32 18H8v22M32 18h24v22"></path>
+      </svg>
+    </div>
+
+    <div class="branch-grid">
+      <section class="branch-card count-card">
+        <header>
+          <span class="kind-icon count-icon"><i></i><i></i><i></i></span>
+          <div><small>Wie viele?</small><strong>Stücke · Plural</strong></div>
+        </header>
+        <div class="choice">
+          <span class="stance">neutral</span>
+          <div class="formula"><b>ein paar</b><i>+</i><span>Plural</span></div>
+          <p>ein paar <strong>Tomaten</strong></p>
+        </div>
+        <div class="choice">
+          <span class="stance stance-low">nicht viele</span>
+          <div class="formula"><b>wenige</b><i>+</i><span>Plural</span></div>
+          <p>nur wenige <strong>Angebote</strong></p>
+        </div>
+      </section>
+
+      <section class="branch-card amount-card">
+        <header>
+          <span class="kind-icon amount-icon"><i></i></span>
+          <div><small>Wie viel?</small><strong>Menge · Singular</strong></div>
+        </header>
+        <div class="choice">
+          <span class="stance">eine kleine Menge</span>
+          <div class="formula"><b>wenig</b><i>+</i><span>Singular</span></div>
+          <p>wenig <strong>Geld</strong> · wenig <strong>Zeit</strong></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p slot="caption" lang="de">
+    Zuerst entscheidet das Nomen: <strong>Stücke</strong> zählt man im Plural, eine
+    <strong>Menge</strong> bleibt im Singular. Bei Stücken sagt <strong>ein paar</strong>
+    neutral „einige“, <strong>wenige</strong> sagt „nicht viele“.
+  </p>
+
+  <div slot="description">
+    <p class="lang-en">The diagram starts with the noun: separate pieces or an amount? Pieces branch to the plural with two choices: ein paar plus plural is a neutral small number, as in ein paar Tomaten; wenige plus plural says the number is low, as in nur wenige Angebote. An amount branches to the singular with wenig, as in wenig Geld and wenig Zeit.</p>
+    <p class="lang-ru">Схема начинается с существительного: отдельные предметы или масса? Предметы ведут к множественному числу с двумя вариантами: ein paar плюс Plural — нейтральное небольшое число, как в ein paar Tomaten; wenige плюс Plural подчёркивает, что предметов мало, как в nur wenige Angebote. Масса ведёт к единственному числу с wenig, как в wenig Geld и wenig Zeit.</p>
+    <p class="lang-uk">Схема починається з іменника: окремі предмети чи маса? Предмети ведуть до множини з двома варіантами: ein paar плюс Plural — нейтральна невелика кількість, як у ein paar Tomaten; wenige плюс Plural підкреслює, що предметів мало, як у nur wenige Angebote. Маса веде до однини з wenig, як у wenig Geld і wenig Zeit.</p>
+    <p class="lang-de">Das Schema beginnt mit dem Nomen: einzelne Stücke oder eine Menge? Stücke führen zum Plural mit zwei Möglichkeiten: ein paar plus Plural ist eine neutrale kleine Zahl, zum Beispiel ein paar Tomaten; wenige plus Plural sagt, dass die Zahl klein ist, zum Beispiel nur wenige Angebote. Eine Menge führt zum Singular mit wenig, zum Beispiel wenig Geld und wenig Zeit.</p>
+  </div>
+</LearningFigure>
+
+<style>
+  .flow-stage {
+    padding: 1.25rem;
+    color: #292524;
+  }
+
+  .start-node {
+    display: grid;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    border: 2px solid #57534e;
+    border-radius: 0.8rem;
+    background: #fff;
+    padding: 0.7rem 1rem;
+    text-align: center;
+  }
+
+  .start-node span,
+  .branch-card header small,
+  .stance {
+    color: #78716c;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .start-node strong {
+    font-size: 1.1rem;
+  }
+
+  .branch-stem {
+    display: grid;
+    height: 3.1rem;
+    place-items: center;
+  }
+
+  .branch-stem svg {
+    width: 4rem;
+    height: 2.75rem;
+    fill: none;
+    stroke: #78716c;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.5;
+  }
+
+  .branch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .branch-card {
+    min-width: 0;
+    border: 1px solid #a8a29e;
+    border-top-width: 4px;
+    border-radius: 0.8rem;
+    background: rgb(255 255 255 / 0.94);
+    padding: 0.9rem;
+  }
+
+  .count-card {
+    border-top-color: #0369a1;
+  }
+
+  .amount-card {
+    border-top-color: #b45309;
+  }
+
+  .branch-card header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .branch-card header div {
+    display: grid;
+  }
+
+  .branch-card header strong {
+    font-size: 1rem;
+  }
+
+  .kind-icon {
+    display: flex;
+    width: 2.4rem;
+    height: 2.4rem;
+    flex: 0 0 auto;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.2rem;
+    padding-bottom: 0.45rem;
+  }
+
+  /* three separate pieces */
+  .count-icon i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #0369a1;
+  }
+
+  /* one poured amount */
+  .amount-icon i {
+    width: 1.6rem;
+    height: 0.7rem;
+    border-radius: 0.2rem 0.2rem 0.5rem 0.5rem;
+    background: #b45309;
+  }
+
+  .choice {
+    margin-top: 0.6rem;
+    border-radius: 0.55rem;
+    background: #f5f5f4;
+    padding: 0.55rem 0.6rem 0.6rem;
+    text-align: center;
+  }
+
+  .stance {
+    display: block;
+    font-size: 0.62rem;
+  }
+
+  .stance-low {
+    color: #b45309;
+  }
+
+  .formula {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+    font-size: clamp(0.85rem, 2.4vw, 1rem);
+    white-space: nowrap;
+  }
+
+  .formula b {
+    color: #075985;
+  }
+
+  .amount-card .formula b {
+    color: #92400e;
+  }
+
+  .formula i {
+    color: #78716c;
+    font-style: normal;
+  }
+
+  .formula span {
+    color: #57534e;
+  }
+
+  .choice p {
+    margin: 0.3rem 0 0;
+    color: #44403c;
+    font-size: 0.8rem;
+    font-style: italic;
+  }
+
+  :global([data-theme='dark']) .flow-stage {
+    color: #f5f5f4;
+  }
+
+  :global([data-theme='dark']) .start-node,
+  :global([data-theme='dark']) .branch-card {
+    border-color: #78716c;
+    background: rgb(41 37 36 / 0.94);
+  }
+
+  :global([data-theme='dark']) .count-card {
+    border-top-color: #38bdf8;
+  }
+
+  :global([data-theme='dark']) .amount-card {
+    border-top-color: #f59e0b;
+  }
+
+  :global([data-theme='dark']) .start-node span,
+  :global([data-theme='dark']) .branch-card header small,
+  :global([data-theme='dark']) .stance,
+  :global([data-theme='dark']) .formula span,
+  :global([data-theme='dark']) .choice p {
+    color: #d6d3d1;
+  }
+
+  :global([data-theme='dark']) .stance-low {
+    color: #fbbf24;
+  }
+
+  :global([data-theme='dark']) .choice {
+    background: #1c1917;
+  }
+
+  :global([data-theme='dark']) .formula b {
+    color: #7dd3fc;
+  }
+
+  :global([data-theme='dark']) .count-icon i {
+    background: #38bdf8;
+  }
+
+  :global([data-theme='dark']) .amount-card .formula b {
+    color: #fcd34d;
+  }
+
+  :global([data-theme='dark']) .amount-icon i {
+    background: #f59e0b;
+  }
+
+  @media (max-width: 560px) {
+    .branch-stem svg {
+      display: none;
+    }
+
+    .branch-stem::after {
+      color: #78716c;
+      content: '↓';
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .branch-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .branch-card {
+      padding: 0.8rem;
+    }
+  }
+</style>

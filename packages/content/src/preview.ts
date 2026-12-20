@@ -83,6 +83,7 @@ const LANGUAGES = Object.keys(LANG_TAG) as ContentLanguage[];
 const COMPONENTS = new Set([
   'AdministrativeLetterFigure',
   'CaseTable',
+  'KleineMengenFlow',
   'NarrativeTimelineFigure',
   'ParticipantRoleFigure',
   'PronominalAdverbFlow',
