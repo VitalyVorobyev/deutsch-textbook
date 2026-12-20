@@ -228,6 +228,18 @@ assets:
         brief: data/prompts/2026-12-19-figure-descriptions-de.md
         humanEdits:
           - "Vitaly asked for every explanation-language string to exist in all four languages; he has not reviewed the German description added here."
+  - path: src/components/visuals/KleineMengenFlow.astro
+    sha256: 62ab9571ac6ffe04be228ca847e198dfbad72e764e4d32d2765191322a8d7263
+    creationMode: ai-assisted
+    generationTool: Claude Code (Anthropic)
+    prompt: data/prompts/2026-12-20-kleine-mengen-flow.md
+    candidateCount: null
+    humanSelectionReason: "Vitaly asked for a diagram at the ein paar / wenige / wenig section, pointing at its sentence that the noun decides the branch first."
+    humanEdits:
+      - "Vitaly's request fixed the figure's place (this section) and its content (the noun's decision first); he has not reviewed the figure itself."
+    licenseReview: "Course-created deterministic instructional composition covered by content/LICENSE."
+    legacy: false
+    promptUnavailable: false
   - path: src/components/visuals/NarrativeTimelineFigure.astro
     sha256: a8110a8d21bd141757429d5869f39d2e580d49d41bdb90683396cc9eba84482a
     creationMode: ai-assisted

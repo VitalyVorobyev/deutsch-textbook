@@ -28,6 +28,8 @@ GitHub Release notes.
   still missing for *Gemeistert* opens from a small **?** beside the badge — tap it on a phone or
   tablet, hover it with a mouse — instead of a box above the title. *Als gelernt markieren* is a
   plain text button.
+- **A diagram for *ein paar*, *wenige* and *wenig*** in *Einkaufen & Reklamation*: start from the
+  noun — pieces or an amount — then choose by what you want to say.
 - In the profile menu, the note on how new cards add to later reviews is behind a **?** next to
   *Neue Karten pro Tag*.
 
