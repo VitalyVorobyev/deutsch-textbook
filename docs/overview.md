@@ -379,11 +379,10 @@ practice — optional real-world material, grouped by level — and keeps its `/
 which light the Üben link; a piece page shows the tab row above its own title.
 
 **A word card has no input mode to choose.** A production card (`x-de`) is typed. A recognition
-card (`de-x`) is read — the German word shown, the meaning recalled and self-graded — or, for a
-share of them, heard and typed as dictation (`cardPresentation`, `src/lib/card-presentation.ts`:
-a stable hash of card id and local day against `LISTEN_SHARE`, so a retry and a reload show the
-same form; read wherever the device has no speech synthesis). The form changes nothing about
-which cards are due or how they are scheduled.
+card (`de-x`) is read — the German word shown, the meaning recalled and self-graded
+(`cardPresentation`, `src/lib/card-presentation.ts`). Listening is practised in `listen`
+exercises and the exam sections, not in the card queue. The form changes nothing about which
+cards are due or how they are scheduled.
 
 The header is one row at every width: a sticky header that wraps charges that row on every screen
 of every page (it was 103 px on a phone and 83 px at 700 px before 0.6.6, 57 px after). Inside

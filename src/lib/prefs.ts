@@ -31,9 +31,9 @@ export type Theme = 'light' | 'dark';
 export const LANG_KEY = 'da:lang';
 export const THEME_KEY = 'da:theme';
 /**
- * localStorage key that once held the flashcard input mode (typed, reveal or listen). Cards have no
- * mode now — `cardPresentation` (src/lib/card-presentation.ts) decides each card's form — so a
- * stored value means nothing: it is removed when a card session mounts, never read.
+ * localStorage key that once held a flashcard input mode. Cards have no mode — `cardPresentation`
+ * (src/lib/card-presentation.ts) decides each card's form — so a stored value means nothing: it is
+ * removed when a card session mounts, never read.
  */
 export const RETIRED_CARD_INPUT_KEY = 'da:cardinput';
 export const ASSIST_KEY = 'da:assist';

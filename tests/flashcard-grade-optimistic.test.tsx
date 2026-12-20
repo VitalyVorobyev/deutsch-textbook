@@ -12,8 +12,6 @@
 import { afterAll, afterEach, beforeEach, beforeAll, describe, expect, mock, test } from 'bun:test';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ComponentType } from 'react';
-import { cardPresentation } from '../src/lib/card-presentation';
-import { localDateString } from '../src/lib/local-date';
 import { RETIRED_CARD_INPUT_KEY, retireCardInputMode } from '../src/lib/prefs';
 import type { CardDef } from '../src/lib/srs';
 import * as store from '../src/lib/store';
@@ -148,24 +146,16 @@ describe('the retired input-mode preference', () => {
   });
 });
 
-// A recognition card the mix presents as heard today: dictation where the device can speak, read
-// and self-graded where it cannot.
-describe('a heard recognition card', () => {
-  const recognition = (de: string): CardDef => ({
-    ...card(de, 'gloss'),
-    id: `deck::${de}::de-x`,
-    dir: 'de-x',
-  });
-  const heard = Array.from({ length: 200 }, (_, i) => recognition(`Wort${i}`)).find(
-    (c) => cardPresentation(c, localDateString(), true) === 'listen',
-  )!;
+// A recognition card is read and self-graded, never dictated — even where the device can speak.
+describe('a recognition card', () => {
+  const recognition: CardDef = { ...card('Wort', 'gloss'), id: 'deck::Wort::de-x', dir: 'de-x' };
   const hadSpeech = 'speechSynthesis' in window;
 
   afterEach(() => {
     if (!hadSpeech) delete (window as { speechSynthesis?: unknown }).speechSynthesis;
   });
 
-  test('is dictation when speech synthesis exists', async () => {
+  test('shows the German word and a reveal button, with speech synthesis present', async () => {
     (window as { speechSynthesis?: unknown }).speechSynthesis ??= {
       getVoices: () => [],
       addEventListener: () => {},
@@ -173,18 +163,10 @@ describe('a heard recognition card', () => {
       speak: () => {},
       cancel: () => {},
     };
-    render(<FlashcardSession cards={[heard]} queue={[heard]} />);
-    expect(await screen.findByRole('button', { name: '▶ Anhören' })).toBeTruthy();
-    expect(screen.getByRole('textbox')).toBeTruthy();
-    // The German word is the answer, so it is not on the front.
-    expect(screen.queryByText(heard.de)).toBeNull();
-  });
-
-  test('is read and self-graded without speech synthesis', async () => {
-    if (hadSpeech) return; // the fallback needs a window without speech; happy-dom has none
-    render(<FlashcardSession cards={[heard]} queue={[heard]} />);
+    render(<FlashcardSession cards={[recognition]} queue={[recognition]} />);
     expect(await screen.findByRole('button', { name: 'Reveal' })).toBeTruthy();
     expect(screen.queryByRole('textbox')).toBeNull();
-    expect(screen.getByText(heard.de)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: '▶ Anhören' })).toBeNull();
+    expect(screen.getByText(recognition.de)).toBeTruthy();
   });
 });
