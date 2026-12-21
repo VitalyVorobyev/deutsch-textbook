@@ -174,7 +174,7 @@ authored, so their denominators are outside the deck. **Rektion**: a vocabulary 
 adjective or noun) whose `valence` names a preposition before a case (`auf + Akk`, `an / unter +
 Dat`) counts as covered when a rektion Muster entry has the same head lemma (`sich` dropped, case
 folded) and shares at least one preposition. **Redemittel**: distinct `handlung` keys against the
-Handlungen of `data/handlungslisten/`. **Kollokation** has no outside list: counts only.
+Handlungen of `data/handlungslisten/`. **Kollokation** and **Umformung** have no outside list: counts only.
 
 Blind spots, by construction: a Muster entry on a word whose vocabulary entry carries no prepositional
 `valence` (adjectives and nouns such as `zufrieden mit`, `Angst vor`) shows as unmatched on the

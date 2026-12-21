@@ -5,8 +5,8 @@
  * vocabulary entry, so its denominator is a property of the vocabulary: the verbs whose
  * Präteritum is authored and the nouns with a real plural. A Muster card is authored, so its
  * denominators sit outside the deck: the vocabulary entries that govern a preposition (Rektion)
- * and the Sprachhandlungen of the DTZ list (Redemittel). Kollokationen have no outside list, so
- * they are counted and never divided.
+ * and the Sprachhandlungen of the DTZ list (Redemittel). Kollokationen and Umformungen have no
+ * outside list, so they are counted and never divided.
  *
  * The functions here are pure over plain inputs: a fixture states every field a figure depends
  * on. `musterCoverage` only reads the graph and the Handlungen list and calls them. There is
@@ -16,7 +16,17 @@
  * is `formenParts` in `src/lib/srs.ts`; the caller passes it in as `hasFormenCard`, so the rule
  * has a single home and this instrument cannot drift from the cards actually dealt.
  */
-import { LEVELS, type Level, type MusterEntry, type MusterKind, type VocabEntry } from '@da/schema';
+import {
+  LEVELS,
+  MUSTER_KINDS,
+  type Level,
+  type MusterEntry,
+  type MusterKind,
+  type VocabEntry,
+} from '@da/schema';
+
+/** The kinds with no outside list to divide by: their rows are counts, never coverage. */
+const NO_DENOMINATOR: ReadonlySet<MusterKind> = new Set(['kollokation', 'umformung']);
 import { loadAnchorSources } from './anchors';
 import { contentGraph } from './graph';
 import { repoRoot } from './repo-root';
@@ -286,7 +296,7 @@ export function computeCoverage(input: CoverageInput): CoverageReport {
 
   // --- Counts per kind and level -----------------------------------------
   const musterEntries = Object.fromEntries(
-    (['rektion', 'kollokation', 'redemittel'] as const).map((k) => [k, emptyLevels(() => 0)]),
+    MUSTER_KINDS.map((k) => [k, emptyLevels(() => 0)]),
   ) as Record<MusterKind, Record<Level, number>>;
   const kollokationFrames = emptyLevels(() => 0);
   for (const deck of input.muster)
@@ -294,11 +304,11 @@ export function computeCoverage(input: CoverageInput): CoverageReport {
       musterEntries[deck.kind][e.level as Level] += 1;
       if (deck.kind === 'kollokation') kollokationFrames[e.level as Level] += e.frames.length;
     }
-  for (const kind of ['rektion', 'kollokation', 'redemittel'] as const)
+  for (const kind of MUSTER_KINDS)
     rows.push(
       row(
         `muster-${kind}`,
-        `Muster entries · ${kind}${kind === 'kollokation' ? ' (no denominator exists)' : ''}`,
+        `Muster entries · ${kind}${NO_DENOMINATOR.has(kind) ? ' (no denominator exists)' : ''}`,
         Object.fromEntries(LEVELS.map((l) => [l, { n: musterEntries[kind][l] }])) as Record<
           Level,
           Cell

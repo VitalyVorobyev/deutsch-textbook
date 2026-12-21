@@ -35,7 +35,7 @@ describe('content graph', () => {
     expect(graph.discovery.size).toBe(16);
     expect(graph.wortfelder.size).toBe(2);
     expect(graph.wortnetze.size).toBe(10);
-    expect(graph.muster.size).toBe(3);
+    expect(graph.muster.size).toBe(4);
     expect(graph.units.length).toBe(64);
     expect(graph.outcomes.size).toBe(249);
     // The source-led A2 slices that close the DTZ tail are inventory rows of their own, not
@@ -125,7 +125,7 @@ describe('content graph', () => {
       'lesetext-extensiv': 23,
       'lesetext-intensiv': 75,
       'lid-lektion': 12,
-      muster: 3,
+      muster: 4,
       praxis: 356,
       pretest: 64,
       probe: 186,
@@ -135,7 +135,7 @@ describe('content graph', () => {
       wortnetz: 10,
       wortschatz: 136,
     });
-    expect(graph.elements.length).toBe(1208);
+    expect(graph.elements.length).toBe(1209);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });

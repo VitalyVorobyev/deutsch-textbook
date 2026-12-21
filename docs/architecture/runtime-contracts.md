@@ -71,16 +71,18 @@ authoring rules.
   Muster). A fresh Formen card waits until its word's `x-de` card has been graded; a fresh Muster
   card waits until its entry's `level` is not above `reachedLevel` (the same gate as every fresh
   card). Fresh pattern cards are ordered by `orderPatternFresh` (`src/lib/pattern-pacing.ts`,
-  [ADR 0030](../adrs/0030-new-pattern-cards-follow-weak-focuses.md)) over five kinds — plural,
-  verb, Rektion, Kollokation, Redemittel (`patternKind`). Each card's `shapes` are derived at
-  build time (`buildDeck`, `buildMusterDeck`, `rektionShapes`) and name its focus tags through the
-  one table `PATTERN_FOCUS`. The order is: one card from each kind idle `PATTERN_KIND_FLOOR_DAYS`
+  [ADR 0030](../adrs/0030-new-pattern-cards-follow-weak-focuses.md)) over six kinds — plural,
+  verb, Rektion, Kollokation, Redemittel, Umformung (`patternKind`). Each card's `shapes` are
+  derived at build time (`buildDeck`, `buildMusterDeck`, `rektionShapes`) and name its focus tags
+  through the one table `PATTERN_FOCUS`; an Umformung card instead carries the registered tags its
+  entry names (`CardRef.focus`, [ADR 0033](../adrs/0033-a-sentence-transformation-is-a-muster-kind.md)),
+  and `patternFoci` reads both. The order is: one card from each kind idle `PATTERN_KIND_FLOOR_DAYS`
   days or more (longest idle first); then the cards whose tags are in `weakFocuses(ctx.attempts)`,
   their kinds taking turns, the worst focus first; then the rest by rotation, the fewest started
   first. Within a kind: weak-focus cards first, then lower level, then file order (Muster) or the
   oldest production card (Formen). It runs after every gate and is deterministic. Reading
   `weakFocuses` is the only link: a pattern grade writes no attempt, so it never feeds that list.
-  The Karten page's compact list (`patternWordsOf`) carries the shapes, so its plan is the run's
+  The Karten page's compact list (`patternWordsOf`) carries the shapes and those tags, so its plan is the run's
   plan card for card. Due cards stay due-first. A Muster card's frame is `reps % frames` (`musterFrameIndex`), pinned per
   session so a retry shows the frame it was missed on; no field is stored for it. Its gap is
   graded by `checkMuster` (`src/lib/typing.ts`): `checkTypedAnswer`'s normalisation and umlaut

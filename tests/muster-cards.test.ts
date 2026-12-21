@@ -183,6 +183,77 @@ describe('musterFileSchema', () => {
     expect(issues(redemittel)).toEqual([]);
   });
 
+  describe('umformung', () => {
+    const clause = (from: string, de: string, answer: string, accept?: string[]) => ({
+      from,
+      ...frame(de, answer, accept),
+    });
+    const umformung = (): MusterFile => ({
+      id: 'muster-test',
+      kind: 'umformung',
+      title_de: 'Test',
+      title_en: 'Test',
+      title_ru: 'Test',
+      entries: [
+        {
+          id: 'weil',
+          de: '…, weil + Verb am Ende',
+          level: 'A2',
+          en: 'gloss',
+          ru: 'глосса',
+          focus: ['nebensatz-verbende'],
+          frames: [
+            clause(
+              'Ich bin krank. Ich bleibe zu Hause.',
+              'Ich bleibe zu Hause, weil ___.',
+              'ich krank bin',
+            ),
+            clause('Es regnet. Wir bleiben hier.', 'Wir bleiben hier, weil ___.', 'es regnet', [
+              'es heute regnet',
+            ]),
+          ],
+        },
+      ],
+    });
+
+    test('a well-formed deck passes', () => {
+      expect(issues(umformung())).toEqual([]);
+    });
+
+    test('every frame needs from; no other kind may carry it', () => {
+      const missing = umformung();
+      delete missing.entries[0].frames[1].from;
+      expect(issues(missing).join('\n')).toContain('frame 2: an umformung frame needs');
+      const rektion = valid();
+      rektion.entries[0].frames[0].from = 'Ich warte.';
+      expect(issues(rektion).join('\n')).toContain('from belongs to kind umformung only');
+    });
+
+    test('an entry names at least one focus tag; no other kind may', () => {
+      const none = umformung();
+      delete none.entries[0].focus;
+      expect(issues(none).join('\n')).toContain('names at least one focus tag');
+      const empty = umformung();
+      empty.entries[0].focus = [];
+      expect(issues(empty).length).toBeGreaterThan(0);
+      const rektion = valid();
+      rektion.entries[0].focus = ['verb-praeposition'];
+      expect(issues(rektion).join('\n')).toContain('focus belongs to kind umformung only');
+    });
+
+    test('answer and every accept hold at least two words; other kinds keep one-word fillings', () => {
+      const answer = umformung();
+      answer.entries[0].frames[0].answer = 'krank';
+      expect(issues(answer).join('\n')).toContain('"krank" is under 2 words');
+      const alt = umformung();
+      alt.entries[0].frames[1].accept = ['regnet'];
+      expect(issues(alt).join('\n')).toContain('"regnet" is under 2 words');
+      const kollokation = deck('muster-test', 'kollokation', ['A2']);
+      kollokation.entries[0].frames[0].answer = 'treffen';
+      expect(issues(kollokation)).toEqual([]);
+    });
+  });
+
   test('a misspelt key is an error, not a silently dropped field', () => {
     const d = valid() as unknown as { entries: Array<{ frames: Array<Record<string, unknown>> }> };
     d.entries[0].frames[0].acept = ['auf einen'];
@@ -208,6 +279,45 @@ describe('buildMusterDeck', () => {
     expect(cards[1].muster).toMatchObject({ kind: 'rektion', level: 'B1', order: 1 });
     expect(cards[0].muster?.citation).toBe('Muster 0');
     expect(cards[0].muster?.frames).toHaveLength(2);
+  });
+
+  test('an umformung card carries from on every frame and the entry’s focus tags', () => {
+    const [card] = buildMusterDeck({
+      id: 'muster-umformung',
+      kind: 'umformung',
+      title_de: 'Test',
+      title_en: 'Test',
+      title_ru: 'Test',
+      entries: [
+        {
+          id: 'weil',
+          de: '…, weil + Verb am Ende',
+          level: 'A2',
+          en: 'gloss',
+          ru: 'глосса',
+          focus: ['nebensatz-verbende', 'weil-denn'],
+          frames: [
+            {
+              from: 'Ich bin krank. Ich bleibe.',
+              ...frame('Ich bleibe, weil ___.', 'ich krank bin'),
+            },
+            { from: 'Es regnet. Wir bleiben.', ...frame('Wir bleiben, weil ___.', 'es regnet') },
+          ],
+        },
+      ],
+    });
+    expect(card!.id).toBe('muster-umformung::weil::muster');
+    expect(directionFamily(card!.dir)).toBe('pattern');
+    expect(card!.shapes).toEqual(['umformung']);
+    expect(card!.focus).toEqual(['nebensatz-verbende', 'weil-denn']);
+    expect(card!.muster!.frames.map((f) => f.from)).toEqual([
+      'Ich bin krank. Ich bleibe.',
+      'Es regnet. Wir bleiben.',
+    ]);
+    // a kind without the field keeps its frames free of it
+    const [plain] = buildMusterDeck(deck('muster-test', 'rektion', ['A2']));
+    expect(plain!.muster!.frames.every((f) => !('from' in f))).toBe(true);
+    expect('focus' in plain!).toBe(false);
   });
 
   test('the frame rotates with the review count; a never-graded card shows its first frame', () => {
@@ -245,6 +355,30 @@ describe('checkMuster', () => {
     expect(gapOpensSentence(inner.de)).toBe(false);
     expect(checkMuster('Deiner Meinung nach', inner, 'redemittel').verdict.kind).toBe('wrong');
     expect(checkMuster('deiner Meinung nach', inner, 'redemittel').verdict.kind).toBe('correct');
+  });
+
+  test('an umformung gap is a clause: word order is graded, accept is honoured, no twins apply', () => {
+    const f = frame('Ich spreche langsam, damit ___.', 'die Kinder mich verstehen', [
+      'mich die Kinder verstehen',
+    ]);
+    expect(gapOpensSentence(f.de)).toBe(false);
+    const right = checkMuster('die Kinder mich verstehen', f, 'umformung');
+    expect(right.verdict.kind).toBe('correct');
+    expect(right.alternates).toEqual(['mich die Kinder verstehen']);
+    const alt = checkMuster('mich die Kinder verstehen', f, 'umformung');
+    expect(alt.verdict.kind).toBe('correct');
+    expect(alt.filling).toBe('die Kinder mich verstehen');
+    // main-clause order after the connector is the error the card trains
+    expect(checkMuster('die Kinder verstehen mich', f, 'umformung').verdict.kind).toBe('wrong');
+    // punctuation and spacing are not graded, a noun's capital is
+    expect(checkMuster(' die  Kinder mich verstehen. ', f, 'umformung').verdict.kind).toBe(
+      'correct',
+    );
+    expect(checkMuster('die kinder mich verstehen', f, 'umformung').verdict.kind).toBe('wrong');
+    // a filling that ends in a determiner gets no Rektion twin
+    const det = frame('Das ist der Mann, ___.', 'mit dem', []);
+    expect(checkMuster('mit einem', det, 'umformung').verdict.kind).toBe('wrong');
+    expect(checkMuster('mit einem', det, 'rektion').verdict.kind).toBe('correct');
   });
 
   test('an umlaut substitute is a near miss, never a pass', () => {

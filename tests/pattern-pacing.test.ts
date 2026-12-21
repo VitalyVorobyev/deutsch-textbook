@@ -21,11 +21,12 @@ import {
   PATTERN_FOCUS,
   PATTERN_KIND_FLOOR_DAYS,
   orderPatternFresh,
+  patternFoci,
   patternKind,
   rektionShapes,
 } from '../src/lib/pattern-pacing';
 import { planPatternStep } from '../src/lib/session-steps';
-import { patternWordsOf, planKarten } from '../src/lib/karten';
+import { patternCardRefs, patternWordsOf, planKarten } from '../src/lib/karten';
 import { decksOf } from '../src/lib/vocab-mastery';
 import type { TopicNode } from '../src/lib/mastery';
 import type { Attempt, StoredCard, TopicState } from '../src/lib/store';
@@ -391,5 +392,128 @@ describe('through planReview', () => {
     expect(step.map((c) => c.id)).toEqual(run.map((c) => c.id));
     expect(karten.map((c) => c.id)).toEqual(run.map((c) => c.id));
     expect(kinds(run).filter((k) => k === 'verb').length).toBeGreaterThan(1);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Umformung: the sixth kind, pulled by the tags its entries name
+// ---------------------------------------------------------------------------
+
+describe('umformung', () => {
+  const clause = (from: string, de: string, answer: string) => ({
+    from,
+    de,
+    answer,
+    en: 'meaning',
+    ru: 'значение',
+  });
+  const umformungFile: MusterFile = {
+    id: 'muster-umformung',
+    kind: 'umformung',
+    title_de: 'Umformung',
+    title_en: 'Umformung',
+    title_ru: 'Umformung',
+    entries: [
+      ['weil', 'A1', ['nebensatz-verbende', 'weil-denn']] as const,
+      ['deshalb', 'A1', ['konjunktionaladverb-inversion']] as const,
+      ['obwohl', 'A1', ['obwohl-trotzdem']] as const,
+    ].map(([id, level, focus]) => ({
+      id,
+      de: `…, ${id} …`,
+      level,
+      en: 'gloss',
+      ru: 'глосса',
+      focus: [...focus],
+      frames: [
+        clause(
+          'Ich bin krank. Ich bleibe zu Hause.',
+          `Ich bleibe zu Hause, ${id} ___.`,
+          'ich krank bin',
+        ),
+        clause('Es regnet. Wir bleiben hier.', `Wir bleiben hier, ${id} ___.`, 'es regnet'),
+      ],
+    })),
+  };
+  const umformung = buildMusterDeck(umformungFile);
+  const vocab = words(20, 20);
+  const formen = vocab.filter((c) => c.dir === 'formen');
+  const all = [...formen, ...rektion, ...kollokation, ...redemittel, ...umformung];
+  const states = produced(vocab);
+
+  test('is a kind of its own, and its cards carry the tags their entries name', () => {
+    expect(kinds(umformung)).toEqual(['umformung', 'umformung', 'umformung']);
+    expect(umformung.map(patternFoci)).toEqual([
+      ['nebensatz-verbende', 'weil-denn'],
+      ['konjunktionaladverb-inversion'],
+      ['obwohl-trotzdem'],
+    ]);
+    // the shape itself names no tag: an entry without `focus` would get no pull
+    expect(PATTERN_FOCUS.umformung).toEqual([]);
+  });
+
+  test('with no weak focus it takes its turn in the rotation, last of six', () => {
+    expect(kinds(orderPatternFresh(all, all, states, [], now).slice(0, 6))).toEqual([
+      'plural',
+      'verb',
+      'rektion',
+      'kollokation',
+      'redemittel',
+      'umformung',
+    ]);
+  });
+
+  test('a weak focus an entry names pulls that card first, and only that card', () => {
+    const yesterday = { ...states, ...yesterdayOfEach(all) };
+    const fresh = all.filter((c) => !yesterday[c.id]);
+    const order = orderPatternFresh(fresh, all, yesterday, ['obwohl-trotzdem'], now);
+    expect(order[0]!.de).toBe('obwohl');
+    // the kind's other cards go back into the rotation: the pull reaches the tagged card alone
+    expect(kinds(order.slice(1, 3))).not.toContain('umformung');
+  });
+
+  test(`the floor: idle ${PATTERN_KIND_FLOOR_DAYS} days, it takes a first slot against a pulled kind`, () => {
+    const head = (age: number) => {
+      const s = { ...states, ...yesterdayOfEach(all), [umformung[0]!.id]: startedAgo(age) };
+      return kinds(
+        orderPatternFresh(
+          all.filter((c) => !s[c.id]),
+          all,
+          s,
+          ['praeteritum-vollverben'],
+          now,
+        ).slice(0, 5),
+      );
+    };
+    expect(head(PATTERN_KIND_FLOOR_DAYS)).toEqual(['umformung', 'verb', 'verb', 'verb', 'verb']);
+    expect(head(PATTERN_KIND_FLOOR_DAYS - 1)).toEqual(['verb', 'verb', 'verb', 'verb', 'verb']);
+  });
+
+  test('the Karten plan keeps the tags: its order is the run’s order', () => {
+    const refs = patternCardRefs(patternWordsOf(all));
+    const byId = new Map(refs.map((ref) => [ref.id, ref]));
+    for (const card of umformung) expect(byId.get(card.id)!.focus).toEqual(card.focus!);
+    const yesterday = { ...states, ...yesterdayOfEach(all) };
+    const ids = (cards: readonly { id: string }[]) => cards.map((c) => c.id);
+    expect(
+      ids(
+        orderPatternFresh(
+          refs.filter((c) => !yesterday[c.id]),
+          refs,
+          yesterday,
+          ['weil-denn'],
+          now,
+        ),
+      ).slice(0, 5),
+    ).toEqual(
+      ids(
+        orderPatternFresh(
+          all.filter((c) => !yesterday[c.id]),
+          all,
+          yesterday,
+          ['weil-denn'],
+          now,
+        ),
+      ).slice(0, 5),
+    );
   });
 });

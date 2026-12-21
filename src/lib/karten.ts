@@ -20,8 +20,16 @@ import { deckCardRefs, type DeckWords } from './vocab-mastery';
 export interface PatternWords {
   /** headwords with a Formen card, per vocabulary deck: nouns (a plural) and verbs apart */
   formen: Array<{ deckId: string; plurals: string[]; verbs: string[] }>;
-  /** every Muster card: its deck, entry id, rank (kind, level, file order) and shapes */
-  muster: Array<{ deckId: string; de: string; shapes: readonly PatternShape[] } & MusterRank>;
+  /** every Muster card: its deck, entry id, rank (kind, level, file order), shapes and, for an
+      Umformung card, the focus tags its entry names */
+  muster: Array<
+    {
+      deckId: string;
+      de: string;
+      shapes: readonly PatternShape[];
+      focus?: readonly string[];
+    } & MusterRank
+  >;
 }
 
 export function patternWordsOf(cards: readonly CardRef[]): PatternWords {
@@ -38,6 +46,7 @@ export function patternWordsOf(cards: readonly CardRef[]): PatternWords {
         deckId: card.deckId,
         de: card.de,
         shapes: card.shapes ?? [],
+        ...(card.focus?.length ? { focus: card.focus } : {}),
         kind,
         level,
         order,
@@ -61,12 +70,13 @@ export function patternCardRefs({ formen, muster }: PatternWords): CardRef[] {
       ...plurals.map((de) => formenRef(deckId, de, 'formenPlural')),
       ...verbs.map((de) => formenRef(deckId, de, 'formenVerb')),
     ]),
-    ...muster.map(({ deckId, de, shapes, kind, level, order }): CardRef => ({
+    ...muster.map(({ deckId, de, shapes, focus, kind, level, order }): CardRef => ({
       id: cardId(deckId, de, 'muster'),
       deckId,
       de,
       dir: 'muster',
       shapes,
+      ...(focus?.length ? { focus } : {}),
       muster: { kind, level, order },
     })),
   ];

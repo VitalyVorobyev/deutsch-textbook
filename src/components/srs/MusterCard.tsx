@@ -4,7 +4,8 @@
  *
  * The question side shows the kind, the frame with the gap as an inline input, and the frame's
  * meaning in the learner's languages — the frame, not a bare gloss, selects the answer. It never
- * shows the citation form or its gloss before the answer. The answer side shows the whole
+ * shows the citation form or its gloss before the answer. An Umformung card shows its source German above the
+ * frame, and its gap, a whole clause, is an input on a line of its own at the card's full width. The answer side shows the whole
  * sentence with the filling marked, the verdict, what was typed when it was wrong, the other
  * correct fillings, then the citation form with its gloss and the entry's note.
  *
@@ -35,6 +36,7 @@ const KIND_LABEL: Record<MusterKind, string> = {
   rektion: 'Rektion',
   kollokation: 'Kollokation',
   redemittel: 'Redemittel',
+  umformung: 'Umformung',
 };
 
 interface Props {
@@ -51,6 +53,8 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
   const muster = card.muster!;
   const frame = muster.frames[frameIndex] ?? muster.frames[0]!;
   const [before, after] = splitFrame(frame.de);
+  // A clause does not fit an inline gap on a phone: it gets the card's width, whatever is typed.
+  const clauseGap = muster.kind === 'umformung';
   const [typed, setTyped] = useState('');
   const [result, setResult] = useState<MusterVerdict | null>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -107,6 +111,34 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
   const meaning = cardMeaning(lang, { en: frame.en, ru: frame.ru, uk: frame.uk });
   const filled = result ? `${before}${result.filling}${after}` : '';
 
+  const gapInput = (
+    <input
+      ref={input}
+      type="text"
+      lang="de"
+      aria-label={t('flashcards.musterGap', uiLang)}
+      value={typed}
+      onChange={(e) => setTyped(e.target.value)}
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        e.stopPropagation();
+        submitTs.current = e.timeStamp;
+        check();
+      }}
+      style={clauseGap ? undefined : { width: `${gapWidthCh(typed)}ch` }}
+      className={
+        clauseGap
+          ? 'min-h-11 min-w-0 flex-1 rounded border-b-2 border-stone-400 bg-transparent px-1 text-center outline-none focus:border-amber-500'
+          : 'mx-1 min-h-11 max-w-full rounded border-b-2 border-stone-400 bg-transparent px-1 text-center outline-none focus:border-amber-500 sm:min-h-0'
+      }
+      autoCapitalize="off"
+      autoCorrect="off"
+      autoComplete="off"
+      spellCheck={false}
+    />
+  );
+
   return (
     <div className="rounded-lg border border-stone-200 bg-white p-3 dark:border-stone-700 dark:bg-stone-800 sm:p-8">
       <p className="text-center text-xs uppercase tracking-wide text-stone-400">
@@ -115,30 +147,27 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
 
       {/* The frame, with the gap inline. After checking, the same line becomes the whole
           sentence with the filling marked: green when right, the missed letters when wrong. */}
+      {frame.from !== undefined && (
+        <p
+          lang="de"
+          data-from
+          className="mt-3 text-center text-base text-stone-600 dark:text-stone-300 sm:mt-4 sm:text-xl"
+        >
+          {frame.from}
+        </p>
+      )}
       <p lang="de" className="mt-3 text-center text-lg leading-loose sm:mt-4 sm:text-2xl">
         <span>{before}</span>
         {result === null ? (
-          <input
-            ref={input}
-            type="text"
-            lang="de"
-            aria-label={t('flashcards.musterGap', uiLang)}
-            value={typed}
-            onChange={(e) => setTyped(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key !== 'Enter') return;
-              e.preventDefault();
-              e.stopPropagation();
-              submitTs.current = e.timeStamp;
-              check();
-            }}
-            style={{ width: `${gapWidthCh(typed)}ch` }}
-            className="mx-1 min-h-11 max-w-full rounded border-b-2 border-stone-400 bg-transparent px-1 text-center outline-none focus:border-amber-500 sm:min-h-0"
-            autoCapitalize="off"
-            autoCorrect="off"
-            autoComplete="off"
-            spellCheck={false}
-          />
+          clauseGap ? (
+            // The clause's line: the input takes the width, the frame's close stays beside it.
+            <span className="my-1 flex items-end gap-1">
+              {gapInput}
+              <span>{after}</span>
+            </span>
+          ) : (
+            gapInput
+          )
         ) : correct ? (
           <mark
             data-filling="correct"
@@ -165,7 +194,7 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
             )}
           </span>
         )}
-        <span>{after}</span>
+        {!(clauseGap && result === null) && <span>{after}</span>}
         {result && <SpeakerButton text={filled} className="ml-1 text-stone-400" />}
       </p>
       <p className="mt-1 text-center text-sm text-stone-500 dark:text-stone-400">{meaning}</p>

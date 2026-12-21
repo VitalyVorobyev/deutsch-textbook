@@ -105,6 +105,11 @@ describe('computeCoverage', () => {
       },
       { id: 'kol', kind: 'kollokation', entries: [muster('k', 'einen Termin machen', 'A2')] },
       {
+        id: 'umf',
+        kind: 'umformung',
+        entries: [muster('u1', '…, weil …', 'A2'), muster('u2', '…, obwohl …', 'B1')],
+      },
+      {
         id: 'red',
         kind: 'redemittel',
         entries: [
@@ -151,6 +156,9 @@ describe('computeCoverage', () => {
     expect(report.musterEntries.kollokation.A2).toBe(1);
     expect(report.kollokationFrames.A2).toBe(2);
     expect(rowOf('muster-kollokation').total.d).toBeUndefined();
+    expect(report.musterEntries.umformung).toEqual({ A1: 0, A2: 1, B1: 1, B2: 0 });
+    expect(rowOf('muster-umformung').total).toEqual({ n: 2 });
+    expect(rowOf('muster-umformung').label).toContain('no denominator');
   });
   test('an entry that loses its card moves the figure', () => {
     const without = computeCoverage({ ...input, hasFormenCard: () => false });

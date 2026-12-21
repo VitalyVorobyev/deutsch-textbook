@@ -337,7 +337,7 @@ validator says so.
 ## Muster entries
 
 A Muster deck (`content/muster/<id>.yaml`, file name = `id`) holds one `kind` of authored pattern —
-`rektion`, `kollokation` or `redemittel` — and each entry becomes **one production card** in the
+`rektion`, `kollokation`, `redemittel` or `umformung` — and each entry becomes **one production card** in the
 pattern family ([ADR 0029](../adrs/0029-pattern-cards-are-a-second-card-family.md)): the learner
 reads a sentence frame and its meaning and types the gap. The card never shows the citation form
 `de` or the entry's gloss before the answer; they come after it, with the `note`. Muster entries
@@ -346,7 +346,9 @@ are not vocabulary: no Wortliste coverage, vocab page, IPA or word count reads t
 The validator holds the shape — exactly one `___` per frame, 2–3 frames, unique entry `id`s,
 non-empty `answer`/`accept` with no filling listed twice (after the grader's normalisation),
 every filling typeable from the insert bar, `handlung` only on `kind: redemittel` and resolving to
-a key of `data/handlungslisten/goethe-dtz.yaml` (bare, or as `goethe-dtz-handlungen:<key>`), and
+a key of `data/handlungslisten/goethe-dtz.yaml` (bare, or as `goethe-dtz-handlungen:<key>`), on
+`kind: umformung` alone a `from` on every frame, a `focus` list of registered tags at or below the
+entry's level, fillings of two words or more and no content word the source lacks, and
 language discipline as on every content file. What it cannot see is whether a frame is
 determinate, so these are the author's:
 
@@ -371,6 +373,32 @@ determinate, so these are the author's:
 - **Redemittel gaps a 2–4-word fixed chunk** (`Meiner Meinung nach`, `Hast du Lust`). A gap that
   opens a sentence does not grade the first letter's case — the frame dictates it — so author the
   answer as it stands in the sentence.
+- **Umformung shows source German in `from` and gaps the clause the connector governs**
+  ([ADR 0033](../adrs/0033-a-sentence-transformation-is-a-muster-kind.md)). The frame's `de` opens
+  the rewritten sentence up to the connector, and the gap is the rest of that clause, two words or
+  more: `from: "Ich bleibe zu Hause. Ich bin krank."`, `de: "Ich bleibe zu Hause, weil ___."`,
+  `answer: "ich krank bin"`. A relative clause has no connector before its pronoun, so there the
+  gap takes the pronoun too (`Das ist der Mann, ___.` → `der neben uns wohnt`). Its own rules:
+  - **The frame fixes what the connector does not decide**: which clause comes first, the subject
+    and the tense. Write `from` so that the subject of the gapped clause already stands in it as
+    the learner will type it — a pronoun stays a pronoun — or a second correct answer repeats the
+    noun.
+  - **Every standard order of the clause is in `accept`**, because word order is what the gap
+    grades and no order is forgiven: a pronoun object before a noun subject (`damit mich die Kinder
+    verstehen`), a second position for an adverbial, a Präteritum beside the Perfekt (`als ich nach
+    Hause kam`), a correlate (`dann` after a fronted *wenn*-clause). A clause with two free
+    adverbials has too many orders: cut one from `from` instead of listing them.
+  - **The filling adds no vocabulary.** Every content word of `answer` and of each `accept` has a
+    counterpart in `from`, in the same or another inflected form; only function words (articles,
+    pronouns, auxiliaries, modal verbs, prepositions, *zu*, *nicht*, connectors) come and go. The
+    validator checks this by token overlap (`packages/content/src/umformung-overlap.ts`): it
+    carries a strong verb across its stem change through the vocabulary's verb forms, and it
+    cannot see a word used in another sense.
+  - **An entry is one target structure, and its `focus` names the registered tags that structure
+    practises**, each introduced at or below the entry's level. The tags order fresh cards by the
+    learner's weak focuses and do nothing else: a card grade is never an attempt.
+  - **The citation form names the structure and its verb position** (`…, weil + Nebensatz (Verb am
+    Ende)`), and the frame's translation is the meaning of the rewritten sentence.
 - **The frames of one entry differ in person, tense or clause type**, so the pattern is retrieved,
   not the sentence remembered. A review moves to the next frame; a retry after a miss repeats the
   frame it was missed on.
@@ -378,6 +406,6 @@ determinate, so these are the author's:
 - **Card identity is `<deck id>::<entry id>::muster`.** Reword a frame or the citation form freely;
   renaming an entry `id` or the deck `id` resets the learner's history for it.
 
-Kollokation and Redemittel gaps are graded exactly against `answer` and `accept`, with the
+Kollokation, Redemittel and Umformung gaps are graded exactly against `answer` and `accept`, with the
 production card's normalisation (punctuation and spacing are not graded, case is, and an `ae`/`oe`/
 `ue`/`ss` substitute is a near miss).

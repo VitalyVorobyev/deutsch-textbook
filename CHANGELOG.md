@@ -18,6 +18,12 @@ GitHub Release notes.
   B1 (*Verantwortung übernehmen*, *ein Problem lösen*, *eine Gelegenheit nutzen*, *in Kraft
   treten*). They are also listed under *Referenz → Kollokationen*.
 
+- **Umformung cards: say it again with another connector.** *Formen & Muster* has a new kind of
+  card. It shows one or two German sentences and opens the same thought with a connector —
+  *weil*, *deshalb*, *obwohl*, *damit*, *um … zu*, a relative clause and more — and you type the
+  rest of the clause, with the verb where that connector puts it. Word order is what is graded.
+  27 cards at A2 and B1, three sentences each on most.
+
 - **Comment on any text.** Select words anywhere in a page — an explanation, an example, an
   exercise — and a small **Anmerken** button appears under them. It opens a short form that quotes
   what you selected, lets you choose *Fehler* or *Anmerkung*, and takes your note. Every *Fehler

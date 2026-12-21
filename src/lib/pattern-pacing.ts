@@ -2,9 +2,11 @@
  * The order in which new pattern cards (Formen and Muster) are introduced
  * (docs/adrs/0030-new-pattern-cards-follow-weak-focuses.md).
  *
- * A pattern card carries no `focus` tag of its own: it writes no attempt (ADR 0029). What it does
- * carry is a *shape* — which part of its kind it trains — and `PATTERN_FOCUS` names, per shape, the
- * focus tags whose weakness the card practises. The weak focuses themselves come from the attempt
+ * A pattern card writes no attempt (ADR 0029), so it has no `focus` tag in the evidence sense. What
+ * it does carry is a *shape* — which part of its kind it trains — and `PATTERN_FOCUS` names, per
+ * shape, the focus tags whose weakness the card practises. An Umformung card is the one exception
+ * to the table: its structure cannot be read off a citation form, so its entry names the tags
+ * itself (`CardRef.focus`). The weak focuses themselves come from the attempt
  * log (`weakFocuses`, src/lib/weakness.ts); this module only reads them, to order cards nobody has
  * started yet. A pattern grade still never reaches the attempt log, mastery or `weakFocuses`.
  *
@@ -54,24 +56,34 @@ export const PATTERN_FOCUS = {
   // A Redemittel entry is a whole phrase for a speech act. A few are polite Konjunktiv chunks,
   // but no tag names what the kind as a whole trains, so it gets no pull.
   redemittel: [],
+  // An Umformung entry rewrites a sentence with one connector. Which connector is the entry's
+  // own, so the shape names no tag: the pull is the entry's authored `focus` list (`patternFoci`).
+  umformung: [],
 } as const satisfies Record<string, readonly string[]>;
 
 export type PatternShape = keyof typeof PATTERN_FOCUS;
 
 /**
- * The five kinds the fresh order rotates over. Formen splits in two here because a plural and a
+ * The six kinds the fresh order rotates over. Formen splits in two here because a plural and a
  * verb's principal parts are different competences with different tags, and the plurals (several
  * times the verbs in number) would otherwise set the pace for both.
  */
-export const PATTERN_KINDS = ['plural', 'verb', 'rektion', 'kollokation', 'redemittel'] as const;
+export const PATTERN_KINDS = [
+  'plural',
+  'verb',
+  'rektion',
+  'kollokation',
+  'redemittel',
+  'umformung',
+] as const;
 export type PatternKind = (typeof PATTERN_KINDS)[number];
 
 /**
  * A kind with eligible cards that has introduced nothing for this many days takes one of the
  * day's first slots, whatever the weak focuses say — the floor that keeps a kind no weak focus
- * pulls from waiting forever. With five kinds and the daily ration, it bounds the wait to three
- * days and leaves the pulled kinds roughly three slots in four. A heuristic, not a measured
- * optimum.
+ * pulls from waiting forever. With six kinds and the default daily ration of five, it bounds the
+ * wait to three days: when one kind is pulled, the other five claim five slots in three days and
+ * leave it about two slots in three. A heuristic, not a measured optimum.
  */
 export const PATTERN_KIND_FLOOR_DAYS = 3;
 
@@ -121,9 +133,14 @@ export function patternKind(card: Pick<CardRef, 'dir' | 'shapes' | 'muster'>): P
   return card.shapes?.includes('formenVerb') ? 'verb' : 'plural';
 }
 
-/** The focus tags a card practises: the union over its shapes. */
-export function patternFoci(card: Pick<CardRef, 'shapes'>): string[] {
-  return [...new Set((card.shapes ?? []).flatMap((shape) => PATTERN_FOCUS[shape]))];
+/** The focus tags a card practises: the union over its shapes, and the tags its entry names. */
+export function patternFoci(card: Pick<CardRef, 'shapes' | 'focus'>): string[] {
+  return [
+    ...new Set([
+      ...(card.shapes ?? []).flatMap((shape) => PATTERN_FOCUS[shape]),
+      ...(card.focus ?? []),
+    ]),
+  ];
 }
 
 const dayNumber = (date: string) => Date.parse(`${date}T00:00:00Z`) / 86_400_000;
