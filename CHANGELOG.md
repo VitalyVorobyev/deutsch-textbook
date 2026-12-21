@@ -13,6 +13,11 @@ GitHub Release notes.
 
 ### Added
 
+- **70 new collocation cards.** *Formen & Muster* now practises 113 verb–noun pairs instead of 43:
+  27 new ones at A2 (*den Zug verpassen*, *den Wecker stellen*, *eine Frage beantworten*) and 43 at
+  B1 (*Verantwortung übernehmen*, *ein Problem lösen*, *eine Gelegenheit nutzen*, *in Kraft
+  treten*). They are also listed under *Referenz → Kollokationen*.
+
 - **Comment on any text.** Select words anywhere in a page — an explanation, an example, an
   exercise — and a small **Anmerken** button appears under them. It opens a short form that quotes
   what you selected, lets you choose *Fehler* or *Anmerkung*, and takes your note. Every *Fehler
