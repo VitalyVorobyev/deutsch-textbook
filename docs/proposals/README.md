@@ -8,3 +8,4 @@ same change; or the direction is dropped, and the proposal is deleted.
 | Proposal | Question |
 | --- | --- |
 | [`ui-on-lab-ui.md`](ui-on-lab-ui.md) | In what order, and how, do the apps move onto `@vitavision/*`? |
+| [`language-workout.md`](language-workout.md) | Which of the suggested daily trainers add practice the course does not already schedule? |
