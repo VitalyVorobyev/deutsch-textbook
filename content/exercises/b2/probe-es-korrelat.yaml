@@ -1,0 +1,94 @@
+# Delayed probe family 2 of 5 — ONE competence: deciding, cold, whether es survives when another
+# phrase takes the first position. Each variant is two sentences from the world of shops,
+# each printed with es in front and then begun differently: in one the es belongs to the
+# verb and stays behind it (es gibt, es handelt sich um, es geht um), in the other it only
+# held position 1 and goes. Served in authoring order across the 2/7/21 delays — one
+# retention curve over one decision.
+#
+# Cloze rather than translate: the sentence printed in brackets gives every word, so the
+# gap asks only for the verb with or without its es, and a gapped answer is always
+# attributed. The misses the tag owns are an es kept after the verb where it was a
+# placeholder, and an es dropped where the verb owns it.
+#
+# One form and one register across the three: a statement, a place or time in front, the
+# verb in second position. The order of the two kinds changes from variant to variant, so
+# the pattern cannot be carried over from the last one.
+#
+# Content fresh against the practice union: the practised sentences are es gibt with a shop
+# and a guarantee, es regnete, es geht um den Preis, es kommt auf die Größe an, and the
+# placeholders with kommen, fehlen, tanzen, zur Auswahl stehen and um Geduld bitten. This
+# family uses a market, a department store and a parcel service, with stehen, aufstellen
+# and ankommen as placeholders and es handelt sich um as a new fixed es.
+#
+# arming: the three practice items in which the learner decides whether es stays.
+topic: konsum-gestaltung
+role: probe
+title:
+  en: "Delayed check — does es stay?"
+  ru: "Отложенная проверка — остаётся ли es?"
+  uk: "Відкладена перевірка — чи лишається es?"
+  de: "Späte Kontrolle — bleibt es?"
+arming:
+  - b2/konsum-gestaltung::table-es-bleibt-oder-geht
+  - b2/konsum-gestaltung::mc-es-nur-auf-position-eins
+  - b2/konsum-gestaltung-produktion::table-es-im-geschaeft
+items:
+  - id: variant-a
+    outcomes: [trend-kleiderregel-meinung]
+    type: cloze
+    focus: es-korrelat
+    instruction:
+      en: "Two sentences about a market, begun differently. Write the verb of the sentence in brackets — with es after it if es stays, without it if es disappears."
+      ru: "Два предложения о рынке, начатые иначе. Напишите глагол из предложения в скобках — с es после него, если es остаётся, и без es, если оно исчезает."
+      uk: "Два речення про ринок, розпочаті інакше. Напишіть дієслово з речення в дужках — з es після нього, якщо es лишається, і без es, якщо воно зникає."
+      de: "Zwei Sätze über einen Markt, anders begonnen. Schreib das Verb aus dem Satz in Klammern — mit es dahinter, wenn es bleibt, ohne es, wenn es verschwindet."
+    text: "(Es gibt auf dem Markt frisches Obst.) Auf dem Markt {{gibt es}} frisches Obst. (Es standen viele Leute an der Kasse.) Am Samstag {{standen}} viele Leute an der Kasse."
+    translation:
+      en: "There is fresh fruit at the market. On Saturday many people were standing at the till."
+      ru: "На рынке есть свежие фрукты. В субботу у кассы стояло много людей."
+      uk: "На ринку є свіжі фрукти. У суботу біля каси стояло багато людей."
+    explain:
+      en: "es gibt is fixed: its es is part of the verb and follows it when something else stands first — Auf dem Markt gibt es. In Es standen viele Leute an der Kasse the subject is viele Leute; es only held the first position, and with Am Samstag in front it is gone."
+      ru: "es gibt — устойчивое выражение: его es входит в состав глагола и идёт за ним, когда впереди стоит что-то другое, — Auf dem Markt gibt es. В Es standen viele Leute an der Kasse подлежащее — viele Leute; es лишь занимало первое место и исчезает, когда впереди стоит Am Samstag."
+      uk: "es gibt — сталий вираз: його es належить до дієслова й іде за ним, коли попереду стоїть щось інше, — Auf dem Markt gibt es. В Es standen viele Leute an der Kasse підмет — viele Leute; es лише займало перше місце і зникає, коли попереду стоїть Am Samstag."
+      de: "es gibt ist fest: Sein es gehört zum Verb und folgt ihm, wenn etwas anderes vorn steht — Auf dem Markt gibt es. In Es standen viele Leute an der Kasse ist viele Leute das Subjekt; es hat nur die erste Stelle besetzt und ist weg, sobald Am Samstag vorn steht."
+
+  - id: variant-b
+    outcomes: [trend-kleiderregel-meinung]
+    type: cloze
+    focus: es-korrelat
+    instruction:
+      en: "Two sentences about a department store, begun differently. Write the verb of the sentence in brackets — with es after it if es stays, without it if es disappears."
+      ru: "Два предложения об универмаге, начатые иначе. Напишите глагол из предложения в скобках — с es после него, если es остаётся, и без es, если оно исчезает."
+      uk: "Два речення про універмаг, розпочаті інакше. Напишіть дієслово з речення в дужках — з es після нього, якщо es лишається, і без es, якщо воно зникає."
+      de: "Zwei Sätze über ein Kaufhaus, anders begonnen. Schreib das Verb aus dem Satz in Klammern — mit es dahinter, wenn es bleibt, ohne es, wenn es verschwindet."
+    text: "(Es wurden neue Kassen aufgestellt.) Im Erdgeschoss {{wurden}} neue Kassen aufgestellt. (Es handelt sich um ein Sonderangebot.) Bei dieser Jacke {{handelt es sich}} um ein Sonderangebot."
+    translation:
+      en: "New tills have been set up on the ground floor. This jacket is a special offer."
+      ru: "На первом этаже установили новые кассы. Эта куртка продаётся по специальному предложению."
+      uk: "На першому поверсі встановили нові каси. Ця куртка продається за спеціальною пропозицією."
+    explain:
+      en: "In Es wurden neue Kassen aufgestellt the subject is neue Kassen; es only held the first position, and with Im Erdgeschoss in front it is gone. es handelt sich um is fixed: its es is part of the verb and follows it, before sich — Bei dieser Jacke handelt es sich um …"
+      ru: "В Es wurden neue Kassen aufgestellt подлежащее — neue Kassen; es лишь занимало первое место и исчезает, когда впереди стоит Im Erdgeschoss. es handelt sich um — устойчивое выражение: его es входит в состав глагола и идёт за ним, перед sich, — Bei dieser Jacke handelt es sich um …"
+      uk: "В Es wurden neue Kassen aufgestellt підмет — neue Kassen; es лише займало перше місце і зникає, коли попереду стоїть Im Erdgeschoss. es handelt sich um — сталий вираз: його es належить до дієслова й іде за ним, перед sich, — Bei dieser Jacke handelt es sich um …"
+      de: "In Es wurden neue Kassen aufgestellt ist neue Kassen das Subjekt; es hat nur die erste Stelle besetzt und ist weg, sobald Im Erdgeschoss vorn steht. es handelt sich um ist fest: Sein es gehört zum Verb und folgt ihm, vor sich — Bei dieser Jacke handelt es sich um …"
+
+  - id: variant-c
+    outcomes: [trend-kleiderregel-meinung]
+    type: cloze
+    focus: es-korrelat
+    instruction:
+      en: "Two sentences about a parcel service, begun differently. Write the verb of the sentence in brackets — with es after it if es stays, without it if es disappears."
+      ru: "Два предложения о службе доставки, начатые иначе. Напишите глагол из предложения в скобках — с es после него, если es остаётся, и без es, если оно исчезает."
+      uk: "Два речення про службу доставки, розпочаті інакше. Напишіть дієслово з речення в дужках — з es після нього, якщо es лишається, і без es, якщо воно зникає."
+      de: "Zwei Sätze über einen Paketdienst, anders begonnen. Schreib das Verb aus dem Satz in Klammern — mit es dahinter, wenn es bleibt, ohne es, wenn es verschwindet."
+    text: "(Es geht in dem Brief um die Lieferzeit.) In dem Brief {{geht es}} um die Lieferzeit. (Es sind schon viele Pakete angekommen.) Heute {{sind}} schon viele Pakete angekommen."
+    translation:
+      en: "The letter is about the delivery time. Many parcels have already arrived today."
+      ru: "В письме речь идёт о сроке доставки. Сегодня уже пришло много посылок."
+      uk: "У листі йдеться про термін доставки. Сьогодні вже прийшло багато посилок."
+    explain:
+      en: "es geht um is fixed: its es is part of the verb and follows it when something else stands first — In dem Brief geht es um … In Es sind schon viele Pakete angekommen the subject is viele Pakete; es only held the first position, and with Heute in front it is gone."
+      ru: "es geht um — устойчивое выражение: его es входит в состав глагола и идёт за ним, когда впереди стоит что-то другое, — In dem Brief geht es um … В Es sind schon viele Pakete angekommen подлежащее — viele Pakete; es лишь занимало первое место и исчезает, когда впереди стоит Heute."
+      uk: "es geht um — сталий вираз: його es належить до дієслова й іде за ним, коли попереду стоїть щось інше, — In dem Brief geht es um … В Es sind schon viele Pakete angekommen підмет — viele Pakete; es лише займало перше місце і зникає, коли попереду стоїть Heute."
+      de: "es geht um ist fest: Sein es gehört zum Verb und folgt ihm, wenn etwas anderes vorn steht — In dem Brief geht es um … In Es sind schon viele Pakete angekommen ist viele Pakete das Subjekt; es hat nur die erste Stelle besetzt und ist weg, sobald Heute vorn steht."

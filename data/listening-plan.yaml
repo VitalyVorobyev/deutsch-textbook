@@ -975,6 +975,25 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "Vereinsheim am Abend nach dem Training, leises Raumgeräusch"
+  # Written in the task shape like the seven units before it: the one recording is the scene
+  # its task set (konsum-gestaltung-aufgabe) is built on. The window is the script's 270
+  # words at the pace of the B2.6 scene (2.15 words a second) with room on both sides.
+  - unit: konsum-gestaltung
+    level: B2
+    artifacts:
+      - id: ls-konsum-gestaltung-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Nach der Frühschicht im Pausenraum der Bäckerei: Mira zeigt Lena das Kleid, das sie für eine Hochzeit im Internet bestellt hat — dunkelgrün, knielang, mit Taschen, neunundachtzig Euro; die Farbe stimmt, aber der Stoff ist dünn und an den Schultern ist es zu weit. Die beiden sind sich über die Kleiderregel in der Einladung nicht einig; Lena schlägt einen Laden in der Neustadt vor, der Kleider für fünfundzwanzig Euro das Wochenende verleiht, Reinigung inklusive. Mira will das Paket morgen nach der Schicht zur Post bringen, und am Samstag um elf gehen beide in den Laden"
+        outcomes: [kauf-und-urteil-verstehen]
+        required_vocabulary: [Dienstag, Farbe, Stoff, Seide, dünn, Schultern, Neunundachtzig, vierzehn, festliche, Neustadt, verleiht, fünfundzwanzig, Wochenende, Reinigung, kurz, nach, Samstag, elf]
+        grammar_target: "Infinitiv Perfekt (es bestellt zu haben); ohne … zu und ohne dass (ohne vorher die Bewertungen zu lesen · ohne dass die Braut jemandem etwas sagen muss); es als Korrelat und als Platzhalter (finde ich es übertrieben, … vorzuschreiben · Es kommen doch Freunde · Es wird um festliche Kleidung gebeten); statt … zu (Statt neunundachtzig Euro auszugeben); Zweck mit zum, für und damit (nichts zum Anziehen · fürs ganze Wochenende · damit du nicht … aufgibst)"
+        duration_seconds: { min: 110, max: 155 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, Kolleginnen, du"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "Pausenraum einer Bäckerei nach der Frühschicht, leises Raumgeräusch"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2487,3 +2506,50 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "ruhige Bibliothek, leises Raumgeräusch"
+  # The three scripts have 79, 77 and 85 words, a little longer than the B2.7 family; the
+  # window is that family's, widened at the top by the five seconds the longest script adds.
+  - collection: probe-konsum-gestaltung-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-konsum-gestaltung-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "In einem Elektronikgeschäft: Eine Kundin bringt Kopfhörer zurück, die gut klingen, aber an den Ohren drücken; der Verkäufer bietet Umtausch oder Geld zurück an und zeigt ein leichteres Modell für zwanzig Euro mehr. Sie setzt es auf, tauscht um und zahlt die zwanzig Euro dazu"
+        outcomes: [kauf-und-urteil-verstehen]
+        required_vocabulary: [Kopfhörer, Klang, drücken, umtauschen, Geld, leichter, zwanzig, aufsetzen, tausche]
+        grammar_target: "ohne … zu (Ohne es zu probieren, kaufe ich nichts mehr)"
+        duration_seconds: { min: 25, max: 45 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "Elektronikgeschäft, leises Raumgeräusch"
+      - id: ls-probe-konsum-gestaltung-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Am Telefon mit dem Kundendienst eines Möbelhauses: Der Schreibtisch ist gekommen, aber die Platte hat einen Kratzer; der Kundendienst bietet eine neue Platte oder die Rücksendung an. Der Kunde will nicht alles wieder einpacken, bekommt die neue Platte in etwa einer Woche und schickt heute noch ein Foto von dem Kratzer"
+        outcomes: [kauf-und-urteil-verstehen]
+        required_vocabulary: [Schreibtisch, Platte, Kratzer, zurück, einzupacken, Woche, Foto, heute]
+        grammar_target: "Infinitivsatz mit Korrelat (Alles wieder einzupacken, dazu habe ich keine Lust); es als Korrelat (Es reicht, uns ein Foto zu schicken)"
+        duration_seconds: { min: 25, max: 45 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "Telefonat aus einer ruhigen Wohnung, leises Raumgeräusch"
+      - id: ls-probe-konsum-gestaltung-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "In einem Fahrradladen: Ein Kunde sucht einen Rucksack zum Radfahren; der kleine ist für einen Laptop eng, der größere kostet vierzig Euro mehr und ist im Moment nur in Rot da. In Schwarz kommt er am Montag; die Verkäuferin legt einen zurück, und der Kunde holt ihn am Montag ab"
+        outcomes: [kauf-und-urteil-verstehen]
+        required_vocabulary: [Rucksack, Radfahren, klein, Laptop, größere, vierzig, Rot, Schwarz, Montag, zurücklegen]
+        grammar_target: "Zweck als Nomen (einen Rucksack zum Radfahren · zu klein für einen Laptop); statt … zu (statt heute den kleinen zu nehmen)"
+        duration_seconds: { min: 25, max: 45 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "kleiner Fahrradladen, leises Raumgeräusch"
