@@ -72,6 +72,7 @@ Every `ADR NNNN` mention anywhere in the repository must name an existing record
 | [`0030`](0030-new-pattern-cards-follow-weak-focuses.md) | New pattern cards follow the learner's weak focuses, and every kind keeps a floor |
 | [`0031`](0031-heute-offers-one-entdecken-piece.md) | Heute offers one Entdecken piece a day, and a piece read to its end is remembered only to not offer it again |
 | [`0032`](0032-the-learner-chooses-each-card-familys-daily-budget.md) | The learner chooses each card family's daily budget, and the session's card steps follow it |
+| [`0033`](0033-a-sentence-transformation-is-a-muster-kind.md) | A sentence transformation is a fourth Muster kind, `umformung`: the frame shows source German and gaps the clause a connector governs; its entries name the focus tags that pull them |
 
 The first eleven were accepted on 2026-10-18. They restate, as one foundational set, the decisions
 of an earlier series of 22 records. That series is in git history (`git show bae038e:docs/adrs/`),

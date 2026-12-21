@@ -1385,13 +1385,15 @@ export type VisualDocument = z.infer<typeof visualDocumentSchema>;
 // ---------------------------------------------------------------------------
 
 /**
- * The three kinds of authored pattern: a verb's, noun's or adjective's government (*teilnehmen an
+ * The four kinds of authored pattern: a verb's, noun's or adjective's government (*teilnehmen an
  * + Dat*), a collocation (*eine Entscheidung treffen*), a fixed chunk for a language function
- * (*meiner Meinung nach*). Each becomes one production card in the pattern family (ADR 0029),
- * outside the vocabulary: a Muster entry is never a Wortliste word, a vocab page row or an IPA
- * target, which is why it is its own collection rather than a vocab deck.
+ * (*meiner Meinung nach*), and a sentence transformation, whose frame shows source German and
+ * gaps the clause a connector governs (*…, weil ___.*). Each becomes one production
+ * card in the pattern family (ADR 0029), outside the vocabulary: a Muster entry is never a
+ * Wortliste word, a vocab page row or an IPA target, which is why it is its own collection rather
+ * than a vocab deck.
  */
-export const MUSTER_KINDS = ['rektion', 'kollokation', 'redemittel'] as const;
+export const MUSTER_KINDS = ['rektion', 'kollokation', 'redemittel', 'umformung'] as const;
 export type MusterKind = (typeof MUSTER_KINDS)[number];
 
 /** The levels a Muster entry may carry: the course's authored levels, below B2. */
@@ -1400,8 +1402,15 @@ export const MUSTER_LEVELS = ['A1', 'A2', 'B1'] as const;
 /** The gap a frame asks the learner to fill. */
 export const MUSTER_GAP = '___';
 
+/** The fewest words an `umformung` gap holds: a clause, never a single word. */
+export const UMFORMUNG_MIN_WORDS = 2;
+
+const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
 const musterFrameSchema = z
   .strictObject({
+    /** umformung only: the source sentence or sentences in German, the card's cue */
+    from: z.string().trim().min(1).optional(),
     /** the German sentence with exactly one `___` where the pattern goes */
     de: z.string().min(1),
     /** the filling shown as the answer */
@@ -1446,6 +1455,8 @@ export const musterEntrySchema = z.strictObject({
   uk: z.string().min(1).optional(),
   /** redemittel only: the Sprachhandlung it realises, a key in data/handlungslisten/ */
   handlung: z.string().min(1).optional(),
+  /** umformung only: the registered focus tags the entry's structure practises (its pacing pull) */
+  focus: z.array(z.string().min(1)).min(1).optional(),
   note: bilingualSchema.optional(),
   frames: z.array(musterFrameSchema).min(2).max(3),
 });
@@ -1477,6 +1488,43 @@ export const musterFileSchema = z
           path: ['entries', i, 'handlung'],
           message: `"${entry.id}": handlung belongs to kind redemittel only, not ${file.kind}`,
         });
+      const umformung = file.kind === 'umformung';
+      if (umformung && entry.focus === undefined)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['entries', i, 'focus'],
+          message: `"${entry.id}": an umformung entry names at least one focus tag`,
+        });
+      if (!umformung && entry.focus !== undefined)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['entries', i, 'focus'],
+          message: `"${entry.id}": focus belongs to kind umformung only, not ${file.kind}`,
+        });
+      entry.frames.forEach((frame, j) => {
+        const path = ['entries', i, 'frames', j];
+        if (umformung && frame.from === undefined)
+          ctx.addIssue({
+            code: 'custom',
+            path: [...path, 'from'],
+            message: `"${entry.id}" frame ${j + 1}: an umformung frame needs its source German in from`,
+          });
+        if (!umformung && frame.from !== undefined)
+          ctx.addIssue({
+            code: 'custom',
+            path: [...path, 'from'],
+            message: `"${entry.id}" frame ${j + 1}: from belongs to kind umformung only, not ${file.kind}`,
+          });
+        if (!umformung) return;
+        // The gap of a transformation is a clause: one word would ask a connector or a form.
+        for (const filling of [frame.answer, ...(frame.accept ?? [])])
+          if (wordCount(filling) < UMFORMUNG_MIN_WORDS)
+            ctx.addIssue({
+              code: 'custom',
+              path: [...path, filling === frame.answer ? 'answer' : 'accept'],
+              message: `"${entry.id}" frame ${j + 1}: the filling "${filling}" is under ${UMFORMUNG_MIN_WORDS} words; an umformung gap is the rest of a clause`,
+            });
+      });
     });
   });
 export type MusterFile = z.infer<typeof musterFileSchema>;

@@ -32,7 +32,7 @@ import { attemptScore, isVerifiedEvidence } from '../src/lib/scoring';
 import { isPretestAttempt, isRetiredRevision, type RevisionLookup } from '../src/lib/weakness';
 import { decisionKey, loadGradingDecisions } from '@da/content/grading-decisions';
 import { loadLidBank, loadLidNotes, loadLidTopics, lidTopicModules } from '@da/content/lid';
-import type { GradingDecision } from '@da/schema';
+import { MUSTER_KINDS, type GradingDecision } from '@da/schema';
 import { LID_EXAM, type LidBank, type LidTopics } from '@da/schema/lid';
 import { lidReadiness, lidStatuses, type LidState } from '../src/lib/lid';
 import { SUPPORTED_SNAPSHOT_VERSIONS } from '../src/lib/snapshot-schema';
@@ -1013,7 +1013,7 @@ function musterSummary(
     }
     byKind.set(kind, row);
   }
-  const order = ['rektion', 'kollokation', 'redemittel'];
+  const order: readonly string[] = MUSTER_KINDS;
   const rank = (kind: string) => (order.includes(kind) ? order.indexOf(kind) : order.length);
   return {
     graded,

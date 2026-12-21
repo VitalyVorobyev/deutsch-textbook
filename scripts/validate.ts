@@ -80,6 +80,7 @@ import {
 import { wortnetzCardRefProblems } from '../src/lib/wortnetze';
 import { focusIntroducedBy } from '@da/content/focus-tags';
 import { focusEvidenceProblems } from '@da/content/focus-evidence';
+import { umformungNewWords, verbIndex } from '@da/content/umformung-overlap';
 import { articledForm, GERMAN_INPUT_KEYS, normalizeTyped } from '../src/lib/typing';
 import { responseModeForItem } from '../src/lib/evidence';
 import { authorshipProvenanceProblems } from '@da/content/authorship-provenance';
@@ -469,12 +470,30 @@ const LEGACY_DUPLICATE_PAIRS: Record<string, string> = {};
 
 // Muster decks (content/muster/): authored patterns, one pattern card per entry (ADR 0029). The
 // schema holds the shape — one `___` per frame, 2–3 frames, unique entry ids, `handlung` on
-// redemittel only, no literal duplicate filling. What needs the grader or another file is here.
+// redemittel only, `from` and `focus` on umformung only, no literal duplicate filling. What needs
+// the grader or another file is here.
 const DTZ_HANDLUNGEN = 'goethe-dtz-handlungen';
 const handlungKeys = new Set(
   loadAnchorSources('handlung', ROOT)
     .filter((source) => source.source.id === DTZ_HANDLUNGEN)
     .flatMap((source) => source.sections.flatMap((section) => section.entries.map((e) => e.key))),
+);
+// The vocabulary's verbs by their forms: what lets an Umformung filling in another form of a
+// strong verb count as the word its source sentence holds.
+const vocabVerbs = verbIndex(
+  [...vocabFiles.values()].flatMap(({ data }) =>
+    data.entries
+      .filter((e) => e.pos === 'verb')
+      .map((e) =>
+        [
+          e.de,
+          e.praesens_3sg,
+          e.praeteritum,
+          e.partizip2,
+          ...Object.values(e.forms_accept ?? {}).flat(),
+        ].filter((form): form is string => typeof form === 'string'),
+      ),
+  ),
 );
 const musterFiles = new Map<string, { file: string; data: MusterFile }>();
 for (const file of listFiles(join(CONTENT, 'muster'), '.yaml')) {
@@ -507,7 +526,37 @@ for (const file of listFiles(join(CONTENT, 'muster'), '.yaml')) {
           `handlung "${entry.handlung}" is no Sprachhandlung in data/handlungslisten/goethe-dtz.yaml`,
         );
     }
+    // An Umformung entry names the focus tags its structure practises: registered ones, each
+    // introduced by a topic at or below the entry's level, or its pull would deal a card for a
+    // weakness the learner cannot have yet.
+    for (const tag of entry.focus ?? []) {
+      const owner = focusIntroducedBy[tag];
+      const topic = owner === undefined ? undefined : topics.get(owner);
+      if (!topic)
+        fail(
+          where,
+          `focus "${tag}" is not in focusIntroducedBy (packages/content/src/focus-tags.ts)`,
+        );
+      else if (LEVELS.indexOf(topic.data.level) > LEVELS.indexOf(entry.level))
+        fail(
+          where,
+          `focus "${tag}" is introduced at ${topic.data.level} (${owner}), above the entry's level ${entry.level}`,
+        );
+    }
     entry.frames.forEach((frame, i) => {
+      // A transformation adds no vocabulary: every content word of a filling has a counterpart
+      // in the source sentence (`umformungNewWords`, with what it cannot see).
+      if (frame.from !== undefined)
+        for (const filling of [frame.answer, ...(frame.accept ?? [])]) {
+          const added = umformungNewWords(filling, frame.from, vocabVerbs);
+          if (added.length > 0)
+            fail(
+              where,
+              `frame ${i + 1}: the filling "${filling}" adds ${added.map((w) => `"${w}"`).join(', ')}, ` +
+                'which the source sentence in from does not hold; a transformation changes word order ' +
+                'and function words only',
+            );
+        }
       // Two fillings the grader cannot tell apart are one filling listed twice.
       const seen = new Map<string, string>();
       for (const filling of [frame.answer, ...(frame.accept ?? [])]) {

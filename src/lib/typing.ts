@@ -407,7 +407,8 @@ export interface MusterVerdict {
  *    so it is not graded — `meiner Meinung nach` typed into `___ ist das falsch.` passes,
  *    `Meiner meinung nach` does not. Nowhere else is case relaxed;
  *  - a `rektion` gap also accepts the determiner twins of each authored filling
- *    (`rektionTwins`). Kollokation and Redemittel match `answer` and `accept` alone.
+ *    (`rektionTwins`). Kollokation, Redemittel and Umformung match `answer` and `accept` alone:
+ *    an Umformung gap is a clause, and its word order is graded as typed.
  *
  * There is no headword article logic: a filling is not a noun headword.
  */

@@ -22,7 +22,7 @@ export type VocabDirection = 'de-x' | 'x-de';
 /**
  * Every card direction. `formen` is the Formen card — a word's forms (a noun's plural; a
  * strong or mixed verb's Präsens, Präteritum and Perfekt) typed from its headword. `muster` is
- * the Muster card — an authored pattern (Rektion, Kollokation, Redemittel) typed into the gap of
+ * the Muster card — an authored pattern (Rektion, Kollokation, Redemittel, Umformung) typed into the gap of
  * a sentence frame. Both are *pattern* cards, a second family beside vocabulary
  * (docs/adrs/0029-pattern-cards-are-a-second-card-family.md).
  */
@@ -77,6 +77,8 @@ export interface MusterRank {
 
 /** One sentence frame of a Muster card: the German with its one `___`, and its meaning. */
 export interface MusterFrame {
+  /** Umformung only: the source German the learner rewrites, shown above the frame. */
+  from?: string;
   de: string;
   answer: string;
   accept?: string[];
@@ -148,6 +150,9 @@ export interface CardDef {
       weakness orders it among fresh cards (`PATTERN_FOCUS`, src/lib/pattern-pacing.ts). Derived
       from the content at build time, never stored. */
   shapes?: readonly PatternShape[];
+  /** Umformung cards only: the registered focus tags the entry names for itself, read beside
+      `shapes` by the fresh order (`patternFoci`). */
+  focus?: readonly string[];
 }
 
 export interface LexicalContext {
@@ -367,12 +372,14 @@ export function buildMusterDeck(file: MusterFile): CardDef[] {
     pos: file.kind,
     note: entry.note,
     shapes: file.kind === 'rektion' ? rektionShapes(entry.de, entry.level) : [file.kind],
+    ...(entry.focus?.length ? { focus: entry.focus } : {}),
     muster: {
       kind: file.kind,
       level: entry.level,
       order,
       citation: entry.de,
       frames: entry.frames.map((frame) => ({
+        ...(frame.from !== undefined ? { from: frame.from } : {}),
         de: frame.de,
         answer: frame.answer,
         ...(frame.accept?.length ? { accept: frame.accept } : {}),
@@ -523,7 +530,7 @@ export function introducedToday(
  * over it so a surface that only counts (Heute's due tile) can plan from ids alone instead of
  * inlining every gloss and example of the corpus.
  */
-export type CardRef = Pick<CardDef, 'id' | 'deckId' | 'de' | 'dir' | 'shapes'> & {
+export type CardRef = Pick<CardDef, 'id' | 'deckId' | 'de' | 'dir' | 'shapes' | 'focus'> & {
   /** a Muster card's kind, level and file order — its fresh order and level gate */
   muster?: MusterRank;
 };

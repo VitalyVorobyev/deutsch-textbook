@@ -23,9 +23,9 @@ Counts are `bun run muster:coverage`.
 | Article and plural | shipped | word cards grade the article; Formen cards for 955 nouns |
 | Rektion | shipped to B1 | 129 Muster entries; every A1–B1 word that governs a preposition has one (113 of 135 with B2, which waits for the Muster levels to open) |
 | Redemittel | shipped | 55 entries, one or more for each of the 41 DTZ Handlungen |
-| Kollokationen | thin | 43 entries; no outside list exists to divide by, so growth is authoring judgement |
+| Kollokationen | shipped | 113 entries; no outside list exists to divide by, so growth is authoring judgement |
 | Prepositions, declension, word order | shipped as exercises | items carry the confusion's focus tag, and mixed training serves the weak tags first (`src/lib/weakness.ts`) |
-| Sentence transformation | missing | no card or item asks for the same meaning with another connector |
+| Sentence transformation | shipped | Umformung cards: 27 entries, the clause after the connector typed ([ADR 0033](../adrs/0033-a-sentence-transformation-is-a-muster-kind.md)) |
 | Similar words | partly | a pair is drilled only where it is a registered confusion (`wo-wohin` is; *kennen / wissen* is not: `docs/authoring/focus-tags.md`); there is no card for a pair |
 | Word formation | partly | taught where a unit owns it; not drilled apart |
 | Spelling | shipped | every produced card and item is typed and graded on spelling |
@@ -43,12 +43,6 @@ Counts are `bun run muster:coverage`.
 - **No streaks, timers or points.** The amount is the learner's own number per family.
 - **A pattern deck has a denominator or says that it has none.** Rektion divides by the
   vocabulary, Redemittel by the DTZ list; Kollokation publishes counts.
-
-## Decided from this list
-
-- **Sentence transformation** becomes a Muster kind whose gap is a clause; its ADR is written with
-  the change that adds it.
-- **Kollokationen** grow at A2 and B1 from nouns the vocabulary already holds.
 
 ## Open decisions
 
