@@ -1,0 +1,144 @@
+# Delayed probe family 5 of 5, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, what somebody will do next after judging a thing they bought
+# or mean to buy, in a short exchange in which the thing is described, a fault or a doubt
+# is named and a way out is offered. Three parallel audio-comprehension variants, each on
+# its own recording, served in authoring order across the 2/7/21 delays — one retention
+# curve over one skill.
+#
+# Each variant is a different small purchase (headphones in an electronics shop, a desk
+# from a furniture store on the phone, a rucksack in a bicycle shop), spoken by two walk-on
+# voices, never the cast. Each dialogue says what is good about the thing, what is wrong
+# with it and what can be done, and ends in the person's next step, so the question has one
+# target. The other options are a way out that was offered and not taken, the step at a
+# different time or with a different thing, and a step mentioned in the scene that is not
+# the decision.
+#
+# Untagged, like the listening items of the task set: following a purchase and a verdict
+# by ear is comprehension, and no registered tag names a mishearing.
+#
+# Content fresh against the task set and the practice union: no dress, no wedding, no
+# rental, and none of the three next steps is said anywhere else in the topic.
+#
+# arming: the three detail items of the task set, in which the learner tells what is wrong
+# with the thing, what the other offer is and what the person does next. The gist item is
+# left out: saying what a conversation is about is not following a purchase to its
+# decision.
+topic: konsum-gestaltung
+role: probe
+title:
+  en: "Delayed check — what does the person do next?"
+  ru: "Отложенная проверка — что человек сделает дальше?"
+  uk: "Відкладена перевірка — що людина зробить далі?"
+  de: "Späte Kontrolle — was macht die Person als Nächstes?"
+arming:
+  - b2/konsum-gestaltung-aufgabe::aufgabe-was-am-kleid-stoert
+  - b2/konsum-gestaltung-aufgabe::aufgabe-was-der-verleih-bietet
+  - b2/konsum-gestaltung-aufgabe::aufgabe-was-mira-als-naechstes-tut
+items:
+  - id: variant-a
+    outcomes: [kauf-und-urteil-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. A customer is not happy with something she bought: listen for what she will do next — not only for the problem or the offers — then choose the answer."
+      ru: "Короткий разговор. Покупательница недовольна покупкой: послушайте, что она сделает дальше, — не только в чём проблема и что ей предлагают, — и выберите ответ."
+      uk: "Коротка розмова. Покупчиня незадоволена покупкою: послухайте, що вона зробить далі, — не лише в чому проблема і що їй пропонують, — і виберіть відповідь."
+      de: "Ein kurzes Gespräch. Eine Kundin ist mit einem Kauf nicht zufrieden: Hör darauf, was sie als Nächstes tut — nicht nur auf das Problem oder die Angebote —, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kundin", text: "Ich habe diese Kopfhörer letzte Woche bei Ihnen gekauft. Der Klang ist gut, aber sie drücken an den Ohren." }
+        - { speaker: "Verkäufer", text: "Das tut mir leid. Sie können sie umtauschen oder Ihr Geld zurückbekommen." }
+        - { speaker: "Kundin", text: "Gibt es denn ein Modell, das leichter ist?" }
+        - { speaker: "Verkäufer", text: "Ja, dieses hier. Es kostet allerdings zwanzig Euro mehr." }
+        - { speaker: "Kundin", text: "Ohne es zu probieren, kaufe ich nichts mehr. Darf ich es kurz aufsetzen?" }
+        - { speaker: "Verkäufer", text: "Natürlich, bitte. Und, wie sitzt es?" }
+        - { speaker: "Kundin", text: "Viel besser. Dann tausche ich um und zahle die zwanzig Euro dazu." }
+    recording: ls-probe-konsum-gestaltung-hoeren-01
+    question: "Was macht die Kundin als Nächstes?"
+    options:
+      - "Sie gibt die Kopfhörer zurück und bekommt ihr Geld wieder."
+      - "Sie behält die alten Kopfhörer, weil die neuen zu teuer sind."
+      - "Sie tauscht die Kopfhörer um und zahlt zwanzig Euro dazu."
+      - "Sie probiert das neue Modell eine Woche zu Hause aus."
+    correct: 2
+    translation:
+      en: "What does the customer do next?"
+      ru: "Что покупательница сделает дальше?"
+      uk: "Що покупчиня зробить далі?"
+    explain:
+      en: "„Dann tausche ich um und zahle die zwanzig Euro dazu.“ Getting the money back is offered — „oder Ihr Geld zurückbekommen“ — but she asks for a lighter model instead. The twenty euros do not stop her. And she tries the new headphones on in the shop, not at home: „Darf ich es kurz aufsetzen?“"
+      ru: "„Dann tausche ich um und zahle die zwanzig Euro dazu.“ Вернуть деньги ей предлагают — „oder Ihr Geld zurückbekommen“, — но она вместо этого спрашивает о более лёгкой модели. Двадцать евро её не останавливают. А новые наушники она примеряет прямо в магазине, не дома: „Darf ich es kurz aufsetzen?“"
+      uk: "„Dann tausche ich um und zahle die zwanzig Euro dazu.“ Повернути гроші їй пропонують — „oder Ihr Geld zurückbekommen“, — але вона натомість питає про легшу модель. Двадцять євро її не зупиняють. А нові навушники вона приміряє просто в магазині, не вдома: „Darf ich es kurz aufsetzen?“"
+      de: "„Dann tausche ich um und zahle die zwanzig Euro dazu.“ Das Geld zurück wird ihr angeboten — „oder Ihr Geld zurückbekommen“ —, aber sie fragt stattdessen nach einem leichteren Modell. Die zwanzig Euro halten sie nicht ab. Und die neuen Kopfhörer probiert sie im Laden, nicht zu Hause: „Darf ich es kurz aufsetzen?“"
+
+  - id: variant-b
+    outcomes: [kauf-und-urteil-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. A customer is not happy with something he bought: listen for what he will do next — not only for the problem or the offers — then choose the answer."
+      ru: "Короткий разговор. Покупатель недоволен покупкой: послушайте, что он сделает дальше, — не только в чём проблема и что ему предлагают, — и выберите ответ."
+      uk: "Коротка розмова. Покупець незадоволений покупкою: послухайте, що він зробить далі, — не лише в чому проблема і що йому пропонують, — і виберіть відповідь."
+      de: "Ein kurzes Gespräch. Ein Kunde ist mit einem Kauf nicht zufrieden: Hör darauf, was er als Nächstes tut — nicht nur auf das Problem oder die Angebote —, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kunde", text: "Der Schreibtisch ist gestern gekommen. Er sieht gut aus, aber die Platte hat einen Kratzer." }
+        - { speaker: "Kundendienst", text: "Das tut uns leid. Wir schicken Ihnen eine neue Platte, oder Sie schicken alles zurück." }
+        - { speaker: "Kunde", text: "Alles wieder einzupacken, dazu habe ich wirklich keine Lust." }
+        - { speaker: "Kundendienst", text: "Dann bekommen Sie die neue Platte. Das dauert etwa eine Woche." }
+        - { speaker: "Kunde", text: "Gut. Muss ich die alte Platte zurückschicken?" }
+        - { speaker: "Kundendienst", text: "Nein. Es reicht, uns ein Foto von dem Kratzer zu schicken." }
+        - { speaker: "Kunde", text: "In Ordnung, das Foto schicke ich Ihnen heute noch." }
+    recording: ls-probe-konsum-gestaltung-hoeren-02
+    question: "Was macht der Kunde als Nächstes?"
+    options:
+      - "Er schickt heute ein Foto von dem Kratzer."
+      - "Er packt den Schreibtisch ein und schickt ihn zurück."
+      - "Er schickt die alte Platte in einer Woche zurück."
+      - "Er holt die neue Platte selbst im Möbelhaus ab."
+    correct: 0
+    translation:
+      en: "What does the customer do next?"
+      ru: "Что покупатель сделает дальше?"
+      uk: "Що покупець зробить далі?"
+    explain:
+      en: "„In Ordnung, das Foto schicke ich Ihnen heute noch.“ Sending everything back is offered, and he refuses: „Alles wieder einzupacken, dazu habe ich wirklich keine Lust.“ The old top need not go back — „Nein. Es reicht, uns ein Foto … zu schicken“ — and the week is how long the new one takes to arrive. Nobody speaks of collecting it."
+      ru: "„In Ordnung, das Foto schicke ich Ihnen heute noch.“ Отправить всё обратно ему предлагают, и он отказывается: „Alles wieder einzupacken, dazu habe ich wirklich keine Lust.“ Старую столешницу возвращать не нужно — „Nein. Es reicht, uns ein Foto … zu schicken“, — а неделя — это срок доставки новой. О том, чтобы забрать её самому, речи нет."
+      uk: "„In Ordnung, das Foto schicke ich Ihnen heute noch.“ Відправити все назад йому пропонують, і він відмовляється: „Alles wieder einzupacken, dazu habe ich wirklich keine Lust.“ Стару стільницю повертати не треба — „Nein. Es reicht, uns ein Foto … zu schicken“, — а тиждень — це термін доставки нової. Про те, щоб забрати її самому, мови немає."
+      de: "„In Ordnung, das Foto schicke ich Ihnen heute noch.“ Alles zurückzuschicken wird ihm angeboten, und er lehnt ab: „Alles wieder einzupacken, dazu habe ich wirklich keine Lust.“ Die alte Platte muss nicht zurück — „Nein. Es reicht, uns ein Foto … zu schicken“ —, und die Woche ist die Zeit, bis die neue kommt. Vom Abholen spricht niemand."
+
+  - id: variant-c
+    outcomes: [kauf-und-urteil-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short exchange. A customer is not sure about something he wants to buy: listen for what he will do next — not only for the problem or the offers — then choose the answer."
+      ru: "Короткий разговор. Покупатель сомневается в вещи, которую хочет купить: послушайте, что он сделает дальше, — не только в чём проблема и что ему предлагают, — и выберите ответ."
+      uk: "Коротка розмова. Покупець вагається щодо речі, яку хоче купити: послухайте, що він зробить далі, — не лише в чому проблема і що йому пропонують, — і виберіть відповідь."
+      de: "Ein kurzes Gespräch. Ein Kunde ist bei einem Kauf nicht sicher: Hör darauf, was er als Nächstes tut — nicht nur auf das Problem oder die Angebote —, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kunde", text: "Ich suche einen Rucksack zum Radfahren. Dieser hier gefällt mir, aber ist er nicht zu klein für einen Laptop?" }
+        - { speaker: "Verkäuferin", text: "Ein Laptop passt hinein, aber dann wird es eng." }
+        - { speaker: "Kunde", text: "Und der größere daneben?" }
+        - { speaker: "Verkäuferin", text: "Der ist praktischer, kostet aber vierzig Euro mehr. Im Moment haben wir ihn leider nur in Rot." }
+        - { speaker: "Kunde", text: "Rot ist nichts für mich. Bekommen Sie ihn auch in Schwarz?" }
+        - { speaker: "Verkäuferin", text: "Ja, am Montag. Ich kann Ihnen einen zurücklegen." }
+        - { speaker: "Kunde", text: "Dann machen Sie das bitte. Ich hole ihn am Montag ab, statt heute den kleinen zu nehmen." }
+    recording: ls-probe-konsum-gestaltung-hoeren-03
+    question: "Was macht der Kunde als Nächstes?"
+    options:
+      - "Er kauft heute den kleinen Rucksack."
+      - "Er kauft heute den großen Rucksack in Rot."
+      - "Er bestellt den großen Rucksack im Internet."
+      - "Er holt am Montag den großen Rucksack in Schwarz ab."
+    correct: 3
+    translation:
+      en: "What does the customer do next?"
+      ru: "Что покупатель сделает дальше?"
+      uk: "Що покупець зробить далі?"
+    explain:
+      en: "„Ich hole ihn am Montag ab, statt heute den kleinen zu nehmen.“ The small one is what he does not take: statt … zu names the thing that does not happen. The big one is there today only in red, and „Rot ist nichts für mich“. The black one comes on Monday, and the saleswoman puts one aside in the shop — nobody orders online."
+      ru: "„Ich hole ihn am Montag ab, statt heute den kleinen zu nehmen.“ Маленький он как раз не берёт: statt … zu называет то, чего не происходит. Большой сегодня есть только красный, а „Rot ist nichts für mich“. Чёрный привезут в понедельник, и продавщица отложит один в магазине — в интернете никто ничего не заказывает."
+      uk: "„Ich hole ihn am Montag ab, statt heute den kleinen zu nehmen.“ Малого він якраз не бере: statt … zu називає те, чого не відбувається. Великий сьогодні є лише червоний, а „Rot ist nichts für mich“. Чорний привезуть у понеділок, і продавчиня відкладе один у магазині — в інтернеті ніхто нічого не замовляє."
+      de: "„Ich hole ihn am Montag ab, statt heute den kleinen zu nehmen.“ Den kleinen nimmt er gerade nicht: statt … zu nennt, was nicht geschieht. Den großen gibt es heute nur in Rot, und „Rot ist nichts für mich“. Der schwarze kommt am Montag, und die Verkäuferin legt einen im Laden zurück — im Internet bestellt niemand."

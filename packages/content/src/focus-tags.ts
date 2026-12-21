@@ -158,6 +158,10 @@ export const focusIntroducedBy: Record<string, string> = {
   'sowohl-weder-einerseits': 'medien-digital',
   passiversatz: 'wissenschaft-bildung',
   'konsekutiv-nominal': 'wissenschaft-bildung',
+  'infinitivsatz-dass': 'konsum-gestaltung',
+  'es-korrelat': 'konsum-gestaltung',
+  'ohne-statt-dass': 'konsum-gestaltung',
+  'final-nominal': 'konsum-gestaltung',
 };
 
 /**

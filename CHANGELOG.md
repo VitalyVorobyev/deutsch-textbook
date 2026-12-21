@@ -140,6 +140,16 @@ GitHub Release notes.
   master craftsman's certificate, and Mira answers with a study about the many who give up. The
   unit has an article, a reading, a word deck and four recordings.
 
+- **B2.8 Konsum & Gestaltung, the eighth B2 unit.** It teaches when to say something with an
+  infinitive clause and when with *dass* (*Mira hat vor, das Kleid zurückzuschicken* · *Sie hofft,
+  dass der Laden das Geld zurückzahlt*), the infinitive for what already happened (*bestellt zu
+  haben*), the word *es* that stays or disappears when the sentence starts differently, *ohne
+  dass* and *statt dass* for two different people, and the purpose of a thing in three forms (*um
+  … zu*, *damit*, *zum Tanzen*). You describe and judge something you bought aloud and write your
+  opinion on renting clothes instead of buying them. In its listening task Mira shows Lena a dress
+  she ordered for a wedding, and Lena has another idea. The unit has an article, a reading, a
+  word deck and four recordings.
+
 - **Your whole history in Fortschritt → Aktivität.** The activity calendar still opens on the last
   13 weeks; arrows beside it now page back through every earlier week, to the first day you
   practised. The day streak still counts your whole history.
