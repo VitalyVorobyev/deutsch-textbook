@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { emphasize } from '@da/renderers/emphasis';
 import { getAttempts, withReadRetry } from '../../lib/store';
 import { ownMistakes, type MistakeEntry, type OwnMistake } from '../../lib/own-mistakes';
 import { pick } from '../../lib/prefs';
@@ -72,7 +73,7 @@ export default function TopicMistakes({ catalog }: Props) {
             </p>
             {entry.explain && (
               <p className="mt-2 max-w-[68ch] text-sm text-stone-600 dark:text-stone-300">
-                {pick(lang, entry.explain)}
+                {emphasize(pick(lang, entry.explain))}
               </p>
             )}
           </li>

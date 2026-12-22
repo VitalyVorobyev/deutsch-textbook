@@ -264,53 +264,74 @@ export default function FormenCard({ card, onGrade }: Props) {
         )}
       </form>
 
-      {verdict && (
-        <div className="mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700">
-          <p
-            className={`text-sm font-semibold ${verdict.pass ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
-          >
-            {verdict.pass
-              ? t('flashcards.typedCorrect', uiLang)
-              : t('flashcards.typedWrong', uiLang)}
-          </p>
-          {card.exampleDe && (
-            <p lang="de" className="mt-4 text-sm italic text-stone-600 dark:text-stone-300">
-              {card.exampleDe}
-              <SpeakerButton text={card.exampleDe} className="ml-1 not-italic text-stone-400" />
-            </p>
+      <div
+        className={
+          verdict
+            ? 'mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700'
+            : undefined
+        }
+      >
+        {/* Mounted with the question, so that a screen reader announces what arrives in it. */}
+        <p
+          role="status"
+          className={`text-sm font-semibold ${verdict?.pass ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
+        >
+          {verdict && (
+            <>
+              <span>
+                {verdict.pass
+                  ? t('flashcards.typedCorrect', uiLang)
+                  : t('flashcards.typedWrong', uiLang)}
+              </span>
+              <span lang="de" className="sr-only">
+                {' '}
+                {parts.map((part) => part.answer).join(' · ')}
+              </span>
+            </>
           )}
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {(
-              [
-                [Rating.Again, 'grade.again', 'bg-red-600 hover:bg-red-700'],
-                [Rating.Good, 'grade.good', 'bg-green-600 hover:bg-green-700'],
-              ] as const
-            ).map(([g, label, cls]) => (
-              <button
-                key={g}
-                type="button"
-                onClick={() => grade(g)}
-                className={`min-h-11 rounded-md px-3 py-2 text-sm font-semibold text-white sm:min-h-0 sm:px-4 ${cls} ${
-                  g === suggested
-                    ? 'ring-2 ring-stone-900 ring-offset-2 ring-offset-white dark:ring-stone-100 dark:ring-offset-stone-800'
-                    : ''
-                }`}
-              >
-                {t(label, uiLang)}
-              </button>
-            ))}
-          </div>
-          <p className="mt-3 text-[11px] text-stone-400">
-            ↵ {suggested === Rating.Good ? t('grade.good', uiLang) : t('grade.again', uiLang)} · 1–2
-          </p>
-          {/* What was typed travels with the report, one part per field, in the card's order. */}
-          <ReportMistake
-            className="mt-4"
-            target={{ kind: 'card', id: card.id }}
-            given={typed.map(normalizeTyped).join(' · ')}
-          />
-        </div>
-      )}
+        </p>
+        {verdict && (
+          <>
+            {card.exampleDe && (
+              <p lang="de" className="mt-4 text-sm italic text-stone-600 dark:text-stone-300">
+                {card.exampleDe}
+                <SpeakerButton text={card.exampleDe} className="ml-1 not-italic text-stone-400" />
+              </p>
+            )}
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              {(
+                [
+                  [Rating.Again, 'grade.again', 'bg-red-600 hover:bg-red-700'],
+                  [Rating.Good, 'grade.good', 'bg-green-600 hover:bg-green-700'],
+                ] as const
+              ).map(([g, label, cls]) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => grade(g)}
+                  className={`min-h-11 rounded-md px-3 py-2 text-sm font-semibold text-white sm:min-h-0 sm:px-4 ${cls} ${
+                    g === suggested
+                      ? 'ring-2 ring-stone-900 ring-offset-2 ring-offset-white dark:ring-stone-100 dark:ring-offset-stone-800'
+                      : ''
+                  }`}
+                >
+                  {t(label, uiLang)}
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 text-[11px] text-stone-400">
+              ↵ {suggested === Rating.Good ? t('grade.good', uiLang) : t('grade.again', uiLang)} ·
+              1–2
+            </p>
+            {/* What was typed travels with the report, one part per field, in the card's order. */}
+            <ReportMistake
+              className="mt-4"
+              target={{ kind: 'card', id: card.id }}
+              given={typed.map(normalizeTyped).join(' · ')}
+            />
+          </>
+        )}
+      </div>
     </div>
   );
 }

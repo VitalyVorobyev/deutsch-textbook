@@ -13,6 +13,14 @@ GitHub Release notes.
 
 ### Added
 
+- **Search the whole course.** The magnifier in the header, or the `/` key, finds topics, words,
+  reading texts and reference pages, by German, English, Russian or Ukrainian. *glueck* finds
+  *Glück*, and it works without a connection.
+
+- **All reading texts in one list**, by level, under *Entdecken*.
+
+- **The *Über* page shows how far B2 is.**
+
 - **Writing and speaking at the length of the B2 exam.** Every B2 topic now has one long writing
   task (a forum post of 150 words or a formal message of 100) and one long speaking task (a talk of
   about four minutes or a discussion), with a full model answer. The writing box is larger for long
@@ -53,6 +61,13 @@ GitHub Release notes.
   card steps grow with the number you choose. A stored choice of 25 words now reads as 30.
 
 ### Changed
+
+- **Easier with a screen reader or a keyboard.** The verdict on an answer is announced, the current
+  page is marked in the navigation, and the first Tab press offers to skip the header.
+
+- **German words in explanations are set in italics** instead of between asterisks.
+
+- **On phones, the light/dark switch is in the menu**, next to the pages.
 
 - **All 37 A1 and A2 articles are rewritten in plain English, Russian and Ukrainian**, with about
   sixty statements corrected that were false or too absolute. For example: *zu* is also right for a

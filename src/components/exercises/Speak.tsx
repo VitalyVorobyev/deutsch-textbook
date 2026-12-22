@@ -270,6 +270,11 @@ export function Speak({ item, lang, onResult, locked, onNext, nextLabel }: ItemP
       <p className="whitespace-pre-line text-lg font-medium">{pick(lang, item.prompt)}</p>
       <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">{pick(lang, item.goal)}</p>
 
+      {/* The button that opens the model answer goes away with it. */}
+      <p role="status" className="sr-only">
+        {stage === 'compare' && pick(lang, UI.modelResponse)}
+      </p>
+
       {stage === 'attempt' && (
         <div className="mt-4 rounded-md border border-stone-200 p-4 dark:border-stone-700">
           <p className="mb-3 text-sm text-stone-500 dark:text-stone-400">

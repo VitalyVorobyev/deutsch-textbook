@@ -7,6 +7,7 @@ import PersistenceAlert from '../components/PersistenceAlert';
 import ReportMistake from '../components/ReportMistake';
 import SelectionReport from '../components/SelectionReport';
 import { withBase } from '../lib/url';
+import { corpusUrl } from '../lib/corpus-payload';
 import { t, type StringKey } from '../lib/strings';
 import { hintAttrs, type HintKey } from '../lib/nav-hints';
 
@@ -19,6 +20,7 @@ interface Props {
 const { title, description = 'Deutsch-Atlas — ein interaktives Lehrbuch', preload = [] } = Astro.props;
 
 const home = withBase('/');
+const searchUrl = await corpusUrl('search');
 interface NavItem {
   href: string;
   /** Chrome-string key, rendered in German — the pinned chrome language. */
@@ -48,6 +50,11 @@ function isActive(item: NavItem): boolean {
   return [item.href, ...(item.match ?? [])].some((prefix) => current.startsWith(prefix));
 }
 const activeItem = nav.find(isActive);
+/** `page` on the entry's own page, `true` on a page that lies under it. */
+function ariaCurrent(item: NavItem): 'page' | 'true' | undefined {
+  if (!isActive(item)) return undefined;
+  return current.replace(/\/$/, '') === item.href.replace(/\/$/, '') ? 'page' : 'true';
+}
 ---
 
 <!doctype html>
@@ -116,6 +123,11 @@ const activeItem = nav.find(isActive);
     {preload.map((href) => <link rel="preload" href={href} as="fetch" crossorigin="anonymous" />)}
   </head>
   <body class="flex min-h-screen flex-col">
+    {/* The first Tab stop: past the header, straight to the page. Visible only while focused. */}
+    <a
+      href="#inhalt"
+      class="sr-only z-50 rounded-md bg-stone-900 px-4 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-[calc(0.5rem+env(safe-area-inset-top))] focus:inline-flex focus:min-h-11 focus:items-center dark:bg-stone-100 dark:text-stone-900"
+    >{t('nav.skip', 'de')}</a>
     <FirstRunGate client:only="react" />
     <UpdatePrompt client:only="react" />
     <PersistenceAlert client:only="react" />
@@ -134,6 +146,7 @@ const activeItem = nav.find(isActive);
               <a
                 href={item.href}
                 {...hintAttrs(item.hint)}
+                aria-current={ariaCurrent(item)}
                 class:list={[
                   'py-1 font-medium whitespace-nowrap',
                   isActive(item)
@@ -165,6 +178,7 @@ const activeItem = nav.find(isActive);
               nav.map((item) => (
                 <a
                   href={item.href}
+                  aria-current={ariaCurrent(item)}
                   class:list={[
                     'flex min-h-11 items-center rounded px-3 text-sm font-medium',
                     isActive(item)
@@ -176,15 +190,39 @@ const activeItem = nav.find(isActive);
                 </a>
               ))
             }
+            <button
+              type="button"
+              data-theme-toggle
+              class="col-span-2 flex min-h-11 items-center gap-2 rounded border-t border-stone-200 px-3 text-left text-sm text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-400 dark:hover:bg-stone-800"
+            >
+              <span aria-hidden="true"><span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span></span>
+              {t('nav.theme', 'de')}
+            </button>
           </nav>
         </details>
         <div class="ml-auto flex shrink-0 items-center gap-2">
           <ProfileSwitcher client:only="react" />
+          {/* Fetches the search and its index on first use; `/` and Ctrl/⌘ K do the same. Right of the
+              profile menu, which renders late and would push it aside. From 768 px on it is as low as its
+              neighbours, and `after:` keeps the area that takes a tap at 44 px. */}
           <button
             type="button"
-            id="theme-toggle"
-            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-stone-300 px-2.5 py-1.5 text-xs dark:border-stone-600 sm:min-h-0 sm:min-w-0 sm:px-2 sm:py-1"
-            aria-label="Toggle dark mode"
+            id="search-open"
+            data-index={searchUrl}
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-stone-300 px-2 text-stone-600 hover:text-stone-900 md:relative md:min-h-[26px] md:min-w-0 md:after:absolute md:after:-inset-x-1.5 md:after:-inset-y-2.5 dark:border-stone-600 dark:text-stone-300 dark:hover:text-stone-100"
+            aria-label={t('search.open', 'de')}
+            aria-haspopup="dialog"
+            aria-keyshortcuts="/ Control+K Meta+K"
+            title={`${t('search.open', 'de')} (/)`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3.5 3.5" /></svg>
+          </button>
+          {/* A phone's one row has no room for it beside the search: there it is in the menu. */}
+          <button
+            type="button"
+            data-theme-toggle
+            class="hidden min-h-11 min-w-11 items-center justify-center rounded-md border border-stone-300 px-2 py-1 text-xs md:inline-flex md:min-h-0 md:min-w-0 dark:border-stone-600"
+            aria-label={t('nav.theme', 'de')}
           >
             <span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span>
           </button>
@@ -192,7 +230,7 @@ const activeItem = nav.find(isActive);
       </div>
     </header>
 
-    <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-5 sm:py-8">
+    <main id="inhalt" tabindex="-1" class="scroll-mt-20 outline-none mx-auto w-full max-w-4xl flex-1 px-4 py-5 sm:py-8">
       <slot />
     </main>
 
@@ -207,6 +245,7 @@ const activeItem = nav.find(isActive);
     <script>
       import { setTheme } from '../lib/prefs';
       import { applyHints } from '../lib/nav-hints';
+      import { initSearch } from '../lib/search-shortcut';
       import { initSiehe } from '../lib/siehe';
       import { labelStackTables } from '../lib/stack-table';
 
@@ -219,10 +258,13 @@ const activeItem = nav.find(isActive);
         /* storage unavailable */
       }
 
-      document.getElementById('theme-toggle')?.addEventListener('click', () => {
-        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        setTheme(next);
-      });
+      for (const toggle of document.querySelectorAll('[data-theme-toggle]'))
+        toggle.addEventListener('click', () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          setTheme(next);
+        });
+
+      initSearch(() => import('../components/search/open'));
 
       // Navigation tooltips follow Lernsprache, including a switch made without a reload.
       applyHints(document, document.documentElement.dataset.explainLang);

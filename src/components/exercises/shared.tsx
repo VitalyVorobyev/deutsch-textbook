@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { emphasize } from '@da/renderers/emphasis';
 import type { Bilingual } from '@da/schema';
 import type { CriterionAssessment, PracticePayload } from '../../lib/store';
 import { pick, type ExplainLang } from '../../lib/prefs';
@@ -198,7 +199,10 @@ export function ActionRow({
           {nextLabel}
         </button>
       )}
-      {checked && <VerdictChip correct={correct} />}
+      {/* Mounted before there is a verdict: a live region that arrives together with its text is
+          not announced. It holds the verdict alone; the answer and the explanation follow this
+          row in reading order, so they are read once, when the learner goes on. */}
+      <span role="status">{checked && <VerdictChip correct={correct} />}</span>
     </div>
   );
 }
@@ -207,7 +211,8 @@ export function ActionRow({
  * The teaching half of a checked answer: correct solution + explanation, rendered
  * *below* the ActionRow so it can grow to any height without displacing the button.
  * The Richtig/Falsch verdict itself lives in the row (VerdictChip), which is why a
- * correct answer with nothing left to say renders nothing at all.
+ * correct answer with nothing left to say renders nothing at all. The row is also what a
+ * screen reader announces; this box is not a live region.
  */
 export function Feedback({
   correct,
@@ -270,7 +275,7 @@ export function Feedback({
       )}
       {!correct && explain && (
         <p className={showAnswer || note || showAlternatives ? 'mt-2' : undefined}>
-          {pick(lang, explain)}
+          {emphasize(pick(lang, explain))}
         </p>
       )}
       {correct && explain && (
@@ -278,7 +283,7 @@ export function Feedback({
           <summary className="cursor-pointer text-xs font-medium opacity-70 hover:opacity-100">
             {t('verdict.why', uiLang)}
           </summary>
-          <p className="mt-1">{pick(lang, explain)}</p>
+          <p className="mt-1">{emphasize(pick(lang, explain))}</p>
         </details>
       )}
     </div>

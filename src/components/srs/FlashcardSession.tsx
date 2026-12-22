@@ -22,7 +22,7 @@ import { recordMiss, requeueAfter, type MissRecord } from '../../lib/requeue';
 import ProgressLoadError from '../ProgressLoadError';
 import { cardMeaning, getDailyNewCardsFor, pick, retireCardInputMode } from '../../lib/prefs';
 import { cardPresentation } from '../../lib/card-presentation';
-import { withBase } from '../../lib/url';
+import { WORD_ANCHOR, withBase } from '../../lib/url';
 import { t, type StringKey } from '../../lib/strings';
 import {
   checkCardAnswer,
@@ -212,10 +212,18 @@ export default function FlashcardSession({
   const answered = typing ? verdict !== null : revealed;
   const suggested: Grade = verdict?.kind === 'correct' ? Rating.Good : Rating.Again;
 
+  // A deck page opened at one word: the focus is on that word's row (VocabWordTable), and the
+  // first card must not take it away.
+  const openedAtWord = useRef(window.location.hash.startsWith(`#${WORD_ANCHOR}`));
+
   // Focus the answer field whenever a typed card is waiting for input.
+  const cardId = card?.id;
   useEffect(() => {
-    if (typing && verdict === null) inputRef.current?.focus();
-  }, [typing, verdict, card?.id]);
+    if (cardId === undefined) return;
+    const leaveFocus = openedAtWord.current;
+    openedAtWord.current = false;
+    if (typing && verdict === null && !leaveFocus) inputRef.current?.focus();
+  }, [typing, verdict, cardId]);
 
   // Keyboard grading once the back side is visible: number keys pick a grade
   // (bounded to GRADE_BUTTONS so 3/4 don't index past the array),
@@ -525,88 +533,116 @@ export default function FlashcardSession({
             )}
           </p>
 
-          {typing ? (
-            verdict === null ? (
-              <div className="mt-4 sm:mt-8">
-                <div className="flex gap-2">
-                  <input
-                    ref={inputRef}
-                    lang="de"
-                    type="text"
-                    value={typed}
-                    onChange={(e) => setTyped(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        submitTs.current = e.timeStamp;
-                        check();
-                      }
-                    }}
-                    autoCapitalize="off"
-                    autoCorrect="off"
-                    autoComplete="off"
-                    spellCheck={false}
-                    placeholder={t('flashcards.typePlaceholder', uiLang)}
-                    className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-center text-lg text-stone-900 outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100"
-                  />
-                  <button
-                    type="button"
-                    onClick={check}
-                    className="shrink-0 rounded-md bg-stone-800 px-4 py-2 font-semibold text-white hover:bg-stone-700 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
-                  >
-                    {t('action.check', uiLang)}
-                  </button>
-                </div>
-                {/* flex-wrap, not flex: the bar carries eight keys since Ä/Ö/Ü and
+          {typing && verdict === null && (
+            <div className="mt-4 sm:mt-8">
+              <div className="flex gap-2">
+                <input
+                  ref={inputRef}
+                  lang="de"
+                  type="text"
+                  value={typed}
+                  onChange={(e) => setTyped(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      submitTs.current = e.timeStamp;
+                      check();
+                    }
+                  }}
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder={t('flashcards.typePlaceholder', uiLang)}
+                  className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-center text-lg text-stone-900 outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100"
+                />
+                <button
+                  type="button"
+                  onClick={check}
+                  className="shrink-0 rounded-md bg-stone-800 px-4 py-2 font-semibold text-white hover:bg-stone-700 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
+                >
+                  {t('action.check', uiLang)}
+                </button>
+              </div>
+              {/* flex-wrap, not flex: the bar carries eight keys since Ä/Ö/Ü and
                   é were added, and 8×w-10 + 7×gap-2 is 376px — wider than the
                   card at a 320–375px viewport. Without wrapping the last keys
                   clip off, which is the very defect the extra keys fixed. */}
-                <div className="mt-2 flex flex-wrap justify-center gap-1.5 sm:gap-2">
-                  {GERMAN_INPUT_KEYS.map((ch) => (
-                    <button
-                      key={ch}
-                      type="button"
-                      lang="de"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => insertChar(ch)}
-                      className="min-h-11 w-11 rounded-md sm:min-h-10 sm:w-10 border border-stone-300 py-1 text-sm font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-200 dark:hover:bg-stone-700 sm:min-h-0 sm:w-9"
-                    >
-                      {ch}
-                    </button>
-                  ))}
-                </div>
+              <div className="mt-2 flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                {GERMAN_INPUT_KEYS.map((ch) => (
+                  <button
+                    key={ch}
+                    type="button"
+                    lang="de"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => insertChar(ch)}
+                    className="min-h-11 w-11 rounded-md sm:min-h-10 sm:w-10 border border-stone-300 py-1 text-sm font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-200 dark:hover:bg-stone-700 sm:min-h-0 sm:w-9"
+                  >
+                    {ch}
+                  </button>
+                ))}
               </div>
-            ) : (
-              <div className="mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700">
-                <p
-                  className={`text-sm font-semibold ${
-                    verdict.kind === 'correct'
-                      ? 'text-green-600 dark:text-green-400'
-                      : 'text-red-600 dark:text-red-400'
-                  }`}
-                >
-                  {verdict.kind === 'correct'
-                    ? t('flashcards.typedCorrect', uiLang)
-                    : t('flashcards.typedWrong', uiLang)}
-                </p>
-                <p lang="de" className="mt-2 text-2xl font-semibold">
-                  {verdict.kind === 'correct'
-                    ? answerDe
-                    : diffExpected(answerDe, givenNorm).map((seg, i) =>
-                        seg.miss ? (
-                          <mark
-                            key={i}
-                            className="rounded bg-red-100 px-0.5 text-red-700 dark:bg-red-900/50 dark:text-red-300"
-                          >
-                            {seg.text}
-                          </mark>
-                        ) : (
-                          <span key={i}>{seg.text}</span>
-                        ),
-                      )}
-                  <SpeakerButton text={answerDe} className="ml-1 text-stone-400" />
-                </p>
+            </div>
+          )}
+          {!answered && !typing && (
+            <div className="mt-8 text-center">
+              <button
+                type="button"
+                onClick={() => setRevealed(true)}
+                className="rounded-md bg-stone-800 px-6 py-2 font-semibold text-white hover:bg-stone-700 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
+              >
+                {pick(lang, UI.reveal)}
+              </button>
+            </div>
+          )}
+          <div
+            className={
+              answered
+                ? 'mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700'
+                : undefined
+            }
+          >
+            {/* Mounted with the question: a live region that arrives with its text is not
+                announced. It says the verdict and the answer; the rest is read on request. */}
+            <div role="status">
+              {typing && verdict && (
+                <>
+                  <p
+                    className={`text-sm font-semibold ${
+                      verdict.kind === 'correct'
+                        ? 'text-green-600 dark:text-green-400'
+                        : 'text-red-600 dark:text-red-400'
+                    }`}
+                  >
+                    {verdict.kind === 'correct'
+                      ? t('flashcards.typedCorrect', uiLang)
+                      : t('flashcards.typedWrong', uiLang)}
+                  </p>
+                  <p lang="de" className="mt-2 text-2xl font-semibold">
+                    {verdict.kind === 'correct'
+                      ? answerDe
+                      : diffExpected(answerDe, givenNorm).map((seg, i) =>
+                          seg.miss ? (
+                            <mark
+                              key={i}
+                              className="rounded bg-red-100 px-0.5 text-red-700 dark:bg-red-900/50 dark:text-red-300"
+                            >
+                              {seg.text}
+                            </mark>
+                          ) : (
+                            <span key={i}>{seg.text}</span>
+                          ),
+                        )}
+                    <SpeakerButton text={answerDe} className="ml-1 text-stone-400" />
+                  </p>
+                </>
+              )}
+              {/* A read recognition card: the meaning, recalled before the reveal and self-graded. */}
+              {!typing && revealed && <p className="text-2xl font-semibold">{meaning}</p>}
+            </div>
+            {typing && verdict && (
+              <>
                 {verdict.kind !== 'correct' && givenNorm !== '' && (
                   <p className="mt-1 text-sm text-stone-400">
                     {t('flashcards.yourInput', uiLang)}{' '}
@@ -623,30 +659,16 @@ export default function FlashcardSession({
                     {hint}
                   </p>
                 )}
+              </>
+            )}
+            {answered && (
+              <>
                 {backDetails}
-                {gradeButtons(true)}
+                {gradeButtons(typing)}
                 {reportCard}
-              </div>
-            )
-          ) : revealed ? (
-            // A read recognition card: the meaning, recalled before the reveal and self-graded.
-            <div className="mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700">
-              <p className="text-2xl font-semibold">{meaning}</p>
-              {backDetails}
-              {gradeButtons(false)}
-              {reportCard}
-            </div>
-          ) : (
-            <div className="mt-8 text-center">
-              <button
-                type="button"
-                onClick={() => setRevealed(true)}
-                className="rounded-md bg-stone-800 px-6 py-2 font-semibold text-white hover:bg-stone-700 dark:bg-stone-200 dark:text-stone-900 dark:hover:bg-stone-300"
-              >
-                {pick(lang, UI.reveal)}
-              </button>
-            </div>
-          )}
+              </>
+            )}
+          </div>
         </div>
       )}
     </div>

@@ -157,6 +157,14 @@ authoring rules.
   (`corpusUrl`), and an island never mounts on a missing file: `CorpusGate` shows loading or an
   error with a retry until every file has arrived, because an empty list would plan "nothing due".
   No HTML page may exceed 1.5 MB (`scripts/page-weight.ts`, run in CI).
+- The course search reads a third such file, `data/search-<hash>.json`, built from the collections
+  by `buildSearchIndex` (`src/lib/search-index.ts`). Every page names its URL and none requests it
+  or the dialog's code before the learner opens the search (`src/lib/search-shortcut.ts`); the
+  service worker precaches both, so it works offline. The index holds course content only, never the
+  learner's data, and a failed download shows an error with a retry, never "nothing found". Its links
+  rest on ids other pages render, `readingAnchor` and `wordAnchor` (`src/lib/url.ts`): both sides
+  call the function. `searchKey` (`src/lib/search-key.ts`) is the one folding for every search field
+  that tolerates typed umlauts.
 - Bulk data that stays in a page's props is in the page once. An island's props are its own copy, so
   parts that read the same list share one island and render into the static page's slots through
   portals: `HeuteIsland` (`[data-heute]`; topic graph, decks, probe families) and `KartenIsland`

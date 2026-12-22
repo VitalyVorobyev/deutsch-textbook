@@ -6,6 +6,7 @@ import { getCheckpoints } from '../lib/content';
 import { getCurriculum } from '@da/content/curriculum';
 import { goetheCoverage, hasManifest, ukHalfCoverage } from '@da/content/coverage';
 import { grammarCoverage } from '@da/content/grammar-coverage';
+import { contractedB2Units } from '@da/content/unit-contract';
 import { withBase } from '../lib/url';
 
 const REPO = 'https://github.com/VitalyVorobyev/deutsch-textbook';
@@ -60,6 +61,13 @@ const checkpoints = await getCheckpoints();
 const checkpointA1 = checkpoints.find((c) => c.level === 'A1');
 const checkpointA2 = checkpoints.find((c) => c.level === 'A2');
 const checkpointB1 = checkpoints.find((c) => c.level === 'B1');
+const checkpointB2 = checkpoints.find((c) => c.level === 'B2');
+// B2 is open: its published units against the units its contract names. Counts and no percentage,
+// because no official B2 word list exists to measure against (ADR 0024).
+const plannedB2 = contractedB2Units();
+const isPublished = (id: string) => units.some((unit) => unit.level === 'B2' && unit.id === id);
+const publishedB2 = plannedB2.filter((unit) => isPublished(unit.id));
+const openB2 = plannedB2.filter((unit) => !isPublished(unit.id)).map((unit) => unit.title_de);
 
 const principles = [
   {
@@ -245,8 +253,7 @@ const principles = [
             {' '}{grammarA1.taught} of the {grammarA1.total} structures on this course's A1 grammar
             inventory are introduced and practised inside A1 ({grammarA1.late} late), each one
             measured by a practice or drill item that names the confusion it drills. The inventory
-            is checked against the Goethe-Institut's own published A1 structure list, which is how
-            the {grammarA1.missing} open ones were found. Original Goethe-style
+            is checked against the Goethe-Institut's own published A1 structure list. Original Goethe-style
             <a href={withBase('/pruefung/a1')} class="ml-1 text-sky-700 hover:underline dark:text-sky-400">reading, writing and speaking practice</a>
             is included; listening exam practice remains explicitly deferred. A cumulative
             {checkpointA1 && ` ${checkpointA1.items.length}-item`} A1 checkpoint measures the
@@ -263,7 +270,7 @@ const principles = [
             в грамматическом инвентаре курса на A1 изложено и отработано {grammarA1.taught}
             ({grammarA1.late} с опозданием) — каждая подтверждена упражнением, которое прямо
             называет соответствующую трудность. Сам инвентарь сверяется с опубликованным списком
-            структур Goethe-Institut для A1: именно так и нашлись оставшиеся {grammarA1.missing}.
+            структур Goethe-Institut для A1.
             Добавлена оригинальная практика чтения, письма и говорения в формате Goethe;
             экзаменационное аудирование явно отложено.
             Итоговая контрольная точка A1
@@ -280,7 +287,7 @@ const principles = [
             граматичного інвентарю курсу на A1 викладено й відпрацьовано {grammarA1.taught}
             ({grammarA1.late} із запізненням) — кожну підтверджено вправою, яка прямо називає
             відповідну трудність. Сам інвентар звіряється з опублікованим списком структур
-            Goethe-Institut для A1: саме так і знайшлися решта {grammarA1.missing}. Додано
+            Goethe-Institut для A1. Додано
             оригінальну практику читання, письма й говоріння у форматі Goethe; екзаменаційне
             аудіювання явно відкладено.
             Підсумкова контрольна точка A1
@@ -299,7 +306,7 @@ const principles = [
             werden innerhalb von A1 eingeführt und geübt ({grammarA1.late} davon verspätet), und jede
             wird mit einer Übungs- oder Wiederholungsaufgabe gemessen, die die geübte Verwechslung
             benennt. Das Inventar wird mit der vom Goethe-Institut veröffentlichten A1-Strukturliste
-            abgeglichen; so wurden die {grammarA1.missing} offenen gefunden. Eigene
+            abgeglichen. Eigene
             <a href={withBase('/pruefung/a1')} class="ml-1 text-sky-700 hover:underline dark:text-sky-400">Übungen zu Lesen, Schreiben und Sprechen</a>
             im Goethe-Format sind enthalten; Prüfungsübungen zum Hören sind ausdrücklich
             zurückgestellt. Ein kumulativer A1-Checkpoint{checkpointA1 && ` mit ${checkpointA1.items.length} Aufgaben`}
@@ -328,7 +335,7 @@ const principles = [
               are taught (${grammarA2.percent}%), each one measured by a practice or drill item that names the
               confusion it drills — testing a structure in a checkpoint does not count as teaching it.
               The inventory itself is checked against the Goethe-Institut's published A2 structure
-              list, which is how the ${grammarA2.missing} open ones were found.`}
+              list.`}
             {checkpointA2 && ` A cumulative ${checkpointA2.items.length}-item A2 checkpoint measures
               the level end to end.`} What that does not mean is that finishing it makes you A2 —
             that is a claim about you, not about the content, and no course can make it for you.
@@ -346,8 +353,7 @@ const principles = [
             {` Из ${grammarA2.total} структур грамматического инвентаря курса на A2 изложено ${grammarA2.taught}
               (${grammarA2.percent}%), и каждая подтверждена упражнением, которое называет соответствующую
               трудность: проверить структуру в контрольной точке не значит её обучить. Сам инвентарь
-              сверяется с опубликованным списком структур Goethe-Institut для A2 — так и нашлись
-              оставшиеся ${grammarA2.missing}.`}
+              сверяется с опубликованным списком структур Goethe-Institut для A2.`}
             {checkpointA2 && ` Итоговая контрольная точка A2 из ${checkpointA2.items.length} заданий
               проверяет уровень целиком.`} Это не значит, что, пройдя курс, вы автоматически получите
             A2: это утверждение о вас, а не о содержании, и ни один курс не может сделать его за вас.
@@ -363,7 +369,8 @@ const principles = [
               картками, ще ${coverageA2.grammar} подано як граматику, а не як лексику.`}
             {` Із ${grammarA2.total} структур граматичного інвентарю курсу на A2 викладено ${grammarA2.taught}
               (${grammarA2.percent}%), і кожну підтверджено вправою, яка називає відповідну
-              трудність: перевірити структуру в контрольній точці не означає її навчити.`}
+              трудність: перевірити структуру в контрольній точці не означає її навчити. Сам інвентар
+              звіряється з опублікованим списком структур Goethe-Institut для A2.`}
             {checkpointA2 && ` Підсумкова контрольна точка A2 з ${checkpointA2.items.length} завдань
               перевіряє рівень повністю.`} Але це не означає, що, пройшовши курс, ви автоматично
             маєте A2: це твердження про вас, а не про зміст, і жоден курс не може зробити його за вас.
@@ -382,8 +389,7 @@ const principles = [
               werden unterrichtet (${grammarA2.percent} %), und jede wird mit einer Übungs- oder
               Wiederholungsaufgabe gemessen, die die geübte Verwechslung benennt — eine Struktur in
               einem Checkpoint abzufragen heißt nicht, sie zu unterrichten. Das Inventar selbst wird
-              mit der vom Goethe-Institut veröffentlichten A2-Strukturliste abgeglichen; so wurden
-              die ${grammarA2.missing} offenen gefunden.`}
+              mit der vom Goethe-Institut veröffentlichten A2-Strukturliste abgeglichen.`}
             {checkpointA2 && ` Ein kumulativer A2-Checkpoint mit ${checkpointA2.items.length} Aufgaben
               misst das Niveau von Anfang bis Ende.`} Das heißt aber nicht, dass du nach dem Kurs A2
             hast — das ist eine Aussage über dich, nicht über den Inhalt, und kein Kurs kann sie für
@@ -413,9 +419,7 @@ const principles = [
               confusion it drills — testing a structure in a checkpoint does not count as teaching it.`}
             {checkpointB1 && ` A cumulative ${checkpointB1.items.length}-item B1 checkpoint measures
               the level end to end.`} What that does not mean is that finishing it makes you B1 —
-            that is a claim about you, not about the content, and no course can make it for you. The
-            long-term aim is B2, and the course is built so that levels can be added without
-            disturbing what you have already learned.
+            that is a claim about you, not about the content, and no course can make it for you.
           </span>
           <span class="lang-ru">
             Написаны все юниты уровня, всего {b1.units}. Каждый устроен так же, как юнит A2: в нём
@@ -432,8 +436,6 @@ const principles = [
             {checkpointB1 && ` Итоговая контрольная точка B1 из ${checkpointB1.items.length} заданий
               проверяет уровень целиком.`} Это не значит, что, пройдя курс, вы автоматически получите
             B1: это утверждение о вас, а не о содержании, и ни один курс не может сделать его за вас.
-            Долгосрочная цель — B2, и курс построен так, чтобы новые уровни добавлялись, не затрагивая
-            уже пройденное.
           </span>
           <span class="lang-uk">
             Написано всі юніти рівня, усього {b1.units}. Кожен побудовано так само, як юніт A2: у ньому
@@ -450,8 +452,6 @@ const principles = [
             {checkpointB1 && ` Підсумкова контрольна точка B1 з ${checkpointB1.items.length} завдань
               перевіряє рівень повністю.`} Але це не означає, що, пройшовши курс, ви автоматично
             маєте B1: це твердження про вас, а не про зміст, і жоден курс не може зробити його за вас.
-            Довгострокова мета — B2, і курс побудовано так, щоб нові рівні додавалися, не зачіпаючи
-            того, що ви вже вивчили.
           </span>
           <span class="lang-de">
             Alle {b1.units} Einheiten sind geschrieben. Jede ist aufgebaut wie eine A2-Einheit —
@@ -471,8 +471,56 @@ const principles = [
             {checkpointB1 && ` Ein kumulativer B1-Checkpoint mit ${checkpointB1.items.length} Aufgaben
               misst das Niveau von Anfang bis Ende.`} Das heißt aber nicht, dass du nach dem Kurs B1
             hast — das ist eine Aussage über dich, nicht über den Inhalt, und kein Kurs kann sie für
-            dich treffen. Das langfristige Ziel ist B2, und der Kurs ist so gebaut, dass neue Niveaus
-            dazukommen können, ohne zu stören, was du schon gelernt hast.
+            dich treffen.
+          </span>
+        </p>
+      </article>
+
+      <article class="rounded-lg border-l-4 border-amber-500 bg-amber-50/60 p-5 dark:bg-amber-950/25">
+        <h3 class="font-bold">
+          B2 — <span class="lang-en">in progress</span><span class="lang-ru">в работе</span>
+          <span class="lang-uk">у роботі</span><span class="lang-de">im Aufbau</span>
+        </h3>
+        <p class="mt-2 max-w-prose text-sm text-stone-700 dark:text-stone-300">
+          <span class="lang-en">
+            {publishedB2.length} of the {plannedB2.length} planned units are published. Each of them
+            is finished and built like a B1 unit, so you can study it now. Together they do not cover
+            the level yet.
+            {openB2.length > 0 && ` Still to come: ${openB2.join(', ')}.`}
+            {checkpointB2
+              ? ` A cumulative B2 checkpoint has ${checkpointB2.items.length} items.`
+              : ' There is no B2 checkpoint yet.'}
+            {' '}There is no official word list for B2, so you will find no percentage here.
+          </span>
+          <span class="lang-ru">
+            Опубликовано юнитов: {publishedB2.length} из {plannedB2.length} запланированных. Каждый
+            из них закончен и устроен так же, как юнит B1, поэтому заниматься по ним можно уже
+            сейчас. Но весь уровень они пока не охватывают.
+            {openB2.length > 0 && ` Ещё появятся: ${openB2.join(', ')}.`}
+            {checkpointB2
+              ? ` Заданий в итоговой контрольной точке B2: ${checkpointB2.items.length}.`
+              : ' Контрольной точки B2 пока нет.'}
+            {' '}Официального списка слов для B2 не существует, поэтому процентов здесь нет.
+          </span>
+          <span class="lang-uk">
+            Опубліковано юнітів: {publishedB2.length} із {plannedB2.length} запланованих. Кожен із них
+            завершений і побудований так само, як юніт B1, тож працювати з ними можна вже зараз. Але
+            всього рівня вони поки не охоплюють.
+            {openB2.length > 0 && ` Ще з’являться: ${openB2.join(', ')}.`}
+            {checkpointB2
+              ? ` Завдань у підсумковій контрольній точці B2: ${checkpointB2.items.length}.`
+              : ' Контрольної точки B2 поки немає.'}
+            {' '}Офіційного списку слів для B2 не існує, тому відсотків тут немає.
+          </span>
+          <span class="lang-de">
+            {publishedB2.length} von {plannedB2.length} geplanten Einheiten sind veröffentlicht. Jede
+            davon ist fertig und aufgebaut wie eine B1-Einheit, du kannst also schon damit lernen. Das
+            ganze Niveau decken sie noch nicht ab.
+            {openB2.length > 0 && ` Es folgen noch: ${openB2.join(', ')}.`}
+            {checkpointB2
+              ? ` Der kumulative B2-Checkpoint hat ${checkpointB2.items.length} Aufgaben.`
+              : ' Einen B2-Checkpoint gibt es noch nicht.'}
+            {' '}Eine offizielle Wortliste für B2 gibt es nicht, deshalb steht hier kein Prozentwert.
           </span>
         </p>
       </article>

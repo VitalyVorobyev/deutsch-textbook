@@ -28,7 +28,7 @@
  * implementation in afterAll (the pattern of tests/lid-question.test.tsx).
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, mock, test } from 'bun:test';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import type { ExamManifest, ExamRunRecord } from '../src/lib/exam-sim';
 import {
@@ -242,7 +242,12 @@ describe('Üben', () => {
     expect(screen.getByText('richtig: 0/0')).toBeTruthy();
 
     const richtig = screen.getAllByRole('button', { name: 'Richtig' });
+    // A live region announces only what arrives in it, so it is there before the answer.
+    const verdict = within(screen.getByRole('group', { name: 'Aufgabe 1' })).getByRole('status');
+    expect(verdict.textContent).toBe('');
     fireEvent.click(richtig[0]!); // item 1, key 'r'
+    expect(verdict.isConnected).toBe(true);
+    expect(verdict.textContent).toBe('Richtig. ✓');
     expect(screen.getByText('richtig: 1/1')).toBeTruthy();
     // the key is on screen and the item is settled — a second choice would only edit the score
     expect(screen.getAllByRole('button', { name: 'Richtig' })[0]!.hasAttribute('disabled')).toBe(
@@ -415,7 +420,10 @@ describe('Schreiben', () => {
       target: { value: 'lyon, frankreich' },
     });
     expect(screen.getByText('richtig: 0/0')).toBeTruthy();
+    const verdict = within(screen.getByRole('group', { name: 'Aufgabe 1' })).getByRole('status');
+    expect(verdict.textContent).toBe('');
     fireEvent.click(screen.getAllByRole('button', { name: 'Prüfen' })[0]!);
+    expect(verdict.textContent).toBe('Richtig. ✓');
     expect(screen.getByText('richtig: 1/1')).toBeTruthy();
 
     // Blank 2: hyphen spacing and a trailing period normalize away.

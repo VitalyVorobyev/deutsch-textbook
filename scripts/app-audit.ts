@@ -77,6 +77,7 @@ const PAGES: AuditPage[] = [
   { name: 'Training', path: '/ueben/training' },
   { name: 'Prüfung', path: '/pruefung' },
   { name: 'Entdecken', path: '/entdecken' },
+  { name: 'Entdecken · Lesetexte', path: '/entdecken/lesetexte', oneScreen: true },
   { name: 'Entdecken · Stück', path: '/entdecken/b1/der-verein' },
   { name: 'Fortschritt', path: '/progress', oneScreen: true },
   { name: 'Referenz', path: '/referenz', oneScreen: true },

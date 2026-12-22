@@ -13,7 +13,7 @@ Five packages, divided by what may be imported where:
 | `@da/grading` | does this answer count: `cloze`, `production`, `worddiff` | **no** |
 | `@da/content` | reads the corpus: the graph, elements, all measurements, the payload | yes |
 | `@da/ui` | the theme layer on `@vitavision/ui` (ADR 0011): source globs, preview styles, domain primitives | **no** |
-| `@da/renderers` | read-only React previews of articles, exercise sets, readings and vocab decks, for Redaktion; no learner storage or progress | **no** — bundled into the webview |
+| `@da/renderers` | read-only React previews of articles, exercise sets, readings and vocab decks, for Redaktion, and `emphasis` (`*…*` in an explanation), which the learner app renders with too; no learner storage or progress | **no** — bundled into the webview |
 
 `@da/content` exports **per module, never a barrel** — `@da/content/focus-tags` must cost a browser
 importer nothing. A pure value in an fs-opening module leaks the filesystem into the client bundle

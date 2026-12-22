@@ -15,7 +15,9 @@ import {
 } from '../../lib/vocab-mastery';
 import type { VocabGroups } from '../../lib/vocab-groups';
 import { pick } from '../../lib/prefs';
+import { keepInView } from '../../lib/siehe';
 import { t } from '../../lib/strings';
+import { WORD_ANCHOR, wordAnchor } from '../../lib/url';
 import { useExplainLang, useUiLang } from '../hooks';
 import { Tip } from '../Tip';
 
@@ -264,6 +266,15 @@ export function DeckMasterySummaries({ decks }: { decks: DeckWords[] }) {
   );
 }
 
+/** The hash as an element id; one that is no valid encoding names no row. */
+function hashId(): string {
+  try {
+    return decodeURIComponent(window.location.hash.slice(1));
+  } catch {
+    return '';
+  }
+}
+
 export function VocabWordTable({ cards }: { cards: CardDef[] }) {
   const lang = useExplainLang();
   const uiLang = useUiLang();
@@ -271,6 +282,27 @@ export function VocabWordTable({ cards }: { cards: CardDef[] }) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<WordMastery | 'all'>('all');
   const [pos, setPos] = useState('all');
+  // `#wort-…`, from the course search: the row opens and holds its place while the page above settles.
+  const [target, setTarget] = useState(() => ({ id: hashId() }));
+  useEffect(() => {
+    const onHash = () => {
+      setQuery('');
+      setStatus('all');
+      setPos('all');
+      setTarget({ id: hashId() });
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  const loaded = states !== undefined;
+  useEffect(() => {
+    if (!loaded || !target.id.startsWith(WORD_ANCHOR)) return;
+    const row = document.getElementById(target.id);
+    if (!(row instanceof HTMLDetailsElement)) return;
+    row.open = true;
+    row.querySelector('summary')?.focus({ preventScroll: true });
+    keepInView(document, row, 'center');
+  }, [loaded, target]);
   const words = useMemo(() => (states ? rollupWords(cards, states) : []), [cards, states]);
   const defs = new Map(
     cards.filter((c) => c.dir === 'de-x').map((c) => [`${c.deckId}::${c.de}`, c]),
@@ -323,7 +355,7 @@ export function VocabWordTable({ cards }: { cards: CardDef[] }) {
         {visible.map((word) => {
           const def = defs.get(word.key)!;
           return (
-            <details key={word.key} className="group p-3">
+            <details key={word.key} id={wordAnchor(shown(word))} className="group p-3">
               <summary className="flex cursor-pointer list-none items-center gap-3">
                 <span className={`h-2.5 w-2.5 rounded-full ${COLORS[word.status]}`} />
                 <span className="font-semibold">{shown(word)}</span>

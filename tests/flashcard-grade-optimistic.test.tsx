@@ -90,6 +90,33 @@ const card = (de: string, en: string): CardDef => ({
 const CARD_A = card('gehen', 'to go');
 const CARD_B = card('kommen', 'to come');
 
+describe('the focus on a deck page opened at one word (`#wort-…`, from the search)', () => {
+  afterEach(() => {
+    window.location.hash = '';
+  });
+
+  test('stays there: the first card does not take it, the next one does', async () => {
+    window.location.hash = '#wort-gehen';
+    render(<FlashcardSession cards={[CARD_A, CARD_B]} queue={[CARD_A, CARD_B]} />);
+    const first = (await screen.findByRole('textbox')) as HTMLInputElement;
+    // Long enough for the effect that focuses the field to have run.
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(document.activeElement === first).toBe(false);
+
+    fireEvent.change(first, { target: { value: 'gehen' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Prüfen' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Gut' }));
+    await screen.findByText(/Remaining: 1/);
+    await waitFor(() => expect(document.activeElement === screen.getByRole('textbox')).toBe(true));
+  });
+
+  test('without a word in the address the first card takes it', async () => {
+    render(<FlashcardSession cards={[CARD_A, CARD_B]} queue={[CARD_A, CARD_B]} />);
+    const field = await screen.findByRole('textbox');
+    await waitFor(() => expect(document.activeElement === field).toBe(true));
+  });
+});
+
 describe('grade() with a never-resolving store write', () => {
   test('still advances the queue, and the journal holds the stalled grade', async () => {
     render(<FlashcardSession cards={[CARD_A, CARD_B]} queue={[CARD_A, CARD_B]} />);
@@ -118,6 +145,30 @@ describe('grade() with a never-resolving store write', () => {
     const pending = journalPending();
     expect(pending).toHaveLength(1);
     expect(pending[0]).toMatchObject({ kind: 'grade', cardId: CARD_A.id });
+  });
+});
+
+describe('what a screen reader hears', () => {
+  test('a typed card: the verdict and the answer, in a live region that was already there', async () => {
+    render(<FlashcardSession cards={[CARD_A]} queue={[CARD_A]} />);
+    fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'laufen' } });
+    const region = screen.getByRole('status');
+    expect(region.textContent).toBe('');
+    fireEvent.click(screen.getByRole('button', { name: 'Prüfen' }));
+    expect(region.isConnected).toBe(true);
+    expect(region.textContent).toContain('✗ Falsch');
+    expect(region.textContent).toContain('gehen');
+  });
+
+  test('a read card: its meaning, once revealed', async () => {
+    const read = { ...CARD_A, id: 'deck::gehen::de-x', dir: 'de-x' as const };
+    render(<FlashcardSession cards={[read]} queue={[read]} />);
+    const reveal = await screen.findByRole('button', { name: 'Reveal' });
+    const region = screen.getByRole('status');
+    expect(region.textContent).toBe('');
+    fireEvent.click(reveal);
+    expect(region.isConnected).toBe(true);
+    expect(region.textContent).toContain('to go');
   });
 });
 

@@ -199,7 +199,7 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
       </p>
       <p className="mt-1 text-center text-sm text-stone-500 dark:text-stone-400">{meaning}</p>
 
-      {result === null ? (
+      {result === null && (
         <div className="mt-4 sm:mt-6">
           <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
             {GERMAN_INPUT_KEYS.map((ch) => (
@@ -225,76 +225,100 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
             </button>
           </div>
         </div>
-      ) : (
-        <div className="mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700">
-          <p
-            className={`text-sm font-semibold ${correct ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
-          >
-            {correct ? t('flashcards.typedCorrect', uiLang) : t('flashcards.typedWrong', uiLang)}
-          </p>
-          {!correct && given !== '' && (
-            <p className="mt-1 text-sm text-stone-400">
-              {t('flashcards.yourInput', uiLang)}{' '}
-              <span lang="de" className="line-through">
-                {given}
+      )}
+      <div
+        className={
+          result
+            ? 'mt-6 border-t border-stone-200 pt-6 text-center dark:border-stone-700'
+            : undefined
+        }
+      >
+        {/* Mounted with the question, so that a screen reader announces what arrives in it. */}
+        <p
+          role="status"
+          className={`text-sm font-semibold ${correct ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
+        >
+          {result && (
+            <>
+              <span>
+                {correct
+                  ? t('flashcards.typedCorrect', uiLang)
+                  : t('flashcards.typedWrong', uiLang)}
+              </span>
+              <span lang="de" className="sr-only">
+                {' '}
+                {filled}
+              </span>
+            </>
+          )}
+        </p>
+        {result && (
+          <>
+            {!correct && given !== '' && (
+              <p className="mt-1 text-sm text-stone-400">
+                {t('flashcards.yourInput', uiLang)}{' '}
+                <span lang="de" className="line-through">
+                  {given}
+                </span>
+              </p>
+            )}
+            {result.verdict.kind === 'umlaut' && (
+              <p lang="de" className="mt-1 text-sm font-medium text-amber-700 dark:text-amber-400">
+                Umlaute!
+              </p>
+            )}
+            {result.alternates.length > 0 && (
+              <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+                {t('flashcards.alsoCorrect', uiLang)}{' '}
+                <span lang="de">{result.alternates.join(' · ')}</span>
+              </p>
+            )}
+            <p className="mt-4 text-base">
+              <strong lang="de" data-citation>
+                {muster.citation}
+              </strong>
+              <span className="ml-2 text-stone-500 dark:text-stone-400">
+                {cardMeaning(lang, { en: card.en, ru: card.ru, uk: card.uk })}
               </span>
             </p>
-          )}
-          {result.verdict.kind === 'umlaut' && (
-            <p lang="de" className="mt-1 text-sm font-medium text-amber-700 dark:text-amber-400">
-              Umlaute!
+            {card.note && (
+              <p className="mt-3 text-left text-xs text-stone-500 dark:text-stone-400">
+                {pick(lang, card.note)}
+              </p>
+            )}
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              {(
+                [
+                  [Rating.Again, 'grade.again', 'bg-red-600 hover:bg-red-700'],
+                  [Rating.Good, 'grade.good', 'bg-green-600 hover:bg-green-700'],
+                ] as const
+              ).map(([g, label, cls]) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => grade(g)}
+                  className={`min-h-11 rounded-md px-3 py-2 text-sm font-semibold text-white sm:min-h-0 sm:px-4 ${cls} ${
+                    g === suggested
+                      ? 'ring-2 ring-stone-900 ring-offset-2 ring-offset-white dark:ring-stone-100 dark:ring-offset-stone-800'
+                      : ''
+                  }`}
+                >
+                  {t(label, uiLang)}
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 text-[11px] text-stone-400">
+              ↵ {suggested === Rating.Good ? t('grade.good', uiLang) : t('grade.again', uiLang)} ·
+              1–2
             </p>
-          )}
-          {result.alternates.length > 0 && (
-            <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-              {t('flashcards.alsoCorrect', uiLang)}{' '}
-              <span lang="de">{result.alternates.join(' · ')}</span>
-            </p>
-          )}
-          <p className="mt-4 text-base">
-            <strong lang="de" data-citation>
-              {muster.citation}
-            </strong>
-            <span className="ml-2 text-stone-500 dark:text-stone-400">
-              {cardMeaning(lang, { en: card.en, ru: card.ru, uk: card.uk })}
-            </span>
-          </p>
-          {card.note && (
-            <p className="mt-3 text-left text-xs text-stone-500 dark:text-stone-400">
-              {pick(lang, card.note)}
-            </p>
-          )}
-          <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {(
-              [
-                [Rating.Again, 'grade.again', 'bg-red-600 hover:bg-red-700'],
-                [Rating.Good, 'grade.good', 'bg-green-600 hover:bg-green-700'],
-              ] as const
-            ).map(([g, label, cls]) => (
-              <button
-                key={g}
-                type="button"
-                onClick={() => grade(g)}
-                className={`min-h-11 rounded-md px-3 py-2 text-sm font-semibold text-white sm:min-h-0 sm:px-4 ${cls} ${
-                  g === suggested
-                    ? 'ring-2 ring-stone-900 ring-offset-2 ring-offset-white dark:ring-stone-100 dark:ring-offset-stone-800'
-                    : ''
-                }`}
-              >
-                {t(label, uiLang)}
-              </button>
-            ))}
-          </div>
-          <p className="mt-3 text-[11px] text-stone-400">
-            ↵ {suggested === Rating.Good ? t('grade.good', uiLang) : t('grade.again', uiLang)} · 1–2
-          </p>
-          <ReportMistake
-            className="mt-4"
-            target={{ kind: 'card', id: card.id }}
-            given={`${frameIndex + 1}: ${given}`}
-          />
-        </div>
-      )}
+            <ReportMistake
+              className="mt-4"
+              target={{ kind: 'card', id: card.id }}
+              given={`${frameIndex + 1}: ${given}`}
+            />
+          </>
+        )}
+      </div>
     </div>
   );
 }

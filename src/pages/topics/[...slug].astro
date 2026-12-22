@@ -29,7 +29,7 @@ import SeeAlso from '../../components/topic/SeeAlso.astro';
 import { getCurriculum } from '@da/content/curriculum';
 import { getSetRecording, isTopicReviewed } from '../../lib/content';
 import { focusIntroducedBy } from '@da/content/focus-tags';
-import { topicPath, withBase } from '../../lib/url';
+import { readingAnchor, topicPath, withBase } from '../../lib/url';
 import { exerciseSteps } from '@da/content/exercise-steps';
 import { castScenes } from '@da/content/characters';
 import { repoRoot } from '@da/content/repo-root';
@@ -312,18 +312,29 @@ const KIND_KEY: Record<string, StringKey> = {
   {
     readings.length > 0 && (
       <section class="mt-12">
-        <h2 class="mb-4 text-2xl font-bold"><Chrome k="topic.sectionReading" /></h2>
+        <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4">
+          <h2 class="text-2xl font-bold"><Chrome k="topic.sectionReading" /></h2>
+          <a href={withBase('/entdecken/lesetexte')} class="inline-flex min-h-11 items-center text-sm text-stone-500 hover:text-amber-700 dark:text-stone-400 dark:hover:text-amber-400"><Chrome k="reading.all" /></a>
+        </div>
         <div class="flex flex-col gap-6">
           {readings.map((r) => (
-            <ReadingTextIsland
-              client:only="react"
-              readingId={r.id}
-              reading={r.data}
-              narration={r.narration}
-              scene={r.scene}
-            />
+            <div id={readingAnchor(r.id)} class="scroll-mt-20">
+              <ReadingTextIsland
+                client:only="react"
+                readingId={r.id}
+                reading={r.data}
+                narration={r.narration}
+                scene={r.scene}
+              />
+            </div>
           ))}
         </div>
+        <script>
+          import { keepInView } from '../../lib/siehe';
+          // The islands above mount after the browser has jumped to the text and push it down.
+          const text = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (text?.id.startsWith('text-')) keepInView(document, text, 'start');
+        </script>
       </section>
     )
   }
