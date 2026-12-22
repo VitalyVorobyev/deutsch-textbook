@@ -22,21 +22,21 @@ items:
       ru: "Какое предложение значит то же самое?"
       uk: "Яке речення означає те саме?"
       de: "Welcher Satz bedeutet dasselbe?"
-    prompt: "Wir fahren am Sonntag ans Meer, es sei denn, es regnet."
+    prompt: "Wir grillen am Samstag auf dem Balkon, es sei denn, die Nachbarn sind dagegen."
     options:
-      - "Wir fahren am Sonntag ans Meer, wenn es nicht regnet."
-      - "Wir fahren am Sonntag ans Meer, auch wenn es regnet."
-      - "Wir fahren am Sonntag nur ans Meer, wenn es regnet."
+      - "Wir grillen am Samstag auf dem Balkon, wenn die Nachbarn nicht dagegen sind."
+      - "Wir grillen am Samstag auf dem Balkon, auch wenn die Nachbarn dagegen sind."
+      - "Wir grillen am Samstag nur auf dem Balkon, wenn die Nachbarn dagegen sind."
     correct: 0
     translation:
-      en: "We're going to the sea on Sunday unless it rains."
-      ru: "В воскресенье мы поедем на море, если только не будет дождя."
-      uk: "У неділю ми поїдемо на море, хіба що піде дощ."
+      en: "We're having a barbecue on the balcony on Saturday unless the neighbours object."
+      ru: "В субботу мы устроим гриль на балконе, если только соседи не будут против."
+      uk: "У суботу ми влаштуємо гриль на балконі, хіба що сусіди будуть проти."
     explain:
-      en: "es sei denn names the one case in which the plan is off, just like \"unless\". So the same thought with wenn needs a nicht: wenn es nicht regnet. auch wenn would mean that they go in any weather."
-      ru: "es sei denn называет единственный случай, когда план отменяется. То же самое с wenn требует отрицания: wenn es nicht regnet. С auch wenn они поехали бы в любую погоду."
-      uk: "es sei denn називає єдиний випадок, коли план скасовується. Те саме з wenn потребує заперечення: wenn es nicht regnet. З auch wenn вони поїхали б за будь-якої погоди."
-      de: "es sei denn nennt den einen Fall, in dem der Plan nicht gilt. Mit wenn braucht derselbe Gedanke ein nicht: wenn es nicht regnet. auch wenn würde heißen, dass sie bei jedem Wetter fahren."
+      en: "es sei denn names the one case in which the plan is off, just like \"unless\". So the same thought with wenn needs a nicht: wenn die Nachbarn nicht dagegen sind. auch wenn would mean that the neighbours' opinion makes no difference."
+      ru: "es sei denn называет единственный случай, когда план отменяется. То же самое с wenn требует отрицания: wenn die Nachbarn nicht dagegen sind. auch wenn значило бы, что мнение соседей ничего не меняет."
+      uk: "es sei denn називає єдиний випадок, коли план скасовується. Те саме з wenn потребує заперечення: wenn die Nachbarn nicht dagegen sind. auch wenn означало б, що думка сусідів нічого не змінює."
+      de: "es sei denn nennt den einen Fall, in dem der Plan nicht gilt. Mit wenn braucht derselbe Gedanke ein nicht: wenn die Nachbarn nicht dagegen sind. auch wenn würde heißen, dass die Meinung der Nachbarn nichts ändert."
 
   - id: match-ausdruck-bedeutung
     outcomes: [reiseplan-bedingungen]
@@ -136,43 +136,42 @@ items:
     rows:
       - label: "wenn der Zug Verspätung hat (Verspätung)"
         cells: [{ answer: "bei Verspätung", given: true }]
-      - label: "wenn das Wetter schlecht ist (schlecht, das Wetter)"
-        cells: [{ answer: "bei schlechtem Wetter" }]
-      - label: "wenn es sehr heiß ist (groß, die Hitze)"
-        cells: [{ answer: "bei großer Hitze" }]
-      - label: "wenn ein Unfall passiert (ein, der Unfall)"
-        cells: [{ answer: "bei einem Unfall" }]
+      - label: "wenn der Verkehr dicht ist (dicht, der Verkehr)"
+        cells: [{ answer: "bei dichtem Verkehr" }]
+      - label: "wenn die Straße glatt ist (glatt, die Straße)"
+        cells: [{ answer: "bei glatter Straße" }]
+      - label: "wenn es einen Streik gibt (ein, der Streik)"
+        cells: [{ answer: "bei einem Streik" }]
       - label: "wenn man einsteigt (das Einsteigen)"
         cells: [{ answer: "beim Einsteigen", accept: ["bei dem Einsteigen"] }]
       - label: "wenn die Bremsen kaputt sind (kaputt, Bremsen)"
         cells: [{ answer: "bei kaputten Bremsen" }]
     explain:
-      en: "bei always has the dative. Without an article the adjective shows it: -em for das Wetter, -er for die Hitze, -en in the plural. The verb einsteigen becomes a noun with a capital letter, and bei dem shrinks to beim."
-      ru: "После bei всегда датив. Артикля нет, поэтому падеж показывает прилагательное: -em у das Wetter, -er у die Hitze, -en во множественном числе. Глагол einsteigen становится существительным с большой буквы, а bei dem сливается в beim."
-      uk: "Після bei завжди датив. Артикля немає, тому відмінок показує прикметник: -em у das Wetter, -er у die Hitze, -en у множині. Дієслово einsteigen стає іменником з великої літери, а bei dem зливається в beim."
-      de: "Nach bei steht immer der Dativ. Ohne Artikel zeigt ihn das Adjektiv: -em bei das Wetter, -er bei die Hitze, -en im Plural. Aus einsteigen wird ein Nomen mit großem Anfangsbuchstaben, und bei dem wird zu beim."
+      en: "bei always has the dative. Without an article the adjective shows it: -em for der Verkehr, -er for die Straße, -en in the plural. The verb einsteigen becomes a noun with a capital letter, and bei dem shrinks to beim."
+      ru: "После bei всегда дательный падеж. Артикля нет, поэтому его показывает прилагательное: -em у der Verkehr, -er у die Straße, -en во множественном числе. Глагол einsteigen становится существительным с большой буквы, а bei dem сливается в beim."
+      uk: "Після bei завжди давальний відмінок. Артикля немає, тому його показує прикметник: -em у der Verkehr, -er у die Straße, -en у множині. Дієслово einsteigen стає іменником з великої літери, а bei dem зливається в beim."
+      de: "Nach bei steht immer der Dativ. Ohne Artikel zeigt ihn das Adjektiv: -em bei der Verkehr, -er bei die Straße, -en im Plural. Aus einsteigen wird ein Nomen mit großem Anfangsbuchstaben, und bei dem wird zu beim."
 
   - id: uebersetzen-bei-dichtem-nebel
     outcomes: [reiseplan-bedingungen]
     type: translate
     focus: konditional-bei
     instruction:
-      en: "Say it briefly, without wenn. Take dichter Nebel, die Fähre and fahren."
-      ru: "Скажите коротко, без wenn. Возьмите dichter Nebel, die Fähre и fahren."
-      uk: "Скажіть коротко, без wenn. Візьміть dichter Nebel, die Fähre і fahren."
-      de: "Sag es kurz, ohne wenn. Nimm dichter Nebel, die Fähre und fahren."
-    prompt_en: "The ferry does not run in thick fog."
-    prompt_ru: "В густой туман паром не ходит."
-    prompt_uk: "У густий туман пором не ходить."
-    answer: "Bei dichtem Nebel fährt die Fähre nicht."
+      en: "Say it briefly, without wenn. Take dichter Nebel, der Flughafen and geschlossen bleiben."
+      ru: "Скажите коротко, без wenn. Возьмите dichter Nebel, der Flughafen и geschlossen bleiben."
+      uk: "Скажіть коротко, без wenn. Візьміть dichter Nebel, der Flughafen і geschlossen bleiben."
+      de: "Sag es kurz, ohne wenn. Nimm dichter Nebel, der Flughafen und geschlossen bleiben."
+    prompt_en: "The airport stays closed in thick fog."
+    prompt_ru: "В густой туман аэропорт остаётся закрытым."
+    prompt_uk: "У густий туман аеропорт залишається зачиненим."
+    answer: "Bei dichtem Nebel bleibt der Flughafen geschlossen."
     accept:
-      - "Die Fähre fährt bei dichtem Nebel nicht."
-      - "Die Fähre fährt nicht bei dichtem Nebel."
+      - "Der Flughafen bleibt bei dichtem Nebel geschlossen."
     key_tokens: ["dichtem", "Nebel"]
     explain:
       en: "English says \"in thick fog\", German bei dichtem Nebel: the fog is the condition, not a place. There is no article, so the adjective shows the dative with -em."
-      ru: "«В густой туман» — условие, а не место, поэтому не in, а bei. Артикля нет, и датив виден по прилагательному: dichtem."
-      uk: "«У густий туман» — умова, а не місце, тому не in, а bei. Артикля немає, і датив видно з прикметника: dichtem."
+      ru: "«В густой туман» — условие, а не место, поэтому не in, а bei. Артикля нет, и дательный падеж виден по прилагательному: dichtem."
+      uk: "«У густий туман» — умова, а не місце, тому не in, а bei. Артикля немає, і давальний відмінок видно з прикметника: dichtem."
       de: "Der Nebel ist hier eine Bedingung und kein Ort, deshalb bei und nicht in. Ein Artikel fehlt, also zeigt das Adjektiv den Dativ: dichtem."
 
   - id: mc-worueber-beschwert
@@ -302,6 +301,6 @@ items:
       uk: "Жінка в першому ряду поскаржилася водієві автобуса на гучну музику."
     explain:
       en: "sich beschweren has two prepositions: bei + dative for the person who hears it, über + accusative for the reason. für belongs to sich entschuldigen: the driver may apologise for the music."
-      ru: "У sich beschweren два предлога: bei + датив — кому, über + аккузатив — на что. Русские «кому» и «на» здесь не годятся. für стоит при sich entschuldigen: водитель может извиниться за музыку."
-      uk: "У sich beschweren два прийменники: bei + датив — кому, über + акузатив — на що. Українські «кому» і «на» тут не годяться. für стоїть при sich entschuldigen: водій може вибачитися за музику."
+      ru: "У sich beschweren два предлога: bei + дательный — кому, über + винительный — на что. Русские «кому» и «на» здесь не годятся. für стоит при sich entschuldigen: водитель может извиниться за музыку."
+      uk: "У sich beschweren два прийменники: bei + давальний — кому, über + знахідний — на що. Українські «кому» і «на» тут не годяться. für стоїть при sich entschuldigen: водій може вибачитися за музику."
       de: "sich beschweren hat zwei Präpositionen: bei + Dativ für die Person, die es hört, über + Akkusativ für den Grund. für passt zu sich entschuldigen: Der Fahrer kann sich für die Musik entschuldigen."
