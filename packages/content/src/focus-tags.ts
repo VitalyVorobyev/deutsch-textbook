@@ -179,6 +179,11 @@ export const focusIntroducedBy: Record<string, string> = {
   'konditional-formen': 'reisen-mobilitaet',
   'konditional-bei': 'reisen-mobilitaet',
   'wo-da-satz': 'reisen-mobilitaet',
+  'temporal-angabe': 'wandel-zukunft',
+  'relativ-wohin-woher': 'wandel-zukunft',
+  'werden-funktion': 'wandel-zukunft',
+  'gewissheit-futur': 'wandel-zukunft',
+  'vermutung-modal': 'wandel-zukunft',
 };
 
 /**
