@@ -89,3 +89,6 @@ character records
   `narrate-reading-text` skill sends its reader to an exporter that does not exist, and the validator
   does not read `content/reading-audio/`. First step: the publisher, before the narration plan of
   TON-5 is worked.
+- **TON-14 · Hörprobe shows only recordings with two or more speakers**, so an audio guide or an
+  announcement is never offered to the owner's ear. First step: drop the condition and check that the
+  view works with one voice.

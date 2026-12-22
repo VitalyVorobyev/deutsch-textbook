@@ -135,7 +135,7 @@ describe('content graph', () => {
       wortnetz: 10,
       wortschatz: 139,
     });
-    expect(graph.elements.length).toBe(1278);
+    expect(graph.elements.length).toBe(1280);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
