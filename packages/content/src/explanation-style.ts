@@ -7,11 +7,13 @@
  *
  * It reads lines, not parsed fields: each pattern is written in the words of one language, so the
  * language of a line needs no detection, and the whole corpus is read in well under a second.
+ * German is the exception, because German is also the text being taught. A German pattern looks only
+ * at a German half, a `de:` line or a <De> block, and names the grammar word beside the verb, so *er trägt eine Jacke* is no hit.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-export type StyleLang = 'ru' | 'uk' | 'en';
+export type StyleLang = 'ru' | 'uk' | 'en' | 'de';
 
 export interface StylePattern {
   id: string;
@@ -24,6 +26,20 @@ export interface StylePattern {
 /** A whole Cyrillic word: `\b` knows only ASCII letters. */
 const cyr = (words: string): RegExp =>
   new RegExp(`(?<![а-яёіїєґ'’])(?:${words})(?![а-яёіїєґ'’])`, 'giu');
+
+/** Whole German words. Case counts: it tells a German noun from a verb. */
+const ger = (words: string): RegExp => new RegExp(`(?<![\\p{L}-])(?:${words})(?!\\p{L})`, 'gu');
+
+/** The YAML line of a German half. In MDX the half stands between <De> and </De>. */
+const GERMAN_LINE = /^\s*(?:- )?de: /;
+
+/** A word that a German explanation makes act: the verb, the ending, the clause. */
+const GRAMMAR_SUBJECT =
+  '(?:Verb|Modalverb|Hilfsverb|Präfix|Partizip|Infinitiv|Nomen|Adjektiv|Artikel|Pronomen|Präposition|Endung|Konnektor|Nebensatz|Hauptsatz)';
+
+/** What a word has in German grammar, with up to three words before it. */
+const GRAMMAR_OBJECT =
+  '(?:[\\p{L}-]+ ){0,3}(?:-\\p{L}+|\\p{L}*[Ee]ndung|Kasus|Dativ|Akkusativ|Genitiv|Genus|Konjunktiv|Infinitiv|Präposition|Register|Satz|Grund|Regel|Bewertung|Signal)';
 
 export const STYLE_PATTERNS: readonly StylePattern[] = [
   { id: 'ru-takes', lang: 'ru', pattern: cyr('берёт|берут'), instead: 'употребляется с, имеет' },
@@ -112,6 +128,98 @@ export const STYLE_PATTERNS: readonly StylePattern[] = [
     pattern: /\b(?:deck|from|in) `[a-z0-9-]+`/g,
     instead: 'name the word',
   },
+
+  {
+    id: 'de-takes',
+    lang: 'de',
+    // "Hier nimmt man den Dativ" has a person as its subject and is ordinary German.
+    pattern: ger(
+      `${GRAMMAR_SUBJECT} nimmt|nimmt (?:das|der|die|ein|eine) ${GRAMMAR_SUBJECT} ${GRAMMAR_OBJECT}`,
+    ),
+    instead: 'steht mit, hat',
+  },
+  {
+    id: 'de-carries',
+    lang: 'de',
+    pattern: ger(`(?:trägt|tragen) ${GRAMMAR_OBJECT}|${GRAMMAR_SUBJECT} (?:trägt|tragen)`),
+    instead: 'hat, zeigt',
+  },
+  {
+    id: 'de-holds',
+    lang: 'de',
+    pattern: ger(`(?:hält|halten) (?:die|eine) Klammer|${GRAMMAR_SUBJECT} hält`),
+    instead: 'steht auf Position 2, bleibt',
+  },
+  {
+    id: 'de-bare',
+    lang: 'de',
+    pattern: ger(
+      '(?:nackt|bloß|blank)e[nrsm]? (?:Infinitiv|Nomen|Adjektiv|Verb|Dativ|Akkusativ|Genitiv|Form|Stamm|\\p{Ll}+ ohne)',
+    ),
+    instead: 'ohne zu, ohne Endung, ohne Artikel',
+  },
+  {
+    id: 'de-wall',
+    lang: 'de',
+    pattern: ger('Satzwand|Wand de[sr] (?:\\p{L}+ )?\\p{L}*[Ss]atzes'),
+    instead: 'ganz am Ende',
+  },
+  {
+    id: 'de-chunk',
+    lang: 'de',
+    pattern: ger('Chunks?|verklebt|angeschweißt|zusammengeschweißt'),
+    instead: 'feste Verbindung',
+  },
+  {
+    id: 'de-hand',
+    lang: 'de',
+    pattern: ger('Hand (?:greift|schreibt|setzt)'),
+    instead: 'ein häufiger Fehler ist',
+  },
+  {
+    id: 'de-parks',
+    lang: 'de',
+    pattern: ger(`${GRAMMAR_SUBJECT} (?:parkt|wandert|reist|rückt|springt)`),
+    instead: 'steht',
+  },
+  {
+    id: 'de-graded',
+    lang: 'de',
+    pattern: ger('[Bb]ewertet (?:wird|werden)'),
+    instead: 'sag die Regel',
+  },
+  {
+    id: 'de-frame',
+    lang: 'de',
+    // "Im Rahmen einer Studie" is ordinary German.
+    pattern: ger('(?<![Ii]m )(?:Satz|Präpositions|Ratschlag-)?[Rr]ahmens?'),
+    instead: 'Konnektor, Wendung, Präposition',
+  },
+  {
+    id: 'de-move',
+    lang: 'de',
+    pattern: ger('gesprochenen? Zug|gesprochener Zug|Züge des|Züge eine[sr]|\\p{L}*-?Gerüsts?'),
+    instead: 'Schritte, Aufbau',
+  },
+  {
+    id: 'de-signal',
+    lang: 'de',
+    pattern: ger('(?:Kasus|Plural|Genus|Dativ|Genitiv|Hörer)signale?'),
+    instead: 'Endung',
+  },
+  {
+    id: 'de-count',
+    lang: 'de',
+    pattern: ger('[Zz]ähle? (?:\\p{L}+ )?die (?:Subjekte|Handelnden|Personen)'),
+    instead: 'Wer handelt?',
+  },
+  {
+    id: 'de-chapter',
+    lang: 'de',
+    // Not *Artikel*: that is also the word before a noun.
+    pattern: ger('(?:Kapitel|Abschnitt) (?:zeigt|erklärt|stellt|fügt)'),
+    instead: 'sag die Regel hier',
+  },
 ];
 
 export interface StyleHit {
@@ -133,9 +241,14 @@ function contentFiles(path: string): string[] {
 /** The lines of `text` that use a pattern. A YAML comment is written for editors, so it is skipped. */
 export function styleHits(text: string, file: string): StyleHit[] {
   const hits: StyleHit[] = [];
+  let germanHalf = false;
   for (const [index, line] of text.split('\n').entries()) {
     if (file.endsWith('.yaml') && line.trimStart().startsWith('#')) continue;
-    for (const { id, pattern } of STYLE_PATTERNS)
+    if (line.includes('<De>')) germanHalf = true;
+    const german = germanHalf || GERMAN_LINE.test(line);
+    if (line.includes('</De>')) germanHalf = false;
+    for (const { id, lang, pattern } of STYLE_PATTERNS) {
+      if (lang === 'de' && !german) continue;
       for (const match of line.matchAll(pattern))
         hits.push({
           id,
@@ -143,6 +256,7 @@ export function styleHits(text: string, file: string): StyleHit[] {
           line: index + 1,
           text: line.slice(Math.max(0, match.index - 60), match.index + 80).trim(),
         });
+    }
   }
   return hits;
 }

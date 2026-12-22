@@ -10,35 +10,49 @@ import { explanationStyleHits, STYLE_PATTERNS, styleHits } from '@da/content/exp
 import { repoRoot } from '@da/content/repo-root';
 
 const CEILINGS: Record<string, number> = {
-  'ru-takes': 73,
-  'ru-carries': 41,
-  'ru-holds': 13,
-  'ru-bare': 35,
+  'ru-takes': 72,
+  'ru-carries': 34,
+  'ru-holds': 12,
+  'ru-bare': 31,
   'ru-wall': 64,
   'ru-chunk': 20,
-  'ru-hand': 6,
+  'ru-hand': 3,
   'ru-parks': 2,
-  'ru-graded': 89,
-  'ru-exactly': 33,
+  'ru-graded': 5,
+  'ru-exactly': 30,
   'ru-deck': 0,
-  'uk-takes': 88,
-  'uk-carries': 39,
-  'uk-holds': 13,
-  'uk-bare': 35,
+  'uk-takes': 79,
+  'uk-carries': 32,
+  'uk-holds': 12,
+  'uk-bare': 31,
   'uk-wall': 42,
   'uk-chunk': 20,
-  'uk-hand': 4,
+  'uk-hand': 3,
   'uk-parks': 1,
-  'uk-graded': 88,
-  'uk-exactly': 22,
+  'uk-graded': 4,
+  'uk-exactly': 19,
   'uk-deck': 0,
-  'en-carries': 96,
-  'en-bare': 64,
-  'en-wall': 35,
-  'en-hand': 3,
+  'en-carries': 80,
+  'en-bare': 55,
+  'en-wall': 34,
+  'en-hand': 2,
   'en-parks': 13,
-  'en-graded': 84,
+  'en-graded': 0,
   'en-deck': 0,
+  'de-takes': 1,
+  'de-carries': 11,
+  'de-holds': 1,
+  'de-bare': 3,
+  'de-wall': 1,
+  'de-chunk': 0,
+  'de-hand': 0,
+  'de-parks': 2,
+  'de-graded': 2,
+  'de-frame': 11,
+  'de-move': 3,
+  'de-signal': 2,
+  'de-count': 1,
+  'de-chapter': 0,
 };
 
 test('no jargon pattern grows past its ceiling', () => {
@@ -63,4 +77,48 @@ test('a pattern matches whole words, in explanation lines only', () => {
   expect(ids('uk: "дієслово бере закінчення"')).toEqual(['uk-takes']);
   expect(ids('# the bare form at the wall')).toEqual([]);
   expect(ids('# the bare form', 'x.mdx')).toEqual(['en-bare']);
+});
+
+test('a German pattern needs a German line and a grammar word', () => {
+  const ids = (text: string) => styleHits(`      de: "${text}"`, 'x.yaml').map((hit) => hit.id);
+  const jargon: Record<string, string[]> = {
+    'de-takes': ['Das Verb nimmt den Dativ.', 'Hier nimmt das Adjektiv die Endung -en.'],
+    'de-carries': ['Das Adjektiv trägt die Endung.', 'werden trägt den Satz.'],
+    'de-holds': ['Das Passiv hält die Klammer.'],
+    'de-bare': ['Danach steht der bloße Infinitiv.', 'nie ein nacktes statt ohne zu'],
+    'de-wall': ['die Wand des Nebensatzes', 'Das Verb steht an der Satzwand.'],
+    'de-chunk': ['Lern das als Chunk.', 'Verb und Präposition sind verklebt.'],
+    'de-hand': ['Die Hand schreibt gern den Dativ.'],
+    'de-parks': ['Das Verb wandert ans Ende.'],
+    'de-graded': ['Bewertet wird die Endung.'],
+    'de-frame': ['Der Rahmen legt den Kasus fest.'],
+    'de-move': ['der gesprochene Zug, auf dem diese Einheit steht'],
+    'de-signal': ['Das -m ist ein Kasussignal.'],
+    'de-count': ['Zähl die Subjekte.'],
+    'de-chapter': ['Das Kapitel zeigt beide Formen.'],
+  };
+  expect(Object.keys(jargon)).toEqual(
+    STYLE_PATTERNS.filter(({ lang }) => lang === 'de').map(({ id }) => id),
+  );
+  for (const [id, lines] of Object.entries(jargon))
+    for (const line of lines) expect([line, ids(line)]).toEqual([line, [id]]);
+
+  const ordinary = [
+    'Er trägt eine Jacke und nimmt den Bus.',
+    'Wer trägt die Kosten?',
+    'In einem Bericht nimmt man den Genitiv.',
+    'Die Wand im Flur ist feucht.',
+    'Im Rahmen einer Studie wurden tausend Erwachsene befragt.',
+    'Der Zug fährt ab, und das Kind springt auf.',
+    'Das ist bloß eine Vermutung.',
+    'Gib mir die Hand.',
+    'Der Artikel zeigt den Kasus.',
+  ];
+  for (const line of ordinary) expect([line, ids(line)]).toEqual([line, []]);
+
+  const article = 'Der Rahmen fehlt.\n<De>\nDer Rahmen fehlt.\n</De>\nDer Rahmen fehlt.';
+  expect(styleHits(article, 'x.mdx').map((hit) => hit.line)).toEqual([3]);
+
+  // The German an item teaches stands under other keys.
+  expect(styleHits('    answer: "Bewertet wird nur der Text."', 'x.yaml')).toEqual([]);
 });
