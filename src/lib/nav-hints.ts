@@ -71,10 +71,10 @@ export const NAV_HINTS = {
     de: 'Gemischtes Training über alle Themen: Weil die Regeln ständig wechseln, musst du jedes Mal erkennen, welche gerade gilt — das lernst du nicht, wenn du immer nur ein Thema übst.',
   },
   pruefung: {
-    en: 'Exam preparation: the official Goethe practice sets for A1, A2 and B1 as timed runs, original A1 practice, and the Leben in Deutschland test. Results are for calibration and never change mastery.',
-    ru: 'Подготовка к экзаменам: официальные тренировочные комплекты Гёте для A1, A2 и B1 на время, собственные задания для A1 и тест Leben in Deutschland. Результаты нужны для самооценки и не влияют на освоение тем.',
-    uk: 'Підготовка до іспитів: офіційні тренувальні комплекти Ґете для A1, A2 і B1 на час, власні завдання для A1 і тест Leben in Deutschland. Результати потрібні для самооцінки й не впливають на опанування тем.',
-    de: 'Prüfungsvorbereitung: die offiziellen Goethe-Übungssätze für A1, A2 und B1 mit Zeitlimit, eigene A1-Übungen und der Test „Leben in Deutschland“. Die Ergebnisse dienen der Selbsteinschätzung und ändern nie den Lernstand.',
+    en: 'Exam preparation: practice sets of our own in the exam format for A1, A2, B1 and B2, the official Goethe practice sets as timed runs where this device has them, and the Leben in Deutschland test. Results are for calibration and never change mastery.',
+    ru: 'Подготовка к экзаменам: собственные задания в формате экзамена для A1, A2, B1 и B2, официальные тренировочные комплекты Гёте на время, если они есть на этом устройстве, и тест Leben in Deutschland. Результаты нужны для самооценки и не влияют на освоение тем.',
+    uk: 'Підготовка до іспитів: власні завдання у форматі іспиту для A1, A2, B1 і B2, офіційні тренувальні комплекти Ґете на час, якщо вони є на цьому пристрої, і тест Leben in Deutschland. Результати потрібні для самооцінки й не впливають на опанування тем.',
+    de: 'Prüfungsvorbereitung: eigene Übungen im Prüfungsformat für A1, A2, B1 und B2, die offiziellen Goethe-Übungssätze mit Zeitlimit, wenn sie auf diesem Gerät liegen, und der Test „Leben in Deutschland“. Die Ergebnisse dienen der Selbsteinschätzung und ändern nie den Lernstand.',
   },
   // The hub card's short name ("Leben in D.") is abbreviated, so its hint spells the name out.
   leben: {

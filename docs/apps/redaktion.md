@@ -174,7 +174,7 @@ their files are edited.
 No Git staging, commit or PR UI; Prüfen reads old versions from Git but writes only the ledger. No
 comments or assignments. No file creation, deletion or moves.
 No learner progress, no grading queue, no audio generation — audio is [Tonwerk's](tonwerk.md).
-B2–C2 grammar cells remain source-led unknown territory, and Windows and Linux packaging are not
+C1–C2 grammar cells remain source-led unknown territory, and Windows and Linux packaging are not
 release targets.
 
 The preview renders the Atlas article hierarchy, Markdown tables, emphasis, links and quotes, and

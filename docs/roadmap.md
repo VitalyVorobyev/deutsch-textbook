@@ -23,9 +23,11 @@ A1, A2 and B1 are authored and their denominators closed. The current figures ar
 listed in [`data/CLAUDE.md`](../data/CLAUDE.md) and [`content/CLAUDE.md`](../content/CLAUDE.md) (`coverage.ts`, `grammar-coverage.ts`, `structures.ts`,
 `themen.ts`, `handlungen.ts`). Every B1 topic has had its topic-quality pass, and every B1 article
 reads German-first with an English translation of the German text and its explanations in English,
-Russian and Ukrainian; the German text itself is not translated into Russian or Ukrainian. Shipping the catalogue was never a claim that a competence was retained.
+Russian and Ukrainian; the German text itself is not translated into Russian or Ukrainian. B2's
+thirteen units and its checkpoint are authored. Shipping the catalogue was never a claim that a
+competence was retained.
 
-**B2 is open by the owner's ruling, not by the retention gate.** When it was opened, `translate`
+**B2 was opened by the owner's ruling, not by the retention gate.** When it was, `translate`
 stood at 47% and the readable competences at ≥80% retention at 8 of 24 in A1, 14 of 46 in A2 and
 9 of 35 in B1 (`bun run progress:audit --profile vitaly`, snapshot 2026-11-21). The gate below is
 still read, and a miss still opens revision work.
@@ -102,8 +104,8 @@ evidence that covers part of a level.
 
 These are not scheduled; they continue as authoring windows allow:
 
-- **Learner app on the phone.** The daily loop runs on the phone. Open items: navigation and
-  touch targets ([`backlog/learner-app.md`](backlog/learner-app.md)).
+- **Learner app on the phone.** The daily loop runs on the phone. Open items are in
+  [`backlog/learner-app.md`](backlog/learner-app.md).
 - **Cross-links, Referenz and readings.** Every "see also" edge is derived from data, never
   hand-maintained ([ADR 0001](adrs/0001-repository-is-the-content-database.md)).
 - **Semantic learning visuals.** Generated scenes only where physical context helps;

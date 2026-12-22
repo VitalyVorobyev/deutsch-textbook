@@ -32,7 +32,7 @@ to the other where a reader needs to cross, and copies nothing — duplicated te
 | [`proposals/`](proposals/README.md) | Directions under discussion; each ends in an ADR or is deleted |
 | **Curriculum** | |
 | [`curriculum/a2-b1.md`](curriculum/a2-b1.md) | What A2 and B1 teach, which unit owns what, what each may not touch |
-| [`curriculum/b1-b2.md`](curriculum/b1-b2.md) | B2's anchors and the rules every B2 unit inherits; its units once contracted |
+| [`curriculum/b1-b2.md`](curriculum/b1-b2.md) | B2's anchors and the rules every B2 unit inherits; its thirteen units |
 | **Authoring** | |
 | [`authoring/article-prose.md`](authoring/article-prose.md) | How an explanation article is shaped; the paragraph ceiling |
 | [`authoring/explanation-style.md`](authoring/explanation-style.md) | How an explanation sounds in each language: the banned metaphors and what to write instead |

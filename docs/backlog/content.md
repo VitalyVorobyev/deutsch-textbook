@@ -22,22 +22,18 @@ Course content: articles, items, probes, vocabulary, readings and their language
 - **P18-3 · B1.1–B1.2 competences without delayed evidence.** One three-variant family per
   competence is the contract. First step: list each unit's points against its shipped families, and
   capture `armedAt` before and after any new one.
-- **P18-1 · `explain` prose length.** Mean EN `explain` over `role: practice` sets runs A1 28 words,
-  A2 53, about 110 in B1.4/B1.5 (whitespace-separated words over `explain.en`); feedback is read
-  after an error, when attention is scarcest. First step: set a target in
-  [item-authoring.md](../authoring/item-authoring.md), then revise the B1 non-`produktion` sets.
 - **P19-3 · Irrealer Wunsch (*Wenn … doch/nur …!*) has no retrieval item.** B1.8 drills the
   two-clause condition only. First step: one `translate` in a later Konjunktiv II unit pinning the
   one-word form beside *doch*/*nur*.
-- **P18-2 · `Kurz gesagt` runs ~145 words** in `a2/freunde-feste` and `a2/arbeit-beruf` against the
-  ~100 target (`bun scripts/prose-shape.ts content/topics --worst`).
+- **P18-2 · `Kurz gesagt` in `a2/arbeit-beruf` runs ~120 words in English** against the ~100
+  target (count the words of the `<En>` half under `## Kurz gesagt`).
 - **P20-2 · Thin A1 backfill.** Some confusions sit far below the level median
   (`bun scripts/grammar-depth.ts A1 --thin`), and `perfekt-satzklammer` has little production.
   Thicken the two Perfekt tags (`partizip2-a1`, `perfekt-satzklammer`) first; never pad.
 - **P19-6 · A1 listening pack.** 15 original Goethe-style tasks (6/4/5) and two three-variant
   delayed listening families, with audio, transcripts, accessibility text and provenance. Until it
   ships, public copy describes exam practice as reading, writing and speaking only.
-- **P29-4 · 149 long glosses in the mid-tier decks** (`bun scripts/gloss-shape.ts --long-only`):
+- **P29-4 · 134 long glosses in the mid-tier decks** (`bun scripts/gloss-shape.ts --long-only`):
   `gefuehle-reflexive-verben-b1` 16, `beziehungen-familie-b1` 13, `verben-handlungen-b1-*` 23,
   `redemittel-chunks-a2` 6, then a tail. A judgement pass — some are legitimate disambiguating
   parentheticals — lowering each deck's ratchet row in the same commit.
@@ -140,7 +136,7 @@ Course content: articles, items, probes, vocabulary, readings and their language
 
 Findings on single files, below the material bar, live in the shared queue (`bun run queue`,
 [ADR 0014](../adrs/0014-material-governance.md)), not here.
-- **CON-16 · Topic shape: every topic misses at least one rule of the target shape**
+- **CON-16 · Topic shape: most A1–B1 topics miss at least one rule of the target shape**
   ([authoring-checklists.md](../authoring/authoring-checklists.md#topic-shape-the-target-every-topic-converges-on)),
   so the Übungen tab does a different job from topic to topic. Evidence:
   `bun run activity:audit --shape`, which counts conformance per level and lists each topic's
@@ -155,12 +151,12 @@ Findings on single files, below the material bar, live in the shared queue (`bun
      `geld-vertraege`, which has `translate` items and no `write` because the unit's contract gives
      it no writing outcome: the rule or the contract decides it, not another item. A1 and A2 need
      new written items, authored and reviewed as any others.
-  3. `task-schreiben` (almost every topic from A2) and `task-sprechen` (A1 `akkusativ`,
+  3. `task-schreiben` (almost every A2 and B1 topic) and `task-sprechen` (A1 `akkusativ`,
      `artikel-genus`, `erste-schritte`, `wortbildung`).
 - **CON-18 · Two words, one prompt.** `bun scripts/gloss-shape.ts --rivals` lists the typed cards of
-  different German words that show the same prompt: 17 groups in English, 20 in Russian, 18 in
-  Ukrainian (*überprüfen*, *kontrollieren*, *prüfen* for «проверять»). A correct word is then marked
-  wrong. First step: for each group, either a prompt that tells the words apart or `accept_de`.
+  different German words that show the same prompt: 19 shared prompts in English, 22 in Russian, 21
+  in Ukrainian (*überprüfen*, *kontrollieren*, *prüfen* for «проверять»). A correct word is then marked
+  wrong. First step: for each prompt, either a prompt that tells the words apart or `accept_de`.
 - **CON-19 · Three A2 listening sets use words above A2** (`arbeit-beruf`, `nebensaetze-plaene`,
   `infinitiv-mit-zu`). No answer depends on them. First step: settle it when the topics are
   converted (CON-10) and their recordings replaced.

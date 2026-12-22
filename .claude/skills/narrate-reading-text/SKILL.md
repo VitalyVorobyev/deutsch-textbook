@@ -28,7 +28,7 @@ Produce one reviewed-ready narration candidate. Stop before human approval or pu
 - Publish only one selected narration per Lesetext.
 - Never generate or claim a slow alternate recording; learner speed is playback behavior.
 - Never mark prosody, naturalness or exact-byte approval as human-reviewed.
-- Never upload text or audio. Keep WAV masters in the engine and publish only through the guarded exporter.
+- Never upload text or audio. Narration cannot be published yet (no publisher writes `content/reading-audio/`); keep WAV masters in the engine.
 
 Read [references/handoff.md](references/handoff.md) before handing narration to the editor.
 

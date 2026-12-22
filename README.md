@@ -24,14 +24,14 @@ mastered, and the next topic to learn.*
 
 ## What's inside
 
-- **A fully authored A1 and A2 course, and every B1 unit written** — thirteen A1 and twenty-five A2
+- **A fully authored course from A1 to B1, and all thirteen B2 units** — thirteen A1 and twenty-five A2
   units, each with a diagnostic pretest, a full article, a graded reading,
   exercises, and its own vocabulary; twenty B1 units are live — the fourteen of
   the frozen contract plus six that close the DTZ Themen and Sprachhandlungen denominators — with an
-  end-of-level checkpoint and an entry placement test. Every headword of the
-  Goethe-Institut's A1, A2 and B1 Wortlisten is covered, and the Über page reports
-  how far each level goes with figures measured from the content itself, not
-  hand-written.
+  end-of-level checkpoint and an entry placement test. B2 has its own checkpoint. Every level from
+  A1 to B2 has exam-format practice. Every headword of the Goethe-Institut's A1, A2 and B1
+  Wortlisten is covered (B2 has no official list), and the Über page reports how far each level goes
+  with figures measured from the content itself, not hand-written.
 
 <!-- The figures above are re-derived, never remembered. `bun test` fails if this
      bullet and the content disagree (tests/published-claims.test.ts).
@@ -43,7 +43,7 @@ mastered, and the next topic to learn.*
 - **Interactive exercises with instant feedback** — multiple choice, gap-fill,
   matching, word order, tables, translation, open writing, speaking, and
   listening or reading comprehension. Get one wrong and a short explanation of
-  the rule appears at once, in English or Russian.
+  the rule appears at once, in your explanation language.
 - **Flashcards with real recall** — vocabulary becomes flashcards both ways,
   scheduled by FSRS (modern spaced repetition). In the production direction you
   *type* the German — article included — instead of just flipping the card, and
@@ -114,8 +114,8 @@ one device, each with fully separate progress. Exercise attempts and flashcard
 scheduling are stored in your browser (or in the desktop app's own storage) and
 recorded automatically as you practice.
 
-The Fortschritt (progress) page can export your progress as a JSON snapshot and
-import it elsewhere — for example to move from the website to the desktop app.
+The Konto page can export your progress as a JSON snapshot and import it
+elsewhere — for example to move from the website to the desktop app.
 Import merges by default, so nothing is overwritten without asking.
 
 ## Development

@@ -18,7 +18,6 @@ Surfaces the learner uses, and the triaged learner feedback. The format and the 
   e-mail; `content/reference-data/briefe.yaml`). An item grading structure, never wording, is the
   open design question.
 - **P21-2 · The written-forms material has no index.** An Entdecken piece; small.
-- **P20-1 · `/pruefung/a1` has one entry point** — a navigation call.
 - **APP-4 · Some `translate` items come back unchanged after a miss**: `scaffoldFor`
   (`src/lib/training.ts`) derives no lighter form for them — form items whose `key_tokens` are
   absent, cover over half the sentence or differ jointly in an `accept` rendering, word-order items
@@ -45,12 +44,11 @@ Surfaces the learner uses, and the triaged learner feedback. The format and the 
 
 Triaged from `feedback.md`, which holds only raw capture.
 
-- **F-1 · In-text references are not links** ("Präteritum from B1.1",
-  `grep -n 'from B1.1' content/topics/b1/kultur-freizeit.mdx`); `SeeAlso.astro` is a footer, not
-  in-prose links.
-  First step: authored markup or derived from the unit id it names — and a way back.
-- **F-4 · The mastery checklist and Siehe auch belong in a desktop side panel**
-  (`src/pages/topics/[...slug].astro`). First step: two columns, or a checklist popover.
+- **F-1 · Some references to another unit are plain text** ("from B1.1",
+  `grep -n 'from B1.1' content/topics/b1/kultur-freizeit.mdx`). First step: wrap them in
+  `<Siehe to=…>`.
+- **F-4 · Siehe auch belongs in a desktop side panel** (`src/pages/topics/[...slug].astro`). First
+  step: two columns.
 - **F-6 · `-ch` versus `-g` endings.** Ambiguous: `-ig`/`-ich` pronunciation or the `-lich`/`-ig`
   suffixes. First step: ask the learner.
 - **F-7 · Preposition choice as its own task type.** First step: check whether a `table` task
@@ -98,11 +96,6 @@ Triaged from `feedback.md`, which holds only raw capture.
   without `focus`, `packages/grading/src/production.ts`), and the learner reads both as "wrong".
   First step: show a miss without `focus` as *the structure is right, one word differs*, and
   check on the logged attempts how often that wording would have been true.
-- **F-24 · `/about` has no B2 level** (`src/pages/about.astro`, the level list). It names B2
-  only as the long-term aim, so with B2 units live the page still reads as a course that ends at
-  B1. ADR 0024 allows Themen and unit counts there and no structural percentage. First step: a B2
-  card with units authored and Themen claimed.
-
 ### Ruled, no change
 
 Recorded so they are not re-triaged.

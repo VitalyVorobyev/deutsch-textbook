@@ -11,11 +11,8 @@
  * 4 levels, 23 non-empty cells, at most 12 structures in one (`satzverbindung` at B1), so every
  * cell reserves twelve slots and a thin strand looks thin.
  *
- * B2 IS AN EMPTY COLUMN ON PURPOSE, and it is the reason this view is worth having. It is 0/0 in
- * all ten strands. A level with no inventory rows renders as a column of dots rather than being
- * dropped, because the size of the remaining job is the one thing a coverage percentage can never
- * show: every instrument in this repo reports A1, A2 and B1 and would happily read 100% while the
- * course stops where it stops.
+ * A level with no inventory rows renders as a column of dots rather than being dropped, because
+ * the size of the remaining job is the one thing a coverage percentage can never show.
  *
  * Every figure below is read, never recomputed — `graph.reports[]` is exactly what
  * `bun scripts/grammar-coverage.ts`, `coverage.ts`, `structures.ts` and `grammar-depth.ts` measure.
@@ -125,8 +122,7 @@ export function Sprachkarte({ graph }: { graph: GraphPayload }) {
 
       <Section>Wie weit jedes Niveau ist</Section>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {/* Levels that have topics. B2 belongs in the matrix above, where its emptiness is the
-            finding, and not here, where a card of dashes says nothing. */}
+        {/* Levels that have topics: a card of dashes says nothing. */}
         {graph.reports
           .filter((r) => (r.medians?.topics ?? 0) > 0)
           .map((report) => (
