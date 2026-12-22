@@ -38,13 +38,12 @@ row of them, and each leaves `main` complete. A finished step is deleted here; `
 ### Now: repair, then complete
 
 1. **Plain language.** The explanations grew a private jargon that no Russian or Ukrainian reader
-   would use, and the English drafts are its source. It goes, surface by surface, from the German:
-   false statements first, then B1 explanations, A2, B1 articles, B1 vocabulary notes
-   ([`authoring/explanation-style.md`](authoring/explanation-style.md), C6-1, P25-10). The open
-   findings on a file are settled when its wave reaches it (`bun run queue --all`).
-2. **What the denominators do not see.** The inventories read complete and still miss points a
-   learner needs every day: choosing between *ein*, *der* and no article; *meiner, keiner, welche*
-   without a noun; *doch* as an answer; producing a date; pronunciation.
+   would use. The articles, the word notes and the A2 and B1 exercise explanations are done. Left:
+   the A1 exercise explanations and the German halves of the exercise explanations
+   ([`authoring/explanation-style.md`](authoring/explanation-style.md); the ceilings in
+   `tests/explanation-style.test.ts` show the count per surface).
+2. **Pronunciation.** The inventories read complete, and none of them has a row for it: vowel
+   length, *ü* and *ö*, *ich* and *ach*, the hard ending of *Tag*, word stress.
 3. **Production.** Selection and recognition hold; building a German sentence around a taught
    structure does not (`bun run progress:audit --profile vitaly`, the `translate` score and the
    *readable competences at ≥80%* lines). Cards for adjective endings and word order (CON-17), and

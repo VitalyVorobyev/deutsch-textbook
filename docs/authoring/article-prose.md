@@ -103,7 +103,8 @@ what "independently authored from the German" exists to prevent.
    the semantics review never checks whether the Russian is Russian.
 2. **A learner-reported language complaint** — the quoted sentences are confirmed members of the
    finding, not the whole of it.
-3. **A topic-quality pass** on a unit still in the calque queue (backlog C6-1).
+3. **A topic-quality pass** on a unit whose halves have had no independent read (its rows in
+   `data/review-ledger.yaml`).
 4. **Not as a corpus-wide gate.** The scores are uncalibrated judgements; a blanket pass
    manufactures review rounds.
 
