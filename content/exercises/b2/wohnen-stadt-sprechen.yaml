@@ -5,16 +5,18 @@
 # neither Lena's room nor a sentence of the practice sets: a room in a shared flat against a
 # small flat of one's own.
 # Untagged: unverified production never feeds the weakness signal.
+# Then a discussion at the exam's length: the partner's three arguments are printed, and the
+# model holds the learner's own turns, one paragraph per turn.
 topic: wohnen-stadt
 role: practice
 stage: transfer
 activity: task
 skill: sprechen
 title:
-  en: "Speaking — a room in a shared flat or a flat of your own?"
-  ru: "Говорение — комната в общей квартире или своя квартира?"
-  uk: "Говоріння — кімната у спільній квартирі чи власна квартира?"
-  de: "Sprechen — ein Zimmer in einer WG oder eine eigene Wohnung?"
+  en: "Speaking — a shared flat or your own, and a discussion: town or country?"
+  ru: "Говорение — общая квартира или своя, и дискуссия: город или деревня?"
+  uk: "Говоріння — спільна квартира чи власна, і дискусія: місто чи село?"
+  de: "Sprechen — WG oder eigene Wohnung und eine Diskussion: Stadt oder Land?"
 items:
   - id: sprechen-wg-oder-eigene-wohnung
     outcomes: [wohnformen-vergleichen]
@@ -58,3 +60,98 @@ items:
       ru: "Образец проходит три шага из статьи. Он ставит оба варианта рядом — Im Vergleich zur eigenen Wohnung ist das Zimmer billig: после zu датив, а глагол сразу после вводной группы. Различия названы тремя способами: während с глаголом в конце (während du … bezahlst), dagegen внутри главного предложения (bist du dagegen manchmal allein) и Dafür — «зато», для преимущества, которое уравновешивает недостаток. Одна фраза говорит обо всех сразу: Wer früh aufstehen muss, den stört das schnell — wer здесь подлежащее своей части, den — дополнение при stört. В конце — выбор и его причина: Mir ist Ruhe wichtiger als …"
       uk: "Зразок проходить три кроки зі статті. Він ставить обидва варіанти поруч — Im Vergleich zur eigenen Wohnung ist das Zimmer billig: після zu датив, а дієслово одразу після вступної групи. Відмінності названо трьома способами: während із дієсловом у кінці (während du … bezahlst), dagegen усередині головного речення (bist du dagegen manchmal allein) і Dafür — «зате», для переваги, яка врівноважує недолік. Одне речення говорить про всіх одразу: Wer früh aufstehen muss, den stört das schnell — wer тут підмет своєї частини, den — додаток при stört. Наприкінці — вибір і його причина: Mir ist Ruhe wichtiger als …"
       de: "Das Muster geht die drei Schritte des Artikels. Es stellt die beiden nebeneinander — Im Vergleich zur eigenen Wohnung ist das Zimmer billig —, mit Dativ nach zu und dem Verb gleich danach. Es nennt die Unterschiede auf drei Arten: während mit dem Verb am Ende (während du … bezahlst), dagegen im Hauptsatz (bist du dagegen manchmal allein) und Dafür für den Vorteil, der einen Nachteil ausgleicht. Ein Satz spricht über alle: Wer früh aufstehen muss, den stört das schnell — wer ist das Subjekt seines Teils, den das Objekt von stört. Und es endet mit der eigenen Wahl und ihrem Grund: Mir ist Ruhe wichtiger als …"
+
+  - id: sprechen-diskussion-stadt-land
+    outcomes: [wohnformen-vergleichen]
+    type: speak
+    mode: spoken-interaction
+    instruction:
+      en: "Hold the discussion aloud: say where you stand, answer each argument and sum up at the end. Speak for two to three minutes in all."
+      ru: "Проведите дискуссию вслух: выскажите свою позицию, ответьте на каждый аргумент и в конце подведите итог. Всего говорите две-три минуты."
+      uk: "Проведіть дискусію вголос: висловте свою позицію, дайте відповідь на кожен аргумент і наприкінці підбийте підсумок. Загалом говоріть дві-три хвилини."
+      de: "Führ die Diskussion laut: Sag, wo du stehst, antworte auf jedes Argument und fass am Ende zusammen. Sprich insgesamt zwei bis drei Minuten."
+    prompt:
+      en: |-
+        Friends of yours are expecting a child, and you are discussing this question: „Sollten Familien mit Kindern lieber aufs Land ziehen?“ A friend is in favour. She says:
+        1. „Auf dem Land bekommt man für das gleiche Geld ein ganzes Haus mit Garten.“
+        2. „In der Stadt ist es laut und gefährlich. Kinder können dort nicht draußen spielen.“
+        3. „Heute arbeiten viele zu Hause am Computer. Da braucht man die Stadt nicht mehr.“
+      ru: |-
+        Ваши друзья ждут ребёнка, и вы обсуждаете вопрос: „Sollten Familien mit Kindern lieber aufs Land ziehen?“ Подруга — за. Она говорит:
+        1. „Auf dem Land bekommt man für das gleiche Geld ein ganzes Haus mit Garten.“
+        2. „In der Stadt ist es laut und gefährlich. Kinder können dort nicht draußen spielen.“
+        3. „Heute arbeiten viele zu Hause am Computer. Da braucht man die Stadt nicht mehr.“
+      uk: |-
+        Ваші друзі чекають дитину, і ви обговорюєте питання: „Sollten Familien mit Kindern lieber aufs Land ziehen?“ Подруга — за. Вона каже:
+        1. „Auf dem Land bekommt man für das gleiche Geld ein ganzes Haus mit Garten.“
+        2. „In der Stadt ist es laut und gefährlich. Kinder können dort nicht draußen spielen.“
+        3. „Heute arbeiten viele zu Hause am Computer. Da braucht man die Stadt nicht mehr.“
+      de: |-
+        Freunde von euch bekommen ein Kind, und ihr diskutiert diese Frage: „Sollten Familien mit Kindern lieber aufs Land ziehen?“ Eine Freundin ist dafür. Sie sagt:
+        1. „Auf dem Land bekommt man für das gleiche Geld ein ganzes Haus mit Garten.“
+        2. „In der Stadt ist es laut und gefährlich. Kinder können dort nicht draußen spielen.“
+        3. „Heute arbeiten viele zu Hause am Computer. Da braucht man die Stadt nicht mehr.“
+    goal:
+      en: "Your friend can follow your comparison and knows which way of living you prefer."
+      ru: "Подруга может проследить за вашим сравнением и знает, какой вариант вам ближе."
+      uk: "Подруга може простежити за вашим порівнянням і знає, який варіант вам ближчий."
+      de: "Deine Freundin kann deinem Vergleich folgen und weiß, welche Wohnform dir lieber ist."
+    checklist:
+      - en: "You said at the start where you stand and why."
+        ru: "Вы сразу сказали, какова ваша позиция и почему."
+        uk: "Ви одразу сказали, яка ваша позиція і чому."
+        de: "Du hast am Anfang gesagt, wo du stehst und warum."
+      - en: "You answered each of the three arguments: you agreed with a part of it, or you said what speaks against it."
+        ru: "Вы ответили на каждый из трёх аргументов: в чём-то согласились или сказали, что говорит против."
+        uk: "Ви відповіли на кожен із трьох аргументів: у чомусь погодилися або сказали, що свідчить проти."
+        de: "Du hast auf jedes der drei Argumente geantwortet: Du hast einem Teil zugestimmt oder gesagt, was dagegen spricht."
+      - en: "You summed up your opinion at the end."
+        ru: "В конце вы подвели итог и назвали своё мнение."
+        uk: "Наприкінці ви підбили підсумок і назвали свою думку."
+        de: "Du hast am Ende deine Meinung zusammengefasst."
+    model_answer: |-
+      Ich würde mit Kindern lieber in der Stadt bleiben. Auf dem Land ist es schön ruhig, das stimmt. Aber im Vergleich zu einem Dorf hat man in der Stadt alles in der Nähe: die Schule, den Arzt und den Sportverein.
+
+      Da gebe ich dir recht, ein Haus mit Garten können sich in der Stadt nur wenige leisten. Man muss aber richtig rechnen. Auf dem Land braucht eine Familie oft zwei Autos, während wir hier alles mit dem Rad oder mit dem Bus erreichen. Wer dort weniger Miete zahlt, der bezahlt dafür an der Tankstelle.
+
+      So einfach ist das nicht. Auch in der Stadt gibt es ruhige Straßen und gute Spielplätze. Bei uns im Hof spielen jeden Nachmittag zehn Kinder. Auf dem Dorf wohnt die beste Freundin dagegen vielleicht fünf Kilometer entfernt, und das Kind muss jedes Mal mit dem Auto gebracht werden. Das kostet die Eltern viel Zeit.
+
+      Das ist ein guter Punkt. Wer nur am Computer arbeitet, für den ist das Land vielleicht wirklich ideal. Aber das gilt vor allem für Büroberufe. Ein Koch oder eine Krankenschwester kann nicht zu Hause arbeiten. Außerdem ist das Internet in manchen Dörfern langsam, was viele erst nach dem Umzug merken.
+
+      Ich fasse mal zusammen: Auf dem Land hat man mehr Platz und mehr Ruhe, in der Stadt dagegen kürzere Wege und mehr Möglichkeiten. Mir sind die kurzen Wege wichtiger. Ich bleibe also dabei: Ich würde in der Stadt wohnen, am liebsten an einem Park. Aber jede Familie muss selbst wissen, was zu ihr passt.
+    model_translation:
+      en: |-
+        With children I would rather stay in town. In the country it is nice and quiet, that is true. But compared with a village, in town you have everything close by: the school, the doctor and the sports club.
+
+        I agree with you there: only a few people can afford a house with a garden in town. But you have to do the sums properly. In the country a family often needs two cars, whereas here we can get everywhere by bike or by bus. Anyone who pays less rent there pays for it at the petrol station.
+
+        It is not that simple. In town, too, there are quiet streets and good playgrounds. Ten children play in our courtyard every afternoon. In a village, by contrast, a child's best friend may live five kilometres away, and the child has to be taken there by car every time. That costs the parents a lot of time.
+
+        That is a good point. For somebody who works only at a computer, the country is perhaps really ideal. But that applies above all to office jobs. A cook or a nurse cannot work at home. Besides, the internet is slow in some villages, which many people notice only after they have moved.
+
+        Let me sum up: in the country you have more space and more peace and quiet, in town, on the other hand, shorter distances and more opportunities. The short distances are more important to me. So I still say: I would live in town, preferably beside a park. But every family has to know for itself what suits it.
+      ru: |-
+        С детьми я бы лучше остался в городе. В деревне хорошо и тихо, это правда. Но по сравнению с деревней в городе всё рядом: школа, врач и спортивный клуб.
+
+        Тут ты права: дом с садом в городе могут себе позволить немногие. Но считать нужно правильно. За городом семье часто нужны две машины, а мы здесь всюду добираемся на велосипеде или автобусе. Кто там меньше платит за жильё, тот платит за это на заправке.
+
+        Всё не так просто. И в городе есть тихие улицы и хорошие детские площадки. У нас во дворе каждый день после обеда играет десяток детей. А в деревне лучшая подруга может жить в пяти километрах, и ребёнка каждый раз нужно везти к ней на машине. У родителей это отнимает много времени.
+
+        Это хороший довод. Для тех, кто работает только за компьютером, деревня, может быть, и правда идеальна. Но это относится прежде всего к офисным профессиям. Повар или медсестра не могут работать дома. Кроме того, в некоторых деревнях медленный интернет, и многие замечают это только после переезда.
+
+        Подведу итог: за городом больше места и тишины, а в городе ближе всё, что нужно, и больше возможностей. Для меня важнее, чтобы всё было близко. Так что я остаюсь при своём: я бы жил в городе, лучше всего возле парка. Но каждая семья должна сама решить, что ей подходит.
+      uk: |-
+        З дітьми я радше залишився б у місті. У селі гарно й тихо, це правда. Але порівняно із селом у місті все поруч: школа, лікар і спортивний клуб.
+
+        Тут ти маєш рацію: будинок із садом у місті можуть собі дозволити небагато людей. Але рахувати треба правильно. За містом родині часто потрібні дві машини, а ми тут усюди добираємося велосипедом чи автобусом. Хто там менше платить за житло, той платить за це на заправці.
+
+        Усе не так просто. І в місті є тихі вулиці та добрі дитячі майданчики. У нас у дворі щодня по обіді грається десяток дітей. А в селі найкраща подруга може жити за п'ять кілометрів, і дитину щоразу треба везти до неї машиною. У батьків це забирає багато часу.
+
+        Це слушна думка. Для тих, хто працює лише за комп'ютером, село, може, і справді ідеальне. Але це стосується насамперед офісних професій. Кухар або медсестра не можуть працювати вдома. Крім того, у деяких селах повільний інтернет, і багато хто помічає це лише після переїзду.
+
+        Підсумую: за містом більше місця й тиші, а в місті ближче все потрібне і більше можливостей. Для мене важливіше, щоб усе було близько. Тож я лишаюся при своїй думці: я жив би в місті, найкраще біля парку. Але кожна родина має сама вирішити, що їй підходить.
+    explain:
+      en: "Every answer compares: im Vergleich zu einem Dorf, während wir hier …, dagegen. To the first argument the model agrees and then adds a calculation the friend has left out. To the third it limits the statement instead of rejecting it: das gilt vor allem für Büroberufe. The summary names a strength of both sides before the choice, so Ich bleibe also dabei does not sound stubborn."
+      ru: "Сравнение есть в каждом ответе: im Vergleich zu einem Dorf, während wir hier …, dagegen. С первым аргументом образец соглашается и добавляет расходы, о которых подруга не сказала. Третий он не отвергает, а ограничивает: das gilt vor allem für Büroberufe. В итоге перед выбором названы сильные стороны обоих вариантов, поэтому Ich bleibe also dabei не звучит как упрямство."
+      uk: "Порівняння є в кожній відповіді: im Vergleich zu einem Dorf, während wir hier …, dagegen. З першим аргументом зразок погоджується і додає витрати, про які подруга не сказала. Третій він не відкидає, а обмежує: das gilt vor allem für Büroberufe. У підсумку перед вибором названо сильні сторони обох варіантів, тому Ich bleibe also dabei не звучить як упертість."
+      de: "In jeder Antwort steht ein Vergleich: im Vergleich zu einem Dorf, während wir hier …, dagegen. Dem ersten Argument stimmt das Muster zu und nennt dann Kosten, von denen die Freundin nichts gesagt hat. Das dritte lehnt es nicht ab, sondern schränkt es ein: das gilt vor allem für Büroberufe. Die Zusammenfassung nennt vor der eigenen Wahl die Stärken beider Seiten, deshalb klingt Ich bleibe also dabei nicht stur."
