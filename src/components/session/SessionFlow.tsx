@@ -125,6 +125,13 @@ const UI = {
 
 const RESUME_SURFACE = 'session';
 
+/**
+ * The session's store reads, one per effect: `start` (done today? any probe due?), `plan` (the two
+ * card queues) and `failures` (today's missed probes, step 3). A failure is kept per read, so one
+ * read landing never clears another's error and a retry reruns exactly the reads that failed.
+ */
+type SessionRead = 'start' | 'plan' | 'failures';
+
 interface SessionResume {
   step: Step;
   reviewedCount: number | null;
@@ -175,28 +182,31 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   // summary counters: null = step was skipped
   const [reviewedCount, setReviewedCount] = useState<number | null>(initial?.reviewedCount ?? null);
   const [trainedCount, setTrainedCount] = useState<number | null>(null);
-  // null = still loading the session log
+  // null = still loading the session log (read together with the due probes)
   const [doneToday, setDoneToday] = useState<boolean | null>(null);
   const [trainingEmpty, setTrainingEmpty] = useState(false);
   const [repeatAnyway, setRepeatAnyway] = useState(false);
-  // bumped when the learner opts into reviewing the cards the cap left out
-  const [planRound, setPlanRound] = useState(0);
-  const [loadError, setLoadError] = useState(false);
+  // Bumping a read's round reruns it: after a failure, and `plan` also when the learner opts
+  // into reviewing the cards the cap left out.
+  const [rounds, setRounds] = useState<Record<SessionRead, number>>({
+    start: 0,
+    plan: 0,
+    failures: 0,
+  });
+  const [failedReads, setFailedReads] = useState<readonly SessionRead[]>([]);
 
-  // Every read below waits for this load's cloud pull first (bounded — sync-status.ts): a
-  // session planned from the local store before another device's work merged in deals cards
-  // already reviewed there and spends the day's new-card budget a second time.
-  useEffect(() => {
-    let cancelled = false;
-    void whenStartupSyncSettled()
-      .then(() => sessionDoneToday())
-      .then((done) => {
-        if (!cancelled) setDoneToday(done);
-      });
-    return () => {
-      cancelled = true;
-    };
+  const readFailed = useCallback((read: SessionRead) => {
+    setFailedReads((failed) => (failed.includes(read) ? failed : [...failed, read]));
   }, []);
+
+  function rerun(reads: readonly SessionRead[]) {
+    setRounds((r) => {
+      const next = { ...r };
+      for (const read of reads) next[read] += 1;
+      return next;
+    });
+    setFailedReads((failed) => failed.filter((read) => !reads.includes(read)));
+  }
 
   // Which probes came due. Probe scheduling is derived entirely from the attempt log
   // (see src/lib/probes.ts), so there is no separate state to load or keep in sync.
@@ -216,13 +226,13 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
         if (!cancelled) setFailedToday(probeFailuresOn(families, attempts));
       },
       () => {
-        if (!cancelled) setLoadError(true);
+        if (!cancelled) readFailed('failures');
       },
     );
     return () => {
       cancelled = true;
     };
-  }, [step, families]);
+  }, [step, families, rounds.failures, readFailed]);
 
   /** The topic's own sets, in the atlas's authored `exercises:` order — the order
       `remediationSetFor`'s tie-break relies on (src/lib/training.ts). */
@@ -234,6 +244,10 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
       return s ? [s] : [];
     });
   }
+
+  // This read and the plan's below wait for this load's cloud pull first (bounded —
+  // sync-status.ts): a session planned from the local store before another device's work merged
+  // in deals cards already reviewed there and spends the day's new-card budget a second time.
   useEffect(() => {
     let cancelled = false;
     // Probe state is derived from the attempt log and nowhere else, so a stalled read
@@ -241,13 +255,31 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
     void whenStartupSyncSettled()
       .then(() =>
         withReadRetry(
-          () => Promise.all([getAttempts(), getCardStates(), getTopicsState(), getLearningGoal()]),
-          { surface: 'session/probes' },
+          () =>
+            Promise.all([
+              getAttempts(),
+              getCardStates(),
+              getTopicsState(),
+              getLearningGoal(),
+              sessionDoneToday(),
+            ]),
+          { surface: 'session/start' },
         ),
       )
       .then(
-        ([attempts, cards, topics, goal]) => {
+        ([attempts, cards, topics, goal, done]) => {
           if (cancelled) return;
+          // A profile with a history that reads back empty is a stalled store. Taken as a fresh
+          // learner it would owe no probe and have no session today.
+          if (
+            attempts.length === 0 &&
+            Object.keys(cards).length === 0 &&
+            (hasSeenData('cards') || hasSeenData('attempts'))
+          ) {
+            readFailed('start');
+            return;
+          }
+          setDoneToday(done);
           // A probe above the reached level waits with its level (src/lib/level-gate.ts).
           const reached = reachedLevel({ spine, nodes, doors, goal }, { attempts, cards, topics });
           const owed = dueProbes(familiesWithinReach(families, nodes, reached), attempts);
@@ -268,7 +300,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
           }
         },
         () => {
-          if (!cancelled) setLoadError(true);
+          if (!cancelled) readFailed('start');
         },
       );
     return () => {
@@ -277,7 +309,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
     // probesDone is read once, at the moment the lookup lands — re-running on a later
     // skip would just re-answer the same question.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [families, spine, nodes, doors]);
+  }, [families, spine, nodes, doors, rounds.start]);
 
   // Plan step 1: most-overdue due cards first (capped), new cards only when
   // little is due — and only from eligible decks (`planVocabStep`, src/lib/session-steps.ts).
@@ -299,10 +331,9 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
           // map would deal mastered cards as new (and a graded redo would overwrite
           // real FSRS state) — render the error state instead.
           if (Object.keys(states).length === 0 && hasSeenData('cards')) {
-            setLoadError(true);
+            readFailed('plan');
             return;
           }
-          setLoadError(false);
           const gate = { spine, nodes, deckLevels, doors };
           const ctx = { attempts, cards: states, topics, goal };
           setPlan(planVocabStep(cards, gate, ctx, getDailyNewCards()));
@@ -311,13 +342,13 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
           setPatternPlan(planPatternStep(cards, gate, ctx, getDailyNewPatternCards()));
         },
         () => {
-          if (!cancelled) setLoadError(true);
+          if (!cancelled) readFailed('plan');
         },
       );
     return () => {
       cancelled = true;
     };
-  }, [cards, spine, nodes, deckLevels, doors, planRound]);
+  }, [cards, spine, nodes, deckLevels, doors, rounds.plan, readFailed]);
 
   // Step 0 exists only on days a probe is actually due — and today's budget allows one; the
   // The pattern step only on days its queue holds a card.
@@ -400,7 +431,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
   function continueReview() {
     setReviewDone(false);
     setPlan(null); // back to the loading state until the new round's plan lands
-    setPlanRound((r) => r + 1);
+    rerun(['plan']);
   }
 
   // Skipping step 0 does not discard the probe — it stays due and comes back tomorrow
@@ -423,8 +454,8 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
             : null;
   const skippedLabel = pick(lang, UI.skipped);
 
-  if (loadError) {
-    return <ProgressLoadError onRetry={() => setPlanRound((r) => r + 1)} />;
+  if (failedReads.length > 0) {
+    return <ProgressLoadError onRetry={() => rerun(failedReads)} />;
   }
 
   // The step list waits for the pattern plan too, so the header never gains a step mid-view.
@@ -522,7 +553,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
           ) : (
             <>
               <FlashcardSession
-                key={planRound}
+                key={rounds.plan}
                 cards={plan.queue}
                 queue={plan.queue}
                 onFinished={finishReview}
