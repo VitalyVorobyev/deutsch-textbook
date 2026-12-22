@@ -163,6 +163,7 @@ items:
 
   # A reported yes/no question about a finished event: ob, and the Perfekt kept.
   - id: uebersetzen-ob-brief
+    revision: 2
     outcomes: [indirekt-berichten]
     type: translate
     focus: indirekte-rede
@@ -171,13 +172,21 @@ items:
     prompt_uk: "Власниця квартири запитала, чи отримали ми листа."
     answer: "Die Vermieterin hat gefragt, ob wir den Brief bekommen haben."
     accept:
+      - "Die Vermieterin hat gefragt, ob wir den Brief bekommen hatten."
+      - "Die Vermieterin hat gefragt, ob wir den Brief bekommen hätten."
+      - "Die Vermieterin hat gefragt, ob wir den Brief erhalten hatten."
+      - "Die Vermieterin hat gefragt, ob wir den Brief erhalten hätten."
+      - "Die Vermieterin fragte, ob wir den Brief bekommen hatten."
+      - "Die Vermieterin fragte, ob wir den Brief bekommen hätten."
+      - "Die Vermieterin fragte, ob wir den Brief erhalten hatten."
+      - "Die Vermieterin fragte, ob wir den Brief erhalten hätten."
       # Perfekt or Präteritum for the asking, bekommen or erhalten — 2 × 2.
       - "Die Vermieterin hat gefragt, ob wir den Brief erhalten haben."
       - "Die Vermieterin fragte, ob wir den Brief bekommen haben."
       - "Die Vermieterin fragte, ob wir den Brief erhalten haben."
     key_tokens: ["ob", "haben"]
     explain:
-      en: 'The landlady asked: Haben Sie den Brief bekommen? This is a yes/no question, so it is passed on with ob, never with wenn. German can keep the tense of the original question: ob wir … bekommen haben. English shifts it to "had received", but German does not need to.'
-      ru: 'Хозяйка спросила: Haben Sie den Brief bekommen? На такой вопрос отвечают «да» или «нет», поэтому его передают с ob, по-русски «ли». Время исходного вопроса сохраняется: ob wir … bekommen haben. Глагол haben стоит в самом конце, после причастия.'
-      uk: 'Власниця запитала: Haben Sie den Brief bekommen? На таке запитання відповідають «так» або «ні», тому його передають з ob, українською «чи». Час початкового запитання зберігається: ob wir … bekommen haben. Дієслово haben стоїть у самому кінці, після дієприкметника.'
-      de: 'Bewertet werden *ob* und *haben*. Eine wiedergegebene Ja-Nein-Frage beginnt mit *ob*, nie mit *wenn*. Und die Zeit der ursprünglichen Frage bleibt: Sie hat gefragt *Haben Sie den Brief bekommen?*, also heißt es im Bericht *ob wir … bekommen haben*. Das Plusquamperfekt *bekommen hatten* ist dafür nicht nötig.'
+      en: 'The landlady asked: Haben Sie den Brief bekommen? This is a yes/no question, so it is passed on with ob, never with wenn. German can keep the tense of the original question: ob wir … bekommen haben. English shifts it to "had received". In German that shift is possible (bekommen hatten), but not necessary.'
+      ru: 'Хозяйка спросила: Haben Sie den Brief bekommen? На такой вопрос отвечают «да» или «нет», поэтому его передают с ob, по-русски «ли». Время исходного вопроса обычно сохраняется: ob wir … bekommen haben, хотя возможно и hatten. Глагол haben стоит в самом конце, после причастия.'
+      uk: 'Власниця запитала: Haben Sie den Brief bekommen? На таке запитання відповідають «так» або «ні», тому його передають з ob, українською «чи». Час початкового запитання зазвичай зберігається: ob wir … bekommen haben, хоча можливе й hatten. Дієслово haben стоїть у самому кінці, після дієприкметника.'
+      de: 'Bewertet werden *ob* und *haben*. Eine wiedergegebene Ja-Nein-Frage beginnt mit *ob*, nie mit *wenn*. Und die Zeit der ursprünglichen Frage bleibt: Sie hat gefragt *Haben Sie den Brief bekommen?*, also heißt es im Bericht *ob wir … bekommen haben*. Das Plusquamperfekt *bekommen hatten* ist möglich, aber nicht nötig.'

@@ -63,6 +63,7 @@ items:
     explain: { en: 'All three are strong verbs. Their vowel changes in the Präteritum, and the ich-form has no ending: fuhr, blieb, schrieb. This tense is usual in a written story. When you tell a friend about the trip, you would say ich bin gefahren.', ru: 'Все три глагола сильные. В Präteritum у них меняется гласная, а в форме ich окончания нет: fuhr, blieb, schrieb. Это время обычно для письменного рассказа. В разговоре о той же поездке скажут ich bin gefahren.', uk: 'Усі три дієслова сильні. У Präteritum у них змінюється голосний, а у формі ich закінчення немає: fuhr, blieb, schrieb. Цей час звичний для писемної розповіді. У розмові про ту саму поїздку скажуть ich bin gefahren.', de: "Alle drei sind starke Verben, und ein starkes Verb bildet das Präteritum mit Vokalwechsel und ganz ohne -te: fahren → fuhr, bleiben → blieb, schreiben → schrieb. Die ich-Form ist endungslos. Das ist die geschriebene Vergangenheit. Gesprochen erzählte man dieselbe Reise im Perfekt (ich bin gefahren), und keines ist richtiger — es entscheidet das Register." }
 
   - id: erfahrungen-nachdem-uebersetzen
+    revision: 2
     outcomes: [vorzeitigkeit-ausdruecken]
     type: translate
     focus: plusquamperfekt-nachdem
@@ -77,6 +78,8 @@ items:
     answer: "Nachdem wir gegessen hatten, machten wir einen Spaziergang."
     key_tokens: ["gegessen", "hatten"]
     accept:
+      - "Nachdem wir gegessen hatten, gingen wir spazieren."
+      - "Nachdem wir gegessen hatten, sind wir spazieren gegangen."
       # The main clause may be Perfekt in speech; the graded pair in the nachdem-clause is
       # untouched by that choice.
       - "Nachdem wir gegessen hatten, haben wir einen Spaziergang gemacht."
@@ -204,6 +207,7 @@ items:
     explain: { en: 'Der Kollege, der Kunde and der Student belong to the n-declension. They end in -n or -en in every form except the Nominativ singular: dem Kollegen, den Kunden, einen Studenten. Most of these nouns are masculine words for people.', ru: 'Der Kollege, der Kunde и der Student относятся к n-склонению. Они получают -n или -en во всех формах, кроме Nominativ единственного числа: dem Kollegen, den Kunden, einen Studenten. Большинство таких слов — мужского рода и обозначают людей.', uk: 'Der Kollege, der Kunde і der Student належать до n-відміни. Вони отримують -n або -en у всіх формах, крім Nominativ однини: dem Kollegen, den Kunden, einen Studenten. Більшість таких слів — чоловічого роду й позначають людей.', de: "Eine kleine Gruppe maskuliner Nomen hängt in jedem Kasus außer dem Nominativ Singular ein -n oder -en an: der Kollege → dem Kollegen, der Kunde → den Kunden, der Student → einen Studenten. Die Wörterbuchform ist die einzige ohne Endung, und genau sie wird überallhin kopiert. Fast alle bezeichnen Personen und enden auf -e, -ent, -ist oder -and; der Name und der Herr gehören ebenfalls dazu." }
 
   - id: arbeit-nomen-verb-uebersetzen
+    revision: 2
     outcomes: [bewerbung-schreiben]
     type: translate
     focus: nomen-verb-verbindung
@@ -217,10 +221,29 @@ items:
     prompt_uk: "Якщо у Вас виникнуть питання, я до Ваших послуг."
     answer: "Für Rückfragen stehe ich Ihnen gern zur Verfügung."
     key_tokens: ["stehe", "Verfügung"]
-    explain: { en: 'Zur Verfügung stehen is a fixed phrase, so you cannot change its parts: the verb is stehen, not sein, and the preposition is always zur. The person is in the Dativ: Ihnen. This sentence is a common way to end an application.', ru: 'Zur Verfügung stehen — устойчивое выражение, заменять его части нельзя: глагол stehen, а не sein, и всегда zur. Тот, кому вы предлагаете помощь, стоит в Dativ: Ihnen. Такой фразой часто заканчивают письмо о приёме на работу.', uk: 'Zur Verfügung stehen — усталений вислів, його частини замінювати не можна: дієслово stehen, а не sein, і завжди zur. Той, кому ви пропонуєте допомогу, стоїть у Dativ: Ihnen. Такою фразою часто закінчують лист про прийняття на роботу.', de: 'Das förmliche Deutsch besteht zu großen Teilen aus Nomen-Verb-Verbindungen, und die Verbindung liegt fest: Es heißt Ich stehe Ihnen zur Verfügung, nicht Ich bin Ihnen zur Verfügung, und einen anderen Artikel gibt es nicht, denn zur enthält das der schon. Solche Paare lernt man wie Wörter: eine Frage stellen, eine Entscheidung treffen, in Kontakt bleiben. Dieses ist der Standardschlusssatz einer deutschen Bewerbung.' }
+    accept:
+      - "Wenn Sie Fragen haben, stehe ich Ihnen zur Verfügung."
+      - "Wenn Sie Fragen haben, stehe ich Ihnen gern zur Verfügung."
+      - "Wenn Sie Fragen haben, stehe ich Ihnen gerne zur Verfügung."
+      - "Falls Sie Fragen haben, stehe ich Ihnen zur Verfügung."
+      - "Falls Sie Fragen haben, stehe ich Ihnen gern zur Verfügung."
+      - "Falls Sie Fragen haben, stehe ich Ihnen gerne zur Verfügung."
+      - "Bei Fragen stehe ich Ihnen zur Verfügung."
+      - "Bei Fragen stehe ich Ihnen gern zur Verfügung."
+      - "Bei Fragen stehe ich Ihnen gerne zur Verfügung."
+      - "Bei Rückfragen stehe ich Ihnen zur Verfügung."
+      - "Bei Rückfragen stehe ich Ihnen gern zur Verfügung."
+      - "Bei Rückfragen stehe ich Ihnen gerne zur Verfügung."
+      - "Für Fragen stehe ich Ihnen zur Verfügung."
+      - "Für Fragen stehe ich Ihnen gern zur Verfügung."
+      - "Für Fragen stehe ich Ihnen gerne zur Verfügung."
+      - "Für Rückfragen stehe ich Ihnen zur Verfügung."
+      - "Für Rückfragen stehe ich Ihnen gerne zur Verfügung."
+    explain: { en: 'Zur Verfügung stehen is a fixed phrase, and its verb is stehen, not sein. The person is in the Dativ: Ihnen. This sentence is a common way to end an application.', ru: 'Zur Verfügung stehen — устойчивое выражение, и глагол в нём stehen, а не sein. Тот, кому вы предлагаете помощь, стоит в Dativ: Ihnen. Такой фразой часто заканчивают письмо о приёме на работу.', uk: 'Zur Verfügung stehen — усталений вислів, і дієслово в ньому stehen, а не sein. Той, кому ви пропонуєте допомогу, стоїть у Dativ: Ihnen. Такою фразою часто закінчують лист про прийняття на роботу.', de: 'Das förmliche Deutsch besteht zu großen Teilen aus Nomen-Verb-Verbindungen, und die Verbindung liegt fest: Es heißt Ich stehe Ihnen zur Verfügung, nicht Ich bin Ihnen zur Verfügung. In zur steckt der Artikel schon: zu der. Solche Paare lernt man wie Wörter: eine Frage stellen, eine Entscheidung treffen, in Kontakt bleiben. Dieses ist der Standardschlusssatz einer deutschen Bewerbung.' }
 
   # --- meinung-medien ---
   - id: meinung-konnektoren-uebersetzen
+    revision: 2
     outcomes: [argumente-verbinden]
     type: translate
     focus: zweiteilige-konnektoren
@@ -235,8 +258,10 @@ items:
     answer: "Wir lesen entweder den Bericht oder wir sehen das Video."
     key_tokens: ["entweder", "oder"]
     accept:
+      - "Entweder wir lesen den Bericht, oder wir sehen das Video."
+      - "Wir lesen entweder den Bericht oder sehen das Video."
       - "Entweder lesen wir den Bericht, oder wir sehen das Video."
-    explain: { en: 'Entweder … oder offers two possibilities, and only one of them will happen. If entweder comes first, the verb follows it at once: Entweder lesen wir …. After oder the word order is that of a normal main clause: oder wir sehen das Video.', ru: 'Entweder … oder — «либо… либо»: из двух возможностей осуществится одна. Если entweder стоит в начале, сразу за ним идёт глагол: Entweder lesen wir …. После oder обычный порядок главного предложения: oder wir sehen das Video.', uk: 'Entweder … oder — «або… або»: із двох можливостей здійсниться одна. Якщо entweder стоїть на початку, одразу за ним іде дієслово: Entweder lesen wir …. Після oder звичайний порядок головного речення: oder wir sehen das Video.', de: "Ein zweiteiliger Konnektor ist ein Element in zwei Stücken, und wer eine Hälfte weglässt, ändert die Bedeutung: oder allein bietet eine Ergänzung an, entweder … oder macht beides zu Alternativen. entweder ist beweglich — es steht vor der ersten Alternative oder eröffnet den ganzen Satz —, und wenn es eröffnet, ist Position 1 besetzt und das Verb steht an zweiter Stelle: Entweder lesen wir … Die oder-Hälfte ist hier ein ganzer Satz und damit ein gewöhnlicher Hauptsatz; sind die Alternativen kleiner — zwei Gruppen, zwei Adverbien —, steht oder einfach dazwischen." }
+    explain: { en: 'Entweder … oder offers two possibilities, and only one of them will happen. If entweder comes first, the verb can follow it (Entweder lesen wir …), or the subject keeps its place (Entweder wir lesen …). After oder the word order is that of a normal main clause: oder wir sehen das Video.', ru: 'Entweder … oder — «либо… либо»: из двух возможностей осуществится одна. Если entweder стоит в начале, за ним может идти глагол (Entweder lesen wir …) или подлежащее (Entweder wir lesen …). После oder обычный порядок главного предложения: oder wir sehen das Video.', uk: 'Entweder … oder — «або… або»: із двох можливостей здійсниться одна. Якщо entweder стоїть на початку, за ним може йти дієслово (Entweder lesen wir …) або підмет (Entweder wir lesen …). Після oder звичайний порядок головного речення: oder wir sehen das Video.', de: "Ein zweiteiliger Konnektor ist ein Element in zwei Stücken, und wer eine Hälfte weglässt, ändert die Bedeutung: oder allein bietet eine Ergänzung an, entweder … oder macht beides zu Alternativen. entweder ist beweglich — es steht vor der ersten Alternative oder eröffnet den ganzen Satz —, und wenn es eröffnet, ist meist Position 1 besetzt und das Verb steht an zweiter Stelle: Entweder lesen wir … Ebenso richtig ist Entweder wir lesen … Die oder-Hälfte ist hier ein ganzer Satz und damit ein gewöhnlicher Hauptsatz; sind die Alternativen kleiner — zwei Gruppen, zwei Adverbien —, steht oder einfach dazwischen." }
 
   - id: meinung-da-uebersetzen
     outcomes: [meinung-begruenden]
