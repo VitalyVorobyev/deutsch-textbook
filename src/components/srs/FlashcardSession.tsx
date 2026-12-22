@@ -22,7 +22,7 @@ import { recordMiss, requeueAfter, type MissRecord } from '../../lib/requeue';
 import ProgressLoadError from '../ProgressLoadError';
 import { cardMeaning, getDailyNewCardsFor, pick, retireCardInputMode } from '../../lib/prefs';
 import { cardPresentation } from '../../lib/card-presentation';
-import { withBase } from '../../lib/url';
+import { WORD_ANCHOR, withBase } from '../../lib/url';
 import { t, type StringKey } from '../../lib/strings';
 import {
   checkCardAnswer,
@@ -212,10 +212,18 @@ export default function FlashcardSession({
   const answered = typing ? verdict !== null : revealed;
   const suggested: Grade = verdict?.kind === 'correct' ? Rating.Good : Rating.Again;
 
+  // A deck page opened at one word: the focus is on that word's row (VocabWordTable), and the
+  // first card must not take it away.
+  const openedAtWord = useRef(window.location.hash.startsWith(`#${WORD_ANCHOR}`));
+
   // Focus the answer field whenever a typed card is waiting for input.
+  const cardId = card?.id;
   useEffect(() => {
-    if (typing && verdict === null) inputRef.current?.focus();
-  }, [typing, verdict, card?.id]);
+    if (cardId === undefined) return;
+    const leaveFocus = openedAtWord.current;
+    openedAtWord.current = false;
+    if (typing && verdict === null && !leaveFocus) inputRef.current?.focus();
+  }, [typing, verdict, cardId]);
 
   // Keyboard grading once the back side is visible: number keys pick a grade
   // (bounded to GRADE_BUTTONS so 3/4 don't index past the array),

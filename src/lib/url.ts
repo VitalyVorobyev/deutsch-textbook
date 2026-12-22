@@ -32,10 +32,13 @@ export function readingAnchor(readingId: string): string {
   return `text-${readingId.split('/').at(-1)!}`;
 }
 
+/** What the id of every word row begins with. */
+export const WORD_ANCHOR = 'wort-';
+
 /**
  * The id of a word's row on its deck page, the same with and without the article or `sich` it is
  * shown with. An id holds no spaces.
  */
 export function wordAnchor(headword: string): string {
-  return `wort-${headword.replace(/^(?:der|die|das|sich) /, '').replace(/\s+/g, '_')}`;
+  return `${WORD_ANCHOR}${headword.replace(/^(?:der|die|das|sich) /, '').replace(/\s+/g, '_')}`;
 }

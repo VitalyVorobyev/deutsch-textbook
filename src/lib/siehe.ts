@@ -94,9 +94,9 @@ export function initSiehe(doc: Document = document, storage: StorageLike = sessi
 
 /**
  * Scroll `el` into view and keep it there while the layout settles. The islands above an
- * article (the pretest, the progress card) or a word table mount after the browser has jumped to an anchor and
- * push it down by a screen or more. Following stops after 2 s, or at once when the learner
- * scrolls, taps or types on their own.
+ * article (the pretest, the progress card) or a word table mount after the browser has jumped to
+ * an anchor and push it down by a screen or more. Following stops after 2 s, or at once when the
+ * learner scrolls, taps or types on their own.
  */
 export function keepInView(doc: Document, el: Element, block: ScrollLogicalPosition): void {
   el.scrollIntoView({ block });

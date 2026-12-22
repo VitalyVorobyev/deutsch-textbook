@@ -17,7 +17,7 @@ import type { VocabGroups } from '../../lib/vocab-groups';
 import { pick } from '../../lib/prefs';
 import { keepInView } from '../../lib/siehe';
 import { t } from '../../lib/strings';
-import { wordAnchor } from '../../lib/url';
+import { WORD_ANCHOR, wordAnchor } from '../../lib/url';
 import { useExplainLang, useUiLang } from '../hooks';
 import { Tip } from '../Tip';
 
@@ -296,7 +296,7 @@ export function VocabWordTable({ cards }: { cards: CardDef[] }) {
   }, []);
   const loaded = states !== undefined;
   useEffect(() => {
-    if (!loaded || !target.id.startsWith('wort-')) return;
+    if (!loaded || !target.id.startsWith(WORD_ANCHOR)) return;
     const row = document.getElementById(target.id);
     if (!(row instanceof HTMLDetailsElement)) return;
     row.open = true;
