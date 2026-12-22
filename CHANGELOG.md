@@ -111,8 +111,8 @@ GitHub Release notes.
   exercise practises one — *uns* or *einander*, *brauchen nicht zu* or *müssen nicht*, *Futur I* or
   the present — the instruction now names it.
 
-- **Explanations you can follow, A2 to B2.** The explanation after an answer is rewritten in all A2,
-  B1 and B2 exercise sets, in English, Russian and Ukrainian: first why the answer is right, then the likely
+- **Explanations you can follow, from A1 to B2.** The explanation after an answer is rewritten in all
+  exercise sets, in English, Russian and Ukrainian: first why the answer is right, then the likely
   mistake, in ordinary grammar terms. About seventy explanations stated something false and
   are corrected.
 
@@ -152,7 +152,9 @@ GitHub Release notes.
   free with *zu* and the infinitive alone, and never after *brauchen* or *scheinen*.
 
 - **Correct prepositions no longer marked wrong at A1.** *Ich komme von der Schule* and *zum Markt*
-  are accepted, or the exercise says which preposition it wants.
+  are accepted, or the exercise says which preposition it wants. Sixty A1 sentences accept more correct
+  German, and others now name the word or form they want; for these 93 tasks earlier results no
+  longer count.
 
 - **Correct answers no longer marked wrong.** About forty A2 and B1 sentences now accept more correct German, such
   as *Entweder wir lesen den Bericht …*, *Bei Fragen stehe ich Ihnen zur Verfügung* and *… gingen wir
