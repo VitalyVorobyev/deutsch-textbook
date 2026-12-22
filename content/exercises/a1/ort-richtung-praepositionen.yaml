@@ -29,22 +29,22 @@ title:
 # No new deck — the topic recycles.
 items:
   - id: table-ortstypen
-    revision: 2
+    revision: 3
     outcomes: [ziel-nennen, ort-nennen, herkunft-nennen]
     type: table
     focus: wohin-wo-woher
     title: "Ein Ort, drei Formen"
     instruction:
-      en: "The type of place is named in brackets, and that type picks the preposition. Fill in the three forms of each place. Use the short forms zum, beim, vom where German has them."
-      ru: "Тип места указан в скобках — именно он выбирает предлог. Впишите три формы для каждого места. Там, где есть слитные формы zum, beim, vom, используйте их."
-      uk: "Тип місця вказано в дужках — саме він обирає прийменник. Впишіть три форми для кожного місця. Там, де є злиті форми zum, beim, vom, використовуйте їх."
+      en: 'For each place write where you are going (Wohin?), where you are (Wo?) and where you come from (Woher?). Use the short forms zum, beim, vom where German has them.'
+      ru: 'Для каждого места напишите, куда идут (Wohin?), где находятся (Wo?) и откуда возвращаются (Woher?). Там, где есть краткие формы zum, beim, vom, используйте их.'
+      uk: 'Для кожного місця напишіть, куди йдуть (Wohin?), де перебувають (Wo?) і звідки повертаються (Woher?). Там, де є короткі форми zum, beim, vom, уживайте їх.'
     columns: ["Wohin?", "Wo?", "Woher?"]
     rows:
       - label: "die Bibliothek (ein Haus)"
         cells:
           - { answer: "in die Bibliothek", given: true }
           - { answer: "in der Bibliothek" }
-          - { answer: "aus der Bibliothek" }
+          - { answer: "aus der Bibliothek", accept: ["von der Bibliothek"] }
       - label: "der Markt (ein Platz)"
         cells:
           - { answer: "auf den Markt", accept: ["zum Markt"] }
@@ -61,9 +61,9 @@ items:
           - { answer: "in Berlin" }
           - { answer: "aus Berlin" }
     explain:
-      en: "Read the table by rows, not by columns: each type of place comes with its own set of three. A building takes in – in – aus, and only the article moves (in die / in der). An open square takes auf – auf – von, so the third phrase changes the preposition rather than the article. A person takes zu – bei – von: three different prepositions, and the words after them stay the same in all three. A city name takes nach – in – aus and no article at all. The Woher? column is the one to check twice — it is never the Wohin? phrase with another article."
-      ru: "Читайте таблицу по строкам, а не по столбцам: у каждого типа места свой набор из трёх форм. Здание берёт in – in – aus, и меняется только артикль (in die / in der). Открытая площадка берёт auf – auf – von, то есть в третьей форме меняется предлог, а не артикль. Человек берёт zu – bei – von: три разных предлога, а слова после них во всех трёх формах одинаковы. Название города берёт nach – in – aus, и артикля нет вовсе. Столбец Woher? стоит проверять дважды: это никогда не форма Wohin? с другим артиклем."
-      uk: "Читайте таблицю за рядками, а не за стовпцями: у кожного типу місця свій набір із трьох форм. Будівля бере in – in – aus, і змінюється лише артикль (in die / in der). Відкритий майданчик бере auf – auf – von, тобто в третій формі змінюється прийменник, а не артикль. Людина бере zu – bei – von: три різні прийменники, а слова після них в усіх трьох формах однакові. Назва міста бере nach – in – aus, і артикля немає взагалі. Стовпець Woher? варто перевіряти двічі: це ніколи не форма Wohin? з іншим артиклем."
+      en: 'With a building you say in, in, aus. With der Markt it is auf, auf, von. With a person it is zu, bei, von, and with a city nach, in, aus.'
+      ru: 'О здании говорят in, in, aus. О рынке — auf, auf, von. О человеке — zu, bei, von, а о городе — nach, in, aus.'
+      uk: 'Про будівлю кажуть in, in, aus. Про ринок — auf, auf, von. Про людину — zu, bei, von, а про місто — nach, in, aus.'
 
   - id: cloze-aus-oder-von
     revision: 2
@@ -80,9 +80,9 @@ items:
       ru: "В восемь я выхожу из дома. После обеда я возвращаюсь с рынка. В десять я возвращаюсь с вечеринки."
       uk: "О восьмій я виходжу з дому. По обіді я повертаюся з ринку. О десятій я повертаюся з вечірки."
     explain:
-      en: "Ask yourself where you were before. You were inside the house, so you go aus dem Haus. A market is an open square: you were auf dem Markt, so you come vom Markt. You were auf der Party, and for an event you also use von: von der Party."
-      ru: "Спросите себя, где вы были до этого. Вы были внутри дома, поэтому aus dem Haus. Рынок — открытая площадь: вы были auf dem Markt, поэтому vom Markt. На вечеринке вы были auf der Party, и о таком событии тоже говорят с von: von der Party."
-      uk: "Запитайте себе, де ви були до цього. Ви були всередині будинку, тому aus dem Haus. Ринок — відкрита площа: ви були auf dem Markt, тому vom Markt. На вечірці ви були auf der Party, і про таку подію теж кажуть із von: von der Party."
+      en: 'You were in the house, so aus dem Haus. You were auf dem Markt and auf der Party, so vom Markt and von der Party.'
+      ru: 'Вы были в доме, поэтому aus dem Haus. О рынке и вечеринке говорят auf dem Markt, auf der Party, поэтому vom Markt и von der Party.'
+      uk: 'Ви були в будинку, тому aus dem Haus. Про ринок і вечірку кажуть auf dem Markt, auf der Party, тому vom Markt і von der Party.'
 
   - id: cloze-zu-bei-von-freundin
     outcomes: [ziel-nennen, ort-nennen, herkunft-nennen]
@@ -98,9 +98,9 @@ items:
       ru: "В субботу я еду к подруге. Весь день я у подруги. Вечером я возвращаюсь от подруги."
       uk: "У суботу я їду до подруги. Весь день я в подруги. Увечері я повертаюся від подруги."
     explain:
-      en: "With a person the only thing to choose is the preposition, and it carries the whole meaning: zu is where you are going, bei is where you are, von is where you have come from. Everything after it stays put — meiner Freundin looks identical in all three sentences, so nothing has to be worked out twice. And a person is never a place you go inside, so in has no business here at all."
-      ru: "Когда речь о человеке, выбирать приходится только предлог — он и несёт весь смысл: zu — куда идут, bei — где находятся, von — откуда вернулись. Всё, что стоит после, остаётся неизменным: meiner Freundin во всех трёх предложениях выглядит одинаково, и второй раз ничего вычислять не нужно. И человек никогда не бывает местом, куда входят внутрь, так что предлогу in здесь делать нечего."
-      uk: "Коли йдеться про людину, обирати доводиться лише прийменник — він і несе весь зміст: zu — куди йдуть, bei — де перебувають, von — звідки повернулися. Усе, що стоїть після, лишається незмінним: meiner Freundin в усіх трьох реченнях виглядає однаково, і вдруге нічого обчислювати не треба. І людина ніколи не буває місцем, куди заходять усередину, тож прийменнику in тут немає чого робити."
+      en: 'With a person you use zu for where you are going, bei for where you are, and von for where you come from.'
+      ru: 'К человеку — zu, у человека — bei, от человека — von. Слова meiner Freundin при этом не меняются.'
+      uk: 'До людини — zu, у людини — bei, від людини — von. Слова meiner Freundin при цьому не змінюються.'
 
   - id: cloze-nach-hause-zu-hause
     outcomes: [ziel-nennen, ort-nennen]
@@ -116,9 +116,9 @@ items:
       ru: "В половине шестого я иду домой. Вечером я остаюсь дома и читаю."
       uk: "О пів на шосту я йду додому. Увечері я залишаюся вдома й читаю."
     explain:
-      en: "These two are fixed expressions, so learn them as a pair rather than deriving them: nach Hause is where you are going, zu Hause is where you are. Both are written as two words, neither takes an article, and neither ever changes form. They work for a home only — for any other building you need the ordinary prepositions (ins Büro, im Büro)."
-      ru: "Это устойчивые выражения, и их проще запомнить парой, чем вывести: nach Hause — куда идут, zu Hause — где находятся. Оба пишутся в два слова, артикля не имеют и никогда не изменяются. Годятся они только для дома: для любого другого здания нужны обычные предлоги (ins Büro, im Büro)."
-      uk: "Це сталі вислови, і їх простіше запам'ятати парою, ніж вивести: nach Hause — куди йдуть, zu Hause — де перебувають. Обидва пишуться у два слова, артикля не мають і ніколи не змінюються. Годяться вони лише для дому: для будь-якої іншої будівлі потрібні звичайні прийменники (ins Büro, im Büro)."
+      en: 'Nach Hause is where you are going, zu Hause is where you are. Learn the two phrases together.'
+      ru: 'Nach Hause — «домой», zu Hause — «дома». Запомните эти два выражения вместе.'
+      uk: 'Nach Hause — «додому», zu Hause — «вдома». Запам''ятайте ці два вислови разом.'
 
   - id: mc-bin-beim-arzt
     outcomes: [ort-nennen]
@@ -136,9 +136,9 @@ items:
       ru: "Я сейчас у врача и вернусь в четыре."
       uk: "Я зараз у лікаря і повернуся о четвертій."
     explain:
-      en: "All three belong to the same set of three and all three end in -m, so only the meaning separates them. bin says where you are, and the Wo? phrase for a person is bei — beim Arzt. zum answers Wohin? (Ich gehe zum Arzt) and vom answers Woher? (Ich komme vom Arzt). English hides the distinction in the noun phrase: 'to the doctor's', 'at the doctor's' and 'from the doctor's' all keep the same words and change only a small preposition, so it is easy to reach for whichever German form came to mind first."
-      ru: "Все три формы принадлежат одной тройке и все три кончаются на -m, поэтому различает их только смысл. Глагол bin говорит о местонахождении, а форма на Wo? при человеке — это bei: beim Arzt. Форма zum отвечает на Wohin? (Ich gehe zum Arzt), а vom — на Woher? (Ich komme vom Arzt). Осторожно с русским: «я у врача» и «я к врачу» различаются, но «пойти к врачу» и «быть у врача» легко смешиваются в спешке, а немецкий их не путает никогда."
-      uk: "Усі три форми належать одній трійці й усі три закінчуються на -m, тому розрізняє їх лише зміст. Дієслово bin говорить про місцеперебування, а форма на Wo? при людині — це bei: beim Arzt. Форма zum відповідає на Wohin? (Ich gehe zum Arzt), а vom — на Woher? (Ich komme vom Arzt). Обережно з українською: «я в лікаря» і «я до лікаря» розрізняються, але поспіхом їх легко змішати, а німецька їх не плутає ніколи."
+      en: 'Ich bin says where you are, so you need beim Arzt. Zum Arzt is where you are going, vom Arzt is where you come from.'
+      ru: 'Ich bin говорит, где вы находитесь: beim Arzt — «у врача». Zum Arzt — «к врачу», vom Arzt — «от врача».'
+      uk: 'Ich bin каже, де ви перебуваєте: beim Arzt — «у лікаря». Zum Arzt — «до лікаря», vom Arzt — «від лікаря».'
 
   - id: mc-in-die-schweiz
     outcomes: [ziel-nennen]
@@ -156,9 +156,9 @@ items:
       ru: "Летом мы едем в Швейцарию."
       uk: "Улітку ми їдемо до Швейцарії."
     explain:
-      en: "nach works only with names that carry no article: nach Berlin, nach Deutschland, nach Österreich. die Schweiz is one of the few countries with an article, so it behaves like any other enclosed place — in die Schweiz for the destination, in der Schweiz for the location, aus der Schweiz for the origin. nach der Schweiz mixes the two systems, and in der Schweiz would say where you already are."
-      ru: "Предлог nach работает только с названиями без артикля: nach Berlin, nach Deutschland, nach Österreich. У die Schweiz артикль есть — это одна из немногих таких стран, — поэтому она ведёт себя как обычное «помещение»: in die Schweiz для цели, in der Schweiz для места, aus der Schweiz для исходной точки. Вариант nach der Schweiz смешивает две схемы, а in der Schweiz сказал бы, где вы уже находитесь."
-      uk: "Прийменник nach працює лише з назвами без артикля: nach Berlin, nach Deutschland, nach Österreich. У die Schweiz артикль є — це одна з небагатьох таких країн, — тому вона поводиться як звичайне «приміщення»: in die Schweiz для цілі, in der Schweiz для місця, aus der Schweiz для вихідної точки. Варіант nach der Schweiz змішує дві схеми, а in der Schweiz сказав би, де ви вже перебуваєте."
+      en: 'Nach goes with countries that have no article: nach Österreich. Die Schweiz has an article, so you say in die Schweiz.'
+      ru: 'Nach ставят перед странами без артикля: nach Österreich. У die Schweiz артикль есть, поэтому говорят in die Schweiz.'
+      uk: 'Nach ставлять перед країнами без артикля: nach Österreich. У die Schweiz артикль є, тому кажуть in die Schweiz.'
 
   - id: uebersetzen-nach-muenchen
     revision: 2
@@ -166,9 +166,9 @@ items:
     type: translate
     focus: wohin-wo-woher
     instruction:
-      en: "Translate into German. For 'colleague' take die Kollegin."
-      ru: "Переведите на немецкий. Для «коллега» возьмите die Kollegin."
-      uk: "Перекладіть німецькою. Для «колега» візьміть die Kollegin."
+      en: 'Translate into German. For ''colleague'' use die Kollegin.'
+      ru: 'Переведите на немецкий. Для слова «коллега» используйте die Kollegin.'
+      uk: 'Перекладіть німецькою. Для слова «колега» вживайте die Kollegin.'
     prompt_en: "On Friday my colleague is travelling to Munich."
     prompt_ru: "В пятницу моя коллега едет в Мюнхен."
     prompt_uk: "У п'ятницю моя колега їде до Мюнхена."
@@ -181,12 +181,12 @@ items:
       - "Meine Kollegin reist am Freitag nach München."
     key_tokens: ["nach"]
     explain:
-      en: "A city name carries no article, and the Wohin? phrase for a place without an article is nach: nach München, nach Berlin, nach Hamburg. Nothing else has to be added, which is exactly why this row is worth keeping separate in your head. The other two phrases for the same city are in München (Wo?) and aus München (Woher?)."
-      ru: "У названия города нет артикля, а форма на Wohin? для места без артикля — это nach: nach München, nach Berlin, nach Hamburg. Добавлять больше нечего — именно поэтому эту строку стоит держать в голове отдельно. Две другие формы того же города — in München (Wo?) и aus München (Woher?)."
-      uk: "У назви міста немає артикля, а форма на Wohin? для місця без артикля — це nach: nach München, nach Berlin, nach Hamburg. Додавати більше нічого — саме тому цей рядок варто тримати в голові окремо. Дві інші форми того самого міста — in München (Wo?) і aus München (Woher?)."
+      en: 'When you go to a city, you say nach without an article: nach München.'
+      ru: 'Когда едут в город, говорят nach, без артикля: nach München.'
+      uk: 'Коли їдуть до міста, кажуть nach, без артикля: nach München.'
 
   - id: uebersetzen-aus-dem-kino
-    revision: 2
+    revision: 3
     outcomes: [herkunft-nennen]
     type: translate
     focus: wohin-wo-woher
@@ -200,13 +200,14 @@ items:
     answer: "Wir kommen gerade aus dem Kino."
     accept:
       - "Gerade kommen wir aus dem Kino."
+      - "Wir gehen gerade aus dem Kino."
     # Only the preposition is pinned: the tag grades the aus/von choice before any case
     # question arises, so an article slip (aus das/der Kino) is not this confusion.
     key_tokens: ["aus"]
     explain:
-      en: "A cinema is a building you sit inside, so the Woher? phrase takes aus. Learn the three of them side by side and there is nothing left to build: ins Kino (Wohin?), im Kino (Wo?), aus dem Kino (Woher?) — the last two share the same dem. vom Kino would say you had been standing at the building rather than watching a film in it."
-      ru: "Кинотеатр — здание, внутри которого сидят, поэтому форма на Woher? берёт aus. Выучите все три рядом — и собирать больше нечего: ins Kino (Wohin?), im Kino (Wo?), aus dem Kino (Woher?), причём в последних двух стоит одно и то же dem. Форма vom Kino сказала бы, что вы стояли у здания, а не смотрели фильм внутри."
-      uk: "Кінотеатр — будівля, всередині якої сидять, тому форма на Woher? бере aus. Вивчіть усі три поруч — і збирати більше нічого: ins Kino (Wohin?), im Kino (Wo?), aus dem Kino (Woher?), причому в останніх двох стоїть те саме dem. Форма vom Kino сказала б, що ви стояли біля будівлі, а не дивилися фільм усередині."
+      en: 'You were in the cinema and come out, so aus dem Kino. After aus, das becomes dem.'
+      ru: 'Вы были в кинотеатре и выходите из него, поэтому aus dem Kino. После aus артикль das меняется на dem.'
+      uk: 'Ви були в кінотеатрі й виходите з нього, тому aus dem Kino. Після aus артикль das змінюється на dem.'
 
   - id: diktat-zum-bahnhof
     outcomes: [ziel-nennen]
@@ -225,15 +226,15 @@ items:
       ru: "Утром я еду на вокзал."
       uk: "Уранці я їду на вокзал."
     explain:
-      en: "One short word carries the whole decision, and it is easy to lose by ear: zum = zu dem. A station is a destination you head for as a point, so it takes zu, in exactly the short form you already use in Wie komme ich zum Bahnhof? Written out in full it is zu dem Bahnhof, but nobody says it that way. Careful with this place: its Wo? phrase is am Bahnhof, not beim Bahnhof."
-      ru: "Всё решение несёт одно короткое слово, и на слух его легко потерять: zum = zu dem. Вокзал — цель-точка, к которой направляются, поэтому нужен zu — ровно в той краткой форме, что уже знакома по Wie komme ich zum Bahnhof? Полностью это zu dem Bahnhof, но так никто не говорит. С этим местом есть тонкость: форма на Wo? — am Bahnhof, а не beim Bahnhof."
-      uk: "Усе рішення несе одне коротке слово, і на слух його легко втратити: zum = zu dem. Вокзал — ціль-точка, до якої прямують, тому потрібен zu — саме в тій короткій формі, що вже знайома з Wie komme ich zum Bahnhof? Повністю це zu dem Bahnhof, але так ніхто не каже. З цим місцем є тонкість: форма на Wo? — am Bahnhof, а не beim Bahnhof."
+      en: 'Zum is the short form of zu dem: zum Bahnhof. When you are already there, you say am Bahnhof.'
+      ru: 'Zum — краткая форма от zu dem: zum Bahnhof. Когда вы уже на вокзале, говорят am Bahnhof.'
+      uk: 'Zum — коротка форма від zu dem: zum Bahnhof. Коли ви вже на вокзалі, кажуть am Bahnhof.'
 
   - id: uebersetzen-zu-und-von-der-tante
     outcomes: [ziel-nennen, herkunft-nennen]
     type: translate
     focus: wohin-wo-woher
-    revision: 2
+    revision: 3
     instruction:
       en: "Translate into German."
       ru: "Переведите на немецкий."
@@ -256,8 +257,21 @@ items:
       # The RU/UK prompts drop the possessive on second mention («от тёти»), so von der
       # Tante is a faithful licensed rendering there.
       - "Am Sonntag fahren wir zu meiner Tante. Um acht kommen wir von der Tante zurück."
+      - "Am Sonntag fahren wir zu meiner Tante. Um acht kommen wir von ihr zurück."
+      - "Am Sonntag fahren wir zu meiner Tante. Wir kommen um acht von meiner Tante zurück."
+      - "Am Sonntag fahren wir zu meiner Tante. Wir kommen um acht von der Tante zurück."
+      - "Am Sonntag fahren wir zu meiner Tante. Wir kommen um acht von ihr zurück."
+      - "Wir fahren am Sonntag zu meiner Tante. Um acht kommen wir von meiner Tante zurück."
+      - "Wir fahren am Sonntag zu meiner Tante. Um acht kommen wir von der Tante zurück."
+      - "Wir fahren am Sonntag zu meiner Tante. Um acht kommen wir von ihr zurück."
+      - "Wir fahren am Sonntag zu meiner Tante. Wir kommen um acht von der Tante zurück."
+      - "Wir fahren am Sonntag zu meiner Tante. Wir kommen um acht von ihr zurück."
+      - "Am Sonntag fahren wir zu meiner Tante. Wir kommen um acht von meiner Tante."
+      - "Wir fahren am Sonntag zu meiner Tante. Um acht kommen wir von meiner Tante."
+      - "Am Sonntag fahren wir zu meiner Tante. Wir fahren um acht von meiner Tante zurück."
+      - "Wir fahren am Sonntag zu meiner Tante. Um acht fahren wir von meiner Tante zurück."
     key_tokens: ["zu", "von"]
     explain:
-      en: "Both halves name the same person, and the preposition does all the work: zu answers Wohin?, von answers Woher?. What follows is untouched — meiner Tante is written the same way in both sentences, so only the first word has to be chosen. The two errors to avoid are in meine Tante — a person is not a room — and aus meiner Tante, which is the phrase for coming out of a building."
-      ru: "Обе половины называют одного и того же человека, и всю работу делает предлог: zu отвечает на Wohin?, von — на Woher?. То, что стоит после, остаётся нетронутым: meiner Tante в обоих предложениях пишется одинаково, так что выбирать нужно только первое слово. Двух ошибок стоит избегать: in meine Tante — человек не помещение — и aus meiner Tante: это сочетание для выхода изнутри здания."
-      uk: "Обидві половини називають ту саму людину, і всю роботу робить прийменник: zu відповідає на Wohin?, von — на Woher?. Те, що стоїть після, лишається недоторканим: meiner Tante в обох реченнях пишеться однаково, тож обирати треба лише перше слово. Двох помилок варто уникати: in meine Tante — людина не приміщення — та aus meiner Tante: це сполука для виходу зсередини будівлі."
+      en: 'You go to a person with zu and come back with von: zu meiner Tante, von meiner Tante.'
+      ru: 'К человеку едут с zu, а от него возвращаются с von: zu meiner Tante, von meiner Tante.'
+      uk: 'До людини їдуть із zu, а від неї повертаються з von: zu meiner Tante, von meiner Tante.'

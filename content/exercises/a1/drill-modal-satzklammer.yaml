@@ -22,9 +22,9 @@ items:
     answer: "Mein Bruder kann sehr gut kochen."
     key_tokens: ["kann", "kochen"]
     explain:
-      en: "The modal kann sits in position 2 and the bare infinitive kochen closes the sentence — nothing between them moves either verb. No zu: English says 'is able TO cook', German never puts zu after a modal."
-      ru: "Модальный kann стоит на втором месте, а голый инфинитив kochen закрывает предложение — рамка. Никакого zu: после модального глагола инфинитив всегда голый."
-      uk: "Модальне kann стоїть на другому місці, а голий інфінітив kochen закриває речення — рамка. Жодного zu: після модального дієслова інфінітив завжди голий."
+      en: 'Kann is in second position and kochen at the end. After kann there is no zu.'
+      ru: 'Kann стоит на втором месте, а kochen — в самом конце. Перед kochen нет zu.'
+      uk: 'Kann стоїть на другому місці, а kochen — у самому кінці. Перед kochen немає zu.'
   - id: uebersetzen-arbeiten
     outcomes: [freizeit-koennen-satz]
     type: translate
@@ -41,14 +41,14 @@ items:
       - "Ich kann heute nicht lange arbeiten."
     key_tokens: ["kann", "arbeiten"]
     explain:
-      en: "kann in position 2 (after fronted Heute the subject follows the verb), arbeiten bare at the very end — nicht sits inside the bracket, never behind it. kann … zu arbeiten is the classic trap: modals never take zu."
-      ru: "kann на втором месте (после вынесенного Heute подлежащее идёт за глаголом), голый arbeiten в самом конце — nicht стоит внутри рамки, а не за ней. kann … zu arbeiten — классическая ловушка: модальные глаголы не сочетаются с zu."
-      uk: "kann на другому місці (після винесеного Heute підмет іде за дієсловом), голий arbeiten у самому кінці — nicht стоїть усередині рамки, а не за нею. kann … zu arbeiten — класична пастка: модальні дієслова не поєднуються з zu."
+      en: 'Kann is in second position and arbeiten at the end. Nicht lange stands before arbeiten, and there is no zu.'
+      ru: 'Kann стоит на втором месте, arbeiten — в самом конце. Nicht lange стоит перед arbeiten, а zu не нужно.'
+      uk: 'Kann стоїть на другому місці, arbeiten — у самому кінці. Nicht lange стоїть перед arbeiten, а zu не потрібне.'
   - id: uebersetzen-film
     outcomes: [freizeit-koennen-satz]
     type: translate
     focus: modal-satzklammer
-    revision: 4
+    revision: 5
     instruction:
       en: Translate into German.
       ru: Переведите на немецкий.
@@ -68,11 +68,23 @@ items:
       - "Heute Abend können wir den Film sehen."
       - "Wir können heute Abend den Film schauen."
       - "Heute Abend können wir den Film schauen."
-    key_tokens: ["können", "sehen", "schauen"]
+      - "Wir können heute Abend einen Film anschauen."
+      - "Wir können heute Abend einen Film ansehen."
+      - "Wir können heute Abend einen Film gucken."
+      - "Wir können heute Abend den Film anschauen."
+      - "Wir können heute Abend den Film ansehen."
+      - "Wir können heute Abend den Film gucken."
+      - "Heute Abend können wir einen Film anschauen."
+      - "Heute Abend können wir einen Film ansehen."
+      - "Heute Abend können wir einen Film gucken."
+      - "Heute Abend können wir den Film anschauen."
+      - "Heute Abend können wir den Film ansehen."
+      - "Heute Abend können wir den Film gucken."
+    key_tokens: ["können", "sehen", "schauen", "anschauen", "ansehen", "gucken"]
     explain:
-      en: "English 'able TO watch' plants the trap: German können takes a bare infinitive, and it goes to the very end — können … sehen, never können zu sehen."
-      ru: "Английское able TO watch подсказывает ловушку, но по-немецки können требует голый инфинитив, и он уходит в самый конец: können … sehen, никогда können zu sehen."
-      uk: "Англійське able TO watch підказує пастку, але німецькою können вимагає голий інфінітив, і він іде в самий кінець: können … sehen, ніколи können zu sehen."
+      en: 'Können is in second position and sehen at the end: Wir können heute Abend einen Film sehen. There is no zu.'
+      ru: 'Können стоит на втором месте, а sehen — в самом конце: Wir können heute Abend einen Film sehen. Zu здесь не нужно.'
+      uk: 'Können стоїть на другому місці, а sehen — у самому кінці: Wir können heute Abend einen Film sehen. Zu тут не потрібне.'
   - id: uebersetzen-fragen
     outcomes: [freizeit-koennen-satz]
     type: translate
@@ -94,9 +106,9 @@ items:
     key_tokens: ["Kann", "Darf", "fragen"]
     revision: 2
     explain:
-      en: "In a yes/no question the modal opens the sentence, but the far end of the bracket stays put: the bare infinitive fragen is still the last word."
-      ru: "В вопросе без вопросительного слова модальный глагол выходит на первое место, но дальний конец рамки не двигается: голый инфинитив fragen по-прежнему стоит последним."
-      uk: "У питанні без питального слова модальне дієслово виходить на перше місце, але дальній кінець рамки не рухається: голий інфінітив fragen так само стоїть останнім."
+      en: 'The question begins with kann or darf. The infinitive fragen stands at the end: Kann ich etwas fragen?'
+      ru: 'Вопрос начинается с kann или darf, а инфинитив fragen стоит в самом конце: Kann ich etwas fragen?'
+      uk: 'Питання починається з kann або darf, а інфінітив fragen стоїть у самому кінці: Kann ich etwas fragen?'
   - id: cloze-kein-zu
     outcomes: [freizeit-koennen-satz]
     type: cloze
@@ -107,9 +119,9 @@ items:
       ru: "Сегодня я не могу прийти, но завтра мы можем позаниматься вместе."
       uk: "Сьогодні я не можу прийти, але завтра ми можемо повчитися разом."
     explain:
-      en: "Both gaps are the far end of a modal bracket: a bare infinitive, no zu, nothing after it."
-      ru: "Оба пропуска — дальний конец модальной рамки: голый инфинитив, без zu, и после него ничего не стоит."
-      uk: "Обидва пропуски — дальній кінець модальної рамки: голий інфінітив, без zu, і після нього нічого не стоїть."
+      en: 'After kann and können the second verb is an infinitive at the end, without zu: kommen, lernen.'
+      ru: 'После kann и können второй глагол стоит в конце, в инфинитиве и без zu: kommen, lernen.'
+      uk: 'Після kann і können друге дієслово стоїть у кінці, в інфінітиві й без zu: kommen, lernen.'
   - id: mc-kein-zu
     outcomes: [freizeit-koennen-satz]
     type: mc
@@ -125,9 +137,9 @@ items:
       - "Ich kann zu kochen gut."
     correct: 0
     explain:
-      en: "A modal takes a bare infinitive at the very end: kann … kochen. zu never follows a modal — kann zu kochen is not German."
-      ru: "После модального глагола — голый инфинитив в самом конце: kann … kochen. zu после модального не ставится — kann zu kochen не по-немецки."
-      uk: "Після модального дієслова — голий інфінітив у самому кінці: kann … kochen. zu після модального не ставиться — kann zu kochen не німецькою."
+      en: 'After kann the infinitive has no zu, and it stands at the end: Ich kann gut kochen.'
+      ru: 'После kann инфинитив стоит без zu и в самом конце: Ich kann gut kochen.'
+      uk: 'Після kann інфінітив стоїть без zu і в самому кінці: Ich kann gut kochen.'
   - id: diktat-musik
     outcomes: [freizeit-koennen-satz]
     type: listen
@@ -137,6 +149,6 @@ items:
       failed: ["^Wir .*\\bspielen können$"]
     text: "Wir können am Samstag Fußball spielen."
     explain:
-      en: "können in position 2, the bare infinitive spielen at the end — the bracket you hear is the bracket you write."
-      ru: "können на втором месте, голый инфинитив spielen в конце — рамка, которую слышишь, и есть рамка, которую пишешь."
-      uk: "können на другому місці, голий інфінітив spielen у кінці — рамка, яку чуєш, і є рамка, яку пишеш."
+      en: 'Können is in second position and spielen at the end. Samstag and Fußball are nouns and have a capital letter.'
+      ru: 'Können стоит на втором месте, а spielen — в конце. Существительные Samstag и Fußball пишутся с заглавной буквы.'
+      uk: 'Können стоїть на другому місці, а spielen — у кінці. Іменники Samstag і Fußball пишуться з великої літери.'

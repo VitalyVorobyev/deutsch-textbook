@@ -12,7 +12,7 @@ items:
     type: translate
     outcomes: [ziel-nennen, ort-nennen]
     focus: wohin-wo-woher
-    instruction: { en: "Translate the whole update. Choose each preposition from the kind of place and the question: wo or wohin. Use auf, an or in, not zu.", ru: "Переведите сообщение целиком. Выбирайте предлог по типу места и вопросу: wo или wohin. Используйте auf, an или in, а не zu.", uk: "Перекладіть повідомлення повністю. Обирайте прийменник за типом місця й питанням: wo чи wohin. Використовуйте auf, an або in, а не zu." }
+    instruction: { en: 'Translate into German. Use auf, an or in, not zu.', ru: 'Переведите на немецкий. Используйте auf, an или in, а не zu.', uk: 'Перекладіть німецькою. Вживайте auf, an або in, а не zu.' }
     prompt_en: "I am at the market now, and then I am going to the lake."
     prompt_ru: "Сейчас я на рынке, а потом иду к озеру."
     prompt_uk: "Зараз я на ринку, а потім іду до озера."
@@ -22,19 +22,19 @@ items:
     accept: ["Jetzt bin ich auf dem Markt, und dann gehe ich an den See.", "Ich bin jetzt auf dem Markt, dann gehe ich an den See.", "Jetzt bin ich auf dem Markt, dann gehe ich an den See.", "Ich bin gerade auf dem Markt, und dann gehe ich an den See.", "Ich bin gerade auf dem Markt, dann gehe ich an den See."]
     revision: 4
     key_tokens: ["auf", "dem", "an", "den"]
-    explain: { en: "A market is an open square, so you say auf. Where are you? Auf dem Markt. With water you use an. Where are you going? An den See. Zum See is correct German too.", ru: "Рынок — открытая площадь, о ней говорят auf. Где вы? Auf dem Markt. С водой нужен предлог an. Куда вы идёте? An den See. Zum See по-немецки тоже правильно.", uk: "Ринок — відкрита площа, про неї кажуть auf. Де ви? Auf dem Markt. З водою потрібен прийменник an. Куди ви йдете? An den See. Zum See німецькою теж правильно." }
+    explain: { en: 'With der Markt you use auf. You are there: auf dem Markt. With der See you use an. You are going there: an den See.', ru: 'О рынке говорят auf. Вы там: auf dem Markt. Об озере говорят an. Вы идёте туда: an den See.', uk: 'Про ринок кажуть auf. Ви там: auf dem Markt. Про озеро кажуть an. Ви йдете туди: an den See.' }
 
   - id: schreiben-drei-stationen
     type: write
     outcomes: [ziel-nennen, ort-nennen, herkunft-nennen]
     focus: wohin-wo-woher
     prompt: { en: "A friend is waiting for you. Write a short message with three facts: where you have just come from, where you are now, and where you are going next.", ru: "Друг ждёт вас. Напишите короткое сообщение из трёх фактов: откуда вы пришли, где вы сейчас и куда идёте дальше.", uk: "Друг чекає на вас. Напишіть коротке повідомлення з трьома фактами: звідки ви прийшли, де ви зараз і куди йдете далі." }
-    goal: { en: "Use three different place chunks and make the woher → wo → wohin sequence unambiguous.", ru: "Используйте три разных сочетания места и однозначную последовательность woher → wo → wohin.", uk: "Використайте три різні сполуки місця й однозначну послідовність woher → wo → wohin." }
+    goal: { en: 'Name three places, in this order: where you come from, where you are, where you are going.', ru: 'Назовите три места по порядку: откуда вы, где вы сейчас, куда идёте.', uk: 'Назвіть три місця по черзі: звідки ви, де ви зараз, куди йдете.' }
     requirements:
-      - { en: "Name the starting point with aus/von.", ru: "Назовите исходную точку с aus/von.", uk: "Назвіть вихідну точку з aus/von." }
-      - { en: "Name the current location with a wo chunk.", ru: "Назовите текущее место сочетанием для wo.", uk: "Назвіть поточне місце сполукою для wo." }
-      - { en: "Name the destination with a wohin chunk.", ru: "Назовите цель сочетанием для wohin.", uk: "Назвіть ціль сполукою для wohin." }
+      - { en: 'Say where you come from, with aus or von.', ru: 'Скажите, откуда вы идёте, с предлогом aus или von.', uk: 'Скажіть, звідки ви йдете, з прийменником aus або von.' }
+      - { en: 'Say where you are now.', ru: 'Скажите, где вы сейчас.', uk: 'Скажіть, де ви зараз.' }
+      - { en: 'Say where you are going.', ru: 'Скажите, куда вы идёте.', uk: 'Скажіть, куди ви йдете.' }
     min_words: 15
     model_answer: "Ich komme gerade aus der Bibliothek. Jetzt bin ich auf dem Markt. Danach gehe ich zu meiner Freundin."
     model_translation: { en: "I have just come from the library. Now I am at the market. After that I am going to my friend's place.", ru: "Я только что из библиотеки. Сейчас я на рынке. Потом я иду к подруге.", uk: "Я щойно з бібліотеки. Зараз я на ринку. Потім я йду до подруги." }
-    explain: { en: "The three sentences force three different decisions. Compare the place type first, then the question; do not translate one English preposition mechanically.", ru: "Три предложения требуют трёх разных решений. Сначала сравните тип места, затем вопрос; не переводите один предлог механически.", uk: "Три речення вимагають трьох різних рішень. Спочатку порівняйте тип місця, потім питання; не перекладайте один прийменник механічно." }
+    explain: { en: 'Check the prepositions: aus der Bibliothek says where you come from, auf dem Markt where you are, zu meiner Freundin where you are going.', ru: 'Проверьте предлоги: aus der Bibliothek — откуда, auf dem Markt — где, zu meiner Freundin — куда.', uk: 'Перевірте прийменники: aus der Bibliothek — звідки, auf dem Markt — де, zu meiner Freundin — куди.' }
