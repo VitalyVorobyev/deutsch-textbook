@@ -26,21 +26,21 @@ describe('content graph', () => {
     // A note means a file did not match its schema. `bun run validate` is the gate; this asserts
     // the graph agrees with it, because the graph deliberately does not throw on a bad file.
     expect(graph.notes).toEqual([]);
-    expect(graph.topics.size).toBe(69);
-    expect(graph.sets.size).toBe(724);
-    expect(graph.readings.size).toBe(103);
-    expect(graph.vocab.size).toBe(141);
-    expect(graph.listening.size).toBe(196);
+    expect(graph.topics.size).toBe(68);
+    expect(graph.sets.size).toBe(699);
+    expect(graph.readings.size).toBe(102);
+    expect(graph.vocab.size).toBe(140);
+    expect(graph.listening.size).toBe(192);
     expect(graph.documents.size).toBe(17);
     expect(graph.discovery.size).toBe(16);
     expect(graph.wortfelder.size).toBe(2);
     expect(graph.wortnetze.size).toBe(10);
-    expect(graph.muster.size).toBe(6);
-    expect(graph.units.length).toBe(69);
-    expect(graph.outcomes.size).toBe(272);
+    expect(graph.muster.size).toBe(4);
+    expect(graph.units.length).toBe(68);
+    expect(graph.outcomes.size).toBe(265);
     // The source-led A2 slices that close the DTZ tail are inventory rows of their own, not
     // aliases on broader existing structures.
-    expect(graph.inventory.length).toBe(140);
+    expect(graph.inventory.length).toBe(136);
     expect(graph.grammarTracks).toHaveLength(10);
     expect(
       graph.inventory.every((point) =>
@@ -125,17 +125,17 @@ describe('content graph', () => {
       'lesetext-extensiv': 23,
       'lesetext-intensiv': 80,
       'lid-lektion': 12,
-      muster: 6,
-      praxis: 392,
-      pretest: 69,
-      probe: 212,
+      muster: 4,
+      praxis: 375,
+      pretest: 68,
+      probe: 205,
       pruefungspraxis: 12,
       referenz: 11,
       wortfeld: 2,
       wortnetz: 10,
       wortschatz: 141,
     });
-    expect(graph.elements.length).toBe(1315);
+    expect(graph.elements.length).toBe(1279);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
@@ -146,9 +146,9 @@ describe('content graph', () => {
       byStage.set(element.stage, (byStage.get(element.stage) ?? 0) + 1);
     for (const stage of byStage.keys()) expect(LESSON_STAGES).toContain(stage);
 
-    expect(byStage.get('transfer')).toBe(308);
-    expect(byStage.get('geruest')).toBe(89);
-    expect(byStage.get('nachpruefung')).toBe(215);
+    expect(byStage.get('transfer')).toBe(296);
+    expect(byStage.get('geruest')).toBe(88);
+    expect(byStage.get('nachpruefung')).toBe(208);
 
     const teaching = graph.elements.filter((element) => element.activity);
     expect(teaching).toHaveLength(423);
