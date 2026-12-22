@@ -48,6 +48,9 @@ const MEDIA = /\.(mp3|ogg|m4a|png|jpe?g|webp|gif|ico|icns|woff2?)$/;
 const UNCOMPRESSED_AUDIO = /\.(wav|flac|aiff?)$/;
 const MEDIA_LIMIT = 3 * 1024 * 1024;
 const TEXT_LIMIT = 256 * 1024;
+// One row per material file, so it grows with the course. A review changes single lines of it, and
+// history stores only those.
+const LEDGER_LIMIT = 512 * 1024;
 
 test('no tracked file is larger than its kind allows', () => {
   const files = execSync('git ls-files -co --exclude-standard', { encoding: 'utf8' })
@@ -63,7 +66,11 @@ test('no tracked file is larger than its kind allows', () => {
     } catch {
       return []; // deleted between listing and reading
     }
-    const limit = MEDIA.test(f) ? MEDIA_LIMIT : TEXT_LIMIT;
+    const limit = MEDIA.test(f)
+      ? MEDIA_LIMIT
+      : f === 'data/review-ledger.yaml'
+        ? LEDGER_LIMIT
+        : TEXT_LIMIT;
     return size > limit ? [`${f}: ${size} bytes, limit ${limit}`] : [];
   });
 
