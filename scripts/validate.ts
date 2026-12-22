@@ -1076,23 +1076,28 @@ for (const { file, data } of references.values()) {
   }
 }
 
-// The Adjektivendungen page badges every section with the level at which the course first expects
-// it — the same claim Zeitformen makes per form, held the same way: a section's tags must be real,
-// its level may not precede the earliest topic teaching any of them, and a table row (a Genitiv
-// added later) may not claim an earlier level than its table. Every section's tags also appear in
-// the page-level `focus`, which is the edge the topics read to link here.
+// The Adjektivendungen page and the rule pages (Passiv, Wortstellung) badge every section with the
+// level at which the course first expects it — the same claim Zeitformen makes per form, held the
+// same way: a section's tags must be real, its level may not precede the earliest topic teaching
+// any of them, and a table row (a Genitiv added later) may not claim an earlier level than its
+// table. Every section's tags also appear in the page-level `focus`, which is the edge the topics
+// read to link here.
 for (const { file, data } of references.values()) {
-  if (data.id !== 'adjektivendungen') continue;
+  let sections: { name: string; level: Level; focus: string[] }[];
+  if (data.id === 'adjektivendungen')
+    sections = [
+      { name: 'decision', ...data.decision },
+      ...data.paradigms.map((p) => ({ name: `paradigm "${p.id}"`, ...p })),
+      { name: 'en_zone', ...data.en_zone },
+      { name: 'participles', ...data.participles },
+      { name: 'participles.extended', ...data.participles.extended },
+      { name: 'comparison', ...data.comparison },
+      ...data.mistakes.map((m, i) => ({ name: `mistake ${i + 1}`, ...m })),
+    ];
+  else if ('sections' in data && data.id !== 'briefe')
+    sections = data.sections.map((s) => ({ name: `section "${s.id}"`, ...s }));
+  else continue;
   const pageFocus = new Set(data.focus);
-  const sections: { name: string; level: Level; focus: string[] }[] = [
-    { name: 'decision', ...data.decision },
-    ...data.paradigms.map((p) => ({ name: `paradigm "${p.id}"`, ...p })),
-    { name: 'en_zone', ...data.en_zone },
-    { name: 'participles', ...data.participles },
-    { name: 'participles.extended', ...data.participles.extended },
-    { name: 'comparison', ...data.comparison },
-    ...data.mistakes.map((m, i) => ({ name: `mistake ${i + 1}`, ...m })),
-  ];
   for (const section of sections) {
     let earliest: number | undefined;
     for (const tag of section.focus) {
@@ -1113,6 +1118,15 @@ for (const { file, data } of references.values()) {
           `${LEVELS[earliest]} — a reference page may show later language early, never earlier`,
       );
   }
+  if ('sections' in data)
+    for (const section of data.sections)
+      for (const row of section.rows)
+        if (row.level && LEVELS.indexOf(row.level) < LEVELS.indexOf(section.level))
+          fail(
+            file,
+            `section "${section.id}" row "${row.label.de}" claims ${row.level}, before its section's ${section.level}`,
+          );
+  if (!('paradigms' in data)) continue;
   for (const paradigm of data.paradigms) {
     const floor = LEVELS.indexOf(paradigm.level);
     for (const row of paradigm.rows)
@@ -2877,6 +2891,12 @@ for (const { file, article, data, body } of topics.values())
   };
   for (const { article, body } of topics.values())
     for (const p of sieheProblems(body, targets)) fail(article, p);
+  // The rule pages name the headings that teach each rule by the same target form.
+  for (const { file, data } of references.values())
+    if ('sections' in data && data.id !== 'briefe')
+      for (const section of data.sections)
+        for (const to of section.articles)
+          for (const p of sieheProblems(`<Siehe to="${to}">`, targets)) fail(file, p);
 }
 // Every article from B1 on is German-first (ADR 0005): German body, each section closed by
 // <Translation> and <Erklaerung>. Until a file uses the fold, germanFirstTopicProblems never sees

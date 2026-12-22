@@ -1,0 +1,561 @@
+id: wortstellung
+
+# Word order on one page. Schema: ruleReferenceSchema (packages/schema/src/index.ts).
+#
+# `fields` lays a sentence out by position; its cells, joined, are the sentence. `**…**` in a German
+# sentence marks the words the rule is about. Every section states how firm its rule is.
+# Which order a connector requires is on /referenz/satzverbindungen and is not repeated here.
+
+title: Wortstellung
+focus:
+  - verbzweit
+  - nicht-position
+  - koordination-position-null
+  - trennbar-wortstellung
+  - modal-satzklammer
+  - perfekt-satzklammer
+  - wechsel-akk-dat
+  - komparativ-als
+  - nebensatz-verbende
+  - nebensatz-vorfeld
+  - zu-infinitiv
+  - lassen-verwendung
+  - passiv-modal
+  - angaben-reihenfolge
+  - pronomen-stellung
+  - negationswort
+  - mittelfeld-fokus
+
+intro:
+  de: "Hier findest du, wo welches Wort im Satz steht: vom Verb auf Position 2 bis zu dem, was nach dem letzten Verb kommt. Bei jeder Regel steht, ob sie immer gilt oder nur der Normalfall ist."
+  en: "Where each word stands in the sentence, from the verb in position 2 to what may follow the last verb. Every rule says whether it always holds or is only the usual case."
+  ru: "Где стоит каждое слово в предложении: от глагола на втором месте до того, что может идти после последнего глагола. У каждого правила сказано, действует ли оно всегда или только обычно."
+  uk: "Де стоїть кожне слово в реченні: від дієслова на другому місці до того, що може йти після останнього дієслова. Біля кожного правила сказано, чи діє воно завжди, чи лише зазвичай."
+
+sections:
+  - id: position-2
+    title:
+      de: "Position 1 und Position 2"
+      en: "Position 1 and position 2"
+      ru: "Первое и второе место"
+      uk: "Перше і друге місце"
+    level: A1
+    focus: [verbzweit, koordination-position-null]
+    explanation:
+      de: "Im Aussagesatz steht das konjugierte Verb immer auf Position 2. Auf Position 1 steht oft das Subjekt, es kann aber auch eine Zeit, ein Ort oder ein Objekt sein. Dann steht das Subjekt normalerweise direkt nach dem Verb."
+      en: "In a statement the conjugated verb is always in position 2. Position 1 is often the subject, but it can also be a time, a place or an object. Then the subject normally stands right after the verb."
+      ru: "В повествовательном предложении спрягаемый глагол всегда стоит на втором месте. На первом месте часто стоит подлежащее, но там может быть и время, место или дополнение. Тогда подлежащее обычно идёт сразу после глагола."
+      uk: "У розповідному реченні відмінюване дієслово завжди стоїть на другому місці. На першому місці часто стоїть підмет, але там може бути й час, місце або додаток. Тоді підмет зазвичай іде одразу після дієслова."
+    limit:
+      de: "Auf Position 1 steht nur ein Satzteil, er kann aber aus mehreren Wörtern bestehen: *Am nächsten Samstag*. In der Ja-/Nein-Frage und im Imperativ steht das Verb zuerst. *und, oder, aber* und *denn* stehen vor Position 1 und ändern die Wortstellung nicht."
+      en: "Position 1 has room for one part of the sentence only, but that part may be several words long: *Am nächsten Samstag*. In yes/no questions and commands the verb comes first. *und, oder, aber* and *denn* stand before position 1 and do not change the word order."
+      ru: "На первом месте стоит только один член предложения, но в нём может быть несколько слов: *Am nächsten Samstag*. В вопросе «да или нет» и в повелительном наклонении глагол стоит первым. *und, oder, aber* и *denn* стоят перед первым местом и порядок слов не меняют."
+      uk: "На першому місці стоїть лише один член речення, але в ньому може бути кілька слів: *Am nächsten Samstag*. У запитанні «так чи ні» та в наказовому способі дієслово стоїть першим. *und, oder, aber* і *denn* стоять перед першим місцем і порядку слів не змінюють."
+    fields:
+      - first: "Ich"
+        verb: "gehe"
+        middle: "heute ins Kino"
+        en: "I am going to the cinema today."
+        ru: "Я сегодня иду в кино."
+        uk: "Я сьогодні йду в кіно."
+      - first: "Heute"
+        verb: "gehe"
+        middle: "ich ins Kino"
+        en: "Today I am going to the cinema."
+        ru: "Сегодня я иду в кино."
+        uk: "Сьогодні я йду в кіно."
+      - first: "Den Film"
+        verb: "kenne"
+        middle: "ich schon"
+        en: "I already know that film."
+        ru: "Этот фильм я уже знаю."
+        uk: "Цей фільм я вже знаю."
+      - first: "Wo"
+        verb: "wohnst"
+        middle: "du"
+        mark: "?"
+        en: "Where do you live?"
+        ru: "Где ты живёшь?"
+        uk: "Де ти живеш?"
+    rows:
+      - label: {de: "Ja-/Nein-Frage", en: "Yes/no question", ru: "Вопрос «да или нет»", uk: "Запитання «так чи ні»"}
+        de: "**Wohnst** du in München?"
+        en: "Do you live in Munich?"
+        ru: "Ты живёшь в Мюнхене?"
+        uk: "Ти живеш у Мюнхені?"
+      - label: {de: "Imperativ", en: "Command", ru: "Повелительное наклонение", uk: "Наказовий спосіб"}
+        de: "**Gehen** Sie geradeaus!"
+        en: "Go straight on."
+        ru: "Идите прямо!"
+        uk: "Ідіть прямо!"
+      - label: {de: "nach und, oder, aber, denn", en: "after und, oder, aber, denn", ru: "после und, oder, aber, denn", uk: "після und, oder, aber, denn"}
+        de: "Ich gehe früh ins Bett, denn ich **bin** müde."
+        en: "I am going to bed early because I am tired."
+        ru: "Я рано ложусь спать, потому что хочу спать."
+        uk: "Я рано лягаю спати, бо хочу спати."
+    mistake:
+      wrong: "Heute ich gehe ins Kino."
+      de: "Heute **gehe ich** ins Kino."
+      en: "Today I am going to the cinema."
+      ru: "Сегодня я иду в кино."
+      uk: "Сьогодні я йду в кіно."
+      why:
+        de: "*Heute* steht schon auf Position 1, also kommt gleich danach das Verb."
+        en: "*Heute* is already in position 1, so the verb comes straight after it."
+        ru: "На первом месте уже стоит *heute*, поэтому сразу после него идёт глагол."
+        uk: "На першому місці уже стоїть *heute*, тому одразу після нього йде дієслово."
+    articles:
+      - a1/praesens-wortstellung#stammwechsel-und-verbposition
+      - a1/praesens-wortstellung#zwei-hauptsätze-und-oder-aber-denn-stehen-vor-position-1
+
+  - id: satzklammer
+    title:
+      de: "Das Verb in zwei Teilen: die Satzklammer"
+      en: "A verb in two parts: the Satzklammer"
+      ru: "Глагол из двух частей: глагольная рамка"
+      uk: "Дієслово з двох частин: дієслівна рамка"
+    level: A1
+    focus: [trennbar-wortstellung, modal-satzklammer, perfekt-satzklammer]
+    explanation:
+      de: "Hat das Verb zwei Teile, steht der konjugierte Teil auf Position 2 und der andere am Ende. Dazwischen stehen Zeit, Ort, Objekte und *nicht*. Das gilt für trennbare Verben, Modalverben, das Perfekt und das Passiv."
+      en: "When the verb has two parts, the conjugated part is in position 2 and the other stands at the end. Time, place, objects and *nicht* stand between them. This applies to separable verbs, modal verbs, the Perfekt and the passive."
+      ru: "Если глагол состоит из двух частей, спрягаемая часть стоит на втором месте, а другая — в конце. Между ними стоят время, место, дополнения и *nicht*. Так строятся предложения с отделяемыми и модальными глаголами, Perfekt и пассив."
+      uk: "Якщо дієслово складається з двох частин, відмінювана частина стоїть на другому місці, а інша — у кінці. Між ними стоять час, місце, додатки та *nicht*. Так будуються речення з відокремлюваними й модальними дієсловами, Perfekt і пасив."
+    limit:
+      de: "In der Ja-/Nein-Frage steht der konjugierte Teil zuerst, der andere bleibt am Ende: *Kannst du mir helfen?* Nach dem zweiten Verbteil stehen nur noch wenige Dinge, zum Beispiel ein Nebensatz oder ein Vergleich. Mehr dazu steht im letzten Abschnitt."
+      en: "In a yes/no question the conjugated part comes first and the other stays at the end: *Kannst du mir helfen?* Only a few things can follow the second part, such as a subordinate clause or a comparison. The last section has the details."
+      ru: "В вопросе «да или нет» спрягаемая часть стоит первой, а вторая остаётся в конце: *Kannst du mir helfen?* После второй части может стоять немногое, например придаточное или сравнение. Об этом последний раздел."
+      uk: "У запитанні «так чи ні» відмінювана частина стоїть першою, а друга залишається в кінці: *Kannst du mir helfen?* Після другої частини може стояти небагато що, наприклад підрядне речення або порівняння. Про це останній розділ."
+    fields:
+      - first: "Ich"
+        verb: "rufe"
+        middle: "dich morgen"
+        end: "an"
+        en: "I will call you tomorrow."
+        ru: "Я позвоню тебе завтра."
+        uk: "Я подзвоню тобі завтра."
+      - first: "Ich"
+        verb: "kann"
+        middle: "heute nicht"
+        end: "kommen"
+        en: "I cannot come today."
+        ru: "Я не могу сегодня прийти."
+        uk: "Я не можу сьогодні прийти."
+      - first: "Am Samstag"
+        verb: "haben"
+        middle: "wir lange"
+        end: "geschlafen"
+        en: "On Saturday we slept late."
+        ru: "В субботу мы долго спали."
+        uk: "У суботу ми довго спали."
+      - first: "Das Rad"
+        verb: "wird"
+        middle: "gerade"
+        end: "repariert"
+        en: "The bike is being repaired right now."
+        ru: "Велосипед сейчас чинят."
+        uk: "Велосипед зараз лагодять."
+    mistake:
+      wrong: "Ich kann kommen heute nicht."
+      de: "Ich kann heute nicht **kommen**."
+      en: "I cannot come today."
+      ru: "Я не могу сегодня прийти."
+      uk: "Я не можу сьогодні прийти."
+      why:
+        de: "Der Infinitiv steht am Ende. *heute* und *nicht* stehen davor."
+        en: "The infinitive stands at the end, with *heute* and *nicht* before it."
+        ru: "Инфинитив стоит в конце, а *heute* и *nicht* — перед ним."
+        uk: "Інфінітив стоїть у кінці, а *heute* і *nicht* — перед ним."
+    articles:
+      - a1/alltag-zeit#trennbare-verben-im-alltag
+      - a2/modalverben#modalverb-und-infinitiv-bilden-eine-klammer
+      - a2/perfekt-haben-sein#das-perfekt-als-satzklammer
+      - referenz/passiv
+
+  - id: nebensatz
+    title:
+      de: "Der Nebensatz"
+      en: "The subordinate clause"
+      ru: "Придаточное предложение"
+      uk: "Підрядне речення"
+    level: A2
+    focus: [nebensatz-verbende, nebensatz-vorfeld, passiv-modal]
+    explanation:
+      de: "Nach Wörtern wie *weil, dass* und *wenn* steht das konjugierte Verb am Ende. Gibt es mehrere Verbformen, steht die konjugierte ganz zuletzt. Steht der Nebensatz vorn, ist er Position 1, und das Verb des Hauptsatzes folgt direkt nach dem Komma."
+      en: "After words such as *weil, dass* and *wenn* the conjugated verb stands at the end. If there are several verb forms, the conjugated one comes last. A subordinate clause at the front is position 1, and the verb of the main clause follows right after the comma."
+      ru: "После таких слов, как *weil, dass* и *wenn*, спрягаемый глагол стоит в конце. Если глагольных форм несколько, спрягаемая идёт последней. Если придаточное стоит в начале, оно занимает первое место, и сразу после запятой идёт глагол главного предложения."
+      uk: "Після таких слів, як *weil, dass* і *wenn*, відмінюване дієслово стоїть у кінці. Якщо дієслівних форм кілька, відмінювана йде останньою. Якщо підрядне речення стоїть на початку, воно займає перше місце, і одразу після коми йде дієслово головного речення."
+    limit:
+      de: "Ohne *dass* steht das Verb wieder auf Position 2: *Nina glaubt, das Wetter ist gut.* Vor zwei Infinitiven am Ende steht *haben* nicht zuletzt, das zeigt der nächste Abschnitt."
+      en: "Without *dass* the verb is back in position 2: *Nina glaubt, das Wetter ist gut.* With two infinitives at the end, *haben* does not come last. The next section shows this."
+      ru: "Без *dass* глагол снова стоит на втором месте: *Nina glaubt, das Wetter ist gut.* Если в конце два инфинитива, *haben* стоит не последним, об этом следующий раздел."
+      uk: "Без *dass* дієслово знову стоїть на другому місці: *Nina glaubt, das Wetter ist gut.* Якщо в кінці два інфінітиви, *haben* стоїть не останнім, про це наступний розділ."
+    rows:
+      - label: {de: "ein Verb", en: "one verb", ru: "один глагол", uk: "одне дієслово"}
+        de: "Ich komme nicht, weil ich am Sonntag **arbeite**."
+        en: "I am not coming because I work on Sunday."
+        ru: "Я не приду, потому что в воскресенье работаю."
+        uk: "Я не прийду, бо в неділю працюю."
+      - label: {de: "trennbares Verb: ein Wort", en: "separable verb: one word", ru: "отделяемый глагол: одно слово", uk: "відокремлюване дієслово: одне слово"}
+        de: "Ich bin müde, weil ich um fünf Uhr **aufstehe**."
+        en: "I am tired because I get up at five."
+        ru: "Я хочу спать, потому что встаю в пять."
+        uk: "Я хочу спати, бо встаю о п'ятій."
+      - label: {de: "Modalverb", en: "modal verb", ru: "модальный глагол", uk: "модальне дієслово"}
+        de: "Ich komme nicht, weil ich am Sonntag **arbeiten muss**."
+        en: "I am not coming because I have to work on Sunday."
+        ru: "Я не приду, потому что в воскресенье должен работать."
+        uk: "Я не прийду, бо в неділю мушу працювати."
+      - label: {de: "Perfekt", en: "Perfekt", ru: "Perfekt", uk: "Perfekt"}
+        de: "Wir kommen später, weil wir den Bus **verpasst haben**."
+        en: "We are coming later because we missed the bus."
+        ru: "Мы придём позже, потому что опоздали на автобус."
+        uk: "Ми прийдемо пізніше, бо спізнилися на автобус."
+      - label: {de: "drei Verbformen", en: "three verb forms", ru: "три глагольные формы", uk: "три дієслівні форми"}
+        level: B1
+        de: "Es ist kalt, weil das Fenster nicht **geschlossen werden kann**."
+        en: "It is cold because the window cannot be closed."
+        ru: "Холодно, потому что окно нельзя закрыть."
+        uk: "Холодно, бо вікно не можна зачинити."
+      - label: {de: "Nebensatz auf Position 1", en: "clause in position 1", ru: "придаточное на первом месте", uk: "підрядне на першому місці"}
+        de: "Wenn ich Zeit habe, **komme** ich mit."
+        en: "If I have time, I will come along."
+        ru: "Если у меня будет время, я пойду с вами."
+        uk: "Якщо матиму час, я піду з вами."
+    mistake:
+      wrong: "Ich komme nicht, weil ich muss arbeiten."
+      de: "Ich komme nicht, weil ich **arbeiten muss**."
+      en: "I am not coming because I have to work."
+      ru: "Я не приду, потому что мне нужно работать."
+      uk: "Я не прийду, бо мені треба працювати."
+      why:
+        de: "*muss* ist konjugiert und steht deshalb zuletzt, nach dem Infinitiv."
+        en: "*muss* is the conjugated verb, so it comes last, after the infinitive."
+        ru: "Спрягается *muss*, поэтому оно стоит последним, после инфинитива."
+        uk: "Відмінюється *muss*, тому воно стоїть останнім, після інфінітива."
+    articles:
+      - a2/nebensaetze-plaene#der-nebensatz-das-verb-geht-ans-ende
+      - a2/nebensaetze-plaene#der-nebensatz-auf-position-1
+      - b2/wohnen-stadt#im-nebensatz-repariert-werden-muss
+      - referenz/satzverbindungen
+
+  - id: zwei-infinitive
+    title:
+      de: "Zwei Infinitive am Ende"
+      en: "Two infinitives at the end"
+      ru: "Два инфинитива в конце"
+      uk: "Два інфінітиви в кінці"
+    level: B1
+    focus: [lassen-verwendung]
+    explanation:
+      de: "Steht ein Modalverb oder *lassen* zusammen mit einem zweiten Verb, bildet es im Perfekt kein Partizip. Am Satzende stehen dann zwei Infinitive, zuletzt das Modalverb oder *lassen*. Das Hilfsverb ist immer *haben*."
+      en: "When a modal verb or *lassen* is used with a second verb, it has no participle in the Perfekt. Two infinitives stand at the end of the sentence, and the modal verb or *lassen* is the last one. The auxiliary is always *haben*."
+      ru: "Если модальный глагол или *lassen* стоит вместе со вторым глаголом, в Perfekt у него нет причастия. В конце предложения стоят два инфинитива, и последний из них — модальный глагол или *lassen*. Вспомогательный глагол всегда *haben*."
+      uk: "Якщо модальне дієслово або *lassen* стоїть разом із другим дієсловом, у Perfekt воно не має дієприкметника. У кінці речення стоять два інфінітиви, і останній із них — модальне дієслово або *lassen*. Допоміжне дієслово завжди *haben*."
+    limit:
+      de: "Bei Modalverben sagt man im Gespräch meist einfach das Präteritum: *Ich musste früh aufstehen.* Bei *lassen* ist das Perfekt normal. Ohne zweites Verb heißt es *gelassen*. Im Nebensatz steht *haben* vor den beiden Infinitiven. Das musst du nur verstehen."
+      en: "With modal verbs, people mostly just use the Präteritum in conversation: *Ich musste früh aufstehen.* With *lassen* the Perfekt is normal. Without a second verb the form is *gelassen*. In a subordinate clause *haben* stands before the two infinitives. You only need to understand that."
+      ru: "С модальными глаголами в разговоре обычно говорят просто в Präteritum: *Ich musste früh aufstehen.* С *lassen* Perfekt вполне обычен. Без второго глагола нужна форма *gelassen*. В придаточном *haben* стоит перед двумя инфинитивами, это достаточно понимать."
+      uk: "З модальними дієсловами в розмові зазвичай кажуть просто в Präteritum: *Ich musste früh aufstehen.* З *lassen* Perfekt цілком звичайний. Без другого дієслова потрібна форма *gelassen*. У підрядному *haben* стоїть перед двома інфінітивами, це досить розуміти."
+    rows:
+      - label: {de: "lassen + Infinitiv", en: "lassen + infinitive", ru: "lassen + инфинитив", uk: "lassen + інфінітив"}
+        de: "Ich **habe** mein Fahrrad **reparieren lassen**."
+        en: "I had my bike repaired."
+        ru: "Мне починили велосипед в мастерской."
+        uk: "Мені полагодили велосипед у майстерні."
+      - label: {de: "Modalverb + Infinitiv", en: "modal verb + infinitive", ru: "модальный глагол + инфинитив", uk: "модальне дієслово + інфінітив"}
+        status: receptive
+        de: "Ich **habe** früh **aufstehen müssen**."
+        en: "I had to get up early."
+        ru: "Мне пришлось рано встать."
+        uk: "Мені довелося рано встати."
+      - label: {de: "lassen allein", en: "lassen on its own", ru: "lassen без второго глагола", uk: "lassen без другого дієслова"}
+        de: "Ich **habe** den Schlüssel zu Hause **gelassen**."
+        en: "I left the key at home."
+        ru: "Ключ остался у меня дома."
+        uk: "Ключ залишився в мене вдома."
+      - label: {de: "im Nebensatz", en: "in a subordinate clause", ru: "в придаточном", uk: "у підрядному"}
+        status: receptive
+        de: "Er ist müde, weil er früh **hat aufstehen müssen**."
+        en: "He is tired because he had to get up early."
+        ru: "Он хочет спать, потому что ему пришлось рано встать."
+        uk: "Він хоче спати, бо йому довелося рано встати."
+        note:
+          de: "Einfacher ist: *weil er früh aufstehen musste*."
+          en: "The simpler way is *weil er früh aufstehen musste*."
+          ru: "Проще сказать: *weil er früh aufstehen musste*."
+          uk: "Простіше сказати: *weil er früh aufstehen musste*."
+    mistake:
+      wrong: "Ich habe mich beraten gelassen."
+      de: "Ich habe mich **beraten lassen**."
+      en: "I got advice."
+      ru: "Мне дали консультацию."
+      uk: "Мені дали консультацію."
+      why:
+        de: "Mit dem zweiten Verb *beraten* bleibt *lassen* im Infinitiv."
+        en: "With the second verb *beraten*, *lassen* stays in the infinitive."
+        ru: "Рядом со вторым глаголом *beraten* остаётся инфинитив *lassen*."
+        uk: "Поруч із другим дієсловом *beraten* залишається інфінітив *lassen*."
+    articles:
+      - b1/sucht-lebensstil#etwas-machen-lassen-etwas-sein-lassen-die-drei-aufgaben-von-lassen
+      - referenz/lassen
+
+  - id: objekte
+    title:
+      de: "Pronomen, Dativ und Akkusativ"
+      en: "Pronouns, dative and accusative"
+      ru: "Местоимения, Dativ и Akkusativ"
+      uk: "Займенники, Dativ і Akkusativ"
+    level: A2
+    focus: [wechsel-akk-dat, pronomen-stellung, mittelfeld-fokus]
+    explanation:
+      de: "In der Satzmitte stehen Personalpronomen vor Nomen. Sind beide Objekte Nomen, steht meist der Dativ vor dem Akkusativ. Sind beide Pronomen, steht der Akkusativ vor dem Dativ."
+      en: "In the middle of the sentence, personal pronouns stand before nouns. If both objects are nouns, the dative usually comes before the accusative. If both are pronouns, the accusative comes before the dative."
+      ru: "В середине предложения личные местоимения стоят перед существительными. Если оба дополнения — существительные, обычно Dativ стоит перед Akkusativ. Если оба — местоимения, Akkusativ стоит перед Dativ."
+      uk: "У середині речення особові займенники стоять перед іменниками. Якщо обидва додатки — іменники, зазвичай Dativ стоїть перед Akkusativ. Якщо обидва — займенники, Akkusativ стоїть перед Dativ."
+    limit:
+      de: "Fest ist nur der Platz der Pronomen. Bei zwei Nomen steht Bekanntes vor Neuem, deshalb kann der Akkusativ auch vorn stehen: *den Brief … einer Nachbarin*. Ein Pronomen als Subjekt steht noch vor den anderen Pronomen: *Heute gebe ich es ihm.*"
+      en: "Only the place of the pronouns is fixed. With two nouns, what is known stands before what is new, so the accusative can come first: *den Brief … einer Nachbarin*. A subject pronoun stands before the other pronouns: *Heute gebe ich es ihm.*"
+      ru: "Твёрдо закреплено только место местоимений. Из двух существительных известное стоит перед новым, поэтому Akkusativ может оказаться первым: *den Brief … einer Nachbarin*. Местоимение-подлежащее стоит перед остальными местоимениями: *Heute gebe ich es ihm.*"
+      uk: "Твердо закріплене лише місце займенників. Із двох іменників відоме стоїть перед новим, тому Akkusativ може опинитися першим: *den Brief … einer Nachbarin*. Займенник-підмет стоїть перед рештою займенників: *Heute gebe ich es ihm.*"
+    rows:
+      - label: {de: "zwei Nomen: meist Dativ zuerst", en: "two nouns: usually dative first", ru: "два существительных: обычно сначала Dativ", uk: "два іменники: зазвичай спочатку Dativ"}
+        de: "Ich gebe **dem Kollegen die Nachricht**."
+        en: "I give the colleague the message."
+        ru: "Я передаю коллеге сообщение."
+        uk: "Я передаю колезі повідомлення."
+      - label: {de: "Pronomen und Nomen: immer Pronomen zuerst", en: "pronoun and noun: always pronoun first", ru: "местоимение и существительное: всегда сначала местоимение", uk: "займенник та іменник: завжди спочатку займенник"}
+        de: "Ich gebe **sie dem Kollegen**."
+        en: "I give it to the colleague."
+        ru: "Я передаю его коллеге."
+        uk: "Я передаю його колезі."
+        note:
+          de: "*sie* = die Nachricht. Mit dem Dativ als Pronomen: *Ich gebe ihm die Nachricht.*"
+          en: "*sie* = die Nachricht. With the dative as a pronoun: *Ich gebe ihm die Nachricht.*"
+          ru: "*sie* = die Nachricht. Если местоимение стоит в Dativ: *Ich gebe ihm die Nachricht.*"
+          uk: "*sie* = die Nachricht. Якщо займенник стоїть у Dativ: *Ich gebe ihm die Nachricht.*"
+      - label: {de: "zwei Pronomen: immer Akkusativ zuerst", en: "two pronouns: always accusative first", ru: "два местоимения: всегда сначала Akkusativ", uk: "два займенники: завжди спочатку Akkusativ"}
+        de: "Ich gebe **sie ihm**."
+        en: "I give it to him."
+        ru: "Я передаю его ему."
+        uk: "Я передаю його йому."
+      - label: {de: "Pronomen und Zeit: Pronomen zuerst", en: "pronoun and time: pronoun first", ru: "местоимение и время: сначала местоимение", uk: "займенник і час: спочатку займенник"}
+        level: B1
+        de: "Wir haben **es ihm** gestern gesagt."
+        en: "We told him yesterday."
+        ru: "Мы сказали ему об этом вчера."
+        uk: "Ми сказали йому про це вчора."
+      - label: {de: "Bekanntes vor Neuem", en: "known before new", ru: "известное перед новым", uk: "відоме перед новим"}
+        level: B2
+        de: "Wir haben **den Brief** gestern **einer Nachbarin** gegeben."
+        en: "We gave the letter to a neighbour yesterday."
+        ru: "Это письмо мы вчера отдали соседке."
+        uk: "Цей лист ми вчора віддали сусідці."
+        note:
+          de: "Der Brief ist bekannt, die Nachbarin ist neu. Oft steht deshalb *der* vor *ein*."
+          en: "The letter is known, the neighbour is new. That is why *der* often stands before *ein*."
+          ru: "О письме уже говорили, а соседка упомянута впервые. Поэтому *der* часто стоит перед *ein*."
+          uk: "Про лист уже говорили, а сусідку згадано вперше. Тому *der* часто стоїть перед *ein*."
+    mistake:
+      wrong: "Ich gebe dem Kollegen es."
+      de: "Ich gebe **es dem Kollegen**."
+      en: "I give it to the colleague."
+      ru: "Я отдаю это коллеге."
+      uk: "Я віддаю це колезі."
+      why:
+        de: "*es* ist ein Pronomen und steht vor dem Nomen, auch im Akkusativ."
+        en: "*es* is a pronoun and stands before the noun, even in the accusative."
+        ru: "*es* — местоимение, поэтому оно стоит перед существительным, хотя это и Akkusativ."
+        uk: "*es* — займенник, тому він стоїть перед іменником, хоча це й Akkusativ."
+    articles:
+      - a2/dativ#verben-die-den-dativ-verlangen
+      - b1/informationen-vermitteln#pronomen-zuerst-die-objekte-im-mittelfeld
+      - b2/wohnen-stadt#das-mittelfeld-was-fest-ist-und-was-sich-bewegt
+
+  - id: angaben
+    title:
+      de: "Wann, warum, wie, wo"
+      en: "When, why, how, where"
+      ru: "Когда, почему, как, где"
+      uk: "Коли, чому, як, де"
+    level: B1
+    focus: [angaben-reihenfolge, mittelfeld-fokus]
+    explanation:
+      de: "Stehen mehrere Angaben in der Satzmitte, ist die übliche Reihenfolge: Zeit, Grund, Art und Weise, Ort. Das ist kein Gesetz. Was neu oder wichtig ist, steht weiter hinten, direkt vor dem letzten Verbteil."
+      en: "When several details stand in the middle of the sentence, the usual order is time, reason, manner, place. This is not a law. What is new or important stands further back, right before the last part of the verb."
+      ru: "Если в середине предложения несколько обстоятельств, обычный порядок такой: время, причина, образ действия, место. Это не закон. Новое или важное стоит ближе к концу, прямо перед последней частью глагола."
+      uk: "Якщо в середині речення кілька обставин, звичайний порядок такий: час, причина, спосіб дії, місце. Це не закон. Нове або важливе стоїть ближче до кінця, просто перед останньою частиною дієслова."
+    limit:
+      de: "Was das Verb unbedingt braucht, bleibt hinten, zum Beispiel die Richtung bei *fahren* und *ziehen*. Zeit und Objekt dürfen die Plätze tauschen, wenn das Objekt ein Nomen ist: *gestern dem Vermieter* oder *dem Vermieter gestern*. Eine Angabe darf auch auf Position 1 stehen."
+      en: "What the verb cannot do without stays at the back, such as the direction with *fahren* and *ziehen*. Time and object may change places if the object is a noun: *gestern dem Vermieter* or *dem Vermieter gestern*. One of the details may also stand in position 1."
+      ru: "То, без чего глагол не обходится, остаётся в конце, например направление при *fahren* и *ziehen*. Время и дополнение могут меняться местами, если дополнение — существительное: *gestern dem Vermieter* или *dem Vermieter gestern*. Одно из обстоятельств может стоять и на первом месте."
+      uk: "Те, без чого дієслово не обходиться, залишається в кінці, наприклад напрямок при *fahren* і *ziehen*. Час і додаток можуть мінятися місцями, якщо додаток — іменник: *gestern dem Vermieter* або *dem Vermieter gestern*. Одна з обставин може стояти й на першому місці."
+    rows:
+      - label: {de: "übliche Reihenfolge", en: "usual order", ru: "обычный порядок", uk: "звичайний порядок"}
+        de: "Ich bin **gestern wegen des Regens langsam** nach Hause gefahren."
+        en: "I drove home slowly yesterday because of the rain."
+        ru: "Вчера из-за дождя я медленно ехал домой."
+        uk: "Учора через дощ я повільно їхав додому."
+      - label: {de: "die Zeit ist die Nachricht", en: "the time is the news", ru: "главное — время", uk: "головне — час"}
+        level: B2
+        de: "Die Fenster werden im ganzen Haus **erst im Frühjahr** ausgetauscht."
+        en: "The windows in the whole building will not be replaced until spring."
+        ru: "Окна во всём доме заменят только весной."
+        uk: "Вікна в усьому будинку замінять лише навесні."
+      - label: {de: "Angabe auf Position 1", en: "detail in position 1", ru: "обстоятельство на первом месте", uk: "обставина на першому місці"}
+        de: "**Wegen der Heizung** haben wir schon zweimal angerufen."
+        en: "We have already called twice about the heating."
+        ru: "Из-за отопления мы звонили уже два раза."
+        uk: "Через опалення ми дзвонили вже двічі."
+      - label: {de: "Richtung am Ende", en: "direction at the end", ru: "направление в конце", uk: "напрямок у кінці"}
+        de: "Viele Familien ziehen wegen der Mieten **an den Stadtrand**."
+        en: "Many families are moving to the edge of the city because of the rents."
+        ru: "Многие семьи из-за цен на жильё переезжают на окраину."
+        uk: "Багато родин через ціни на житло переїжджають на околицю."
+    mistake:
+      wrong: "Ich fahre nach München morgen."
+      de: "Ich fahre **morgen nach München**."
+      en: "I am going to Munich tomorrow."
+      ru: "Я завтра еду в Мюнхен."
+      uk: "Я завтра їду до Мюнхена."
+      why:
+        de: "Die Richtung gehört eng zu *fahren* und steht hinten, die Zeit steht davor."
+        en: "The direction belongs closely to *fahren* and stands at the back, with the time before it."
+        ru: "Направление тесно связано с *fahren* и стоит в конце, а время — перед ним."
+        uk: "Напрямок тісно пов'язаний із *fahren* і стоїть у кінці, а час — перед ним."
+    articles:
+      - b1/informationen-vermitteln#te-ka-mo-lo-die-reihenfolge-der-angaben
+      - b1/unfall-notruf#die-reihenfolge-der-angaben-wann-warum-wie-wo
+      - b2/wohnen-stadt#das-mittelfeld-was-fest-ist-und-was-sich-bewegt
+
+  - id: nicht
+    title:
+      de: "Der Platz von nicht"
+      en: "The place of nicht"
+      ru: "Место nicht"
+      uk: "Місце nicht"
+    level: A1
+    focus: [nicht-position, negationswort]
+    explanation:
+      de: "Verneint *nicht* den ganzen Satz, steht es weit hinten: nach dem Objekt und der Zeit, aber vor allem, was eng zum Verb gehört. Verneint es nur einen Teil, steht es direkt vor diesem Teil. Dann folgt oft *sondern*."
+      en: "When *nicht* negates the whole sentence, it stands far back: after the object and the time, but before everything that belongs closely to the verb. When it negates only one part, it stands right before that part, and *sondern* often follows."
+      ru: "Если *nicht* отрицает всё предложение, оно стоит ближе к концу: после дополнения и времени, но перед всем, что тесно связано с глаголом. Если отрицается только одна часть, *nicht* стоит прямо перед ней, и дальше часто идёт *sondern*."
+      uk: "Якщо *nicht* заперечує все речення, воно стоїть ближче до кінця: після додатка й часу, але перед усім, що тісно пов'язане з дієсловом. Якщо заперечується лише одна частина, *nicht* стоїть просто перед нею, і далі часто йде *sondern*."
+    limit:
+      de: "Bei einem Nomen mit *ein* oder ohne Artikel steht normalerweise *kein*: *Ich habe keine Zeit.* Manchmal ist der Platz in beiden Fällen gleich. Dann zeigen die Betonung und *sondern*, was gemeint ist."
+      en: "With a noun that has *ein* or no article, German normally uses *kein*: *Ich habe keine Zeit.* Sometimes the place is the same in both cases. Then the stress and *sondern* show what is meant."
+      ru: "Если у существительного артикль *ein* или артикля нет, обычно нужно *kein*: *Ich habe keine Zeit.* Иногда место *nicht* в обоих случаях одинаковое. Тогда смысл показывают ударение и *sondern*."
+      uk: "Якщо іменник має артикль *ein* або не має артикля, зазвичай потрібне *kein*: *Ich habe keine Zeit.* Іноді місце *nicht* в обох випадках однакове. Тоді зміст показують наголос і *sondern*."
+    rows:
+      - label: {de: "nach Objekt und Zeit", en: "after object and time", ru: "после дополнения и времени", uk: "після додатка й часу"}
+        de: "Lena macht den Kurs heute **nicht**."
+        en: "Lena is not doing the course today."
+        ru: "Лена сегодня не идёт на курс."
+        uk: "Лена сьогодні не йде на курс."
+      - label: {de: "vor dem zweiten Verbteil", en: "before the second part of the verb", ru: "перед второй частью глагола", uk: "перед другою частиною дієслова"}
+        de: "Sie hat heute **nicht** geschlafen."
+        en: "She did not sleep today."
+        ru: "Она сегодня не спала."
+        uk: "Вона сьогодні не спала."
+      - label: {de: "vor Adjektiv oder Nomen nach sein, werden, bleiben", en: "before an adjective or noun after sein, werden, bleiben", ru: "перед прилагательным или существительным после sein, werden, bleiben", uk: "перед прикметником або іменником після sein, werden, bleiben"}
+        de: "Der Kurs ist **nicht** teuer."
+        en: "The course is not expensive."
+        ru: "Курс недорогой."
+        uk: "Курс недорогий."
+      - label: {de: "vor Ort oder Richtung, die das Verb braucht", en: "before a place or direction the verb needs", ru: "перед местом или направлением, которого требует глагол", uk: "перед місцем або напрямком, якого вимагає дієслово"}
+        de: "Sie geht heute **nicht** ins Kino."
+        en: "She is not going to the cinema today."
+        ru: "Она сегодня не идёт в кино."
+        uk: "Вона сьогодні не йде в кіно."
+      - label: {de: "vor der Art und Weise", en: "before the manner", ru: "перед образом действия", uk: "перед способом дії"}
+        de: "Sie schläft **nicht** gut."
+        en: "She does not sleep well."
+        ru: "Она плохо спит."
+        uk: "Вона погано спить."
+      - label: {de: "vor einem Objekt mit Präposition", en: "before an object with a preposition", ru: "перед дополнением с предлогом", uk: "перед додатком із прийменником"}
+        level: B1
+        de: "Sie achtet **nicht** auf ihre Ernährung."
+        en: "She does not pay attention to what she eats."
+        ru: "Она не следит за своим питанием."
+        uk: "Вона не стежить за своїм харчуванням."
+      - label: {de: "nur ein Teil ist verneint", en: "only one part is negated", ru: "отрицается только одна часть", uk: "заперечується лише одна частина"}
+        level: A2
+        de: "Wir feiern **nicht am Freitag, sondern am Samstag**."
+        en: "We are celebrating not on Friday but on Saturday."
+        ru: "Мы празднуем не в пятницу, а в субботу."
+        uk: "Ми святкуємо не в п'ятницю, а в суботу."
+    mistake:
+      wrong: "Ich gehe heute ins Kino nicht."
+      de: "Ich gehe heute **nicht** ins Kino."
+      en: "I am not going to the cinema today."
+      ru: "Я сегодня не иду в кино."
+      uk: "Я сьогодні не йду в кіно."
+      why:
+        de: "*ins Kino* gehört eng zu *gehen*, deshalb steht *nicht* davor."
+        en: "*ins Kino* belongs closely to *gehen*, so *nicht* stands before it."
+        ru: "*ins Kino* тесно связано с *gehen*, поэтому *nicht* стоит перед ним."
+        uk: "*ins Kino* тісно пов'язане з *gehen*, тому *nicht* стоїть перед ним."
+    articles:
+      - b2/gesundheit-lebensstil#wo-steht-nicht
+      - a2/freunde-feste#nicht-x-sondern-y
+
+  - id: nach-dem-verb
+    title:
+      de: "Was nach dem letzten Verb stehen darf"
+      en: "What may follow the last verb"
+      ru: "Что может стоять после последнего глагола"
+      uk: "Що може стояти після останнього дієслова"
+    level: A2
+    focus: [nebensatz-verbende, zu-infinitiv, komparativ-als]
+    explanation:
+      de: "Normalerweise endet der Satz mit dem letzten Verbteil. Danach stehen vor allem lange Teile: Nebensätze und Infinitive mit *zu*. Auch ein Vergleich mit *als* oder *wie* steht oft dort."
+      en: "Normally the sentence ends with the last part of the verb. Mostly long parts follow it: subordinate clauses and infinitives with *zu*. A comparison with *als* or *wie* often stands there too."
+      ru: "Обычно предложение заканчивается последней частью глагола. После неё стоят в основном длинные части: придаточные и инфинитивы с *zu*. Часто там стоит и сравнение с *als* или *wie*."
+      uk: "Зазвичай речення закінчується останньою частиною дієслова. Після неї стоять переважно довгі частини: підрядні речення та інфінітиви з *zu*. Часто там стоїть і порівняння з *als* або *wie*."
+    limit:
+      de: "Ein Vergleich kann auch vor dem Verb stehen: *Ich habe besser als gestern geschlafen.* Im Gespräch hörst du nach dem Verb manchmal auch eine Gruppe mit Präposition. Beim Schreiben setzt du sie besser in die Satzmitte. Ein Objekt ohne Präposition steht dort nicht."
+      en: "A comparison can also stand before the verb: *Ich habe besser als gestern geschlafen.* In conversation you will sometimes hear a phrase with a preposition after the verb. In writing it is better in the middle of the sentence. An object without a preposition does not stand there."
+      ru: "Сравнение может стоять и перед глаголом: *Ich habe besser als gestern geschlafen.* В разговоре после глагола иногда можно услышать и группу с предлогом. На письме её лучше поставить в середину предложения. Дополнение без предлога там не стоит."
+      uk: "Порівняння може стояти й перед дієсловом: *Ich habe besser als gestern geschlafen.* У розмові після дієслова іноді можна почути й групу з прийменником. На письмі її краще поставити в середину речення. Додаток без прийменника там не стоїть."
+    rows:
+      - label: {de: "Nebensatz", en: "subordinate clause", ru: "придаточное", uk: "підрядне речення"}
+        de: "Ich habe gehört, **dass du umziehst**."
+        en: "I have heard that you are moving."
+        ru: "Говорят, ты переезжаешь."
+        uk: "Кажуть, ти переїжджаєш."
+      - label: {de: "Infinitiv mit zu", en: "infinitive with zu", ru: "инфинитив с zu", uk: "інфінітив із zu"}
+        de: "Er hat angefangen, **Gitarre zu spielen**."
+        en: "He has started to play the guitar."
+        ru: "Он начал играть на гитаре."
+        uk: "Він почав грати на гітарі."
+      - label: {de: "Vergleich", en: "comparison", ru: "сравнение", uk: "порівняння"}
+        de: "Heute habe ich besser geschlafen **als gestern**."
+        en: "I slept better today than yesterday."
+        ru: "Сегодня мне спалось лучше, чем вчера."
+        uk: "Сьогодні мені спалося краще, ніж учора."
+      - label: {de: "Gruppe mit Präposition, gesprochen", en: "phrase with a preposition, spoken", ru: "группа с предлогом, в разговоре", uk: "група з прийменником, у розмові"}
+        level: B2
+        status: receptive
+        de: "Ich habe lange telefoniert **mit meiner Schwester**."
+        en: "I was on the phone for a long time with my sister."
+        ru: "Мы с сестрой долго говорили по телефону."
+        uk: "Ми з сестрою довго говорили телефоном."
+        note:
+          de: "Neutral ist: *Ich habe lange mit meiner Schwester telefoniert.*"
+          en: "The neutral order is *Ich habe lange mit meiner Schwester telefoniert.*"
+          ru: "Нейтральный порядок: *Ich habe lange mit meiner Schwester telefoniert.*"
+          uk: "Нейтральний порядок: *Ich habe lange mit meiner Schwester telefoniert.*"
+    mistake:
+      wrong: "Wir haben gekauft einen Salat."
+      de: "Wir haben **einen Salat** gekauft."
+      en: "We bought a salad."
+      ru: "Мы купили салат."
+      uk: "Ми купили салат."
+      why:
+        de: "*einen Salat* ist ein Objekt ohne Präposition und steht vor dem Partizip."
+        en: "*einen Salat* is an object without a preposition and stands before the participle."
+        ru: "*einen Salat* — дополнение без предлога, оно стоит перед причастием."
+        uk: "*einen Salat* — додаток без прийменника, він стоїть перед дієприкметником."
+    articles:
+      - a2/nebensaetze-plaene#der-nebensatz-das-verb-geht-ans-ende
+      - a2/infinitiv-mit-zu#welche-verben-brauchen-zu

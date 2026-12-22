@@ -1,0 +1,159 @@
+---
+/**
+ * A page of grammar rules (ruleReferenceSchema): each section states one rule, the sentences that
+ * show it, its limit and the mistake it prevents, and links to the headings that teach it. Shared
+ * by every id in `RULE_REFERENCE_IDS`, so a further page is a YAML file and a three-line page.
+ */
+import { getCollection, getEntry } from 'astro:content';
+import { headings } from '@da/content/siehe';
+import { ruleReferenceSchema, type Level, type RULE_REFERENCE_IDS } from '@da/schema';
+import Base from '../../layouts/Base.astro';
+import Siehe from '../Siehe.astro';
+import { REFERENZ_GROUPS } from '../../lib/referenz-pages';
+import { withBase } from '../../lib/url';
+import Halves, { GermanSentence } from './Halves';
+import SectionMeta from './SectionMeta.astro';
+import TaughtIn from './TaughtIn.astro';
+
+interface Props {
+  source: (typeof RULE_REFERENCE_IDS)[number];
+}
+const { source } = Astro.props;
+
+const entry = await getEntry('referenceData', source);
+if (!entry) throw new Error(`Missing reference data "${source}"`);
+const data = ruleReferenceSchema.parse(entry.data);
+
+/** A `<Siehe>` target printed as the heading (or Referenz page) it leads to. */
+const topics = new Map((await getCollection('topics')).map((topic) => [topic.id, topic]));
+const referenzTitles = new Map(
+  REFERENZ_GROUPS.flatMap((group) => group.cards).map((card) => [card.href, card.title]),
+);
+function linkText(to: string): { text: string; level?: string } {
+  if (to.startsWith('referenz/')) return { text: `Referenz: ${referenzTitles.get(`/${to}`) ?? to}` };
+  const [topic = '', anchor = ''] = to.split('#');
+  const text = headings(topics.get(topic)?.body ?? '').get(anchor);
+  if (!text) throw new Error(`${source}: no heading "${to}"`);
+  return { text, level: topic.slice(0, 2).toUpperCase() };
+}
+
+const levelClasses: Record<Level, string> = {
+  A1: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+  A2: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+  B1: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+  B2: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300',
+};
+const card = 'overflow-hidden rounded-xl border border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-800';
+const marked = '[&_strong]:text-amber-700 dark:[&_strong]:text-amber-400';
+---
+
+<Base title={data.title}>
+  <nav class="mb-3 text-sm text-stone-400"><a href={withBase('/referenz')} class="-my-3 inline-flex min-h-11 items-center sm:my-0 sm:min-h-0 hover:text-stone-700 dark:hover:text-stone-200">Referenz</a></nav>
+  <header>
+    <h1 lang="de" class="text-3xl font-bold tracking-tight">{data.title}</h1>
+    <p class="mt-2 max-w-3xl text-stone-500 dark:text-stone-400"><Halves text={data.intro} /></p>
+    <TaughtIn source={source} />
+  </header>
+
+  <ul class="mt-6 flex flex-wrap gap-2">
+    {data.sections.map((section) => (
+      <li><a href={`#${section.id}`} lang="de" class="inline-flex min-h-11 items-center rounded-full border border-stone-200 px-3 py-1 text-sm lg:min-h-0 hover:border-amber-500 hover:text-amber-700 dark:border-stone-600">{section.title.de}</a></li>
+    ))}
+  </ul>
+
+  {data.sections.map((section) => (
+    <section id={section.id} class="mt-10 scroll-mt-6">
+      <h2 lang="de" class="text-2xl font-bold">{section.title.de}</h2>
+      <p class="mt-0.5 text-xs font-semibold uppercase tracking-wide text-amber-700">
+        <Halves text={{ en: section.title.en, ru: section.title.ru, uk: section.title.uk }} />
+      </p>
+      <SectionMeta level={section.level} focus={[]} />
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-stone-700 dark:text-stone-300"><Halves text={section.explanation} /></p>
+
+      {section.fields.length > 0 && (
+        <div class:list={['mt-4', card]}>
+          <table class="w-full border-collapse text-sm">
+            <thead lang="de" class="bg-stone-50 text-left text-xs dark:bg-stone-900/60">
+              <tr>
+                <th class="px-2 py-2 font-semibold sm:px-4">Position 1</th>
+                <th class="px-2 py-2 font-semibold sm:px-4">Position 2</th>
+                <th class="px-2 py-2 font-semibold sm:px-4">Mitte</th>
+                {section.fields.some((row) => row.end) && <th class="px-2 py-2 font-semibold sm:px-4">Ende</th>}
+              </tr>
+            </thead>
+            {section.fields.map((row) => (
+              <tbody class="border-t border-stone-200 dark:border-stone-700">
+                <tr lang="de" class="align-top">
+                  <td class="px-2 pt-2 font-medium sm:px-4">{row.first}</td>
+                  <td class="px-2 pt-2 font-bold text-amber-700 sm:px-4 dark:text-amber-400">{row.verb}</td>
+                  <td class="px-2 pt-2 font-medium sm:px-4">{row.middle}{!row.end && row.mark}</td>
+                  {section.fields.some((r) => r.end) && (
+                    <td class="px-2 pt-2 font-bold text-amber-700 sm:px-4 dark:text-amber-400">{row.end}{row.end && row.mark}</td>
+                  )}
+                </tr>
+                <tr>
+                  <td colspan={section.fields.some((r) => r.end) ? 4 : 3} class="px-2 pb-2 text-xs text-stone-500 sm:px-4 dark:text-stone-400"><Halves text={{ en: row.en, ru: row.ru, uk: row.uk }} /></td>
+                </tr>
+              </tbody>
+            ))}
+          </table>
+        </div>
+      )}
+
+      {section.rows.length > 0 && (
+        <div class:list={['mt-4', card]}>
+          <table class="stack-table w-full border-collapse text-sm">
+            <tbody>
+              {section.rows.map((row, i) => (
+                <tr class:list={['align-top', i > 0 && 'border-t border-stone-200 dark:border-stone-700']}>
+                  <th scope="row" class="px-4 py-2 text-left text-xs font-semibold text-stone-600 sm:w-1/3 dark:text-stone-300">
+                    <Halves text={row.label} />
+                    {row.level && <span class:list={['ml-1.5 rounded px-1.5 py-0.5 text-[10px] font-bold', levelClasses[row.level]]}>{row.level}</span>}
+                    {row.status === 'receptive' && (
+                      <span class="ml-1.5 text-[11px] font-normal text-stone-500 dark:text-stone-400">
+                        <Halves text={{ en: '(only to recognise)', ru: '(достаточно узнавать)', uk: '(досить упізнавати)', de: '(nur verstehen)' }} />
+                      </span>
+                    )}
+                  </th>
+                  <td class="px-4 py-2">
+                    <p lang="de" class:list={['font-medium', marked]}><GermanSentence de={row.de} /></p>
+                    <p class="text-xs text-stone-500 dark:text-stone-400"><Halves text={{ en: row.en, ru: row.ru, uk: row.uk }} /></p>
+                    {row.note && <p class="mt-1 text-xs text-stone-600 dark:text-stone-300"><Halves text={row.note} /></p>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div class="mt-4 grid gap-3 lg:grid-cols-2">
+        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed dark:border-amber-800 dark:bg-amber-950/40">
+          <h3 class="text-xs font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-300">
+            <Halves text={{ en: 'Limits', ru: 'Ограничения', uk: 'Обмеження', de: 'Grenzen der Regel' }} />
+          </h3>
+          <p class="mt-1"><Halves text={section.limit} /></p>
+        </div>
+        <div class="rounded-xl border border-stone-200 p-4 text-sm dark:border-stone-700">
+          <h3 class="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
+            <Halves text={{ en: 'A common mistake', ru: 'Частая ошибка', uk: 'Поширена помилка', de: 'Ein häufiger Fehler' }} />
+          </h3>
+          <p lang="de" class="mt-1 text-stone-500 dark:text-stone-400"><span aria-hidden="true">❌ </span><s>{section.mistake.wrong}</s></p>
+          <p lang="de" class:list={['font-medium', marked]}><span aria-hidden="true">✅ </span><GermanSentence de={section.mistake.de} /></p>
+          <p class="text-xs text-stone-500 dark:text-stone-400"><Halves text={{ en: section.mistake.en, ru: section.mistake.ru, uk: section.mistake.uk }} /></p>
+          <p class="mt-2 leading-relaxed"><Halves text={section.mistake.why} /></p>
+        </div>
+      </div>
+
+      <p class="mt-3 text-sm text-stone-500 dark:text-stone-400"><Halves text={{ en: 'More in the course:', ru: 'Подробнее в курсе:', uk: 'Докладніше в курсі:', de: 'Mehr dazu im Kurs:' }} /></p>
+      <ul class="flex flex-col text-sm underline-offset-2 sm:mt-1 sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-1 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center lg:[&_a]:min-h-0 [&_a]:underline [&_a]:decoration-stone-400 [&_a:hover]:text-amber-700">
+        {section.articles.map((to) => {
+          const { text, level } = linkText(to);
+          return (
+            <li lang="de" class="flex items-center gap-1.5"><Siehe to={to}>{text}</Siehe>{level && <span class="text-xs text-stone-500 dark:text-stone-400">{level}</span>}</li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</Base>

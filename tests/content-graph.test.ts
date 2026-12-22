@@ -130,12 +130,12 @@ describe('content graph', () => {
       pretest: 66,
       probe: 199,
       pruefungspraxis: 12,
-      referenz: 9,
+      referenz: 11,
       wortfeld: 2,
       wortnetz: 10,
       wortschatz: 138,
     });
-    expect(graph.elements.length).toBe(1261);
+    expect(graph.elements.length).toBe(1263);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });

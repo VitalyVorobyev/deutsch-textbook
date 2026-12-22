@@ -39,9 +39,19 @@ export function headingSlug(text: string): string {
     .replace(/\s/g, '-');
 }
 
+/** An article's `##` and `###` headings by slug, as the reader sees them. */
+export function headings(body: string): Map<string, string> {
+  return new Map(
+    [...body.matchAll(/^#{2,3}\s+(.+)$/gm)].map((match) => [
+      headingSlug(match[1]!),
+      match[1]!.replace(/[*_`]/g, '').trim(),
+    ]),
+  );
+}
+
 /** The slugs of an article's `##` and `###` headings. */
 export function headingSlugs(body: string): Set<string> {
-  return new Set([...body.matchAll(/^#{2,3}\s+(.+)$/gm)].map((match) => headingSlug(match[1]!)));
+  return new Set(headings(body).keys());
 }
 
 export interface SieheTargets {
