@@ -8,7 +8,7 @@
  * keeps, per item, only what the block prints; `ownMistakes` joins it to the log in the browser.
  */
 import type { Bilingual, ExerciseItem } from '@da/schema';
-import { fillCloze, normalizeSentence, normalizeTranslation, parseCloze } from '@da/grading/cloze';
+import { fillCloze, normalizeSentence, parseCloze, translationMatches } from '@da/grading/cloze';
 import { translationCandidates } from '@da/grading/production';
 
 export interface MistakeEntry {
@@ -23,7 +23,7 @@ export interface MistakeEntry {
   cloze?: string;
   /** the expected answer, as a whole sentence wherever the item has one */
   correct: string;
-  /** a `translate` item's accepted renderings, normalized — an answer among them is no mistake */
+  /** a `translate` item's accepted renderings, as authored — an answer among them is no mistake */
   accepted?: string[];
   explain?: Bilingual;
 }
@@ -54,7 +54,7 @@ function entryFor(setId: string, item: ExerciseItem): MistakeEntry | undefined {
           ...(item.prompt_uk ? { uk: item.prompt_uk } : {}),
         },
         correct: item.answer,
-        accepted: translationCandidates(item).map(normalizeTranslation),
+        accepted: translationCandidates(item),
       };
     case 'cloze':
       return {
@@ -124,7 +124,7 @@ export function ownMistakes(
   for (const [key, attempt] of latest) {
     if (attempt.correct) continue;
     const entry = entries.get(key)!;
-    if (entry.accepted?.includes(normalizeTranslation(attempt.given))) continue;
+    if (entry.accepted && translationMatches(attempt.given, entry.accepted)) continue;
     const given = entry.cloze
       ? fillCloze(
           entry.cloze,

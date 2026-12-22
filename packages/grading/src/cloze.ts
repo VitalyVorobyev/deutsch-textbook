@@ -1,5 +1,7 @@
 /** Parsing for cloze texts with inline gaps: "Ich {{habe}} Fußball {{gespielt|gemacht}}." */
 
+import { OPENS_SENTENCE, respellLike } from '@da/grading/variants';
+
 export type ClozePart = { type: 'text'; value: string } | { type: 'gap'; answers: string[] };
 
 const GAP_RE = /\{\{([^{}]+)\}\}/g;
@@ -113,13 +115,6 @@ export function capitalizeSentenceHeads(s: string): string {
 }
 
 /**
- * The text before a cloze gap ends a sentence — or a colon, after which German capitalizes a
- * full sentence and lower-cases a fragment, so a learner cannot know which the author chose. A
- * quote or a dialogue dash may stand between the boundary and the gap.
- */
-const OPENS_SENTENCE = /(?:^|[.!?…:])[\s"'„“”»«‚‘’()[\]–—-]*$/u;
-
-/**
  * Which gaps of a cloze text open a sentence, in gap order.
  *
  * At a sentence head the capital is orthography, not grammar: `{{Wenn}} ich Zeit habe, …` typed
@@ -150,6 +145,7 @@ const lowerFirst = (w: string) => w.charAt(0).toLowerCase() + w.slice(1);
  *
  * `sentenceHead` folds the case of the first letter on both sides, for a gap `clozeGapHeads`
  * puts at a sentence head. Everywhere else case stays graded: mid-sentence it is grammar.
+ * The other of two equal spellings matches too (`respellLike`).
  */
 export function answerMatches(
   given: string,
@@ -163,7 +159,7 @@ export function answerMatches(
     // An answer that IS punctuation would dissolve to '' and match empty input —
     // no such gap exists today, but if one is authored it must stay exact.
     if (key.length === 0) return normalizeAnswer(a) === normalizeAnswer(given);
-    return fold(key) === g;
+    return fold(key) === respellLike(g, fold(key), { fragment: true });
   });
 }
 
@@ -197,10 +193,12 @@ export function normalizeTranslation(s: string): string {
   return foldTypography(s).split(/\s+/).map(stripTokenPunctuation).filter(Boolean).join(' ');
 }
 
-/** True if a typed translation matches any of the accepted German sentences. */
-export function translationMatches(given: string, accepted: string[]): boolean {
-  const g = normalizeTranslation(given);
-  return accepted.some((a) => normalizeTranslation(a) === g);
+/** True if a typed translation matches any of the accepted German sentences, in either of two
+    equal spellings. Pass both sides as written: a sentence head is read off the punctuation. */
+export function translationMatches(given: string, accepted: readonly string[]): boolean {
+  return accepted.some(
+    (a) => normalizeTranslation(a) === normalizeTranslation(respellLike(given, a)),
+  );
 }
 
 /**
@@ -212,7 +210,8 @@ export function normalizeDictation(s: string): string {
   return normalizeAnswer(s.replace(/[.,!?;:„“”"«»'’…–—-]/g, ' '));
 }
 
-/** True if a typed dictation matches any of the accepted German sentences. */
+/** True if a typed dictation matches any of the accepted German sentences. Spelling is what a
+    dictation drills, so an equal spelling counts only where the item lists it in `accept`. */
 export function dictationMatches(given: string, accepted: string[]): boolean {
   const g = normalizeDictation(given);
   return accepted.some((a) => normalizeDictation(a) === g);
