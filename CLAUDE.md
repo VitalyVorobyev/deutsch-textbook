@@ -24,6 +24,7 @@ do not understand is a rule to go read**, not a rule to guess at. The full doc m
 | If you are… | Read first |
 | --- | --- |
 | writing or revising a **topic article** (`## Erklärung` structure, paragraph size, `Kurz gesagt`, the native-language prose-review loop) | [`docs/authoring/article-prose.md`](docs/authoring/article-prose.md) |
+| writing or editing **any explanation text** (`explain`, notes, article halves) — the banned metaphors and what to write instead | [`docs/authoring/explanation-style.md`](docs/authoring/explanation-style.md) |
 | authoring or editing an **exercise item** (any type, `key_tokens`, item mix, placement sets, vocab entries) | [`docs/authoring/item-authoring.md`](docs/authoring/item-authoring.md) |
 | choosing or adding a **`focus` tag** | [`docs/authoring/focus-tags.md`](docs/authoring/focus-tags.md) |
 | changing anything in **`src/lib/`** | [`docs/architecture/runtime-contracts.md`](docs/architecture/runtime-contracts.md) |
@@ -40,6 +41,7 @@ do not understand is a rule to go read**, not a rule to guess at. The full doc m
 | deciding **what a unit owns** and what it may not touch, with which frozen identities | [`docs/curriculum/a2-b1.md`](docs/curriculum/a2-b1.md) · [`b1-b2.md`](docs/curriculum/b1-b2.md) |
 | adding a **grammar-inventory row**, a `claims:` citation or an external **Strukturenliste** | [`data/strukturenlisten/README.md`](data/strukturenlisten/README.md) · [ADR 0004](docs/adrs/0004-completeness-is-evidence-contracts.md) |
 | writing or changing **any document** — developer or user-facing | [`docs/README.md`](docs/README.md) |
+| handing work to **an agent**, or being one | [`docs/team.md`](docs/team.md) · [`.claude/agents/`](.claude/agents/) |
 | committing, opening a **PR**, answering a review or **merging** | the `pr-cycle` skill |
 | cutting a **release** (only when the owner asks) | the `cut-release` skill |
 | shipping a **new topic or unit** end to end | the `ship-topic` skill |
@@ -78,11 +80,18 @@ do not understand is a rule to go read**, not a rule to guess at. The full doc m
 - Content instruments, importers and app commands are in the `CLAUDE.md` of the directory they serve.
 - `bun tauri dev` / `bun tauri build` — desktop app (Tauri v2 shell in `src-tauri/`; needs Rust). Release: push a plain `vX.Y.Z` tag and `.github/workflows/release.yml` builds Windows, Linux and macOS installers. **One release per batch, never per PR**: a PR writes its CHANGELOG lines under `## [Unreleased]`, bumps no version and pushes no tag; the release PR folds them into one heading, bumps `package.json`, `tauri.conf.json` and `Cargo.toml`, and is tagged when the owner calls it. Keep the site base-path-agnostic, and call Tauri JS APIs only behind `isTauri()` (`src/lib/syncdir.ts`).
 
+## The team → [`docs/team.md`](docs/team.md)
+
+- **The main session leads; six project agents do the work**: `course-author`, `language-editor`, `course-reviewer`, `app-engineer`, `audio-producer`, `steward` (`.claude/agents/`).
+- **At most three at once, on files that do not overlap, each writer in its own worktree.** Agents commit locally; only the lead pushes, merges, and writes the changelog, ledger, queue, backlog and roadmap.
+- **Nobody reviews their own work**, and the lead reads every diff before it ships.
+
 ## Rules that apply everywhere
 
 ### Language discipline
 - German orthography must be perfect: ä/ö/ü/ß always (never ae/oe/ue/ss), nouns capitalized.
 - Russian and English explanation text must be complete and idiomatic — never machine-translation-ese, never transliteration.
+- **Say it as a native teacher would; the course's private metaphors are banned** (a word that *takes* or *carries*, *the wall*, *bare*, *chunk*, *graded is*, and their Russian and Ukrainian copies). → [`docs/authoring/explanation-style.md`](docs/authoring/explanation-style.md)
 - **A half that mirrors a sibling half's rhetoric sentence-for-sentence is a calque, and no gate can see it.** Diagnose with the `textbook-text-reviewer` skill, repair with `textbook-text-editor`. → [`docs/authoring/article-prose.md`](docs/authoring/article-prose.md)
 - **CEFR discipline**: in a topic at level X, German examples and exercise items use only grammar and vocabulary at or below X. An A2 article must be fully readable by an A2 learner.
 - Every German example sentence gets EN and RU translations.

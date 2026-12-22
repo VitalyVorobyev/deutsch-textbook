@@ -38,20 +38,29 @@ export function loadQueue(root: string): Queue {
 export function serializeQueue(queue: Queue): string {
   const entries = [...queue.entries].sort((a, b) => idNumber(a.id) - idNumber(b.id));
   const filed = [...new Set(queue.reports_filed ?? [])].sort();
+  const last = highestId(queue);
   return (
     '# Findings, requests and questions between the owner and Claude (ADR 0014). Written by\n' +
     '# Redaktion and by `bun run queue`; `waiting` says whose turn it is, and a resolved entry is\n' +
     '# deleted.\n' +
     YAML.stringify(
-      { version: 1, entries, ...(filed.length ? { reports_filed: filed } : {}) },
+      {
+        version: 1,
+        ...(last ? { last_id: formatId(last) } : {}),
+        entries,
+        ...(filed.length ? { reports_filed: filed } : {}),
+      },
       { lineWidth: 0 },
     )
   );
 }
 
 const idNumber = (id: string): number => Number(id.slice(2));
-const nextId = (queue: Queue): string =>
-  `q-${String(Math.max(0, ...queue.entries.map((e) => idNumber(e.id))) + 1).padStart(4, '0')}`;
+const formatId = (n: number): string => `q-${String(n).padStart(4, '0')}`;
+/** The highest id ever given out: the stored one, or a higher one an entry already carries. */
+const highestId = (queue: Queue): number =>
+  Math.max(0, idNumber(queue.last_id ?? 'q-0'), ...queue.entries.map((e) => idNumber(e.id)));
+const nextId = (queue: Queue): string => formatId(highestId(queue) + 1);
 
 function save(root: string, queue: Queue): void {
   const path = join(root, QUEUE_FILE);
@@ -120,7 +129,11 @@ export function closeEntry(root: string, id: string): QueueResult {
   const queue = loadQueue(root);
   if (!queue.entries.some((e) => e.id === id))
     return { ok: false, error: `${id} is not in the queue` };
-  save(root, { ...queue, entries: queue.entries.filter((e) => e.id !== id) });
+  save(root, {
+    ...queue,
+    last_id: formatId(highestId(queue)),
+    entries: queue.entries.filter((e) => e.id !== id),
+  });
   return { ok: true };
 }
 

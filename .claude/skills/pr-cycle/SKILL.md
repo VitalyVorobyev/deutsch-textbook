@@ -13,15 +13,23 @@ small change, and exactly **one PR is open per session**.
 - Branch off a fresh `main`. Never commit on `main`.
 - Bundle a whole phase into one PR: all repair waves of one kind, or all grading rulings with the
   drills they justify. Do not split work into PRs smaller than about an hour of authoring.
-- While one PR waits on CI, prepare the next batch on a **local** branch off `main`. Commit it,
-  but do not push it and do not open its PR until the open one has merged.
-- Never stack PRs on each other.
+- While one PR waits on CI, the next batches are prepared on **local** branches off `main`, by the
+  lead or by agents in their own worktrees ([`docs/team.md`](../../../docs/team.md)). They are
+  committed, but not pushed until the open PR has merged.
+- Never stack PRs on each other. Before opening the next one, rebase its branch on the new `main`
+  and run the gates again: two changes that were each green can fail together.
+- Agents hand in the text for `CHANGELOG.md`, the review ledger, the queue and the backlog. The lead
+  writes it on the branch after the rebase, so parallel branches never conflict there.
 
 ## 2. Gates, before every push
 
 ```sh
-bun run validate && bun test tests/ && bun run check && bun run lint && bun run fmt:check
+bun run validate & bun run check & bun run lint & wait    # then
+bun test tests/ & bun run fmt:check & wait
 ```
+
+Read the exit code of each one (`cmd; echo "validate $?"`), never only the last. Keep it at three at
+once: other sessions share the machine.
 
 Add `bun run build` when pages, components or content collections changed. Add
 `bun run tonwerk:check && bun run tonwerk:test` when `apps/tonwerk/ui` changed. Run

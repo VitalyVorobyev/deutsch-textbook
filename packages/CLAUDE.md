@@ -5,7 +5,7 @@ Claude Code loads this file when you work in this directory; the root [`CLAUDE.m
 **Where the code lives.** A Bun workspace. `content/` and `data/` stay at the root because they
 belong to no single app, and the learner app is the **root package** — Astro requires its content
 collections under the project root (the reason is recorded beside `workspaces` in `package.json`).
-Four packages, divided by what may be imported where:
+Five packages, divided by what may be imported where:
 
 | Package | What it is | May it touch `node:fs`? |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ Four packages, divided by what may be imported where:
 | `@da/grading` | does this answer count: `cloze`, `production`, `worddiff` | **no** |
 | `@da/content` | reads the corpus: the graph, elements, all measurements, the payload | yes |
 | `@da/ui` | the theme layer on `@vitavision/ui` (ADR 0011): source globs, preview styles, domain primitives | **no** |
+| `@da/renderers` | read-only React previews of articles, exercise sets, readings and vocab decks, for Redaktion; no learner storage or progress | **no** — bundled into the webview |
 
 `@da/content` exports **per module, never a barrel** — `@da/content/focus-tags` must cost a browser
 importer nothing. A pure value in an fs-opening module leaks the filesystem into the client bundle

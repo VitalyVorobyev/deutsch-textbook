@@ -83,8 +83,18 @@ describe('the shared queue', () => {
     });
     expect(next).toMatchObject({ entry: { id: 'q-0004' } });
     const text = readFileSync(join(ROOT, QUEUE_FILE), 'utf8');
-    expect(text.indexOf('q-0001')).toBeLessThan(text.indexOf('q-0003'));
-    expect(text.indexOf('q-0003')).toBeLessThan(text.indexOf('q-0004'));
+    expect(text.indexOf('- id: q-0001')).toBeLessThan(text.indexOf('- id: q-0003'));
+    expect(text.indexOf('- id: q-0003')).toBeLessThan(text.indexOf('- id: q-0004'));
+  });
+
+  test('closing the newest entry does not free its id', () => {
+    reset();
+    const file = (text: string) =>
+      fileEntry(ROOT, { type: 'finding', target: { topic: 't' }, from: 'claude', text }, GRAPH);
+    file('a');
+    file('b');
+    closeEntry(ROOT, 'q-0002');
+    expect(file('c')).toMatchObject({ entry: { id: 'q-0003' } });
   });
 
   test('a target must name something that exists', () => {

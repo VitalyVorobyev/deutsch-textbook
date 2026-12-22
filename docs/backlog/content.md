@@ -14,17 +14,17 @@ Course content: articles, items, probes, vocabulary, readings and their language
   (`a1/wortbildung-ausblenden:translate-fahrerin`,
   `a2/freunde-feste-produktion:uebersetzen-transfer-blumen-karte`). First step: list the translate
   items whose answer holds a name with more than one German spelling.
-- **P26-11 · B1 has eight drill sets** against A2's thirteen (`grep -l '^role: drill'
-  content/exercises/b1/*.yaml`), so the remediation channel is still thinner there. B1 depth
-  reads median 7 items per confusion, 2 tags at ≤3 items, 1 tag in a single file
-  (`bun scripts/grammar-depth.ts B1`). New drills also raise the floors in
+- **P26-11 · B1 has fewer drill sets than A2** (`grep -l '^role: drill'
+  content/exercises/{a2,b1}/*.yaml`), so the remediation channel is thinner there. Depth per
+  confusion is `bun scripts/grammar-depth.ts B1`; new drills also raise the floors in
   `tests/grammar-depth.test.ts`. Stable misconceptions in the 2026-10-17 audit, each a candidate:
   *zu* after a modal (`a2/infinitiv-mit-zu:mc-modal-ohne-zu`, 8/10 wrong), verb second after
   *während* (`b1/erfahrungen-erzaehlen:uebersetzen-waehrend-regen`, 11/12), a dropped copula in
   *zwar … aber* (`b1/meinung-medien:uebersetzen-zwar-aber`, 7/8), *einladen an/auf* for *zu*.
-- **P26-12 · B1 pretests carry no focus tags** (A1 27, A2 72, B1 0 tagged items). Nothing is
-  mis-measured — pretests are never weakness evidence — but an instrument reading pretest tags sees
-  one blind level. Decide the convention, then make the three levels match.
+- **P26-12 · B1 and B2 pretests carry no focus tags**, A1 and A2 pretests do
+  (`grep -c 'focus:' content/exercises/*/*pretest.yaml`). Nothing is mis-measured — pretests are
+  never weakness evidence — but an instrument reading pretest tags sees two blind levels. Decide the
+  convention, then make the levels match.
 - **P18-3 · B1.1–B1.2 competences without delayed evidence.** One three-variant family per
   competence is the contract. First step: list each unit's points against its shipped families, and
   capture `armedAt` before and after any new one.
@@ -35,13 +35,14 @@ Course content: articles, items, probes, vocabulary, readings and their language
 - **P19-3 · Irrealer Wunsch (*Wenn … doch/nur …!*) has no retrieval item.** B1.8 drills the
   two-clause condition only. First step: one `translate` in a later Konjunktiv II unit pinning the
   one-word form beside *doch*/*nur*.
-- **P18-4 · RU/UK produktion-set titles say «Продукция»/«Продукція»** (goods, not speech) on all
-  seven B1 `*-produktion` sets. Retitle all seven in one pass or none.
+- **P18-4 · RU/UK produktion-set titles say «Продукция»/«Продукція»** (goods, not speech) on
+  some A1, A2 and B2 `*-produktion` sets (`grep -rln 'Продукц' content/exercises`). Retitle all of
+  them in one pass or none.
 - **P18-2 · `Kurz gesagt` runs ~145 words** in `a2/freunde-feste` and `a2/arbeit-beruf` against the
   ~100 target (`bun scripts/prose-shape.ts content/topics --worst`).
-- **P20-2 · Thin A1 backfill.** `du-sie` and `perfekt-satzklammer` rest on one item each, five more
-  points on two (`bun scripts/grammar-depth.ts A1 --thin`). Thicken the `du/Sie` and Perfekt-bracket
-  pair first; never pad.
+- **P20-2 · Thin A1 backfill.** Some confusions sit far below the level median
+  (`bun scripts/grammar-depth.ts A1 --thin`), and `perfekt-satzklammer` has little production.
+  Thicken the two Perfekt tags (`partizip2-a1`, `perfekt-satzklammer`) first; never pad.
 - **P19-6 · A1 listening pack.** 15 original Goethe-style tasks (6/4/5) and two three-variant
   delayed listening families, with audio, transcripts, accessibility text and provenance. Until it
   ships, public copy describes exam practice as reading, writing and speaking only.
@@ -49,14 +50,14 @@ Course content: articles, items, probes, vocabulary, readings and their language
   `gefuehle-reflexive-verben-b1` 16, `beziehungen-familie-b1` 13, `verben-handlungen-b1-*` 23,
   `redemittel-chunks-a2` 6, then a tail. A judgement pass — some are legitimate disambiguating
   parentheticals — lowering each deck's ratchet row in the same commit.
-- **P25-10 · The «рівно як» / «ровно как» idiom** — a calque of "exactly like" — across vocab and
-  A2/B1 exercises (`grep -rn 'рівно як\|ровно как' content`). One file-scoped pass, each
+- **P25-10 · The «рівно як» / «ровно как» idiom** — a calque of "exactly like" — across vocab,
+  articles and exercises (`grep -rn 'рівно як\|ровно как' content`). One file-scoped pass, each
   replacement read in context.
 - **C6-2 · `tatsächlich` stress.** `content/vocab/meinung-medien.yaml` has initial `ˈtaːtzɛçlɪç`; a
   review argued for `taːtˈzɛçlɪç`. Settle against Duden's primary entry, then apply to other
   `-lich` adjectives built on a compound.
-- **CON-3 · B1 competences that do not survive the delay.** Seven B1 rows retain 0–20% at 21–30
-  days: adjektiv-nomen, irreale-bedingung, lassen-verwendung, partizip-adjektiv,
+- **CON-3 · B1 competences that do not survive the delay.** Seven B1 rows have been weak on
+  delayed probes: adjektiv-nomen, irreale-bedingung, lassen-verwendung, partizip-adjektiv,
   relativ-praeposition, passiv-modal, praeteritum-vollverben (`bun run progress:audit --profile
   vitaly`, *Retention by competence*). Each row except passiv-modal now has a remediation drill
   and a further probe family armed by that drill's items alone, so the next three readings of
@@ -73,12 +74,13 @@ Course content: articles, items, probes, vocabulary, readings and their language
 - **CON-5 · Original B1 practice sets.** `/pruefung/b1` serves the official sets only where the
   materials are local, so a clean build has nothing to practise there.
 - **CON-10 · Roll the task shape out** ([ADR 0016](../adrs/0016-lessons-are-tasks-and-a-cast-carries-them.md)).
-  Two topics are converted. `a2/freunde-feste-aufgabe` is a bakery scene with Lena and Mira.
+  Every B2 unit is written as tasks; below B2 two topics are converted. `a2/freunde-feste-aufgabe`
+  is a bakery scene with Lena and Mira.
   `b1/gesellschaft-zusammenleben-aufgabe` is a courtyard meeting with Lena and Frau Kern, and
   the first listening probe family, `probe-gesellschaft-zusammenleben-hoeren`, has three recordings
-  of its own. 55 topics are left (A1 12, A2 24, B1 19), every one with a listening item, counted
-  as manifests listing no `-aufgabe` set. Each costs one new scene, a task set and a retired
-  `-hoeren` set. A topic with a listening outcome also needs three probe recordings.
+  of its own. Left are the A1–B1 topics whose manifest lists no `-aufgabe` set
+  (`grep -L -- -aufgabe content/topics/{a1,a2,b1}/*.topic.yaml`). Each costs one new scene, a
+  task set and a retired `-hoeren` set. A topic with a listening outcome also needs three probe recordings.
   - **The evidence comes first.** The pilots exist to take listening off its 97% ceiling. Before
     converting in batches, read the two task sets in `bun run progress:audit --profile vitaly`
     once they have been done.
@@ -89,20 +91,18 @@ Course content: articles, items, probes, vocabulary, readings and their language
     Mira and Frau Kern can be told apart is therefore the owner's judgement from listening. The
     figure cannot answer it.
   - First step: the audit read, then the remaining B1 topics in batches of three.
-- **CON-9 · Settle the cast's continuity debt** (`data/speaker-registry.yaml`, ADR 0016). 14 refs
-  in `continuity_pending` name a cast member without having been read against the record. They
-  are 7 recordings and the set that uses each one: `ls-relativsaetze-produktion-01`,
-  `ls-menschen-familie-02`, `ls-infinitiv-mit-zu-produktion-01`, `ls-dativ-produktion-01`,
-  `ls-alltag-tagesablauf-01`, `ls-arbeit-beruf-01` and `ls-modalverben-01`. Each is a different
-  person under a cast name. Examples: Frau Kern at a Makler with her mother living with her; Mira
-  with a partner and a child, or checking parcels for a Frau Behrens; Timo as a new flatmate; and
-  Lena, for whom getting up at nine is early, against the serial's alarm at four. Renaming a
-  speaker means re-recording, so each one is renamed to a role when its topic is converted
-  (CON-10), which replaces the recording anyway. 104 more named speakers belong to nobody
-  (`legacy_names`). Lower the ceilings in `tests/characters.test.ts` in the change that clears an
-  entry. The legacy name Jonas recurs beside the cast (Lena's brother or friend, Mira's helper)
-  while Timo speaks through the voice catalogued as `jonas`. A conversion that meets Jonas renames
-  him too. First step: none of its own; each conversion clears its topic's pair.
+- **CON-9 · Settle the cast's continuity debt** (`data/speaker-registry.yaml`, ADR 0016). The
+  refs in `continuity_pending` name a cast member without having been read against the record: each
+  is a recording and the set that uses it, and in each the speaker is a different person under a
+  cast name. Examples: Frau Kern at a Makler with her mother living with her; Mira with a partner
+  and a child, or checking parcels for a Frau Behrens; Timo as a new flatmate; and Lena, for whom
+  getting up at nine is early, against the serial's alarm at four. Renaming a speaker means
+  re-recording, so each one is renamed to a role when its topic is converted (CON-10), which
+  replaces the recording anyway. The named speakers who belong to nobody are `legacy_names`. Lower
+  the ceilings in `tests/characters.test.ts` in the change that clears an entry. The legacy name
+  Jonas recurs beside the cast (Lena's brother or friend, Mira's helper) while Timo speaks through
+  the voice catalogued as `jonas`. A conversion that meets Jonas renames him too. First step: none
+  of its own; each conversion clears its topic's pair.
 - **CON-13 · Cast names in places the validator does not read.** The cast check reads speakers
   and reading texts; exercise prompts, articles and vocabulary examples are outside it
   (`packages/content/src/characters.ts`). There a cast name is sometimes somebody else: Timo
@@ -121,25 +121,26 @@ Course content: articles, items, probes, vocabulary, readings and their language
     under the courtyard's bike roof, is the candidate fifth cast member. He has no record: he
     stays described, never voiced, until a task needs him (ADR 0016, 0018), and the first text
     that needs him adds the record with the facts episodes 1, 4 and 6 state.
-  - **A B2 serial** waits on the first B2 units (CON-11): the same rule holds, each episode on a topic
-    of its own, recycling one the learner has met.
+  - **A B2 serial** is not started: the same rule holds, each episode on a B2 topic of its own,
+    recycling one the learner has met.
   - **Narration** of the serial belongs to the narration plan (TON-5), not here.
-- **CON-11 · Author B2.8 `konsum-gestaltung`** ([contract](../curriculum/b1-b2.md#units)),
-  the eighth B2 unit; the other five follow in path order, one per PR. B2.2
-  `beziehungen-generationen` is the structural model: its sets, its probe families and its
-  listening probe family, and a scene in which two cast members talk to each other. First step:
-  the `ship-topic` skill, with a story beat for the owner to choose before any prose, and the
-  unit's inventory rows claiming the entries its contract names (`bun scripts/structures.ts B2`).
-- **CON-14 · A unit authored as tasks has no place for its scene in the listening plan.** The
-  validator wants every atlas unit's first artifact to be `ls-<unit>-01`
-  (`scripts/validate.ts`, the units-row check), so B2.1's task set plays
-  `ls-sprache-verstaendigung-01` from the units row and has no `-aufgabe` collection; the
-  collection checks (`serves`, `questions`, speaker count) therefore do not run on it. First
-  step: let a units row name a task set's recording as its collection, before B2.2.
-- **CON-15 · The B2.1 reading runs 268 words** against the validator's "keep these concise"
-  warning (`bun run validate`), and three of its four questions carry the writing outcome
-  `aeusserung-wiedergeben`. First step: decide what an intensive reading is at B2 — a longer
-  text is what the level asks for — and set the warning's bound per level.
+- **CON-11 · Author B2.9 `arbeitswelt`** ([contract](../curriculum/b1-b2.md#units)); the later
+  B2 units follow in path order, one per PR. B2.2 `beziehungen-generationen` is the structural
+  model: its sets, its probe families and its listening probe family, and a scene in which two cast
+  members talk to each other. First step: the `ship-topic` skill, with a scene the lead chooses from
+  the character records and names in the pull request, and the unit's inventory rows claiming the entries its contract names
+  (`bun scripts/structures.ts B2`).
+- **CON-14 · A unit authored as tasks has no collection for its scene in the listening plan.**
+  The validator wants a units row's recording to be `ls-<unit>-01` (`scripts/validate.ts`, the
+  units-row check), so each B2 task set plays a units-row recording and has no `-aufgabe`
+  collection (`data/listening-plan.yaml`); the collection checks (`serves`, `questions`, speaker
+  count) therefore do not run on it. First step: let a units row name a task set's recording as its
+  collection.
+- **CON-15 · The B2 readings trip the length warning.** Every B2 intensive reading draws the
+  validator's "keep these concise" warning (`bun run validate`), and three of the four questions of
+  the B2.1 reading carry the writing outcome `aeusserung-wiedergeben`. First step: decide what an
+  intensive reading is at B2 — a longer text is what the level asks for — and set the warning's
+  bound per level.
 - **CON-12 · Transcribe the B2 Sprachhandlungen** from the BAMF goal catalogue for the
   Berufssprachkurse (held locally as `docs/GeotheInstitute/bamf_lernzielkatalog_bsk.pdf`, 248
   pages, [ADR 0024](../adrs/0024-b2-denominators-are-compiled-from-free-sources.md)). It becomes
@@ -149,32 +150,32 @@ Course content: articles, items, probes, vocabulary, readings and their language
 
 Findings on single files, below the material bar, live in the shared queue (`bun run queue`,
 [ADR 0014](../adrs/0014-material-governance.md)), not here.
-- **CON-16 · Topic shape: 64 of 64 topics miss at least one rule of the target shape**
+- **CON-16 · Topic shape: every topic misses at least one rule of the target shape**
   ([authoring-checklists.md](../authoring/authoring-checklists.md#topic-shape-the-target-every-topic-converges-on)),
   so the Übungen tab does a different job from topic to topic. Evidence:
-  `bun run activity:audit --shape`. Open, in order:
+  `bun run activity:audit --shape`, which counts conformance per level and lists each topic's
+  misses. Open, in order:
   1. *The last mixed application set*: `a1/erste-schritte-produktion`, the one entry left in
      `MIXED_APPLICATION_PENDING`. Its only item is the spelling `speak` item, so moving it would
      leave the topic with no application set at all. Written items come first, authored and
      reviewed as any others; the `speak` item then moves to `a1/erste-schritte-sprechen` with its
      `ITEM_MOVES` entry.
-  2. *Anwenden is thin once split*: `application-size` (5–12 items) holds in 4 of 12 A1 topics,
-     11 of 25 A2 and 20 of 20 B1; `application-written` (at least 2 `translate` and 1 `write`) in
-     1 of 12 A1, 14 of 25 A2 and 19 of 20 B1 (`bun run activity:audit --shape` lists the topics).
-     The B1 gap is `geld-vertraege`, which has five `translate` items and no `write` because the
-     unit's contract gives it no writing outcome: the rule or the contract decides it, not another
-     item. A1 and A2 need new written items, authored and reviewed as any others.
-  3. `task-schreiben` (51 of 52 topics from A2) and `task-sprechen` (4 A1 topics: `akkusativ`,
+  2. *Anwenden is thin once split*: `application-size` (5–12 items) and `application-written` (at
+     least 2 `translate` and 1 `write`) fail across much of A1 and A2. The B1 written gap is
+     `geld-vertraege`, which has `translate` items and no `write` because the unit's contract gives
+     it no writing outcome: the rule or the contract decides it, not another item. A1 and A2 need
+     new written items, authored and reviewed as any others.
+  3. `task-schreiben` (almost every topic from A2) and `task-sprechen` (A1 `akkusativ`,
      `artikel-genus`, `erste-schritte`, `wortbildung`).
 - **CON-17 · Formen & Muster programme.** The pattern family covers verb principal parts, plurals,
-  government, collocations and Redemittel, but nothing drills place and time prepositions,
-  adjective endings, word order or confusable words, and Muster has no A1 or B2 entry. The
-  learner's weakest retention sits exactly there (`bun run progress:audit --profile <slug>`:
+  government, collocations, Redemittel and sentence transformations, but no card drills place and
+  time prepositions, adjective endings or confusable words, and Muster has no B2 entry and few at
+  A1. The learner's weakest retention sits exactly there (`bun run progress:audit --profile <slug>`:
   `praeteritum-vollverben`, `partizip-adjektiv`, `passiv-modal`, `verb-kasus`, `wo-wohin`,
   `adjektiv-unbestimmt`). In order, one PR each:
-  1. *Grow the three decks* — `bun run muster:coverage` shows Rektion complete through B1 and
+  1. *Grow the decks* — `bun run muster:coverage` shows Rektion complete through B1 and
      Redemittel on every DTZ Handlung. Open: the B2 valence entries (B2 must first be allowed in
-     `MUSTER_LEVELS`), A1 entries in all three decks, Kollokation by topic field.
+     `MUSTER_LEVELS`), A1 entries in the decks, Kollokation by topic field.
   2. *New kinds*, each a schema and grader change under an ADR amending
      [0029](../adrs/0029-pattern-cards-are-a-second-card-family.md): `praeposition` (wo/wohin,
      two-way, *am/im/um*, *bis/zwischen*), `deklination` (adjective and participle endings),

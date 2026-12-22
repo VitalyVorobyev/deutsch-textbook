@@ -73,9 +73,10 @@ Graders, validators, measurements and the progress audit. The format and the ID 
   has practice* from the unfiltered list.
 - **P22-12 · The positional-option rule cannot see a bare ordinal**
   (`src/lib/option-references.ts`); needs sense disambiguation.
-- **P24-8 · `bun run gen:ipa` writes a duplicate `ipa:` key when a comment precedes the field**, and
-  YAML keeps the last one, silently replacing a reviewed transcription. Until fixed, run it with
-  `--only <deck>`. Make the writer idempotent, and make duplicate keys fail `bun run validate`.
+- **P24-8 · `bun run gen:ipa` writes a duplicate `ipa:` key when a comment precedes the field**,
+  and the deck then fails to parse (`scripts/gen-ipa.ts` looks for an existing `ipa:` only on the
+  line after `de`). Until fixed, run it with `--only <deck>`. First step: make the writer
+  idempotent.
 - **P24-9 · Article comprehensibility is measured but uncalibrated.**
   `bun scripts/comprehensibility.ts --rank` has never been checked against the owner's
   felt-difficulty list. Then learner evidence: a per-topic pretest → first-practice accuracy delta in

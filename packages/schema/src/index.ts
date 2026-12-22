@@ -2841,9 +2841,11 @@ export const queueNoteSchema = z
   })
   .strict();
 
+const queueIdSchema = z.string().regex(/^q-\d{4,}$/, 'is q- and a number, e.g. q-0007');
+
 export const queueEntrySchema = z
   .object({
-    id: z.string().regex(/^q-\d{4,}$/, 'is q- and a number, e.g. q-0007'),
+    id: queueIdSchema,
     type: z.enum(QUEUE_TYPES),
     target: queueTargetSchema,
     waiting: z.enum(QUEUE_PARTIES),
@@ -2857,6 +2859,12 @@ export type QueueEntry = z.infer<typeof queueEntrySchema>;
 export const queueSchema = z
   .object({
     version: z.literal(1),
+    /**
+     * The highest id ever given out. A closed entry is deleted, so without it the newest id would
+     * be used again for something else; and two branches that both file an entry conflict on this
+     * line instead of merging two entries under one id.
+     */
+    last_id: queueIdSchema.optional(),
     entries: z.array(queueEntrySchema),
     /**
      * Every in-app report ever filed, open or closed (ADR 0027). A closed entry is deleted, so its

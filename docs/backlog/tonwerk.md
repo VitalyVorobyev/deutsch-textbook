@@ -6,20 +6,22 @@ The studio's contract is [ADR 0012](../adrs/0012-editorial-tools-and-the-tonwerk
 ## Doing, in order
 
 The owner has put the studio first and the learner integration after it. The roster and the editor
-come first so that the course's audio is produced in the finished tool. Characters enter lessons
-after this queue, cast from the character records
+come first so that the course's audio is produced in the finished tool. Recordings are cast from the
+character records
 ([ADR 0016](../adrs/0016-lessons-are-tasks-and-a-cast-carries-them.md)).
 
-- **TON-5 · Produce, then wire into learning.** Every one of the 243 `audio-comprehension`
-  items plays a recording (`grep -rh "^ *recording:" content/exercises | wc -l` gives 243), and
-  every recording the listening plan names is published; all 85 `listen` items still speak in the
-  browser's voice, and no Lesetext has narration.
+- **TON-5 · Produce, then wire into learning.** Every `audio-comprehension` item plays a
+  recording, its own or its task set's, and every recording the listening plan names is published
+  (`bun run listening:inventory`); the `listen` items still speak in the browser's voice, and no
+  Lesetext has narration.
   After an answer, an `audio-comprehension` item already replays any one line, follows the
   transcript and plays slower; every published recording carries turn cues. The roster speaks
   through its designed voices on `qwen_tts_designed` (ADR 0013), and a dialogue publishes on its
   automatic QA with `scene publish-checked`.
-  - **Production order:** narrations, then recasting the 40 published dialogues from their
-    presets to the roster.
+  - **Production order:** narrations, then recasting the published dialogues still on preset
+    voices to the roster.
+  - **Narrations need a publisher.** `scene publish` refuses a `narration` scene
+    (`scene/publish.py`, gate `kind`), so nothing writes `content/reading-audio/`.
   - **Learner app:** `listen` items may cut a turn from a recording instead of TTS.
   - **Narrations need a plan first.** No file lists which readings should be narrated, so
     Redaktion's census cannot show them as absences the way it shows planned scenes (ADR 0014).
@@ -30,16 +32,16 @@ after this queue, cast from the character records
 - **TON-6 · Recast from the character records.** Each cast member speaks through one roster voice
   that speaks nobody else, and the other roster voices speak the walk-on roles. No new voice is
   designed ([ADR 0018](../adrs/0018-the-twelve-roster-voices-are-the-whole-pool.md)). Every
-  level-owned recording (checkpoints, placements, Prüfung sets) is cast that way. 37 topic
-  recordings still break the rule and wait in `recast_pending` (`data/speaker-registry.yaml`).
+  level-owned recording (checkpoints, placements, Prüfung sets) is cast that way. The topic
+  recordings that still break the rule wait in `recast_pending` (`data/speaker-registry.yaml`).
   Each recast re-synthesises the recording and removes its entry, and the ceiling in
   `tests/characters.test.ts` drops with it. A recast revises the scene still held in the engine
   store. It adopts the walk-on voice for the breaking roles only, then renders, runs QA and
   publishes with `scene publish-checked --yes --repo <root>`. The script stays word for word.
   Converting a topic to a task set (CON-10) replaces its recordings, so a topic recording is worth
   recasting only when its conversion is far off. At least one third of each level's recorded
-  listening time stays with walk-on voices (`bun run listening:inventory`; today A1 59%, A2 85%,
-  B1 61%). First step: none until CON-10's order is set; then recast the topics it leaves for last.
+  listening time stays with walk-on voices (`bun run listening:inventory`). First step: none until
+  CON-10's order is set; then recast the topics it leaves for last.
 
 - **TON-7 · Rename the two cast voice ids at the recast**
   ([ADR 0026](../adrs/0026-a-cast-voice-is-shown-under-its-characters-name.md)): `jonas` → `timo`,
@@ -59,21 +61,12 @@ after this queue, cast from the character records
   `pause_after_ms` (~1.4 s dead air at a normal turn).
   Both re-synthesise, so pay for them when the published dialogues are recast to the designed
   voices (TON-5). Measure words per second of voiced audio (the preset voice's median is 2.92 in the `voices-2026-10-31` run's `run.json`).
-- **P22-10 · Twelve of the 40 published recordings miss their planned window.** The Bibliothek
-  marks them *zu kurz* or *zu lang* (`ls-arbeit-beruf-01` runs 24 s against 40–50,
+- **P22-10 · Some published recordings miss their planned window**, most of them at A2. The
+  Bibliothek marks them *zu kurz* or *zu lang* (`ls-arbeit-beruf-01` runs 24 s against 40–50,
   `ls-lernen-zukunft-01` 44 s against 65–85). Fix the script, never the window, in the recast to
   the designed voices that re-synthesises them anyway (TON-5).
-- **P22-15 · Tonwerk cannot author a `uk` half**, so the 246 hand-authored `uk` fields exist only
-  in the published YAML. Add the column to the question editor and `uk` to `draft_prompt`.
 - **P22-6 · Freesound URLs are matched by prefix** (`sources.py`). Parse the URL and require the
   sound-id segment to equal `sound_id`.
-- **TON-9 · A render tree copies its files out of the asset store**, so every render is stored
-  twice (`_publish_artifacts` in `graph/render.py` uses `shutil.copyfile`; the trees held 13 GB of
-  bytes already under `assets/`). On APFS a clone costs nothing and stays an independent file:
-  copy with `cp -c` or `clonefile`, falling back to a plain copy elsewhere. Never a hard link —
-  a re-render writes through it into the store. Second: the store holds takes no kept render
-  uses, and `scene reap` cannot remove them. First step: clone in `_publish_artifacts`, with a test
-  that the copy survives a rewrite of the asset path.
 - **TON-10 · The published A1 and A2 recordings predate the level pace.** A render now multiplies
   every dialogue line by its level's `level_pace` (`data/acoustic-difficulty.yaml`: A1 ×1.085,
   A2 ×1.15, B1 and B2 ×1.0, from `atlas-listening measure-pace` over the official Hören recordings
@@ -86,3 +79,13 @@ after this queue, cast from the character records
   owner's call (P22-10 says the script). The 31 published before scenes (`cue_source: whisper-aligned`; A1 10, A2 21) need
   re-synthesis: convert, cast and render them in the recast to the roster (TON-5), where the level
   pace applies by itself. First step: the A2 re-render.
+- **TON-11 · The asset store never lets go of a take no kept render uses**, and `scene reap` cannot
+  remove one. First step: list the takes that no render manifest, scene or evaluation names, with
+  their size, before writing any deletion.
+- **TON-12 · ADR 0013 says speaker and pace QA gate publishing; the code only reports them**
+  (`graph/scene_qa.py`). Speaker similarity separates men from women and little else (CON-10), so the
+  code may be right. Decide it with a new ADR or a gate.
+- **TON-13 · Narration has no way to be published.** `scene publish` refuses a `narration` scene, the
+  `narrate-reading-text` skill sends its reader to an exporter that does not exist, and the validator
+  does not read `content/reading-audio/`. First step: the publisher, before the narration plan of
+  TON-5 is worked.

@@ -13,7 +13,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.2
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -47,7 +47,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.2
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -60,7 +60,30 @@ jobs:
 
   # The Python audio engine. A separate job because it shares nothing with the Bun one — no
   # lockfile, no toolchain, no failure mode — and a red engine must not read as a red site.
+  # It takes most of the pipeline's time, so a pull request runs it only when it changes something
+  # the engine or its tests read. `main` always runs it: that run is what a wrong filter meets.
+  engine-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.filter.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: filter
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          run=true
+          if [ -n "$BASE" ]; then
+            changed=$(git diff --name-only "$BASE...HEAD")
+            grep -qE '^(\.github/|apps/tonwerk/|content/(characters|listening)/|packages/schema/|scripts/|data/(audio-provenance/|prompts/|acoustic|listening|speaker|sound))' <<< "$changed" || run=false
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   engine:
+    needs: engine-changes
+    if: needs.engine-changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:

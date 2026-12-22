@@ -26,6 +26,7 @@ to the other where a reader needs to cross, and copies nothing — duplicated te
 | --- | --- |
 | [`overview.md`](overview.md) | The system map: boundaries, pipelines, identities, evidence, storage, delivery |
 | [`roadmap.md`](roadmap.md) | Current direction and the gates in front of it |
+| [`team.md`](team.md) | The lead and the six agents: who does what, and the rules for working in parallel |
 | [`backlog/`](backlog/README.md) | The executable queue, one file per area |
 | [`adrs/`](adrs/README.md) | Foundational decisions, numbered, superseded rather than edited |
 | [`proposals/`](proposals/README.md) | Directions under discussion; each ends in an ADR or is deleted |
@@ -34,6 +35,7 @@ to the other where a reader needs to cross, and copies nothing — duplicated te
 | [`curriculum/b1-b2.md`](curriculum/b1-b2.md) | B2's anchors and the rules every B2 unit inherits; its units once contracted |
 | **Authoring** | |
 | [`authoring/article-prose.md`](authoring/article-prose.md) | How an explanation article is shaped; the paragraph ceiling |
+| [`authoring/explanation-style.md`](authoring/explanation-style.md) | How an explanation sounds in each language: the banned metaphors and what to write instead |
 | [`authoring/item-authoring.md`](authoring/item-authoring.md) | Exercise and vocabulary contracts: `key_tokens`, item mix, placement, vocab entries |
 | [`authoring/focus-tags.md`](authoring/focus-tags.md) | The registered confusion taxonomy, held equal to `focusIntroducedBy` by a test |
 | [`authoring/authoring-checklists.md`](authoring/authoring-checklists.md) | What a finished topic owes; the decision rules and drills-from-progress procedure |

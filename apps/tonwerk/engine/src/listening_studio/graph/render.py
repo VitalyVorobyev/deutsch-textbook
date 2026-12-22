@@ -30,7 +30,6 @@ from __future__ import annotations
 import json
 import logging
 import math
-import shutil
 import tempfile
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -76,7 +75,7 @@ from ..scene.model import (
     SpeechEntry,
     Utterance,
 )
-from .assets import AssetStore, sha256_file
+from .assets import AssetStore, place_copy, sha256_file
 from .nodes import (
     NO_SOUND_ENGINE,
     MixInput,
@@ -1402,7 +1401,7 @@ def _publish_artifacts(
     written: list[Artifact] = []
     for stem_id, asset, _bus in stems:
         target = directory / "stems" / f"{stem_id}.wav"
-        shutil.copyfile(assets.require(asset), target)
+        place_copy(assets.require(asset), target)
         written.append(Artifact(path=target, sha256=asset, kind="stem"))
     for name, asset, kind in (
         ("master.wav", master, "master"),
@@ -1411,7 +1410,7 @@ def _publish_artifacts(
         ("publish.mp3", publish, "publish"),
     ):
         target = directory / name
-        shutil.copyfile(assets.require(asset), target)
+        place_copy(assets.require(asset), target)
         written.append(Artifact(path=target, sha256=asset, kind=kind))
     return written
 
