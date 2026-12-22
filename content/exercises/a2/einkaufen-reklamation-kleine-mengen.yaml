@@ -9,7 +9,7 @@ items:
     outcomes: [produkte-vergleichen]
     type: mc
     focus: wenig-ein-paar
-    instruction: {en: "The recipe needs a neutral small number of tomatoes. Choose the phrase.", ru: "Для рецепта нужно нейтральное небольшое количество помидоров. Выберите выражение.", uk: "Для рецепта потрібна нейтральна невелика кількість помідорів. Оберіть вираз."}
+    instruction: {en: 'The recipe needs a small number of tomatoes. You do not say that it is too few. Choose the phrase.', ru: 'Для рецепта нужно небольшое количество помидоров. Вы просто называете его, без оценки. Выберите выражение.', uk: 'Для рецепта потрібна невелика кількість помідорів. Ви просто називаєте її, без оцінки. Оберіть вираз.'}
     prompt: "Ich brauche ___ Tomaten."
     options: ["ein paar", "wenig", "ein Paar"]
     correct: 0
@@ -27,7 +27,7 @@ items:
     outcomes: [produkte-vergleichen]
     type: mc
     focus: wenig-ein-paar
-    instruction: {en: "Choose the form for an amount that is not counted in units.", ru: "Выберите форму для количества, которое не считают отдельными единицами.", uk: "Оберіть форму для кількості, яку не рахують окремими одиницями."}
+    instruction: {en: 'Choose the form for an amount that you cannot count.', ru: 'Выберите форму для количества, которое не считают поштучно.', uk: 'Оберіть форму для кількості, яку не рахують поштучно.'}
     prompt: "Ich habe heute ___ Zeit."
     options: ["wenig", "wenige", "ein paar"]
     correct: 0
@@ -36,6 +36,6 @@ items:
     outcomes: [produkte-vergleichen]
     type: cloze
     focus: wenig-ein-paar
-    instruction: {en: "Complete all three quantity decisions.", ru: "Дополните все три выражения количества.", uk: "Доповніть усі три вирази кількості."}
+    instruction: {en: 'Complete all three expressions of quantity.', ru: "Дополните все три выражения количества.", uk: "Доповніть усі три вирази кількості."}
     text: "Für die Suppe kaufe ich {{ein paar}} Kartoffeln. Im Laden gibt es heute nur {{wenige}} Angebote, und ich habe außerdem {{wenig}} Geld dabei."
     explain: {en: 'Ein paar Kartoffeln is neutral: "a few potatoes". Nur wenige Angebote means that there are too few offers. You do not count Geld, so it is wenig Geld, without an ending.', ru: 'Ein paar Kartoffeln звучит нейтрально: «несколько картофелин». Nur wenige Angebote значит, что предложений мало. Geld не считают, поэтому wenig Geld, без окончания.', uk: 'Ein paar Kartoffeln звучить нейтрально: «кілька картоплин». Nur wenige Angebote означає, що пропозицій мало. Geld не рахують, тому wenig Geld, без закінчення.'}

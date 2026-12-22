@@ -42,9 +42,9 @@ items:
       failed: ["^falls(?!\\p{L})"]
       retained: ["^wenn(?!\\p{L})", "(?<!\\p{L})alt (falls|wenn)(?!\\p{L})"]
     instruction:
-      en: "wenn or falls? The first event is on the calendar; the second is a case nobody is counting on. One of the two gaps allows both words."
-      ru: "wenn или falls? Первое событие стоит в календаре; второе — случай, на который никто не рассчитывает. Одна из двух лакун допускает оба слова."
-      uk: "wenn чи falls? Перша подія стоїть у календарі; друга — випадок, на який ніхто не розраховує. Одна з двох лакун допускає обидва слова."
+      en: 'wenn or falls? The first thing is certain to happen; the second is only possible. One of the two gaps allows both words.'
+      ru: 'wenn или falls? Первое произойдёт точно, второе только возможно. В один из двух пропусков подходят оба слова.'
+      uk: 'wenn чи falls? Перше станеться точно, друге лише можливе. В один із двох пропусків підходять обидва слова.'
       de: "wenn oder falls? Das erste Ereignis steht im Kalender; das zweite ist ein Fall, mit dem niemand rechnet. Eine der beiden Lücken erlaubt beide Wörter."
     text: "{{Wenn}} die Grundschule im September beginnt, ist meine Tochter sechs Jahre alt. {{Falls|Wenn}} in der Kita kein Platz frei wird, warten wir noch ein Jahr."
     translation:
@@ -91,9 +91,9 @@ items:
       failed: ["(?<!\\p{L})falls wir (?:bekommen|kriegen) (?:keinen|kein|nicht)(?!\\p{L})", "(?<!\\p{L})bekommen (?:dann )?(?:unsere|meine|die) tochter(?!\\p{L})"]
       retained: ["(?<!\\p{L})falls(?!\\p{L})", "(?<!\\p{L})platz bekommen(?!\\p{L})"]
     instruction:
-      en: "A bare eventuality — attach the condition with falls. For 'get' take bekommen."
-      ru: "Голая эвентуальность — присоедините условие союзом falls. Для «получить» возьмите bekommen."
-      uk: "Гола можливість — приєднайте умову сполучником falls. Для «отримати» візьміть bekommen."
+      en: 'This is only a possibility. Use falls. For ''get'' use bekommen.'
+      ru: 'Это только возможно, поэтому используйте falls. «Получить» — bekommen.'
+      uk: 'Це лише можливо, тому використайте falls. «Отримати» — bekommen.'
       de: "Etwas ist möglich, aber nicht sicher — nenne die Bedingung mit falls. Nimm das Verb bekommen."
     prompt_en: "In case we do not get a place, our daughter will stay at home a year longer."
     prompt_ru: "Если места мы вдруг не получим, дочь останется дома ещё на год."
@@ -178,9 +178,9 @@ items:
       failed: ["(?<!\\p{L})volkshochschule damit(?!\\p{L})", "(?<!\\p{L})früh an um(?!\\p{L})"]
       retained: ["(?<!\\p{L})volkshochschule um(?!\\p{L})", "(?<!\\p{L})an damit(?!\\p{L})"]
     instruction:
-      en: "Fill in the connector each purpose clause needs. Look at whether the clause has a subject of its own."
-      ru: "Впишите союз, которого требует каждое придаточное цели. Смотрите, есть ли у придаточного собственное подлежащее."
-      uk: "Впишіть сполучник, якого потребує кожне підрядне мети. Дивіться, чи має підрядне власний підмет."
+      en: 'Fill in the conjunction of purpose in each sentence. Check whether the clause has a subject of its own.'
+      ru: 'Впишите в каждое предложение союз цели. Посмотрите, есть ли у придаточного своё подлежащее.'
+      uk: 'Впишіть у кожне речення сполучник мети. Подивіться, чи має підрядне свій підмет.'
       de: "Ergänze den Konnektor, den jeder Finalsatz braucht. Achte darauf, ob der Satz ein eigenes Subjekt hat."
     text: "Ich besuche einen Kurs an der Volkshochschule, {{um}} meinen Abschluss zu machen. Ich melde mein Kind früh an, {{damit}} es einen Platz in der Kita bekommt."
     translation:
@@ -207,9 +207,9 @@ items:
       retained: ["^damit es(?!\\p{L}).*(?<!\\p{L})lernt /", "/ damit die lehrerin(?!\\p{L}).*(?<!\\p{L})erklärt$"]
     title: "Wozu? — damit oder um … zu"
     instruction:
-      en: "Turn the second sentence into a purpose clause and leave out its modal verb. Count the subjects before you choose the form."
-      ru: "Превратите второе предложение в придаточное цели и уберите из него модальный глагол. Сосчитайте подлежащие, прежде чем выбрать форму."
-      uk: "Перетворіть друге речення на підрядне мети і приберіть із нього модальне дієслово. Порахуйте підмети, перш ніж вибрати форму."
+      en: 'Turn the second sentence into a clause of purpose and leave out its modal verb. First check whether one person does both things or two different people.'
+      ru: 'Сделайте из второго предложения придаточное цели, без модального глагола. Сначала посмотрите, один человек делает оба действия или разные.'
+      uk: 'Зробіть із другого речення підрядне мети, без модального дієслова. Спершу подивіться, одна людина виконує обидві дії чи різні.'
       de: "Mach aus dem zweiten Satz einen Finalsatz und lass sein Modalverb weg. Prüfe zuerst, ob beide Sätze dasselbe Subjekt haben, und wähle dann die Form."
     columns: ["Finalsatz"]
     rows:
@@ -243,9 +243,9 @@ items:
       failed: ["(?<!\\p{L})um (?:\\p{L}+ )*?zu \\p{L}+", "(?<!\\p{L})damit (?:\\p{L}+ ){0,3}?erklärt (?:mir|das|uns|ihr)(?!\\p{L})"]
       retained: ["(?<!\\p{L})damit(?!\\p{L})", "(?<!\\p{L})zeugnis erklärt(?!\\p{L})"]
     instruction:
-      en: "Count the subjects before you choose the form. For 'explain' take erklären, and for the teacher die Lehrerin."
-      ru: "Сосчитайте подлежащие, прежде чем выбрать форму. Для «объяснить» возьмите erklären, для учительницы — die Lehrerin."
-      uk: "Порахуйте підмети, перш ніж вибрати форму. Для «пояснити» візьміть erklären, для вчительки — die Lehrerin."
+      en: 'First check whether one person does both things or two different people. For ''explain'' use erklären, for ''the teacher'' die Lehrerin.'
+      ru: 'Сначала посмотрите, один человек делает оба действия или разные. «Объяснить» — erklären, «учительница» — die Lehrerin.'
+      uk: 'Спершу подивіться, одна людина виконує обидві дії чи різні. «Пояснити» — erklären, «вчителька» — die Lehrerin.'
       de: "Prüfe zuerst, ob beide Teile dasselbe Subjekt haben, und wähle dann die Form. Nimm das Verb erklären und für die Lehrkraft die Lehrerin."
     prompt_en: "I am going to the school so that the teacher explains the report to me."
     prompt_ru: "Я иду в школу, чтобы учительница объяснила мне табель."
@@ -296,7 +296,7 @@ items:
     type: match
     instruction:
       en: "Match each institution with what it is."
-      ru: "Соотнесите каждое учреждение с тем, что оно собой представляет."
+      ru: 'Соедините каждое учреждение с тем, что оно собой представляет.'
       uk: "Зіставте кожен заклад із тим, чим він є."
       de: "Ordne jeder Einrichtung zu, was sie ist."
     pairs:
@@ -345,7 +345,7 @@ items:
     outcomes: [schulinfo-verstehen]
     type: cloze
     instruction:
-      en: "Fill in the mark word: befriedigend, ausreichend, mangelhaft, ungenügend."
+      en: 'Fill in the right mark: befriedigend, ausreichend, mangelhaft, ungenügend.'
       ru: "Вставьте название отметки: befriedigend, ausreichend, mangelhaft, ungenügend."
       uk: "Вставте назву оцінки: befriedigend, ausreichend, mangelhaft, ungenügend."
       de: "Ergänze das Wort für die Note: befriedigend, ausreichend, mangelhaft, ungenügend."

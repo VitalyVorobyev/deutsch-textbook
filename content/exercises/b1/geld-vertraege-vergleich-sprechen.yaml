@@ -17,9 +17,9 @@ items:
     type: speak
     mode: spoken-production
     instruction:
-      en: "Say the whole comparison aloud in one go — then compare with the model."
-      ru: "Произнесите всё сравнение вслух одним куском — затем сравните с образцом."
-      uk: "Промовте все порівняння вголос одним шматком — потім порівняйте зі зразком."
+      en: 'Say the whole comparison aloud without stopping, then compare with the model.'
+      ru: 'Скажите всё сравнение вслух, без остановок, затем сверьтесь с образцом.'
+      uk: 'Скажіть усе порівняння вголос, без зупинок, потім звіртеся зі зразком.'
       de: "Sprich den ganzen Vergleich am Stück laut — vergleich dann mit dem Muster."
     prompt:
       en: 'Two written estimates for the same repair are on the table. The first one: material 60 euros, labour 90 euros, call-out 25 euros, one year''s guarantee. The second one: everything at a flat rate of 190 euros, call-out included, two years'' guarantee. Compare them item by item, say which one you are taking, and name the item that decided it.'
@@ -30,12 +30,12 @@ items:
       en: 'A comparison somebody can check: the same items on both sides, both totals, and a choice you justify with one item, not with a feeling.'
       ru: 'Сравнение, которое можно проверить: одни и те же пункты в обеих сметах, обе суммы и выбор, обоснованный конкретным пунктом, а не ощущением.'
       uk: 'Порівняння, яке можна перевірити: ті самі пункти в обох кошторисах, обидві суми і вибір, обґрунтований конкретним пунктом, а не відчуттям.'
-      de: "Ein Vergleich, dem man widersprechen kann: dieselben Zeilen auf beiden Seiten, Summe gegen Summe und eine Wahl, die auf einer Zeile steht und nicht auf einem Gefühl."
+      de: 'Ein Vergleich, den man nachprüfen kann: dieselben Zeilen auf beiden Seiten, beide Summen und eine Wahl mit einem Grund aus dem Voranschlag.'
     checklist:
       - en: 'Before you added anything up, you compared the same items (Material, Arbeitszeit, Anfahrt) and said which of them the second estimate does not charge separately.'
         ru: 'Прежде чем складывать, вы сравнили одни и те же пункты (Material, Arbeitszeit, Anfahrt) и сказали, какой из них во второй смете отдельно не считают.'
         uk: 'Перш ніж додавати, ви порівняли ті самі пункти (Material, Arbeitszeit, Anfahrt) і сказали, який із них у другому кошторисі окремо не рахують.'
-        de: "Du hast dieselben Zeilen nebeneinandergelegt, bevor du etwas addiert hast: Material, Arbeitszeit, Anfahrt — und gesagt, welche davon der zweite Voranschlag nicht extra berechnet."
+        de: 'Du hast dieselben Zeilen verglichen, bevor du etwas addiert hast: Material, Arbeitszeit, Anfahrt — und gesagt, welche davon der zweite Voranschlag nicht extra berechnet.'
       - en: 'You compared with als: Der erste Kostenvoranschlag ist günstiger als der zweite. Use wie only when things are equal: so günstig wie.'
         ru: 'Вы сравнили с als: Der erste Kostenvoranschlag ist günstiger als der zweite. Wie нужно, только когда всё одинаково: so günstig wie.'
         uk: 'Ви порівняли з als: Der erste Kostenvoranschlag ist günstiger als der zweite. Wie потрібне, лише коли все однакове: so günstig wie.'
@@ -47,7 +47,7 @@ items:
       - en: 'You justified your choice with one item, not with the total alone: Ich nehme den zweiten, weil die Garantie zwei Jahre gilt und nichts extra dazukommt.'
         ru: 'Вы обосновали выбор конкретным пунктом, а не только суммой: Ich nehme den zweiten, weil die Garantie zwei Jahre gilt und nichts extra dazukommt.'
         uk: 'Ви обґрунтували вибір конкретним пунктом, а не лише сумою: Ich nehme den zweiten, weil die Garantie zwei Jahre gilt und nichts extra dazukommt.'
-        de: "Deine Wahl stand auf einer Zeile und nicht allein auf der Summe: Ich nehme den zweiten, weil die Garantie zwei Jahre gilt und nichts extra dazukommt."
+        de: 'Deine Wahl hast du mit einer Zeile begründet und nicht nur mit der Summe: Ich nehme den zweiten, weil die Garantie zwei Jahre gilt und nichts extra dazukommt.'
     model_answer: "Ich habe die beiden Kostenvoranschläge nebeneinandergelegt. Beim ersten stehen Material, Arbeitszeit und Anfahrt einzeln: sechzig, neunzig und fünfundzwanzig Euro, zusammen hundertfünfundsiebzig. Der zweite rechnet alles pauschal, hundertneunzig Euro, und die Anfahrt ist da schon drin. Der erste ist also im Moment günstiger als der zweite, aber nur um fünfzehn Euro. Dafür gilt die Garantie beim zweiten zwei Jahre statt einem. Ich nehme den zweiten Kostenvoranschlag, weil eine zweite Reparatur auch im zweiten Jahr nichts kostet und ich nichts extra bezahlen muss."
     model_translation:
       en: "I have put the two estimates side by side. In the first one material, labour and the call-out are listed separately: sixty, ninety and twenty-five euros, one hundred and seventy-five in total. The second charges everything at a flat rate, one hundred and ninety euros, with the call-out already in it. So the first one is cheaper than the second at the moment, but only by fifteen euros. On the other hand the second one guarantees two years instead of one. I am taking the second estimate, because a second repair costs nothing in the second year either and I do not have to pay anything extra."

@@ -10,7 +10,7 @@ items:
     type: match
     outcomes: [verb-praeposition-waehlen]
     focus: verb-praeposition
-    instruction: { en: "Match each target meaning to the preposition used in that verb frame.", ru: "Соедините каждое целевое значение с предлогом в соответствующей глагольной модели.", uk: "З'єднайте кожне цільове значення з прийменником у відповідній дієслівній моделі." }
+    instruction: { en: 'Match each meaning with the preposition that this verb needs.', ru: 'Соедините каждое значение с предлогом, который нужен этому глаголу.', uk: 'З''єднайте кожне значення з прийменником, який потрібен цьому дієслову.' }
     pairs:
       - { left: "denken — etwas im Kopf haben", right: "an" }
       - { left: "warten — eine Antwort erwarten", right: "auf" }
@@ -24,7 +24,7 @@ items:
     outcomes: [da-wort-sache, wo-wort-fragen]
     focus: da-wo-woerter
     title: "Frage und Rückverweis"
-    instruction: { en: "Complete the question form and the thing form.", ru: "Дополните вопросительную форму и форму для предмета.", uk: "Доповніть питальну форму та форму для предмета." }
+    instruction: { en: 'Fill in the question word (wo-) and the word for a thing (da-).', ru: 'Впишите вопросительное слово (wo-) и слово для предмета (da-).', uk: 'Впишіть питальне слово (wo-) і слово для предмета (da-).' }
     columns: ["Frage", "Sache"]
     rows:
       - { label: "an", cells: [{ answer: "woran", given: true }, { answer: "daran" }] }
@@ -50,7 +50,7 @@ items:
     type: mc
     outcomes: [person-sache-unterscheiden]
     focus: da-wo-woerter
-    instruction: { en: "The group is discussing Jonas, a person. Choose the natural continuation.", ru: "Группа обсуждает Йонаса, человека. Выберите естественное продолжение.", uk: "Група обговорює Йонаса, людину. Виберіть природне продовження." }
+    instruction: { en: 'The group is talking about Jonas, so about a person. Choose the natural continuation.', ru: 'Группа говорит о Йонасе, то есть о человеке. Выберите естественное продолжение.', uk: 'Група говорить про Йонаса, тобто про людину. Виберіть природне продовження.' }
     prompt: "Wir sprechen über Jonas. Wir sprechen oft ___."
     options: ["über ihn", "darüber", "worüber"]
     correct: 0
@@ -62,7 +62,7 @@ items:
     # revision 2 (learner feedback): the answers printed auf, für and von, which gave
     # away the very preposition the verb selects. They are gaps now, fixed by the translation.
     revision: 2
-    instruction: { en: "Complete the mini-dialogues: the question word and the preposition the verb takes.", ru: "Дополните мини-диалоги: вопросительное слово и предлог, которого требует глагол.", uk: "Доповніть міні-діалоги: питальне слово і прийменник, якого вимагає дієслово." }
+    instruction: { en: 'Complete the mini-dialogues: the question word and the preposition that goes with the verb.', ru: 'Дополните мини-диалоги: вопросительное слово и предлог, с которым употребляется глагол.', uk: 'Доповніть міні-діалоги: питальне слово і прийменник, з яким уживається дієслово.' }
     text: "{{Worauf}} wartet ihr? — {{Auf}} Mias Antwort. {{Wofür}} interessiert sich Lea? — {{Für}} Fotografie. {{Wovon}} träumt Amir? — {{Von}} einer Radtour."
     translation: { en: "What are you waiting for? — Mia's answer. What is Lea interested in? — Photography. What does Amir dream of? — A bike tour.", ru: "Чего вы ждёте? — Ответа Мии. Чем интересуется Леа? — Фотографией. О чём мечтает Амир? — О велопоходе.", uk: "На що ви чекаєте? — На відповідь Мії. Чим цікавиться Леа? — Фотографією. Про що мріє Амір? — Про велопохід." }
     explain: { en: 'The verb decides which preposition you need: warten auf, sich interessieren für, träumen von. In a question about a thing this preposition joins wo: worauf, wofür, wovon.', ru: 'Предлог зависит от глагола: warten auf, sich interessieren für, träumen von. В вопросе о предмете этот предлог соединяется с wo: worauf, wofür, wovon.', uk: 'Прийменник залежить від дієслова: warten auf, sich interessieren für, träumen von. У питанні про предмет цей прийменник поєднується з wo: worauf, wofür, wovon.' }
@@ -70,7 +70,7 @@ items:
     type: listen
     outcomes: [da-wort-sache]
     focus: da-wo-woerter
-    instruction: { en: "Listen and type the sentence.", ru: "Прослушайте и напечатайте предложение.", uk: "Прослухайте й надрукуйте речення." }
+    instruction: { en: "Listen and type the sentence.", ru: 'Прослушайте и напишите предложение.', uk: 'Прослухайте й напишіть речення.' }
     text: "Wir sprechen morgen darüber."
     translation: { en: "We will talk about it tomorrow.", ru: "Мы поговорим об этом завтра.", uk: "Ми поговоримо про це завтра." }
     explain: { en: 'Darüber is written as one word, with the stress on rü. It means "about it" and refers to something that both speakers already know.', ru: 'Darüber пишется одним словом, ударение падает на rü. Оно значит «об этом» и указывает на то, что собеседникам уже известно.', uk: 'Darüber пишеться одним словом, наголос падає на rü. Воно означає «про це» і вказує на те, що співрозмовникам уже відомо.' }
@@ -94,7 +94,7 @@ items:
     type: translate
     outcomes: [wo-wort-fragen, verb-praeposition-waehlen]
     focus: da-wo-woerter
-    instruction: { en: "Translate the course-group question.", ru: "Переведите вопрос в группе курса.", uk: "Перекладіть питання в групі курсу." }
+    instruction: { en: 'Somebody asks this in the course group. Translate into German.', ru: 'Этот вопрос задают в группе курса. Переведите на немецкий.', uk: 'Це питання ставлять у групі курсу. Перекладіть німецькою.' }
     prompt_en: "What are you waiting for? — For the answer."
     prompt_ru: "Чего вы ждёте? — Ответа."
     prompt_uk: "Чого ви чекаєте? — Відповіді."
@@ -121,7 +121,7 @@ items:
     outcomes: [person-sache-unterscheiden, da-wort-sache]
     focus: da-wo-woerter
     revision: 2
-    instruction: { en: "The plan and Jonas were just mentioned. Translate the reply; the first reference is a thing, the second a person.", ru: "План и Йонаса только что упомянули. Переведите ответ: первая отсылка — к предмету, вторая — к человеку.", uk: "План і Йонаса щойно згадали. Перекладіть відповідь: перше відсилання — до предмета, друге — до людини." }
+    instruction: { en: 'The plan and Jonas were just mentioned. Translate the reply: first refer to the thing, then to the person.', ru: 'Только что говорили о плане и о Йонасе. Переведите ответ: сначала скажите о предмете, потом о человеке.', uk: 'Щойно говорили про план і про Йонаса. Перекладіть відповідь: спочатку скажіть про предмет, потім про людину.' }
     prompt_en: "We are talking about it, but not about him."
     prompt_ru: "Мы говорим об этом, но не о нём."
     prompt_uk: "Ми говоримо про це, але не про нього."
@@ -139,7 +139,7 @@ items:
     # confusion, and that is what the weakness signal should hear.
     outcomes: [da-wort-sache, verb-praeposition-waehlen]
     focus: verb-praeposition
-    instruction: { en: "The journey was just mentioned. Translate the response.", ru: "Путешествие только что упомянули. Переведите ответ.", uk: "Подорож щойно згадали. Перекладіть відповідь." }
+    instruction: { en: 'The journey was just mentioned. Translate the reply.', ru: 'Только что говорили о путешествии. Переведите ответ.', uk: 'Щойно говорили про подорож. Перекладіть відповідь.' }
     prompt_en: "Mia dreams of the journey. She often dreams of it."
     prompt_ru: "Миа мечтает о путешествии. Она часто мечтает об этом."
     prompt_uk: "Міа мріє про подорож. Вона часто мріє про це."
@@ -174,6 +174,6 @@ items:
     focus: da-wo-woerter
     # Three gaps, two kinds of word: the item earns its `da-wort-sache` outcome because the
     # learner must decide *which* slot takes a da-word and which take a time word.
-    instruction: { en: "One gap needs a da-word, two need a time word.", ru: "В один пропуск нужно da-слово, в два других — слово времени.", uk: "В один пропуск потрібне da-слово, у два інші — слово часу." }
+    instruction: { en: "One gap needs a da-word, two need a time word.", ru: 'В один пропуск нужно da-слово, в два других — слова, которые указывают на время.', uk: 'В один пропуск потрібне da-слово, у два інші — слова, які вказують на час.' }
     text: "Am Sonntag gehen wir ins Konzert. Ich freue mich schon {{darauf}}. {{Vorher}} essen wir zusammen. {{Danach}} fahren wir nach Hause."
     explain: { en: 'Sich freuen needs auf, so "to it" about the concert is darauf. Vorher ("before that") and danach ("after that") say in what order things happen.', ru: 'Sich freuen требует предлога auf, поэтому о концерте говорят darauf. Vorher («до этого») и danach («после этого») показывают порядок событий.', uk: 'Sich freuen вимагає прийменника auf, тому про концерт кажуть darauf. Vorher («перед тим») і danach («після того») показують порядок подій.' }

@@ -86,9 +86,9 @@ items:
     type: cloze
     focus: plusquamperfekt-nachdem
     instruction:
-      en: "Fill in the auxiliary each clause needs: hatte or war."
-      ru: "Вставьте вспомогательный глагол, нужный каждой части: hatte или war."
-      uk: "Вставте допоміжне дієслово, потрібне кожній частині: hatte або war."
+      en: 'Fill in the right auxiliary in each clause: hatte or war.'
+      ru: 'Вставьте в каждую часть нужный вспомогательный глагол: hatte или war.'
+      uk: 'Вставте в кожну частину потрібне допоміжне дієслово: hatte або war.'
       de: "Ergänze das Hilfsverb, das jeder Satz braucht: hatte oder war."
     text: "Nachdem der Fahrer gebremst {{hatte}}, rutschte das Auto weiter. Nachdem der Krankenwagen angekommen {{war}}, ging alles schnell."
     translation:
@@ -118,9 +118,9 @@ items:
       failed: ["(?<!\\p{L})unters\\p{L}*(?!\\p{L})(?!\\s+hatte(?!\\p{L}))", "(?<!\\p{L})hatte\\s+hatte(?!\\p{L})"]
       retained: ["(?<!\\p{L})nachdem(?!\\p{L}).*(?<!\\p{L})unters\\p{L}*\\s+hatte(?!\\p{L})"]
     instruction:
-      en: "Begin with the earlier event. For 'examined' take untersuchen, for 'put on a bandage' einen Verband anlegen."
-      ru: "Начните с более раннего события. Для «осмотрел» возьмите untersuchen, для «наложил повязку» — einen Verband anlegen."
-      uk: "Почніть із ранішої події. Для «оглянув» візьміть untersuchen, для «наклав пов'язку» — einen Verband anlegen."
+      en: 'Begin with the earlier event. For ''examined'' use untersuchen, for ''put on a bandage'' einen Verband anlegen.'
+      ru: 'Начните с более раннего события. «Осмотрел» — untersuchen, «наложил повязку» — einen Verband anlegen.'
+      uk: 'Почніть із ранішої події. «Оглянув» — untersuchen, «наклав пов''язку» — einen Verband anlegen.'
       de: "Beginn mit dem früheren Ereignis. Nimm das Verb untersuchen und den Ausdruck einen Verband anlegen."
     prompt_en: "After the doctor had examined the wound, he put on a bandage."
     prompt_ru: "После того как врач осмотрел рану, он наложил повязку."
@@ -177,9 +177,9 @@ items:
       failed: ["(?<!\\p{L})angekommen (sind|seid|haben|hatten|hätten|wären)(?!\\p{L})", "(?<!\\p{L})angekommen \\S+ (ist|hat|wird|wurde|wäre)(?!\\p{L})"]
       retained: ["(?<!\\p{L})angekommen waren war(?!\\p{L})"]
     instruction:
-      en: "Fill in the auxiliary, then the form of sein the main clause takes."
-      ru: "Вставьте вспомогательный глагол, затем форму sein, которая нужна главному предложению."
-      uk: "Вставте допоміжне дієслово, потім форму sein, потрібну головному реченню."
+      en: 'Fill in the auxiliary, then the right form of sein in the main clause.'
+      ru: 'Вставьте вспомогательный глагол, затем нужную форму sein в главном предложении.'
+      uk: 'Вставте допоміжне дієслово, потім потрібну форму sein у головному реченні.'
       de: "Ergänze das Hilfsverb und dann die Form von sein, die der Hauptsatz braucht."
     text: "Nachdem wir angekommen {{waren}}, {{war}} die Straße schon gesperrt."
     translation:
@@ -200,9 +200,9 @@ items:
       failed: ["(?<!\\p{L})langsam(?!\\p{L}).*(?<!\\p{L})gestern(?!\\p{L})", "(?<!\\p{L})straße(?!\\p{L}).*(?<!\\p{L})gestern(?!\\p{L})", "(?<!\\p{L})straße(?!\\p{L}).*(?<!\\p{L})langsam(?!\\p{L})"]
       retained: ["(?<!\\p{L})gestern(?!\\p{L}).*(?<!\\p{L})langsam(?!\\p{L}).*(?<!\\p{L})straße(?!\\p{L})"]
     instruction:
-      en: "Put the three details in the order German requires: langsam, gestern, über die Straße."
-      ru: "Расставьте три обстоятельства в порядке, которого требует немецкий: langsam, gestern, über die Straße."
-      uk: "Розставте три обставини в порядку, якого вимагає німецька: langsam, gestern, über die Straße."
+      en: 'Put the three phrases in the usual German order: langsam, gestern, über die Straße.'
+      ru: 'Поставьте три обстоятельства в обычном немецком порядке: langsam, gestern, über die Straße.'
+      uk: 'Поставте три обставини у звичайному німецькому порядку: langsam, gestern, über die Straße.'
       de: "Stell die drei Angaben in die Reihenfolge, die das Deutsche verlangt: langsam, gestern, über die Straße."
     text: "Ich bin {{gestern}} {{langsam}} {{über die Straße}} gegangen."
     translation:
@@ -221,9 +221,9 @@ items:
     focus: angaben-reihenfolge
     key_tokens: ["heute", "vorsichtig"]
     instruction:
-      en: "Keep all three details behind the verb."
-      ru: "Оставьте все три обстоятельства после глагола."
-      uk: "Залиште всі три обставини після дієслова."
+      en: 'Put all three phrases after the verb.'
+      ru: 'Поставьте все три обстоятельства после глагола.'
+      uk: 'Поставте всі три обставини після дієслова.'
       de: "Lass alle drei Angaben hinter dem Verb."
     prompt_en: "Today I drove carefully to the crossroads."
     prompt_ru: "Сегодня я осторожно доехал до перекрёстка."
@@ -268,9 +268,9 @@ items:
       retained: []
     title: "Welche Angabe steht wo?"
     instruction:
-      en: "Sort each phrase into its slot."
-      ru: "Распределите каждое выражение по своей позиции."
-      uk: "Розподіліть кожен вираз за своєю позицією."
+      en: 'Which phrase goes where? Put each one in its place.'
+      ru: 'Какое обстоятельство где стоит? Поставьте каждое на своё место.'
+      uk: 'Яка обставина де стоїть? Поставте кожну на своє місце.'
       de: "Ordne jeden Ausdruck seinem Platz zu."
     columns: ["wann", "warum", "wie", "wo / wohin"]
     rows:
@@ -343,7 +343,7 @@ items:
     type: match
     instruction:
       en: "Match each word with its meaning."
-      ru: "Соотнесите каждое слово с его значением."
+      ru: 'Соедините каждое слово с его значением.'
       uk: "Зіставте кожне слово з його значенням."
       de: "Ordne jedem Wort seine Bedeutung zu."
     pairs:

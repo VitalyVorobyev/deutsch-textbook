@@ -30,9 +30,9 @@ items:
       failed: ["(?<!\\p{L})falls (?:mein|unser) sohn schafft(?!\\p{L})", "(?<!\\p{L})falls er schafft(?!\\p{L})", "(?<!\\p{L})nicht schafft (?:dann )?er (?:wechselt|wird)(?!\\p{L})"]
       retained: ["(?<!\\p{L})falls(?!\\p{L})", "(?<!\\p{L})nicht schafft(?!\\p{L})"]
     instruction:
-      en: "A bare eventuality — attach the condition with falls. For 'manage' take schaffen, for the move auf … wechseln."
-      ru: "Голая эвентуальность — присоедините условие союзом falls. Для «справиться» возьмите schaffen, для перехода — auf … wechseln."
-      uk: "Гола можливість — приєднайте умову сполучником falls. Для «упоратися» візьміть schaffen, для переходу — auf … wechseln."
+      en: 'This is only a possibility. Use falls. For ''manage'' use schaffen, for the change of school auf … wechseln.'
+      ru: 'Это только возможно, поэтому используйте falls. «Справиться» — schaffen, «перейти» — auf … wechseln.'
+      uk: 'Це лише можливо, тому використайте falls. «Упоратися» — schaffen, «перейти» — auf … wechseln.'
       de: "Etwas ist möglich, aber nicht sicher — nenne die Bedingung mit falls. Nimm das Verb schaffen und für den Wechsel auf … wechseln."
     prompt_en: "In case my son does not manage the Gymnasium, he will change to the Realschule."
     prompt_ru: "Если сын вдруг не справится с гимназией, он перейдёт в Realschule."
@@ -71,9 +71,9 @@ items:
       failed: ["(?<!\\p{L})um (?:\\p{L}+ )*?zu \\p{L}+", "(?<!\\p{L})damit ich kann(?!\\p{L})", "(?<!\\p{L})kann beenden(?!\\p{L})"]
       retained: ["(?<!\\p{L})damit(?!\\p{L})", "(?<!\\p{L})beenden kann(?!\\p{L})"]
     instruction:
-      en: "Count the subjects before you choose the form. For 'finish' take beenden."
-      ru: "Сосчитайте подлежащие, прежде чем выбрать форму. Для «закончить» возьмите beenden."
-      uk: "Порахуйте підмети, перш ніж вибрати форму. Для «закінчити» візьміть beenden."
+      en: 'First check whether one person does both things or two different people. For ''finish'' use beenden.'
+      ru: 'Сначала посмотрите, один человек делает оба действия или разные. «Закончить» — beenden.'
+      uk: 'Спершу подивіться, одна людина виконує обидві дії чи різні. «Закінчити» — beenden.'
       de: "Prüfe zuerst, ob beide Teile dasselbe Subjekt haben, und wähle dann die Form. Nimm das Verb beenden."
     prompt_en: "My wife works in the evening so that I can finish my studies."
     prompt_ru: "Моя жена работает по вечерам, чтобы я мог закончить учёбу."
@@ -125,7 +125,7 @@ items:
       - en: 'Give one purpose with damit or um … zu. To choose, look whether one person does both things or two different people.'
         ru: 'Назовите одну цель с damit или um … zu. Посмотрите, один человек делает оба действия или разные.'
         uk: 'Назвіть одну мету з damit або um … zu. Подивіться, одна людина виконує обидві дії чи різні.'
-        de: "Nenne einen Zweck mit damit oder um … zu, und zähle die Subjekte, bevor du dich entscheidest."
+        de: 'Nenne einen Zweck mit damit oder um … zu. Überlege vorher, ob beide Sätze dasselbe Subjekt haben.'
     min_words: 55
     model_answer: "Liebe Anna, bei uns in Nordrhein-Westfalen geht ein Kind meistens zuerst in die Kita und dann vier Jahre in die Grundschule. Danach wählen die Eltern zwischen Hauptschule, Realschule, Gymnasium und Gesamtschule. Mein Sohn ist jetzt neun. Wir gehen bald in die Schule, damit die Lehrerin uns die Noten erklärt. Falls er das Gymnasium nicht schafft, wechselt er auf die Realschule und macht danach eine Ausbildung. Er lernt jeden Abend, um ein gutes Zeugnis zu bekommen. Viele Grüße, Marta"
     model_translation:
@@ -145,9 +145,9 @@ items:
     type: translate
     focus: damit-um-zu
     instruction:
-      en: "Both halves have the same subject: build the purpose the way German prefers then."
-      ru: "У обеих половин одно подлежащее: постройте цель так, как немецкий предпочитает в этом случае."
-      uk: "В обох половин один підмет: побудуйте мету так, як німецька віддає перевагу в такому разі."
+      en: 'One person does both things: use the construction that German prefers here.'
+      ru: 'И то и другое делает один человек: используйте конструкцию, которую в этом случае предпочитают в немецком.'
+      uk: 'Обидві дії виконує одна людина: використайте конструкцію, якій у цьому разі віддають перевагу в німецькій.'
       de: "Beide Hälften haben dasselbe Subjekt: Bilde den Zweck so, wie man es dann im Deutschen meistens tut."
     prompt_en: "I'm learning English in the evenings so that I can study at a university of applied sciences later."
     prompt_ru: "Я по вечерам учу английский, чтобы потом учиться в Fachhochschule."
@@ -193,9 +193,9 @@ items:
     type: translate
     focus: falls-wenn
     instruction:
-      en: "Advice to a friend (du). Attach the condition with falls."
-      ru: "Совет другу (du). Присоедините условие союзом falls."
-      uk: "Порада другові (du). Приєднайте умову сполучником falls."
+      en: 'Advice to a friend (du). Use falls.'
+      ru: 'Совет другу (du). Используйте falls.'
+      uk: 'Порада другові (du). Використайте falls.'
       de: "Ein Rat an eine Freundin (du). Schließ die Bedingung mit falls an."
     prompt_en: "If you have questions about the school report, just call the teacher (a woman)."
     prompt_ru: "Если у тебя вдруг будут вопросы по табелю, просто позвони учительнице."

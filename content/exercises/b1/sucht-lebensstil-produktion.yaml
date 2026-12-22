@@ -34,9 +34,9 @@ items:
       failed: ["^(?!(?:.*?(?<!\\p{L})(?:würden?|hätten?|rauchten|stänke)(?!\\p{L})){2})", "(?<!\\p{L})geraucht würden?(?!\\p{L})", "(?<!\\p{L})würden?(?!\\p{L})(?:(?!(?<!\\p{L})hätten?(?!\\p{L})).)*(?<!\\p{L})gestunken$"]
       retained: ["(?:.*?(?<!\\p{L})(?:würden?|hätten?|rauchten|stänke)(?!\\p{L})){2}"]
     instruction:
-      en: "Translate — for 'smell of' take nach etwas stinken, and put rauchen into würde + infinitive."
-      ru: "Переведите — для «пахнуть чем-либо» возьмите nach etwas stinken, а rauchen поставьте в würde + инфинитив."
-      uk: "Перекладіть — для «пахнути чимось» візьміть nach etwas stinken, а rauchen поставте у würde + інфінітив."
+      en: 'Translate into German. For ''smell of'' use nach etwas stinken; use rauchen with würde + infinitive.'
+      ru: 'Переведите на немецкий. «Пахнуть чем-либо» — nach etwas stinken, глагол rauchen поставьте в форму würde + инфинитив.'
+      uk: 'Перекладіть німецькою. «Пахнути чимось» — nach etwas stinken, дієслово rauchen поставте у форму würde + інфінітив.'
       de: "Übersetze — nimm den Ausdruck nach etwas stinken und setz rauchen in würde + Infinitiv."
     prompt_en: "If we did not smoke, the flat would not stink of cigarettes."
     prompt_ru: "Если бы мы не курили, квартира не воняла бы сигаретами."
@@ -74,9 +74,9 @@ items:
       failed: ["(?<!\\p{L})l(?:ä|a)sst(?!\\p{L}).*(?<!\\p{L})(?:zu rauchen|geraucht)(?!\\p{L})", "^(?=.*(?<!\\p{L})l(?:ä|a)sst(?!\\p{L}))(?!.*(?<!\\p{L})rauchen$)"]
       retained: ["(?<!\\p{L})lässt(?!\\p{L})", "(?<!\\p{L})rauchen$"]
     instruction:
-      en: "Translate with lassen — for 'the landlord' take der Vermieter."
-      ru: "Переведите через lassen — для «арендодателя» возьмите der Vermieter."
-      uk: "Перекладіть через lassen — для «орендодавця» візьміть der Vermieter."
+      en: 'Translate into German with lassen. For ''the landlord'' use der Vermieter.'
+      ru: 'Переведите на немецкий с lassen. «Арендодатель» — der Vermieter.'
+      uk: 'Перекладіть німецькою з lassen. «Орендодавець» — der Vermieter.'
       de: "Übersetze mit lassen — nimm das Wort der Vermieter."
     prompt_en: "The landlord does not let us smoke on the balcony."
     prompt_ru: "Арендодатель не разрешает нам курить на балконе."
@@ -173,9 +173,9 @@ items:
     type: translate
     focus: irreale-bedingung
     instruction:
-      en: "Translate. For 'have to' take müssen."
-      ru: "Переведите. Для «надо» возьмите müssen."
-      uk: "Перекладіть. Для «треба» візьміть müssen."
+      en: 'Translate into German. For ''have to'' use müssen.'
+      ru: 'Переведите на немецкий. «Надо» — müssen.'
+      uk: 'Перекладіть німецькою. «Треба» — müssen.'
       de: "Übersetze. Nimm das Verb müssen."
     prompt_en: "If I didn't have to work so much, I would do sport more often."
     prompt_ru: "Если бы мне не надо было так много работать, я бы чаще занимался спортом."

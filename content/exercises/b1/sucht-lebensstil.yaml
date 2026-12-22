@@ -39,9 +39,9 @@ items:
       failed: ["(?<!\\p{L})nichtraucher (bist|warst|bin|ist|war)(?!\\p{L})", "(?<!\\p{L})nichtraucher \\S+ (wird|wurde|hat|ist|stinkt)(?!\\p{L})"]
       retained: ["(?<!\\p{L})nichtraucher wärst würde(?!\\p{L})"]
     instruction:
-      en: "The unreal condition — fill in the one-word Konjunktiv II of sein in the wenn-half and the helper that the full verb stinken needs in the main half."
-      ru: "Нереальное условие — впишите однословный Konjunktiv II глагола sein в половине с wenn и вспомогательный глагол, который нужен полнозначному stinken, в главной половине."
-      uk: "Нереальна умова — впишіть однослівний Konjunktiv II дієслова sein у половині з wenn і допоміжне дієслово, якого потребує повнозначне stinken, у головній половині."
+      en: 'An unreal condition: fill in the Konjunktiv II of sein after wenn, and in the other half the auxiliary that goes with stinken.'
+      ru: 'Нереальное условие: после wenn впишите Konjunktiv II глагола sein, а в другой половине — вспомогательный глагол к stinken.'
+      uk: 'Нереальна умова: після wenn впишіть Konjunktiv II дієслова sein, а в другій половині — допоміжне дієслово до stinken.'
       de: "Irreale Bedingung — ergänze im wenn-Satz die kurze Konjunktiv-II-Form von sein und im Hauptsatz das Hilfsverb, das das Vollverb stinken braucht."
     text: "Wenn du Nichtraucher {{wärst}}, {{würde}} deine Jacke nicht nach Zigaretten stinken."
     translation:
@@ -68,9 +68,9 @@ items:
       failed: ["^(?!(?:.*?(?<!\\p{L})(?:würde|wäre|hätte|äße)(?!\\p{L})){2})", "(?<!\\p{L})gegessen würde(?!\\p{L})"]
       retained: ["(?:.*?(?<!\\p{L})(?:würde|wäre|hätte|äße)(?!\\p{L})){2}"]
     instruction:
-      en: "Translate — for 'sugar' take der Zucker, for 'slimmer' schlanker; the full verb essen goes into würde + infinitive."
-      ru: "Переведите — для «сахара» возьмите der Zucker, для «стройнее» — schlanker; полнозначный глагол essen поставьте в würde + инфинитив."
-      uk: "Перекладіть — для «цукру» візьміть der Zucker, для «стрункіший» — schlanker; повнозначне дієслово essen поставте у würde + інфінітив."
+      en: 'Translate into German. Use essen with würde + infinitive. For ''sugar'' use der Zucker, for ''slimmer'' schlanker.'
+      ru: 'Переведите на немецкий. Глагол essen поставьте в форму würde + инфинитив. «Сахар» — der Zucker, «стройнее» — schlanker.'
+      uk: 'Перекладіть німецькою. Дієслово essen поставте у форму würde + інфінітив. «Цукор» — der Zucker, «стрункіший» — schlanker.'
       de: "Übersetze — nimm das Wort der Zucker und das Adjektiv schlanker; das Vollverb essen steht mit würde + Infinitiv."
     prompt_en: "If he ate less sugar, he would be slimmer."
     prompt_ru: "Если бы он ел меньше сахара, он был бы стройнее."
@@ -97,9 +97,9 @@ items:
       retained: ["^wäre /", "/ könnte /", "/ würden$"]
     title: "Wirklichkeit → Konjunktiv II"
     instruction:
-      en: "Complete each wenn-clause with the Konjunktiv II form its verb requires."
-      ru: "Дополните каждое придаточное с wenn формой Konjunktiv II, которой требует его глагол."
-      uk: "Доповніть кожне підрядне з wenn формою Konjunktiv II, якої потребує його дієслово."
+      en: 'Complete each wenn-clause with the verb in the Konjunktiv II.'
+      ru: 'Дополните каждое придаточное с wenn глаголом в Konjunktiv II.'
+      uk: 'Доповніть кожне підрядне з wenn дієсловом у Konjunktiv II.'
       de: "Ergänze jeden wenn-Satz mit der Konjunktiv-II-Form, die sein Verb braucht."
     columns: ["Konjunktiv II"]
     rows:
@@ -182,9 +182,9 @@ items:
       failed: ["(?<!\\p{L})zu (?:beraten|lassen)(?!\\p{L})", "(?<!\\p{L})gelassen(?!\\p{L})", "(?<!\\p{L})lassen beraten(?!\\p{L})"]
       retained: ["(?<!\\p{L})beraten lassen$"]
     instruction:
-      en: "Translate in the perfect, with lassen — you arranged it, somebody in the pharmacy did the advising."
-      ru: "Переведите в перфекте, через lassen: вы это устроили, а консультировал кто-то в аптеке."
-      uk: "Перекладіть у перфекті, через lassen: ви це влаштували, а консультував хтось в аптеці."
+      en: 'Translate into German. Use lassen in the Perfekt: you arranged it, and somebody in the pharmacy gave the advice.'
+      ru: 'Переведите на немецкий. Используйте lassen в Perfekt: вы об этом попросили, а консультировал кто-то в аптеке.'
+      uk: 'Перекладіть німецькою. Використайте lassen у Perfekt: ви про це попросили, а консультував хтось в аптеці.'
       de: "Übersetze im Perfekt, mit lassen — du hast es organisiert, jemand in der Apotheke hat dich beraten."
     prompt_en: "I got advice at the pharmacy."
     prompt_ru: "Я проконсультировался в аптеке."
@@ -228,9 +228,9 @@ items:
       failed: ["(?<!\\p{L})zu sein(?!\\p{L})", "(?<!\\p{L})gelassen(?!\\p{L})", "(?<!\\p{L})sein(?!\\p{L}).*(?<!\\p{L})Rauchen(?!\\p{L})"]
       retained: ["^lasse?(?!\\p{L})", "(?<!\\p{L})sein$"]
     instruction:
-      en: "Advice to one friend (du) — use the fixed expression etwas sein lassen, with das Rauchen as the noun."
-      ru: "Совет одному другу (du) — используйте устойчивое выражение etwas sein lassen, существительное — das Rauchen."
-      uk: "Порада одному другові (du) — використайте усталений вислів etwas sein lassen, іменник — das Rauchen."
+      en: 'Advice to a friend (du): use etwas sein lassen and the noun das Rauchen.'
+      ru: 'Совет другу (du): используйте etwas sein lassen и существительное das Rauchen.'
+      uk: 'Порада другові (du): використайте etwas sein lassen та іменник das Rauchen.'
       de: "Ein Rat an einen Freund (du) — nimm den festen Ausdruck etwas sein lassen, mit das Rauchen als Nomen."
     prompt_en: "Give up smoking!"
     prompt_ru: "Брось курить!"
@@ -269,7 +269,7 @@ items:
     type: match
     instruction:
       en: "Match each word with its meaning."
-      ru: "Соотнесите каждое слово с его значением."
+      ru: 'Соедините каждое слово с его значением.'
       uk: "Зіставте кожне слово з його значенням."
       de: "Ordne jedem Wort seine Bedeutung zu."
     pairs:

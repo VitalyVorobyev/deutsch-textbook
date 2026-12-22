@@ -49,9 +49,9 @@ items:
       failed: ["^wegen (dem|den|der|die|das)(?!\\p{L})", "^wegen \\S+ termin(e|en)?(?!\\p{L})", "(?<!\\p{L})trotz (dem|den|die|das|des)(?!\\p{L})"]
       retained: ["^wegen des termine?s(?!\\p{L})", "(?<!\\p{L})trotz der mahnung(?!\\p{L})"]
     instruction:
-      en: "Fill in the article and the noun der Termin in the written register."
-      ru: "Вставьте артикль и существительное der Termin в письменном регистре."
-      uk: "Вставте артикль та іменник der Termin у писемному регістрі."
+      en: 'Fill in the article and the noun der Termin as in a formal letter.'
+      ru: 'Вставьте артикль и существительное der Termin так, как пишут в официальном письме.'
+      uk: 'Вставте артикль та іменник der Termin так, як пишуть в офіційному листі.'
       de: "Ergänze den Artikel und das Nomen der Termin in der Schriftsprache."
     text: "Wegen {{des}} {{Termins|Termines}} kann ich nicht kommen. Trotz {{der}} Mahnung ist nichts passiert."
     translation:
@@ -70,9 +70,9 @@ items:
     focus: praeposition-genitiv
     key_tokens: ["innerhalb", "der"]
     instruction:
-      en: "Write it as an authority would."
-      ru: "Напишите так, как написало бы учреждение."
-      uk: "Напишіть так, як написала б установа."
+      en: 'Write it as in a letter from an office.'
+      ru: 'Напишите так, как пишут в письме из ведомства.'
+      uk: 'Напишіть так, як пишуть у листі з установи.'
       de: "Schreib es so, wie eine Behörde es schreiben würde."
     prompt_en: "Please reply within the deadline."
     prompt_ru: "Пожалуйста, ответьте в течение установленного срока."
@@ -102,9 +102,9 @@ items:
       retained: ["(?<!\\p{L})trotz der(?!\\p{L})", "(?<!\\p{L})während des(?!\\p{L})", "(?<!\\p{L})innerhalb der(?!\\p{L})", "(?<!\\p{L})wegen der(?!\\p{L})"]
     title: "Genitiv nach wegen, trotz, während, innerhalb"
     instruction:
-      en: "Complete each phrase with the article and, where German requires it, the noun ending."
-      ru: "Дополните каждое сочетание артиклем и, где немецкий этого требует, окончанием существительного."
-      uk: "Доповніть кожне сполучення артиклем і, де німецька цього вимагає, закінченням іменника."
+      en: 'Complete each phrase with the article and, where it is needed, the ending of the noun.'
+      ru: 'Дополните каждое сочетание артиклем и, где нужно, окончанием существительного.'
+      uk: 'Доповніть кожне сполучення артиклем і, де потрібно, закінченням іменника.'
       de: "Ergänze jeden Ausdruck mit dem Artikel und, wo das Deutsche es verlangt, mit der Endung des Nomens."
     columns: ["mit Genitiv"]
     rows:
@@ -142,9 +142,9 @@ items:
       failed: ["^trotz der \\S+ (?!ist(?!\\p{L}))"]
       retained: ["^trotz der \\S+ ist(?!\\p{L})"]
     instruction:
-      en: "Build the sentence with the genitive phrase in front."
-      ru: "Составьте предложение с генитивным сочетанием впереди."
-      uk: "Складіть речення з родовим сполученням попереду."
+      en: 'Build the sentence. Begin with the genitive phrase.'
+      ru: 'Составьте предложение. Начните со словосочетания в Genitiv.'
+      uk: 'Складіть речення. Почніть зі словосполучення в Genitiv.'
       de: "Bilde den Satz mit dem Genitiv-Ausdruck vorn."
     words: ["Trotz", "der", "Mahnung", "ist", "die", "Zahlung", "nicht", "angekommen."]
     translation:
@@ -171,9 +171,9 @@ items:
       failed: ["(?<!\\p{L})brauchen aktuell(en|er|es|em)?(?!\\p{L})", "(?<!\\p{L})mit alt(e|er|es|em)?(?!\\p{L})"]
       retained: ["(?<!\\p{L})aktuelle nachweise(?!\\p{L})", "(?<!\\p{L})mit alten zahlen(?!\\p{L})"]
     instruction:
-      en: "Fill in aktuell and alt with their endings — no article stands in front of either."
-      ru: "Впишите aktuell и alt с окончаниями — артикля нет ни перед тем, ни перед другим."
-      uk: "Впишіть aktuell і alt із закінченнями — артикля немає ні перед тим, ні перед іншим."
+      en: 'Fill in aktuell and alt with their endings. There is no article before either of them.'
+      ru: 'Впишите aktuell и alt с окончаниями. Артикля нет ни перед одним из них.'
+      uk: 'Впишіть aktuell і alt із закінченнями. Артикля немає перед жодним із них.'
       de: "Ergänze aktuell und alt mit ihren Endungen — vor keinem der beiden steht ein Artikel."
     text: "Wir brauchen {{aktuelle}} Nachweise über Ihr Einkommen. Mit {{alten}} Zahlen können wir leider nicht arbeiten."
     translation:
@@ -233,8 +233,8 @@ items:
     title: "Angaben zur Person"
     instruction:
       en: "Fill in the form for Anna Petrova, born in Kraków (German: Krakau) on 12 March 1990, Polish, married, living at Hauptstraße 14 in Bremen."
-      ru: "Заполните бланк на Анну Петрову, родившуюся в Кракове (по-немецки Krakau) 12 марта 1990 года, гражданку Польши, замужем, проживающую по адресу Hauptstraße 14 в Бремене."
-      uk: "Заповніть бланк на Анну Петрову, яка народилася в Кракові (німецькою Krakau) 12 березня 1990 року, громадянку Польщі, одружену, що мешкає за адресою Hauptstraße 14 у Бремені."
+      ru: 'Заполните бланк за Анну Петрову. Она родилась в Кракове (по-немецки Krakau) 12 марта 1990 года, полька, замужем, живёт в Бремене по адресу Hauptstraße 14.'
+      uk: 'Заповніть бланк за Анну Петрову. Вона народилася в Кракові (німецькою Krakau) 12 березня 1990 року, полька, заміжня, живе в Бремені за адресою Hauptstraße 14.'
       de: "Füll das Formular für Anna Petrova aus: Sie ist am 12. März 1990 in Kraków (auf Deutsch: Krakau) geboren, sie ist Polin, sie hat geheiratet, und sie wohnt in der Hauptstraße 14 in Bremen."
     columns: ["Eintrag"]
     rows:
@@ -285,9 +285,9 @@ items:
     outcomes: [versicherung-klaeren]
     type: cloze
     instruction:
-      en: "Fill in the preposition each part needs."
-      ru: "Вставьте предлог, нужный каждой части."
-      uk: "Вставте прийменник, потрібний кожній частині."
+      en: 'Fill in the right preposition in each gap.'
+      ru: 'Вставьте в каждый пропуск нужный предлог.'
+      uk: 'Вставте в кожен пропуск потрібний прийменник.'
       de: "Ergänze die Präposition, die jeder Teil braucht."
     text: "Ich bin {{bei}} der AOK versichert, {{gegen}} Krankheit, und der Schutz gilt {{ab|seit}} dem ersten Januar."
     translation:
@@ -323,7 +323,7 @@ items:
     type: match
     instruction:
       en: "Match each word with its meaning."
-      ru: "Соотнесите каждое слово с его значением."
+      ru: 'Соедините каждое слово с его значением.'
       uk: "Зіставте кожне слово з його значенням."
       de: "Ordne jedem Wort seine Bedeutung zu."
     pairs:

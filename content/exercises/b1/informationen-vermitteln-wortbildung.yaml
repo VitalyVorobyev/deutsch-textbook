@@ -11,15 +11,15 @@ title:
   en: 'Extension — understand long words before passing a notice on'
   ru: 'Дополнение — разбираем длинные слова, чтобы пересказать объявление'
   uk: 'Доповнення — розбираємо довгі слова, щоб переказати оголошення'
-  de: "Erweiterung — dichte Wörter vor dem Weitergeben entschlüsseln"
+  de: 'Erweiterung — lange Wörter verstehen, bevor man sie weitergibt'
 items:
   - id: mc-kompositum-kopf
     outcomes: [text-zusammenfassen]
     type: mc
     instruction:
-      en: "Find the head before you infer the detail. What kind of thing is a Notausgang?"
-      ru: "Сначала найдите главное слово, затем выводите уточнение. Чем является Notausgang?"
-      uk: "Спершу знайдіть головне слово, потім виводьте уточнення. Чим є Notausgang?"
+      en: 'Find the main word first, then work out the rest. What kind of thing is a Notausgang?'
+      ru: 'Сначала найдите главное слово, потом поймите остальное. Что такое Notausgang?'
+      uk: 'Спершу знайдіть головне слово, потім зрозумійте решту. Що таке Notausgang?'
       de: "Lies zuerst den letzten Teil des Wortes und dann den ersten. Was für eine Sache ist ein Notausgang?"
     prompt: "Im Brandfall benutzen Sie bitte den Notausgang auf der Nordseite."
     options:
@@ -37,9 +37,9 @@ items:
     outcomes: [text-zusammenfassen]
     type: mc
     instruction:
-      en: "Use the final noun and the context of a housing advert. Which paraphrase is safe?"
-      ru: "Используйте последнее существительное и контекст объявления о жилье. Какой пересказ надёжен?"
-      uk: "Використайте останній іменник і контекст оголошення про житло. Який переказ надійний?"
+      en: 'Look at the last noun and remember that this is a housing advert. Which explanation is right?'
+      ru: 'Посмотрите на последнее существительное и учтите, что это объявление о жилье. Какое объяснение верное?'
+      uk: 'Подивіться на останній іменник і врахуйте, що це оголошення про житло. Яке пояснення правильне?'
       de: "Nutze das letzte Nomen und den Kontext einer Wohnungsanzeige. Welche Umschreibung ist sicher?"
     prompt: "Sonderangebot: helle Ferienwohnung im Südflügel, Stellplatz im UG."
     options:
@@ -62,9 +62,9 @@ items:
     outcomes: [text-zusammenfassen]
     type: cloze
     instruction:
-      en: "The stems are heutig- and nächst-. Add the endings required by the two noun phrases."
-      ru: "Основы — heutig- и nächst-. Добавьте окончания, которых требуют две именные группы."
-      uk: "Основи — heutig- і nächst-. Додайте закінчення, яких вимагають дві іменні групи."
+      en: 'The stems are heutig- and nächst-. Add the right endings.'
+      ru: 'Основы — heutig- и nächst-. Добавьте нужные окончания.'
+      uk: 'Основи — heutig- і nächst-. Додайте потрібні закінчення.'
       de: "Die Stämme heißen heutig- und nächst-. Ergänze die Endungen, die beide Nominalgruppen verlangen."
     text: "Die {{heutige}} Sprechstunde fällt aus. Der {{nächste}} Termin ist am Freitag."
     translation:
@@ -81,9 +81,9 @@ items:
     outcomes: [mitteilung-weitergeben]
     type: cloze
     instruction:
-      en: "The notice requires both documents. Complete the two-part connector."
-      ru: "В объявлении требуются оба документа. Дополните двухчастный коннектор."
-      uk: "В оголошенні потрібні обидва документи. Доповніть двочастинний конектор."
+      en: 'The notice needs both documents. Complete the two-part connector.'
+      ru: 'В объявлении требуются оба документа. Дополните двойной союз.'
+      uk: 'В оголошенні потрібні обидва документи. Доповніть парний сполучник.'
       de: "Der Aushang verlangt beide Dokumente. Ergänze den zweiteiligen Konnektor."
     text: "Bitte bringen Sie {{sowohl}} den Pass {{als auch}} die Meldebescheinigung mit."
     translation:
@@ -100,9 +100,9 @@ items:
     outcomes: [text-zusammenfassen]
     type: mc
     instruction:
-      en: "Read -weise as a suffix, then choose the faithful summary."
-      ru: "Прочитайте -weise как суффикс и выберите точный пересказ."
-      uk: "Прочитайте -weise як суфікс і виберіть точний переказ."
+      en: 'Recognise the suffix -weise, then choose the summary that is right.'
+      ru: 'Найдите в слове суффикс -weise и выберите точный пересказ.'
+      uk: 'Знайдіть у слові суфікс -weise і виберіть точний переказ.'
       de: "Lies -weise als Endung und wähle die genaue Zusammenfassung."
     prompt: "Die Räume werden schrittweise renoviert; teilweise bleiben sie geöffnet."
     options:
@@ -128,7 +128,7 @@ items:
       en: 'Give the cause and the place and say that the exit is only partly closed, in simple words instead of the three long ones.'
       ru: 'Назовите причину и место и скажите, что выход закрыт лишь частично, — простыми словами вместо трёх сложных.'
       uk: 'Назвіть причину й місце і скажіть, що вихід закритий лише частково, — простими словами замість трьох складних.'
-      de: "Bewahre Grund, Ort und die begrenzte Schließung und ersetze alle drei dichten Formen durch bekannte Wörter."
+      de: 'Nenne Grund und Ort, sag, dass nicht alles geschlossen ist, und ersetze alle drei schwierigen Wörter durch bekannte.'
     requirements:
       - {en: "Say that electrical equipment is being checked.", ru: "Скажите, что проверяют электрическое оборудование.", uk: "Скажіть, що перевіряють електричне обладнання.", de: "Sag, dass elektrische Geräte geprüft werden."}
       - {en: "Identify the exit on the western side.", ru: "Укажите выход с западной стороны.", uk: "Укажіть вихід із західного боку.", de: "Bezeichne den Ausgang auf der westlichen Seite."}

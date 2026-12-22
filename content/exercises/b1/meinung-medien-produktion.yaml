@@ -49,9 +49,9 @@ items:
     type: translate
     focus: verb-praeposition-b1
     instruction:
-      en: "Translate — name the text with in + Dativ and leave the subject slot where it belongs."
-      ru: "Переведите — назовите текст через in + Dativ, а место подлежащего не трогайте."
-      uk: "Перекладіть — назвіть текст через in + Dativ, а місце підмета не чіпайте."
+      en: 'Translate into German. Say where it is written with in + Dativ. The sentence needs the subject es.'
+      ru: 'Переведите на немецкий. Где об этом говорится, скажите с in + Dativ. В предложении нужно подлежащее es.'
+      uk: 'Перекладіть німецькою. Де про це йдеться, скажіть з in + Dativ. У реченні потрібен підмет es.'
       de: "Übersetze — nenne den Text mit in + Dativ und achte auf das Subjekt."
     prompt_en: "The report is about a survey among readers."
     prompt_ru: "В сообщении речь идёт об опросе среди читателей."
@@ -84,9 +84,9 @@ items:
     type: cloze
     focus: da-weil
     instruction:
-      en: "Fill in the causal conjunction. At the first gap both are grammatical — write the one that marks a reason the other person has just supplied. The second gap is a stand-alone answer to a bare warum?, and only one of the two can do that."
-      ru: "Впишите причинный союз. В первом пропуске грамматически возможны оба — напишите тот, который маркирует причину, только что названную собеседником. Второй пропуск — самостоятельный ответ на голое warum?, и справиться с этим может только один из двух."
-      uk: "Впишіть причиновий сполучник. У першому пропуску граматично можливі обидва — напишіть той, який маркує причину, щойно названу співрозмовником. Другий пропуск — самостійна відповідь на голе warum?, і впоратися з цим може лише один із двох."
+      en: 'Fill in weil or da. In the first gap both are correct: choose the one that shows that the other person has just named the reason. The second gap is a complete answer to warum?, and only one of the two is possible there.'
+      ru: 'Вставьте weil или da. В первом пропуске правильны оба: выберите тот, который показывает, что причину только что назвал собеседник. Второй пропуск — самостоятельный ответ на вопрос warum?, и там возможен только один из двух.'
+      uk: 'Вставте weil або da. У першому пропуску правильні обидва: виберіть той, який показує, що причину щойно назвав співрозмовник. Другий пропуск — самостійна відповідь на питання warum?, і там можливий лише один із двох.'
       de: "Ergänze die kausale Konjunktion. In der ersten Lücke sind beide grammatisch möglich — schreib die, die besonders gut passt, wenn die andere Person den Grund gerade selbst genannt hat. Die zweite Lücke ist eine selbstständige Antwort auf die Frage warum?, und dafür passt nur eine der beiden."
     text: "— Die Werbung im Radio ärgert mich wirklich. — {{Da|Weil}} du das jeden Tag sagst, habe ich dir einen anderen Sender gesucht. — Und warum hörst du selbst kein Radio mehr? — {{Weil}} mir die Musik dort nicht gefällt."
     translation:
@@ -123,9 +123,9 @@ items:
     outcomes: [argumente-verbinden]
     type: write
     instruction:
-      en: "Write the piece yourself — the list shows what to check it against."
-      ru: "Напишите текст сами — список подскажет, что в нём проверить."
-      uk: "Напишіть текст самі — список підкаже, що в ньому перевірити."
+      en: 'Write the piece yourself. The list shows what to check.'
+      ru: 'Напишите текст сами. Список подскажет, что проверить.'
+      uk: 'Напишіть текст самі. Список підкаже, що перевірити.'
       de: "Schreib den Text selbst — die Liste zeigt, woran du ihn prüfen kannst."
     prompt:
       en: 'The town paper writes: „In unserer Umfrage sagen achtzig Prozent der jungen Leser: Eine Tageszeitung brauchen wir nicht mehr.“ The paper is asking for letters from readers. Write a short piece of your own: say what the report is about, give your opinion, support it, and discuss one point on the other side.'
@@ -141,19 +141,19 @@ items:
       - en: 'Begin by naming the topic: In dem Beitrag geht es um … The subject is es, and um needs the accusative. ❌ Der Beitrag geht um … is wrong. If the text is the subject, write Der Beitrag handelt von …'
         ru: 'Начните с темы: In dem Beitrag geht es um … Подлежащее здесь es, а um требует Akkusativ. ❌ Der Beitrag geht um … сказать нельзя. Если подлежащее — сам текст, пишите Der Beitrag handelt von …'
         uk: 'Почніть із теми: In dem Beitrag geht es um … Підмет тут es, а um вимагає Akkusativ. ❌ Der Beitrag geht um … сказати не можна. Якщо підмет — сам текст, пишіть Der Beitrag handelt von …'
-        de: "Beginne damit, das Thema mit der Verbindung zu nennen, nicht mit dem Text als Subjekt: In dem Beitrag geht es um … — das es hält die Subjektstelle, und um verlangt den Akkusativ. ❌ Der Beitrag geht um … ist kein Deutsch; soll der Text Subjekt sein, wechselt das Verb zu Der Beitrag handelt von …"
+        de: 'Nenne zuerst das Thema: In dem Beitrag geht es um … Das Subjekt ist es, und nach um steht der Akkusativ. ❌ Der Beitrag geht um … ist falsch. Soll der Text Subjekt sein, brauchst du ein anderes Verb: Der Beitrag handelt von …'
       - en: 'Give at least two reasons, not both with the same conjunction. Use weil for a reason that is new to the reader; its verb goes to the very end. Use a da-clause at the beginning for a reason everybody knows; after its comma comes the conjugated verb of the main clause: Da immer weniger Menschen Zeit haben, lesen viele nur …'
         ru: 'Приведите не меньше двух доводов, и не оба с одним союзом. С weil назовите новую для читателя причину; глагол стоит в самом конце. Причину, которую все знают, назовите в начале с da; после запятой сразу идёт глагол главного предложения: Da immer weniger Menschen Zeit haben, lesen viele nur …'
         uk: 'Наведіть щонайменше два аргументи, і не обидва з тим самим сполучником. З weil назвіть нову для читача причину; дієслово стоїть у самому кінці. Причину, яку всі знають, назвіть на початку з da; після коми одразу йде дієслово головного речення: Da immer weniger Menschen Zeit haben, lesen viele nur …'
-        de: "Mindestens zwei Gründe, und nicht beide mit derselben Konjunktion. Nimm weil, wo der Grund die neue Information ist — sein Verb steht ganz am Ende —, und einen vorangestellten da-Satz, wo jeder Leser den Grund schon hat; nach dem Komma beginnt der Hauptsatz mit seinem finiten Verb: Da immer weniger Menschen Zeit haben, lesen viele nur …"
+        de: 'Mindestens zwei Gründe, und nicht beide mit derselben Konjunktion. Nimm weil, wo der Grund neu ist; sein Verb steht ganz am Ende. Nimm einen vorangestellten da-Satz, wo jeder Leser den Grund schon kennt. Nach dem Komma beginnt der Hauptsatz mit seinem finiten Verb: Da immer weniger Menschen Zeit haben, lesen viele nur …'
       - en: 'Use a two-part connector: zwar … aber to grant a point, nicht nur … sondern auch when both things are true, entweder … oder for a choice between two. Zwar … sondern does not exist: sondern needs a negation before it. Give both parts the same form: a phrase with a preposition in each, or a clause in each.'
         ru: 'Используйте двойной союз: zwar … aber для уступки, nicht nur … sondern auch, когда верно и то и другое, entweder … oder для выбора из двух. Союза zwar … sondern нет: перед sondern нужно отрицание. Обе части стройте одинаково: и там и там группа с предлогом или и там и там предложение.'
         uk: 'Використайте подвійний сполучник: zwar … aber для поступки, nicht nur … sondern auch, коли правдиве і те, і те, entweder … oder для вибору з двох. Сполучника zwar … sondern немає: перед sondern потрібне заперечення. Обидві частини будуйте однаково: і там, і там група з прийменником або і там, і там речення.'
-        de: "Wäge mit einem zweiteiligen Konnektor ab, und lass die erste Hälfte ihren Partner wählen: zwar … aber für ein Zugeständnis, nicht nur … sondern auch, wenn beides gilt, entweder … oder für eine echte Wahl zwischen zweien. Nie zwar … sondern — sondern braucht eine Verneinung, und zwar ist keine. Beide Hälften sollen gleich gebaut sein: Präpositionalgruppe gegen Präpositionalgruppe, Satz gegen Satz."
+        de: 'Wäge mit einem zweiteiligen Konnektor ab: zwar … aber für ein Zugeständnis, nicht nur … sondern auch, wenn beides gilt, entweder … oder für eine echte Wahl zwischen zweien. Nie zwar … sondern: Vor sondern steht immer eine Verneinung. Bau beide Teile gleich: zwei Präpositionalgruppen oder zwei Sätze.'
       - en: 'Say at least once what you think yourself: Meiner Meinung nach …, Ich finde, dass …, Ich stimme dem nicht zu. After zustimmen and widersprechen the person or thing is in the dative, without a preposition: Ich stimme Ihnen zu, Ich muss dem Beitrag widersprechen.'
         ru: 'Хотя бы раз скажите, что думаете вы сами: Meiner Meinung nach …, Ich finde, dass …, Ich stimme dem nicht zu. С zustimmen и widersprechen человек или предмет стоит в Dativ, без предлога: Ich stimme Ihnen zu, Ich muss dem Beitrag widersprechen.'
         uk: 'Принаймні раз скажіть, що думаєте ви самі: Meiner Meinung nach …, Ich finde, dass …, Ich stimme dem nicht zu. Із zustimmen і widersprechen людина або предмет стоїть у Dativ, без прийменника: Ich stimme Ihnen zu, Ich muss dem Beitrag widersprechen.'
-        de: "Sag mindestens einmal mit eigener Stimme, was du denkst — Meiner Meinung nach …, Ich finde, dass …, Ich stimme dem nicht zu — und denk daran, dass zustimmen und widersprechen die Person oder Sache in den Dativ stellen, ohne Präposition: Ich stimme Ihnen zu, Ich muss dem Beitrag widersprechen."
+        de: 'Sag mindestens einmal, was du selbst denkst: Meiner Meinung nach …, Ich finde, dass …, Ich stimme dem nicht zu. Nach zustimmen und widersprechen steht der Dativ, ohne Präposition: Ich stimme Ihnen zu, Ich muss dem Beitrag widersprechen.'
     min_words: 60
     model_answer: "In dem Beitrag vom Montag geht es um eine Umfrage unter jungen Lesern. Achtzig Prozent sagen darin, dass sie keine Tageszeitung mehr brauchen. Meiner Meinung nach ist das kein gutes Zeichen, und ich muss dieser Aussage sogar widersprechen. Da fast alle Menschen heute wenig Zeit haben, lesen sie nur noch die Schlagzeilen. Kurze Meldungen sind zwar praktisch, aber sie nennen fast nie eine Quelle. Ob eine Meldung stimmt, hängt aber genau davon ab. Ich informiere mich deshalb nicht nur auf dem Handy, sondern auch in der Zeitung. Junge Leser sollten entweder eine gute Zeitung lesen oder wenigstens die Quelle prüfen, weil sonst niemand die Nachrichten kontrolliert."
     model_translation:
@@ -172,9 +172,9 @@ items:
     type: translate
     focus: zweiteilige-konnektoren
     instruction:
-      en: "Translate with nicht nur … sondern auch."
-      ru: "Переведите с nicht nur … sondern auch."
-      uk: "Перекладіть із nicht nur … sondern auch."
+      en: 'Translate into German with nicht nur … sondern auch.'
+      ru: 'Переведите на немецкий с nicht nur … sondern auch.'
+      uk: 'Перекладіть німецькою з nicht nur … sondern auch.'
       de: "Übersetze mit nicht nur … sondern auch."
     prompt_en: "The app my son installed is not only cheaper but also faster."
     prompt_ru: "Приложение, которое установил мой сын, не только дешевле, но и быстрее."

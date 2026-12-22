@@ -72,9 +72,9 @@ items:
       failed: ["(?<!\\p{L})(?:ist|stürzte)(?!\\p{L}).*(?<!\\p{L})(?:wegen|kreuz\\p{L}*)(?!\\p{L}).*(?<!\\p{L})heute(?!\\p{L})", "(?<!\\p{L})(?:ist|stürzte)(?!\\p{L}).*(?<!\\p{L})kreuz\\p{L}*(?!\\p{L}).*(?<!\\p{L})wegen(?!\\p{L})"]
       retained: ["(?<!\\p{L})heute(?!\\p{L}).*(?<!\\p{L})wegen(?!\\p{L}).*(?<!\\p{L})kreuz\\p{L}*(?!\\p{L})"]
     instruction:
-      en: "Three details, all behind the verb. For 'the cyclist' take der Radfahrer, for 'fell' stürzen."
-      ru: "Три обстоятельства, все после глагола. Для «велосипедист» возьмите der Radfahrer, для «упал» — stürzen."
-      uk: "Три обставини, усі після дієслова. Для «велосипедист» візьміть der Radfahrer, для «упав» — stürzen."
+      en: 'Three phrases, all after the verb. For ''the cyclist'' use der Radfahrer, for ''fell'' stürzen.'
+      ru: 'Три обстоятельства, все после глагола. «Велосипедист» — der Radfahrer, «упал» — stürzen.'
+      uk: 'Три обставини, усі після дієслова. «Велосипедист» — der Radfahrer, «упав» — stürzen.'
       de: "Drei Angaben, alle hinter dem Verb. Nimm das Wort der Radfahrer und das Verb stürzen."
     prompt_en: "The cyclist fell at the crossroads this morning because of the rain."
     prompt_ru: "Сегодня утром из-за дождя велосипедист упал на перекрёстке."
@@ -136,8 +136,8 @@ items:
     focus: reflexiv-dativ
     instruction:
       en: "Name the body part with an article, as German usually does."
-      ru: "Назовите часть тела с артиклем, как обычно делает немецкий."
-      uk: "Назвіть частину тіла з артиклем, як зазвичай робить німецька."
+      ru: 'Назовите часть тела с артиклем, как обычно говорят по-немецки.'
+      uk: 'Назвіть частину тіла з артиклем, як зазвичай кажуть німецькою.'
       de: "Nenn den Körperteil mit Artikel, wie es im Deutschen üblich ist."
     prompt_en: "My son hurt his foot playing football."
     prompt_ru: "Мой сын повредил ногу, когда играл в футбол."
@@ -172,9 +172,9 @@ items:
     type: translate
     focus: plusquamperfekt-nachdem
     instruction:
-      en: "Translate with nachdem. For 'call the ambulance' take den Krankenwagen rufen."
-      ru: "Переведите с nachdem. Для «вызвать скорую» возьмите den Krankenwagen rufen."
-      uk: "Перекладіть із nachdem. Для «викликати швидку» візьміть den Krankenwagen rufen."
+      en: 'Translate into German with nachdem. For ''call the ambulance'' use den Krankenwagen rufen.'
+      ru: 'Переведите на немецкий с nachdem. «Вызвать скорую» — den Krankenwagen rufen.'
+      uk: 'Перекладіть німецькою з nachdem. «Викликати швидку» — den Krankenwagen rufen.'
       de: "Übersetze mit nachdem. Nimm die Wendung den Krankenwagen rufen."
     prompt_en: "After I had called the ambulance, I stayed with the injured man."
     prompt_ru: "После того как я вызвал скорую, я остался с пострадавшим."

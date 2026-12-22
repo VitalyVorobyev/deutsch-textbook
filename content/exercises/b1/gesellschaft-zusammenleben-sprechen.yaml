@@ -15,9 +15,9 @@ items:
     type: speak
     mode: spoken-interaction
     instruction:
-      en: "Answer Herr Weber aloud, in one connected turn — then compare with the model."
-      ru: "Ответьте господину Веберу вслух, одним связным ходом, — затем сравните с образцом."
-      uk: "Відповідайте панові Веберу вголос, одним зв'язним ходом, — потім порівняйте зі зразком."
+      en: 'Answer Herr Weber aloud without stopping, then compare with the model.'
+      ru: 'Ответьте господину Веберу вслух, без остановок, затем сравните с образцом.'
+      uk: 'Дайте панові Веберу відповідь уголос, без зупинок, потім порівняйте зі зразком.'
       de: "Antworte Herrn Weber laut und im Zusammenhang — vergleich dann mit dem Muster."
     prompt:
       en: "Herr Weber says at the meeting: „Der ganze Hof wird ein Parkplatz — anders geht es nicht.“ Answer him: grant his point first, then raise your objection with obwohl or trotzdem, and correct his proposal with nicht …, sondern …."
@@ -28,20 +28,20 @@ items:
       en: 'An objection that first grants the other person''s point, then disagrees and ends with a concrete correction.'
       ru: 'Возражение: сначала вы признаёте довод собеседника, потом возражаете и заканчиваете конкретной поправкой.'
       uk: 'Заперечення: спершу ви визнаєте аргумент співрозмовника, потім заперечуєте й закінчуєте конкретною поправкою.'
-      de: "Ein Einwand, der erst einräumt, dann widerspricht und mit einer konkreten Korrektur endet — der gesprochene Zug, auf dem diese Einheit steht."
+      de: 'Ein Einwand in drei Schritten: erst zustimmen, dann widersprechen, am Ende konkret korrigieren.'
     checklist:
       - en: 'You granted his point before you objected (Da haben Sie recht, Ich verstehe Ihren Einwand), so it sounded like a difference of opinion, not like a quarrel.'
         ru: 'Прежде чем возразить, вы признали его довод (Da haben Sie recht, Ich verstehe Ihren Einwand), и это прозвучало как расхождение во мнениях, а не как ссора.'
         uk: 'Перш ніж заперечити, ви визнали його аргумент (Da haben Sie recht, Ich verstehe Ihren Einwand), і це прозвучало як різниця в поглядах, а не як сварка.'
-        de: "Du hast ihm zuerst recht gegeben — Da haben Sie recht, Ich verstehe Ihren Einwand —, sodass der Einwand als Meinungsverschiedenheit ankam und nicht als Streit."
+        de: 'Du hast ihm zuerst recht gegeben — Da haben Sie recht, Ich verstehe Ihren Einwand —, sodass deine Antwort nicht wie ein Streit klang.'
       - en: 'You used obwohl with the conjugated verb at the end of its clause, or trotzdem at the start of a new main clause with the verb straight after it.'
         ru: 'Вы использовали obwohl со спрягаемым глаголом в конце придаточного или trotzdem в начале нового предложения с глаголом сразу после него.'
         uk: 'Ви використали obwohl із відмінюваним дієсловом у кінці підрядного або trotzdem на початку нового речення з дієсловом одразу після нього.'
-        de: "Das Zugeständnis stand in der richtigen Wortart: obwohl mit dem finiten Verb am Ende seines Nebensatzes oder trotzdem auf Position 1 eines neuen Hauptsatzes, das Verb direkt dahinter."
+        de: 'Das Zugeständnis stand mit obwohl und dem finiten Verb am Ende des Nebensatzes oder mit trotzdem auf Position 1 eines neuen Hauptsatzes, das Verb direkt dahinter.'
       - en: 'You corrected him with nicht …, sondern … and replaced exactly what you rejected: not the whole courtyard, but one part of it.'
         ru: 'Вы поправили его с помощью nicht …, sondern … и заменили именно то, что отвергли: не весь двор, а одну его часть.'
         uk: 'Ви поправили його за допомогою nicht …, sondern … і замінили саме те, що відкинули: не все подвір''я, а одну його частину.'
-        de: "Die Korrektur lief über nicht …, sondern … und ersetzte genau das Verneinte — nicht den ganzen Hof, sondern einen benannten Teil davon."
+        de: 'Die Korrektur stand mit nicht …, sondern … und ersetzte genau das Verneinte: nicht den ganzen Hof, sondern einen benannten Teil davon.'
     model_answer: "Da haben Sie recht, Herr Weber, abends ist im Hof wirklich kein Platz mehr. Ich verstehe Ihren Einwand gut. Obwohl ich Verständnis für die Autofahrer habe, wohnen hier auch acht Kinder. Trotzdem müssen wir eine Lösung für beide finden. Ich schlage deshalb vor: nicht den ganzen Hof, sondern nur die hintere Hälfte für die Autos. So bekommt jeder etwas."
     model_translation:
       en: "You are right there, Herr Weber, in the evening there really is no space left in the courtyard. I understand your objection well. Although I have sympathy for the drivers, eight children live here too. All the same, we have to find a solution for both. So I suggest: not the whole courtyard, but only the back half for the cars. That way everybody gets something."
@@ -57,9 +57,9 @@ items:
     type: speak
     mode: spoken-interaction
     instruction:
-      en: "Take the floor aloud and propose the compromise — then compare with the model."
-      ru: "Возьмите слово вслух и предложите компромисс — затем сравните с образцом."
-      uk: "Візьміть слово вголос і запропонуйте компроміс — потім порівняйте зі зразком."
+      en: 'Propose the compromise aloud, then compare with the model.'
+      ru: 'Выступите на собрании и вслух предложите компромисс, затем сравните с образцом.'
+      uk: 'Виступіть на зборах і вголос запропонуйте компроміс, потім порівняйте зі зразком.'
       de: "Melde dich laut zu Wort und schlag den Kompromiss vor — vergleich dann mit dem Muster."
     prompt:
       en: 'The discussion is stuck: three proposals, no majority, everybody talking at once. You raise your hand. Sum up briefly what the residents want, using alle, einige and niemand; then propose a compromise; and end with a was-clause saying what it means for everybody.'
@@ -70,20 +70,20 @@ items:
       en: 'A compromise proposed aloud: first who wants what, then the proposal, and at the end what everybody gets from it.'
       ru: 'Компромисс, предложенный вслух: сначала кто чего хочет, потом само предложение, в конце — что оно даёт всем.'
       uk: 'Компроміс, запропонований уголос: спершу хто чого хоче, потім сама пропозиція, наприкінці — що вона дає всім.'
-      de: "Ein laut vorgeschlagener Kompromiss: erst der gezählte Raum, dann der Vorschlag, am Ende, was er allen bringt — das gesprochene Ergebnis dieser Einheit."
+      de: 'Ein laut vorgeschlagener Kompromiss: erst, wie viele wofür sind, dann der Vorschlag, am Ende, was er allen bringt.'
     checklist:
       - en: 'You summed up who wants what, and the verb had the right number each time: alle wollen, einige brauchen, niemand will.'
         ru: 'Вы подвели итог, кто чего хочет, и глагол каждый раз стоял в нужном числе: alle wollen, einige brauchen, niemand will.'
         uk: 'Ви підсумували, хто чого хоче, і дієслово щоразу стояло в потрібному числі: alle wollen, einige brauchen, niemand will.'
-        de: "Die Zusammenfassung zählte den Raum mit den Quantoren, die sich beugen, jeder mit seinem eigenen Verbnumerus: alle wollen, einige brauchen, niemand will."
+        de: 'In der Zusammenfassung hast du gesagt, wie viele wofür sind, jedes Mal mit der richtigen Verbform: alle wollen, einige brauchen, niemand will.'
       - en: 'The proposal was concrete: Ich schlage vor, dass … or Einigen wir uns auf … + accusative, with a clear division and a deadline.'
         ru: 'Предложение было конкретным: Ich schlage vor, dass … или Einigen wir uns auf … + Akkusativ, с понятным разделом и сроком.'
         uk: 'Пропозиція була конкретною: Ich schlage vor, dass … або Einigen wir uns auf … + Akkusativ, зі зрозумілим поділом і строком.'
-        de: "Der Vorschlag selbst war konkret und hatte einen Rahmen: Ich schlage vor, dass … oder Einigen wir uns auf … + Akkusativ, mit einer echten Teilung und einer echten Frist."
+        de: 'Der Vorschlag selbst war konkret: Ich schlage vor, dass … oder Einigen wir uns auf … + Akkusativ, mit einer echten Teilung und einer echten Frist.'
       - en: 'You ended with a was-clause about the whole proposal: …, was uns allen genug Zeit gibt. The conjugated verb came last.'
         ru: 'Вы закончили придаточным с was, которое относится ко всему предложению: …, was uns allen genug Zeit gibt. Спрягаемый глагол стоял последним.'
         uk: 'Ви закінчили підрядним із was, яке стосується всієї пропозиції: …, was uns allen genug Zeit gibt. Відмінюване дієслово стояло останнім.'
-        de: "Der Schlusssatz lief über was und zeigte auf den ganzen Vorschlag statt auf ein einzelnes Nomen — was uns allen genug Zeit gibt — mit dem finiten Verb zuletzt."
+        de: 'Der Schlusssatz begann mit was und bezog sich auf den ganzen Vorschlag, nicht auf ein einzelnes Nomen — was uns allen genug Zeit gibt — mit dem finiten Verb am Ende.'
     model_answer: "Darf ich kurz zusammenfassen? Alle wollen den Hof schöner machen, einige brauchen abends einen Parkplatz, und niemand will den ganzen Sommer streiten. Ich schlage deshalb vor, dass wir den Hof teilen: vorne der Spielplatz, hinten zwei Parkplätze. Den Garten machen wir nächstes Jahr. Einigen wir uns erst einmal auf ein Jahr, was uns allen genug Zeit gibt."
     model_translation:
       en: "May I sum up briefly? Everybody wants to make the courtyard nicer, some need a parking space in the evening, and nobody wants to argue all summer. So I suggest that we divide the courtyard: the playground at the front, two parking spaces at the back. We will do the garden next year. Let us agree on one year to begin with, which gives us all enough time."
