@@ -104,9 +104,9 @@ items:
       failed: ["^(?!.*(?<!\\p{L})wartete(?:n)?(?!\\p{L}))", "^(?!.*(?<!\\p{L})saß(?:en)?(?!\\p{L}))"]
       retained: ["(?<!\\p{L})wartete(?:n)?(?!\\p{L})", "(?<!\\p{L})saß(?:en)?(?!\\p{L})"]
     explain:
-      en: "Graded are the two full verbs, one of each class. warten is weak: the stem stays and takes -te, with an extra e because the stem ends in t — warteten. sitzen is strong: the vowel changes to a and no ending is added at all — saßen. A hand that writes sitzten has applied the weak rule to a strong verb, which is the single error this check exists to see."
-      ru: "Оцениваются два полнозначных глагола, по одному каждого класса. warten — слабый: основа сохраняется и берёт -te, с добавочным e, потому что основа кончается на t: warteten. sitzen — сильный: гласная меняется на a, и никакого окончания не добавляется вовсе: saßen. Рука, написавшая sitzten, применила слабое правило к сильному глаголу — ровно ту ошибку, ради которой эта проверка и существует."
-      uk: "Оцінюються два повнозначні дієслова, по одному кожного класу. warten — слабке: основа зберігається і бере -te, з додатковим e, бо основа закінчується на t: warteten. sitzen — сильне: голосний змінюється на a, і жодного закінчення не додається взагалі: saßen. Рука, що написала sitzten, застосувала слабке правило до сильного дієслова — рівно ту помилку, заради якої ця перевірка й існує."
+      en: 'Warten is weak. Its Präteritum is formed with -te, and an extra e comes in because the stem ends in t: warteten. Sitzen is strong, so the vowel changes and there is no -te: saßen. The form sitzten does not exist.'
+      ru: 'Warten — слабый глагол, его Präteritum образуется с -te. Основа оканчивается на t, поэтому добавляется ещё одно e: warteten. Sitzen — сильный: гласная меняется, а -te нет: saßen. Формы sitzten не существует.'
+      uk: 'Warten — слабке дієслово, його Präteritum утворюється з -te. Основа закінчується на t, тому додається ще одне e: warteten. Sitzen — сильне: голосний змінюється, а -te немає: saßen. Форми sitzten не існує.'
       de: "Bewertet werden die zwei Vollverben, je eines pro Klasse. warten ist schwach: Der Stamm bleibt und nimmt -te, mit einem zusätzlichen e, weil der Stamm auf t endet — warteten. sitzen ist stark: Der Vokal wird zu a, und eine Endung kommt gar nicht dazu — saßen. Wer sitzten schreibt, hat die schwache Regel auf ein starkes Verb angewandt, und genau dafür gibt es diese Kontrolle."
 
   - id: variant-b
@@ -151,9 +151,9 @@ items:
       failed: ["^(?!.*(?<!\\p{L})trank(?:en)?(?!\\p{L}))", "^(?!.*(?<!\\p{L})lachte(?:n)?(?!\\p{L}))"]
       retained: ["(?<!\\p{L})trank(?:en)?(?!\\p{L})", "(?<!\\p{L})lachte(?:n)?(?!\\p{L})"]
     explain:
-      en: "Graded are the two full verbs. trinken is strong, so the vowel changes and nothing is added — tranken, never trinkte. lachen is weak and keeps its stem under the -te — lachten. The two forms look nothing alike, and that is the point: German decides between them per verb, and the ending you know from lachen is the one that gets put on trinken by mistake."
-      ru: "Оцениваются два полнозначных глагола. trinken — сильный, поэтому меняется гласная и ничего не добавляется: tranken, но никогда trinkte. lachen — слабый и сохраняет основу под -te: lachten. Формы совсем не похожи, и в этом всё дело: немецкий решает по каждому глаголу отдельно, а окончание, знакомое по lachen, по ошибке приставляют к trinken."
-      uk: "Оцінюються два повнозначні дієслова. trinken — сильне, тому змінюється голосний і нічого не додається: tranken, але ніколи trinkte. lachen — слабке і зберігає основу під -te: lachten. Форми зовсім не схожі, і в цьому вся річ: німецька вирішує щодо кожного дієслова окремо, а закінчення, знайоме з lachen, помилково приставляють до trinken."
+      en: 'Trinken is strong: the vowel changes and there is no -te, so it is tranken, not trinkten. Lachen is weak and keeps its stem: lachten. You cannot tell from the infinitive which type a verb is, so learn the Präteritum of strong verbs together with the verb.'
+      ru: 'Trinken — сильный глагол: гласная меняется, а -te нет, поэтому tranken, а не trinkten. Lachen — слабый, основа не меняется: lachten. По инфинитиву тип глагола не узнать, поэтому формы сильных глаголов нужно учить вместе с самим глаголом.'
+      uk: 'Trinken — сильне дієслово: голосний змінюється, а -te немає, тому tranken, а не trinkten. Lachen — слабке, основа не змінюється: lachten. З інфінітива тип дієслова не видно, тому форми сильних дієслів треба вчити разом із самим дієсловом.'
       de: "Bewertet werden die zwei Vollverben. trinken ist stark, also wechselt der Vokal und es kommt nichts dazu — tranken, nie trinkte. lachen ist schwach und behält seinen Stamm unter dem -te — lachten. Die beiden Formen sehen einander gar nicht ähnlich, und genau darum geht es: Deutsch entscheidet pro Verb, und die Endung von lachen wandert irrtümlich an trinken."
 
   - id: variant-c
@@ -206,7 +206,7 @@ items:
       failed: ["^(?!.*(?<!\\p{L})kaufte(?:n)?(?!\\p{L}))", "^(?!.*(?<!\\p{L})bekam(?:en)?(?!\\p{L}))"]
       retained: ["(?<!\\p{L})kaufte(?:n)?(?!\\p{L})", "(?<!\\p{L})bekam(?:en)?(?!\\p{L})"]
     explain:
-      en: "Graded are the two full verbs. kaufen is weak: stem plus -te, kauften. bekommen is strong and inseparable, so the vowel changes and no ge- and no -te appear anywhere — bekamen. The prefix hides the strong verb inside it, which is why bekommte is the form a hand reaches for: kommen is visibly strong, bekommen is the same verb wearing a prefix."
-      ru: "Оцениваются два полнозначных глагола. kaufen — слабый: основа плюс -te, kauften. bekommen — сильный и неотделяемый, поэтому гласная меняется, а никакого ge- и никакого -te не появляется: bekamen. Приставка прячет сильный глагол внутри, и потому рука тянется к bekommte: kommen сильный на вид, а bekommen — тот же глагол под приставкой."
-      uk: "Оцінюються два повнозначні дієслова. kaufen — слабке: основа плюс -te, kauften. bekommen — сильне й невідокремлюване, тому голосний змінюється, а жодного ge- і жодного -te не з'являється: bekamen. Префікс ховає сильне дієслово всередині, і тому рука тягнеться до bekommte: kommen сильне на вигляд, а bekommen — те саме дієслово під префіксом."
+      en: 'Kaufen is weak: kauften. Bekommen changes its vowel like kommen, from which it is formed: kommen → kam, bekommen → bekam, so with wir it is bekamen. Bekommten is wrong. Erst am Abend means "not until the evening".'
+      ru: 'Kaufen — слабый глагол: kauften. Bekommen образован от kommen и спрягается так же: kommen → kam, bekommen → bekam, поэтому wir bekamen, а не bekommten. «Только вечером» здесь значит «не раньше вечера», по-немецки это erst, а не nur.'
+      uk: 'Kaufen — слабке дієслово: kauften. Bekommen утворене від kommen і відмінюється так само: kommen → kam, bekommen → bekam, тому wir bekamen, а не bekommten. «Лише ввечері» тут означає «не раніше вечора», німецькою це erst, а не nur.'
       de: "Bewertet werden die zwei Vollverben. kaufen ist schwach: Stamm plus -te, kauften. bekommen ist stark und untrennbar, also wechselt der Vokal, und weder ein ge- noch ein -te taucht auf — bekamen. Das Präfix versteckt das starke Verb, und deshalb greift die Hand zu bekommte: kommen sieht stark aus, bekommen ist dasselbe Verb mit einer Vorsilbe."
