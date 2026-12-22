@@ -16,8 +16,10 @@ items:
     prompt_ru: "Я очень устал."
     prompt_uk: "Я дуже втомлений."
     answer: "Doch, ich bin sehr müde."
+    accept:
+      - "Doch. Ich bin sehr müde."
     key_tokens: ["Doch"]
-    explain: {en: "The question has nicht and the answer is positive, so it begins with doch.", ru: "В вопросе есть nicht, а ответ положительный, поэтому он начинается с doch.", uk: "У запитанні є nicht, а відповідь ствердна, тому вона починається з doch."}
+    explain: {en: "„Ich bin nicht müde“ would be false, so the answer begins with doch.", ru: "„Ich bin nicht müde“ было бы неправдой, поэтому ответ начинается с doch.", uk: "„Ich bin nicht müde“ було б неправдою, тому відповідь починається з doch."}
   - id: variant-b
     outcomes: [praesens-fragen]
     type: translate
@@ -27,8 +29,10 @@ items:
     prompt_ru: "Он играет в футбол."
     prompt_uk: "Він грає у футбол."
     answer: "Doch, er spielt Fußball."
+    accept:
+      - "Doch. Er spielt Fußball."
     key_tokens: ["Doch"]
-    explain: {en: "Nicht in the question, a positive answer: Doch, er spielt Fußball.", ru: "В вопросе nicht, ответ положительный: Doch, er spielt Fußball.", uk: "У запитанні nicht, відповідь ствердна: Doch, er spielt Fußball."}
+    explain: {en: "He does play, so the sentence with nicht is false: Doch, er spielt Fußball.", ru: "Он играет, значит, предложение с nicht неверно: Doch, er spielt Fußball.", uk: "Він грає, отже, речення з nicht хибне: Doch, er spielt Fußball."}
   - id: variant-c
     outcomes: [praesens-fragen]
     type: translate
@@ -38,5 +42,7 @@ items:
     prompt_ru: "Мы учимся вместе."
     prompt_uk: "Ми вчимося разом."
     answer: "Doch, wir lernen zusammen."
+    accept:
+      - "Doch. Wir lernen zusammen."
     key_tokens: ["Doch"]
-    explain: {en: "They really are learning, although the question has nicht: Doch, wir lernen zusammen.", ru: "Они учатся, хотя в вопросе стоит nicht: Doch, wir lernen zusammen.", uk: "Вони вчаться, хоча в запитанні стоїть nicht: Doch, wir lernen zusammen."}
+    explain: {en: "You two are learning, so the sentence with nicht is false: Doch, wir lernen zusammen.", ru: "Вы с женой учитесь, значит, предложение с nicht неверно: Doch, wir lernen zusammen.", uk: "Ви з дружиною вчитеся, отже, речення з nicht хибне: Doch, wir lernen zusammen."}

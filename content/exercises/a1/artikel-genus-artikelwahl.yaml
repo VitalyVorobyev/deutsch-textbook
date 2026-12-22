@@ -100,11 +100,11 @@ items:
       en: "Write the noun from the brackets with ein/eine, with der/die/das, or without an article."
       ru: "Впишите существительное из скобок: с ein/eine, с der/die/das или без артикля."
       uk: "Впишіть іменник із дужок: з ein/eine, з der/die/das або без артикля."
-    text: "— Was ist das? Käse? — Nein, das ist {{Butter}}. — Oh! {{Die Butter}} ist sehr gut! (die Butter)"
+    text: "— Was ist das? Käse? — Nein, das ist {{Butter}}. — Oh! {{Die Butter}} ist sehr kalt! (die Butter)"
     explain:
-      en: "First we only say what kind of food it is, and it cannot be counted: Butter, like Käse in the question. Then we talk about the butter on this table: Die Butter ist sehr gut!"
-      ru: "Сначала просто говорят, что это за продукт, и посчитать его нельзя: Butter, как и Käse в вопросе. Потом речь идёт о том масле, которое лежит на столе: Die Butter ist sehr gut!"
-      uk: "Спершу лише кажуть, що це за продукт, і порахувати його не можна: Butter, як і Käse в запитанні. Потім мова вже про масло на цьому столі: Die Butter ist sehr gut!"
+      en: "First we only say what kind of food it is, and it cannot be counted: Butter, like Käse in the question. Then we talk about the butter on this table: Die Butter ist sehr kalt!"
+      ru: "Сначала просто говорят, что это за продукт, и посчитать его нельзя: Butter, как и Käse в вопросе. Потом речь идёт о том масле, которое лежит на столе: Die Butter ist sehr kalt!"
+      uk: "Спершу лише кажуть, що це за продукт, і порахувати його не можна: Butter, як і Käse в запитанні. Потім мова вже про масло на цьому столі: Die Butter ist sehr kalt!"
 
   - id: cloze-schweiz-deutschland
     outcomes: [artikel-richtig-verwenden]
@@ -146,9 +146,9 @@ items:
     type: translate
     focus: artikelwahl
     instruction:
-      en: "Translate both sentences into German."
-      ru: "Переведите оба предложения на немецкий."
-      uk: "Перекладіть обидва речення німецькою."
+      en: "Translate both sentences into German. Repeat the noun in the second one."
+      ru: "Переведите оба предложения на немецкий. Во втором повторите существительное."
+      uk: "Перекладіть обидва речення німецькою. У другому повторіть іменник."
     prompt_en: "She has a room in Berlin. The room is small, but expensive."
     prompt_ru: "У неё есть комната в Берлине. Комната маленькая, но дорогая."
     prompt_uk: "У неї є кімната в Берліні. Кімната маленька, але дорога."
@@ -157,6 +157,9 @@ items:
       - "Sie hat in Berlin ein Zimmer. Das Zimmer ist klein, aber teuer."
       - "In Berlin hat sie ein Zimmer. Das Zimmer ist klein, aber teuer."
     key_tokens: ["ein", "Das"]
+    focus_evidence:
+      failed: ["\\bhat( sie)?( in Berlin)? ((der|die|das|den|dem|dieser|diese|dieses) )?Zimmer\\b", "(?<!\\b(der|die|das|den|dem|dieser|diese|dieses) )Zimmer ist\\b"]
+      retained: ["\\b(ein|eine|einen) Zimmer\\b", "\\b(der|die|das|den|dem|dieser|diese|dieses) Zimmer ist\\b"]
     explain:
       en: "The first sentence introduces the room: ein Zimmer. The second is about the same room, so it is now Das Zimmer."
       ru: "В первом предложении о комнате говорят впервые: ein Zimmer. Во втором речь о той же комнате, поэтому уже Das Zimmer."

@@ -18,9 +18,9 @@ items:
       uk: "Три короткі діалоги. Впишіть ja, nein або doch."
     text: "— Arbeitest du heute? — {{Ja}}, ich arbeite bis sechs Uhr. — Kommst du heute nicht? — {{Doch}}, ich komme gern. — Wohnst du nicht in Berlin? — {{Nein}}, ich wohne in Hamburg."
     explain:
-      en: "The first question has no nicht, so a positive answer is ja. The second has nicht and the person is coming: doch. The third has nicht too, but the person really does not live in Berlin: nein."
-      ru: "В первом вопросе нет nicht, поэтому положительный ответ — ja. Во втором есть nicht, а человек придёт: doch. В третьем тоже есть nicht, но человек действительно не живёт в Берлине: nein."
-      uk: "У першому запитанні немає nicht, тому ствердна відповідь — ja. У другому є nicht, а людина прийде: doch. У третьому теж є nicht, але людина справді не живе в Берліні: nein."
+      en: "The first question has no nicht, and the person is working: ja. In the second, „Ich komme nicht“ would be false: doch. In the third, „Ich wohne nicht in Berlin“ is true, because the person lives in Hamburg: nein."
+      ru: "В первом вопросе нет nicht, и человек работает: ja. Во втором „Ich komme nicht“ было бы неправдой: doch. В третьем „Ich wohne nicht in Berlin“ — правда, ведь человек живёт в Гамбурге: nein."
+      uk: "У першому запитанні немає nicht, і людина працює: ja. У другому „Ich komme nicht“ було б неправдою: doch. У третьому „Ich wohne nicht in Berlin“ — правда, бо людина живе в Гамбурзі: nein."
 
   - id: cloze-saetze
     outcomes: [praesens-fragen]
@@ -32,9 +32,9 @@ items:
       uk: "Співрозмовник помиляється, і ви заперечуєте. Впишіть ja, nein або doch."
     text: "— Du lernst nicht viel. — {{Doch}}, ich lerne jeden Tag! — Du bist müde. — {{Nein}}, ich bin nicht müde."
     explain:
-      en: "The first statement has nicht and you say the opposite: doch. The second has no nicht, and your own answer has one: nein."
-      ru: "В первом утверждении есть nicht, а вы говорите обратное: doch. Во втором nicht нет, зато оно есть в вашем ответе: nein."
-      uk: "У першому твердженні є nicht, а ви кажете протилежне: doch. У другому nicht немає, зате воно є у вашій відповіді: nein."
+      en: "The first statement has nicht and it is false: doch. The second is false too, but it has no nicht: nein."
+      ru: "В первом утверждении есть nicht, и оно неверно: doch. Второе тоже неверно, но в нём нет nicht: nein."
+      uk: "У першому твердженні є nicht, і воно хибне: doch. Друге теж хибне, але nicht у ньому немає: nein."
 
   - id: uebersetzen-doch-morgen
     outcomes: [praesens-fragen]
@@ -50,11 +50,13 @@ items:
     answer: "Doch, ich komme morgen."
     accept:
       - "Doch, morgen komme ich."
+      - "Doch. Ich komme morgen."
+      - "Doch. Morgen komme ich."
     key_tokens: ["Doch"]
     explain:
-      en: "The question has nicht and your answer is positive, so it begins with doch: Doch, ich komme morgen."
-      ru: "В вопросе есть nicht, а ваш ответ положительный, поэтому он начинается с doch: Doch, ich komme morgen."
-      uk: "У запитанні є nicht, а ваша відповідь ствердна, тому вона починається з doch: Doch, ich komme morgen."
+      en: "You are coming, so „Ich komme morgen nicht“ is false. That is why you say doch: Doch, ich komme morgen."
+      ru: "Вы придёте, значит, „Ich komme morgen nicht“ — неправда. Поэтому doch: Doch, ich komme morgen."
+      uk: "Ви прийдете, отже, „Ich komme morgen nicht“ — неправда. Тому doch: Doch, ich komme morgen."
 
   - id: uebersetzen-nein-heute
     outcomes: [praesens-fragen]
@@ -70,11 +72,13 @@ items:
     answer: "Nein, ich arbeite heute nicht."
     accept:
       - "Nein, heute arbeite ich nicht."
+      - "Nein. Ich arbeite heute nicht."
+      - "Nein. Heute arbeite ich nicht."
     key_tokens: ["Nein"]
     explain:
-      en: "Your answer contains nicht, so it begins with nein, also when the question has nicht: Nein, ich arbeite heute nicht."
-      ru: "В вашем ответе есть nicht, поэтому он начинается с nein, даже если nicht есть и в вопросе. Русское «да, не работаю» так не переводят."
-      uk: "У вашій відповіді є nicht, тому вона починається з nein, навіть якщо nicht є і в запитанні. Українське «так, не працюю» так не перекладають."
+      en: "You are not working, so the sentence with nicht is true. Then the answer begins with nein: Nein, ich arbeite heute nicht."
+      ru: "Вы не работаете, значит, предложение с nicht верно. Тогда ответ начинается с nein. Русское «да, не работаю» с ja не переводят."
+      uk: "Ви не працюєте, отже, речення з nicht правдиве. Тоді відповідь починається з nein. Українське «так, не працюю» з ja не перекладають."
 
   - id: uebersetzen-ja-deutsch
     outcomes: [praesens-fragen]
@@ -88,6 +92,8 @@ items:
     prompt_ru: "Я учу немецкий."
     prompt_uk: "Я вчу німецьку."
     answer: "Ja, ich lerne Deutsch."
+    accept:
+      - "Ja. Ich lerne Deutsch."
     key_tokens: ["Ja"]
     explain:
       en: "The question has no nicht and no kein. Then the positive answer is simply ja: Ja, ich lerne Deutsch."
@@ -108,6 +114,8 @@ items:
     answer: "Doch, sie wohnt in Berlin."
     accept:
       - "Doch, sie lebt in Berlin."
+      - "Doch. Sie wohnt in Berlin."
+      - "Doch. Sie lebt in Berlin."
     key_tokens: ["Doch"]
     explain:
       en: "The statement has nicht and you say that the opposite is true: Doch, sie wohnt in Berlin."

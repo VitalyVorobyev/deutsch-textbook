@@ -8,7 +8,7 @@ arming:
   - a2/man-und-besitz-pronomen::table-ohne-nomen
   - a2/man-und-besitz-pronomen::cloze-meiner-meins
   - a2/man-und-besitz-pronomen::cloze-keins-eins
-  - a2/man-und-besitz-pronomen::uebersetzen-koffer
+  - a2/man-und-besitz-pronomen::uebersetzen-hund
   - a2/man-und-besitz-produktion::uebersetzen-fahrrad-meins
   - a2/man-und-besitz-produktion::uebersetzen-computer-einen
 items:
@@ -24,6 +24,8 @@ items:
     prompt_ru: "Нет, моё длиннее."
     prompt_uk: "Ні, моє довше."
     answer: "Nein, meiner ist länger."
+    accept:
+      - "Nein. Meiner ist länger."
     key_tokens: ["meiner"]
     explain:
       en: "der Mantel is not repeated, so its gender shows in the ending: meiner."
@@ -42,27 +44,31 @@ items:
     prompt_ru: "Нет, моя очень маленькая."
     prompt_uk: "Ні, моя дуже маленька."
     answer: "Nein, meins ist sehr klein."
-    accept: ["Nein, meines ist sehr klein."]
+    accept: ["Nein, meines ist sehr klein.", "Nein. Meins ist sehr klein.", "Nein. Meines ist sehr klein."]
     key_tokens: ["meins", "meines"]
     explain:
       en: "das Zimmer is not repeated, and a neuter noun gives -s: meins."
       ru: "das Zimmer не повторяется, а средний род даёт окончание -s: meins."
       uk: "das Zimmer не повторюється, а середній рід дає закінчення -s: meins."
 
-  - id: probe-fernseher
+  - id: probe-radio
     outcomes: [ohne-nomen-antworten]
     type: translate
     focus: einer-keiner-welche
     instruction:
-      en: "A neighbour asks: „Haben Sie einen Fernseher?“ Answer in German with haben. Do not repeat the noun."
-      ru: "Сосед спрашивает: „Haben Sie einen Fernseher?“ Ответьте по-немецки с haben, не повторяя существительное."
-      uk: "Сусід питає: „Haben Sie einen Fernseher?“ Дайте відповідь німецькою з haben, не повторюючи іменник."
+      en: "A neighbour asks: „Haben Sie ein Radio?“ Answer in German with haben. Do not repeat the noun."
+      ru: "Сосед спрашивает: „Haben Sie ein Radio?“ Ответьте по-немецки с haben, не повторяя существительное."
+      uk: "Сусід питає: „Haben Sie ein Radio?“ Дайте відповідь німецькою з haben, не повторюючи іменник."
     prompt_en: "No, I don't have one."
     prompt_ru: "Нет, у меня его нет."
     prompt_uk: "Ні, у мене його немає."
-    answer: "Nein, ich habe keinen."
-    key_tokens: ["keinen"]
+    answer: "Nein, ich habe keins."
+    accept:
+      - "Nein, ich habe keines."
+      - "Nein. Ich habe keins."
+      - "Nein. Ich habe keines."
+    key_tokens: ["keins", "keines"]
     explain:
-      en: "der Fernseher is the object of haben and is not repeated: keinen, with the accusative ending."
-      ru: "der Fernseher — дополнение при haben, и его не повторяют: keinen, с окончанием Akkusativ."
-      uk: "der Fernseher — додаток при haben, і його не повторюють: keinen, із закінченням Akkusativ."
+      en: "In front of the noun it is kein Radio. Without the noun, das Radio gives the ending -s: Ich habe keins."
+      ru: "Перед существительным — kein Radio. Без него das Radio даёт окончание -s: Ich habe keins."
+      uk: "Перед іменником — kein Radio. Без нього das Radio дає закінчення -s: Ich habe keins."
