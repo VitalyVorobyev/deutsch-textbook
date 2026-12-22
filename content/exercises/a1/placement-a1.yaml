@@ -255,7 +255,7 @@ items:
     options: ["Die Wohnung hat keinen Aufzug.", "Die Wohnung ist im ersten Stock.", "Die Wohnung ist ab Mai frei."]
     correct: 0
     translation: { en: "You read a housing advertisement. What is correct?", ru: "Вы читаете объявление о квартире. Что верно?", uk: "Ви читаєте оголошення про квартиру. Що правильно?" }
-    explain: { en: "ohne Aufzug means there is no lift, and vierter Stock is the fourth floor, not the first. Frei ab März gives March as the date the flat becomes available.", ru: "ohne Aufzug значит, что лифта нет, а vierter Stock — четвёртый этаж, а не первый. Frei ab März указывает, что квартира освобождается в марте.", uk: "ohne Aufzug означає, що ліфта немає, а vierter Stock — четвертий поверх, а не перший. Frei ab März вказує, що квартира звільняється в березні." }
+    explain: { en: "ohne Aufzug means there is no lift, and vierter Stock is the fourth floor, not the first. Frei ab März gives March as the date the flat becomes available.", ru: "ohne Aufzug значит, что лифта нет, а vierter Stock — это наш пятый этаж, а не erster Stock (наш второй). Frei ab März указывает, что квартира освобождается в марте.", uk: "ohne Aufzug означає, що ліфта немає, а vierter Stock — це наш п'ятий поверх, а не erster Stock (наш другий). Frei ab März вказує, що квартира звільняється в березні." }
 
   # --- stadt-wege ---
   - id: stadt-weg-bahnhof
@@ -299,13 +299,14 @@ items:
 
   # --- ort-richtung-praepositionen ---
   - id: ort-wohin-woher-luecke
+    revision: 2
     outcomes: [ziel-nennen, herkunft-nennen]
     type: cloze
     focus: wohin-wo-woher
     instruction: { en: "Fill in the preposition together with its article.", ru: "Вставьте предлог вместе с артиклем.", uk: "Вставте прийменник разом з артиклем." }
-    text: "Meine Tochter geht um acht {{in die}} Schule. Um eins kommt sie {{aus der}} Schule."
+    text: "Meine Tochter geht um acht {{in die|zur}} Schule. Um eins kommt sie {{aus der|von der}} Schule."
     translation: { en: "My daughter goes to school at eight. At one she comes out of school.", ru: "Моя дочь идёт в школу в восемь. В час она выходит из школы.", uk: "Моя донька йде до школи о восьмій. О першій вона виходить зі школи." }
-    explain: { en: "Woher? is not Wohin? with another article: the preposition itself changes. A school is a building you go inside, so the Wohin? phrase is in + Akkusativ (in die Schule) and the Woher? phrase is aus der Schule. in reappears only in the Wo? phrase, in der Schule — and der is the same word there and after aus.", ru: "Woher? — это не Wohin? с другим артиклем: меняется сам предлог. В школу входят внутрь, поэтому форма на Wohin? — это in + Akkusativ (in die Schule), а форма на Woher? — aus der Schule. Предлог in возвращается только в форме на Wo?: in der Schule, причём der там и после aus — одно и то же слово.", uk: "Woher? — це не Wohin? з іншим артиклем: змінюється сам прийменник. До школи заходять усередину, тому форма на Wohin? — це in + Akkusativ (in die Schule), а форма на Woher? — aus der Schule. Прийменник in повертається лише у формі на Wo?: in der Schule, причому der там і після aus — те саме слово." }
+    explain: { en: "The two questions have different prepositions. Wohin? is in die Schule, or zur Schule. Woher? is aus der Schule, because she was inside. Von der Schule is correct too and only says where she comes from.", ru: "На два вопроса отвечают разные предлоги. Wohin? — in die Schule или zur Schule. Woher? — aus der Schule, потому что девочка была внутри. Von der Schule тоже правильно: так называют только место, откуда она идёт.", uk: "На два питання відповідають різні прийменники. Wohin? — in die Schule або zur Schule. Woher? — aus der Schule, бо дівчинка була всередині. Von der Schule теж правильно: так називають лише місце, звідки вона йде." }
 
   - id: ort-person-uebersetzen
     outcomes: [ziel-nennen, ort-nennen]

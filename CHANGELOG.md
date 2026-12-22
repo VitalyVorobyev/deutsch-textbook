@@ -54,6 +54,15 @@ GitHub Release notes.
 
 ### Changed
 
+- **All 37 A1 and A2 articles are rewritten in plain English, Russian and Ukrainian**, with about
+  sixty statements corrected that were false or too absolute. For example: *zu* is also right for a
+  building or a square (*zur Schule, zum Markt*), *über* in *seit über einem Jahr* does not change
+  the case, and *kaputtgegangen* is one word.
+
+- **Floors are counted as in Germany.** *Im dritten Stock* is «на четвёртом этаже» in Russian and
+  «на четвертому поверсі» in Ukrainian: German does not count the ground floor. This is corrected
+  in every text, card and exercise.
+
 - **Fourteen B1 articles are rewritten in plain English, Russian and Ukrainian.** They no longer
   follow the English sentence by sentence, and they use the usual grammar terms. About thirty
   statements were false or too absolute and are corrected, for example that *etwas* must be
@@ -97,6 +106,9 @@ GitHub Release notes.
   *Neue Karten pro Tag*.
 
 ### Fixed
+
+- **Correct prepositions no longer marked wrong at A1.** *Ich komme von der Schule* and *zum Markt*
+  are accepted, or the exercise says which preposition it wants.
 
 - **Correct answers no longer marked wrong.** About forty A2 and B1 sentences now accept more correct German, such
   as *Entweder wir lesen den Bericht …*, *Bei Fragen stehe ich Ihnen zur Verfügung* and *… gingen wir

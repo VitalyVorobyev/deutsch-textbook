@@ -12,7 +12,7 @@ items:
     type: translate
     outcomes: [ziel-nennen, ort-nennen]
     focus: wohin-wo-woher
-    instruction: { en: "Translate the whole update. Choose each preposition from the kind of place and the question: wo or wohin.", ru: "Переведите сообщение целиком. Выбирайте предлог по типу места и вопросу: wo или wohin.", uk: "Перекладіть повідомлення повністю. Обирайте прийменник за типом місця й питанням: wo чи wohin." }
+    instruction: { en: "Translate the whole update. Choose each preposition from the kind of place and the question: wo or wohin. Use auf, an or in, not zu.", ru: "Переведите сообщение целиком. Выбирайте предлог по типу места и вопросу: wo или wohin. Используйте auf, an или in, а не zu.", uk: "Перекладіть повідомлення повністю. Обирайте прийменник за типом місця й питанням: wo чи wohin. Використовуйте auf, an або in, а не zu." }
     prompt_en: "I am at the market now, and then I am going to the lake."
     prompt_ru: "Сейчас я на рынке, а потом иду к озеру."
     prompt_uk: "Зараз я на ринку, а потім іду до озера."
@@ -20,9 +20,9 @@ items:
     # «а потом» joins the clauses with dann alone as readily as with und dann, and «Сейчас»
     # is gerade as much as jetzt.
     accept: ["Jetzt bin ich auf dem Markt, und dann gehe ich an den See.", "Ich bin jetzt auf dem Markt, dann gehe ich an den See.", "Jetzt bin ich auf dem Markt, dann gehe ich an den See.", "Ich bin gerade auf dem Markt, und dann gehe ich an den See.", "Ich bin gerade auf dem Markt, dann gehe ich an den See."]
-    revision: 3
+    revision: 4
     key_tokens: ["auf", "dem", "an", "den"]
-    explain: { en: "The market is an open place: wo → auf dem Markt. The lake has an edge: wohin → an den See.", ru: "Рынок — открытое место: wo → auf dem Markt. У озера есть край: wohin → an den See.", uk: "Ринок — відкрите місце: wo → auf dem Markt. Озеро має край: wohin → an den See." }
+    explain: { en: "A market is an open square, so you say auf. Where are you? Auf dem Markt. With water you use an. Where are you going? An den See. Zum See is correct German too.", ru: "Рынок — открытая площадь, о ней говорят auf. Где вы? Auf dem Markt. С водой нужен предлог an. Куда вы идёте? An den See. Zum See по-немецки тоже правильно.", uk: "Ринок — відкрита площа, про неї кажуть auf. Де ви? Auf dem Markt. З водою потрібен прийменник an. Куди ви йдете? An den See. Zum See німецькою теж правильно." }
 
   - id: schreiben-drei-stationen
     type: write
