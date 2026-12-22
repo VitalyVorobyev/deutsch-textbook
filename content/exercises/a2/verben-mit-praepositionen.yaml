@@ -18,7 +18,7 @@ items:
       - { left: "träumen — einen Traum haben", right: "von" }
       - { left: "sich interessieren — Interesse haben", right: "für" }
       - { left: "arbeiten — ein Werkzeug/eine App benutzen", right: "mit" }
-    explain: { en: "Retrieve meaning + verb + preposition as a chunk. Several of these verbs allow other prepositions with other meanings, so a bare verb or a translated preposition cannot predict the frame.", ru: "Вспоминайте одним блоком значение, глагол и предлог. Несколько этих глаголов допускают другие предлоги в других значениях, поэтому голый глагол или перевод предлога модель не предсказывает.", uk: "Пригадуйте одним блоком значення, дієслово та прийменник. Кілька цих дієслів допускають інші прийменники в інших значеннях, тому саме дієслово або переклад прийменника модель не передбачає." }
+    explain: { en: 'Learn each verb together with its preposition and meaning. A translation will not help: "wait for" is warten auf. Some verbs have more than one preposition: you speak mit a person but über a topic.', ru: 'Учите глагол сразу вместе с предлогом и значением: перевод предлога не подскажет. У некоторых глаголов предлогов несколько: sprechen mit — «говорить с кем-то», а sprechen über — «говорить о чём-то».', uk: 'Учіть дієслово відразу разом із прийменником і значенням: переклад прийменника не підкаже. Деякі дієслова мають кілька прийменників: sprechen mit — «говорити з кимось», а sprechen über — «говорити про щось».' }
   - id: table-da-wo
     type: table
     outcomes: [da-wort-sache, wo-wort-fragen]
@@ -54,7 +54,7 @@ items:
     prompt: "Wir sprechen über Jonas. Wir sprechen oft ___."
     options: ["über ihn", "darüber", "worüber"]
     correct: 0
-    explain: { en: "A person stays preposition + pronoun: über ihn. darüber replaces a thing or idea.", ru: "Для человека остаются предлог и местоимение: über ihn. darüber заменяет предмет или мысль.", uk: "Для людини лишаються прийменник і займенник: über ihn. darüber заміняє предмет або думку." }
+    explain: { en: 'Jonas is a person, so you use the preposition and a pronoun: über ihn. Darüber refers to a thing or an idea.', ru: 'Йонас — человек, поэтому нужны предлог и местоимение: über ihn. Darüber говорят о предмете или мысли.', uk: 'Йонас — людина, тому потрібні прийменник і займенник: über ihn. Darüber кажуть про предмет або думку.' }
   - id: cloze-fragen
     type: cloze
     outcomes: [wo-wort-fragen, verb-praeposition-waehlen]
@@ -65,7 +65,7 @@ items:
     instruction: { en: "Complete the mini-dialogues: the question word and the preposition the verb takes.", ru: "Дополните мини-диалоги: вопросительное слово и предлог, которого требует глагол.", uk: "Доповніть міні-діалоги: питальне слово і прийменник, якого вимагає дієслово." }
     text: "{{Worauf}} wartet ihr? — {{Auf}} Mias Antwort. {{Wofür}} interessiert sich Lea? — {{Für}} Fotografie. {{Wovon}} träumt Amir? — {{Von}} einer Radtour."
     translation: { en: "What are you waiting for? — Mia's answer. What is Lea interested in? — Photography. What does Amir dream of? — A bike tour.", ru: "Чего вы ждёте? — Ответа Мии. Чем интересуется Леа? — Фотографией. О чём мечтает Амир? — О велопоходе.", uk: "На що ви чекаєте? — На відповідь Мії. Чим цікавиться Леа? — Фотографією. Про що мріє Амір? — Про велопохід." }
-    explain: { en: "The verb selects the preposition; wo(r)- turns that preposition into a question about a thing.", ru: "Глагол выбирает предлог; wo(r)- превращает его в вопрос о предмете.", uk: "Дієслово вибирає прийменник; wo(r)- перетворює його на питання про предмет." }
+    explain: { en: 'The verb decides which preposition you need: warten auf, sich interessieren für, träumen von. In a question about a thing this preposition joins wo: worauf, wofür, wovon.', ru: 'Предлог зависит от глагола: warten auf, sich interessieren für, träumen von. В вопросе о предмете этот предлог соединяется с wo: worauf, wofür, wovon.', uk: 'Прийменник залежить від дієслова: warten auf, sich interessieren für, träumen von. У питанні про предмет цей прийменник поєднується з wo: worauf, wofür, wovon.' }
   - id: hoeren-darueber
     type: listen
     outcomes: [da-wort-sache]
@@ -73,7 +73,7 @@ items:
     instruction: { en: "Listen and type the sentence.", ru: "Прослушайте и напечатайте предложение.", uk: "Прослухайте й надрукуйте речення." }
     text: "Wir sprechen morgen darüber."
     translation: { en: "We will talk about it tomorrow.", ru: "Мы поговорим об этом завтра.", uk: "Ми поговоримо про це завтра." }
-    explain: { en: "darüber is one stressed unit here: da-rü-ber.", ru: "darüber здесь звучит как одно ударное целое: da-rü-ber.", uk: "darüber звучить тут як одне наголошене ціле: da-rü-ber." }
+    explain: { en: 'Darüber is written as one word, with the stress on rü. It means "about it" and refers to something that both speakers already know.', ru: 'Darüber пишется одним словом, ударение падает на rü. Оно значит «об этом» и указывает на то, что собеседникам уже известно.', uk: 'Darüber пишеться одним словом, наголос падає на rü. Воно означає «про це» і вказує на те, що співрозмовникам уже відомо.' }
   - id: hoeren-worauf
     type: audio-comprehension
     outcomes: [wo-wort-fragen, da-wort-sache]
@@ -89,7 +89,7 @@ items:
     options: ["Mias Nachricht", "Die Tickets", "Eine neue App"]
     correct: 0
     translation: { en: "What is the group still missing?", ru: "Чего группе ещё не хватает?", uk: "Чого групі ще бракує?" }
-    explain: { en: "The transcript remains hidden while audio works. Worauf points forward to auf Mias Nachricht.", ru: "При работающем аудио транскрипт остаётся скрытым. Worauf отсылает вперёд к auf Mias Nachricht.", uk: "Поки аудіо працює, транскрипт лишається прихованим. Worauf відсилає вперед до auf Mias Nachricht." }
+    explain: { en: 'Lea asks worauf the group is waiting, and Amir answers: Auf Mias Nachricht. They will buy the tickets afterwards, danach. Nobody mentions an app.', ru: 'Леа спрашивает, чего ещё ждёт группа (worauf), и Амир отвечает: Auf Mias Nachricht. Билеты они купят потом, danach. О приложении никто не говорит.', uk: 'Леа запитує, на що ще чекає група (worauf), і Амір відповідає: Auf Mias Nachricht. Квитки вони куплять потім, danach. Про застосунок ніхто не каже.' }
   - id: translate-worauf
     type: translate
     outcomes: [wo-wort-fragen, verb-praeposition-waehlen]
@@ -115,7 +115,7 @@ items:
       - "Worauf wartet ihr? — Wir warten auf eine Antwort."
     revision: 3
     key_tokens: ["Worauf"]
-    explain: { en: "warten selects auf; a question about a thing is therefore worauf.", ru: "warten требует auf; поэтому вопрос о предмете — worauf.", uk: "warten вимагає auf; тому питання про предмет — worauf." }
+    explain: { en: 'Warten needs auf. In a question about a thing auf joins wo: worauf. In the answer it stands before the noun: auf die Antwort.', ru: 'Warten требует предлога auf. В вопросе о предмете auf соединяется с wo: worauf. В ответе предлог стоит перед существительным: auf die Antwort.', uk: 'Warten вимагає прийменника auf. У питанні про предмет auf поєднується з wo: worauf. У відповіді прийменник стоїть перед іменником: auf die Antwort.' }
   - id: translate-person-sache
     type: translate
     outcomes: [person-sache-unterscheiden, da-wort-sache]
@@ -130,7 +130,7 @@ items:
       - "Wir sprechen darüber, aber wir sprechen nicht über ihn."
       - "Wir sprechen darüber, nicht über ihn."
     key_tokens: ["darüber", "ihn"]
-    explain: { en: "The plan becomes darüber, but Jonas becomes über ihn. German keeps the person visible as a pronoun.", ru: "План заменяется на darüber, но Йонас — на über ihn. Человек остаётся выражен местоимением.", uk: "План заміняється на darüber, а Йонас — на über ihn. Людина лишається виражена займенником." }
+    explain: { en: 'The plan is a thing, so "about it" is darüber. Jonas is a person, so "about him" is über ihn.', ru: 'План — это предмет, поэтому «об этом» — darüber. Йонас — человек, поэтому «о нём» — über ihn.', uk: 'План — це предмет, тому «про це» — darüber. Йонас — людина, тому «про нього» — über ihn.' }
   - id: translate-davon
     type: translate
     # The tag is `verb-praeposition`, not `da-wo-woerter`: what this item decides is which
@@ -155,7 +155,7 @@ items:
       - "Mia träumt von einer Reise. Oft träumt sie davon."
     key_tokens: ["von", "davon"]
     revision: 2
-    explain: { en: "träumen selects von, so the thing reference is davon—not darüber, however natural 'about it' sounds.", ru: "träumen требует von, поэтому отсылка к предмету — davon, а не darüber, как подсказывало бы русское «об этом».", uk: "träumen вимагає von, тому відсилання до предмета — davon, а не darüber, як підказувало б українське «про це»." }
+    explain: { en: 'Träumen needs von: von der Reise. So "of it" is davon. Darüber contains über, and träumen is not used with über.', ru: 'Träumen требует предлога von: von der Reise. Поэтому «об этом» — davon. Darüber не подходит: в нём предлог über, а с träumen он не употребляется.', uk: 'Träumen вимагає прийменника von: von der Reise. Тому «про це» — davon. Darüber не підходить: у ньому прийменник über, а з träumen він не вживається.' }
   - id: mc-zuvor
     type: mc
     outcomes: [da-wort-sache]
@@ -167,7 +167,7 @@ items:
     prompt: "Wir treffen uns um acht. ___ kaufe ich die Tickets."
     options: ["Vorher", "Davon", "Darüber"]
     correct: 0
-    explain: { en: "vorher orders events in time. davon and darüber are da-words: they stand for a verb's object, and kaufen has its object already (die Tickets). zuvor would also fit, but it belongs to written and formal German — recognise it, say vorher.", ru: "vorher упорядочивает события во времени. davon и darüber — da-слова: они заменяют дополнение глагола, а у kaufen дополнение уже есть (die Tickets). Подошло бы и zuvor, но это слово письменной и официальной речи — узнавайте его, а говорите vorher.", uk: "vorher упорядковує події в часі. davon і darüber — da-слова: вони заміняють додаток дієслова, а в kaufen додаток уже є (die Tickets). Підійшло б і zuvor, але це слово письмової та офіційної мови — впізнавайте його, а кажіть vorher." }
+    explain: { en: 'The sentence needs a word for "before that": vorher. Davon and darüber go with verbs that need von or über, and kaufen needs neither. You may also read zuvor in formal texts. It means the same, but in conversation say vorher.', ru: 'Здесь нужно слово «до этого»: vorher. Davon и darüber употребляются с глаголами, которые требуют von или über, а kaufen — не такой глагол. В официальных текстах встречается и zuvor. Значение то же, но в разговоре говорите vorher.', uk: 'Тут потрібне слово «перед тим»: vorher. Davon і darüber вживаються з дієсловами, які вимагають von або über, а kaufen — не таке дієслово. В офіційних текстах трапляється і zuvor. Значення те саме, але в розмові кажіть vorher.' }
   - id: cloze-zeitfolge
     type: cloze
     outcomes: [da-wort-sache]
@@ -176,4 +176,4 @@ items:
     # learner must decide *which* slot takes a da-word and which take a time word.
     instruction: { en: "One gap needs a da-word, two need a time word.", ru: "В один пропуск нужно da-слово, в два других — слово времени.", uk: "В один пропуск потрібне da-слово, у два інші — слово часу." }
     text: "Am Sonntag gehen wir ins Konzert. Ich freue mich schon {{darauf}}. {{Vorher}} essen wir zusammen. {{Danach}} fahren wir nach Hause."
-    explain: { en: "sich freuen auf + a thing becomes darauf. vorher and danach only order the events in time — they never stand for the verb's object.", ru: "sich freuen auf + предмет превращается в darauf. Vorher и danach лишь упорядочивают события во времени — дополнение глагола они не заменяют.", uk: "sich freuen auf + предмет перетворюється на darauf. Vorher і danach лише впорядковують події в часі — додаток дієслова вони не заміняють." }
+    explain: { en: 'Sich freuen needs auf, so "to it" about the concert is darauf. Vorher ("before that") and danach ("after that") say in what order things happen.', ru: 'Sich freuen требует предлога auf, поэтому о концерте говорят darauf. Vorher («до этого») и danach («после этого») показывают порядок событий.', uk: 'Sich freuen вимагає прийменника auf, тому про концерт кажуть darauf. Vorher («перед тим») і danach («після того») показують порядок подій.' }
