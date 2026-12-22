@@ -422,11 +422,11 @@ entries:
     focus: [adjektiv-nullartikel]
     frames:
       - from: "frische Luft"
-        de: "An ___ geht es mir schnell besser."
+        de: "Kinder brauchen viel Bewegung an ___."
         answer: "frischer Luft"
-        en: "I soon feel better in the fresh air."
-        ru: "На свежем воздухе мне быстро становится лучше."
-        uk: "На свіжому повітрі мені швидко стає краще."
+        en: "Children need plenty of exercise in the fresh air."
+        ru: "Детям нужно много двигаться на свежем воздухе."
+        uk: "Дітям треба багато рухатися на свіжому повітрі."
       - from: "gute Laune"
         de: "Sie kommt jeden Morgen mit ___ ins Büro."
         answer: "guter Laune"
@@ -458,8 +458,8 @@ entries:
         de: "Bei ___ rufen Sie bitte sofort in der Praxis an."
         answer: "starken Schmerzen"
         en: "If you are in severe pain, please call the surgery at once."
-        ru: "При сильных болях сразу звоните в кабинет врача."
-        uk: "У разі сильного болю одразу телефонуйте до кабінету лікаря."
+        ru: "При сильных болях сразу же звоните врачу."
+        uk: "У разі сильного болю одразу телефонуйте лікареві."
       - from: "gute Freunde"
         de: "Ich feiere meinen Geburtstag nur mit ___."
         answer: "guten Freunden"
@@ -491,6 +491,7 @@ entries:
       - from: "der letzte Monat"
         de: "Am Ende ___ hatte ich kein Geld mehr."
         answer: "des letzten Monats"
+        accept: ["des letzten Monates"]
         en: "At the end of last month I had no money left."
         ru: "В конце прошлого месяца у меня не осталось денег."
         uk: "Наприкінці минулого місяця в мене не залишилося грошей."
@@ -611,7 +612,7 @@ entries:
     en: "superlative before a noun, accusative masculine: den + -st + -en"
     ru: "превосходная степень перед существительным, винительный падеж, мужской род: den + -st + -en"
     uk: "найвищий ступінь перед іменником, знахідний відмінок, чоловічий рід: den + -st + -en"
-    focus: [komparativ-attributiv, adjektiv-bestimmt]
+    focus: [adjektiv-bestimmt, akkusativ-artikel]
     frames:
       - from: "der kürzeste Weg"
         de: "Die App zeigt dir immer ___."
@@ -765,8 +766,8 @@ entries:
         de: "Auch im nächsten Jahr müssen wir mit ___ rechnen."
         answer: "steigenden Preisen"
         en: "We must expect rising prices next year too."
-        ru: "И в следующем году нам придётся считаться с ростом цен."
-        uk: "І наступного року нам доведеться зважати на зростання цін."
+        ru: "И в следующем году следует ожидать роста цен."
+        uk: "І наступного року слід очікувати зростання цін."
 
   # --- B1: Adjektive als Nomen, n-Deklination --------------------------------
   - id: adjektiv-nomen-akkusativ
@@ -849,31 +850,3 @@ entries:
         en: "Could you help the old gentleman across the street, please?"
         ru: "Помоги, пожалуйста, пожилому господину перейти улицу."
         uk: "Допоможи, будь ласка, літньому панові перейти вулицю."
-
-  # --- B2: Partizip mit Erweiterung ------------------------------------------
-  - id: partizip-erweitert-dativ
-    de: "der/das + erweitertes Partizip, Dativ: dem vor zwei Jahren renovierten Haus"
-    level: B2
-    en: "extended participle, dative: the article and the participle ending agree, whatever stands between them"
-    ru: "распространённое причастие, дательный падеж: dem и окончание -en согласуются, что бы ни стояло между ними"
-    uk: "поширений дієприкметник, давальний відмінок: dem і закінчення -en узгоджуються, хоч би що стояло між ними"
-    focus: [partizip-erweitert, partizip-adjektiv, adjektiv-bestimmt]
-    frames:
-      - from: "das vor zwei Jahren renovierte Haus"
-        de: "In ___ gibt es schon wieder Probleme mit der Heizung."
-        answer: "dem vor zwei Jahren renovierten Haus"
-        en: "The building that was renovated two years ago has heating problems again."
-        ru: "В доме, который отремонтировали два года назад, опять проблемы с отоплением."
-        uk: "У будинку, який відремонтували два роки тому, знову проблеми з опаленням."
-      - from: "der von fünfzig Mietern unterschriebene Brief"
-        de: "Mit ___ gehen wir morgen zur Hausverwaltung."
-        answer: "dem von fünfzig Mietern unterschriebenen Brief"
-        en: "We're taking the letter signed by fifty tenants to the property management tomorrow."
-        ru: "С письмом, которое подписали пятьдесят жильцов, мы завтра пойдём в управляющую компанию."
-        uk: "З листом, який підписали п'ятдесят мешканців, ми завтра підемо до керуючої компанії."
-      - from: "der seit Wochen geplante Ausflug"
-        de: "Bei ___ hat es leider den ganzen Tag geregnet."
-        answer: "dem seit Wochen geplanten Ausflug"
-        en: "On the trip we had been planning for weeks, it unfortunately rained all day."
-        ru: "Во время поездки, которую планировали уже несколько недель, к сожалению, весь день шёл дождь."
-        uk: "Під час поїздки, яку планували вже кілька тижнів, на жаль, цілий день ішов дощ."
