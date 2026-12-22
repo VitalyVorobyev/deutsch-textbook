@@ -111,8 +111,8 @@ GitHub Release notes.
   exercise practises one — *uns* or *einander*, *brauchen nicht zu* or *müssen nicht*, *Futur I* or
   the present — the instruction now names it.
 
-- **A2 and B1 explanations you can follow.** The explanation after an answer is rewritten in all A2
-  and B1 exercise sets, in English, Russian and Ukrainian: first why the answer is right, then the likely
+- **Explanations you can follow, A2 to B2.** The explanation after an answer is rewritten in all A2,
+  B1 and B2 exercise sets, in English, Russian and Ukrainian: first why the answer is right, then the likely
   mistake, in ordinary grammar terms. About seventy explanations stated something false and
   are corrected.
 
