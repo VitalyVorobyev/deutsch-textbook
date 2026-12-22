@@ -15,6 +15,8 @@ import {
 import { getActiveProfile, getActiveProfileId } from '../../lib/profile';
 import { isTauri } from '../../lib/syncdir';
 import { pick } from '../../lib/prefs';
+import { hasSeenData } from '../../lib/write-journal';
+import { getAttempts, getCardStates, withReadRetry } from '../../lib/store';
 import { t } from '../../lib/strings';
 import { withBase } from '../../lib/url';
 import { useExplainLang, useUiLang } from '../hooks';
@@ -58,6 +60,18 @@ const UI = {
     ru: 'В этом профиле на устройстве уже есть прогресс. Связывание объединит его с тем, что хранится в аккаунте: ничего не удаляется, но две истории станут одной. Продолжить?',
     uk: 'У цьому профілі на пристрої вже є прогрес. Зв’язування об’єднає його з тим, що зберігається в обліковому записі: нічого не видаляється, але дві історії стануть однією. Продовжити?',
     de: 'Dieses Profil hat auf diesem Gerät bereits Fortschritt. Beim Verbinden wird er mit dem Stand des Kontos zusammengeführt — nichts wird gelöscht, aber aus zwei Verläufen wird einer. Fortfahren?',
+  },
+  bindChecking: {
+    en: 'Checking the progress on this device…',
+    ru: 'Проверяем прогресс на этом устройстве…',
+    uk: 'Перевіряємо прогрес на цьому пристрої…',
+    de: 'Der Fortschritt auf diesem Gerät wird geprüft …',
+  },
+  bindReadFailed: {
+    en: 'The progress on this device could not be read, so the profile was not connected. Nothing has changed. Please try again.',
+    ru: 'Не удалось прочитать прогресс на этом устройстве, поэтому профиль не связан с аккаунтом. Ничего не изменилось. Попробуйте ещё раз.',
+    uk: "Не вдалося прочитати прогрес на цьому пристрої, тому профіль не пов'язано з обліковим записом. Нічого не змінилося. Спробуйте ще раз.",
+    de: 'Der Fortschritt auf diesem Gerät konnte nicht gelesen werden, deshalb wurde das Profil nicht verbunden. Es hat sich nichts geändert. Bitte versuche es noch einmal.',
   },
   unsupported: {
     en: 'This browser cannot compress data, so cloud sync is unavailable here. Export and import still work.',
@@ -138,6 +152,7 @@ export default function AccountPanel() {
   const [outcome, setOutcome] = useState<SyncOutcome | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [binding, setBinding] = useState<'idle' | 'reading' | 'failed'>('idle');
   const [boundProfile, setBoundProfile] = useState<string | undefined>(undefined);
   const [lastSync, setLastSync] = useState<number | undefined>(undefined);
 
@@ -175,11 +190,28 @@ export default function AccountPanel() {
   }
 
   async function bind(accountId: string) {
-    const { getAttempts } = await import('../../lib/store');
-    const attempts = await getAttempts();
+    setBinding('reading');
+    let hasProgress: boolean;
+    try {
+      const [attempts, cards] = await withReadRetry(
+        () => Promise.all([getAttempts(), getCardStates()]),
+        { surface: 'konto/verbinden' },
+      );
+      hasProgress = attempts.length > 0 || Object.keys(cards).length > 0;
+    } catch {
+      setBinding('failed');
+      return;
+    }
+    // Without a trustworthy answer nothing is connected: a stalled store that reads back empty
+    // would merge two histories without the question below.
+    if (!hasProgress && (hasSeenData('cards') || hasSeenData('attempts'))) {
+      setBinding('failed');
+      return;
+    }
+    setBinding('idle');
     // Only warn when there is genuinely something to merge. A fresh device is
     // the common case and does not need a dialog.
-    if (attempts.length > 0 && !confirm(pick(lang, UI.bindConfirm))) return;
+    if (hasProgress && !confirm(pick(lang, UI.bindConfirm))) return;
     bindActiveProfile(accountId);
     refreshLocalState();
     await runSync();
@@ -390,7 +422,7 @@ export default function AccountPanel() {
             ) : (
               <button
                 type="button"
-                disabled={busy}
+                disabled={busy || binding === 'reading'}
                 onClick={() => void bind(user.id)}
                 className="min-h-11 rounded-md bg-amber-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-50 sm:min-h-0"
               >
@@ -399,17 +431,31 @@ export default function AccountPanel() {
             )}
           </div>
 
+          {binding === 'failed' && (
+            <p role="alert" className="mt-3 text-sm text-red-700 dark:text-red-300">
+              {pick(lang, UI.bindReadFailed)}{' '}
+              <button
+                type="button"
+                onClick={() => void bind(user.id)}
+                className="inline-flex min-h-11 items-center font-semibold underline hover:no-underline sm:min-h-0"
+              >
+                {t('persist.loadRetry', uiLang)}
+              </button>
+            </p>
+          )}
           <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
-            {busy
-              ? pick(lang, UI.syncing)
-              : outcome?.state === 'ok'
-                ? pick(lang, UI.syncOk)
-                : outcome && outcome.state !== 'off'
-                  ? pick(lang, UI.syncFailed).replace(
-                      '{reason}',
-                      outcome.state === 'error' ? outcome.reason : outcome.state,
-                    )
-                  : ''}
+            {binding === 'reading'
+              ? pick(lang, UI.bindChecking)
+              : busy
+                ? pick(lang, UI.syncing)
+                : outcome?.state === 'ok'
+                  ? pick(lang, UI.syncOk)
+                  : outcome && outcome.state !== 'off'
+                    ? pick(lang, UI.syncFailed).replace(
+                        '{reason}',
+                        outcome.state === 'error' ? outcome.reason : outcome.state,
+                      )
+                    : ''}
           </p>
           {message && <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">{message}</p>}
         </section>
