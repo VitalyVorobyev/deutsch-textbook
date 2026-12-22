@@ -1,0 +1,49 @@
+topic: termine-vereinbaren
+role: probe
+title:
+  en: "Delayed check — on which day?"
+  ru: "Отложенная проверка — какого числа?"
+  uk: "Відкладена перевірка — якого числа?"
+arming:
+  - a2/termine-vereinbaren-datum::cloze-heute-geburtstag
+  - a2/termine-vereinbaren-datum::cloze-praxis-geschlossen
+  - a2/termine-vereinbaren-datum::uebersetzen-termin-juni
+  - a2/termine-vereinbaren-produktion::uebersetzen-urlaub-juli
+  - a2/freunde-feste-produktion::uebersetzen-party-datum
+items:
+  - id: probe-pruefung
+    outcomes: [termine-datum-nennen]
+    type: translate
+    focus: datum-ordinalzahl
+    instruction: {en: "Translate into German. Write the date in words.", ru: "Переведите на немецкий. Дату напишите словами.", uk: "Перекладіть німецькою. Дату напишіть словами."}
+    prompt_en: "The exam is on the ninth of December."
+    prompt_ru: "Экзамен девятого декабря."
+    prompt_uk: "Іспит дев'ятого грудня."
+    answer: "Die Prüfung ist am neunten Dezember."
+    accept: ["Am neunten Dezember ist die Prüfung.", "Die Prüfung findet am neunten Dezember statt.", "Am neunten Dezember findet die Prüfung statt."]
+    key_tokens: ["am", "neunten"]
+    explain: {en: "The date says when the exam is: am neunten Dezember.", ru: "Дата говорит, когда экзамен: am neunten Dezember.", uk: "Дата каже, коли іспит: am neunten Dezember."}
+  - id: probe-ferien
+    outcomes: [termine-datum-nennen]
+    type: translate
+    focus: datum-ordinalzahl
+    instruction: {en: "Translate into German with beginnen. Write the date in words.", ru: "Переведите на немецкий с глаголом beginnen. Дату напишите словами.", uk: "Перекладіть німецькою з дієсловом beginnen. Дату напишіть словами."}
+    prompt_en: "The holidays begin on the third of August."
+    prompt_ru: "Каникулы начинаются третьего августа."
+    prompt_uk: "Канікули починаються третього серпня."
+    answer: "Die Ferien beginnen am dritten August."
+    accept: ["Am dritten August beginnen die Ferien."]
+    key_tokens: ["am", "dritten"]
+    explain: {en: "Drei has the special ordinal dritt-, and after am it ends in -en: am dritten August.", ru: "У drei особая форма dritt-, а после am окончание -en: am dritten August.", uk: "У drei особлива форма dritt-, а після am закінчення -en: am dritten August."}
+  - id: probe-flug
+    outcomes: [termine-datum-nennen]
+    type: translate
+    focus: datum-ordinalzahl
+    instruction: {en: "Translate into German with fliegen. Write the date in words.", ru: "Переведите на немецкий с глаголом fliegen. Дату напишите словами.", uk: "Перекладіть німецькою з дієсловом fliegen. Дату напишіть словами."}
+    prompt_en: "I am flying to Vienna on the fifteenth of April."
+    prompt_ru: "Пятнадцатого апреля я лечу в Вену."
+    prompt_uk: "П'ятнадцятого квітня я лечу до Відня."
+    answer: "Ich fliege am fünfzehnten April nach Wien."
+    accept: ["Am fünfzehnten April fliege ich nach Wien.", "Ich fliege nach Wien am fünfzehnten April."]
+    key_tokens: ["am", "fünfzehnten"]
+    explain: {en: "When? — am fünfzehnten April: am and the ordinal with -n.", ru: "Когда? — am fünfzehnten April: am и числительное с -n.", uk: "Коли? — am fünfzehnten April: am і числівник із -n."}

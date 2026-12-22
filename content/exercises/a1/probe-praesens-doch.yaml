@@ -1,0 +1,48 @@
+topic: praesens-wortstellung
+role: probe
+title: {en: "Delayed check — ja, nein or doch?", ru: "Отложенная проверка — ja, nein или doch?", uk: "Відкладена перевірка — ja, nein чи doch?"}
+arming:
+  - a1/praesens-wortstellung-doch::cloze-fragen
+  - a1/praesens-wortstellung-doch::cloze-saetze
+  - a1/praesens-wortstellung-doch::uebersetzen-doch-morgen
+  - a1/praesens-wortstellung-doch::uebersetzen-doch-schwester
+items:
+  - id: variant-a
+    outcomes: [praesens-fragen]
+    type: translate
+    focus: antwort-doch
+    instruction: {en: "It is late. A friend asks: „Bist du nicht müde?“ Begin with ja, nein or doch and add this sentence in German.", ru: "Уже поздно. Подруга спрашивает: „Bist du nicht müde?“ Начните с ja, nein или doch и добавьте это предложение по-немецки.", uk: "Уже пізно. Подруга питає: „Bist du nicht müde?“ Почніть із ja, nein або doch і додайте це речення німецькою."}
+    prompt_en: "I am very tired."
+    prompt_ru: "Я очень устал."
+    prompt_uk: "Я дуже втомлений."
+    answer: "Doch, ich bin sehr müde."
+    accept:
+      - "Doch. Ich bin sehr müde."
+    key_tokens: ["Doch"]
+    explain: {en: "„Ich bin nicht müde“ would be false, so the answer begins with doch.", ru: "„Ich bin nicht müde“ было бы неправдой, поэтому ответ начинается с doch.", uk: "„Ich bin nicht müde“ було б неправдою, тому відповідь починається з doch."}
+  - id: variant-b
+    outcomes: [praesens-fragen]
+    type: translate
+    focus: antwort-doch
+    instruction: {en: "Somebody asks about your brother: „Spielt er nicht Fußball?“ Begin with ja, nein or doch and add this sentence in German.", ru: "О вашем брате спрашивают: „Spielt er nicht Fußball?“ Начните с ja, nein или doch и добавьте это предложение по-немецки.", uk: "Про вашого брата питають: „Spielt er nicht Fußball?“ Почніть із ja, nein або doch і додайте це речення німецькою."}
+    prompt_en: "He plays football."
+    prompt_ru: "Он играет в футбол."
+    prompt_uk: "Він грає у футбол."
+    answer: "Doch, er spielt Fußball."
+    accept:
+      - "Doch. Er spielt Fußball."
+    key_tokens: ["Doch"]
+    explain: {en: "He does play, so the sentence with nicht is false: Doch, er spielt Fußball.", ru: "Он играет, значит, предложение с nicht неверно: Doch, er spielt Fußball.", uk: "Він грає, отже, речення з nicht хибне: Doch, er spielt Fußball."}
+  - id: variant-c
+    outcomes: [praesens-fragen]
+    type: translate
+    focus: antwort-doch
+    instruction: {en: "A colleague asks you and your wife: „Lernt ihr nicht Deutsch?“ Begin with ja, nein or doch and add this sentence in German.", ru: "Коллега спрашивает вас и вашу жену: „Lernt ihr nicht Deutsch?“ Начните с ja, nein или doch и добавьте это предложение по-немецки.", uk: "Колега питає вас і вашу дружину: „Lernt ihr nicht Deutsch?“ Почніть із ja, nein або doch і додайте це речення німецькою."}
+    prompt_en: "We are learning together."
+    prompt_ru: "Мы учимся вместе."
+    prompt_uk: "Ми вчимося разом."
+    answer: "Doch, wir lernen zusammen."
+    accept:
+      - "Doch. Wir lernen zusammen."
+    key_tokens: ["Doch"]
+    explain: {en: "You two are learning, so the sentence with nicht is false: Doch, wir lernen zusammen.", ru: "Вы с женой учитесь, значит, предложение с nicht неверно: Doch, wir lernen zusammen.", uk: "Ви з дружиною вчитеся, отже, речення з nicht хибне: Doch, wir lernen zusammen."}

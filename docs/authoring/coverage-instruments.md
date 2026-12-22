@@ -37,12 +37,12 @@ Structural coverage against `data/grammar-inventory.yaml`. A point counts as tau
 `practice` or `drill` item carries the focus tag naming its confusion — not a checkpoint, pretest
 or probe, and not a `preview: true` item, which declares an intentional forward reference.
 `reference_only: true` with `taught_in:` covers real knowledge that names no confusion (the clock,
-ordinals); the named topic must exist and its level is the point's level, so the hatch buys no
+numbers); the named topic must exist and its level is the point's level, so the hatch buys no
 free pass. `level: {reception, production}` says where the standard expects comprehension and
 where this course authors production; coverage measures against `production`, so a point taught
 later than its production level reports `late` instead of passing.
 
-A1 reports **28/28 covered, 0 late, 0 missing**; A2 **46/46**.
+A1 reports **30/30 covered, 0 late, 0 missing**; A2 **48/48**.
 **B1 has a real 32-point manifest, at 32/32 (100%) with the contracted units B1.1–B1.14 shipped.**
 That internal 100% means every row
 we wrote is taught, not that the catalogue is complete. The focus allowlist is complete
@@ -109,8 +109,8 @@ the report prints each level's median and every row is read against it.
 `tests/grammar-depth.test.ts` ratchets today's measured medians and tail counts, which may only
 improve; a failure means practice was removed or a tag was added without practice to pay for it.
 
-Today, median teaching items per confusion **A1 13 · A2 9 · B1 6**, production **9 · 6 · 5**; tags
-at ≤3 items 4 · 1 · 2, tags in a single file 4 · 2 · 1; no inventory structure lacks a delayed
+Today, median teaching items per confusion **A1 14 · A2 9 · B1 9**, production **9 · 6 · 7**; tags
+at ≤3 items 4 · 1 · 0, tags in a single file 4 · 2 · 0; no inventory structure lacks a delayed
 probe. **Breadth work can pay depth debt**: choose a new topic's focus tags from `--thin` rather
 than from its vocabulary.
 

@@ -1,0 +1,125 @@
+topic: man-und-besitz
+role: practice
+stage: ausblenden
+activity: extension
+title_de: "Ohne Nomen: einer, meiner, keiner, welche"
+title:
+  en: "Practice — mine, one, none, some"
+  ru: "Практика — ответы без существительного"
+  uk: "Практика — відповіді без іменника"
+items:
+  - id: table-ohne-nomen
+    outcomes: [ohne-nomen-antworten]
+    type: table
+    focus: einer-keiner-welche
+    title: "Das ist mein Schlüssel. → Das ist …"
+    instruction:
+      en: "Leave out the noun and write the word that stays, with its ending."
+      ru: "Уберите существительное и напишите слово, которое остаётся, с нужным окончанием."
+      uk: "Приберіть іменник і напишіть слово, яке лишається, з потрібним закінченням."
+    columns: ["ohne Nomen"]
+    rows:
+      - label: "Das ist mein Schlüssel."
+        cells: [{ answer: "meiner", given: true }]
+      - label: "Das ist meine Tasche."
+        cells: [{ answer: "meine" }]
+      - label: "Das ist mein Buch."
+        cells: [{ answer: "meins", accept: ["meines"] }]
+      - label: "Das ist kein Brief."
+        cells: [{ answer: "keiner" }]
+      - label: "Das ist ein Handy."
+        cells: [{ answer: "eins", accept: ["eines"] }]
+      - label: "Das sind meine Schuhe."
+        cells: [{ answer: "meine" }]
+    explain:
+      en: "Without the noun, the word has the ending of the article: der Brief → keiner, das Buch → meins, das Handy → eins. Feminine and plural keep -e: meine."
+      ru: "Без существительного у слова появляется окончание артикля: der Brief → keiner, das Buch → meins, das Handy → eins. В женском роде и во множественном числе остаётся -e: meine."
+      uk: "Без іменника слово отримує закінчення артикля: der Brief → keiner, das Buch → meins, das Handy → eins. У жіночому роді й у множині лишається -e: meine."
+
+  - id: cloze-meiner-meins
+    outcomes: [ohne-nomen-antworten]
+    type: cloze
+    focus: einer-keiner-welche
+    instruction:
+      en: "The noun is not repeated. Write the right form of mein-."
+      ru: "Существительное не повторяется. Впишите нужную форму mein-."
+      uk: "Іменник не повторюється. Впишіть потрібну форму mein-."
+    text: "— Ist das dein Schlüssel? — Nein, {{meiner}} ist hier in der Tasche. — Und ist das dein Handy? — Nein, {{meins|meines}} ist zu Hause."
+    explain:
+      en: "der Schlüssel gives meiner, das Handy gives meins. In front of a noun both would be mein, but here the noun is missing."
+      ru: "der Schlüssel — meiner, das Handy — meins. Перед существительным в обоих случаях было бы mein, но здесь существительного нет."
+      uk: "der Schlüssel — meiner, das Handy — meins. Перед іменником в обох випадках було б mein, але тут іменника немає."
+
+  - id: cloze-keins-eins
+    outcomes: [ohne-nomen-antworten]
+    type: cloze
+    focus: einer-keiner-welche
+    instruction:
+      en: "The noun is not repeated. Write the right form of ein- or kein-."
+      ru: "Существительное не повторяется. Впишите нужную форму ein- или kein-."
+      uk: "Іменник не повторюється. Впишіть потрібну форму ein- або kein-."
+    text: "— Haben Sie ein Auto? — Nein, ich habe {{keins|keines}}. Aber mein Bruder hat {{eins|eines}}. — Und hat er auch einen Garten? — Nein, er hat {{keinen}}."
+    explain:
+      en: "das Auto gives keins and eins. der Garten is the object here, so it is accusative: keinen."
+      ru: "das Auto — keins и eins. der Garten здесь дополнение и стоит в Akkusativ, поэтому keinen."
+      uk: "das Auto — keins і eins. der Garten тут додаток і стоїть в Akkusativ, тому keinen."
+
+  - id: cloze-welche
+    outcomes: [ohne-nomen-antworten]
+    type: cloze
+    focus: einer-keiner-welche
+    instruction:
+      en: "The noun is not repeated. Write the right form of welch- or kein-."
+      ru: "Существительное не повторяется. Впишите нужную форму welch- или kein-."
+      uk: "Іменник не повторюється. Впишіть потрібну форму welch- або kein-."
+    text: "— Haben wir noch Bananen? — Ja, hier sind {{welche}}. — Und Reis? — Nein, wir haben {{keinen}} mehr."
+    explain:
+      en: "There are still bananas, and ein has no plural, so it is welche. There is no rice left; der Reis is the object of haben: keinen."
+      ru: "Бананы ещё есть, а у ein нет множественного числа, поэтому welche. Риса больше нет; der Reis — дополнение при haben: keinen."
+      uk: "Банани ще є, а ein не має множини, тому welche. Рису більше немає; der Reis — додаток при haben: keinen."
+
+  - id: uebersetzen-hund
+    outcomes: [ohne-nomen-antworten]
+    type: translate
+    focus: einer-keiner-welche
+    instruction:
+      en: "In the park somebody asks: „Ist das Ihr Hund?“ Answer in German. Do not repeat the noun."
+      ru: "В парке вас спрашивают: „Ist das Ihr Hund?“ Ответьте по-немецки, не повторяя существительное."
+      uk: "У парку вас питають: „Ist das Ihr Hund?“ Дайте відповідь німецькою, не повторюючи іменник."
+    prompt_en: "No, mine is brown."
+    prompt_ru: "Нет, моя коричневая."
+    prompt_uk: "Ні, мій коричневий."
+    answer: "Nein, meiner ist braun."
+    accept:
+      - "Nein. Meiner ist braun."
+    key_tokens: ["meiner"]
+    explain:
+      en: "der Hund is not repeated, so mein shows its gender with the ending -er: meiner ist braun."
+      ru: "Слово der Hund не повторяется, поэтому род показывает окончание -er: meiner ist braun. Русское «собака» женского рода, но здесь важен род немецкого слова."
+      uk: "Слово der Hund не повторюється, тому рід показує закінчення -er: meiner ist braun."
+
+  - id: uebersetzen-kartoffeln
+    outcomes: [ohne-nomen-antworten]
+    type: translate
+    focus: einer-keiner-welche
+    instruction:
+      en: "Before going shopping somebody asks: „Brauchst du Kartoffeln?“ Answer in German with ich habe. Do not repeat the noun; use a form of ein-, kein- or welch-."
+      ru: "Перед походом в магазин вас спрашивают: „Brauchst du Kartoffeln?“ Ответьте по-немецки с ich habe, не повторяя существительное; нужна форма ein-, kein- или welch-."
+      uk: "Перед походом до крамниці вас питають: „Brauchst du Kartoffeln?“ Дайте відповідь німецькою з ich habe, не повторюючи іменник; потрібна форма ein-, kein- або welch-."
+    prompt_en: "No, I still have some."
+    prompt_ru: "Нет, у меня ещё есть."
+    prompt_uk: "Ні, у мене ще є."
+    answer: "Nein, ich habe noch welche."
+    accept:
+      - "Nein, ich habe immer noch welche."
+      - "Nein, danke, ich habe noch welche."
+      - "Nein, danke, ich habe immer noch welche."
+      - "Nein. Ich habe noch welche."
+      - "Nein. Ich habe immer noch welche."
+      - "Nein, danke. Ich habe noch welche."
+      - "Nein, danke. Ich habe immer noch welche."
+    key_tokens: ["welche"]
+    explain:
+      en: "Kartoffeln is plural and ein has no plural form. German says welche for some: Ich habe noch welche."
+      ru: "Kartoffeln — множественное число, а у ein его нет, поэтому нужно welche. Закончить на ich habe noch нельзя: непонятно, что именно у вас есть."
+      uk: "Kartoffeln — множина, а ein її не має, тому потрібне welche. Зупинитися на ich habe noch не можна: незрозуміло, що саме у вас є."

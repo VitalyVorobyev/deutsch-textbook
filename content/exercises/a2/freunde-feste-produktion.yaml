@@ -167,3 +167,25 @@ items:
       en: "An invitation is built on einladen, and einladen is separable — so the moment it becomes the conjugated verb of the clause, it breaks in half. lade takes position 2, and the prefix ein falls to the very end, behind the person and behind the whole zu-phrase: Ich lade dich zu meiner Hochzeit ein. There are two ways to get this wrong and both are common. Ich einlade dich … keeps the verb in one piece, and that is no German sentence at all. Ich lade dich zu meiner Hochzeit — stopping before the ein — is worse, because it is a sentence that exists and means something else: laden on its own is to load. The prefix carries the meaning, and it is the last word you write. Two smaller checks: einladen takes the accusative for the person invited, so it is dich and never dir, and zu is one of the fixed dative prepositions, which is what turns the wedding into zu meiner Hochzeit."
       ru: "Приглашение строится на глаголе einladen, а einladen — отделяемый: как только он становится спрягаемым сказуемым, он разламывается надвое. lade занимает второе место, а приставка ein падает в самый конец — за человека и за всю группу с zu: Ich lade dich zu meiner Hochzeit ein. Ошибиться можно двумя способами, и оба частые. Ich einlade dich … оставляет глагол целым — такого немецкого предложения попросту нет. А Ich lade dich zu meiner Hochzeit, оборванное перед ein, даже хуже: это существующее предложение, только значит оно другое — laden сам по себе означает «грузить». Смысл несёт приставка, и пишется она последним словом. По-русски приставка приклеена к глаголу намертво, поэтому конец фразы так легко потерять. Ещё две мелочи: einladen требует Akkusativ для приглашаемого — dich, а не dir; а zu входит в число предлогов, всегда требующих Dativ, отсюда zu meiner Hochzeit."
       uk: "Запрошення будується на дієслові einladen, а einladen — відокремлюване: щойно воно стає відмінюваним присудком, воно розламується надвоє. lade займає друге місце, а префікс ein падає в самий кінець — за людину і за всю групу з zu: Ich lade dich zu meiner Hochzeit ein. Помилитися можна двома способами, і обидва часті. Ich einlade dich … залишає дієслово цілим — такого німецького речення просто немає. А Ich lade dich zu meiner Hochzeit, обірване перед ein, навіть гірше: це наявне речення, тільки значить воно інше — laden саме по собі означає «вантажити». Зміст несе префікс, і пишеться він останнім словом. Українською префікс приклеєний до дієслова намертво, тому кінець фрази так легко втратити. Ще дві дрібниці: einladen вимагає Akkusativ для запрошуваного — dich, а не dir; а zu входить до числа прийменників, що завжди вимагають Dativ, звідси zu meiner Hochzeit."
+
+  - id: uebersetzen-party-datum
+    outcomes: [einladung-schreiben]
+    type: translate
+    focus: datum-ordinalzahl
+    instruction:
+      en: "For an invitation: translate into German and write the date in words."
+      ru: "Для приглашения: переведите на немецкий, дату напишите словами."
+      uk: "Для запрошення: перекладіть німецькою, дату напишіть словами."
+    prompt_en: "The party is on the eighth of September."
+    prompt_ru: "Вечеринка будет восьмого сентября."
+    prompt_uk: "Вечірка буде восьмого вересня."
+    answer: "Die Party ist am achten September."
+    accept:
+      - "Am achten September ist die Party."
+      - "Die Party findet am achten September statt."
+      - "Am achten September findet die Party statt."
+    key_tokens: ["am", "achten"]
+    explain:
+      en: "An invitation says when: am achten September. Acht adds only one t for the ordinal: der achte, am achten."
+      ru: "В приглашении указывают, когда: am achten September. У acht второе t не добавляется: der achte, am achten."
+      uk: "У запрошенні вказують, коли: am achten September. До acht друге t не додають: der achte, am achten."

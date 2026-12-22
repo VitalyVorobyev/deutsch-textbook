@@ -2,7 +2,7 @@
 
 An AI-assisted, human-directed and edited German learning system by Vitaly Vorobyev:
 wiki-like textbook + interactive exercises + FSRS flashcards. A1, A2 and B1 are authored and their
-denominators closed: Wortliste 673/673 · 1449/1449 · 3416/3416, internal grammar 28/28 · 46/46 ·
+denominators closed: Wortliste 673/673 · 1449/1449 · 3416/3416, internal grammar 30/30 · 48/48 ·
 32/32, DTZ structures 93/93 · 300/300 · 164/164, Themen 70/70 and Sprachhandlungen 41/41 (the last
 three were delivered by the first two B2 units). The learner (Vitaly) aims at B2, which is open: thirteen units contracted in
 `docs/curriculum/b1-b2.md`, the first eight authored (`sprache-verstaendigung`, `beziehungen-generationen`, `gesundheit-lebensstil`, `gesellschaft-engagement`, `wohnen-stadt`, `medien-digital`, `wissenschaft-bildung`, `konsum-gestaltung`), their structures held against three syllabi in counts (ADR 0024, 0025). Explanations are bilingual **EN + RU**, with an

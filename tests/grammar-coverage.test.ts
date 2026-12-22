@@ -64,7 +64,7 @@ describe('grammar coverage', () => {
       .map((p) => p.point.id)
       .sort();
     expect(missing).toEqual([]);
-    expect(coverage.covered).toBe(28);
+    expect(coverage.covered).toBe(30);
     expect(coverage.percent).toBe(100);
     expect(coverage.late).toBe(0);
   });
@@ -79,7 +79,7 @@ describe('grammar coverage', () => {
       .map((p) => p.point.id)
       .sort();
     expect(missing).toEqual([]);
-    expect(coverage.covered).toBe(46);
+    expect(coverage.covered).toBe(48);
     expect(coverage.percent).toBe(100);
     expect(coverage.late).toBe(0);
   });
