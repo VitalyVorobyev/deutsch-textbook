@@ -994,6 +994,25 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "Pausenraum einer Bäckerei nach der Frühschicht, leises Raumgeräusch"
+  # Written in the task shape like the eight units before it: the one recording is the scene
+  # its task set (arbeitswelt-aufgabe) is built on. The window is the script's 314 words at
+  # the pace of the B2.6 scene (2.15 words a second) with room on both sides.
+  - unit: arbeitswelt
+    level: B2
+    artifacts:
+      - id: ls-arbeitswelt-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Sonntagnachmittag in Lenas Küche: Frau Beck will Lena ab März in Vollzeit, und Timo liest Lenas Entwurf für die Kündigung in der Bäckerei. Sie entschuldigt sich dreimal, aber das Datum fehlt; er nennt ihr den offiziellen Satz und lässt den Dank stehen. Die beiden vergleichen Bäckerei und Werkstatt: Wärme, Kollegin und der Wecker um vier hier, Selbstständigkeit, Kälte im Winter und jeder zweite Samstag dort. Timos Meisterkurs beginnt im März. Per Mail geht die Kündigung nicht; Lena gibt Herrn Ott den Brief am Dienstag nach der Schicht selbst"
+        outcomes: [arbeitsvergleich-verstehen]
+        required_vocabulary: [Vollzeit, kündigen, dreimal, nirgends, Februar, Dank, warm, Wecker, neun, kalt, zweite, Samstag, Meisterkurs, Mail, Papier, Unterschrift, Briefkasten, nach]
+        grammar_target: "Modalsätze (Höflich wird der Brief dadurch, dass er klar ist · indem ich ihnen am Rad zeige, was kaputt ist); Adjektiv mit Präposition (an alles dort gewöhnt); der Kernsatz der Kündigung (Hiermit kündige ich mein Arbeitsverhältnis zum …)"
+        duration_seconds: { min: 125, max: 175 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, Bekannte, du"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "ruhige Küche am Sonntagnachmittag, leises Raumgeräusch"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2553,3 +2572,50 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "kleiner Fahrradladen, leises Raumgeräusch"
+  # The three scripts have 95, 92 and 95 words, longer than the B2.8 family; the window is
+  # moved up by the ten seconds the extra words add.
+  - collection: probe-arbeitswelt-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-arbeitswelt-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "In einem Lager: Die Chefin bietet einem Mitarbeiter eine Stelle im Büro an, ohne Nachtschicht und mit freien Wochenenden. Er ist an die Arbeit im Lager gewöhnt, lehnt auch zwei Wochen zur Probe ab und möchte stattdessen neue Kollegen einarbeiten"
+        outcomes: [arbeitsvergleich-verstehen]
+        required_vocabulary: [Büro, Nachtschicht, Wochenende, Schreibtisch, Lager, gewöhnt, zwei Wochen, einarbeiten]
+        grammar_target: "Adjektiv mit Präposition (Ich bin an die Arbeit im Lager gewöhnt)"
+        duration_seconds: { min: 30, max: 55 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "kleines Büro neben einem Lager, leises Raumgeräusch"
+      - id: ls-probe-arbeitswelt-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Kollegen im Flur: Sie will morgen den ganzen Tag zu Hause arbeiten, aber um zehn kommt der neue Kollege. Per Video geht es nicht, der Raum hat keine Kamera. Sie kommt um zehn, bleibt nicht zum Essen und schreibt den Bericht am Nachmittag zu Hause"
+        outcomes: [arbeitsvergleich-verstehen]
+        required_vocabulary: [Hause, stört, zehn, neue, Video, Kamera, Essen, Nachmittag, Bericht]
+        grammar_target: "Vergleich von Arbeitsorten; Nebensatz mit weil (weil mich niemand stört)"
+        duration_seconds: { min: 30, max: 55 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, Kollegen, du"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "Flur eines Büros, leises Raumgeräusch"
+      - id: ls-probe-arbeitswelt-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Bei einer Arbeitsvermittlung: Eine Beraterin hat für einen Koch eine unbefristete Stelle im Hotel mit Abenddienst und eine befristete in einer Schule bis drei Uhr. Er nimmt wegen seiner Kinder lieber die Schule, will keinen Anruf und stellt sich morgen früh dort selbst vor"
+        outcomes: [arbeitsvergleich-verstehen]
+        required_vocabulary: [Koch, Hotel, Schule, unbefristet, abends, befristet, Kinder, anrufen, morgen, selbst]
+        grammar_target: "befristet auf + Akkusativ (auf ein Jahr befristet)"
+        duration_seconds: { min: 30, max: 55 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Beratungsbüro, leises Raumgeräusch"
