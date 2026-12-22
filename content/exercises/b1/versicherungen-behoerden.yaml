@@ -32,7 +32,7 @@ title:
 # Every noun is a headword of `verwaltung-behoerden-b1`, the deck this topic adopts, or of an
 # A1/A2/B1 deck — checked with the YAML parser against every deck rather than by eye: Behörde,
 # Beamte, Bürger, Versicherung, Versichertenkarte, Steuer, Unterstützung, Wohnsitz, Herkunft,
-# Geschlecht, Personalien, Personenstand, Daten, Original, Rufnummer, Vorwahl, genehmigen,
+# Geschlecht, Personalien, Familienstand, Daten, Original, Rufnummer, Vorwahl, genehmigen,
 # Antrag, Frist, Mahnung, Unterlagen, Einkommen, Formular, Termin, Woche, Monat, Zahl, Krankheit.
 # Nachweis is the exception: it is on no Goethe list and in no deck, so it is printed, glossed
 # or named wherever it appears and never left to be recalled.
@@ -65,6 +65,7 @@ items:
       de: "In geschriebenen Texten steht nach „wegen“ und „trotz“ der Genitiv. „Termin“ ist maskulin: Der Artikel heißt „des“, und das Nomen bekommt „-s“ oder „-es“. „Mahnung“ ist feminin: Nur der Artikel ändert sich, „der Mahnung“."
 
   - id: uebersetzen-innerhalb
+    revision: 2
     outcomes: [frist-nennen]
     type: translate
     focus: praeposition-genitiv
@@ -80,13 +81,16 @@ items:
     answer: "Bitte antworten Sie innerhalb der Frist."
     accept:
       - "Antworten Sie bitte innerhalb der Frist."
+      - "Bitte antworten Sie innerhalb der gesetzten Frist."
+      - "Bitte antworten Sie innerhalb der angegebenen Frist."
+      - "Bitte antworten Sie innerhalb der festgelegten Frist."
     # The pins graded position, so the fronted Innerhalb der Frist antworten Sie bitte — the
     # genitive intact, the order not what a letter writes — was charged to the tag. The
     # predicates read the case behind innerhalb and the feminine noun's form, wherever they
     # stand.
     focus_evidence:
       failed: ["(?<!\\p{L})innerhalb\\s+(?:dem|den|die|des|das|von|vom)(?!\\p{L})", "(?<!\\p{L})Frists(?!\\p{L})"]
-      retained: ["(?<!\\p{L})innerhalb\\s+der\\s+Frist(?!\\p{L})"]
+      retained: ["(?<!\\p{L})innerhalb\\s+der\\s+(?:(?:gesetzten|angegebenen|festgelegten)\\s+)?Frist(?!\\p{L})"]
     explain:
       en: 'Innerhalb is followed by the genitive. Frist is feminine, so the article becomes der and the noun does not change. Bitte can stand at the beginning, Bitte antworten Sie, or after Sie.'
       ru: 'После innerhalb стоит родительный падеж. Frist женского рода, поэтому артикль превращается в der, а само слово не меняется. Bitte может стоять в начале, Bitte antworten Sie, или после Sie.'
@@ -227,7 +231,7 @@ items:
     # while the EN instruction printed Kraków — a learner who copied it, or wrote the city
     # from «Краков», was marked wrong on a row that is about reading the label. The
     # instruction now gives the German name.
-    revision: 2
+    revision: 3
     outcomes: [personalien-angeben]
     type: table
     title: "Angaben zur Person"
@@ -247,7 +251,7 @@ items:
       - label: "Geschlecht"
         cells:
           - { answer: "weiblich" }
-      - label: "Personenstand"
+      - label: "Familienstand"
         cells:
           - { answer: "verheiratet" }
       - label: "Staatsangehörigkeit"

@@ -16,6 +16,7 @@ title:
 # uebersetzen-themenwechsel and `konjunktiv2-form` in uebersetzen-koennten.
 items:
   - id: uebersetzen-themenwechsel
+    revision: 2
     outcomes: [inhalt-steuern]
     type: translate
     focus: konjunktionaladverb-inversion
@@ -34,6 +35,8 @@ items:
     prompt_ru: "Кстати, завтра мы встречаемся в столовой."
     prompt_uk: "До речі, завтра ми зустрічаємося в їдальні."
     answer: "Übrigens treffen wir uns morgen in der Kantine."
+    accept:
+      - "Übrigens treffen wir uns morgen in der Mensa."
     explain:
       en: 'Übrigens fills the first position, so the verb comes next, then the subject and then the reflexive pronoun: Übrigens treffen wir uns morgen. After Also with a comma the order would be different, because Also stands outside the sentence: Also, wir treffen uns morgen.'
       ru: 'Übrigens занимает первое место, поэтому дальше идёт глагол, затем подлежащее и возвратное местоимение: Übrigens treffen wir uns morgen. После Also с запятой порядок был бы другим, потому что Also стоит вне предложения: Also, wir treffen uns morgen.'
@@ -45,7 +48,7 @@ items:
     # charged to the tag — the instruction now asks for it; the RU/UK prompts have no bitte, and
     # a rendering without bitte, with bitte at the end or with mir was rejected. focus_evidence
     # fails the indicative, the bare Präteritum and the infinitive pulled forward.
-    revision: 2
+    revision: 3
     outcomes: [wort-nehmen-geben]
     type: translate
     focus: konjunktiv2-form
@@ -76,6 +79,10 @@ items:
       - "Würden Sie mir das noch einmal erklären, bitte?"
       - "Könnten Sie bitte das noch einmal erklären?"
       - "Würden Sie bitte das noch einmal erklären?"
+      - "Könnten Sie das bitte noch mal erklären?"
+      - "Könnten Sie es bitte noch einmal erklären?"
+      - "Würden Sie das bitte noch mal erklären?"
+      - "Würden Sie es bitte noch einmal erklären?"
     explain:
       en: 'Könnten is the Präteritum konnten with an umlaut; without the umlaut the question would be about the past. Würden Sie … erklären? is also polite and correct. The infinitive erklären stands at the end, and only bitte can follow it.'
       ru: 'Könnten — это Präteritum konnten с умлаутом; без умлаута вопрос был бы о прошлом. Würden Sie … erklären? тоже вежливо и правильно. Инфинитив erklären стоит в конце, после него может идти только bitte.'

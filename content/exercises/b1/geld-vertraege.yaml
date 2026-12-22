@@ -249,6 +249,9 @@ items:
     outcomes: [kosten-vergleichen]
     type: cloze
     focus: n-deklination
+    focus_evidence:
+      failed: ["(?<!\\p{L})Kunde(?!\\p{L})"]
+      retained: ["(?<!\\p{L})Kunden(?!\\p{L}).*(?<!\\p{L})Kunden(?!\\p{L})"]
     revision: 2
     instruction:
       en: 'Two sentences about the same two people. Put der Kunde into every gap: the article and the noun. The case depends on the preposition and on the verb.'
@@ -273,7 +276,7 @@ items:
     # retained, so a case slip on the article (den Kunden — dativ-artikel's error) or an order
     # that moves the pair is no longer logged as n-deklination. A misspelt stem with the -en
     # in place (Kinden) is not the tag's error either and goes unattributed.
-    revision: 2
+    revision: 3
     outcomes: [kosten-vergleichen]
     type: translate
     focus: n-deklination
@@ -288,6 +291,7 @@ items:
     answer: "Der Anbieter erklärt dem Kunden den zweiten Tarif."
     accept:
       - "Der Anbieter erklärt den zweiten Tarif dem Kunden."
+      - "Dem Kunden erklärt der Anbieter den zweiten Tarif."
     key_tokens: ["dem", "Kunden"]
     focus_evidence:
       failed: ["(?<!\\p{L})Kunde(?!\\p{L})"]

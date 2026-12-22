@@ -59,7 +59,7 @@ items:
     # marked, and was charged to the tag. focus_evidence reads the tag's own decision — fewer than
     # two Konjunktiv II forms means one half was left indicative; würde + Partizip is not a form —
     # so a word-order slip inside a half, or würde … sein, is no longer charged.
-    revision: 2
+    revision: 3
     outcomes: [folgen-abwaegen]
     type: translate
     focus: irreale-bedingung
@@ -82,6 +82,9 @@ items:
       - "Würde er weniger Zucker essen, wäre er schlanker."
       - "Würde er weniger Zucker essen, dann wäre er schlanker."
       - "Er wäre schlanker, würde er weniger Zucker essen."
+      - "Wenn er weniger Zucker essen würde, würde er schlanker sein."
+      - "Wenn er weniger Zucker essen würde, dann würde er schlanker sein."
+      - "Er würde schlanker sein, wenn er weniger Zucker essen würde."
     explain:
       en: 'Both clauses are in the Konjunktiv II. In the wenn-clause the conjugated verb comes last: essen würde. The main clause then begins with its verb: wäre er schlanker. With ist, the second half would say that he really is slimmer.'
       ru: 'Konjunktiv II стоит в обеих частях. В придаточном с wenn спрягаемый глагол идёт последним: essen würde. После придаточного главная часть начинается с глагола: wäre er schlanker. С ist получилось бы, что он и правда стройнее.'
@@ -217,10 +220,11 @@ items:
       de: "Neben dem Infinitiv „rasieren“ steht im Perfekt auch „lassen“ im Infinitiv: „habe … rasieren lassen“. „Gelassen“ ist richtig, wenn „lassen“ kein zweites Verb hat: „Ich habe mein Handy zu Hause gelassen.“ Ein „zu“ gibt es im Perfekt nicht."
 
   - id: uebersetzen-rat-sein-lassen
+    revision: 2
     outcomes: [rat-zum-aufhoeren]
     type: translate
     focus: lassen-verwendung
-    key_tokens: ["Lass", "sein"]
+    key_tokens: ["Lass", "sein", "Lasse"]
     # Predicates read the bracket: a zu, the participle, or sein pulled in front of the noun fail;
     # Lass … sein retained; Lass das Rauchen! (no sein, which the instruction asks for) and the
     # imperative's form are other decisions and log no tag.
@@ -236,6 +240,9 @@ items:
     prompt_ru: "Брось курить!"
     prompt_uk: "Кинь курити!"
     answer: "Lass das Rauchen sein!"
+    accept:
+      - "Lasse das Rauchen sein!"
+      - "Lass doch das Rauchen sein!"
     explain:
       en: 'Etwas sein lassen is a fixed expression for giving something up. The du-imperative is Lass, without an ending or an umlaut, and sein stands at the end. Das Rauchen is a verb used as a noun, so it has the article das and a capital letter.'
       ru: 'Etwas sein lassen — устойчивое выражение: «бросить, перестать что-то делать». Императив для du — Lass, без окончания и без умлаута, а sein стоит в конце. Das Rauchen — глагол, ставший существительным: среднего рода и с большой буквы.'

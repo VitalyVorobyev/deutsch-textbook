@@ -55,6 +55,9 @@ items:
       - "Wir haben im kleinen Saal einen gemütlicheren Abend gehabt als in der Stadthalle."
       - "Wir haben im kleinen Saal einen gemütlicheren Abend als in der Stadthalle gehabt."
     key_tokens: ["gemütlicheren"]
+    focus_evidence:
+      failed: ["(?<!\\p{L})einen\\s+gemütlicher(?:e|er|es|em)?(?!\\p{L})", "(?<!\\p{L})mehr\\s+gemütlich"]
+      retained: ["(?<!\\p{L})(?:einen\\s+gemütlicheren|ein\\s+gemütlicherer)\\s+Abend(?!\\p{L})"]
     explain:
       en: 'Add the endings in this order: first the comparative, gemütlich → gemütlicher, then the adjective ending. Abend is masculine and the object of hatten, so after einen the ending is -en: einen gemütlicheren Abend.'
       ru: 'Окончания добавляем по очереди: сначала сравнительная степень, gemütlich → gemütlicher, затем окончание прилагательного. Abend — мужского рода и стоит в Akkusativ, после einen окончание -en: einen gemütlicheren Abend.'

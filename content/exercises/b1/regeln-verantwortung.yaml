@@ -7,11 +7,10 @@
 # verbindungen-folgen and is the contrast sodass is taught against. The
 # aemter-dienstleistungen edge is carried by uebersetzen-koennten in the produktion set,
 # tag hoeflich-konjunktiv.
-# Outcome discipline, because probe families arm by outcome (src/lib/probes.ts): every
+# Outcome discipline (probe families arm by item key, not by outcome: src/lib/probes.ts): every
 # item on `pflichten-verstehen` produces or reads the modal-passive frame, every item on
 # `folgen-benennen` builds a consequence clause, every item on `loesung-aushandeln`
-# produces the modal choice a negotiation stands on. Nothing arms a family whose
-# competence it does not touch.
+# produces the modal choice a negotiation stands on.
 # Format ladder per the B1.6 read of the audit (cloze strong, translate the format that
 # discriminates): each point runs cloze → mc → translate where a cloze can grade it.
 # duerfen-muessen gets no cloze — a gap that takes both modals is indeterminate served
@@ -165,6 +164,7 @@ items:
       de: "„Muss nicht“ heißt, dass niemand es verlangt. Man kann den Strom trotzdem abmelden. Ein Verbot wäre „darf nicht abgemeldet werden“."
 
   - id: uebersetzen-miete
+    revision: 2
     outcomes: [loesung-aushandeln]
     type: translate
     focus: duerfen-muessen
@@ -181,7 +181,10 @@ items:
       - "Die Miete muss nicht in bar bezahlt werden."
       # mit Bargeld says "in cash" as correctly as bar / in bar.
       - "Die Miete muss nicht mit Bargeld bezahlt werden."
-    key_tokens: ["muss"]
+      - "Die Miete braucht nicht bar bezahlt zu werden."
+      - "Die Miete braucht nicht in bar bezahlt zu werden."
+      - "Die Miete braucht nicht mit Bargeld bezahlt zu werden."
+    key_tokens: ["muss", "braucht"]
     # The pin is a string, so it charged duerfen-muessen for anything but muss in that slot —
     # an agreement slip (müssen), a missing modal, a man-sentence's shifted position — none of
     # them the darf/muss confusion the tag names. The predicates decide instead: the tag fails
@@ -197,14 +200,15 @@ items:
       de: "Barzahlung ist möglich, aber nicht nötig, also passt „muss nicht“. „Darf nicht“ würde Bargeld verbieten. „Bar“, „in bar“ und „mit Bargeld“ sind alle richtig."
 
   - id: uebersetzen-rauchen
+    revision: 2
     outcomes: [loesung-aushandeln]
     type: translate
     focus: duerfen-muessen
     instruction:
-      en: 'Translate into German. Use the passive of rauchen.'
-      ru: 'Переведите на немецкий. Используйте пассив глагола rauchen.'
-      uk: 'Перекладіть німецькою. Використайте пасив дієслова rauchen.'
-      de: "Übersetze — benutze das Passiv von rauchen."
+      en: 'Translate into German. Use the passive of rauchen. For ''stairwell'' take das Treppenhaus.'
+      ru: 'Переведите на немецкий. Используйте пассив глагола rauchen. Для «подъезд» возьмите das Treppenhaus.'
+      uk: 'Перекладіть німецькою. Використайте пасив дієслова rauchen. Для «під''їзд» візьміть das Treppenhaus.'
+      de: "Übersetze — benutze das Passiv von rauchen. Für den Ort nimm das Treppenhaus."
     prompt_en: "Smoking is not allowed in the stairwell."
     prompt_ru: "В подъезде курить нельзя."
     prompt_uk: "У під'їзді курити не можна."

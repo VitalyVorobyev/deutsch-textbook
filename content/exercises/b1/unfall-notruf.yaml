@@ -169,28 +169,28 @@ items:
     # logged: waren / hat, the auxiliary right and the main clause given haben for the sein of
     # a state, which is not the tense staircase. The instruction now names sein for that gap,
     # so what is left to decide there is its tense.
-    revision: 2
+    revision: 3
     outcomes: [unfallhergang-schildern]
     type: cloze
     focus: plusquamperfekt-nachdem
     focus_evidence:
-      failed: ["(?<!\\p{L})angekommen (sind|seid|haben|hatten|hätten|wären)(?!\\p{L})", "(?<!\\p{L})angekommen \\S+ (ist|hat|wird|wurde|wäre)(?!\\p{L})"]
-      retained: ["(?<!\\p{L})angekommen waren war(?!\\p{L})"]
+      failed: ["(?<!\\p{L})abgefahren (sind|seid|haben|hatten|hätten|wären)(?!\\p{L})", "(?<!\\p{L})abgefahren \\S+ (ist|hat|wird|wurde|wäre)(?!\\p{L})"]
+      retained: ["(?<!\\p{L})abgefahren waren war(?!\\p{L})"]
     instruction:
       en: 'Fill in the auxiliary, then the right form of sein in the main clause.'
       ru: 'Вставьте вспомогательный глагол, затем нужную форму sein в главном предложении.'
       uk: 'Вставте допоміжне дієслово, потім потрібну форму sein у головному реченні.'
       de: "Ergänze das Hilfsverb und dann die Form von sein, die der Hauptsatz braucht."
-    text: "Nachdem wir angekommen {{waren}}, {{war}} die Straße schon gesperrt."
+    text: "Nachdem die Krankenwagen abgefahren {{waren}}, {{war}} die Straße wieder frei."
     translation:
-      en: "By the time we arrived, the road had already been closed off."
-      ru: "К тому времени как мы приехали, улица была уже перекрыта."
-      uk: "На той час, коли ми приїхали, вулиця була вже перекрита."
+      en: "After the ambulances had left, the road was clear again."
+      ru: "После того как машины скорой помощи уехали, дорога снова была свободна."
+      uk: "Після того як машини швидкої допомоги поїхали, дорога знову була вільна."
     explain:
-      en: 'Both gaps have a form of sein, but they mean different things. Waren is the auxiliary in the Plusquamperfekt of ankommen: angekommen waren. War is the ordinary past of sein and describes the state of the road: war gesperrt.'
-      ru: 'В обоих пропусках стоит форма sein, но роль у неё разная. Waren — вспомогательный глагол, вместе с причастием он образует Plusquamperfekt: angekommen waren. War — обычное прошедшее время глагола sein и описывает состояние улицы: war gesperrt.'
-      uk: 'В обох пропусках стоїть форма sein, але роль у неї різна. Waren — допоміжне дієслово, разом із дієприкметником воно утворює Plusquamperfekt: angekommen waren. War — звичайний минулий час дієслова sein і описує стан вулиці: war gesperrt.'
-      de: "In beiden Lücken steht eine Form von „sein“, aber sie bedeuten nicht dasselbe. „Waren“ ist das Hilfsverb im Plusquamperfekt von „ankommen“: „angekommen waren“. „War“ ist das normale Präteritum von „sein“ und beschreibt den Zustand der Straße: „war … gesperrt“."
+      en: "Both gaps have a form of sein, but they mean different things. Waren is the auxiliary in the Plusquamperfekt of abfahren: abgefahren waren. War is the ordinary past of sein and describes the state of the road: war frei."
+      ru: "В обоих пропусках стоит форма sein, но роль у неё разная. Waren — вспомогательный глагол, вместе с причастием он образует Plusquamperfekt: abgefahren waren. War — обычное прошедшее время глагола sein и описывает состояние дороги: war frei."
+      uk: "В обох пропусках стоїть форма sein, але роль у неї різна. Waren — допоміжне дієслово, разом із дієприкметником воно утворює Plusquamperfekt: abgefahren waren. War — звичайний минулий час дієслова sein і описує стан дороги: war frei."
+      de: "In beiden Lücken steht eine Form von „sein“, aber sie bedeuten nicht dasselbe. „Waren“ ist das Hilfsverb im Plusquamperfekt von „abfahren“: „abgefahren waren“. „War“ ist das normale Präteritum von „sein“ und beschreibt den Zustand der Straße: „war … frei“."
 
   - id: cloze-angaben
     outcomes: [unfallhergang-schildern]
@@ -221,10 +221,10 @@ items:
     focus: angaben-reihenfolge
     key_tokens: ["heute", "vorsichtig"]
     instruction:
-      en: 'Put all three phrases after the verb.'
-      ru: 'Поставьте все три обстоятельства после глагола.'
-      uk: 'Поставте всі три обставини після дієслова.'
-      de: "Lass alle drei Angaben hinter dem Verb."
+      en: "Put the three details in the usual order; the time may also open the sentence."
+      ru: "Поставьте три обстоятельства в обычном порядке; время может стоять и в начале предложения."
+      uk: "Поставте три обставини у звичайному порядку; час може стояти й на початку речення."
+      de: "Stell die drei Angaben in die übliche Reihenfolge; die Zeit darf auch am Satzanfang stehen."
     prompt_en: "Today I drove carefully to the crossroads."
     prompt_ru: "Сегодня я осторожно доехал до перекрёстка."
     prompt_uk: "Сьогодні я обережно доїхав до перехрестя."
@@ -241,7 +241,7 @@ items:
       - "Heute fuhr ich vorsichtig zur Kreuzung."
       - "Ich fuhr heute vorsichtig bis zur Kreuzung."
       - "Heute fuhr ich vorsichtig bis zur Kreuzung."
-    revision: 3
+    revision: 4
     # focus_evidence: the order counted from the finite verb — the
     # time after the manner or the place, the manner after the direction — so a fronted
     # Angabe is not charged, and a slip in the noun (logged: zum Kreuz) still is not.

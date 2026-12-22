@@ -34,6 +34,7 @@ arming:
   - a2/arbeit-beruf::cloze-verbot-und-freiheit
 items:
   - id: variant-a
+    revision: 2
     outcomes: [aufgaben-beschreiben]
     type: translate
     focus: duerfen-muessen
@@ -45,7 +46,7 @@ items:
     prompt_ru: "В библиотеке студентам нельзя есть. Но платить за книги они не обязаны."
     prompt_uk: "У бібліотеці студентам не можна їсти. Але платити за книги вони не зобов'язані."
     answer: "In der Bibliothek dürfen die Studenten nicht essen. Aber sie müssen für die Bücher nichts bezahlen."
-    key_tokens: ["dürfen", "müssen"]
+    key_tokens: ["dürfen", "müssen", "brauchen"]
     accept:
       - "Die Studenten dürfen in der Bibliothek nicht essen. Aber sie müssen für die Bücher nichts bezahlen."
       - "In der Bibliothek dürfen die Studenten nicht essen. Aber sie müssen nichts für die Bücher bezahlen."
@@ -58,12 +59,21 @@ items:
       - "Die Studenten dürfen in der Bibliothek nicht essen. Aber sie müssen für die Bücher nicht bezahlen."
       - "In der Bibliothek dürfen die Studenten nicht essen. Aber sie müssen nicht für die Bücher bezahlen."
       - "Die Studenten dürfen in der Bibliothek nicht essen. Aber sie müssen nicht für die Bücher bezahlen."
+      - "In der Bibliothek dürfen die Studenten nicht essen. Aber sie brauchen für die Bücher nichts zu bezahlen."
+      - "Die Studenten dürfen in der Bibliothek nicht essen. Aber sie brauchen für die Bücher nichts zu bezahlen."
+      - "In der Bibliothek dürfen die Studenten nicht essen. Aber sie brauchen nichts für die Bücher zu bezahlen."
+      - "Die Studenten dürfen in der Bibliothek nicht essen. Aber sie brauchen nichts für die Bücher zu bezahlen."
+      - "In der Bibliothek dürfen die Studenten nicht essen. Aber sie brauchen für die Bücher nicht zu bezahlen."
+      - "Die Studenten dürfen in der Bibliothek nicht essen. Aber sie brauchen für die Bücher nicht zu bezahlen."
+      - "In der Bibliothek dürfen die Studenten nicht essen. Aber sie brauchen nicht für die Bücher zu bezahlen."
+      - "Die Studenten dürfen in der Bibliothek nicht essen. Aber sie brauchen nicht für die Bücher zu bezahlen."
     explain:
       en: 'Eating is forbidden: dürfen … nicht essen. Paying is not forbidden, it is only unnecessary: müssen … nichts bezahlen. With müssen nicht in the first sentence, the students would be free to eat or not.'
       ru: 'Есть запрещено, поэтому dürfen … nicht essen. Платить не запрещено, но и не нужно, поэтому müssen … nichts bezahlen. Müssen nicht essen значило бы только «не обязаны есть».'
       uk: 'Їсти заборонено, тому dürfen … nicht essen. Платити не заборонено, але й не потрібно, тому müssen … nichts bezahlen. Müssen nicht essen означало б лише «не зобов''язані їсти».'
 
   - id: variant-b
+    revision: 2
     outcomes: [aufgaben-beschreiben]
     type: translate
     focus: duerfen-muessen
@@ -75,17 +85,22 @@ items:
     prompt_ru: "В субботу мне не нужно работать. Но взять отпуск в июле мне нельзя."
     prompt_uk: "У суботу мені не треба працювати. Але взяти відпустку в липні мені не можна."
     answer: "Ich muss am Samstag nicht arbeiten. Aber ich darf im Juli keinen Urlaub nehmen."
-    key_tokens: ["muss", "darf"]
+    key_tokens: ["muss", "darf", "brauche"]
     accept:
       - "Am Samstag muss ich nicht arbeiten. Aber ich darf im Juli keinen Urlaub nehmen."
       - "Ich muss am Samstag nicht arbeiten. Aber ich darf im Juli keinen Urlaub machen."
       - "Am Samstag muss ich nicht arbeiten. Aber ich darf im Juli keinen Urlaub machen."
+      - "Ich brauche am Samstag nicht zu arbeiten. Aber ich darf im Juli keinen Urlaub nehmen."
+      - "Am Samstag brauche ich nicht zu arbeiten. Aber ich darf im Juli keinen Urlaub nehmen."
+      - "Ich brauche am Samstag nicht zu arbeiten. Aber ich darf im Juli keinen Urlaub machen."
+      - "Am Samstag brauche ich nicht zu arbeiten. Aber ich darf im Juli keinen Urlaub machen."
     explain:
       en: 'Working on Saturday is not necessary: ich muss nicht arbeiten. Taking a holiday in July is forbidden: ich darf keinen Urlaub nehmen. The negative word here is keinen, because Urlaub is a noun without a definite article.'
       ru: 'Работать в субботу не нужно: ich muss nicht arbeiten. Брать отпуск в июле запрещено: ich darf keinen Urlaub nehmen. Отрицание здесь keinen, а не nicht, потому что отрицается существительное без определённого артикля.'
       uk: 'Працювати в суботу не потрібно: ich muss nicht arbeiten. Брати відпустку в липні заборонено: ich darf keinen Urlaub nehmen. Заперечення тут keinen, а не nicht, бо заперечується іменник без означеного артикля.'
 
   - id: variant-c
+    revision: 2
     outcomes: [aufgaben-beschreiben]
     type: translate
     focus: duerfen-muessen
@@ -97,9 +112,11 @@ items:
     prompt_ru: "Её дочери нельзя сегодня смотреть телевизор. Но вставать рано завтра ей не придётся."
     prompt_uk: "Її доньці не можна сьогодні дивитися телевізор. Але вставати рано завтра їй не доведеться."
     answer: "Ihre Tochter darf heute nicht fernsehen. Aber sie muss morgen nicht früh aufstehen."
-    key_tokens: ["darf", "muss"]
+    key_tokens: ["darf", "muss", "braucht"]
     accept:
       - "Ihre Tochter darf heute nicht fernsehen. Aber morgen muss sie nicht früh aufstehen."
+      - "Ihre Tochter darf heute nicht fernsehen. Aber sie braucht morgen nicht früh aufzustehen."
+      - "Ihre Tochter darf heute nicht fernsehen. Aber morgen braucht sie nicht früh aufzustehen."
     explain:
       en: 'Watching television is forbidden today: sie darf nicht fernsehen. Getting up early is only unnecessary: sie muss nicht früh aufstehen. After a modal verb fernsehen and aufstehen stay one word and stand at the end.'
       ru: 'Смотреть телевизор сегодня запрещено: sie darf nicht fernsehen. Вставать рано просто не нужно: sie muss nicht früh aufstehen. После модального глагола fernsehen и aufstehen остаются одним словом и стоят в конце.'

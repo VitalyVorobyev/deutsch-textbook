@@ -77,6 +77,12 @@ GitHub Release notes.
 - **Easier to tap on a tablet.** Buttons, tabs and links are now as large on an iPad as on a phone,
   at every window width. With a mouse nothing changes.
 
+- **Titles and instructions from A1 to B1 are in plain language**, and the same kind of task is
+  worded the same way everywhere.
+
+- **Another round of B1 answers that were wrongly refused is accepted**, for example *Die Beamtin sagt,
+  dass ich die Anzeige online machen solle*. Where a task changed, earlier results no longer count.
+
 - **German explanations of the B1 and B2 exercises are written in simple, direct German**, and
   a few rules that were too strict have been corrected; for example, after *etwas* both *was* and
   *das* are right.

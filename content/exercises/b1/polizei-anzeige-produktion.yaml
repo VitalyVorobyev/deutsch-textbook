@@ -22,37 +22,45 @@ items:
     # «Сотрудник»/«Працівник» are the very glosses of the course's Mitarbeiter card, EN "the
     # officer" is Beamte or Polizist, "file"/«подать» is the machen this set's own models use
     # (or erstatten), and «заявление» leaves die/eine free — all rejected. The instruction
-    # names der Beamte and die Anzeige schreiben. "should"/«следует» is sollte as readily
+    # names der Beamte and die Anzeige machen. "should"/«следует» is sollte as readily
     # as soll, and sollte carries the request through sollen as well, so it is accepted (it
     # was charged). focus_evidence charges the opener (no dass; ob, wenn) and a request not
-    # carried by sollen (muss, a bare Präsens); soll misplaced is nebensatz-verbende's, and
-    # the Konjunktiv I solle, which no prompt excludes, reads unknown.
+    # carried by sollen (muss, a bare Präsens); soll misplaced is nebensatz-verbende's.
+    # The Konjunktiv I solle, which no prompt excludes, is accepted.
     outcomes: [aussage-wiedergeben]
     type: translate
     focus: indirekte-rede
-    key_tokens: ["dass", "soll", "sollte"]
+    key_tokens: ["dass", "soll", "sollte", "solle"]
     instruction:
-      en: 'For ''the officer'' use der Beamte, for ''file the report'' die Anzeige schreiben.'
-      ru: '«Сотрудник» — der Beamte, «подать заявление» — die Anzeige schreiben.'
-      uk: '«Працівник» — der Beamte, «подати заяву» — die Anzeige schreiben.'
-      de: "Nimm das Wort der Beamte und den Ausdruck die Anzeige schreiben."
+      en: 'For ''the officer'' use der Beamte, for ''file the report'' die Anzeige machen.'
+      ru: '«Сотрудник» — der Beamte, «подать заявление» — die Anzeige machen.'
+      uk: '«Працівник» — der Beamte, «подати заяву» — die Anzeige machen.'
+      de: "Nimm das Wort der Beamte und den Ausdruck die Anzeige machen."
     prompt_en: "The officer says that I should file the report online."
     prompt_ru: "Сотрудник говорит, что заявление мне следует подать онлайн."
     prompt_uk: "Працівник каже, що заяву мені слід подати онлайн."
-    answer: "Der Beamte sagt, dass ich die Anzeige online schreiben soll."
+    answer: "Der Beamte sagt, dass ich die Anzeige online machen soll."
     accept:
-      - "Die Beamtin sagt, dass ich die Anzeige online schreiben soll."
+      - "Die Beamtin sagt, dass ich die Anzeige online machen soll."
+      - "Der Beamte sagt, dass ich die Anzeige online machen sollte."
+      - "Die Beamtin sagt, dass ich die Anzeige online machen sollte."
+      - "Der Beamte sagt, dass ich die Anzeige online machen solle."
+      - "Der Beamte sagt, dass ich die Anzeige online schreiben soll."
       - "Der Beamte sagt, dass ich die Anzeige online schreiben sollte."
+      - "Der Beamte sagt, dass ich die Anzeige online schreiben solle."
+      - "Die Beamtin sagt, dass ich die Anzeige online machen solle."
+      - "Die Beamtin sagt, dass ich die Anzeige online schreiben soll."
       - "Die Beamtin sagt, dass ich die Anzeige online schreiben sollte."
-    revision: 2
+      - "Die Beamtin sagt, dass ich die Anzeige online schreiben solle."
+    revision: 3
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})dass(?!\\p{L}))", "(?<!\\p{L})(?:ob|wenn)(?!\\p{L})", "^(?!.*(?<!\\p{L})soll(?:e|te)?(?!\\p{L}))"]
-      retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})soll(?:te)?$"]
+      retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})soll(?:e|te)?$"]
     explain:
-      en: 'When you report an instruction, use sollen: Schreiben Sie … becomes dass ich … schreiben soll. The modal verb is conjugated, so it stands last, after the infinitive. Sollte is possible too and sounds softer.'
-      ru: 'Чужое указание передают глаголом sollen: Schreiben Sie … превращается в dass ich … schreiben soll. Модальный глагол спрягается, поэтому он стоит последним, после инфинитива. Возможно и sollte, оно звучит мягче.'
-      uk: 'Чужу вказівку передають дієсловом sollen: Schreiben Sie … перетворюється на dass ich … schreiben soll. Модальне дієслово має особову форму, тому стоїть останнім, після інфінітива. Можливе й sollte, воно звучить м''якше.'
-      de: "Eine Anweisung gibst du mit „sollen“ weiter: Aus „Schreiben Sie …“ wird „dass ich … schreiben soll“. Das Modalverb ist konjugiert und steht deshalb ganz am Ende, nach dem Infinitiv. „Sollte“ ist auch möglich und klingt weicher."
+      en: 'When you report an instruction, use sollen: Machen Sie … becomes dass ich … machen soll. The modal verb is conjugated, so it stands last, after the infinitive. Sollte is possible too and sounds softer.'
+      ru: 'Чужое указание передают глаголом sollen: Machen Sie … превращается в dass ich … machen soll. Модальный глагол спрягается, поэтому он стоит последним, после инфинитива. Возможно и sollte, оно звучит мягче.'
+      uk: 'Чужу вказівку передають дієсловом sollen: Machen Sie … перетворюється на dass ich … machen soll. Модальне дієслово має особову форму, тому стоїть останнім, після інфінітива. Можливе й sollte, воно звучить м''якше.'
+      de: "Eine Anweisung gibst du mit „sollen“ weiter: Aus „Machen Sie …“ wird „dass ich … machen soll“. Das Modalverb ist konjugiert und steht deshalb ganz am Ende, nach dem Infinitiv. „Sollte“ ist auch möglich und klingt weicher."
 
   - id: uebersetzen-beschreibung
     # Revision 2: two correct renderings were rejected. suchen

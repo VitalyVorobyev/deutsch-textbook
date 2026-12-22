@@ -27,6 +27,7 @@ items:
       uk: 'Їсти там заборонено, тому darfst nicht. Купувати рушник ніхто не забороняє, просто це не обов''язково, тому musst kein. Du darfst kein Handtuch kaufen означало б, що купувати рушник заборонено.'
 
   - id: uebersetzen-muss-nicht-kommen
+    revision: 2
     outcomes: [modal-erlaubnis-notwendigkeit, modal-satzklammer]
     type: translate
     focus: duerfen-muessen
@@ -38,7 +39,9 @@ items:
     prompt_ru: "Тебе не обязательно приходить каждый день."
     prompt_uk: "Тобі не обов'язково приходити щодня."
     answer: "Du musst nicht jeden Tag kommen."
-    key_tokens: ["musst"]
+    accept:
+      - "Du brauchst nicht jeden Tag zu kommen."
+    key_tokens: ["musst", "brauchst"]
     explain:
       en: '"You don''t have to" is du musst nicht. Du darfst nicht jeden Tag kommen would mean that Ben is not allowed to come every day. The infinitive kommen stands at the end.'
       ru: '«Не обязательно» — это du musst nicht. Du darfst nicht jeden Tag kommen значило бы, что приходить каждый день Бену нельзя. Инфинитив kommen стоит в конце.'

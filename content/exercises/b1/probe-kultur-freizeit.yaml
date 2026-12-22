@@ -70,7 +70,7 @@ arming:
   - b1/kultur-freizeit-produktion::uebersetzen-bericht-plaetze
 items:
   - id: variant-a
-    revision: 2
+    revision: 3
     outcomes: [erlebnis-bewerten]
     type: translate
     focus: praeteritum-vollverben
@@ -99,6 +99,10 @@ items:
       - "Vor dem Saal warteten wir lange und saßen danach ganz hinten."
       - "Vor dem Saal warteten wir lange, und dann saßen wir ganz hinten."
       - "Vor dem Saal warteten wir lange, und danach saßen wir ganz hinten."
+      - "Wir warteten vor dem Saal lange und saßen dann ganz hinten."
+      - "Wir warteten vor dem Saal lange und saßen danach ganz hinten."
+      - "Wir warteten vor dem Saal lange, und dann saßen wir ganz hinten."
+      - "Wir warteten vor dem Saal lange, und danach saßen wir ganz hinten."
     key_tokens: ["warteten", "saßen"]
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})wartete(?:n)?(?!\\p{L}))", "^(?!.*(?<!\\p{L})saß(?:en)?(?!\\p{L}))"]
@@ -157,7 +161,7 @@ items:
       de: "„Trinken“ ist stark: Der Vokal ändert sich, und es gibt kein „-te“. Es heißt also „tranken“, nicht „trinkten“. „Lachen“ ist schwach, und der Stamm bleibt gleich: „lachten“. Am Infinitiv siehst du den Unterschied nicht. Lerne deshalb bei starken Verben das Präteritum mit."
 
   - id: variant-c
-    revision: 2
+    revision: 3
     outcomes: [erlebnis-bewerten]
     type: translate
     focus: praeteritum-vollverben
@@ -201,6 +205,8 @@ items:
       - "Wir kauften Tickets erst am Abend und bekamen trotzdem gute Plätze."
       - "Wir kauften Tickets erst am Abend, und trotzdem bekamen wir gute Plätze."
       - "Wir kauften Tickets erst am Abend, und wir bekamen trotzdem gute Plätze."
+      - "Wir kauften die Eintrittskarten erst am Abend und bekamen trotzdem gute Plätze."
+      - "Wir kauften die Karten erst am Abend und bekamen trotzdem gute Sitzplätze."
     key_tokens: ["kauften", "bekamen"]
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})kaufte(?:n)?(?!\\p{L}))", "^(?!.*(?<!\\p{L})bekam(?:en)?(?!\\p{L}))"]

@@ -63,7 +63,7 @@ items:
     # Präteritum — the tense a written report is in, and no prompt asks for another — was
     # rejected. focus_evidence reads the order counted from the finite verb, so a fronted
     # cause or place (charged today with the order behind the verb intact) is not charged.
-    revision: 2
+    revision: 3
     outcomes: [unfallhergang-schildern]
     type: translate
     focus: angaben-reihenfolge
@@ -72,10 +72,10 @@ items:
       failed: ["(?<!\\p{L})(?:ist|stürzte)(?!\\p{L}).*(?<!\\p{L})(?:wegen|kreuz\\p{L}*)(?!\\p{L}).*(?<!\\p{L})heute(?!\\p{L})", "(?<!\\p{L})(?:ist|stürzte)(?!\\p{L}).*(?<!\\p{L})kreuz\\p{L}*(?!\\p{L}).*(?<!\\p{L})wegen(?!\\p{L})"]
       retained: ["(?<!\\p{L})heute(?!\\p{L}).*(?<!\\p{L})wegen(?!\\p{L}).*(?<!\\p{L})kreuz\\p{L}*(?!\\p{L})"]
     instruction:
-      en: 'Three phrases, all after the verb. For ''the cyclist'' use der Radfahrer, for ''fell'' stürzen.'
-      ru: 'Три обстоятельства, все после глагола. «Велосипедист» — der Radfahrer, «упал» — stürzen.'
-      uk: 'Три обставини, усі після дієслова. «Велосипедист» — der Radfahrer, «упав» — stürzen.'
-      de: "Drei Angaben, alle hinter dem Verb. Nimm das Wort der Radfahrer und das Verb stürzen."
+      en: 'Put the three details in the usual order; the time may also open the sentence. For ''the cyclist'' use der Radfahrer, for ''fell'' stürzen.'
+      ru: 'Поставьте три обстоятельства в обычном порядке; время может стоять и в начале предложения. «Велосипедист» — der Radfahrer, «упал» — stürzen.'
+      uk: 'Поставте три обставини у звичайному порядку; час може стояти й на початку речення. «Велосипедист» — der Radfahrer, «упав» — stürzen.'
+      de: "Stell die drei Angaben in die übliche Reihenfolge; die Zeit darf auch am Satzanfang stehen. Nimm das Wort der Radfahrer und das Verb stürzen."
     prompt_en: "The cyclist fell at the crossroads this morning because of the rain."
     prompt_ru: "Сегодня утром из-за дождя велосипедист упал на перекрёстке."
     prompt_uk: "Сьогодні вранці через дощ велосипедист упав на перехресті."
@@ -84,6 +84,10 @@ items:
       - "Heute Morgen ist der Radfahrer wegen des Regens an der Kreuzung gestürzt."
       - "Der Radfahrer stürzte heute Morgen wegen des Regens an der Kreuzung."
       - "Heute Morgen stürzte der Radfahrer wegen des Regens an der Kreuzung."
+      - "Der Radfahrer ist heute früh wegen des Regens an der Kreuzung gestürzt."
+      - "Heute früh ist der Radfahrer wegen des Regens an der Kreuzung gestürzt."
+      - "Der Radfahrer stürzte heute früh wegen des Regens an der Kreuzung."
+      - "Heute früh stürzte der Radfahrer wegen des Regens an der Kreuzung."
     explain:
       en: 'The neutral order after the verb is time, reason, place: heute Morgen, wegen des Regens, an der Kreuzung. In written German wegen is followed by the genitive: wegen des Regens. In conversation you also hear the dative.'
       ru: 'Нейтральный порядок после глагола такой: время, причина, место: heute Morgen, wegen des Regens, an der Kreuzung. В письменной речи после wegen стоит родительный падеж: wegen des Regens. В разговоре встречается и дательный.'

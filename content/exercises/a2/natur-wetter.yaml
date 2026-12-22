@@ -72,6 +72,7 @@ items:
       uk: 'Heute і morgen стоять на першому місці. Дієслово стоїть другим, а es — одразу за ним: Heute regnet es. Пропускати es не можна. З werden так само: Morgen wird es kühler.'
 
   - id: uebersetzen-es-regnet
+    revision: 2
     outcomes: [wetter-beschreiben]
     type: translate
     focus: es-unpersoenlich
@@ -84,6 +85,8 @@ items:
     prompt_ru: "В январе здесь почти каждый день идёт снег."
     prompt_uk: "У січні тут майже щодня йде сніг."
     answer: "Im Januar schneit es hier fast jeden Tag."
+    accept:
+      - "Im Januar schneit es hier fast täglich."
     explain:
       en: 'The time phrase comes first, then the verb, then the subject es: Im Januar schneit es. Without es the sentence has no subject and is wrong.'
       ru: 'Сначала стоит время, потом глагол, потом подлежащее es: Im Januar schneit es. По-русски подлежащее — «снег», а по-немецки значение «идёт снег» уже есть в глаголе schneien.'

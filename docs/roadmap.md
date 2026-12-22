@@ -39,7 +39,7 @@ row of them, and each leaves `main` complete. A finished step is deleted here; `
 
 1. **Plain language.** The explanations grew a private jargon that no Russian or Ukrainian reader
    would use. The articles, the word notes and all exercise explanations are done. Left: task
-   instructions and titles from A1 to B1, the readings, the reference pages, and one set of names
+   the readings, the reference pages, and one set of names
    for the cases ([`authoring/explanation-style.md`](authoring/explanation-style.md); the ceilings in
    `tests/explanation-style.test.ts` show the count per surface).
 2. **Pronunciation.** The inventories read complete, and none of them has a row for it: vowel

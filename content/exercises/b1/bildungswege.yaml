@@ -58,13 +58,14 @@ items:
       de: "Die Schule beginnt auf jeden Fall im September. Im ersten Satz geht es also um die Zeit, und dafür gibt es nur „wenn“. Im zweiten Satz weiß niemand, ob ein Platz frei wird. „Falls“ passt dort am besten, aber „wenn“ ist auch richtig."
 
   - id: mc-falls-eventualitaet
+    revision: 2
     outcomes: [betreuung-klaeren]
     type: mc
     focus: falls-wenn
     prompt: "Welcher Satz plant einen Fall ein, mit dem die Eltern nicht rechnen?"
     options:
       - "Falls die Kita früher zumacht, hole ich mein Kind schon am Mittag ab."
-      - "Wenn die Grundschule zu Ende ist, entscheidet die Familie über die neue Schule."
+      - "Wenn die Grundschule zu Ende ist, wechseln die Kinder auf eine neue Schule."
       - "Wenn der Unterricht endet, gehen die Kinder nach Hause."
     correct: 0
     translation:
@@ -83,7 +84,7 @@ items:
     # tag's own surface: falls with its verb sent to the end, and the main clause opening with its
     # verb after a fronted condition. wenn is grammatical for an eventuality, so it is constrained
     # by the instruction and uncharged.
-    revision: 2
+    revision: 3
     outcomes: [betreuung-klaeren]
     type: translate
     focus: falls-wenn
@@ -126,6 +127,8 @@ items:
       - "Falls wir keinen Platz bekommen, wird meine Tochter noch ein Jahr zu Hause bleiben."
       - "Falls wir keinen Platz bekommen, dann wird meine Tochter noch ein Jahr zu Hause bleiben."
       - "Meine Tochter wird noch ein Jahr zu Hause bleiben, falls wir keinen Platz bekommen."
+      - "Falls wir keinen Platz bekommen, bleibt unsere Tochter noch ein Jahr länger zu Hause."
+      - "Falls wir keinen Platz bekommen, bleibt meine Tochter noch ein Jahr länger zu Hause."
     explain:
       en: 'Falls introduces a case that the family does not count on. The word order is the same as after wenn: bekommen stands at the end of the clause. The whole clause fills the first position, so the main clause begins with its verb: bleibt unsere Tochter.'
       ru: 'Falls вводит случай, на который семья не рассчитывает. Порядок слов такой же, как после wenn: bekommen стоит в конце придаточного. Придаточное целиком занимает первое место, поэтому главное предложение начинается с глагола: bleibt unsere Tochter.'
@@ -138,7 +141,7 @@ items:
     # «змінить» and unser for the bare «сыну» / «синові» were rejected. focus_evidence fails falls
     # — the forced error — and the A2 word order the tag keeps, so als for wenn is no longer
     # charged here.
-    revision: 2
+    revision: 3
     outcomes: [betreuung-klaeren, bildungsweg-erklaeren]
     type: translate
     focus: falls-wenn
@@ -163,6 +166,8 @@ items:
       - "Wenn unser Sohn zehn wird, wird er die Schule wechseln."
       - "Wenn unser Sohn zehn wird, dann wird er die Schule wechseln."
       - "Unser Sohn wird die Schule wechseln, wenn er zehn wird."
+      - "Wenn mein Sohn zehn Jahre alt wird, wechselt er die Schule."
+      - "Wenn unser Sohn zehn Jahre alt wird, wechselt er die Schule."
     explain:
       en: 'The tenth birthday is certain to come, so this is about time, not about a condition. Falls never means "when", so only wenn is possible. The verb wird stands at the end of the clause.'
       ru: 'Десятый день рождения наступит обязательно, поэтому речь о времени, а не об условии. Falls никогда не означает «когда», так что возможно только wenn. Глагол wird стоит в конце придаточного.'
@@ -235,13 +240,13 @@ items:
     # revision 2: the fronted damit-clause was rejected and charged to damit-um-zu, as was a
     # damit-clause ending in erklären kann. focus_evidence fails only the tag's two errors — the
     # second doer squeezed into um … zu, the verb kept in main-clause position after damit.
-    revision: 2
+    revision: 3
     outcomes: [lernziel-begruenden, bildungsweg-erklaeren]
     type: translate
     focus: damit-um-zu
     focus_evidence:
       failed: ["(?<!\\p{L})um (?:\\p{L}+ )*?zu \\p{L}+", "(?<!\\p{L})damit (?:\\p{L}+ ){0,3}?erklärt (?:mir|das|uns|ihr)(?!\\p{L})"]
-      retained: ["(?<!\\p{L})damit(?!\\p{L})", "(?<!\\p{L})zeugnis erklärt(?!\\p{L})"]
+      retained: ["(?<!\\p{L})damit(?!\\p{L})", "(?<!\\p{L})zeugnis (?:erklärt|erklären kann)(?!\\p{L})"]
     instruction:
       en: 'First check whether one person does both things or two different people. For ''explain'' use erklären, for ''the teacher'' die Lehrerin.'
       ru: 'Сначала посмотрите, один человек делает оба действия или разные. «Объяснить» — erklären, «учительница» — die Lehrerin.'
@@ -261,12 +266,20 @@ items:
       - "Damit mir die Lehrerin das Zeugnis erklärt, gehe ich in die Schule."
       - "Ich gehe zur Schule, damit mir die Lehrerin das Zeugnis erklärt."
       - "Damit mir die Lehrerin das Zeugnis erklärt, gehe ich zur Schule."
+      - "Ich gehe in die Schule, damit die Lehrerin mir das Zeugnis erklären kann."
+      - "Damit die Lehrerin mir das Zeugnis erklären kann, gehe ich in die Schule."
+      - "Ich gehe zur Schule, damit die Lehrerin mir das Zeugnis erklären kann."
+      - "Damit die Lehrerin mir das Zeugnis erklären kann, gehe ich zur Schule."
+      - "Ich gehe in die Schule, damit mir die Lehrerin das Zeugnis erklären kann."
+      - "Damit mir die Lehrerin das Zeugnis erklären kann, gehe ich in die Schule."
+      - "Ich gehe zur Schule, damit mir die Lehrerin das Zeugnis erklären kann."
+      - "Damit mir die Lehrerin das Zeugnis erklären kann, gehe ich zur Schule."
     explain:
       en: 'I go to the school, but the teacher does the explaining. The subjects are different, so you need damit, and erklärt goes to the end. An um … zu clause has no room for die Lehrerin as its subject. Mir and die Lehrerin can stand in either order.'
       ru: 'Иду в школу я, а объясняет учительница. Подлежащие разные, поэтому нужен союз damit, а erklärt стоит в конце. В обороте с um … zu слово die Lehrerin подлежащим быть не может. Порядок mir и die Lehrerin свободный.'
       uk: 'Іду до школи я, а пояснює вчителька. Підмети різні, тому потрібен сполучник damit, а erklärt стоїть у кінці. У звороті з um … zu слово die Lehrerin підметом бути не може. Порядок mir і die Lehrerin вільний.'
       de: "Ich gehe in die Schule, aber die Lehrerin erklärt. Die Subjekte sind verschieden, also brauchst du „damit“, und „erklärt“ steht am Ende. In einem Satz mit „um … zu“ kann „die Lehrerin“ nicht als Subjekt stehen. „Mir“ und „die Lehrerin“ dürfen in beiden Reihenfolgen stehen."
-    key_tokens: ["damit", "erklärt"]
+    key_tokens: ["damit", "erklärt", "kann"]
 
   - id: mc-damit-subjekt
     outcomes: [lernziel-begruenden, betreuung-klaeren]

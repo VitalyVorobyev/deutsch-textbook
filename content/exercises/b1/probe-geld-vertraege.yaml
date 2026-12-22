@@ -71,6 +71,7 @@ arming:
   - b1/geld-vertraege-produktion::uebersetzen-lieferung-genitiv
 items:
   - id: variant-a
+    revision: 2
     outcomes: [rechnung-pruefen]
     type: translate
     focus: genitiv-form
@@ -86,6 +87,8 @@ items:
     accept:
       # The subject may lead; both are ordinary V2 and the graded pair does not move.
       - "Der Name des Anbieters steht auf der Quittung."
+      - "Der Name des Anbieters ist auf der Quittung."
+      - "Auf der Quittung ist der Name des Anbieters."
     key_tokens: ["des", "Anbieters"]
     focus_evidence:
       failed: ["(?<!\\p{L})Name\\s+(?:der|die|dem|den|das|von|vom)(?!\\p{L})", "(?<!\\p{L})des\\s+Anbieter(?!\\p{L})", "(?<!\\p{L})Anbietername"]
@@ -99,7 +102,7 @@ items:
   - id: variant-b
     # revision 2: the English prompt's order, Ich prüfe den Preis der Reparatur zuerst, is
     # correct German and was charged to the tag with der Reparatur intact.
-    revision: 2
+    revision: 3
     outcomes: [rechnung-pruefen]
     type: translate
     focus: genitiv-form
@@ -116,6 +119,7 @@ items:
       # The adverb may lead, as it does in the RU and UK prompts; the graded pair stays put.
       - "Zuerst prüfe ich den Preis der Reparatur."
       - "Ich prüfe den Preis der Reparatur zuerst."
+      - "Erst prüfe ich den Preis der Reparatur."
     key_tokens: ["der", "Reparatur"]
     focus_evidence:
       failed: ["(?<!\\p{L})Preis\\s+(?:des|die|dem|den|das|von|vom)(?!\\p{L})", "(?<!\\p{L})Reparaturs(?!\\p{L})", "(?<!\\p{L})Reparaturpreis"]

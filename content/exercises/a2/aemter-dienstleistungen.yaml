@@ -12,6 +12,7 @@ items:
   # THING (hätte gern), an ACTION (würde gern), or is it a request aimed at the clerk
   # (Könnten Sie)? The rest of the sentence is given, so nothing is measured but the choice.
   - id: table-hoefliche-chunks
+    revision: 2
     outcomes: [anliegen-nennen]
     type: table
     focus: hoeflich-konjunktiv
@@ -25,11 +26,11 @@ items:
       - label: "… einen Termin am Nachmittag."
         cells: [{ answer: "Ich hätte gern", given: true }]
       - label: "… eine Bescheinigung für meinen Chef."
-        cells: [{ answer: "Ich hätte gern" }]
+        cells: [{ answer: "Ich hätte gern", accept: ["Ich möchte"] }]
       - label: "… einen Termin vereinbaren."
-        cells: [{ answer: "Ich würde gern" }]
+        cells: [{ answer: "Ich würde gern", accept: ["Ich möchte"] }]
       - label: "… das Formular hier ausfüllen."
-        cells: [{ answer: "Ich würde gern" }]
+        cells: [{ answer: "Ich würde gern", accept: ["Ich möchte"] }]
       - label: "… Sie mir bitte helfen?"
         cells: [{ answer: "Könnten" }]
     explain:
@@ -38,6 +39,7 @@ items:
       uk: 'Подивіться на продовження. Якщо названо лише предмет, потрібне Ich hätte gern: eine Bescheinigung. Якщо в кінці стоїть інфінітив, потрібне Ich würde gern: einen Termin vereinbaren. Якщо ви просите про допомогу співрозмовника, почніть із Könnten Sie.'
 
   - id: cloze-koennten-wuerde-haette
+    revision: 2
     outcomes: [anliegen-nennen]
     type: cloze
     focus: hoeflich-konjunktiv
@@ -45,7 +47,7 @@ items:
       en: 'You are at the counter of the citizens'' office. Fill in the polite phrases.'
       ru: "Вы у окошка в бюргерамте. Вставьте вежливые обороты."
       uk: "Ви біля віконця в бюргерамті. Вставте ввічливі звороти."
-    text: "Guten Tag! {{Könnten}} Sie mir bitte helfen? Ich {{würde}} gern meine neue Adresse anmelden. Und ich {{hätte}} gern eine Bescheinigung für meinen Chef."
+    text: "Guten Tag! {{Könnten}} Sie mir bitte helfen? Ich {{würde|möchte}} gern meine neue Adresse anmelden. Und ich {{hätte|möchte}} gern eine Bescheinigung für meinen Chef."
     translation:
       en: "Good afternoon! Could you help me, please? I would like to register my new address. And I would like a certificate for my employer."
       ru: "Здравствуйте! Не могли бы вы мне помочь? Я хотел(а) бы зарегистрировать свой новый адрес. И мне нужна справка для начальника."

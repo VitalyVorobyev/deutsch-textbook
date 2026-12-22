@@ -60,18 +60,19 @@ items:
       de: "Der Vertrag sagt, was möglich ist, und nicht, wer es macht. Deshalb steht der Satz im Passiv. Nach einem Modalverb endet das Passiv mit Partizip II + „werden“, in dieser Reihenfolge: „gekündigt werden“. „Gekündigt sein“ beschreibt ein Ergebnis: Der Vertrag ist schon beendet."
 
   - id: pre-mc-tarife
+    revision: 2
     outcomes: [kosten-vergleichen]
     type: mc
-    prompt: "Tarif A kostet 15 Euro im Monat, dazu einmal 24 Euro Anschlusspreis. Tarif B kostet 17 Euro im Monat, ohne Anschlusspreis. Was zahlt man im ersten Jahr?"
+    prompt: "Tarif A kostet 15 Euro im Monat, dazu einmal 24 Euro Anschlusspreis. Tarif B kostet 17 Euro im Monat, ohne Anschlusspreis. Welcher Tarif ist im ersten Jahr billiger?"
     options:
       - "Beide kosten im ersten Jahr gleich viel: 204 Euro."
       - "Tarif A, weil der Monatspreis niedriger ist."
       - "Tarif B, weil es keinen Anschlusspreis gibt."
     correct: 0
     translation:
-      en: "Plan A costs 15 euros a month plus a one-off connection fee of 24 euros. Plan B costs 17 euros a month with no connection fee. What do you pay in the first year?"
-      ru: "Тариф A стоит 15 евро в месяц плюс единовременно 24 евро за подключение. Тариф B стоит 17 евро в месяц без платы за подключение. Сколько платишь в первый год?"
-      uk: "Тариф A коштує 15 євро на місяць плюс одноразово 24 євро за підключення. Тариф B коштує 17 євро на місяць без плати за підключення. Скільки платиш у перший рік?"
+      en: "Plan A costs 15 euros a month plus a one-off connection fee of 24 euros. Plan B costs 17 euros a month with no connection fee. Which plan is cheaper in the first year?"
+      ru: "Тариф A стоит 15 евро в месяц плюс единовременно 24 евро за подключение. Тариф B стоит 17 евро в месяц без платы за подключение. Какой тариф в первый год дешевле?"
+      uk: "Тариф A коштує 15 євро на місяць плюс одноразово 24 євро за підключення. Тариф B коштує 17 євро на місяць без плати за підключення. Який тариф у перший рік дешевший?"
     explain:
       en: 'Add up twelve monthly payments and the one-off fee. Plan A costs 12 × 15 + 24 = 204 euros and plan B 12 × 17 = 204 euros. The other two answers look at only one of the two prices.'
       ru: 'Нужно сложить двенадцать ежемесячных платежей и разовую плату. Тариф A стоит 12 × 15 + 24 = 204 евро, тариф B — 12 × 17 = 204 евро. В двух других ответах учтена только одна из цен.'
