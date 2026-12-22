@@ -37,6 +37,9 @@ GitHub Release notes.
 
 ### Changed
 
+- **Heute, Karten and Fortschritt are smaller pages.** They no longer grow by the size of a whole
+  deck with every new one: Fortschritt is a third of its former size, Heute about three fifths.
+
 - **Word cards no longer turn into dictation.** A card that shows a German word is always read:
   you recall the meaning, reveal it and grade yourself. Listening stays in the listening exercises
   and the exam practice.
