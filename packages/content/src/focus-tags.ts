@@ -169,6 +169,9 @@ export const focusIntroducedBy: Record<string, string> = {
   'modalsatz-indem': 'arbeitswelt',
   'adjektiv-praeposition': 'arbeitswelt',
   'nomen-verb-amtlich': 'arbeitswelt',
+  'konzessiv-formen': 'kunst-kultur',
+  'temporal-konjunktion': 'kunst-kultur',
+  'temporal-zeitfolge': 'kunst-kultur',
 };
 
 /**
