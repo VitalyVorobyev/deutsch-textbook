@@ -7,7 +7,7 @@ text:
     [[Übernachtung::overnight stay::ночёвка::ночівля]] vom 12. Juli. Ich habe
     ein ruhiges Doppelzimmer zum Hof gebucht — mit
     [[Bestätigung::confirmation::подтверждение::підтвердження]] per E-Mail.
-    Wegen eines [[Streiks::strike::забастовки (Gen)::страйку (Gen)]] hatte
+    Wegen eines [[Streiks::strike (Gen.)::забастовки (Gen.)::страйку (Gen.)]] hatte
     mein Zug zwei Stunden Verspätung; ich habe den Anschluss in Hannover verpasst.
   - >-
     An der Rezeption sagte man mir: Ihr Zimmer ist leider weg. Ich bekam ein
@@ -41,10 +41,10 @@ questions:
       ru: "Почему Клаудия приехала в отель так поздно?"
       uk: "Чому Клаудія приїхала до готелю так пізно?"
     explain:
-      en: "The report names its cause in one wegen-phrase: Wegen eines Streiks hatte mein Zug zwei Stunden Verspätung — and the missed Anschluss follows from it. Nothing in the letter blames a booking mistake or a wrong address; the booking was correct and confirmed per E-Mail."
-      ru: "Отчёт называет причину одной фразой с wegen: Wegen eines Streiks hatte mein Zug zwei Stunden Verspätung — а из этого следует пропущенная пересадка. Ничто в письме не говорит об ошибке в бронировании или неверном адресе; бронь была правильной и подтверждённой per E-Mail."
-      uk: "Звіт називає причину однією фразою з wegen: Wegen eines Streiks hatte mein Zug zwei Stunden Verspätung — а з цього випливає пропущена пересадка. Ніщо в листі не каже про помилку в бронюванні чи неправильну адресу; бронь була правильною і підтвердженою per E-Mail."
-      de: "Der Bericht nennt seinen Grund in einer wegen-Phrase: Wegen eines Streiks hatte mein Zug zwei Stunden Verspätung — und der verpasste Anschluss folgt daraus. Nichts im Brief spricht von einem Buchungsfehler oder einer falschen Adresse; die Buchung war korrekt und per E-Mail bestätigt."
+      en: 'Claudia writes: Wegen eines Streiks hatte mein Zug zwei Stunden Verspätung; ich habe den Anschluss in Hannover verpasst. There was no mistake in the booking: the hotel had confirmed it by email.'
+      ru: 'Клаудия пишет: Wegen eines Streiks hatte mein Zug zwei Stunden Verspätung; ich habe den Anschluss in Hannover verpasst. Ошибки в бронировании не было: отель подтвердил его по электронной почте.'
+      uk: 'Клаудія пише: Wegen eines Streiks hatte mein Zug zwei Stunden Verspätung; ich habe den Anschluss in Hannover verpasst. Помилки в бронюванні не було: готель підтвердив його електронною поштою.'
+      de: 'Claudia schreibt: Wegen eines Streiks hatte mein Zug zwei Stunden Verspätung; ich habe den Anschluss in Hannover verpasst. Bei der Buchung gab es keinen Fehler: Das Hotel hatte sie per E-Mail bestätigt.'
 
   - id: frage-forderung
     revision: 2
@@ -61,12 +61,13 @@ questions:
       ru: "Чего Клаудия конкретно требует от отеля?"
       uk: "Чого Клаудія конкретно вимагає від готелю?"
     explain:
-      en: "The concrete request sits in the plain bitte-sentence: Ich bitte Sie, mir einen Teil des Betrags zu ersetzen. The Konjunktiv II around it (würde mich freuen, antworten könnten) only softens the tone. A free future stay is never mentioned, and the broken Klimaanlage is her evidence, not her demand."
-      ru: "Конкретная просьба сидит в простой фразе с bitte: Ich bitte Sie, mir einen Teil des Betrags zu ersetzen. Konjunktiv II вокруг неё (würde mich freuen, antworten könnten) лишь смягчает тон. Бесплатная ночёвка в будущем нигде не упоминается, а сломанный кондиционер — её довод, а не её требование."
-      uk: "Конкретне прохання сидить у простій фразі з bitte: Ich bitte Sie, mir einen Teil des Betrags zu ersetzen. Konjunktiv II довкола неї (würde mich freuen, antworten könnten) лише пом'якшує тон. Безплатна ночівля в майбутньому ніде не згадана, а зламаний кондиціонер — її доказ, а не її вимога."
-      de: "Die konkrete Bitte steht im schlichten bitte-Satz: Ich bitte Sie, mir einen Teil des Betrags zu ersetzen. Der Konjunktiv II darum herum (würde mich freuen, antworten könnten) macht nur den Ton weich. Eine kostenlose Übernachtung wird nie erwähnt, und die kaputte Klimaanlage ist ihr Beleg, nicht ihre Forderung."
+      en: 'Claudia writes: Ich bitte Sie, mir einen Teil des Betrags zu ersetzen. She mentions the broken air conditioning as a reason, but she does not ask for a new one. A free stay is not mentioned.'
+      ru: 'Клаудия пишет: Ich bitte Sie, mir einen Teil des Betrags zu ersetzen. Сломанный кондиционер — это причина жалобы, а заменить его она не просит. О бесплатной ночёвке речи нет.'
+      uk: 'Клаудія пише: Ich bitte Sie, mir einen Teil des Betrags zu ersetzen. Зламаний кондиціонер — це причина скарги, а замінити його вона не просить. Про безплатну ночівлю не йдеться.'
+      de: 'Claudia schreibt: Ich bitte Sie, mir einen Teil des Betrags zu ersetzen. Die kaputte Klimaanlage ist ein Grund für die Beschwerde, aber eine neue verlangt sie nicht. Von einer kostenlosen Übernachtung schreibt sie nichts.'
 
   - id: frage-fenster
+    revision: 2
     outcomes: [irreale-bedingung-nutzen]
     type: mc
     prompt: "Was sagt der Satz: Wenn die Klimaanlage funktionieren würde, könnte man wenigstens das Fenster schließen?"
@@ -76,11 +77,11 @@ questions:
       - "Man konnte das Fenster schließen, weil die Klimaanlage lief."
     correct: 0
     translation:
-      en: "What does this sentence say: If the air conditioning worked, one could at least close the window?"
-      ru: "Что говорит фраза: если бы кондиционер работал, можно было бы хотя бы закрыть окно?"
-      uk: "Що каже фраза: якби кондиціонер працював, можна було б хоча б зачинити вікно?"
+      en: 'What does this sentence say: „Wenn die Klimaanlage funktionieren würde, könnte man wenigstens das Fenster schließen“?'
+      ru: 'Что говорит эта фраза: „Wenn die Klimaanlage funktionieren würde, könnte man wenigstens das Fenster schließen“?'
+      uk: 'Що каже ця фраза: „Wenn die Klimaanlage funktionieren würde, könnte man wenigstens das Fenster schließen“?'
     explain:
-      en: "Both halves carry Konjunktiv II — funktionieren würde in the wenn-clause, könnte in the main clause — so the sentence is an unreal condition: it paints the opposite of reality. In reality the Klimaanlage does not work, so the window has to stay open and the street noise comes in. Reading the forms as real events reverses the letter's whole point."
-      ru: "Обе половины несут Konjunktiv II — funktionieren würde в придаточном с wenn, könnte в главном, — значит, это нереальное условие: оно рисует противоположность реальности. В реальности кондиционер не работает, поэтому окно приходится держать открытым, и шум улицы попадает внутрь. Прочитать эти формы как реальные события — перевернуть весь смысл письма."
-      uk: "Обидві половини несуть Konjunktiv II — funktionieren würde в підрядному з wenn, könnte в головному, — отже, це нереальна умова: вона малює протилежність реальності. Насправді кондиціонер не працює, тому вікно доводиться тримати відчиненим, і шум вулиці потрапляє всередину. Прочитати ці форми як реальні події — перевернути весь зміст листа."
-      de: "Beide Hälften tragen Konjunktiv II — funktionieren würde im wenn-Satz, könnte im Hauptsatz —, also ist der Satz eine irreale Bedingung: Er malt das Gegenteil der Wirklichkeit. In Wirklichkeit funktioniert die Klimaanlage nicht, das Fenster muss offen bleiben, und der Lärm der Straße kommt herein. Wer die Formen als reale Ereignisse liest, dreht die Aussage des Briefes um."
+      en: 'Both parts of the sentence are in the Konjunktiv II: funktionieren würde and könnte. This form shows that the condition is not true. The air conditioning does not work, so the window stays open.'
+      ru: 'В обеих частях предложения стоит Konjunktiv II: funktionieren würde и könnte. Он показывает, что условие не выполнено. Кондиционер не работает, поэтому окно остаётся открытым.'
+      uk: 'В обох частинах речення стоїть Konjunktiv II: funktionieren würde і könnte. Він показує, що умова не виконана. Кондиціонер не працює, тому вікно залишається відчиненим.'
+      de: 'In beiden Teilen des Satzes steht Konjunktiv II: funktionieren würde und könnte. Er zeigt, dass die Bedingung nicht erfüllt ist. Die Klimaanlage funktioniert nicht, deshalb bleibt das Fenster offen.'

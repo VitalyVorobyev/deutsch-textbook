@@ -11,7 +11,7 @@ text:
     [[Arbeitszeit::hours worked::время работы::час роботи]] 2 Stunden,
     90,00 €. Zeile 2: Material (Pumpe), 45,00 €. Zeile 3:
     [[Anfahrt::call-out journey::выезд мастера::виїзд майстра]]
-    [[pauschal::at one flat rate::единой суммой::єдиною сумою]], 25,00 €.
+    [[pauschal::at a flat rate::фиксированной суммой::фіксованою сумою]], 25,00 €.
     [[Gesamtbetrag::total amount::итоговая сумма::підсумкова сума]]: 160,00 €.
   - >-
     Die Zahlung ist am 17. Mai [[fällig::due::подлежит оплате::підлягає
@@ -21,8 +21,7 @@ text:
     von 9 bis 16 Uhr.
   - >-
     Notiz des Kunden: Im
-    [[Kostenvoranschlag::written estimate before the work::смете до начала
-    работы::кошторисі до початку роботи]] vom 20. April standen 135 Euro. Die
+    [[Kostenvoranschlag::cost estimate::смета::кошторис]] vom 20. April standen 135 Euro. Die
     Anfahrt war dort nicht [[angegeben::stated, named::указана::зазначена]].
     Vor der Überweisung frage ich beim Anbieter nach, ob Zeile 3 richtig ist.
     Bezahlen möchte ich erst, wenn die Rechnung stimmt.
@@ -41,10 +40,10 @@ questions:
       ru: "Почему итоговая сумма больше сметы от 20 апреля?"
       uk: "Чому підсумкова сума більша за кошторис від 20 квітня?"
     explain:
-      en: "The two documents are compared line by line, and the arithmetic does the rest: Arbeitszeit 90 plus Material 45 is exactly the 135 euros of the estimate, so the whole difference sits in the third line, Anfahrt pauschal 25,00 €. Nothing in the text says a price went up or that the work took longer than planned."
-      ru: "Два документа сравнивают построчно, а дальше считает арифметика: Arbeitszeit 90 плюс Material 45 — это ровно 135 евро сметы, значит вся разница сидит в третьей строке, Anfahrt pauschal 25,00 €. О подорожании или о том, что работа заняла больше времени, чем планировали, в тексте не сказано ни слова."
-      uk: "Два документи порівнюють рядок за рядком, а далі рахує арифметика: Arbeitszeit 90 плюс Material 45 — це рівно 135 євро кошторису, отже вся різниця сидить у третьому рядку, Anfahrt pauschal 25,00 €. Про подорожчання чи про те, що робота забрала більше часу, ніж планували, у тексті не сказано ні слова."
-      de: "Die beiden Papiere werden Zeile gegen Zeile gelegt: Arbeitszeit 90 plus Material 45 sind genau die 135 Euro des Kostenvoranschlags, die ganze Differenz steht also in Zeile 3 — Anfahrt pauschal 25,00 €. Von einer Preiserhöhung steht nichts im Text."
+      en: 'Add up the first two lines: 90 euros for the work and 45 euros for the material make 135 euros. That is the amount in the estimate. The other 25 euros are the Anfahrt in line 3. The text does not say that anything became more expensive or took longer.'
+      ru: 'Сложите первые две строки: 90 евро за работу и 45 евро за материал — это 135 евро, как в смете. Остальные 25 евро — это Anfahrt в третьей строке. О том, что что-то подорожало или что работа длилась дольше, в тексте не сказано.'
+      uk: 'Додайте перші два рядки: 90 євро за роботу і 45 євро за матеріал — це 135 євро, як у кошторисі. Решта 25 євро — це Anfahrt у третьому рядку. Про те, що щось подорожчало чи що робота тривала довше, у тексті не сказано.'
+      de: 'Rechne die ersten zwei Zeilen zusammen: 90 Euro für die Arbeitszeit und 45 Euro für das Material sind 135 Euro, wie im Kostenvoranschlag. Die anderen 25 Euro sind die Anfahrt in Zeile 3. Dass etwas teurer geworden ist oder länger gedauert hat, steht nicht im Text.'
 
   - id: frage-stundenpreis
     outcomes: [rechnung-pruefen]
@@ -60,10 +59,10 @@ questions:
       ru: "Сколько по этому счёту стоит один час работы?"
       uk: "Скільки за цим рахунком коштує одна година роботи?"
     explain:
-      en: "A bill line carries the quantity and the amount, and the price per unit is what falls out between them: 90,00 € for 2 Stunden means 45 euros an hour. The 90 is the whole line, and 22,50 € would be the answer if the line said four hours."
-      ru: "В строке счёта стоят количество и сумма, а цена за единицу получается между ними: 90,00 € за 2 Stunden — это 45 евро в час. Девяносто — вся строка целиком, а 22,50 € было бы ответом, если бы в строке стояли четыре часа."
-      uk: "У рядку рахунку стоять кількість і сума, а ціна за одиницю виходить між ними: 90,00 € за 2 Stunden — це 45 євро за годину. Дев'яносто — увесь рядок, а 22,50 € було б відповіддю, якби в рядку стояли чотири години."
-      de: "Die Zeile nennt Menge und Betrag; der Einzelpreis ergibt sich dazwischen: 90,00 € für 2 Stunden sind 45 Euro pro Stunde. Die 90 sind die ganze Zeile, 22,50 € wären es bei vier Stunden."
+      en: 'Line 1 says 2 Stunden, 90,00 €. So one hour costs 45 euros. The 90 euros are the price of both hours.'
+      ru: 'В первой строке указано: 2 Stunden, 90,00 €. Значит, один час стоит 45 евро. 90 евро — это цена за оба часа.'
+      uk: 'У першому рядку вказано: 2 Stunden, 90,00 €. Отже, одна година коштує 45 євро. 90 євро — це ціна за обидві години.'
+      de: 'In Zeile 1 steht: 2 Stunden, 90,00 €. Eine Stunde kostet also 45 Euro. Die 90 Euro sind der Preis für beide Stunden.'
 
   - id: frage-zahlungsfrist
     outcomes: [rechnung-pruefen]
@@ -79,7 +78,7 @@ questions:
       ru: "Что произойдёт, если господин Кляйн заплатит только в июне?"
       uk: "Що станеться, якщо пан Кляйн заплатить лише в червні?"
     explain:
-      en: "The payment line names a day and what follows it: am 17. Mai fällig, and nach diesem Datum folgt eine Mahnung. A bill does not expire when the day passes — the claim stays and a reminder is added, which is why fällig and gültig are two different words."
-      ru: "Строка об оплате называет день и то, что за ним следует: am 17. Mai fällig, а дальше — nach diesem Datum folgt eine Mahnung. Счёт не перестаёт действовать оттого, что срок прошёл: требование остаётся, и к нему добавляется напоминание. Потому fällig и gültig — два разных слова."
-      uk: "Рядок про оплату називає день і те, що за ним іде: am 17. Mai fällig, а далі — nach diesem Datum folgt eine Mahnung. Рахунок не перестає діяти від того, що строк минув: вимога лишається, і до неї додається нагадування. Тому fällig і gültig — два різні слова."
-      de: "Die Zahlungszeile nennt einen Tag und was danach kommt: am 17. Mai fällig, nach diesem Datum folgt eine Mahnung. Eine Rechnung verfällt nicht, wenn der Tag vorbei ist — deshalb sind fällig und gültig zwei verschiedene Wörter."
+      en: 'The bill is due on 17 May (am 17. Mai fällig), and the text says: Nach diesem Datum folgt eine Mahnung. The bill is still valid after that day, and he must pay all of it.'
+      ru: 'Счёт нужно оплатить 17 мая (am 17. Mai fällig), а дальше в тексте сказано: Nach diesem Datum folgt eine Mahnung. После этого дня счёт остаётся в силе, и оплатить его нужно полностью.'
+      uk: 'Рахунок треба оплатити 17 травня (am 17. Mai fällig), а далі в тексті сказано: Nach diesem Datum folgt eine Mahnung. Після цього дня рахунок лишається чинним, і оплатити його треба повністю.'
+      de: 'Die Rechnung ist am 17. Mai fällig, und im Text steht: Nach diesem Datum folgt eine Mahnung. Die Rechnung ist auch danach noch gültig, und er muss sie ganz bezahlen.'

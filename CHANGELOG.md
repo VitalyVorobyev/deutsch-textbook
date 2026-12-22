@@ -77,6 +77,17 @@ GitHub Release notes.
 - **Easier to tap on a tablet.** Buttons, tabs and links are now as large on an iPad as on a phone,
   at every window width. With a mouse nothing changes.
 
+- **The translation under a question no longer gives the answer away.** In 40 reading, listening and
+  multiple-choice tasks, including the B1 placement test and the B1 checkpoint, the English, Russian
+  or Ukrainian line said what you were meant to understand from the German. It now translates only
+  the question. Where that makes a task harder, earlier results no longer count.
+
+- **Reading texts, reference pages and phrase cards are explained in plain language** in English,
+  Russian and Ukrainian.
+
+- **Cases have one name everywhere:** «дательный падеж» in Russian and «давальний відмінок» in
+  Ukrainian, as at school, no longer sometimes «датив».
+
 - **Titles and instructions from A1 to B1 are in plain language**, and the same kind of task is
   worded the same way everywhere.
 

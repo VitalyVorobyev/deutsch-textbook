@@ -4,7 +4,7 @@ id: zeitformen
 #
 # `level` follows the house convention stated in sentence-connectors.yaml: the first Atlas
 # stage at which the form is expected *productively*. A reference page may show later
-# language early — Futur II and Konjunktiv I are here — but it never turns that language
+# language early — Futur II is here — but it never turns that language
 # into a current-level learning target, which is what `status: later` records.
 #
 # `focus` names the tags whose drills teach the form. The page reads the teaching topic out
@@ -16,23 +16,23 @@ axes:
     title: { de: "Tempus", en: "Tense", ru: "Время", uk: "Час" }
     values: [Gegenwart, Vergangenheit, Zukunft]
     description:
-      en: "When the event happens. German has six tense forms but only three time frames — the extra forms are choices about medium and about order, not about time."
-      ru: "Когда происходит действие. В немецком шесть временных форм, но лишь три временных плана: лишние формы — это выбор регистра и порядка событий, а не времени."
-      uk: "Коли відбувається дія. У німецькій шість часових форм, але лише три часові плани: зайві форми — це вибір регістру та порядку подій, а не часу."
+      en: 'The tense says when something happens: now, earlier or later. German has six tenses for this. Which one you choose sometimes also depends on whether you are speaking or writing.'
+      ru: 'Время показывает, когда что-то происходит: сейчас, раньше или позже. В немецком шесть времён. Выбор иногда зависит и от того, говорите вы или пишете.'
+      uk: 'Час показує, коли щось відбувається: зараз, раніше чи пізніше. У німецькій шість часів. Вибір іноді залежить і від того, говорите ви чи пишете.'
   - id: modus
     title: { de: "Modus", en: "Mood", ru: "Наклонение", uk: "Спосіб" }
     values: [Indikativ, "Konjunktiv II", "Konjunktiv I", Imperativ]
     description:
-      en: "Whether the speaker presents the event as real, as unreal or wished-for, or as an instruction. The mood is a separate choice from the time frame — though not every mood offers every one: the Imperativ has no tenses at all, and the Konjunktiv II has two, a present and a past."
-      ru: "Как говорящий подаёт событие: как реальное, как нереальное или желаемое, как побуждение. Наклонение выбирается отдельно от времени — но не в каждом наклонении доступны все времена: у императива их нет вовсе, а у Konjunktiv II их два, настоящее и прошедшее."
-      uk: "Як мовець подає подію: як реальну, як нереальну чи бажану, як спонукання. Спосіб обирають окремо від часу — але не в кожному способі доступні всі часи: у наказового способу їх немає взагалі, а в Konjunktiv II їх два, теперішній і минулий."
+      en: 'The mood says whether something is real, only imagined or wished for, reported from somebody else, or a request. Not every mood has every tense. The Konjunktiv II has only two, a present and a past, and the Imperativ has none.'
+      ru: 'Наклонение показывает, как говорящий относится к сказанному: это реальный факт, что-то воображаемое или желаемое, чужие слова или просьба. Не у каждого наклонения есть все времена. У Konjunktiv II их два, настоящее и прошедшее, а у императива времён нет.'
+      uk: 'Спосіб показує, як мовець ставиться до сказаного: це реальний факт, щось уявне чи бажане, чужі слова чи прохання. Не кожен спосіб має всі часи. Konjunktiv II має два, теперішній і минулий, а наказовий спосіб часів не має.'
   - id: genus
     title: { de: "Genus verbi", en: "Voice", ru: "Залог", uk: "Стан" }
     values: [Aktiv, Passiv]
     description:
-      en: "Whether the subject does the action or undergoes it. This too is chosen independently: every tense has a passive."
-      ru: "Совершает ли подлежащее действие или испытывает его. Это тоже выбирается независимо: пассив есть у каждого времени."
-      uk: "Чи виконує підмет дію, чи зазнає її. Це теж обирається незалежно: пасив є в кожного часу."
+      en: 'In the active voice the subject does something. In the passive something is done to it. The passive exists in every tense, but not every verb has one: haben and gehören do not.'
+      ru: 'В активном залоге подлежащее само что-то делает, в пассивном что-то делают с ним. Пассив есть во всех временах, но не у всех глаголов: у haben и gehören его нет.'
+      uk: 'В активному стані підмет сам щось робить, у пасивному щось роблять із ним. Пасив є в усіх часах, але не в усіх дієслів: haben і gehören його не мають.'
 
 forms:
   - id: praesens
@@ -43,9 +43,9 @@ forms:
     status: productive
     focus: [verb-endungen, verbzweit]
     use:
-      en: "The default form: what is true now, what is generally true, and — with a time word — what is planned for the future."
-      ru: "Основная форма: то, что происходит сейчас, что верно вообще, и — при указании времени — то, что запланировано на будущее."
-      uk: "Основна форма: те, що відбувається зараз, що є правдою взагалі, і — з указівкою часу — те, що заплановано на майбутнє."
+      en: 'For what is happening now and for what is always true. With a word like morgen it is also the usual way to talk about the future.'
+      ru: 'Для того, что происходит сейчас, и для того, что верно всегда. Со словом вроде morgen так обычно говорят и о будущем.'
+      uk: 'Для того, що відбувається зараз, і для того, що правдиве завжди. Зі словом на зразок morgen так зазвичай кажуть і про майбутнє.'
     example:
       de: "Ich fahre morgen nach Berlin."
       en: "I am going to Berlin tomorrow."
@@ -60,9 +60,9 @@ forms:
     status: productive
     focus: [haben-sein, partizip2-a1, partizip2-form, perfekt-satzklammer]
     use:
-      en: "The everyday past. This is the one you use when speaking and in personal messages, whatever the verb."
-      ru: "Обиходное прошедшее. Именно его используют в устной речи и в личных сообщениях, с любым глаголом."
-      uk: "Побутове минуле. Саме його вживають в усному мовленні та в особистих повідомленнях, з будь-яким дієсловом."
+      en: 'The usual past when you speak and when you write personal messages. With sein, haben and the modal verbs people mostly use the Präteritum instead.'
+      ru: 'Обычное прошедшее время в разговоре и в личных сообщениях. Но sein, haben и модальные глаголы чаще употребляют в Präteritum.'
+      uk: 'Звичайний минулий час у розмові та в особистих повідомленнях. Але від sein, haben і модальних дієслів частіше вживають Präteritum.'
     example:
       de: "Wir haben gestern einen Film gesehen."
       en: "We watched a film yesterday."
@@ -77,9 +77,9 @@ forms:
     status: productive
     focus: [praeteritum-sein-haben, praeteritum-vollverben]
     use:
-      en: "The written past of narrative and reports — and, in speech as well, the normal past of sein, haben, werden and the modal verbs. The course introduces it for sein, haben and the modals at A2, and for every other verb at B1."
-      ru: "Письменное прошедшее повествования и отчётов — а для sein, haben, werden и модальных глаголов это обычное прошедшее и в устной речи. В курсе Präteritum от sein, haben и модальных глаголов вводится на A2, а от всех остальных глаголов — на B1."
-      uk: "Письмове минуле розповіді та звітів — а для sein, haben, werden і модальних дієслів це звичайне минуле й в усному мовленні. У курсі Präteritum від sein, haben і модальних дієслів з’являється на A2, а від усіх інших дієслів — на B1."
+      en: 'The past used in stories, reports and newspapers. With sein, haben, werden and the modal verbs it is also normal in conversation. The course teaches sein, haben and the modal verbs at A2, and all other verbs at B1.'
+      ru: 'Прошедшее время в рассказах, отчётах и газетах. У sein, haben, werden и модальных глаголов оно обычно и в разговоре. В курсе sein, haben и модальные глаголы идут на A2, остальные — на B1.'
+      uk: 'Минулий час в оповіданнях, звітах і газетах. Від sein, haben, werden і модальних дієслів він звичайний і в розмові. У курсі sein, haben і модальні дієслова йдуть на A2, решта — на B1.'
     example:
       de: "Damals wohnte sie in Hamburg und hatte kein Auto."
       en: "Back then she lived in Hamburg and had no car."
@@ -94,9 +94,9 @@ forms:
     status: productive
     focus: [plusquamperfekt-nachdem]
     use:
-      en: "One step further back: it marks the earlier of two past events, and in practice it arrives together with nachdem."
-      ru: "Шаг ещё дальше в прошлое: отмечает более раннее из двух прошедших событий и на практике появляется вместе с nachdem."
-      uk: "Крок ще далі в минуле: позначає раніше з двох минулих подій і на практиці з'являється разом із nachdem."
+      en: 'Shows that something happened before something else in the past. It is common in sentences with nachdem.'
+      ru: 'Показывает, что одно событие в прошлом произошло раньше другого. Часто встречается в предложениях с nachdem.'
+      uk: 'Показує, що одна подія в минулому сталася раніше за іншу. Часто трапляється в реченнях із nachdem.'
     example:
       de: "Nachdem wir gegessen hatten, gingen wir spazieren."
       en: "After we had eaten, we went for a walk."
@@ -111,9 +111,9 @@ forms:
     status: productive
     focus: [futur-werden]
     use:
-      en: "Not the ordinary future — the present tense covers that. It marks a prediction, an intention or a promise."
-      ru: "Не обычное будущее — для него хватает настоящего времени. Эта форма выражает прогноз, намерение или обещание."
-      uk: "Не звичайне майбутнє — для нього досить теперішнього часу. Ця форма виражає прогноз, намір або обіцянку."
+      en: 'For a prediction, a firm intention or a promise. For simple plans German usually uses the present tense: Morgen fahre ich nach Berlin.'
+      ru: 'Для прогноза, твёрдого намерения или обещания. О простых планах обычно говорят в настоящем времени: Morgen fahre ich nach Berlin.'
+      uk: 'Для прогнозу, твердого наміру чи обіцянки. Про прості плани зазвичай кажуть у теперішньому часі: Morgen fahre ich nach Berlin.'
     example:
       de: "Ich werde dir helfen, das verspreche ich."
       en: "I will help you, I promise."
@@ -128,9 +128,9 @@ forms:
     status: later
     focus: []
     use:
-      en: "Rare, and usually an assumption about the past rather than a real future — he will (probably) have missed the train."
-      ru: "Редкая форма, и обычно это предположение о прошлом, а не настоящее будущее: он, вероятно, опоздал на поезд."
-      uk: "Рідкісна форма, і зазвичай це припущення про минуле, а не справжнє майбутнє: він, імовірно, спізнився на потяг."
+      en: 'A rare form. Usually it is a guess about the past: he has probably missed the train. It can also say that something will be finished by a certain time in the future.'
+      ru: 'Редкая форма. Обычно это предположение о прошлом: он, наверное, опоздал на поезд. Реже она показывает, что к какому-то моменту в будущем действие будет закончено.'
+      uk: 'Рідкісна форма. Зазвичай це припущення про минуле: він, мабуть, спізнився на потяг. Рідше вона показує, що до якогось моменту в майбутньому дію буде закінчено.'
     example:
       de: "Er wird den Zug verpasst haben."
       en: "He will have missed the train."
@@ -145,9 +145,9 @@ forms:
     status: productive
     focus: [hoeflich-konjunktiv, konjunktiv2-form, konjunktiv2-ratschlag]
     use:
-      en: "For what is not the case, and for politeness. Everyday German builds it with würde; a short list of verbs keeps a one-word form instead."
-      ru: "Для того, чего нет, и для вежливости. В обиходном немецком форма строится через würde; короткий список глаголов сохраняет собственную однословную форму."
-      uk: "Для того, чого немає, і для ввічливості. У побутовій німецькій форма будується через würde; короткий список дієслів зберігає власну однослівну форму."
+      en: 'For things that are not real, for advice and for polite requests. Most verbs form it with würde + infinitive. A few common ones have their own form: wäre, hätte, könnte.'
+      ru: 'Для нереального, для советов и вежливых просьб. У большинства глаголов эту форму строят с würde + инфинитив. У некоторых частых глаголов есть своя форма: wäre, hätte, könnte.'
+      uk: 'Для нереального, для порад і ввічливих прохань. Більшість дієслів утворює цю форму з würde + інфінітив. Деякі часті дієслова мають власну форму: wäre, hätte, könnte.'
     example:
       de: "Wenn ich mehr Zeit hätte, würde ich öfter kochen."
       en: "If I had more time, I would cook more often."
@@ -162,9 +162,9 @@ forms:
     status: productive
     focus: [irreale-bedingung]
     use:
-      en: "The only past the Konjunktiv II has. Everything unreal in the past uses this one form — there is no second one to learn. One regular variation: when a modal governs another verb, the participle is replaced by a second infinitive (Das hättest du sagen sollen, never gesollt)."
-      ru: "Единственное прошедшее у Konjunktiv II. Всё нереальное в прошлом выражается одной этой формой — второй учить не нужно. Одно закономерное отклонение: если модальный глагол управляет другим глаголом, вместо причастия ставится второй инфинитив (Das hättest du sagen sollen, а не gesollt)."
-      uk: "Єдине минуле, яке має Konjunktiv II. Усе нереальне в минулому виражається однією цією формою — другої вчити не треба. Одне закономірне відхилення: якщо модальне дієслово керує іншим дієсловом, замість дієприкметника ставиться другий інфінітив (Das hättest du sagen sollen, а не gesollt)."
+      en: 'For something that did not happen in the past. The Konjunktiv II has only this one past form. After a modal verb two infinitives stand at the end: Das hättest du sagen sollen.'
+      ru: 'Для того, чего в прошлом не случилось. Другой формы прошедшего у Konjunktiv II нет. С модальным глаголом в конце стоят два инфинитива: Das hättest du sagen sollen.'
+      uk: 'Для того, чого в минулому не сталося. Іншої форми минулого Konjunktiv II не має. З модальним дієсловом у кінці стоять два інфінітиви: Das hättest du sagen sollen.'
     example:
       de: "Wenn ich das gewusst hätte, wäre ich früher gekommen."
       en: "If I had known that, I would have come earlier."
@@ -179,9 +179,9 @@ forms:
     status: productive
     focus: [imperativ-form]
     use:
-      en: "A direct instruction or request. Three forms, because German settles the choice between du, ihr and Sie before anything else."
-      ru: "Прямое побуждение или просьба. Три формы, потому что немецкий сначала решает, обращаться на du, ihr или Sie."
-      uk: "Пряме спонукання або прохання. Три форми, бо німецька спершу вирішує, звертатися на du, ihr чи Sie."
+      en: 'For requests, instructions and advice. There are three forms, for du, for ihr and for Sie.'
+      ru: 'Для просьб, указаний и советов. Есть три формы: для du, для ihr и для Sie.'
+      uk: 'Для прохань, вказівок і порад. Є три форми: для du, для ihr і для Sie.'
     example:
       de: "Nimm die U-Bahn, das geht schneller."
       en: "Take the underground, it is faster."
@@ -193,12 +193,12 @@ forms:
     axis: modus
     formula: "Verbstamm + -e (er komme, sie habe, er sei)"
     level: B2
-    status: later
-    focus: []
+    status: productive
+    focus: [konjunktiv1-form]
     use:
-      en: "Reported speech in journalism and formal writing. Recognising it is enough; in conversation German speakers themselves reach for würde or the indicative."
-      ru: "Косвенная речь в журналистике и официальных текстах. Достаточно узнавать: в разговоре сами носители берут würde или изъявительное наклонение."
-      uk: "Непряма мова в журналістиці та офіційних текстах. Досить упізнавати: у розмові самі носії беруть würde або дійсний спосіб."
+      en: 'For reporting what somebody else said, mostly in the news and in formal texts. In conversation people usually use würde or the normal indicative.'
+      ru: 'Для передачи чужих слов, в основном в новостях и официальных текстах. В разговоре обычно употребляют würde или обычное изъявительное наклонение.'
+      uk: 'Для передавання чужих слів, переважно в новинах і офіційних текстах. У розмові зазвичай уживають würde або звичайний дійсний спосіб.'
     example:
       de: "Der Minister sagte, er komme später."
       en: "The minister said he would come later."
@@ -213,9 +213,9 @@ forms:
     status: productive
     focus: [passiv-rezeptiv, passiv-bildung]
     use:
-      en: "The action matters and the agent does not — forms, rules, procedures. The accusative object of the active sentence becomes the subject; a dative object keeps its case and the passive has no subject at all (Man hilft dem Mann → Dem Mann wird geholfen)."
-      ru: "Важно действие, а не исполнитель — бланки, правила, процедуры. Подлежащим становится дополнение в Akkusativ; дополнение в Dativ сохраняет свой падеж, и подлежащего у такого пассива нет вовсе (Man hilft dem Mann → Dem Mann wird geholfen)."
-      uk: "Важлива дія, а не виконавець — бланки, правила, процедури. Підметом стає додаток в Akkusativ; додаток у Dativ зберігає свій відмінок, і підмета в такого пасиву немає взагалі (Man hilft dem Mann → Dem Mann wird geholfen)."
+      en: 'Used when it is not important who does something, for example on forms and in rules. The accusative object of the active sentence becomes the subject. A dative object stays in the dative, and then there is no subject: Man hilft dem Mann → Dem Mann wird geholfen.'
+      ru: 'Употребляется, когда не важно, кто это делает, например в бланках и правилах. Дополнение в Akkusativ становится подлежащим. Дополнение в Dativ остаётся в Dativ, и подлежащего тогда нет: Man hilft dem Mann → Dem Mann wird geholfen.'
+      uk: 'Вживається, коли не важливо, хто це робить, наприклад у бланках і правилах. Додаток в Akkusativ стає підметом. Додаток у Dativ лишається в Dativ, і підмета тоді немає: Man hilft dem Mann → Dem Mann wird geholfen.'
     example:
       de: "Das Formular wird online ausgefüllt."
       en: "The form is filled in online."
@@ -230,9 +230,9 @@ forms:
     status: productive
     focus: [passiv-vergangenheit]
     use:
-      en: "The passive has the same two pasts as the active, and splits them the same way: wurde in writing, ist … worden in speech. Note worden, never geworden."
-      ru: "У пассива те же два прошедших, что и у актива, и разделяются они так же: wurde на письме, ist … worden в устной речи. Обратите внимание: worden, а не geworden."
-      uk: "У пасива ті самі два минулі, що й в актива, і поділяються вони так само: wurde на письмі, ist … worden в усному мовленні. Зверніть увагу: worden, а не geworden."
+      en: 'The passive has a Präteritum, wurde gebaut, and a Perfekt, ist gebaut worden. In writing wurde is usual; in conversation you hear both. The participle here is worden, not geworden.'
+      ru: 'У пассива есть Präteritum, wurde gebaut, и Perfekt, ist gebaut worden. На письме обычно стоит wurde, в разговоре встречается и то и другое. Причастие здесь worden, а не geworden.'
+      uk: 'Пасив має Präteritum, wurde gebaut, і Perfekt, ist gebaut worden. На письмі зазвичай стоїть wurde, у розмові трапляється і те, і те. Дієприкметник тут worden, а не geworden.'
     example:
       de: "Die Brücke wurde 1998 gebaut."
       en: "The bridge was built in 1998."
@@ -247,9 +247,9 @@ forms:
     status: productive
     focus: [passiv-modal]
     use:
-      en: "An obligation or a permission about the action itself. The modal verb is conjugated; werden stays an infinitive at the very end."
-      ru: "Обязанность или разрешение, относящиеся к самому действию. Модальный глагол спрягается, werden остаётся инфинитивом в самом конце."
-      uk: "Обов'язок або дозвіл, що стосуються самої дії. Модальне дієслово відмінюється, werden залишається інфінітивом у самому кінці."
+      en: 'Says that something must, may or can be done. The modal verb is conjugated, and the infinitive werden stands at the end.'
+      ru: 'Показывает, что что-то нужно, можно или нельзя сделать. Модальный глагол спрягается, а инфинитив werden стоит в конце.'
+      uk: 'Показує, що щось треба, можна чи не можна зробити. Модальне дієслово відмінюється, а інфінітив werden стоїть у кінці.'
     example:
       de: "Das Formular muss heute abgegeben werden."
       en: "The form has to be handed in today."
@@ -260,9 +260,9 @@ paradigms:
   - id: aktiv
     caption:
       de: "Dieselben fünf Verben in jeder Form"
-      en: "The same five verbs in every form — a weak verb, a strong verb, both auxiliaries and a modal."
-      ru: "Одни и те же пять глаголов во всех формах: слабый, сильный, оба вспомогательных и модальный."
-      uk: "Ті самі п'ять дієслів в усіх формах: слабке, сильне, обидва допоміжні та модальне."
+      en: 'Five verbs in every form: a weak verb, a strong verb, sein, haben and a modal verb.'
+      ru: 'Пять глаголов во всех формах: слабый, сильный, sein, haben и модальный.'
+      uk: "П'ять дієслів у всіх формах: слабке, сильне, sein, haben і модальне."
     verbs:
       - { infinitive: machen, kind: schwach }
       - { infinitive: fahren, kind: stark }
@@ -311,9 +311,9 @@ paradigms:
   - id: passiv
     caption:
       de: "Passiv: dieselbe Handlung auf drei Zeitstufen"
-      en: "The passive across time — one action, and only the auxiliary moves."
-      ru: "Пассив во времени: действие одно, меняется только вспомогательная часть."
-      uk: "Пасив у часі: дія одна, змінюється лише допоміжна частина."
+      en: 'The passive in the present, in the past and with a modal verb.'
+      ru: 'Пассив в настоящем времени, в прошедшем и с модальным глаголом.'
+      uk: 'Пасив у теперішньому часі, у минулому та з модальним дієсловом.'
     verbs:
       - { infinitive: ausfüllen, kind: schwach, subject: "das Formular" }
     rows:
@@ -335,9 +335,9 @@ comparisons:
       ru: "Perfekt или Präteritum?"
       uk: "Perfekt чи Präteritum?"
     explanation:
-      en: "Both mean the same thing. The choice is one of medium, not of completion: speech and personal writing take the Perfekt, narrative and reports take the Präteritum. English offers no help here — \"I worked\" and \"I have worked\" differ in meaning, while the two German forms do not. Then comes the exception that matters more than the rule: sein, haben, werden and the modal verbs use the Präteritum in conversation too, so ich war and ich hatte are what people actually say."
-      ru: "Обе формы значат одно и то же. Выбор — это регистр, а не завершённость: устная речь и личные письма берут Perfekt, повествование и отчёты — Präteritum. Русский здесь мешает: в русском одно прошедшее время, а различие несёт вид (делал / сделал), и его хочется перенести на две немецкие формы. Переносить нечего — вида в немецком нет. Зато важно исключение: sein, haben, werden и модальные глаголы стоят в Präteritum и в разговоре, поэтому говорят ich war и ich hatte, а не ich bin gewesen."
-      uk: "Обидві форми означають те саме. Вибір — це регістр, а не завершеність: усне мовлення та особисті листи беруть Perfekt, розповідь і звіти — Präteritum. Українська тут заважає: у ній одне минуле, а різницю несе вид (робив / зробив), і його хочеться перенести на дві німецькі форми. Переносити нічого — виду в німецькій немає. Натомість важливий виняток: sein, haben, werden і модальні дієслова стоять у Präteritum і в розмові, тому кажуть ich war та ich hatte, а не ich bin gewesen."
+      en: 'Both usually mean the same. When you speak or write a personal message, use the Perfekt. In stories and reports, use the Präteritum. The English difference between “I worked” and “I have worked” does not exist here. With sein, haben, werden and the modal verbs the Präteritum is normal in conversation too: ich war, ich hatte.'
+      ru: 'Обычно обе формы значат одно и то же. В разговоре и в личных сообщениях употребляют Perfekt, в рассказах и отчётах — Präteritum. Русскую разницу «делал — сделал» эти формы не передают: и ту и другую можно перевести любым из двух глаголов. У sein, haben, werden и модальных глаголов Präteritum обычен и в разговоре: ich war, ich hatte.'
+      uk: 'Зазвичай обидві форми означають те саме. У розмові та в особистих повідомленнях уживають Perfekt, в оповіданнях і звітах — Präteritum. Українську різницю «робив — зробив» ці форми не передають: і ту, і ту можна перекласти будь-яким із двох дієслів. Від sein, haben, werden і модальних дієслів Präteritum звичайний і в розмові: ich war, ich hatte.'
     examples:
       - de: "Ich habe gestern lange gearbeitet."
         en: "I worked late yesterday."
@@ -359,9 +359,9 @@ comparisons:
       ru: "Почему Konjunktiv II похож на Präteritum"
       uk: "Чому Konjunktiv II схожий на Präteritum"
     explanation:
-      en: "Because for weak verbs it is the same form. ich machte is the Präteritum and the Konjunktiv II at once, and nothing in the word says which. Strong verbs do differ — the Präteritum stem takes an umlaut and an -e: ich fuhr becomes ich führe, ich kam becomes ich käme — but those forms sound bookish outside writing. That collision is the entire reason würde + Infinitiv exists: it makes the mood visible where the ending cannot. About a dozen verbs keep their one-word form in everyday speech: wäre, hätte, würde, könnte, müsste, dürfte, sollte, wollte, wüsste, gäbe, käme, ginge, bräuchte."
-      ru: "Потому что у слабых глаголов это одна и та же форма. ich machte — одновременно Präteritum и Konjunktiv II, и по самому слову не отличить. У сильных глаголов разница есть: основа Präteritum получает умлаут и -e, ich fuhr даёт ich führe, ich kam даёт ich käme, — но вне письменной речи такие формы звучат книжно. Именно из-за этого совпадения и существует würde + Infinitiv: оно показывает наклонение там, где окончание его показать не может. Около десятка глаголов сохраняют однословную форму и в обиходной речи: wäre, hätte, würde, könnte, müsste, dürfte, sollte, wollte, wüsste, gäbe, käme, ginge, bräuchte."
-      uk: "Бо у слабких дієслів це та сама форма. ich machte — водночас Präteritum і Konjunktiv II, і за самим словом не розрізнити. У сильних дієслів різниця є: основа Präteritum отримує умлаут і -e, ich fuhr дає ich führe, ich kam дає ich käme, — але поза письмовим мовленням такі форми звучать книжно. Саме через цей збіг і існує würde + Infinitiv: воно показує спосіб там, де закінчення показати його не може. Близько десятка дієслів зберігають однослівну форму й у побутовому мовленні: wäre, hätte, würde, könnte, müsste, dürfte, sollte, wollte, wüsste, gäbe, käme, ginge, bräuchte."
+      en: 'With weak verbs the two forms are identical: ich machte can be Präteritum or Konjunktiv II. That is why people usually say ich würde machen. Strong verbs get -e and, where possible, an umlaut: ich kam, ich käme. Many of these forms sound old-fashioned or literary. In everyday German you will hear mainly wäre, hätte, würde, könnte, müsste, dürfte, sollte, wollte, wüsste, gäbe, käme, ginge and bräuchte.'
+      ru: 'У слабых глаголов эти формы совпадают: ich machte может быть и Präteritum, и Konjunktiv II. Поэтому обычно говорят ich würde machen. Сильные глаголы получают -e и, где возможно, умлаут: ich kam, ich käme. Многие такие формы звучат книжно. В обычной речи встречаются в основном wäre, hätte, würde, könnte, müsste, dürfte, sollte, wollte, wüsste, gäbe, käme, ginge и bräuchte.'
+      uk: 'У слабких дієслів ці форми збігаються: ich machte може бути і Präteritum, і Konjunktiv II. Тому зазвичай кажуть ich würde machen. Сильні дієслова отримують -e і, де можливо, умлаут: ich kam, ich käme. Багато таких форм звучить книжно. У звичайному мовленні трапляються переважно wäre, hätte, würde, könnte, müsste, dürfte, sollte, wollte, wüsste, gäbe, käme, ginge і bräuchte.'
     examples:
       - de: "Damals machte ich das anders."
         en: "Back then I did that differently."
@@ -379,13 +379,13 @@ comparisons:
   - id: konjunktiv2-eine-vergangenheit
     title:
       de: "Konjunktiv II hat nur eine Vergangenheit"
-      en: "The Konjunktiv II has exactly one past"
+      en: 'The Konjunktiv II has only one past'
       ru: "У Konjunktiv II только одно прошедшее"
       uk: "У Konjunktiv II лише одне минуле"
     explanation:
-      en: "There is no unreal Perfekt and no unreal Plusquamperfekt to learn separately. Everything unreal in the past is hätte or wäre plus the Partizip II — and the choice between the two auxiliaries is the one you already make for the Perfekt. Whether the real event would have been a Perfekt, a Präteritum or a Plusquamperfekt makes no difference at all to its unreal version. The one place the participle disappears is under a modal: there German puts a second infinitive instead, which is why the reproach below ends sagen sollen and not gesagt gesollt."
-      ru: "Нет ни нереального Perfekt, ни нереального Plusquamperfekt, которые надо было бы учить отдельно. Всё нереальное в прошлом — это hätte или wäre плюс Partizip II, причём выбор между двумя вспомогательными глаголами тот же самый, что уже делается для Perfekt. Каким было бы реальное событие — Perfekt, Präteritum или Plusquamperfekt — для нереального варианта совершенно неважно. Причастие исчезает лишь в одном случае — при модальном глаголе: там немецкий ставит второй инфинитив, поэтому упрёк ниже заканчивается на sagen sollen, а не на gesagt gesollt."
-      uk: "Немає ні нереального Perfekt, ні нереального Plusquamperfekt, які треба було б учити окремо. Усе нереальне в минулому — це hätte або wäre плюс Partizip II, причому вибір між двома допоміжними дієсловами той самий, що вже робиться для Perfekt. Якою була б реальна подія — Perfekt, Präteritum чи Plusquamperfekt — для нереального варіанта зовсім неважливо. Дієприкметник зникає лише в одному випадку — при модальному дієслові: там німецька ставить другий інфінітив, тому докір нижче закінчується на sagen sollen, а не на gesagt gesollt."
+      en: 'For real events in the past German has Perfekt, Präteritum and Plusquamperfekt. For unreal ones there is only one form: hätte or wäre + Partizip II. Choose hätte or wäre in the same way as haben or sein in the Perfekt. With a modal verb two infinitives stand at the end: sagen sollen.'
+      ru: 'Для реальных событий в прошлом есть Perfekt, Präteritum и Plusquamperfekt. Для нереальных форма только одна: hätte или wäre + Partizip II. Hätte или wäre выбирают так же, как haben или sein в перфекте. С модальным глаголом в конце стоят два инфинитива: sagen sollen.'
+      uk: 'Для реальних подій у минулому є Perfekt, Präteritum і Plusquamperfekt. Для нереальних форма лише одна: hätte або wäre + Partizip II. Hätte чи wäre вибирають так само, як haben чи sein у перфекті. З модальним дієсловом у кінці стоять два інфінітиви: sagen sollen.'
     examples:
       - de: "Wenn ich Zeit gehabt hätte, wäre ich gekommen."
         en: "If I had had time, I would have come."
@@ -399,13 +399,13 @@ comparisons:
   - id: konjunktiv2-zwei-aufgaben
     title:
       de: "Ein Formensatz, zwei Aufgaben"
-      en: "One set of forms, two jobs"
-      ru: "Один набор форм, две задачи"
-      uk: "Один набір форм, два завдання"
+      en: 'The same forms for two purposes'
+      ru: 'Одни формы — два употребления'
+      uk: 'Одні форми — два вживання'
     explanation:
-      en: "The polite Könnten Sie …? and the unreal Wenn ich Zeit hätte … are not two different grammars. They are the same forms doing two jobs, and the link between them is direct: stepping away from what is actually the case is exactly what makes a request sound less blunt. The course taught the polite phrases first, as fixed chunks, and the full paradigm behind them later — this page is where they become one thing."
-      ru: "Вежливое Könnten Sie …? и нереальное Wenn ich Zeit hätte … — это не две разные грамматики. Это один набор форм, выполняющий две задачи, и связь между ними прямая: отступление от того, что есть на самом деле, как раз и смягчает просьбу. Курс сначала давал вежливые обороты как готовые сочетания, а полную парадигму за ними — позже; здесь они снова становятся одним целым."
-      uk: "Увічливе Könnten Sie …? і нереальне Wenn ich Zeit hätte … — це не дві різні граматики. Це один набір форм, що виконує два завдання, і зв'язок між ними прямий: відступ від того, що є насправді, саме й пом'якшує прохання. Курс спершу давав увічливі звороти як готові сполучення, а повну парадигму за ними — пізніше; тут вони знову стають одним цілим."
+      en: 'You already know the Konjunktiv II from polite phrases such as Könnten Sie …? and Ich hätte gern …. The same forms are used for things that are not real: Wenn ich reich wäre …. A request sounds more polite this way because you do not state it directly.'
+      ru: 'Konjunktiv II знаком вам по вежливым фразам: Könnten Sie …?, Ich hätte gern …. Те же формы нужны, чтобы говорить о нереальном: Wenn ich reich wäre …. Просьба с ними звучит вежливее, потому что она не такая прямая. В русском похоже: «не могли бы вы…», «я бы хотел…».'
+      uk: 'Konjunktiv II знайомий вам з увічливих фраз: Könnten Sie …?, Ich hätte gern …. Ті самі форми потрібні, щоб говорити про нереальне: Wenn ich reich wäre …. Прохання з ними звучить увічливіше, бо воно не таке пряме. В українській подібно: «чи не могли б ви…», «я б хотів…».'
     examples:
       - de: "Könnten Sie mir bitte helfen?"
         en: "Could you help me, please?"
@@ -427,9 +427,9 @@ comparisons:
       ru: "Futur I или настоящее время?"
       uk: "Futur I чи теперішній час?"
     explanation:
-      en: "German normally puts the future into the present tense and lets a time word carry it: Morgen fahre ich nach Berlin is the ordinary way to say it. werden + Infinitiv adds something the present does not have — a prediction, an intention, a promise. Using it for every future sentence is not wrong, but it sounds heavy, in the way that always saying \"I shall\" would."
-      ru: "Немецкий обычно ставит будущее в настоящее время, а на будущее указывает слово времени: Morgen fahre ich nach Berlin — это нормальный способ сказать. werden + Infinitiv добавляет то, чего в настоящем нет: прогноз, намерение, обещание. Употреблять эту форму в каждом предложении о будущем не ошибка, но звучит тяжеловесно."
-      uk: "Німецька зазвичай ставить майбутнє в теперішній час, а на майбутнє вказує слово часу: Morgen fahre ich nach Berlin — це звичайний спосіб сказати. werden + Infinitiv додає те, чого в теперішньому немає: прогноз, намір, обіцянку. Уживати цю форму в кожному реченні про майбутнє не помилка, але звучить обтяжливо."
+      en: 'To talk about the future, Germans usually use the present tense with a word like morgen or nächste Woche. Werden + infinitive is for predictions, intentions and promises. It is not wrong to use it more often, but it can sound stiff.'
+      ru: 'О будущем обычно говорят в настоящем времени со словом вроде morgen или nächste Woche. Werden + инфинитив употребляют для прогноза, намерения или обещания. Говорить так чаще — не ошибка, но звучит это тяжеловато.'
+      uk: 'Про майбутнє зазвичай кажуть у теперішньому часі зі словом на зразок morgen або nächste Woche. Werden + інфінітив уживають для прогнозу, наміру чи обіцянки. Казати так частіше — не помилка, але звучить це важкувато.'
     examples:
       - de: "Nächste Woche fange ich den neuen Kurs an."
         en: "Next week I start the new course."
@@ -443,13 +443,13 @@ comparisons:
   - id: plusquamperfekt-relativ
     title:
       de: "Plusquamperfekt ordnet, es datiert nicht"
-      en: "The Plusquamperfekt orders events; it does not date them"
-      ru: "Plusquamperfekt упорядочивает события, а не датирует их"
-      uk: "Plusquamperfekt упорядковує події, а не датує їх"
+      en: 'The Plusquamperfekt shows what came first'
+      ru: 'Plusquamperfekt показывает, что было раньше'
+      uk: 'Plusquamperfekt показує, що було раніше'
     explanation:
-      en: "The Plusquamperfekt says nothing about how long ago something happened. It says only that one past event came before another past event — so it needs that other event to be present, which is why it usually arrives with nachdem, bevor or als. A lone Plusquamperfekt sentence with nothing to be earlier than is almost always a Perfekt or a Präteritum in disguise."
-      ru: "Plusquamperfekt ничего не говорит о том, как давно что-то произошло. Он сообщает лишь, что одно прошедшее событие предшествовало другому прошедшему событию, поэтому ему нужно это второе событие — отсюда и постоянное соседство с nachdem, bevor или als. Одиночное предложение в Plusquamperfekt, которому нечего предшествовать, почти всегда оказывается замаскированным Perfekt или Präteritum."
-      uk: "Plusquamperfekt нічого не говорить про те, як давно щось сталося. Він повідомляє лише, що одна минула подія передувала іншій минулій події, тому йому потрібна ця друга подія — звідси й постійне сусідство з nachdem, bevor або als. Поодиноке речення в Plusquamperfekt, якому немає чого передувати, майже завжди виявляється замаскованим Perfekt або Präteritum."
+      en: 'The Plusquamperfekt does not mean that something happened long ago. It means that it happened before another event in the past: first the exam, then the job search. If there is no second event, use the Perfekt or the Präteritum.'
+      ru: 'Plusquamperfekt не значит, что что-то было очень давно. Он показывает, что одно событие произошло раньше другого: сначала экзамен, потом поиск работы. Если второго события нет, нужен Perfekt или Präteritum.'
+      uk: 'Plusquamperfekt не означає, що щось було дуже давно. Він показує, що одна подія сталася раніше за іншу: спершу іспит, потім пошук роботи. Якщо другої події немає, потрібен Perfekt або Präteritum.'
     examples:
       - de: "Nachdem er die Prüfung bestanden hatte, suchte er eine Stelle."
         en: "After he had passed the exam, he looked for a job."
@@ -463,13 +463,13 @@ comparisons:
   - id: werden-vier-rollen
     title:
       de: "werden: vier Rollen, ein Verb"
-      en: "werden: four jobs, one verb"
-      ru: "werden: четыре роли, один глагол"
-      uk: "werden: чотири ролі, одне дієслово"
+      en: 'werden: four uses of one verb'
+      ru: 'werden: четыре употребления одного глагола'
+      uk: 'werden: чотири вживання одного дієслова'
     explanation:
-      en: "Most of the confusion around the German future and the German passive is one word doing four different jobs. On its own werden is a full verb and means become. Before an infinitive it builds the Futur I. Before a Partizip II it builds the passive. And its own Konjunktiv II, würde, is the everyday way to build the unreal mood. What follows werden tells you which of the four you are looking at, every time."
-      ru: "Бо́льшая часть путаницы вокруг немецкого будущего и немецкого пассива — это одно слово в четырёх разных ролях. Само по себе werden — полнозначный глагол со значением «становиться». Перед инфинитивом оно образует Futur I. Перед Partizip II — пассив. А его собственный Konjunktiv II, würde, — обиходный способ образовать нереальное наклонение. Что стоит после werden, то и подсказывает роль, каждый раз."
-      uk: "Більша частина плутанини навколо німецького майбутнього та німецького пасива — це одне слово в чотирьох різних ролях. Саме по собі werden — повнозначне дієслово зі значенням «ставати». Перед інфінітивом воно утворює Futur I. Перед Partizip II — пасив. А його власний Konjunktiv II, würde, — побутовий спосіб утворити нереальний спосіб. Що стоїть після werden, те й підказує роль, щоразу."
+      en: 'Look at the word that goes with werden. With a noun or an adjective it means “become”: Sie wird Ärztin. With an infinitive it forms the Futur I. With a Partizip II it forms the passive. Würde + infinitive is the Konjunktiv II.'
+      ru: 'Посмотрите, с каким словом стоит werden. С существительным или прилагательным оно значит «становиться»: Sie wird Ärztin. С инфинитивом образует Futur I, с Partizip II — пассив. А würde + инфинитив — это Konjunktiv II.'
+      uk: 'Подивіться, з яким словом стоїть werden. З іменником або прикметником воно означає «ставати»: Sie wird Ärztin. З інфінітивом утворює Futur I, з Partizip II — пасив. А würde + інфінітив — це Konjunktiv II.'
     examples:
       - de: "Sie wird Ärztin."
         en: "She is becoming a doctor."
@@ -490,14 +490,14 @@ comparisons:
 
   - id: konjunktiv1-rezeptiv
     title:
-      de: "Konjunktiv I: erkennen genügt"
-      en: "Konjunktiv I: recognising it is enough"
-      ru: "Konjunktiv I: достаточно узнавать"
-      uk: "Konjunktiv I: досить упізнавати"
+      de: "Konjunktiv I: bis B1 erkennen, ab B2 bilden"
+      en: "Konjunktiv I: recognise it up to B1, form it at B2"
+      ru: "Konjunktiv I: до B1 узнавать, на B2 образовывать"
+      uk: "Konjunktiv I: до B1 впізнавати, на B2 утворювати"
     explanation:
-      en: "In news reports er komme, sie habe and er sei mark the words as someone else's rather than the writer's own claim. That is worth recognising, because it changes who is answerable for the statement. Producing it belongs to a later stage, and in conversation German speakers themselves reach for würde or simply the indicative."
-      ru: "В новостных текстах er komme, sie habe и er sei помечают слова как чужие, а не как утверждение самого автора. Это стоит узнавать, потому что от этого зависит, кто отвечает за сказанное. Активное употребление относится к более поздней ступени, а в разговоре сами носители берут würde или просто изъявительное наклонение."
-      uk: "У новинних текстах er komme, sie habe та er sei позначають слова як чужі, а не як твердження самого автора. Це варто впізнавати, бо від цього залежить, хто відповідає за сказане. Активне вживання належить до пізнішого щабля, а в розмові самі носії беруть würde або просто дійсний спосіб."
+      en: "In the news, forms like er komme, sie habe and er sei show that the writer is reporting somebody else's words and does not say whether they are true. Up to B1 it is enough to recognise them; at B2 the course practises forming them. In conversation people usually use würde or the indicative."
+      ru: 'В новостях формы вроде er komme, sie habe и er sei показывают, что автор передаёт чужие слова и не утверждает, что это правда. До B1 достаточно их узнавать, а на B2 вы учитесь образовывать их сами. В разговоре обычно употребляют würde или изъявительное наклонение.'
+      uk: 'У новинах форми на зразок er komme, sie habe і er sei показують, що автор передає чужі слова і не стверджує, що це правда. До B1 досить їх упізнавати, а на B2 ви вчитеся утворювати їх самі. У розмові зазвичай уживають würde або дійсний спосіб.'
     examples:
       - de: "Die Sprecherin sagte, das Gesetz sei bereits in Kraft."
         en: "The spokeswoman said the law was already in force."

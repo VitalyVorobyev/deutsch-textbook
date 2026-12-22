@@ -8,7 +8,9 @@
  * It reads lines, not parsed fields: each pattern is written in the words of one language, so the
  * language of a line needs no detection, and the whole corpus is read in well under a second.
  * German is the exception, because German is also the text being taught. A German pattern looks only
- * at a German half, a `de:` line or a <De> block, and names the grammar word beside the verb, so *er trägt eine Jacke* is no hit.
+ * at a German half: a `de:` line, a <De> block, or the text of a B1 or B2 article outside its <En>,
+ * <Ru> and <Uk> halves, because those articles explain in German. It also names the grammar word
+ * beside the verb, so *er trägt eine Jacke* is no hit.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -32,6 +34,9 @@ const ger = (words: string): RegExp => new RegExp(`(?<![\\p{L}-])(?:${words})(?!
 
 /** The YAML line of a German half. In MDX the half stands between <De> and </De>. */
 const GERMAN_LINE = /^\s*(?:- )?de: /;
+
+/** An article whose own text explains in German, outside the <En>, <Ru> and <Uk> halves. */
+const GERMAN_ARTICLE = /(?:^|\/)topics\/b[12]\/[^/]+\.mdx$/;
 
 /** A word that a German explanation makes act: the verb, the ending, the clause. */
 const GRAMMAR_SUBJECT =
@@ -72,6 +77,13 @@ export const STYLE_PATTERNS: readonly StylePattern[] = [
     instead: 'главное здесь',
   },
   { id: 'ru-exactly', lang: 'ru', pattern: cyr('ровно'), instead: 'так же, как' },
+  {
+    // Both languages: one line often holds the two halves, and the words differ by a letter.
+    id: 'ru-case',
+    lang: 'ru',
+    pattern: /(?:датив|акк?узатив|ген[иі]тив|ном[иі]натив)[а-яёіїє]*/giu,
+    instead: 'the school name of the case, or the German term',
+  },
   { id: 'ru-deck', lang: 'ru', pattern: /из колоды `/gu, instead: 'name the word' },
 
   { id: 'uk-takes', lang: 'uk', pattern: cyr('бере|беруть'), instead: 'вживається з, має' },
@@ -110,13 +122,6 @@ export const STYLE_PATTERNS: readonly StylePattern[] = [
   },
   { id: 'uk-exactly', lang: 'uk', pattern: cyr('рівно'), instead: 'так само, як' },
   { id: 'uk-deck', lang: 'uk', pattern: /з колоди `/gu, instead: 'name the word' },
-  {
-    id: 'uk-accusative',
-    lang: 'uk',
-    // Two к are right in Russian, so the pattern stays inside the quoted text after `uk:`.
-    pattern: /\buk: (?:"[^"]*|'(?:[^']|'')*)аккузатив/giu,
-    instead: 'акузатив',
-  },
 
   { id: 'en-carries', lang: 'en', pattern: /\bcarr(?:y|ies)\b/gi, instead: 'has, shows' },
   { id: 'en-bare', lang: 'en', pattern: /\bbare\b/gi, instead: 'without an ending / zu / article' },
@@ -174,7 +179,7 @@ export const STYLE_PATTERNS: readonly StylePattern[] = [
   {
     id: 'de-chunk',
     lang: 'de',
-    pattern: ger('Chunks?|verklebt|angeschweißt|zusammengeschweißt'),
+    pattern: ger('Chunks?|(?:als|den) Block|verklebt|angeschweißt|zusammengeschweißt'),
     instead: 'feste Verbindung',
   },
   {
@@ -186,7 +191,9 @@ export const STYLE_PATTERNS: readonly StylePattern[] = [
   {
     id: 'de-parks',
     lang: 'de',
-    pattern: ger(`${GRAMMAR_SUBJECT} (?:parkt|wandert|reist|rückt|springt)`),
+    pattern: ger(
+      `${GRAMMAR_SUBJECT} (?:parkt|wandert|reist|rückt|springt)|(?:parkt|wandert|reist|springt) (?:nichts|(?:der|die|das) ${GRAMMAR_SUBJECT})`,
+    ),
     instead: 'steht',
   },
   {
@@ -211,13 +218,15 @@ export const STYLE_PATTERNS: readonly StylePattern[] = [
   {
     id: 'de-signal',
     lang: 'de',
-    pattern: ger('(?:Kasus|Plural|Genus|Dativ|Genitiv|Hörer)signale?'),
+    pattern: ger(
+      '(?:Kasus|Plural|Genus|Dativ|Genitiv|Hörer)signale?|Signale? für (?:Kasus|Genus|Numerus)|[Dd](?:as|ieses) Signal|mit Signal|[Ee]in Signal genügt',
+    ),
     instead: 'Endung',
   },
   {
     id: 'de-count',
     lang: 'de',
-    pattern: ger('[Zz]ähle? (?:\\p{L}+ )?die (?:Subjekte|Handelnden|Personen)'),
+    pattern: ger('[Zz]ähl(?:e|en Sie)? (?:\\p{L}+ )?die (?:Subjekte|Handelnden|Personen)'),
     instead: 'Wer handelt?',
   },
   {
@@ -248,12 +257,16 @@ function contentFiles(path: string): string[] {
 /** The lines of `text` that use a pattern. A YAML comment is written for editors, so it is skipped. */
 export function styleHits(text: string, file: string): StyleHit[] {
   const hits: StyleHit[] = [];
+  const germanArticle = GERMAN_ARTICLE.test(file);
   let germanHalf = false;
+  let otherHalf = false;
   for (const [index, line] of text.split('\n').entries()) {
     if (file.endsWith('.yaml') && line.trimStart().startsWith('#')) continue;
     if (line.includes('<De>')) germanHalf = true;
-    const german = germanHalf || GERMAN_LINE.test(line);
+    if (/<(?:En|Ru|Uk)>/.test(line)) otherHalf = true;
+    const german = germanHalf || GERMAN_LINE.test(line) || (germanArticle && !otherHalf);
     if (line.includes('</De>')) germanHalf = false;
+    if (/<\/(?:En|Ru|Uk)>/.test(line)) otherHalf = false;
     for (const { id, lang, pattern } of STYLE_PATTERNS) {
       if (lang === 'de' && !german) continue;
       for (const match of line.matchAll(pattern))
