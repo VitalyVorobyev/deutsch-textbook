@@ -13,7 +13,7 @@ items:
     options: ["Das", "Der", "Die"]
     correct: 0
     translation: { en: "The bathroom is small and has no window.", ru: "Ванная маленькая, и окна в ней нет.", uk: "Ванна маленька, і вікна в ній немає." }
-    explain: { en: "das Bad is neuter. Learn every room together with its article — English 'the' hides the gender.", ru: "das Bad — среднего рода. Учите каждую комнату сразу с артиклем: род из русского не переносится («ванная» женского рода, но das Bad).", uk: "das Bad — середнього роду. Вчіть кожну кімнату одразу з артиклем: рід з української не переноситься («ванна» жіночого роду, але das Bad)." }
+    explain: { en: 'Bad is neuter: das Bad. Learn the noun with its article.', ru: 'Bad среднего рода: das Bad, хотя «ванная» по-русски женского рода.', uk: 'Bad середнього роду: das Bad, хоча «ванна» українською жіночого роду.' }
   - id: mc-genus-schrank
     outcomes: [wohnen-beschreiben]
     type: mc
@@ -22,7 +22,7 @@ items:
     options: ["der", "die", "das"]
     correct: 0
     translation: { en: "Is the wardrobe new? — Yes, it is new.", ru: "Шкаф новый? — Да, новый.", uk: "Шафа нова? — Так, нова." }
-    explain: { en: "der Schrank is masculine — the answer even shows it: er ist neu.", ru: "der Schrank — мужского рода, подсказка прямо в ответе: er ist neu.", uk: "der Schrank — чоловічого роду (хоча українська «шафа» жіночого), підказка просто у відповіді: er ist neu." }
+    explain: { en: 'Schrank is masculine: der Schrank. You can also see it in the answer, because er stands for a der word.', ru: 'Schrank мужского рода: der Schrank. Это видно и по ответу: там стоит er.', uk: 'Schrank чоловічого роду: der Schrank. Це видно й з відповіді: там стоїть er.' }
   - id: cloze-es-gibt-balkon
     outcomes: [wohnen-beschreiben]
     type: cloze
@@ -30,7 +30,7 @@ items:
     instruction: { en: "Fill in the article after es gibt.", ru: "Вставьте артикль после es gibt.", uk: "Вставте артикль після es gibt." }
     text: "In der Wohnung gibt es {{einen}} Balkon und {{eine}} Küche."
     translation: { en: "In the apartment there is a balcony and a kitchen.", ru: "В квартире есть балкон и кухня.", uk: "У квартирі є балкон і кухня." }
-    explain: { en: "es gibt takes the Akkusativ: masculine ein → einen (einen Balkon); feminine eine does not change.", ru: "После es gibt всегда Akkusativ: в мужском роде ein → einen (einen Balkon), в женском eine не меняется.", uk: "Після es gibt завжди Akkusativ: у чоловічому роді ein → einen (einen Balkon), у жіночому eine не змінюється." }
+    explain: { en: 'After es gibt you need the accusative. Balkon is masculine: einen Balkon. Küche is feminine: eine Küche.', ru: 'После es gibt нужен Akkusativ. Balkon мужского рода: einen Balkon. Küche женского рода: eine Küche.', uk: 'Після es gibt потрібен Akkusativ. Balkon чоловічого роду: einen Balkon. Küche жіночого роду: eine Küche.' }
   - id: cloze-es-gibt-garten
     outcomes: [wohnen-beschreiben]
     type: cloze
@@ -38,7 +38,7 @@ items:
     instruction: { en: "Fill in the missing articles.", ru: "Вставьте пропущенные артикли.", uk: "Вставте пропущені артиклі." }
     text: "Es gibt {{einen}} Garten, aber {{der}} Garten ist klein."
     translation: { en: "There is a garden, but the garden is small.", ru: "Есть сад, но сад маленький.", uk: "Є сад, але сад маленький." }
-    explain: { en: "After es gibt the noun stands in the Akkusativ: einen Garten. As the subject of the next clause it is back in the Nominativ: der Garten.", ru: "После es gibt существительное стоит в Akkusativ: einen Garten. А в роли подлежащего оно снова в Nominativ: der Garten.", uk: "Після es gibt іменник стоїть в Akkusativ: einen Garten. А в ролі підмета він знову в Nominativ: der Garten." }
+    explain: { en: 'After es gibt you need the accusative: einen Garten. In the second part the garden is the subject: Der Garten ist klein.', ru: 'После es gibt нужен Akkusativ: einen Garten. Во второй части сад — подлежащее, поэтому der Garten ist klein.', uk: 'Після es gibt потрібен Akkusativ: einen Garten. У другій частині сад — підмет, тому der Garten ist klein.' }
   - id: cloze-es-gibt-fenster
     outcomes: [wohnen-beschreiben]
     type: cloze
@@ -46,7 +46,7 @@ items:
     instruction: { en: "Fill in the article after es gibt.", ru: "Вставьте артикль после es gibt.", uk: "Вставте артикль після es gibt." }
     text: "Im Schlafzimmer gibt es {{ein}} Fenster und {{einen}} Schrank."
     translation: { en: "In the bedroom there is a window and a wardrobe.", ru: "В спальне есть окно и шкаф.", uk: "У спальні є вікно і шафа." }
-    explain: { en: "Only the masculine article changes in the Akkusativ: einen Schrank. Neuter ein Fenster stays ein.", ru: "В Akkusativ меняется только мужской род: einen Schrank. Средний род не меняется: ein Fenster.", uk: "В Akkusativ змінюється лише чоловічий рід: einen Schrank. Середній рід не змінюється: ein Fenster." }
+    explain: { en: 'After es gibt you need the accusative. Fenster is neuter: ein Fenster. Schrank is masculine: einen Schrank.', ru: 'После es gibt нужен Akkusativ. Fenster среднего рода: ein Fenster. Schrank мужского рода: einen Schrank.', uk: 'Після es gibt потрібен Akkusativ. Fenster середнього роду: ein Fenster. Schrank чоловічого роду: einen Schrank.' }
   - id: match-zimmer-moebel
     outcomes: [wohnen-lage-sagen]
     type: match
@@ -56,14 +56,14 @@ items:
       - { left: "das Wohnzimmer", right: "das Sofa" }
       - { left: "die Küche", right: "der Tisch" }
       - { left: "der Flur", right: "der Schrank" }
-    explain: { en: "As in the article: Im Schlafzimmer steht ein Bett, im Wohnzimmer steht ein Sofa, in der Küche gibt es einen Tisch, im Flur steht ein Schrank.", ru: "Как в статье: Im Schlafzimmer steht ein Bett, im Wohnzimmer steht ein Sofa, in der Küche gibt es einen Tisch, im Flur steht ein Schrank.", uk: "Як у статті: Im Schlafzimmer steht ein Bett, im Wohnzimmer steht ein Sofa, in der Küche gibt es einen Tisch, im Flur steht ein Schrank." }
+    explain: { en: 'You sleep in the bedroom, so das Bett is there. Das Sofa is in the living room, der Tisch in the kitchen, der Schrank in the hall.', ru: 'В спальне стоит кровать — das Bett, в гостиной диван — das Sofa, на кухне стол — der Tisch, в коридоре шкаф — der Schrank.', uk: 'У спальні стоїть ліжко — das Bett, у вітальні диван — das Sofa, на кухні стіл — der Tisch, у коридорі шафа — der Schrank.' }
   - id: order-wohnzimmer
     outcomes: [wohnen-lage-sagen]
     type: order
     focus: verbzweit
     words: ["Im", "Wohnzimmer", "ist", "ein", "Sofa", "."]
     translation: { en: "There is a sofa in the living room.", ru: "В гостиной стоит диван.", uk: "У вітальні стоїть диван." }
-    explain: { en: "The location chunk Im Wohnzimmer fills position 1, so the verb ist stays second: Im Wohnzimmer ist ein Sofa.", ru: "Формула места Im Wohnzimmer занимает первую позицию, поэтому глагол ist остаётся на втором месте: Im Wohnzimmer ist ein Sofa.", uk: "Формула місця Im Wohnzimmer займає першу позицію, тому дієслово ist залишається на другому місці: Im Wohnzimmer ist ein Sofa." }
+    explain: { en: 'Im Wohnzimmer is first, so the verb ist comes second: Im Wohnzimmer ist ein Sofa.', ru: 'Im Wohnzimmer стоит первым, поэтому глагол ist идёт вторым: Im Wohnzimmer ist ein Sofa.', uk: 'Im Wohnzimmer стоїть першим, тому дієслово ist іде другим: Im Wohnzimmer ist ein Sofa.' }
   - id: mc-es-gibt-satz
     outcomes: [wohnen-beschreiben]
     type: mc
@@ -71,7 +71,7 @@ items:
     options: ["In der Wohnung gibt es einen Balkon.", "In der Wohnung ist Balkon.", "In der Wohnung gibt es ein Balkon."]
     correct: 0
     translation: { en: "Which sentence is correct? — There is a balcony in the apartment.", ru: "Какое предложение правильное? — В квартире есть балкон.", uk: "Яке речення правильне? — У квартирі є балкон." }
-    explain: { en: "'There is' = es gibt + Akkusativ, and a singular countable noun needs its article: einen Balkon (masculine).", ru: "«В квартире есть балкон» — это es gibt + Akkusativ, и артикль обязателен: einen Balkon. Вариант с ist и без артикля — калька с русского.", uk: "«У квартирі є балкон» — це es gibt + Akkusativ, і артикль обов'язковий: einen Balkon. Варіант з ist і без артикля — калька з української." }
+    explain: { en: '"There is a balcony" is es gibt einen Balkon. You need the article, and it is accusative: einen, not ein.', ru: '«Есть балкон» — это es gibt einen Balkon. Артикль здесь обязателен, и он стоит в Akkusativ: einen, а не ein.', uk: '«Є балкон» — це es gibt einen Balkon. Артикль тут обов''язковий, і він стоїть в Akkusativ: einen, а не ein.' }
   - id: mc-anzeige
     outcomes: [wohnen-anzeige-verstehen]
     type: mc
@@ -79,7 +79,7 @@ items:
     options: ["Die Wohnung kostet 700 Euro pro Monat.", "Die Wohnung hat zwei Schlafzimmer und ein Wohnzimmer.", "Die Wohnung ist ab Januar frei."]
     correct: 0
     translation: { en: "The ad says: 2-room apartment, 60 sqm, rent 700 euros, available from August. What is correct?", ru: "В объявлении: 2-Zimmer-Wohnung, 60 qm, Miete: 700 Euro, frei ab August. Что верно?", uk: "В оголошенні: 2-Zimmer-Wohnung, 60 qm, Miete: 700 Euro, frei ab August. Що правильно?" }
-    explain: { en: "Miete: 700 Euro is the monthly rent. A 2-Zimmer-Wohnung counts ALL rooms — a living room plus one bedroom, not two bedrooms.", ru: "Miete: 700 Euro — плата за месяц. 2-Zimmer-Wohnung считает ВСЕ комнаты: гостиная плюс одна спальня, а не две спальни.", uk: "Miete: 700 Euro — плата за місяць. 2-Zimmer-Wohnung рахує ВСІ кімнати: вітальня плюс одна спальня, а не дві спальні." }
+    explain: { en: 'Miete is the rent for a month. In "2-Zimmer-Wohnung" the living room counts too: one living room and one bedroom.', ru: 'Miete — это плата за месяц. В «2-Zimmer-Wohnung» считают и гостиную: одна гостиная и одна спальня.', uk: 'Miete — це плата за місяць. У «2-Zimmer-Wohnung» рахують і вітальню: одна вітальня й одна спальня.' }
   - id: translate-balkon
     outcomes: [wohnen-beschreiben]
     type: translate
@@ -92,7 +92,7 @@ items:
     answer: "In der Wohnung gibt es einen Balkon."
     key_tokens: ["einen"]
     accept: ["Es gibt einen Balkon in der Wohnung."]
-    explain: { en: "'There is' = es gibt + Akkusativ: einen Balkon. Don't build it with ist.", ru: "«Есть» здесь — оборот es gibt + Akkusativ: einen Balkon. Вариант с ist и без артикля — калька с русского.", uk: "«Є» тут — зворот es gibt + Akkusativ: einen Balkon. Варіант з ist і без артикля — калька з української." }
+    explain: { en: 'After es gibt you need the accusative. Balkon is masculine, so it is einen Balkon.', ru: 'После es gibt нужен Akkusativ. Balkon мужского рода, поэтому einen Balkon.', uk: 'Після es gibt потрібен Akkusativ. Balkon чоловічого роду, тому einen Balkon.' }
   - id: translate-bad
     outcomes: [wohnen-beschreiben]
     type: translate
@@ -103,7 +103,7 @@ items:
     answer: "Das Bad ist klein und dunkel."
     key_tokens: ["ist"]
     accept: ["Das Badezimmer ist klein und dunkel."]
-    explain: { en: "After ist the adjective never changes its form: klein, dunkel.", ru: "Глагол ist обязателен: по-русски «ванная маленькая» — без глагола, по-немецки так нельзя. Прилагательное после ist не меняется.", uk: "Дієслово ist обов'язкове: українською «ванна маленька» — без дієслова, німецькою так не можна. Прикметник після ist не змінюється." }
+    explain: { en: 'Bad is neuter: das Bad. After ist the adjective has no ending: klein und dunkel.', ru: 'По-русски говорят «ванная маленькая» без глагола, а по-немецки нужно ist. Прилагательное после ist не меняется: klein und dunkel.', uk: 'Українською кажуть «ванна маленька» без дієслова, а німецькою потрібне ist. Прикметник після ist не змінюється: klein und dunkel.' }
   - id: schreiben-meine-wohnung
     outcomes: [wohnen-beschreiben]
     type: write
@@ -113,8 +113,8 @@ items:
       - { en: "Say how many rooms your apartment has.", ru: "Скажите, сколько комнат в вашей квартире.", uk: "Скажіть, скільки кімнат у вашій квартирі." }
       - { en: "Use es gibt + Akkusativ at least once (Es gibt einen Balkon).", ru: "Хотя бы раз используйте es gibt + Akkusativ (Es gibt einen Balkon).", uk: "Принаймні раз використайте es gibt + Akkusativ (Es gibt einen Balkon)." }
       - { en: "Describe one room with sein + adjective (Das Bad ist klein).", ru: "Опишите одну комнату через sein + прилагательное (Das Bad ist klein).", uk: "Опишіть одну кімнату через sein + прикметник (Das Bad ist klein)." }
-      - { en: "Say where one piece of furniture is, using a fixed chunk (Im Wohnzimmer steht …).", ru: "Скажите, где стоит один предмет мебели, — готовой формулой (Im Wohnzimmer steht …).", uk: "Скажіть, де стоїть один предмет меблів, — готовою формулою (Im Wohnzimmer steht …)." }
+      - { en: 'Say where one piece of furniture is (Im Wohnzimmer steht …).', ru: 'Скажите, где стоит один предмет мебели (Im Wohnzimmer steht …).', uk: 'Скажіть, де стоїть один предмет меблів (Im Wohnzimmer steht …).' }
     min_words: 20
     model_answer: "Meine Wohnung hat drei Zimmer. Es gibt einen Balkon und eine Küche. Das Wohnzimmer ist groß und hell. Im Wohnzimmer steht ein Sofa."
     model_translation: { en: "My apartment has three rooms. There is a balcony and a kitchen. The living room is big and bright. In the living room there is a sofa.", ru: "В моей квартире три комнаты. Есть балкон и кухня. Гостиная большая и светлая. В гостиной стоит диван.", uk: "У моїй квартирі три кімнати. Є балкон і кухня. Вітальня велика і світла. У вітальні стоїть диван." }
-    explain: { en: "Three tools: haben / es gibt for what exists, sein + adjective for what it is like, and the fixed im / in der chunks for where things stand.", ru: "Три инструмента: haben / es gibt — что имеется, sein + прилагательное — какое оно, и готовые формулы im / in der — где что стоит.", uk: "Три інструменти: haben / es gibt — що є, sein + прикметник — яке воно, і готові формули im / in der — де що стоїть." }
+    explain: { en: 'Say what there is with es gibt: Es gibt einen Balkon. Say what it is like with sein: Das Wohnzimmer ist hell.', ru: 'О том, что есть в квартире, говорят с es gibt: Es gibt einen Balkon. О том, какая она, — с sein: Das Wohnzimmer ist hell.', uk: 'Про те, що є у квартирі, кажуть з es gibt: Es gibt einen Balkon. Про те, яка вона, — з sein: Das Wohnzimmer ist hell.' }

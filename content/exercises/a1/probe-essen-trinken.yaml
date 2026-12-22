@@ -21,7 +21,7 @@ items:
     outcomes: [essen-bestellen]
     type: translate
     focus: akkusativ-artikel
-    revision: 2
+    revision: 3
     instruction:
       en: Translate into German. Use the indefinite article (ein-).
       ru: Переведите на немецкий. Используйте неопределённый артикль (ein-).
@@ -33,16 +33,21 @@ items:
     key_tokens: ["einen", "ein"]
     accept:
       - "Ich nehme einen Salat und ein Wasser, bitte."
+      - "Ich möchte bitte einen Salat und ein Wasser."
+      - "Ich hätte gern einen Salat und ein Wasser, bitte."
+      - "Ich hätte gerne einen Salat und ein Wasser, bitte."
+      - "Ich hätte gern einen Salat und ein Wasser."
+      - "Ich hätte gerne einen Salat und ein Wasser."
     explain:
-      en: "möchte is the polite way to order, and what you order is an accusative object: der Salat → einen Salat, while das Wasser keeps ein."
-      ru: "möchte — вежливая форма заказа, а то, что вы заказываете, стоит в винительном падеже: der Salat → einen Salat, а das Wasser сохраняет ein."
-      uk: "möchte — ввічлива форма замовлення, а те, що ви замовляєте, стоїть у знахідному відмінку: der Salat → einen Salat, а das Wasser зберігає ein."
+      en: 'What you order is in the accusative. Salat is masculine: einen Salat. Wasser is neuter: ein Wasser.'
+      ru: 'То, что вы заказываете, стоит в Akkusativ. Salat мужского рода: einen Salat. Wasser среднего рода: ein Wasser.'
+      uk: 'Те, що ви замовляєте, стоїть в Akkusativ. Salat чоловічого роду: einen Salat. Wasser середнього роду: ein Wasser.'
 
   - id: variant-b
     outcomes: [essen-bestellen]
     type: translate
     focus: akkusativ-artikel
-    revision: 2
+    revision: 3
     instruction:
       en: Translate into German. Use the indefinite article (ein-).
       ru: Переведите на немецкий. Используйте неопределённый артикль (ein-).
@@ -52,16 +57,18 @@ items:
     prompt_uk: "Ми замовляємо вино і сосиску."
     answer: "Wir bestellen einen Wein und eine Wurst."
     key_tokens: ["einen", "eine"]
+    accept:
+      - "Wir bestellen einen Wein und ein Würstchen."
     explain:
-      en: "bestellen is the third ordering verb next to möchte and nehmen, and what is ordered is always an accusative object. Only the masculine article moves: der Wein → einen Wein, while die Wurst keeps eine."
-      ru: "bestellen — третий глагол заказа наряду с möchte и nehmen, и заказанное всегда стоит в винительном падеже. Форму меняет только мужской род: der Wein → einen Wein, а die Wurst сохраняет eine."
-      uk: "bestellen — третє дієслово замовлення поряд з möchte і nehmen, і замовлене завжди стоїть у знахідному відмінку. Форму змінює лише чоловічий рід: der Wein → einen Wein, а die Wurst зберігає eine."
+      en: 'After bestellen you need the accusative. Wein is masculine: einen Wein. Wurst is feminine: eine Wurst.'
+      ru: 'После bestellen нужен Akkusativ. Wein мужского рода: einen Wein. Wurst женского рода: eine Wurst.'
+      uk: 'Після bestellen потрібен Akkusativ. Wein чоловічого роду: einen Wein. Wurst жіночого роду: eine Wurst.'
 
   - id: variant-c
     outcomes: [essen-bestellen]
     type: translate
     focus: akkusativ-artikel
-    revision: 2
+    revision: 3
     instruction:
       en: Translate into German. Use the indefinite article (ein-) for the drink.
       ru: Переведите на немецкий. Для напитка используйте неопределённый артикль (ein-).
@@ -71,7 +78,14 @@ items:
     prompt_uk: "Я хотів би каву без цукру, будь ласка."
     answer: "Ich möchte einen Kaffee ohne Zucker, bitte."
     key_tokens: ["einen"]
+    accept:
+      - "Ich möchte bitte einen Kaffee ohne Zucker."
+      - "Ich nehme einen Kaffee ohne Zucker, bitte."
+      - "Ich hätte gern einen Kaffee ohne Zucker, bitte."
+      - "Ich hätte gerne einen Kaffee ohne Zucker, bitte."
+      - "Ich hätte gern einen Kaffee ohne Zucker."
+      - "Ich hätte gerne einen Kaffee ohne Zucker."
     explain:
-      en: "der Kaffee is the object of möchte, so it appears as einen Kaffee. After ohne, Zucker stands with no article at all — a mass noun ordered as a plain quantity needs none."
-      ru: "der Kaffee — дополнение при möchte, поэтому в заказе он звучит как einen Kaffee. После ohne слово Zucker идёт вообще без артикля: с неисчисляемым существительным он здесь не нужен."
-      uk: "der Kaffee — додаток при möchte, тому в замовленні він звучить як einen Kaffee. Після ohne слово Zucker іде взагалі без артикля: з незлічуваним іменником він тут не потрібен."
+      en: 'What you order is in the accusative: einen Kaffee. After ohne there is no article here: ohne Zucker.'
+      ru: 'То, что вы заказываете, стоит в Akkusativ: einen Kaffee. После ohne артикль здесь не нужен: ohne Zucker.'
+      uk: 'Те, що ви замовляєте, стоїть в Akkusativ: einen Kaffee. Після ohne артикль тут не потрібен: ohne Zucker.'

@@ -14,14 +14,14 @@ items:
       - { left: "die Tochter", right: "der Sohn" }
       - { left: "die Schwester", right: "der Bruder" }
       - { left: "die Großmutter", right: "der Großvater" }
-    explain: { en: "Match each family member to the male counterpart. Learn the nouns together with their article: the female family words take die, their counterparts der.", ru: "Соедините каждого члена семьи с парным словом мужского рода. Учите слова вместе с артиклем: женские — с die, парные мужские — с der.", uk: "З'єднайте кожного члена сім'ї з парним словом чоловічого роду. Вчіть слова разом з артиклем: жіночі — з die, парні чоловічі — з der." }
+    explain: { en: 'Learn the pairs with their articles: die Mutter – der Vater, die Tochter – der Sohn, die Schwester – der Bruder.', ru: 'Учите эти слова парами и с артиклем: die Mutter — der Vater, die Tochter — der Sohn, die Schwester — der Bruder.', uk: 'Вчіть ці слова парами й з артиклем: die Mutter — der Vater, die Tochter — der Sohn, die Schwester — der Bruder.' }
   - id: cloze-possessives
     outcomes: [familie-vorstellen]
     type: cloze
     focus: possessivartikel
     text: "Das ist {{mein}} Bruder Leo und das ist {{meine}} Schwester Mia."
     translation: { en: "This is my brother Leo and this is my sister Mia.", ru: "Это мой брат Лео, а это моя сестра Миа.", uk: "Це мій брат Лео, а це моя сестра Мія." }
-    explain: { en: "Bruder is masculine: mein. Schwester is feminine: meine.", ru: "Bruder мужского рода: mein. Schwester женского рода: meine.", uk: "Bruder чоловічого роду: mein. Schwester жіночого роду: meine." }
+    explain: { en: 'Bruder is masculine: mein Bruder. Schwester is feminine: meine Schwester, with -e.', ru: 'Bruder мужского рода: mein Bruder. Schwester женского рода: meine Schwester, с окончанием -e.', uk: 'Bruder чоловічого роду: mein Bruder. Schwester жіночого роду: meine Schwester, із закінченням -e.' }
   - id: mc-owner
     outcomes: [familie-vorstellen]
     type: mc
@@ -30,20 +30,20 @@ items:
     options: ["seine", "ihre", "deine"]
     correct: 0
     translation: { en: "Paul shows a photo: This is his mother.", ru: "Пауль показывает фотографию: Это его мама.", uk: "Пауль показує фотографію: Це його мама." }
-    explain: { en: "Paul is the male owner and Mutter is feminine: seine Mutter.", ru: "Владелец — Пауль, Mutter женского рода: seine Mutter.", uk: "Власник — Пауль, Mutter жіночого роду: seine Mutter." }
+    explain: { en: 'It is Paul''s mother, so "his" is sein. Mutter is feminine, so you add -e: seine Mutter.', ru: 'Это мама Пауля, поэтому «его» — sein. Mutter женского рода, отсюда окончание -e: seine Mutter.', uk: 'Це мама Пауля, тому «його» — sein. Mutter жіночого роду, звідси закінчення -e: seine Mutter.' }
   - id: order-description
     outcomes: [menschen-beschreiben]
     type: order
     focus: kopula-sein
     words: ["Meine", "Schwester", "ist", "sehr", "freundlich", "."]
     translation: { en: "My sister is very friendly.", ru: "Моя сестра очень дружелюбная.", uk: "Моя сестра дуже привітна." }
-    explain: { en: "The conjugated verb ist stays in position 2: Meine Schwester ist …", ru: "Спрягаемый глагол ist стоит на втором месте: Meine Schwester ist …", uk: "Відмінюване дієслово ist стоїть на другому місці: Meine Schwester ist …" }
+    explain: { en: 'Meine Schwester is the subject and stands first. The verb ist comes second: Meine Schwester ist sehr freundlich.', ru: 'Сначала стоит подлежащее Meine Schwester, потом глагол ist. По-русски глагола здесь нет, а по-немецки он обязателен.', uk: 'Спочатку стоїть підмет Meine Schwester, потім дієслово ist. Українською дієслова тут немає, а німецькою воно обов''язкове.' }
   - id: cloze-professions
     outcomes: [menschen-beschreiben]
     type: cloze
     text: "Jonas ist {{Lehrer}}. Nina ist {{Lehrerin}}."
     translation: { en: "Jonas is a teacher. Nina is a teacher.", ru: "Йонас — учитель. Нина — учительница.", uk: "Йонас — учитель. Ніна — вчителька." }
-    explain: { en: "Many feminine occupation names add -in: Lehrer → Lehrerin.", ru: "Многие профессии женского рода получают -in: Lehrer → Lehrerin.", uk: "Багато назв професій жіночого роду отримують -in: Lehrer → Lehrerin." }
+    explain: { en: 'For a woman, many jobs have the ending -in: Lehrer, Lehrerin. There is no article here.', ru: 'Когда говорят о женщине, у многих профессий появляется -in: Lehrer — Lehrerin. Артикля здесь нет.', uk: 'Коли говорять про жінку, у багатьох професій з''являється -in: Lehrer — Lehrerin. Артикля тут немає.' }
   - id: translate-person
     outcomes: [menschen-beschreiben]
     type: translate
@@ -53,7 +53,7 @@ items:
     answer: "Mein Vater ist Ingenieur. Er ist ruhig und freundlich."
     accept: ["Mein Vater ist Ingenieur. Er ist freundlich und ruhig."]
     key_tokens: ["Vater", "Ingenieur", "ruhig", "freundlich"]
-    explain: { en: "Use mein Vater, then ist + occupation without an article, and ist + adjectives.", ru: "Используйте mein Vater, затем ist + профессия без артикля и ist + прилагательные.", uk: "Вживайте mein Vater, далі ist + професія без артикля та ist + прикметники." }
+    explain: { en: 'Before a job after sein there is no article: Mein Vater ist Ingenieur. English says "an engineer".', ru: 'Глагол ist нужен в обоих предложениях: Mein Vater ist Ingenieur. Er ist ruhig. Перед профессией артикля нет.', uk: 'Дієслово ist потрібне в обох реченнях: Mein Vater ist Ingenieur. Er ist ruhig. Перед професією артикля немає.' }
   - id: audio-family
     outcomes: [familie-verstehen]
     type: audio-comprehension
@@ -69,7 +69,7 @@ items:
     options: ["Eva", "Tim", "Lena"]
     correct: 0
     translation: { en: "Who works as a teacher?", ru: "Кто работает учительницей?", uk: "Хто працює вчителькою?" }
-    explain: { en: "Lena says that her sister Eva works as a teacher.", ru: "Лена говорит, что её сестра Ева работает учительницей.", uk: "Лена каже, що її сестра Ева працює вчителькою." }
+    explain: { en: 'Lena says about her sister Eva: Sie arbeitet als Lehrerin. Her brother Tim is a cook: Er ist Koch.', ru: 'Лена говорит о сестре Еве: Sie arbeitet als Lehrerin. Её брат Тим — повар: Er ist Koch.', uk: 'Лена каже про сестру Еву: Sie arbeitet als Lehrerin. Її брат Тім — кухар: Er ist Koch.' }
   - id: mc-description
     outcomes: [familie-verstehen]
     type: mc
@@ -77,7 +77,7 @@ items:
     options: ["Der Mann ist groß und hat kurze braune Haare.", "Die Frau ist klein und hat lange Haare.", "Das Kind ist blond und klein."]
     correct: 0
     translation: { en: "Which description matches?", ru: "Какое описание подходит?", uk: "Який опис підходить?" }
-    explain: { en: "The sentence describes a tall man with short brown hair.", ru: "В предложении описан высокий мужчина с короткими каштановыми волосами.", uk: "У реченні описано високого чоловіка з коротким каштановим волоссям." }
+    explain: { en: 'Er is a man. He is tall (groß) and has short brown hair (kurze braune Haare).', ru: 'Er — это мужчина. Он высокий (groß), и у него короткие каштановые волосы (kurze braune Haare).', uk: 'Er — це чоловік. Він високий (groß), і в нього коротке каштанове волосся (kurze braune Haare).' }
   - id: write-family-card
     outcomes: [familie-vorstellen, menschen-beschreiben]
     type: write
@@ -91,4 +91,4 @@ items:
     min_words: 18
     model_answer: "Das ist meine Schwester Katja. Sie ist Ingenieurin. Sie arbeitet in Köln. Katja ist ruhig und hat lange braune Haare."
     model_translation: { en: "This is my sister Katja. She is an engineer. She works in Cologne. Katja is calm and has long brown hair.", ru: "Это моя сестра Катя. Она инженер. Она работает в Кёльне. Катя спокойная, у неё длинные каштановые волосы.", uk: "Це моя сестра Катя. Вона інженерка. Вона працює в Кельні. Катя спокійна, у неї довге каштанове волосся." }
-    explain: { en: "Use possessive + family noun, ist for occupation/character and hat for a visible feature.", ru: "Используйте притяжательное слово с родством, ist для профессии/характера и hat для внешнего признака.", uk: "Вживайте присвійне слово з назвою спорідненості, ist для професії/характеру та hat для зовнішньої ознаки." }
+    explain: { en: 'Use ist for the job and the character: Sie ist Ingenieurin. Sie ist ruhig. Use hat for the hair: Sie hat braune Haare.', ru: 'О профессии и характере говорят с ist: Sie ist Ingenieurin. Sie ist ruhig. О волосах — с hat: Sie hat braune Haare.', uk: 'Про професію й характер кажуть з ist: Sie ist Ingenieurin. Sie ist ruhig. Про волосся — з hat: Sie hat braune Haare.' }

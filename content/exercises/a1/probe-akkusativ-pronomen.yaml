@@ -9,37 +9,42 @@ arming:
   - a1/akkusativ-praepositionen-pronomen::mc-schwester-sie
 items:
   - id: variant-a
+    revision: 2
     outcomes: [akkusativ-objekte]
     type: translate
     focus: akkusativ-pronomen
-    instruction: {en: "Replace the repeated noun with a pronoun and translate.", ru: "Замените повтор существительного местоимением и переведите.", uk: "Замініть повтор іменника займенником і перекладіть."}
+    instruction: {en: 'Translate into German. In the second sentence use a pronoun.', ru: 'Переведите на немецкий. Во втором предложении используйте местоимение.', uk: 'Перекладіть німецькою. У другому реченні вживайте займенник.'}
     prompt_en: "The key? I am looking for it."
     prompt_ru: "Ключ? Я его ищу."
     prompt_uk: "Ключ? Я його шукаю."
     answer: "Der Schlüssel? Ich suche ihn."
     key_tokens: ["ihn"]
-    explain: {en: "der Schlüssel becomes er as a subject, but ihn as the direct object of suchen.", ru: "der Schlüssel заменяется на er как подлежащее, но на ihn как прямое дополнение при suchen.", uk: "der Schlüssel замінюється на er як підмет, але на ihn як прямий додаток при suchen."}
+    accept:
+      - "Den Schlüssel? Ich suche ihn."
+    explain: {en: 'Schlüssel is masculine, so the pronoun is er, not es. After suchen it is in the accusative: Ich suche ihn.', ru: 'Schlüssel мужского рода, значит, er. После suchen нужен Akkusativ, и er меняется на ihn: Ich suche ihn.', uk: 'Schlüssel чоловічого роду, отже, er. Після suchen потрібен Akkusativ, і er змінюється на ihn: Ich suche ihn.'}
   - id: variant-b
+    revision: 2
     outcomes: [akkusativ-objekte]
     type: translate
     focus: akkusativ-pronomen
-    instruction: {en: "Translate with an accusative pronoun.", ru: "Переведите с местоимением в Akkusativ.", uk: "Перекладіть із займенником в Akkusativ."}
+    instruction: {en: 'Translate into German. You are talking to a friend.', ru: 'Переведите на немецкий. Вы говорите с другом.', uk: 'Перекладіть німецькою. Ви говорите з другом.'}
     prompt_en: "Can you hear me?"
     prompt_ru: "Ты меня слышишь?"
     prompt_uk: "Ти мене чуєш?"
     answer: "Hörst du mich?"
     accept: ["Kannst du mich hören?"]
     key_tokens: ["mich"]
-    explain: {en: "The speaker is the object of hören: ich becomes mich.", ru: "Говорящий — дополнение при hören: ich превращается в mich.", uk: "Мовець — додаток при hören: ich перетворюється на mich."}
+    explain: {en: 'You is the subject du. The person you hear is in the accusative: ich becomes mich.', ru: 'Подлежащее здесь du. Слышат меня, поэтому нужен Akkusativ: ich меняется на mich.', uk: 'Підмет тут du. Чують мене, тому потрібен Akkusativ: ich змінюється на mich.'}
   - id: variant-c
+    revision: 2
     outcomes: [akkusativ-objekte]
     type: translate
     focus: akkusativ-pronomen
-    instruction: {en: "Translate with an accusative pronoun.", ru: "Переведите с местоимением в Akkusativ.", uk: "Перекладіть із займенником в Akkusativ."}
+    instruction: {en: 'Translate into German. You are talking to a friend.', ru: 'Переведите на немецкий. Вы говорите с другом.', uk: 'Перекладіть німецькою. Ви говорите з другом.'}
     prompt_en: "We are visiting you today."
     prompt_ru: "Мы сегодня навещаем тебя."
     prompt_uk: "Ми сьогодні відвідуємо тебе."
     answer: "Wir besuchen dich heute."
     accept: ["Heute besuchen wir dich."]
     key_tokens: ["dich"]
-    explain: {en: "Informal du becomes dich when the person is the direct object of besuchen.", ru: "Неформальное du превращается в dich, когда человек — прямое дополнение при besuchen.", uk: "Неформальне du перетворюється на dich, коли людина — прямий додаток при besuchen."}
+    explain: {en: 'Wir is the subject. The person we visit is in the accusative: du becomes dich.', ru: 'Подлежащее здесь wir. Навещаем мы тебя, поэтому нужен Akkusativ: du меняется на dich.', uk: 'Підмет тут wir. Відвідуємо ми тебе, тому потрібен Akkusativ: du змінюється на dich.'}

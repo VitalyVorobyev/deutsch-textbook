@@ -7,36 +7,57 @@ arming:
   - a1/freizeit-koennen::translate-gern-fussball
 items:
   - id: variant-a
+    revision: 2
     outcomes: [freizeit-hobbys]
     type: translate
     focus: gern-moegen
-    instruction: {en: "Translate with gern.", ru: "Переведите с gern.", uk: "Перекладіть із gern."}
+    instruction: {en: 'Translate into German. Use gern.', ru: 'Переведите на немецкий. Используйте gern.', uk: 'Перекладіть німецькою. Вживайте gern.'}
     prompt_en: "I like cooking on Sundays."
     prompt_ru: "Я люблю готовить по воскресеньям."
     prompt_uk: "Я люблю готувати щонеділі."
     answer: "Ich koche sonntags gern."
-    accept: ["Sonntags koche ich gern."]
+    accept: ["Sonntags koche ich gern.", "Ich koche sonntags gerne.", "Ich koche am Sonntag gern.", "Ich koche am Sonntag gerne.", "Ich koche gern sonntags.", "Ich koche gern am Sonntag.", "Ich koche gerne sonntags.", "Ich koche gerne am Sonntag.", "Sonntags koche ich gerne.", "Am Sonntag koche ich gern.", "Am Sonntag koche ich gerne."]
     key_tokens: ["koche", "gern"]
-    explain: {en: "gern modifies the activity expressed by the verb: ich koche gern. It is not an adjective before a noun.", ru: "gern характеризует действие глагола: ich koche gern. Это не прилагательное перед существительным.", uk: "gern характеризує дію дієслова: ich koche gern. Це не прикметник перед іменником."}
+    explain: {en: '"I like cooking" is ich koche gern: you conjugate the activity and add gern.', ru: '«Я люблю готовить» — ich koche gern. Глагол называет само занятие, а gern показывает, что оно нравится.', uk: '«Я люблю готувати» — ich koche gern. Дієслово називає саме заняття, а gern показує, що воно подобається.'}
   - id: variant-b
+    revision: 2
     outcomes: [freizeit-hobbys]
     type: translate
     focus: gern-moegen
-    instruction: {en: "Translate with gern.", ru: "Переведите с gern.", uk: "Перекладіть із gern."}
+    instruction: {en: 'Translate into German. Use gern.', ru: 'Переведите на немецкий. Используйте gern.', uk: 'Перекладіть німецькою. Вживайте gern.'}
     prompt_en: "Mila likes listening to music."
     prompt_ru: "Мила любит слушать музыку."
     prompt_uk: "Міла любить слухати музику."
     answer: "Mila hört gern Musik."
     key_tokens: ["hört", "gern"]
-    explain: {en: "German can express liking the activity without a separate verb meaning like: hört gern.", ru: "Немецкий может выразить любовь к действию без отдельного глагола «любить»: hört gern.", uk: "Німецька може виразити любов до дії без окремого дієслова «любити»: hört gern."}
+    accept:
+      - "Mila hört gerne Musik."
+    explain: {en: '"Likes listening" is hört gern. You do not translate "likes" with a second verb.', ru: '«Любит слушать» — hört gern. Второй глагол для слова «любит» не нужен.', uk: '«Любить слухати» — hört gern. Друге дієслово для слова «любить» не потрібне.'}
   - id: variant-c
+    revision: 2
     outcomes: [freizeit-hobbys]
     type: translate
     focus: gern-moegen
-    instruction: {en: "Translate the contrast with lieber.", ru: "Переведите противопоставление с lieber.", uk: "Перекладіть протиставлення з lieber."}
+    instruction: {en: 'Translate into German. Use gern and lieber.', ru: 'Переведите на немецкий. Используйте gern и lieber.', uk: 'Перекладіть німецькою. Вживайте gern і lieber.'}
     prompt_en: "I like walking, but I prefer cycling."
     prompt_ru: "Я люблю гулять, но больше люблю ездить на велосипеде."
     prompt_uk: "Я люблю гуляти, але більше люблю їздити велосипедом."
     answer: "Ich gehe gern spazieren, aber ich fahre lieber Fahrrad."
     key_tokens: ["gern", "lieber"]
-    explain: {en: "gern marks a liked activity; lieber compares it with a preferred activity.", ru: "gern обозначает приятное действие, а lieber — действие, которому отдают предпочтение.", uk: "gern позначає приємну дію, а lieber — дію, якій віддають перевагу."}
+    accept:
+      - "Ich gehe gern spazieren, aber ich fahre lieber Rad."
+      - "Ich gehe gern spazieren, aber ich fahre lieber mit dem Fahrrad."
+      - "Ich gehe gern spazieren, aber ich fahre lieber mit dem Rad."
+      - "Ich gehe gern spazieren, aber fahre lieber Fahrrad."
+      - "Ich gehe gern spazieren, aber fahre lieber Rad."
+      - "Ich gehe gern spazieren, aber fahre lieber mit dem Fahrrad."
+      - "Ich gehe gern spazieren, aber fahre lieber mit dem Rad."
+      - "Ich gehe gerne spazieren, aber ich fahre lieber Fahrrad."
+      - "Ich gehe gerne spazieren, aber ich fahre lieber Rad."
+      - "Ich gehe gerne spazieren, aber ich fahre lieber mit dem Fahrrad."
+      - "Ich gehe gerne spazieren, aber ich fahre lieber mit dem Rad."
+      - "Ich gehe gerne spazieren, aber fahre lieber Fahrrad."
+      - "Ich gehe gerne spazieren, aber fahre lieber Rad."
+      - "Ich gehe gerne spazieren, aber fahre lieber mit dem Fahrrad."
+      - "Ich gehe gerne spazieren, aber fahre lieber mit dem Rad."
+    explain: {en: 'Gern shows that you like something. Lieber shows that you like something else more: Ich fahre lieber Fahrrad.', ru: 'Gern значит, что занятие нравится, а lieber — что другое нравится больше: Ich fahre lieber Fahrrad.', uk: 'Gern означає, що заняття подобається, а lieber — що інше подобається більше: Ich fahre lieber Fahrrad.'}

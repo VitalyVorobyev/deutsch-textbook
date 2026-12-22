@@ -25,11 +25,12 @@ items:
       - "Die Wohnung ist hell und groß."
     key_tokens: ["ist"]
     explain:
-      en: "die Wohnung (the -ung ending is always feminine), and the linking verb is compulsory: die Wohnung ist groß."
-      ru: "die Wohnung (окончание -ung всегда женского рода), и глагол-связка обязателен: die Wohnung ist groß — по-русски «квартира большая» обходится без «есть», по-немецки нет."
-      uk: "die Wohnung (закінчення -ung завжди жіночого роду), і дієслово-зв'язка обов'язкове: die Wohnung ist groß — українською «квартира велика» обходиться без «є», німецькою ні."
+      en: 'Nouns with the suffix -ung are feminine: die Wohnung. After ist the adjectives have no ending: groß und hell.'
+      ru: 'По-русски говорят «квартира большая» без глагола, а по-немецки нужно ist: Die Wohnung ist groß und hell.'
+      uk: 'Українською кажуть «квартира велика» без дієслова, а німецькою потрібне ist: Die Wohnung ist groß und hell.'
 
   - id: uebersetzen-es-gibt-kueche
+    revision: 2
     outcomes: [wohnen-beschreiben, wohnen-lage-sagen]
     type: translate
     focus: akkusativ-artikel
@@ -42,10 +43,13 @@ items:
     prompt_uk: "Тут є сад і кухня."
     answer: "Es gibt einen Garten und eine Küche."
     key_tokens: ["einen"]
+    accept:
+      - "Hier gibt es einen Garten und eine Küche."
+      - "Es gibt hier einen Garten und eine Küche."
     explain:
-      en: "es gibt always takes an accusative object — but the accusative only *shows* on masculine nouns. der Garten is masculine, so ein becomes einen. die Küche is feminine, and eine stays eine: nothing happens to it. That asymmetry is the whole rule. The accusative is not an ending you add everywhere; it is a form that surfaces on der-words and hides on the others."
-      ru: "После es gibt всегда стоит винительный падеж — но виден он только у существительных мужского рода. der Garten — мужской род, поэтому ein превращается в einen. die Küche — женский, и eine остаётся eine: с ней не происходит ничего. В этой асимметрии и состоит всё правило. Винительный падеж — не окончание, которое дописывают ко всему подряд, а форма, которая проявляется у слов с der и прячется у остальных."
-      uk: "Після es gibt завжди стоїть знахідний відмінок — але видно його лише в іменників чоловічого роду. der Garten — чоловічий рід, тому ein перетворюється на einen. die Küche — жіночий, і eine залишається eine: з нею не відбувається нічого. У цій асиметрії і полягає все правило. Знахідний відмінок — не закінчення, яке дописують до всього поспіль, а форма, яка проявляється у слів із der і ховається в решти."
+      en: 'After es gibt you need the accusative. Garten is masculine: einen Garten. Küche is feminine, and eine does not change.'
+      ru: 'После es gibt нужен Akkusativ. Garten мужского рода: einen Garten. Küche женского рода, и eine не меняется.'
+      uk: 'Після es gibt потрібен Akkusativ. Garten чоловічого роду: einen Garten. Küche жіночого роду, і eine не змінюється.'
 
   - id: cloze-wohnung-zimmer
     outcomes: [wohnen-lage-sagen, wohnen-beschreiben]
@@ -57,6 +61,6 @@ items:
       uk: Вставте правильний артикль.
     text: "{{Die}} Küche ist klein. {{Das}} Bad ist neu. {{Der}} Balkon ist groß."
     explain:
-      en: "Three rooms, three genders — they must simply be learned with the noun: die Küche, das Bad, der Balkon."
-      ru: "Три комнаты — три рода. Их нужно заучивать вместе с существительным: die Küche, das Bad, der Balkon."
-      uk: "Три кімнати — три роди. Їх треба заучувати разом з іменником: die Küche, das Bad, der Balkon."
+      en: 'Learn the nouns with their articles: die Küche, das Bad, der Balkon.'
+      ru: 'Учите эти слова сразу с артиклем: die Küche, das Bad, der Balkon.'
+      uk: 'Вчіть ці слова одразу з артиклем: die Küche, das Bad, der Balkon.'

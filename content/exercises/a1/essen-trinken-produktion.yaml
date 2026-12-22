@@ -20,9 +20,9 @@ items:
       - { left: "ein Stück", right: "Kuchen" }
       - { left: "ein Kilo", right: "Äpfel" }
     explain:
-      en: "You buy liquids by the bottle (eine Flasche Wasser), cake by the piece (ein Stück Kuchen) and fruit by weight (ein Kilo Äpfel). German puts the two nouns directly next to each other — no 'of': eine Flasche Wasser."
-      ru: "Жидкости покупают бутылками (eine Flasche Wasser), пирог — кусками (ein Stück Kuchen), фрукты — на вес (ein Kilo Äpfel). Немецкий ставит два существительных подряд: eine Flasche Wasser — второе слово не меняется, никакого родительного падежа, как в «бутылка воды»."
-      uk: "Рідини купують пляшками (eine Flasche Wasser), пиріг — шматками (ein Stück Kuchen), фрукти — на вагу (ein Kilo Äpfel). Німецька ставить два іменники поспіль: eine Flasche Wasser — друге слово не змінюється, жодного родового відмінка, як в «пляшка води»."
+      en: 'German has no word for "of" here: eine Flasche Wasser, ein Stück Kuchen, ein Kilo Äpfel.'
+      ru: 'Второе слово стоит сразу после первого и не меняется: eine Flasche Wasser — «бутылка воды», ein Kilo Äpfel — «килограмм яблок».'
+      uk: 'Друге слово стоїть одразу після першого й не змінюється: eine Flasche Wasser — «пляшка води», ein Kilo Äpfel — «кілограм яблук».'
 
   - id: cloze-nehmen
     outcomes: [essen-service-bezahlen]
@@ -38,9 +38,9 @@ items:
       ru: Я возьму кофе и кусок пирога.
       uk: Я візьму каву і шматок пирога.
     explain:
-      en: "nehmen takes the accusative: der Kaffee → einen Kaffee. Only masculine changes — neuter ein Stück stays ein."
-      ru: "После nehmen — Akkusativ: der Kaffee → einen Kaffee. Меняется только мужской род; средний род не меняется: ein Stück."
-      uk: "Після nehmen — Akkusativ: der Kaffee → einen Kaffee. Змінюється лише чоловічий рід; середній рід не змінюється: ein Stück."
+      en: 'After nehmen you need the accusative. Kaffee is masculine, so ein becomes einen: Ich nehme einen Kaffee.'
+      ru: 'После nehmen нужен Akkusativ. Kaffee мужского рода, поэтому ein меняется на einen: Ich nehme einen Kaffee.'
+      uk: 'Після nehmen потрібен Akkusativ. Kaffee чоловічого роду, тому ein змінюється на einen: Ich nehme einen Kaffee.'
 
   - id: mc-es-gibt
     outcomes: [essen-service-bezahlen]
@@ -54,9 +54,9 @@ items:
       ru: А есть салат без мяса?
       uk: А є салат без м'яса?
     explain:
-      en: "Gibt es …? is the standard way to ask for an alternative, and es gibt always takes the accusative: der Salat → einen Salat."
-      ru: "Gibt es …? — стандартный способ спросить про альтернативу, и после es gibt всегда стоит Akkusativ: der Salat → einen Salat."
-      uk: "Gibt es …? — стандартний спосіб запитати про альтернативу, і після es gibt завжди стоїть Akkusativ: der Salat → einen Salat."
+      en: 'After es gibt you need the accusative, in a question too. Salat is masculine: Gibt es auch einen Salat?'
+      ru: 'После es gibt нужен Akkusativ, в вопросе тоже. Salat мужского рода: Gibt es auch einen Salat?'
+      uk: 'Після es gibt потрібен Akkusativ, у питанні теж. Salat чоловічого роду: Gibt es auch einen Salat?'
 
   - id: cloze-kostet
     outcomes: [essen-service-bezahlen]
@@ -72,9 +72,9 @@ items:
       ru: Сколько стоит кофе? — Два евро пятьдесят.
       uk: Скільки коштує кава? — Два євро п'ятдесят.
     explain:
-      en: "With kosten the item is the subject of the sentence, so it stays nominative: Was kostet der Kaffee? Don't switch to den — nothing here takes an accusative object article."
-      ru: "При kosten предмет — подлежащее, поэтому он остаётся в Nominativ: Was kostet der Kaffee? Не ставьте den: кофе здесь сам «действует» — стоит денег, а не является объектом."
-      uk: "При kosten предмет — підмет речення, тому він залишається в Nominativ: Was kostet der Kaffee? Не ставте den: кава тут сама «діє» — коштує грошей, а не є об'єктом."
+      en: 'Here the coffee is the subject: it costs something. So the article does not change: Was kostet der Kaffee?'
+      ru: 'Кофе здесь подлежащее: это он сколько-то стоит. Поэтому артикль не меняется: Was kostet der Kaffee?'
+      uk: 'Кава тут підмет: це вона скільки-то коштує. Тому артикль не змінюється: Was kostet der Kaffee?'
 
   - id: match-dialog
     outcomes: [essen-service-bezahlen]
@@ -88,9 +88,9 @@ items:
       - { left: "Wo bezahle ich?", right: "An der Kasse." }
       - { left: "Das macht sechs Euro.", right: "Hier, bitte." }
     explain:
-      en: "Sonst noch etwas? (anything else?) comes while you order; Das macht … announces the total; die Kasse is the checkout, so An der Kasse answers the question wo?."
-      ru: "Sonst noch etwas? («что-нибудь ещё?») звучит во время заказа; Das macht … называет итоговую сумму; die Kasse — касса, поэтому An der Kasse отвечает на вопрос wo?."
-      uk: "Sonst noch etwas? («щось іще?») звучить під час замовлення; Das macht … називає підсумкову суму; die Kasse — каса, тому An der Kasse відповідає на питання wo?."
+      en: 'Sonst noch etwas? means "Anything else?". Die Kasse is the place where you pay. Das macht sechs Euro is the price of everything.'
+      ru: 'Sonst noch etwas? — «Что-нибудь ещё?». Die Kasse — касса. Das macht sechs Euro — «с вас шесть евро».'
+      uk: 'Sonst noch etwas? — «Щось іще?». Die Kasse — каса. Das macht sechs Euro — «з вас шість євро».'
 
   - id: mc-zahlen
     outcomes: [essen-service-bezahlen]
@@ -103,9 +103,9 @@ items:
       ru: "В кафе: вы закончили. Что вы говорите?"
       uk: "У кафе: ви закінчили. Що ви кажете?"
     explain:
-      en: "To ask for the bill you say Zahlen, bitte! or Die Rechnung, bitte! — die Rechnung is the bill (US: the check). Guten Appetit! is said at the start of the meal, and Sonst noch etwas? is the server's line."
-      ru: "Чтобы попросить счёт, говорят Zahlen, bitte! или Die Rechnung, bitte! — как наше «Счёт, пожалуйста!». Zahlen, bitte — буквально «платить, пожалуйста»; в русском такой формулы нет. Guten Appetit! говорят в начале еды, а Sonst noch etwas? — реплика официанта."
-      uk: "Щоб попросити рахунок, кажуть Zahlen, bitte! або Die Rechnung, bitte! — як наше «Рахунок, будь ласка!». Zahlen, bitte — буквально «платити, будь ласка»; в українській такої формули немає. Guten Appetit! кажуть на початку їжі, а Sonst noch etwas? — репліка офіціанта."
+      en: 'In a café you ask for the bill with Zahlen, bitte! or Die Rechnung, bitte! Guten Appetit! is said before the meal.'
+      ru: 'Чтобы попросить счёт, говорят Zahlen, bitte! или Die Rechnung, bitte! Guten Appetit! — это «Приятного аппетита!».'
+      uk: 'Щоб попросити рахунок, кажуть Zahlen, bitte! або Die Rechnung, bitte! Guten Appetit! — це «Смачного!».'
 
   - id: mc-getrennt
     outcomes: [essen-service-bezahlen]
@@ -118,11 +118,12 @@ items:
       ru: "Официантка спрашивает: «Вместе или раздельно?» Вы платите не вместе. Что вы отвечаете?"
       uk: "Офіціантка питає: «Разом чи окремо?» Ви платите не разом. Що ви відповідаєте?"
     explain:
-      en: "Zusammen oder getrennt? is an either-or question — answer with one of the two options, never with ja or nein: Getrennt, bitte."
-      ru: "В Германии официант по умолчанию спрашивает, платите вы вместе или раздельно — платить каждый за себя совершенно нормально. На альтернативный вопрос нельзя ответить ja или nein: выберите вариант — Getrennt, bitte."
-      uk: "У Німеччині офіціант за замовчуванням питає, платите ви разом чи окремо — платити кожному за себе цілком нормально. На альтернативне питання не можна відповісти ja чи nein: виберіть варіант — Getrennt, bitte."
+      en: 'The question gives you two choices, together or separately. So you do not answer ja or nein, but Getrennt, bitte.'
+      ru: 'В вопросе два варианта: вместе или отдельно. Поэтому отвечают не ja или nein, а Getrennt, bitte.'
+      uk: 'У питанні два варіанти: разом чи окремо. Тому відповідають не ja чи nein, а Getrennt, bitte.'
 
   - id: uebersetzen-flasche
+    revision: 2
     outcomes: [essen-service-bezahlen]
     type: translate
     focus: artikel-pflicht
@@ -135,10 +136,12 @@ items:
     prompt_uk: "Пляшку води, будь ласка."
     answer: "Eine Flasche Wasser, bitte."
     key_tokens: ["Eine"]
+    accept:
+      - "Bitte eine Flasche Wasser."
     explain:
-      en: "The article is needed even in a short request: eine Flasche, not just Flasche. And there is no 'of' — the two nouns stand side by side: eine Flasche Wasser."
-      ru: "Артикль нужен даже в короткой просьбе: eine Flasche, а не просто Flasche, как подсказывает русское «бутылку воды». Второе слово не меняется: eine Flasche Wasser — без родительного падежа."
-      uk: "Артикль потрібен навіть у короткому проханні: eine Flasche, а не просто Flasche, як підказує українське «пляшку води». Друге слово не змінюється: eine Flasche Wasser — без родового відмінка."
+      en: 'German has no word for "of" here: eine Flasche Wasser. You need the article eine, as in English.'
+      ru: 'Перед Flasche нужен артикль: eine Flasche. Слово Wasser стоит сразу после него: eine Flasche Wasser.'
+      uk: 'Перед Flasche потрібен артикль: eine Flasche. Слово Wasser стоїть одразу після нього: eine Flasche Wasser.'
 
   - id: uebersetzen-kosten
     outcomes: [essen-service-bezahlen]
@@ -155,6 +158,6 @@ items:
       - "Wie viel kosten die Äpfel?"
     key_tokens: ["kosten", "Äpfel"]
     explain:
-      en: "The everyday question is Was kosten …? The subject die Äpfel is plural, so the verb is kosten, not kostet. Wie viel kosten die Äpfel? is also correct."
-      ru: "Обиходный вопрос — Was kosten …? Подлежащее die Äpfel во множественном числе, поэтому глагол kosten, а не kostet. Вариант Wie viel kosten die Äpfel? тоже правильный."
-      uk: "Повсякденне питання — Was kosten …? Підмет die Äpfel у множині, тому дієслово kosten, а не kostet. Варіант Wie viel kosten die Äpfel? теж правильний."
+      en: 'You ask the price with Was kosten …? Die Äpfel is plural, so the verb is kosten, not kostet.'
+      ru: 'О цене спрашивают так: Was kosten …? Die Äpfel — множественное число, поэтому kosten, а не kostet.'
+      uk: 'Про ціну питають так: Was kosten …? Die Äpfel — множина, тому kosten, а не kostet.'
