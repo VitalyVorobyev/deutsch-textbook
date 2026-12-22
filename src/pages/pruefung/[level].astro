@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import UebenNav from '../../components/UebenNav.astro';
 import PruefungCrumbs from '../../components/PruefungCrumbs.astro';
 import GoetheExamSimulator from '../../components/pruefung/GoetheExamSimulator';
+import { builtExamManifest } from '../../lib/exam-materials';
 import UebungsSaetze from '../../components/pruefung/UebungsSaetze';
 import { uebungssaetze } from '../../lib/exam-practice';
 import { GOETHE_EXAMS } from '../../lib/pruefung';
@@ -50,7 +51,7 @@ const documents = Object.fromEntries(
       <span class="lang-uk">Проходження офіційних тренувальних комплектів Ґете-Інституту на час: Hören, Lesen і Schreiben зі справжніми бланками відповідей, Sprechen у вигляді карток із завданнями. Матеріали залишаються на цьому пристрої й не входять до публічного сайту. Результати синхронізуються разом із прогресом, але на опанування тем не впливають; вільну частину Schreiben ви оцінюєте самі за друкованими критеріями.</span>
       <span class="lang-de">Die offiziellen Übungssätze des Goethe-Instituts mit Zeitlimit: Hören, Lesen und Schreiben mit den echten Antwortbögen, Sprechen als Aufgabenkarten. Die Materialien bleiben auf diesem Gerät und sind nie Teil der öffentlichen Website. Die Ergebnisse werden mit deinem Fortschritt synchronisiert, zählen aber nie für den Lernstand; den freien Teil Schreiben bewertest du selbst anhand der gedruckten Kriterien.</span>
     </p>
-    <GoetheExamSimulator client:only="react" level={level} />
+    <GoetheExamSimulator client:only="react" level={level} materials={builtExamManifest() !== null} />
   </section>
 
   {

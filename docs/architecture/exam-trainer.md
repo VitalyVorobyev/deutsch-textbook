@@ -68,8 +68,9 @@ A clean checkout — and every CI machine — has neither directory. One corolla
 machine: a **local** `dist/` legitimately contains the exam assets, so never hand-deploy it
 (`wrangler pages deploy dist` or any equivalent) — the public site deploys only from clean
 checkouts. `bun run build` still succeeds;
-it just never serves `/exams/manifest.json`. **This is the point, not a gap**: the trainer page
-reads that 404 as the absence state and says plainly that the official materials are not present,
+it just never serves `/exams/manifest.json`, and it knows that when it is built
+(`builtExamManifest`, `src/lib/exam-materials.ts`), so its pages do not ask for the file. **This is
+the point, not a gap**: the trainer page says plainly that the official materials are not present,
 with no broken player and no shell pretending to load. Nothing here needs a runtime permission
 check, because the deployed bytes simply do not exist.
 

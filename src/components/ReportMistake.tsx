@@ -152,7 +152,7 @@ export function ReportForm({
               lang={uiLang}
               aria-pressed={category === c}
               onClick={() => setCategory(c)}
-              className={`min-h-9 rounded px-2 text-xs font-medium sm:min-h-0 sm:py-0.5 ${
+              className={`min-h-11 rounded px-2 text-xs font-medium sm:min-h-0 sm:py-0.5 ${
                 category === c
                   ? 'bg-stone-800 text-white dark:bg-stone-200 dark:text-stone-900'
                   : 'text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200'

@@ -86,6 +86,38 @@ body {
   @apply bg-stone-50 text-stone-800 antialiased dark:bg-stone-900 dark:text-stone-200;
 }
 
+/* The density follows the pointer, not the width. `min-h-11 sm:min-h-0` gives a wide window the
+   compact controls of a mouse; a tablet is as wide and is used with a finger. Where any pointer is
+   coarse, the 44 px that the class names stay at every width — also on an iPad with a trackpad and
+   on a laptop with a touch screen, because the finger is still there. The negative margin that
+   keeps such a link from pushing the page down stays with it. Unlayered on purpose: it must beat
+   the `sm:`, `md:` and `lg:` utilities on the same element. */
+@media (any-pointer: coarse) {
+  .min-h-11 {
+    min-height: 2.75rem;
+  }
+  .min-w-11,
+  .min-h-11.w-11 {
+    min-width: 2.75rem;
+  }
+  /* A box to press or to type in is one whether or not its author named a size. A button without
+     horizontal padding is a word in a text (a glossed word in a reading) and keeps its line. */
+  button[class*="px-"],
+  select,
+  input:not([type="checkbox"], [type="radio"], [type="range"]) {
+    min-height: 2.75rem;
+  }
+  .min-h-11.-my-3 {
+    margin-block: -0.75rem;
+  }
+  .min-h-11.-my-2 {
+    margin-block: -0.5rem;
+  }
+  .article-prose details.fold-section > summary {
+    padding-block: 0.375rem;
+  }
+}
+
 /* Reading typography for articles */
 .article-prose {
   @apply prose prose-stone max-w-none dark:prose-invert

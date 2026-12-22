@@ -25,7 +25,7 @@ export function AnswerPages({ module }: { module: ExamModuleSpec }) {
   if (!module.answerPages || module.answerPages.length === 0) return null;
   return (
     <details className="mt-5">
-      <summary className="cursor-pointer text-sm font-medium text-stone-600 hover:text-amber-700 dark:text-stone-300">
+      <summary className="cursor-pointer any-pointer-coarse:py-3 text-sm font-medium text-stone-600 hover:text-amber-700 dark:text-stone-300">
         {ANSWER_PAGES_LABEL[module.module] ?? 'Prüferblätter ansehen'}
       </summary>
       <div className="mt-2 space-y-3">

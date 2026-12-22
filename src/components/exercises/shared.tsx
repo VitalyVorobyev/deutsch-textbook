@@ -280,7 +280,7 @@ export function Feedback({
       )}
       {correct && explain && (
         <details>
-          <summary className="cursor-pointer text-xs font-medium opacity-70 hover:opacity-100">
+          <summary className="cursor-pointer text-xs font-medium any-pointer-coarse:py-3.5 opacity-70 hover:opacity-100">
             {t('verdict.why', uiLang)}
           </summary>
           <p className="mt-1">{emphasize(pick(lang, explain))}</p>

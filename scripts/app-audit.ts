@@ -608,13 +608,22 @@ async function auditPage(
   }
 
   const label = def.name;
-  record(def, vp, await measure(page), label);
+  const measured = await measure(page);
+  record(def, vp, measured, label);
   for (const p of problems) add('console', label, vp.name, p);
 
   mkdirSync(shotsDir, { recursive: true });
+  // Chromium drops the touch emulation while it takes a full-page shot, and the picture would show
+  // the mouse's density. A window as tall as the page keeps it.
+  if (vp.touch) {
+    await page.setViewportSize({
+      width: vp.width,
+      height: Math.max(vp.height, measured.docHeight),
+    });
+  }
   await page.screenshot({
     path: join(shotsDir, `${slug(label)}-${vp.name}.png`),
-    fullPage: true,
+    fullPage: !vp.touch,
   });
   await page.close();
 }

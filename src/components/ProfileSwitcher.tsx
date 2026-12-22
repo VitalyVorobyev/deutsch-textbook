@@ -422,7 +422,7 @@ export default function ProfileSwitcher() {
             </p>
             <a
               href={withBase('/konto')}
-              className="block rounded px-2 py-1.5 text-sm hover:bg-stone-100 dark:hover:bg-stone-700"
+              className="block rounded px-2 py-1.5 any-pointer-coarse:py-3 text-sm hover:bg-stone-100 dark:hover:bg-stone-700"
             >
               {session?.signedIn && session.user ? (
                 <span className="block truncate">{session.user.email}</span>

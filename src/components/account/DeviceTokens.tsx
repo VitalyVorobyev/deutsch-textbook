@@ -330,7 +330,7 @@ export default function DeviceTokens({ lang }: { lang: ExplainLang }) {
             </button>
 
             <details className="mt-4">
-              <summary className="cursor-pointer text-xs text-stone-500 dark:text-stone-400">
+              <summary className="cursor-pointer any-pointer-coarse:py-3.5 text-xs text-stone-500 dark:text-stone-400">
                 {pick(lang, UI.manualFallback)}
               </summary>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -453,7 +453,7 @@ export default function DeviceTokens({ lang }: { lang: ExplainLang }) {
           the two devices cannot both be looked at — a headless box, a VM, a
           machine you are connecting to over SSH. */}
       <details>
-        <summary className="cursor-pointer text-xs text-stone-500 dark:text-stone-400">
+        <summary className="cursor-pointer any-pointer-coarse:py-3.5 text-xs text-stone-500 dark:text-stone-400">
           {pick(lang, UI.advanced)}
         </summary>
 

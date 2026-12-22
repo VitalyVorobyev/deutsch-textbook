@@ -148,7 +148,7 @@ function ariaCurrent(item: NavItem): 'page' | 'true' | undefined {
                 {...hintAttrs(item.hint)}
                 aria-current={ariaCurrent(item)}
                 class:list={[
-                  'py-1 font-medium whitespace-nowrap',
+                  'py-1 font-medium whitespace-nowrap any-pointer-coarse:inline-flex any-pointer-coarse:min-h-11 any-pointer-coarse:items-center',
                   isActive(item)
                     ? 'text-amber-700 dark:text-amber-400'
                     : 'text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100',
