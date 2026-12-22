@@ -110,6 +110,13 @@ export const STYLE_PATTERNS: readonly StylePattern[] = [
   },
   { id: 'uk-exactly', lang: 'uk', pattern: cyr('рівно'), instead: 'так само, як' },
   { id: 'uk-deck', lang: 'uk', pattern: /з колоди `/gu, instead: 'name the word' },
+  {
+    id: 'uk-accusative',
+    lang: 'uk',
+    // Two к are right in Russian, so the pattern stays inside the quoted text after `uk:`.
+    pattern: /\buk: (?:"[^"]*|'(?:[^']|'')*)аккузатив/giu,
+    instead: 'акузатив',
+  },
 
   { id: 'en-carries', lang: 'en', pattern: /\bcarr(?:y|ies)\b/gi, instead: 'has, shows' },
   { id: 'en-bare', lang: 'en', pattern: /\bbare\b/gi, instead: 'without an ending / zu / article' },

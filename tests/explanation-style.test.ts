@@ -32,6 +32,7 @@ const CEILINGS: Record<string, number> = {
   'uk-graded': 4,
   'uk-exactly': 19,
   'uk-deck': 0,
+  'uk-accusative': 0,
   'en-carries': 80,
   'en-bare': 55,
   'en-wall': 34,
@@ -75,6 +76,8 @@ test('a pattern matches whole words, in explanation lines only', () => {
   expect(ids('ru: "глагол берёт окончание у стены"')).toEqual(['ru-takes', 'ru-wall']);
   expect(ids('ru: "одинаковый голос, растение"')).toEqual([]);
   expect(ids('uk: "дієслово бере закінчення"')).toEqual(['uk-takes']);
+  expect(ids('uk: "пан", ru: "в аккузативе", uk: "в акузативі"')).toEqual([]);
+  expect(ids('ru: "в аккузативе", uk: "в аккузативі"')).toEqual(['uk-accusative']);
   expect(ids('# the bare form at the wall')).toEqual([]);
   expect(ids('# the bare form', 'x.mdx')).toEqual(['en-bare']);
 });
