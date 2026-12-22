@@ -26,13 +26,6 @@ Surfaces the learner uses, and the triaged learner feedback. The format and the 
   over twelve words, and items with no focus. Count them by running `scaffoldFor` over every
   exercise YAML parsed with the `yaml` package. First step: read the long word-order items — an
   `order` of the clause the tag is about may be the lighter form.
-- **APP-2 · Readings have no surface or system of their own.** They are reachable only from
-  their topic page (`src/pages/topics/[...slug].astro`; no other route renders `ReadingText`), with
-  no index, no stated role and an undecided boundary with Entdecken and Üben. An extensive reader is
-  meant to be read straight through, so it wants a list a learner can browse by level. First step:
-  inventory what each reading is for, `kind: intensive` against `extensive`, then decide whether it
-  is a Lesen section in Entdecken (Üben's fourth tab) or a route of its own — not a new top-level
-  tab.
 - **APP-1 · Schreiben helper.** A learner-facing Goethe A1 Schreiben scoring and strategy note lived in the
   dev docs (`git show 6979c33:docs/a1-goethe-schreiben-helper.md`). If it is wanted, it becomes an
   in-app page.
@@ -62,9 +55,6 @@ Triaged from `feedback.md`, which holds only raw capture.
   `grep -n 'from B1.1' content/topics/b1/kultur-freizeit.mdx`); `SeeAlso.astro` is a footer, not
   in-prose links.
   First step: authored markup or derived from the unit id it names — and a way back.
-- **F-2 · There is no search** across the site or in a page: the one search field filters the
-  Muster reference pages (`grep -rn 'type="search"' src`), and a phone has no `⌘F`. First step:
-  scope — in-page find is a component, cross-page search a build-time index.
 - **F-4 · The mastery checklist and Siehe auch belong in a desktop side panel**
   (`src/pages/topics/[...slug].astro`). First step: two columns, or a checklist popover.
 - **F-6 · `-ch` versus `-g` endings.** Ambiguous: `-ig`/`-ich` pronunciation or the `-lich`/`-ig`
