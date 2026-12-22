@@ -27,7 +27,7 @@ describe('content graph', () => {
     // the graph agrees with it, because the graph deliberately does not throw on a bad file.
     expect(graph.notes).toEqual([]);
     expect(graph.topics.size).toBe(68);
-    expect(graph.sets.size).toBe(714);
+    expect(graph.sets.size).toBe(697);
     expect(graph.readings.size).toBe(102);
     expect(graph.vocab.size).toBe(140);
     expect(graph.listening.size).toBe(192);
@@ -37,10 +37,10 @@ describe('content graph', () => {
     expect(graph.wortnetze.size).toBe(10);
     expect(graph.muster.size).toBe(6);
     expect(graph.units.length).toBe(68);
-    expect(graph.outcomes.size).toBe(267);
+    expect(graph.outcomes.size).toBe(266);
     // The source-led A2 slices that close the DTZ tail are inventory rows of their own, not
     // aliases on broader existing structures.
-    expect(graph.inventory.length).toBe(138);
+    expect(graph.inventory.length).toBe(133);
     expect(graph.grammarTracks).toHaveLength(10);
     expect(
       graph.inventory.every((point) =>
@@ -128,14 +128,14 @@ describe('content graph', () => {
       muster: 6,
       praxis: 387,
       pretest: 68,
-      probe: 208,
+      probe: 203,
       pruefungspraxis: 12,
       referenz: 11,
       wortfeld: 2,
       wortnetz: 10,
       wortschatz: 140,
     });
-    expect(graph.elements.length).toBe(1298);
+    expect(graph.elements.length).toBe(1277);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
@@ -148,7 +148,7 @@ describe('content graph', () => {
 
     expect(byStage.get('transfer')).toBe(304);
     expect(byStage.get('geruest')).toBe(88);
-    expect(byStage.get('nachpruefung')).toBe(211);
+    expect(byStage.get('nachpruefung')).toBe(206);
 
     const teaching = graph.elements.filter((element) => element.activity);
     expect(teaching).toHaveLength(418);
