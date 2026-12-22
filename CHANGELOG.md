@@ -107,6 +107,11 @@ GitHub Release notes.
 
 ### Fixed
 
+- **Two correct spellings and numbers in figures are no longer marked wrong.** Translation exercises
+  accept both official spellings of a word (*zu Hause* or *zuhause*, *sodass* or *so dass*) and a
+  number in figures or in words (*um 9 Uhr* or *um neun Uhr*); typed gaps accept both spellings too.
+  A different number is always a mistake: *8 Uhr* for *9 Uhr* used to pass as a typing slip.
+
 - **The comma before *zu* and an infinitive** is explained by the current official rules: required
   as soon as another word belongs to the infinitive (*Ich habe vor, das Kleid zurückzuschicken*),
   free with *zu* and the infinitive alone, and never after *brauchen* or *scheinen*.
