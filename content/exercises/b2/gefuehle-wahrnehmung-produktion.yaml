@@ -1,0 +1,327 @@
+# B2.11 application set: the same four competences in whole sentences and short texts, and the
+# summary of a report. No sentence repeats the core set.
+# Two items recycle a B1 tag and are the channels of the deepens edges: irreale-bedingung (the
+# unreal condition about today, beside the new one about the past) and reflexiv-praeposition
+# (the verbs of feeling with their preposition).
+# Every translation names what the prompt leaves open: the connector, or the verb. als ob,
+# als wenn and als are all accepted where the instruction says only "a comparison".
+topic: gefuehle-wahrnehmung
+role: practice
+stage: transfer
+activity: application
+title:
+  en: "Application — describe what you hear and feel, regret something, compare two views, sum up a report"
+  ru: "Применение — описать, что слышишь и чувствуешь, пожалеть о чём-то, сравнить два взгляда, пересказать репортаж"
+  uk: "Застосування — описати, що чуєш і відчуваєш, пошкодувати про щось, порівняти два погляди, переказати репортаж"
+  de: "Anwendung — beschreiben, was man hört und fühlt, etwas bedauern, zwei Sichtweisen vergleichen, einen Bericht zusammenfassen"
+items:
+  - id: uebersetzen-klang-als-klopfen
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: translate
+    focus: als-ob-irreal
+    instruction:
+      en: "A night in an old house. Take klingen in the Präteritum, an die Tür klopfen and a comparison with als ob or als and the Konjunktiv II."
+      ru: "Ночь в старом доме. Возьмите klingen в претерите, an die Tür klopfen и сравнение с als ob или als и конъюнктивом II."
+      uk: "Ніч у старому будинку. Візьміть klingen у претериті, an die Tür klopfen і порівняння з als ob або als і кон'юнктивом II."
+      de: "Eine Nacht in einem alten Haus. Nimm klingen im Präteritum, an die Tür klopfen und einen Vergleich mit als ob oder als und dem Konjunktiv II."
+    prompt_en: "It sounded as if someone were knocking on the door."
+    prompt_ru: "Звук был такой, будто кто-то стучит в дверь."
+    prompt_uk: "Звук був такий, ніби хтось стукає у двері."
+    answer: "Es klang, als würde jemand an die Tür klopfen."
+    accept:
+      - "Es klang, als ob jemand an die Tür klopfen würde."
+      - "Es klang so, als würde jemand an die Tür klopfen."
+      - "Es klang so, als ob jemand an die Tür klopfen würde."
+      - "Es klang, als wenn jemand an die Tür klopfen würde."
+      - "Es klang so, als wenn jemand an die Tür klopfen würde."
+      - "Es klang, als ob jemand an die Tür klopfte."
+      - "Es klang so, als ob jemand an die Tür klopfte."
+      - "Es klang, als klopfte jemand an die Tür."
+      - "Es klang so, als klopfte jemand an die Tür."
+      - "Es klang, als wenn jemand an die Tür klopfte."
+      - "Es klang so, als wenn jemand an die Tür klopfte."
+    key_tokens: ["würde", "klopfen", "klopfte"]
+    explain:
+      en: "The knocking and the sound are at the same moment, so würde klopfen, although the main clause is in the past. geklopft hätte would mean that the knocking was already over. After als alone würde comes straight away."
+      ru: "Звук и стук одновременны, поэтому würde klopfen, хотя рассказ идёт о прошлом. По-русски здесь тоже «стучит», а не «стучал». geklopft hätte значило бы, что стучали раньше. После одного als сразу стоит würde."
+      uk: "Звук і стук одночасні, тому würde klopfen, хоча розповідь про минуле. Українською тут теж «стукає», а не «стукав». geklopft hätte означало б, що стукали раніше. Після самого als одразу стоїть würde."
+      de: "Das Klopfen und das Geräusch sind gleichzeitig, deshalb würde klopfen, auch wenn der Hauptsatz in der Vergangenheit steht. geklopft hätte würde bedeuten, dass das Klopfen schon vorbei war. Nach als allein kommt sofort würde."
+
+  - id: cloze-konzert-im-dunkeln
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: cloze
+    focus: als-ob-irreal
+    instruction:
+      en: "Somebody writes about a concert in a completely dark hall. Put the verbs in brackets into the Konjunktiv II and mind their place."
+      ru: "Кто-то пишет о концерте в совершенно тёмном зале. Поставьте глаголы из скобок в конъюнктив II и следите за их местом."
+      uk: "Хтось пише про концерт у зовсім темній залі. Поставте дієслова з дужок у кон'юнктив II і стежте за їхнім місцем."
+      de: "Jemand schreibt über ein Konzert in einem ganz dunklen Saal. Setz die Verben aus den Klammern in den Konjunktiv II und achte auf ihren Platz."
+    text: "Als das Licht ausging, war es, als {{hätte}} jemand die Welt {{abgeschaltet}}. (abschalten) Zuerst fühlte ich mich, als ob ich ganz allein im Saal {{wäre}}. (sein) Dann kam die Geige, so nah, als {{würde}} sie direkt neben mir {{spielen}}. (spielen) Am Ende taten mir die Hände weh, als ob ich selbst {{gespielt hätte}}. (spielen)"
+    translation:
+      en: "When the light went out, it was as if somebody had switched off the world. At first I felt as if I were all alone in the hall. Then the violin came, so close as if it were playing right next to me. In the end my hands hurt as if I had been playing myself."
+      ru: "Когда погас свет, было такое чувство, будто кто-то выключил весь мир. Сначала мне казалось, что я в зале совсем одна. Потом вступила скрипка, так близко, словно она играла прямо рядом со мной. В конце у меня болели руки, как будто играла я сама."
+      uk: "Коли згасло світло, було таке відчуття, ніби хтось вимкнув увесь світ. Спершу мені здавалося, що я в залі зовсім сама. Потім вступила скрипка, так близько, наче вона грала просто поруч зі мною. Наприкінці в мене боліли руки, ніби грала я сама."
+    explain:
+      en: "Two things happen at the same moment as the feeling: being alone (wäre) and the violin beside me (würde … spielen). Two come before it: somebody switched the world off, and I played first and then my hands hurt. These have hätte and the participle."
+      ru: "Одновременно с ощущением: я одна в зале (wäre) и скрипка рядом (würde … spielen). Раньше ощущения: кто-то выключил мир, а я сначала играла, и потом заболели руки. Там стоит hätte с причастием."
+      uk: "Водночас із відчуттям: я сама в залі (wäre) і скрипка поруч (würde … spielen). Раніше за відчуття: хтось вимкнув світ, а я спершу грала, і потім заболіли руки. Там стоїть hätte з дієприкметником."
+      de: "Gleichzeitig mit dem Gefühl sind das Alleinsein (wäre) und die Geige neben mir (würde … spielen). Davor liegen das Abschalten und mein eigenes Spielen, erst danach tun die Hände weh. Dort stehen hätte und das Partizip."
+
+  - id: uebersetzen-gefragt-mitgekommen
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: translate
+    focus: konjunktiv2-vergangenheit
+    instruction:
+      en: "A friend (du) went on a trip without you last weekend. Take fragen and mitkommen."
+      ru: "Друг (du) в прошлые выходные съездил в поездку без вас. Возьмите fragen и mitkommen."
+      uk: "Друг (du) минулих вихідних з'їздив у мандрівку без вас. Візьміть fragen і mitkommen."
+      de: "Ein Freund (du) hat am letzten Wochenende einen Ausflug ohne dich gemacht. Nimm fragen und mitkommen."
+    prompt_en: "If you had asked me, I would have come along."
+    prompt_ru: "Если бы ты меня спросил, я бы поехала с вами."
+    prompt_uk: "Якби ти мене спитав, я б поїхала з вами."
+    answer: "Wenn du mich gefragt hättest, wäre ich mitgekommen."
+    accept:
+      - "Hättest du mich gefragt, wäre ich mitgekommen."
+      - "Ich wäre mitgekommen, wenn du mich gefragt hättest."
+      - "Ich wäre mitgekommen, hättest du mich gefragt."
+      - "Wenn du mich gefragt hättest, dann wäre ich mitgekommen."
+      - "Hättest du mich gefragt, dann wäre ich mitgekommen."
+      - "Wenn du mich gefragt hättest, wäre ich mit euch mitgekommen."
+      - "Hättest du mich gefragt, wäre ich mit euch mitgekommen."
+      - "Ich wäre mit euch mitgekommen, wenn du mich gefragt hättest."
+      - "Wenn du mich gefragt hättest, dann wäre ich mit euch mitgekommen."
+      - "Hättest du mich gefragt, dann wäre ich mit euch mitgekommen."
+      - "Ich wäre mit euch mitgekommen, hättest du mich gefragt."
+    key_tokens: ["gefragt", "hättest", "wäre", "mitgekommen"]
+    explain:
+      en: "One hättest and one wäre, because fragen forms its past with haben and mitkommen with sein. würde does not appear at all: \"would have come along\" is wäre mitgekommen."
+      ru: "В одной половине hättest, в другой wäre, потому что fragen употребляется с haben, а mitkommen — с sein. Слово würde здесь не нужно: в обеих частях стоит причастие. О следующих выходных по-русски сказали бы так же, а по-немецки — wenn du mich fragen würdest."
+      uk: "В одній половині hättest, в іншій wäre, бо fragen уживається з haben, а mitkommen — із sein. Слово würde тут не потрібне: в обох частинах стоїть дієприкметник. Про наступні вихідні українською сказали б так само, а німецькою — wenn du mich fragen würdest."
+      de: "Einmal hättest, einmal wäre, denn fragen bildet die Vergangenheit mit haben und mitkommen mit sein. würde kommt hier gar nicht vor, weil in beiden Teilen ein Partizip steht."
+
+  - id: cloze-brief-an-die-schwester
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: cloze
+    focus: konjunktiv2-vergangenheit
+    instruction:
+      en: "From a letter to a sister. None of this happened, everything went differently. Put the verbs in brackets into the Konjunktiv II of the past."
+      ru: "Из письма сестре. Ничего из этого не случилось, всё вышло иначе. Поставьте глаголы из скобок в конъюнктив II прошедшего времени."
+      uk: "З листа до сестри. Нічого з цього не сталося, усе вийшло інакше. Поставте дієслова з дужок у кон'юнктив II минулого часу."
+      de: "Aus einem Brief an die Schwester. Nichts davon ist passiert, alles kam anders. Setz die Verben aus den Klammern in den Konjunktiv II der Vergangenheit."
+    text: "Ohne dich {{hätte}} ich die Schule nie {{geschafft}}. (schaffen) Wenn du damals nicht jeden Abend mit mir {{gelernt hättest}}, {{wäre}} ich nach einem halben Jahr zu Hause {{geblieben}}. (lernen, bleiben) Und wenn ich dir das früher {{geschrieben hätte}}, {{hättest}} du dich vielleicht {{gefreut}}. (schreiben, sich freuen)"
+    translation:
+      en: "Without you I would never have got through school. If you hadn't studied with me every evening back then, I would have stayed at home after half a year. And if I had written this to you earlier, perhaps you would have been pleased."
+      ru: "Без тебя я бы никогда не закончил школу. Если бы ты тогда не занималась со мной каждый вечер, я бы через полгода остался дома. А если бы я написал тебе об этом раньше, ты бы, наверное, обрадовалась."
+      uk: "Без тебе я б ніколи не закінчив школу. Якби ти тоді не вчилася зі мною щовечора, я б за пів року лишився вдома. А якби я написав тобі про це раніше, ти б, мабуть, зраділа."
+    explain:
+      en: "Ohne dich replaces a whole wenn-clause, and the main clause still has the Konjunktiv II. bleiben goes with sein although nothing moves: wäre … geblieben. The other verbs go with haben."
+      ru: "Ohne dich заменяет целое придаточное с wenn, а в главном предложении всё равно стоит конъюнктив II. bleiben употребляется с sein, хотя никто никуда не движется: wäre … geblieben. Остальные глаголы — с haben."
+      uk: "Ohne dich заміняє ціле підрядне з wenn, а в головному реченні все одно стоїть кон'юнктив II. bleiben уживається із sein, хоча ніхто нікуди не рухається: wäre … geblieben. Решта дієслів — із haben."
+      de: "Ohne dich ersetzt einen ganzen wenn-Satz, und der Hauptsatz steht trotzdem im Konjunktiv II. bleiben bildet die Form mit sein, obwohl sich nichts bewegt: wäre … geblieben. Die anderen Verben brauchen haben."
+
+  - id: uebersetzen-damals-darueber-reden
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: translate
+    focus: konjunktiv2-modal-vergangenheit
+    instruction:
+      en: "It is too late now. Use können, damals and darüber reden."
+      ru: "Теперь уже поздно. Используйте können, damals и darüber reden."
+      uk: "Тепер уже пізно. Використайте können, damals і darüber reden."
+      de: "Jetzt ist es zu spät. Nimm können, damals und darüber reden."
+    prompt_en: "We could have talked about it back then."
+    prompt_ru: "Мы могли тогда об этом поговорить."
+    prompt_uk: "Ми могли тоді про це поговорити."
+    answer: "Wir hätten damals darüber reden können."
+    accept:
+      - "Damals hätten wir darüber reden können."
+      - "Darüber hätten wir damals reden können."
+      - "Wir hätten darüber damals reden können."
+      - "Wir hätten doch damals darüber reden können."
+      - "Wir hätten damals doch darüber reden können."
+      - "Damals hätten wir doch darüber reden können."
+      - "Wir hätten ja damals darüber reden können."
+      - "Wir hätten damals ja darüber reden können."
+      - "Wir hätten damals darüber sprechen können."
+      - "Damals hätten wir darüber sprechen können."
+    key_tokens: ["hätten", "reden", "können"]
+    explain:
+      en: "\"Could have talked\" is hätten … reden können. Wir konnten darüber reden usually says the opposite: it was possible, and we did it. Wir könnten darüber reden is a suggestion for today."
+      ru: "По-русски «могли поговорить» не показывает, состоялся ли разговор. По-немецки это видно: Wir konnten darüber reden обычно значит, что поговорить удалось. Wir hätten darüber reden können — могли, но не поговорили. А Wir könnten darüber reden — предложение на сегодня."
+      uk: "Українською «могли поговорити» не показує, чи розмова відбулася. Німецькою це видно: Wir konnten darüber reden зазвичай означає, що поговорити вдалося. Wir hätten darüber reden können — могли, але не поговорили. А Wir könnten darüber reden — пропозиція на сьогодні."
+      de: "Das Gespräch war möglich, hat aber nicht stattgefunden: hätten … reden können. Wir konnten darüber reden sagt meist das Gegenteil, nämlich dass es geklappt hat. Wir könnten darüber reden ist ein Vorschlag für heute."
+
+  - id: match-was-ist-wirklich-passiert
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: match
+    focus: konjunktiv2-modal-vergangenheit
+    instruction:
+      en: "What really happened? Find the sentence that fits."
+      ru: "Что было на самом деле? Найдите подходящее предложение."
+      uk: "Що було насправді? Знайдіть відповідне речення."
+      de: "Was ist wirklich passiert? Such den passenden Satz."
+    pairs:
+      - left: "Du hättest nicht fahren dürfen."
+        right: "Du bist gefahren, und das war ein Fehler."
+      - left: "Du hättest nicht fahren müssen."
+        right: "Du bist gefahren, aber es war gar nicht nötig."
+      - left: "Du hättest fahren sollen."
+        right: "Du bist nicht gefahren, und das war falsch."
+      - left: "Du konntest fahren."
+        right: "Es war möglich, und wahrscheinlich bist du gefahren."
+      - left: "Du hättest fahren können."
+        right: "Es war möglich, aber du bist nicht gefahren."
+    explain:
+      en: "With hätte the opposite is true: with nicht it did happen, without nicht it did not. nicht dürfen calls it a mistake, nicht müssen only unnecessary. konntest is no Konjunktiv II: it tells what was really possible, and usually it also happened."
+      ru: "С hätte на деле всё наоборот: где есть nicht, там это произошло, где nicht нет — не произошло. nicht dürfen называет поступок ошибкой, nicht müssen — просто ненужным. konntest — не конъюнктив II, это рассказ о том, что действительно было возможно и обычно удалось."
+      uk: "З hätte насправді все навпаки: де є nicht, там це сталося, де nicht немає — не сталося. nicht dürfen називає вчинок помилкою, nicht müssen — просто непотрібним. konntest — не кон'юнктив II, це розповідь про те, що справді було можливо й зазвичай вдалося."
+      de: "Bei hätte stimmt das Gegenteil: Mit nicht ist es passiert, ohne nicht ist es nicht passiert. nicht dürfen nennt es einen Fehler, nicht müssen nur unnötig. konntest ist kein Konjunktiv II: Es erzählt, was wirklich möglich war und meist auch geklappt hat."
+
+  - id: uebersetzen-stille-radio
+    outcomes: [zwei-sichtweisen-vergleichen]
+    type: translate
+    focus: adversativ-gegensatz
+    instruction:
+      en: "Put the contrast into a clause with während. Take die Stille, genießen and sofort das Radio anmachen."
+      ru: "Выразите противопоставление придаточным с während. Возьмите die Stille, genießen и sofort das Radio anmachen."
+      uk: "Висловіть протиставлення підрядним із während. Візьміть die Stille, genießen і sofort das Radio anmachen."
+      de: "Drück den Gegensatz in einem Satz mit während aus. Nimm die Stille, genießen und sofort das Radio anmachen."
+    prompt_en: "I enjoy the silence, whereas my husband turns on the radio right away."
+    prompt_ru: "Я наслаждаюсь тишиной, а мой муж сразу включает радио."
+    prompt_uk: "Я насолоджуюся тишею, а мій чоловік одразу вмикає радіо."
+    answer: "Ich genieße die Stille, während mein Mann sofort das Radio anmacht."
+    accept:
+      - "Während ich die Stille genieße, macht mein Mann sofort das Radio an."
+      - "Ich genieße die Stille, während mein Mann gleich das Radio anmacht."
+      - "Während ich die Stille genieße, macht mein Mann gleich das Radio an."
+      - "Ich genieße die Stille, während mein Mann das Radio sofort anmacht."
+      - "Während ich die Stille genieße, macht mein Mann das Radio sofort an."
+      - "Während mein Mann sofort das Radio anmacht, genieße ich die Stille."
+      - "Während mein Mann das Radio sofort anmacht, genieße ich die Stille."
+      - "Ich genieße die Stille, während mein Mann sofort das Radio einschaltet."
+    key_tokens: ["während", "anmacht"]
+    explain:
+      en: "während compares here and does not mean \"during\". The verb stands at the end of its clause in one piece: anmacht. If the während-clause opens the sentence, the main clause begins with the verb: … genieße, macht mein Mann … an."
+      ru: "Русское «а» между двумя людьми — это während с глаголом в конце: anmacht пишется слитно. Можно начать и с него: Während ich die Stille genieße, macht mein Mann … an. О времени («пока») здесь речи нет."
+      uk: "Українське «а» між двома людьми — це während із дієсловом у кінці: anmacht пишеться разом. Можна почати й з нього: Während ich die Stille genieße, macht mein Mann … an. Про час («поки») тут не йдеться."
+      de: "während vergleicht hier zwei Menschen und nennt keine Zeit. Das Verb steht am Ende und bleibt zusammen: anmacht. Beginnt der Satz mit während, folgt nach dem Komma sofort das Verb: … genieße, macht mein Mann … an."
+
+  - id: cloze-zwei-gaeste-ein-abend
+    outcomes: [zwei-sichtweisen-vergleichen]
+    type: cloze
+    focus: adversativ-gegensatz
+    instruction:
+      en: "Two guests describe the same evening. Fill in dagegen, jedoch, obwohl and während, each once. For every gap ask: two sides, a plan that changed, or an obstacle?"
+      ru: "Два гостя описывают один и тот же вечер. Впишите dagegen, jedoch, obwohl и während, каждое слово один раз. Каждый раз спрашивайте себя: это две стороны, изменившийся план или препятствие?"
+      uk: "Двоє гостей описують той самий вечір. Впишіть dagegen, jedoch, obwohl і während, кожне слово один раз. Щоразу питайте себе: це дві сторони, план, що змінився, чи перешкода?"
+      de: "Zwei Gäste beschreiben denselben Abend. Ergänze dagegen, jedoch, obwohl und während, jedes Wort einmal. Frag dich jedes Mal: zwei Seiten, ein geänderter Plan oder ein Hindernis?"
+    text: "{{Während}} Herr Adam von der Musik schwärmt, fand Frau Berg sie viel zu laut. Ihm hat auch das Essen geschmeckt, sie {{dagegen}} hat die Suppe stehen lassen. Nach Hause ging sie erst um Mitternacht, {{obwohl}} sie am nächsten Tag früh aufstehen musste. Eigentlich wollte sie dem Wirt die Meinung sagen, hat dann {{jedoch}} nur höflich gelächelt."
+    translation:
+      en: "While Mr Adam raves about the music, Ms Berg found it far too loud. He enjoyed the food too; she, on the other hand, left her soup. She did not go home until midnight although she had to get up early the next day. She had really wanted to give the landlord a piece of her mind, but then she only smiled politely."
+      ru: "Господин Адам в восторге от музыки, а для фрау Берг она была слишком громкой. Ему и еда понравилась, а она оставила суп нетронутым. Домой она ушла только в полночь, хотя утром ей надо было рано вставать. Вообще-то она хотела высказать хозяину всё, что думает, но потом только вежливо улыбнулась."
+      uk: "Пан Адам у захваті від музики, а для пані Берг вона була надто гучною. Йому й страви смакували, а вона не доторкнулася до супу. Додому вона пішла аж опівночі, хоча вранці їй треба було рано вставати. Взагалі-то вона хотіла сказати господареві все, що думає, але потім лише ввічливо всміхнулася."
+    explain:
+      en: "während and dagegen compare him with her: während opens a clause with the verb at the end, dagegen stands inside a main clause. Getting up early is an obstacle to staying, so obwohl. In the last sentence she compares with nobody, her own plan changes: jedoch."
+      ru: "während и dagegen сравнивают его и её: während начинает придаточное, dagegen стоит внутри главного предложения. Рано вставать — это препятствие, поэтому obwohl. В последнем предложении никого не сравнивают, просто она передумала: jedoch."
+      uk: "während і dagegen порівнюють його та її: während починає підрядне, dagegen стоїть усередині головного речення. Рано вставати — це перешкода, тому obwohl. В останньому реченні нікого не порівнюють, просто вона передумала: jedoch."
+      de: "während und dagegen vergleichen ihn und sie: während beginnt einen Nebensatz, dagegen steht mitten im Hauptsatz. Das frühe Aufstehen ist ein Hindernis, also obwohl. Im letzten Satz wird niemand verglichen, sie überlegt es sich nur anders: jedoch."
+
+  - id: uebersetzen-nicht-so-nervoes
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: translate
+    focus: irreale-bedingung
+    instruction:
+      en: "This is about today, not about yesterday. Use nervös and mit ihr reden."
+      ru: "Это о сегодняшнем дне, а не о вчерашнем. Используйте nervös и mit ihr reden."
+      uk: "Це про сьогоднішній день, а не про вчорашній. Використайте nervös і mit ihr reden."
+      de: "Es geht um heute, nicht um gestern. Nimm nervös und mit ihr reden."
+    prompt_en: "If I weren't so nervous, I would talk to her."
+    prompt_ru: "Если бы я так не нервничал, я бы с ней поговорил."
+    prompt_uk: "Якби я так не нервував, я б із нею поговорив."
+    answer: "Wenn ich nicht so nervös wäre, würde ich mit ihr reden."
+    accept:
+      - "Ich würde mit ihr reden, wenn ich nicht so nervös wäre."
+      - "Wäre ich nicht so nervös, würde ich mit ihr reden."
+      - "Wenn ich nicht so nervös wäre, dann würde ich mit ihr reden."
+      - "Wäre ich nicht so nervös, dann würde ich mit ihr reden."
+      - "Wenn ich nicht so nervös wäre, würde ich mit ihr sprechen."
+      - "Ich würde mit ihr sprechen, wenn ich nicht so nervös wäre."
+      - "Ich würde mit ihr reden, wäre ich nicht so nervös."
+      - "Wäre ich nicht so nervös, würde ich mit ihr sprechen."
+      - "Ich würde mit ihr sprechen, wäre ich nicht so nervös."
+    key_tokens: ["wäre", "würde"]
+    explain:
+      en: "Today has the simple Konjunktiv II: wäre and würde … reden. If the chance were already gone, there would be a participle in both halves: Wenn ich nicht so nervös gewesen wäre, hätte ich mit ihr geredet."
+      ru: "Русская фраза одинакова для «сейчас» и «тогда», немецкая нет. О сегодняшнем дне: wäre и würde … reden. Если случай уже упущен, в обеих частях будет причастие: Wenn ich nicht so nervös gewesen wäre, hätte ich mit ihr geredet."
+      uk: "Українська фраза однакова для «зараз» і «тоді», німецька — ні. Про сьогодні: wäre і würde … reden. Якщо нагоду вже втрачено, в обох частинах буде дієприкметник: Wenn ich nicht so nervös gewesen wäre, hätte ich mit ihr geredet."
+      de: "Für heute steht der einfache Konjunktiv II: wäre und würde … reden. Wäre die Gelegenheit schon vorbei, stünde in beiden Teilen ein Partizip: Wenn ich nicht so nervös gewesen wäre, hätte ich mit ihr geredet."
+
+  - id: cloze-gefuehle-mit-praeposition
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: cloze
+    focus: reflexiv-praeposition
+    instruction:
+      en: "A child psychologist on the radio. Fill in the preposition that belongs to the verb, with the article where it is missing."
+      ru: "Детский психолог на радио. Впишите предлог, который нужен глаголу, а где не хватает артикля — вместе с артиклем."
+      uk: "Дитяча психологиня на радіо. Впишіть прийменник, якого потребує дієслово, а де бракує артикля — разом з артиклем."
+      de: "Eine Kinderpsychologin im Radio. Ergänze die Präposition, die zum Verb gehört, und den Artikel, wo er fehlt."
+    text: "„Viele Kinder fürchten sich {{vor der}} Dunkelheit. Manche schämen sich {{für}} ihre Angst und sagen nichts. Die Eltern wundern sich dann nur {{über das}} schlechte Einschlafen. Freuen Sie sich lieber {{über}} jede ehrliche Antwort, auch wenn sie um zwei Uhr nachts kommt!“"
+    translation:
+      en: "“Many children are afraid of the dark. Some are ashamed of their fear and say nothing. Then the parents are merely surprised that they have trouble falling asleep. Better be glad about every honest answer, even if it comes at two in the morning!”"
+      ru: "«Многие дети боятся темноты. Некоторые стыдятся своего страха и молчат. А родители только удивляются, что ребёнок плохо засыпает. Лучше радуйтесь каждому честному ответу, даже если он прозвучит в два часа ночи!»"
+      uk: "«Багато дітей боїться темряви. Дехто соромиться свого страху й мовчить. А батьки лише дивуються, що дитина погано засинає. Краще радійте кожній чесній відповіді, навіть якщо вона пролунає о другій ночі!»"
+    explain:
+      en: "sich fürchten goes with vor and the dative, vor der Dunkelheit. sich schämen für, sich wundern über and sich freuen über are followed by the accusative. auf would look forward to something: Ich freue mich auf morgen."
+      ru: "По-русски после «бояться», «стыдиться» и «радоваться» предлога нет, а по-немецки он обязателен. sich fürchten vor — с дательным падежом, sich schämen für, sich wundern über и sich freuen über — с винительным падежом. С auf радуются тому, что ещё впереди: Ich freue mich auf morgen."
+      uk: "Українською після «боятися», «соромитися» й «радіти» прийменника немає, а німецькою він обов'язковий. sich fürchten vor — із давальним відмінком, sich schämen für, sich wundern über і sich freuen über — зі знахідним відмінком. З auf радіють тому, що ще попереду: Ich freue mich auf morgen."
+      de: "sich fürchten vor steht mit dem Dativ: vor der Dunkelheit. sich schämen für, sich wundern über und sich freuen über stehen mit dem Akkusativ. Mit auf freut man sich auf etwas, das noch kommt: Ich freue mich auf morgen."
+
+  - id: schreiben-bericht-zusammenfassen
+    outcomes: [bericht-zusammenfassen]
+    type: write
+    instruction:
+      en: "Sum up the report in your own words, in four to six sentences. Say only what is in the text and leave out details."
+      ru: "Перескажите репортаж своими словами, в четырёх-шести предложениях. Пишите только о том, что есть в тексте, и опускайте подробности."
+      uk: "Перекажіть репортаж своїми словами, у чотирьох-шести реченнях. Пишіть лише про те, що є в тексті, й опускайте подробиці."
+      de: "Fass den Bericht mit eigenen Worten zusammen, in vier bis sechs Sätzen. Schreib nur, was im Text steht, und lass Einzelheiten weg."
+    prompt:
+      en: |-
+        You have read this report and are telling a friend about it in a message:
+        „Seit März kann man im Krankenhaus am Stadtpark seine Angst vor der Röhre verlieren, bevor man wirklich hineinmuss. In einem Nebenraum steht ein altes MRT-Gerät, das nicht mehr funktioniert. Dort legen sich Patienten hin, hören die lauten Geräusche und dürfen jederzeit aufstehen. ‚Beim ersten Mal bin ich nach zehn Sekunden wieder aufgestanden‘, erzählt Rentner Karl Busch, 71. ‚Es war, als würde mich jemand einschließen.‘ Beim dritten Versuch blieb er zwanzig Minuten liegen. Die Ärztin Dr. Sahin ist zufrieden: Früher haben viele Patienten die Untersuchung abgebrochen, heute nur noch wenige. Einige Kollegen dagegen finden, dass der Raum zu viel Zeit kostet.“
+      ru: |-
+        Вы прочитали этот репортаж и рассказываете о нём подруге в сообщении:
+        „Seit März kann man im Krankenhaus am Stadtpark seine Angst vor der Röhre verlieren, bevor man wirklich hineinmuss. In einem Nebenraum steht ein altes MRT-Gerät, das nicht mehr funktioniert. Dort legen sich Patienten hin, hören die lauten Geräusche und dürfen jederzeit aufstehen. ‚Beim ersten Mal bin ich nach zehn Sekunden wieder aufgestanden‘, erzählt Rentner Karl Busch, 71. ‚Es war, als würde mich jemand einschließen.‘ Beim dritten Versuch blieb er zwanzig Minuten liegen. Die Ärztin Dr. Sahin ist zufrieden: Früher haben viele Patienten die Untersuchung abgebrochen, heute nur noch wenige. Einige Kollegen dagegen finden, dass der Raum zu viel Zeit kostet.“
+      uk: |-
+        Ви прочитали цей репортаж і розповідаєте про нього подрузі в повідомленні:
+        „Seit März kann man im Krankenhaus am Stadtpark seine Angst vor der Röhre verlieren, bevor man wirklich hineinmuss. In einem Nebenraum steht ein altes MRT-Gerät, das nicht mehr funktioniert. Dort legen sich Patienten hin, hören die lauten Geräusche und dürfen jederzeit aufstehen. ‚Beim ersten Mal bin ich nach zehn Sekunden wieder aufgestanden‘, erzählt Rentner Karl Busch, 71. ‚Es war, als würde mich jemand einschließen.‘ Beim dritten Versuch blieb er zwanzig Minuten liegen. Die Ärztin Dr. Sahin ist zufrieden: Früher haben viele Patienten die Untersuchung abgebrochen, heute nur noch wenige. Einige Kollegen dagegen finden, dass der Raum zu viel Zeit kostet.“
+      de: |-
+        Du hast diesen Bericht gelesen und erzählst einer Freundin in einer Nachricht davon:
+        „Seit März kann man im Krankenhaus am Stadtpark seine Angst vor der Röhre verlieren, bevor man wirklich hineinmuss. In einem Nebenraum steht ein altes MRT-Gerät, das nicht mehr funktioniert. Dort legen sich Patienten hin, hören die lauten Geräusche und dürfen jederzeit aufstehen. ‚Beim ersten Mal bin ich nach zehn Sekunden wieder aufgestanden‘, erzählt Rentner Karl Busch, 71. ‚Es war, als würde mich jemand einschließen.‘ Beim dritten Versuch blieb er zwanzig Minuten liegen. Die Ärztin Dr. Sahin ist zufrieden: Früher haben viele Patienten die Untersuchung abgebrochen, heute nur noch wenige. Einige Kollegen dagegen finden, dass der Raum zu viel Zeit kostet.“
+    goal:
+      en: "Your friend knows what the hospital offers, how it helps and what speaks against it, without having read the report."
+      ru: "Подруга понимает, что предлагает больница, как это помогает и что говорят против, хотя сама репортаж не читала."
+      uk: "Подруга розуміє, що пропонує лікарня, як це допомагає і що кажуть проти, хоча сама репортаж не читала."
+      de: "Deine Freundin weiß, was das Krankenhaus anbietet, wie es hilft und was dagegen spricht, ohne den Bericht gelesen zu haben."
+    requirements:
+      - en: "Say in the first sentence what the report is about: In dem Bericht geht es um … / Der Bericht handelt von …"
+        ru: "В первом предложении скажите, о чём репортаж: In dem Bericht geht es um … / Der Bericht handelt von …"
+        uk: "У першому реченні скажіть, про що репортаж: In dem Bericht geht es um … / Der Bericht handelt von …"
+        de: "Sag im ersten Satz, worum es geht: In dem Bericht geht es um … / Der Bericht handelt von …"
+      - en: "Explain how the practice room works."
+        ru: "Объясните, как устроена комната для тренировки."
+        uk: "Поясніть, як влаштована кімната для тренування."
+        de: "Erklär, wie der Übungsraum funktioniert."
+      - en: "Set the two opinions in the hospital side by side: während / dagegen."
+        ru: "Сопоставьте два мнения врачей: während / dagegen."
+        uk: "Зіставте дві думки лікарів: während / dagegen."
+        de: "Stell die zwei Meinungen im Krankenhaus nebeneinander: während / dagegen."
+    min_words: 60
+    model_answer: "In dem Bericht geht es um ein Krankenhaus, das Patienten auf eine Untersuchung vorbereitet, vor der viele Angst haben. Wer möchte, kann sich vorher in ein ausgeschaltetes Gerät legen und sich an den Lärm gewöhnen. Den Versuch darf man abbrechen, wann man will. Ein Rentner erzählt, dass er es zuerst kaum ausgehalten hat, nach ein paar Versuchen aber ruhig liegen bleiben konnte. Während die Ärztin zufrieden ist, weil heute weniger Patienten die Untersuchung abbrechen, kostet der Raum nach Meinung einiger Kollegen zu viel Zeit."
+    model_translation:
+      en: "The report is about a hospital that prepares patients for an examination many people are afraid of. Anyone who likes can lie down beforehand in a machine that is switched off and get used to the noise. You may break off the attempt whenever you want. A pensioner says that at first he could hardly stand it, but after a few attempts was able to lie still. While the doctor is pleased because fewer patients break off the examination today, some of her colleagues think the room costs too much time."
+      ru: "Репортаж о больнице, где пациентов готовят к обследованию, которого многие боятся. Желающие могут заранее полежать в выключенном аппарате и привыкнуть к шуму. Прервать попытку можно когда угодно. Один пенсионер рассказывает, что сначала едва выдерживал, а после нескольких попыток смог спокойно лежать. Врач довольна, потому что теперь меньше пациентов прерывают обследование, а некоторые её коллеги считают, что эта комната отнимает слишком много времени."
+      uk: "Репортаж про лікарню, де пацієнтів готують до обстеження, якого багато хто боїться. Охочі можуть заздалегідь полежати у вимкненому апараті й звикнути до шуму. Перервати спробу можна будь-коли. Один пенсіонер розповідає, що спершу ледве витримував, а після кількох спроб зміг спокійно лежати. Лікарка задоволена, бо тепер менше пацієнтів переривають обстеження, а деякі її колеги вважають, що ця кімната забирає забагато часу."
+    explain:
+      en: "The name, the age and the number of seconds are gone, because the friend does not need them. The quotation has become a report: Ein Rentner erzählt, dass … The model adds no opinion of its own; in a summary that would mislead the reader."
+      ru: "Имени, возраста и секунд в образце нет: подруге они не нужны. Прямая речь превратилась в пересказ: Ein Rentner erzählt, dass … Своего мнения автор не добавляет, иначе непонятно, что было в репортаже, а что придумали вы."
+      uk: "Імені, віку й секунд у зразку немає: подрузі вони не потрібні. Пряма мова перетворилася на переказ: Ein Rentner erzählt, dass … Власної думки автор не додає, інакше незрозуміло, що було в репортажі, а що від вас."
+      de: "Der Name, das Alter und die Sekunden fehlen, denn die Freundin braucht sie nicht. Aus dem Zitat ist ein Bericht geworden: Ein Rentner erzählt, dass … Eine eigene Meinung steht nicht im Muster, sonst wüsste man nicht, was aus dem Bericht kommt und was von dir."

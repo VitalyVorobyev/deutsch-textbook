@@ -1031,6 +1031,22 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "Altstadtplatz im Freien am ruhigen Morgen, ein paar Tauben, entfernte Schritte"
+  - unit: gefuehle-wahrnehmung
+    level: B2
+    artifacts:
+      - id: ls-gefuehle-wahrnehmung-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Frau Kern ist nach ihrem ersten Besuch in der Münchner Wohnung ihrer Tochter wieder da und erzählt Lena in ihrer Küche davon. Vor den drei Tagen zu zweit hatte sie Angst. Am Freitag entschuldigte sich die Tochter für alles; dass die Wohnung etwas dunkel ist, hat Frau Kern lieber für sich behalten. Das stille Frühstück am Samstag war für sie unangenehm, für die Tochter dagegen schön, wie früher. Am letzten Abend sagt Frau Kern ihr endlich, dass sie ihr fehlt. Beim Umzug vor vier Jahren und später am Telefon hatte sie so getan, als ob ihr das nichts ausmachen würde, und die Tochter dachte, sie stört, und rief immer seltener an. Im Sommer kommt die Tochter, im Herbst fährt Frau Kern wieder hin, mit einer hellen Lampe"
+        outcomes: [gefuehlsbericht-verstehen]
+        required_vocabulary: [München, Besuch, Wohnung, entschuldigt, Sofa, Kontrolle, dunkel, Frühstück, unangenehm, genossen, früher, weggezogen, getraut, Abschied, stört, seltener, Sommer, Herbst, Lampe]
+        grammar_target: "irrealer Vergleich (Als ob ich zur Kontrolle gekommen wäre · Als wäre ich nie weggezogen · Als ob es mir nichts ausmachen würde); Konjunktiv II der Vergangenheit (Ich hätte es ihr gleich beim Abschied sagen sollen · Angerufen hätte sie öfter); während als Gegensatz"
+        duration_seconds: { min: 125, max: 190 }
+        speakers: { min: 2, max: 2 }
+        register: "warm, umgangssprachlich; Lena sagt Sie, Frau Kern sagt du"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "Frau Kerns Küche, leises Raumgeräusch"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2684,3 +2700,48 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "ruhige Straße vor einem Gebäude, leichter Wind"
+  - collection: probe-gefuehle-wahrnehmung-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-gefuehle-wahrnehmung-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Ein Mann erzählt von seinem ersten Zahnarztbesuch nach sechs Jahren. Im Wartezimmer fühlte er sich angestarrt, seine Frau hatte ihm eine Tablette gegen die Angst empfohlen. Angst hatte er aber gar nicht, er hat sich geschämt. Die Zahnärztin sagte nichts zu den sechs Jahren, sie fragte nur, ob er Musik hören möchte. Er hätte früher hingehen sollen"
+        outcomes: [gefuehlsbericht-verstehen]
+        required_vocabulary: [Zahnarzt, sechs Jahren, Wartezimmer, Tablette, Angst, Geschämt, Mund, Musik, früher, Mai]
+        grammar_target: "irrealer Vergleich (Ich hatte das Gefühl, als würden mich alle ansehen); hätte + zwei Infinitive (Ich hätte viel früher hingehen sollen)"
+        duration_seconds: { min: 25, max: 55 }
+        speakers: { min: 1, max: 1 }
+        register: "umgangssprachlich, neutral"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Wohnzimmer am Abend, leises Raumgeräusch"
+      - id: ls-probe-gefuehle-wahrnehmung-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Eine Frau erzählt von ihrem ersten Halbmarathon. Im Ziel jubelten alle, und ihr Trainer weinte fast vor Freude. Sie tat so, als wäre sie stolz. In Wirklichkeit fühlte sie sich leer: Ein halbes Jahr lang hatte sie jeden Morgen trainiert, und auf einmal gab es nichts mehr zu tun. Traurig war sie nicht"
+        outcomes: [gefuehlsbericht-verstehen]
+        required_vocabulary: [Sonntag, Halbmarathon, Ziel, gejubelt, Trainer, Freude, stolz, leer, halbes Jahr, trainiert, Traurig, sechs]
+        grammar_target: "so tun, als + Konjunktiv II (Ich habe so getan, als wäre ich es)"
+        duration_seconds: { min: 25, max: 55 }
+        speakers: { min: 1, max: 1 }
+        register: "umgangssprachlich, neutral"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiger Park am Morgen, leichter Wind"
+      - id: ls-probe-gefuehle-wahrnehmung-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Ein Kollege erzählt von der Überraschungsparty zu seinem fünfzigsten Geburtstag: Licht an, dreißig Leute rufen. Sein Bruder war begeistert, er selbst dagegen wäre am liebsten in den Keller gegangen; sein Herz klopfte, als wäre jemand eingebrochen. Glücklich war er erst später, als nur noch fünf Leute in der Küche saßen und Suppe aßen"
+        outcomes: [gefuehlsbericht-verstehen]
+        required_vocabulary: [fünfzigsten, Überraschungsparty, Licht, dreißig, Bruder, Keller, Herz, eingebrochen, später, fünf, Küche, Suppe, glücklich]
+        grammar_target: "dagegen (Ich dagegen wäre am liebsten in den Keller gegangen); irrealer Vergleich (als wäre jemand eingebrochen)"
+        duration_seconds: { min: 25, max: 55 }
+        speakers: { min: 1, max: 1 }
+        register: "umgangssprachlich, neutral"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "kleine Büroküche, leises Raumgeräusch"

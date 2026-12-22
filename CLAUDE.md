@@ -5,7 +5,7 @@ wiki-like textbook + interactive exercises + FSRS flashcards. A1, A2 and B1 are 
 denominators closed: Wortliste 673/673 · 1449/1449 · 3416/3416, internal grammar 30/30 · 48/48 ·
 32/32, DTZ structures 93/93 · 300/300 · 164/164, Themen 70/70 and Sprachhandlungen 41/41 (the last
 three were delivered by the first two B2 units). The learner (Vitaly) aims at B2, which is open: thirteen units contracted in
-`docs/curriculum/b1-b2.md`, the first ten authored (`sprache-verstaendigung`, `beziehungen-generationen`, `gesundheit-lebensstil`, `gesellschaft-engagement`, `wohnen-stadt`, `medien-digital`, `wissenschaft-bildung`, `konsum-gestaltung`, `arbeitswelt`, `kunst-kultur`), their structures held against three syllabi in counts (ADR 0024, 0025). Explanations are bilingual **EN + RU**, with an
+`docs/curriculum/b1-b2.md`, the first eleven authored (`sprache-verstaendigung`, `beziehungen-generationen`, `gesundheit-lebensstil`, `gesellschaft-engagement`, `wohnen-stadt`, `medien-digital`, `wissenschaft-bildung`, `konsum-gestaltung`, `arbeitswelt`, `kunst-kultur`, `gefuehle-wahrnehmung`), their structures held against three syllabi in counts (ADR 0024, 0025). Explanations are bilingual **EN + RU**, with an
 optional **UK** half and, from B1 onward, an optional German-medium half. The repo is both the
 knowledge base (`content/`) and the Astro site that renders it.
 

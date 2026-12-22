@@ -172,6 +172,10 @@ export const focusIntroducedBy: Record<string, string> = {
   'konzessiv-formen': 'kunst-kultur',
   'temporal-konjunktion': 'kunst-kultur',
   'temporal-zeitfolge': 'kunst-kultur',
+  'als-ob-irreal': 'gefuehle-wahrnehmung',
+  'konjunktiv2-vergangenheit': 'gefuehle-wahrnehmung',
+  'konjunktiv2-modal-vergangenheit': 'gefuehle-wahrnehmung',
+  'adversativ-gegensatz': 'gefuehle-wahrnehmung',
 };
 
 /**

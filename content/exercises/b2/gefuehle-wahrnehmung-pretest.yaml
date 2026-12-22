@@ -1,0 +1,67 @@
+# B2.11 pretest: three guesses before the article, one per new competence of the unit — the
+# verb after als, hätte and two infinitives, and während for a contrast. Diagnostic
+# generation only: untagged, never weakness evidence.
+topic: gefuehle-wahrnehmung
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — dreimal raten"
+items:
+  - id: pre-mc-als-waere
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: mc
+    prompt: "Der Mann ist nicht krank, er sieht nur so aus. Welcher Satz ist richtig?"
+    options:
+      - "Er sieht aus, als er krank wäre."
+      - "Er sieht aus, als wäre er krank."
+      - "Er sieht aus, wie er krank ist."
+    correct: 1
+    translation:
+      en: "The man isn't ill, he only looks like it. Which sentence is correct?"
+      ru: "Мужчина не болен, он только так выглядит. Какое предложение правильное?"
+      uk: "Чоловік не хворий, він лише має такий вигляд. Яке речення правильне?"
+    explain:
+      en: "After als the verb comes straight away: als wäre er krank. With als ob it stands at the end: als ob er krank wäre."
+      ru: "После als сразу стоит глагол: als wäre er krank. С als ob он стоит в конце: als ob er krank wäre."
+      uk: "Після als одразу стоїть дієслово: als wäre er krank. З als ob воно стоїть у кінці: als ob er krank wäre."
+      de: "Nach als kommt sofort das Verb: als wäre er krank. Mit als ob steht es am Ende: als ob er krank wäre."
+
+  - id: pre-mc-haette-sagen-sollen
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: mc
+    prompt: "Eine Frau hat ihrem Bruder etwas Wichtiges nicht gesagt. Heute bereut sie es. Was sagt sie?"
+    options:
+      - "„Ich hätte es ihm sagen sollen.“"
+      - "„Ich hätte es ihm gesagt sollen.“"
+      - "„Ich musste es ihm sagen.“"
+    correct: 0
+    translation:
+      en: "A woman didn't tell her brother something important. Today she regrets it. What does she say?"
+      ru: "Женщина не сказала брату кое-что важное. Теперь она об этом жалеет. Что она говорит?"
+      uk: "Жінка не сказала братові дещо важливе. Тепер вона про це шкодує. Що вона каже?"
+    explain:
+      en: "hätte and two infinitives at the end: sagen sollen. Ich musste es ihm sagen would mean that she did tell him."
+      ru: "hätte и два инфинитива в конце: sagen sollen. Ich musste es ihm sagen значило бы «пришлось ему сказать», то есть она сказала."
+      uk: "hätte і два інфінітиви в кінці: sagen sollen. Ich musste es ihm sagen означало б «довелося йому сказати», тобто вона сказала."
+      de: "hätte und am Ende zwei Infinitive: sagen sollen. Ich musste es ihm sagen würde bedeuten, dass sie es wirklich gesagt hat."
+
+  - id: pre-cloze-waehrend
+    outcomes: [zwei-sichtweisen-vergleichen]
+    type: cloze
+    instruction:
+      en: "One conjunction joins these two opposite opinions. You know it with the meaning \"while\"."
+      ru: "Один союз соединяет два противоположных мнения. Вы знаете его в значении «пока»."
+      uk: "Один сполучник поєднує дві протилежні думки. Ви знаєте його у значенні «поки»."
+      de: "Eine Konjunktion verbindet diese zwei gegensätzlichen Meinungen. Du kennst sie schon für zwei Dinge zur gleichen Zeit."
+    text: "Ich finde den Winter gemütlich, {{während}} meine Freundin ihn schrecklich findet."
+    translation:
+      en: "I find winter cosy, whereas my friend finds it terrible."
+      ru: "Мне зимой уютно, а моя подруга считает зиму ужасной."
+      uk: "Мені взимку затишно, а моя подруга вважає зиму жахливою."
+    explain:
+      en: "während can set two sides against each other, like \"whereas\". The verb findet stands at the end."
+      ru: "während может не только указывать на время, но и противопоставлять: «а», «в то время как». Глагол findet стоит в конце."
+      uk: "während може не лише вказувати на час, а й протиставляти: «а», «тоді як». Дієслово findet стоїть у кінці."
+      de: "während kann auch zwei Seiten gegenüberstellen. Das Verb findet steht am Ende."
