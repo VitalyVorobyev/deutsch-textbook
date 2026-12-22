@@ -54,8 +54,8 @@ items:
     focus: infinitivsatz-dass
     instruction:
       en: "A verdict on a purchase, with bereuen and an infinitive clause — not with dass. The buying is over: which form does the infinitive take? Take dieses Sofa and kaufen."
-      ru: "Оценка покупки — с bereuen и инфинитивным оборотом, не с dass. Покупка уже состоялась: какую форму принимает инфинитив? Возьмите dieses Sofa и kaufen."
-      uk: "Оцінка покупки — з bereuen та інфінітивним зворотом, не з dass. Покупка вже відбулася: якої форми набуває інфінітив? Візьміть dieses Sofa і kaufen."
+      ru: 'Оценка покупки: с bereuen и инфинитивным оборотом, не с dass. Покупка уже состоялась: в какой форме нужен инфинитив? Возьмите dieses Sofa и kaufen.'
+      uk: 'Оцінка покупки: з bereuen та інфінітивним зворотом, не з dass. Покупка вже відбулася: у якій формі потрібен інфінітив? Візьміть dieses Sofa і kaufen.'
       de: "Ein Urteil über einen Kauf, mit bereuen und einem Infinitivsatz — nicht mit dass. Der Kauf ist vorbei: Welche Form hat der Infinitiv? Nimm dieses Sofa und kaufen."
     prompt_en: "We regret having bought this sofa."
     prompt_ru: "Мы жалеем, что купили этот диван."
@@ -77,10 +77,10 @@ items:
     type: cloze
     focus: infinitivsatz-dass
     instruction:
-      en: "From the small print of a second-hand dealer. The verb's preposition stands in brackets: write the da-word that announces the clause."
-      ru: "Из условий магазина подержанных вещей. В скобках указан предлог глагола: напишите da-слово, которое предваряет придаточное или оборот."
-      uk: "З умов магазину вживаних речей. У дужках указано прийменник дієслова: напишіть da-слово, яке попереджає підрядне чи зворот."
-      de: "Aus dem Kleingedruckten eines Gebrauchtwarenhändlers. Die Präposition des Verbs steht in Klammern: Schreib das da-Wort, das den Satz ankündigt."
+      en: 'From the small print of a second-hand dealer. The verb''s preposition is in brackets: write the da-word that points to the clause after it.'
+      ru: 'Из условий магазина подержанных вещей. В скобках указан предлог глагола: напишите da-слово, которое указывает на то, что сказано дальше.'
+      uk: 'З умов магазину вживаних речей. У дужках указано прийменник дієслова: напишіть da-слово, яке вказує на те, що сказано далі.'
+      de: 'Aus dem Kleingedruckten eines Gebrauchtwarenhändlers. Die Präposition des Verbs steht in Klammern: Schreib das da-Wort, das auf den folgenden Satz hinweist.'
     text: "Wir verzichten {{darauf}}, Geräte ohne Prüfung zu verkaufen. (verzichten auf) Bitte denken Sie {{daran}}, die Rechnung aufzuheben. (denken an) Manche Kunden ärgern sich {{darüber}}, dass die Rücksendung Geld kostet. (sich ärgern über) Der Preis hängt {{davon}} ab, wie alt das Gerät ist. (abhängen von)"
     translation:
       en: "We refrain from selling devices without checking them. Please remember to keep the invoice. Some customers are annoyed that the return costs money. The price depends on how old the device is."
@@ -122,10 +122,10 @@ items:
     focus: es-korrelat
     title: "Sätze aus einem Geschäft, anders begonnen"
     instruction:
-      en: "Notices from a shop. Start each sentence with the words given and write the rest. Where es belongs to the verb, it stays behind it; where it only held the first position or announced a clause that now stands in front, it disappears."
-      ru: "Объявления из магазина. Начните каждое предложение с данных слов и допишите остальное. Где es входит в состав глагола, оно остаётся после него; где оно только занимало первое место или предваряло оборот, который теперь стоит впереди, оно исчезает."
-      uk: "Оголошення з магазину. Почніть кожне речення з поданих слів і допишіть решту. Де es належить до дієслова, воно лишається після нього; де воно тільки займало перше місце або попереджало зворот, який тепер стоїть попереду, воно зникає."
-      de: "Hinweise aus einem Geschäft. Fang jeden Satz mit den angegebenen Wörtern an und schreib den Rest. Wo es zum Verb gehört, bleibt es hinter dem Verb; wo es nur die erste Stelle besetzt oder einen Satz angekündigt hat, der jetzt vorn steht, verschwindet es."
+      en: 'Notices from a shop. Start each sentence with the words given and write the rest. If es belongs to the verb, it stays and comes after the verb. If es only filled first position or pointed to a clause that now comes first, it disappears.'
+      ru: 'Объявления из магазина. Начните каждое предложение с данных слов и допишите остальное. Если es — часть выражения с глаголом, оно остаётся и стоит после глагола. Если es только занимало первое место или указывало на оборот, который теперь стоит в начале, оно исчезает.'
+      uk: 'Оголошення з магазину. Почніть кожне речення з поданих слів і допишіть решту. Якщо es — частина вислову з дієсловом, воно лишається і стоїть після дієслова. Якщо es лише посідало перше місце або вказувало на зворот, який тепер стоїть на початку, воно зникає.'
+      de: 'Hinweise aus einem Geschäft. Fang jeden Satz mit den angegebenen Wörtern an und schreib den Rest. Wenn es zum Verb gehört, bleibt es und steht hinter dem Verb. Wenn es nur auf Position 1 stand oder auf einen Satz hinwies, der jetzt am Anfang steht, fällt es weg.'
     columns: ["Rest des Satzes"]
     rows:
       - label: "Es stehen drei Farben zur Auswahl. → Bei diesem Modell …"
@@ -220,10 +220,10 @@ items:
     type: translate
     focus: final-nominal
     instruction:
-      en: "In a shoe shop. Name both purposes with a noun form, für and zum. Take der Alltag and tanzen."
-      ru: "В обувном магазине. Назовите оба назначения формой с существительным, für и zum. Возьмите der Alltag и tanzen."
-      uk: "У взуттєвому магазині. Назвіть обидва призначення формою з іменником, für і zum. Візьміть der Alltag і tanzen."
-      de: "Im Schuhgeschäft. Nenn beide Zwecke mit einer Nomenform, für und zum. Nimm der Alltag und tanzen."
+      en: 'In a shoe shop. Say what the shoes are for and not for, with für and zum, each with a noun. Take der Alltag and tanzen.'
+      ru: 'В обувном магазине. Скажите, для чего эти туфли, а для чего нет: с für и zum, каждый раз с существительным. Возьмите der Alltag и tanzen.'
+      uk: 'У взуттєвому магазині. Скажіть, для чого ці туфлі, а для чого ні: із für і zum, щоразу з іменником. Візьміть der Alltag і tanzen.'
+      de: 'Im Schuhgeschäft. Sag mit für und zum, wofür die Schuhe da sind und wofür nicht, jedes Mal mit einem Nomen. Nimm der Alltag und tanzen.'
     prompt_en: "These shoes are for everyday wear, not for dancing."
     prompt_ru: "Эти туфли на каждый день, а не для танцев."
     prompt_uk: "Ці туфлі на щодень, а не для танців."
@@ -265,20 +265,20 @@ items:
     outcomes: [trend-kleiderregel-meinung]
     type: write
     instruction:
-      en: "Write the forum post yourself — the list shows what to check it against."
-      ru: "Напишите сообщение для форума сами — список показывает, с чем его потом сверить."
-      uk: "Напишіть допис для форуму самі — список показує, з чим його потім звірити."
-      de: "Schreib den Forumsbeitrag selbst — die Liste zeigt, womit du ihn vergleichst."
+      en: 'Write the forum post yourself, then check it against the list.'
+      ru: 'Напишите сообщение для форума сами, а потом проверьте его по списку.'
+      uk: 'Напишіть допис для форуму самі, а потім перевірте його за списком.'
+      de: 'Schreib den Forumsbeitrag selbst und prüf ihn dann mit der Liste.'
     prompt:
       en: "The forum of your German course is discussing a trend: renting clothes instead of buying them. These are your notes. Trend: more and more people rent clothes for special occasions. For: you save money; the wardrobe does not get fuller. Against: the right size is not always there; other people have worn the things. You: your own opinion, and for which clothes it holds."
       ru: "На форуме вашего курса немецкого обсуждают тренд: брать одежду напрокат, а не покупать. Вот ваши заметки. Тренд: всё больше людей берут напрокат одежду для особых случаев. За: экономишь деньги; шкаф не переполняется. Против: нужного размера может не быть; вещи уже носили другие. Вы: ваше собственное мнение и к какой одежде оно относится."
       uk: "На форумі вашого курсу німецької обговорюють тренд: брати одяг напрокат, а не купувати. Ось ваші нотатки. Тренд: дедалі більше людей беруть напрокат одяг для особливих нагод. За: заощаджуєш гроші; шафа не переповнюється. Проти: потрібного розміру може не бути; речі вже носили інші. Ви: ваша власна думка і якого одягу вона стосується."
       de: "Im Forum deines Deutschkurses wird über einen Trend diskutiert: Kleidung leihen statt kaufen. Das sind deine Notizen. Trend: Immer mehr Menschen leihen Kleidung für besondere Anlässe. Dafür: Man spart Geld; der Schrank wird nicht voller. Dagegen: Die richtige Größe ist nicht immer da; andere haben die Sachen getragen. Du: deine eigene Meinung, und für welche Kleidung sie gilt."
     goal:
-      en: "A short opinion text that names the trend, says what you think of it, gives a reason and a reservation, and ends in what you would do — the text this unit builds towards."
-      ru: "Короткий текст-мнение, который называет тренд, говорит, как вы к нему относитесь, приводит довод и оговорку и заканчивается тем, как поступили бы вы, — текст, к которому ведёт эта тема."
-      uk: "Короткий текст-думка, який називає тренд, каже, як ви до нього ставитеся, наводить аргумент і застереження та закінчується тим, як учинили б ви, — текст, до якого веде ця тема."
-      de: "Ein kurzer Meinungstext, der den Trend nennt, sagt, was du davon hältst, einen Grund und eine Einschränkung gibt und damit endet, was du tun würdest — der Text, auf den diese Einheit hinführt."
+      en: 'Write a short text with your opinion: name the trend, say what you think of it, give a reason and a reservation, and end with what you would do.'
+      ru: 'Напишите короткий текст со своим мнением: назовите тренд, скажите, как вы к нему относитесь, приведите довод и оговорку, а в конце напишите, как поступили бы вы.'
+      uk: 'Напишіть короткий текст зі своєю думкою: назвіть тренд, скажіть, як ви до нього ставитеся, наведіть аргумент і застереження, а наприкінці напишіть, як учинили б ви.'
+      de: 'Schreib einen kurzen Meinungstext: Nenn den Trend, sag, was du davon hältst, gib einen Grund und eine Einschränkung an und schreib am Ende, was du tun würdest.'
     requirements:
       - en: "Name the trend with statt … zu: Immer mehr Menschen …, statt … zu …"
         ru: "Назовите тренд через statt … zu: Immer mehr Menschen …, statt … zu …"

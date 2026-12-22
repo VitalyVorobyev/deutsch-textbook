@@ -30,10 +30,10 @@ items:
     type: translate
     focus: kausal-nominal
     instruction:
-      en: "The cause has a welcome result: name it as a noun group with dank, not as a clause."
-      ru: "У причины хороший результат: назовите её группой существительного с dank, а не придаточным."
-      uk: "Причина має добрий результат: назвіть її іменниковою групою з dank, а не підрядним."
-      de: "Der Grund hat ein gutes Ergebnis: Nenn ihn als Nomengruppe mit dank, nicht als Nebensatz."
+      en: 'The cause has led to something good. Name it with dank and a noun, not with a clause.'
+      ru: 'Причина привела к хорошему результату. Назовите её с dank и существительным, а не придаточным.'
+      uk: 'Причина привела до доброго результату. Назвіть її з dank та іменником, а не підрядним реченням.'
+      de: 'Der Grund hat zu etwas Gutem geführt. Nenn ihn mit dank und einem Nomen, nicht mit einem Nebensatz.'
     prompt_en: "Thanks to the training he sleeps better."
     prompt_ru: "Благодаря тренировкам он лучше спит."
     prompt_uk: "Завдяки тренуванням він краще спить."
@@ -55,9 +55,9 @@ items:
     type: cloze
     focus: kausal-nominal
     instruction:
-      en: "aus or vor? Both take a bare noun. Decide each time whether the person acts on a motive or the body reacts by itself."
-      ru: "aus или vor? Оба стоят с существительным без артикля. Каждый раз решайте: человек действует по какому-то мотиву или тело реагирует само."
-      uk: "aus чи vor? Обидва стоять з іменником без артикля. Щоразу вирішуйте: людина діє з певного мотиву чи тіло реагує саме."
+      en: 'aus or vor? Both are used here with a noun without an article. Decide each time: does the person act for a reason, or does the body react by itself?'
+      ru: 'aus или vor? Оба предлога стоят здесь с существительным без артикля. Каждый раз решайте: человек действует по какой-то причине или тело реагирует само?'
+      uk: 'aus чи vor? Обидва прийменники стоять тут з іменником без артикля. Щоразу вирішуйте: людина діє з певної причини чи тіло реагує саме?'
       de: "aus oder vor? Beide stehen mit einem Nomen ohne Artikel. Entscheide jedes Mal: Handelt die Person aus einem Motiv, oder reagiert der Körper von selbst?"
     text: "Ich habe mich {{aus}} Interesse für den Rückenkurs angemeldet. Mein Kollege konnte gestern {{vor}} Schmerzen kaum sitzen. Trotzdem geht er {{aus}} Angst nicht zum Arzt."
     translation:
@@ -197,10 +197,10 @@ items:
     outcomes: [gesundheitsangebot-bewerten]
     type: cloze
     instruction:
-      en: "The frame of a written position. Fill in bezweifle, dafür, dagegen and halte, each once."
-      ru: "Каркас письменного мнения. Вставьте bezweifle, dafür, dagegen и halte, каждое по одному разу."
-      uk: "Каркас письмової позиції. Вставте bezweifle, dafür, dagegen і halte, кожне по одному разу."
-      de: "So ist eine Stellungnahme aufgebaut. Setz bezweifle, dafür, dagegen und halte ein, jedes einmal."
+      en: 'Phrases for a written opinion. Fill in bezweifle, dafür, dagegen and halte, each once.'
+      ru: 'Выражения для письменного мнения. Вставьте bezweifle, dafür, dagegen и halte, каждое по одному разу.'
+      uk: 'Вислови для письмової думки. Вставте bezweifle, dafür, dagegen і halte, кожне по одному разу.'
+      de: 'Wendungen für eine Stellungnahme. Setz bezweifle, dafür, dagegen und halte ein, jedes einmal.'
     text: "Meine Krankenkasse bietet eine kostenlose Ernährungsberatung an. Ich {{halte}} das Angebot für sinnvoll. {{Dafür}} spricht, dass man mit einer Beraterin über die eigenen Gewohnheiten reden kann. {{Dagegen}} spricht, dass es nur einen einzigen Termin gibt. Ich {{bezweifle}}, dass ein Gespräch von einer halben Stunde viel ändert."
     translation:
       en: "My health insurer offers free nutrition counselling. I think the offer makes sense. In its favour, you can talk to an adviser about your own habits. Against it, there is only one single appointment. I doubt that a half-hour conversation changes much."
@@ -235,20 +235,20 @@ items:
     outcomes: [gesundheitsangebot-bewerten]
     type: write
     instruction:
-      en: "Write the position yourself — the list shows what to check it against."
-      ru: "Напишите своё мнение сами — список подскажет, что в нём проверить."
-      uk: "Напишіть свою позицію самі — список підкаже, що в ній перевірити."
-      de: "Schreib die Stellungnahme selbst — die Liste zeigt, woran du sie prüfen kannst."
+      en: 'Write your opinion yourself, then check it against the list.'
+      ru: 'Напишите своё мнение сами, а потом проверьте текст по списку.'
+      uk: 'Напишіть свою думку самі, а потім перевірте текст за списком.'
+      de: 'Schreib die Stellungnahme selbst und prüf sie dann mit der Liste.'
     prompt:
       en: "Your health insurer offers an app that counts your steps: anyone who walks ten thousand steps a day gets fifty euros at the end of the year. In the insurer's online forum, members are asked what they think. Write your position: name the offer, judge it, and give reasons for and against."
       ru: "Ваша больничная касса предлагает приложение, которое считает шаги: кто проходит десять тысяч шагов в день, получает в конце года пятьдесят евро. На форуме кассы участников спрашивают, что они об этом думают. Напишите своё мнение: назовите предложение, оцените его и приведите доводы за и против."
       uk: "Ваша лікарняна каса пропонує застосунок, який рахує кроки: хто проходить десять тисяч кроків на день, дістає наприкінці року п'ятдесят євро. На форумі каси учасників питають, що вони про це думають. Напишіть свою позицію: назвіть пропозицію, оцініть її та наведіть аргументи за і проти."
       de: "Deine Krankenkasse bietet eine App an, die deine Schritte zählt: Wer jeden Tag zehntausend Schritte geht, bekommt am Jahresende fünfzig Euro. Im Forum der Kasse werden die Mitglieder nach ihrer Meinung gefragt. Schreib deine Stellungnahme: Nenn das Angebot, bewerte es und begründe, was dafür und was dagegen spricht."
     goal:
-      en: "A position in three steps — the offer, your judgement, your reasons — with at least one cause given as a noun group: the writing this unit asks of you."
-      ru: "Мнение в три шага — предложение, ваша оценка, ваши доводы — и хотя бы одна причина, названная группой существительного: то самое письмо, которого ждёт этот раздел."
-      uk: "Позиція в три кроки — пропозиція, ваша оцінка, ваші аргументи — і принаймні одна причина, названа іменниковою групою: те саме письмо, якого чекає цей розділ."
-      de: "Eine Stellungnahme in drei Schritten — das Angebot, deine Bewertung, deine Gründe — mit mindestens einem Grund als Nomengruppe: das Schreiben dieser Einheit."
+      en: 'Give your opinion in three steps: the offer, what you think of it, and your reasons. Name at least one cause with a preposition and a noun.'
+      ru: 'Выскажите мнение в три шага: предложение, ваша оценка, ваши доводы. Хотя бы одну причину назовите предлогом с существительным.'
+      uk: 'Висловте думку в три кроки: пропозиція, ваша оцінка, ваші аргументи. Принаймні одну причину назвіть прийменником з іменником.'
+      de: 'Nimm in drei Schritten Stellung: das Angebot, deine Bewertung, deine Gründe. Nenn mindestens einen Grund mit Präposition und Nomen.'
     requirements:
       - en: "Name the offer first, then judge it: Ich halte das Angebot für sinnvoll / unnötig."
         ru: "Сначала назовите предложение, затем оцените его: Ich halte das Angebot für sinnvoll / unnötig."

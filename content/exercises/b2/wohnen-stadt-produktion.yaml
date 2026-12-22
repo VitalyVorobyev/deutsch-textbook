@@ -226,10 +226,10 @@ items:
       retained:
         - "(?<!\\p{L})dorf(?:\\s+gezogen)?$"
     instruction:
-      en: "The family says when and why it moved. Only the words are given, build the middle field yourself: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder."
-      ru: "Семья рассказывает, когда и почему переехала. Даны только слова, середину предложения соберите сами: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder."
-      uk: "Родина розповідає, коли й чому переїхала. Дано лише слова, середину речення зберіть самі: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder."
-      de: "Die Familie sagt, wann und warum sie umgezogen ist. Nur die Wörter sind vorgegeben, bau das Mittelfeld selbst: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder."
+      en: 'The family says when and why it moved. Only the words are given, so decide on their order yourself: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder.'
+      ru: 'Семья рассказывает, когда и почему переехала. Даны только слова, их порядок определите сами: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder.'
+      uk: 'Родина розповідає, коли й чому переїхала. Дано лише слова, їхній порядок визначте самі: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder.'
+      de: 'Die Familie sagt, wann und warum sie umgezogen ist. Nur die Wörter sind vorgegeben, die Reihenfolge bestimmst du selbst: ziehen, ins Dorf, vor zwei Jahren, wegen der Kinder.'
     prompt_en: "We moved to the village two years ago because of the children."
     prompt_ru: "Два года назад мы из-за детей переехали в деревню."
     prompt_uk: "Два роки тому ми через дітей переїхали в село."
@@ -289,20 +289,20 @@ items:
     outcomes: [mangel-reklamieren]
     type: write
     instruction:
-      en: "Write the letter yourself — the list shows what to check it against."
-      ru: "Напишите письмо сами — список подскажет, что в нём проверить."
-      uk: "Напишіть листа самі — список підкаже, що в ньому перевірити."
-      de: "Schreib den Brief selbst — die Liste zeigt, woran du ihn prüfen kannst."
+      en: 'Write the letter yourself, then check it against the list.'
+      ru: 'Напишите письмо сами, а потом проверьте его по списку.'
+      uk: 'Напишіть листа самі, а потім перевірте його за списком.'
+      de: 'Schreib den Brief selbst und prüf ihn dann mit der Liste.'
     prompt:
       en: "These are your notes: in your flat the shower has had no hot water since 2 March. You phoned the property management on 5 March and again on 9 March; both times you were told a technician would come, and nobody came. You want the repair done by 20 March. Write the letter to the property management — a subject line, a salutation and five or six sentences."
       ru: "Вот ваши заметки: в вашей квартире со 2 марта нет горячей воды в душе. Вы звонили в управляющую компанию 5 марта и ещё раз 9 марта; оба раза вам сказали, что придёт мастер, но никто не пришёл. Вы хотите, чтобы неисправность устранили до 20 марта. Напишите письмо в управляющую компанию: тема, обращение и пять-шесть предложений."
       uk: "Ось ваші нотатки: у вашій квартирі з 2 березня немає гарячої води в душі. Ви телефонували до керуючої компанії 5 березня і ще раз 9 березня; обидва рази вам сказали, що прийде майстер, але ніхто не прийшов. Ви хочете, щоб несправність усунули до 20 березня. Напишіть листа до керуючої компанії: тема, звертання і п'ять-шість речень."
       de: "Das sind deine Notizen: In deiner Wohnung gibt es seit dem 2. März in der Dusche kein warmes Wasser. Du hast am 5. März und noch einmal am 9. März bei der Hausverwaltung angerufen; beide Male hieß es, dass ein Techniker kommt, und niemand ist gekommen. Du möchtest, dass die Reparatur bis zum 20. März gemacht wird. Schreib den Brief an die Hausverwaltung — einen Betreff, eine Anrede und fünf bis sechs Sätze."
     goal:
-      en: "A complaint that is polite and firm at once: the defect and since when, what you have done, and a request with a date — the letter this unit is built around."
-      ru: "Претензия, одновременно вежливая и настойчивая: неисправность и с какого времени, что вы уже сделали, и просьба с датой — то самое письмо, вокруг которого построен этот раздел."
-      uk: "Претензія, водночас ввічлива й наполеглива: несправність і відколи, що ви вже зробили, і прохання з датою — той самий лист, довкола якого побудовано цей розділ."
-      de: "Eine Reklamation, die höflich und bestimmt zugleich ist: der Mangel und seit wann, was du schon getan hast, und eine Bitte mit Datum — der Brief, um den es in dieser Einheit geht."
+      en: 'Write a complaint that is both polite and firm: what is broken and since when, what you have already done, and what you ask for and by what date.'
+      ru: 'Напишите претензию вежливо, но твёрдо: что сломалось и когда, что вы уже сделали, о чём просите и к какому числу.'
+      uk: 'Напишіть претензію ввічливо, але твердо: що зламалося і коли, що ви вже зробили, про що просите і до якого числа.'
+      de: 'Schreib eine Reklamation, die höflich und bestimmt ist: was kaputt ist und seit wann, was du schon getan hast, worum du bittest und bis wann.'
     requirements:
       - en: "A subject line without a verb, and the defect with its date: Seit dem … gibt es … / funktioniert … nicht mehr."
         ru: "Тема без глагола и неисправность с датой: Seit dem … gibt es … / funktioniert … nicht mehr."
@@ -336,20 +336,20 @@ items:
     outcomes: [wohnung-bewerben]
     type: write
     instruction:
-      en: "Write the application yourself — the list shows what to check it against."
-      ru: "Напишите заявку сами — список подскажет, что в ней проверить."
-      uk: "Напишіть заявку самі — список підкаже, що в ній перевірити."
-      de: "Schreib die Bewerbung selbst — die Liste zeigt, woran du sie prüfen kannst."
+      en: 'Write the application yourself, then check it against the list.'
+      ru: 'Напишите заявку сами, а потом проверьте её по списку.'
+      uk: 'Напишіть заявку самі, а потім перевірте її за списком.'
+      de: 'Schreib die Bewerbung selbst und prüf sie dann mit der Liste.'
     prompt:
       en: "You have read an advertisement: a two-room flat in Gartenstraße, free from 1 May, applications in writing to the property management. This is your profile card: a cook in a restaurant in the city centre for four years, regular income; moving in with your partner, no children, no pets; your workplace is ten minutes from the flat, and because you work late you are looking for a quiet flat. Write the application — a salutation and five or six sentences."
       ru: "Вы прочитали объявление: двухкомнатная квартира на Gartenstraße, свободна с 1 мая, заявки подаются письменно в управляющую компанию. Вот ваша карточка: четыре года работаете поваром в ресторане в центре города, доход регулярный; въезжаете вдвоём с партнёром, детей и домашних животных нет; работа в десяти минутах от квартиры, а поскольку вы работаете допоздна, вам нужна тихая квартира. Напишите заявку: обращение и пять-шесть предложений."
       uk: "Ви прочитали оголошення: двокімнатна квартира на Gartenstraße, вільна з 1 травня, заявки подаються письмово до керуючої компанії. Ось ваша картка: чотири роки працюєте кухарем у ресторані в центрі міста, дохід регулярний; в'їжджаєте удвох із партнером, дітей і домашніх тварин немає; робота за десять хвилин від квартири, а оскільки ви працюєте допізна, вам потрібна тиха квартира. Напишіть заявку: звертання і п'ять-шість речень."
       de: "Du hast eine Anzeige gelesen: eine Zweizimmerwohnung in der Gartenstraße, frei ab dem 1. Mai, Bewerbungen schriftlich an die Hausverwaltung. Das ist deine Karte: seit vier Jahren Koch oder Köchin in einem Restaurant in der Innenstadt, regelmäßiges Einkommen; Einzug zu zweit mit Partner oder Partnerin, keine Kinder, keine Haustiere; der Arbeitsplatz liegt zehn Minuten von der Wohnung entfernt, und weil du abends lange arbeitest, suchst du eine ruhige Wohnung. Schreib die Bewerbung — eine Anrede und fünf bis sechs Sätze."
     goal:
-      en: "A short application that lets a stranger picture you as a tenant: who you are, what your work is, who moves in, and why this flat suits you."
-      ru: "Короткая заявка, по которой незнакомый человек может представить вас жильцом: кто вы, кем работаете, кто въезжает и почему вам подходит именно эта квартира."
-      uk: "Коротка заявка, за якою незнайома людина може уявити вас мешканцем: хто ви, ким працюєте, хто в'їжджає і чому вам підходить саме ця квартира."
-      de: "Eine kurze Bewerbung, mit der sich ein Fremder dich als Mieter vorstellen kann: wer du bist, was du arbeitest, wer einzieht und warum diese Wohnung zu dir passt."
+      en: 'Write a short application that shows a stranger what kind of tenant you are: who you are, what your work is, who is moving in, and why this flat suits you.'
+      ru: 'Напишите короткую заявку, чтобы незнакомый человек понял, каким жильцом вы будете: кто вы, кем работаете, кто въезжает и почему вам подходит эта квартира.'
+      uk: 'Напишіть коротку заявку, щоб незнайома людина зрозуміла, яким мешканцем ви будете: хто ви, ким працюєте, хто в''їжджає і чому вам підходить ця квартира.'
+      de: 'Schreib eine kurze Bewerbung, aus der ein Fremder sieht, was für ein Mieter du bist: wer du bist, was du arbeitest, wer einzieht und warum diese Wohnung zu dir passt.'
     requirements:
       - en: "Say which flat you mean and what you want: Ich möchte mich um die Wohnung in … bewerben."
         ru: "Скажите, о какой квартире речь и чего вы хотите: Ich möchte mich um die Wohnung in … bewerben."
