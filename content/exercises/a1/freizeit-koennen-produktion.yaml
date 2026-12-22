@@ -13,14 +13,14 @@ items:
     focus_evidence:
       retained: ["\\bFußball gespielt$"]
       failed: ["\\bFußball (gespielen|spielt)$"]
-    instruction: { en: "Translate in the perfect tense.", ru: "Переведите в Perfekt.", uk: "Перекладіть у Perfekt." }
+    instruction: { en: 'Translate into German. Use the Perfekt.', ru: 'Переведите на немецкий. Используйте Perfekt.', uk: 'Перекладіть німецькою. Вживайте Perfekt.' }
     prompt_en: "On Saturday I played football."
     prompt_ru: "В субботу я играл(а) в футбол."
     prompt_uk: "У суботу я грав(-ла) у футбол."
     answer: "Am Samstag habe ich Fußball gespielt."
     key_tokens: ["habe", "gespielt"]
     accept: ["Ich habe am Samstag Fußball gespielt."]
-    explain: { en: "A regular participle uses ge- + stem + -t: spielen → gespielt. habe is in position 2 and gespielt closes the sentence.", ru: "Правильное Partizip II строится как ge- + основа + -t: spielen → gespielt. habe стоит на втором месте, gespielt — в конце.", uk: "Правильний Partizip II будується як ge- + основа + -t: spielen → gespielt. habe стоїть на другому місці, gespielt — у кінці." }
+    explain: { en: 'The Perfekt has two parts: habe in second position and gespielt at the end. Gespielt is ge- + spiel + -t.', ru: 'Perfekt состоит из двух частей: habe на втором месте и gespielt в конце. Gespielt — это ge- + spiel + -t.', uk: 'Perfekt складається з двох частин: habe на другому місці та gespielt у кінці. Gespielt — це ge- + spiel + -t.' }
   - id: perfekt-sein
     type: translate
     outcomes: [freizeit-vergangenheit]
@@ -29,13 +29,13 @@ items:
     focus_evidence:
       retained: ["^Wir sind\\b.*\\bgegangen$"]
       failed: ["^Wir haben\\b.*\\bgegangen$"]
-    instruction: { en: "Translate in the perfect tense.", ru: "Переведите в Perfekt.", uk: "Перекладіть у Perfekt." }
+    instruction: { en: 'Translate into German. Use the Perfekt.', ru: 'Переведите на немецкий. Используйте Perfekt.', uk: 'Перекладіть німецькою. Вживайте Perfekt.' }
     prompt_en: "We went to the cinema."
     prompt_ru: "Мы ходили в кино."
     prompt_uk: "Ми ходили в кіно."
     answer: "Wir sind ins Kino gegangen."
     key_tokens: ["sind", "gegangen"]
-    explain: { en: "A change of place uses sein in the perfect: wir sind … gegangen. Learn gegangen as a high-frequency lexical form.", ru: "Перемещение из одного места в другое образует Perfekt с sein: wir sind … gegangen. gegangen запоминайте как частую готовую форму.", uk: "Переміщення з одного місця в інше утворює Perfekt із sein: wir sind … gegangen. gegangen запам'ятайте як часту готову форму." }
+    explain: { en: 'When you go from one place to another, the Perfekt needs sein: Wir sind ins Kino gegangen. Learn gegangen by heart.', ru: 'Если вы куда-то пошли или поехали, в Perfekt нужен sein: Wir sind ins Kino gegangen. Форму gegangen запомните.', uk: 'Якщо ви кудись пішли чи поїхали, у Perfekt потрібне sein: Wir sind ins Kino gegangen. Форму gegangen запам''ятайте.' }
   - id: perfekt-haben-sein
     type: cloze
     outcomes: [freizeit-vergangenheit]
@@ -43,7 +43,7 @@ items:
     focus: haben-sein
     instruction: { en: "Choose haben or sein.", ru: "Выберите haben или sein.", uk: "Оберіть haben або sein." }
     text: "Ich {{habe}} Musik gehört. Danach {{bin}} ich nach Hause gegangen."
-    explain: { en: "Most activities use haben. Movement to another place uses sein: habe gehört, but bin gegangen.", ru: "Большинство действий образуют Perfekt с haben. Перемещение в другое место — с sein: habe gehört, но bin gegangen.", uk: "Більшість дій утворюють Perfekt із haben. Переміщення в інше місце — із sein: habe gehört, але bin gegangen." }
+    explain: { en: 'Most verbs have haben: ich habe Musik gehört. Going from one place to another needs sein: ich bin nach Hause gegangen.', ru: 'У большинства глаголов haben: ich habe Musik gehört. Если вы куда-то пошли, нужен sein: ich bin nach Hause gegangen.', uk: 'У більшості дієслів haben: ich habe Musik gehört. Якщо ви кудись пішли, потрібне sein: ich bin nach Hause gegangen.' }
   - id: perfekt-klammer
     type: order
     outcomes: [freizeit-vergangenheit]
@@ -51,7 +51,7 @@ items:
     focus: perfekt-satzklammer
     instruction: { en: "Build the perfect-tense sentence.", ru: "Составьте предложение в Perfekt.", uk: "Складіть речення в Perfekt." }
     words: ["Ich", "habe", "am", "Sonntag", "lange", "gekocht."]
-    explain: { en: "The auxiliary is the finite verb in position 2; the participle closes the bracket at the end.", ru: "Вспомогательный глагол стоит на втором месте, а Partizip II закрывает рамку в конце.", uk: "Допоміжне дієслово стоїть на другому місці, а Partizip II закриває рамку в кінці." }
+    explain: { en: 'Habe is in second position and gekocht at the end: Ich habe am Sonntag lange gekocht.', ru: 'Habe стоит на втором месте, а gekocht — в самом конце: Ich habe am Sonntag lange gekocht.', uk: 'Habe стоїть на другому місці, а gekocht — у самому кінці: Ich habe am Sonntag lange gekocht.' }
   - id: perfekt-regelmaessig
     type: cloze
     outcomes: [freizeit-vergangenheit]
@@ -59,4 +59,4 @@ items:
     focus: partizip2-a1
     instruction: { en: "Form the regular participles.", ru: "Образуйте правильные Partizip II.", uk: "Утворіть правильні Partizip II." }
     text: "machen → {{gemacht}}, lernen → {{gelernt}}, kochen → {{gekocht}}"
-    explain: { en: "The A1 pattern is ge- + verb stem + -t. A2 will add the larger system and its exceptions.", ru: "Модель A1: ge- + основа глагола + -t. На A2 появится полная система и её исключения.", uk: "Модель A1: ge- + основа дієслова + -t. На A2 з'явиться повна система та її винятки." }
+    explain: { en: 'Take the verb without -en, put ge- before it and -t after it: machen, gemacht.', ru: 'Уберите -en, впереди поставьте ge-, а в конце -t: machen — gemacht.', uk: 'Заберіть -en, попереду поставте ge-, а в кінці -t: machen — gemacht.' }

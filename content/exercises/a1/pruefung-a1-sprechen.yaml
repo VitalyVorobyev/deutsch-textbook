@@ -12,7 +12,7 @@ items:
       - { en: "I covered all six details.", ru: "Я назвал(а) все шесть пунктов.", uk: "Я назвав(-ла) всі шість пунктів." }
       - { en: "I used complete sentences.", ru: "Я использовал(а) полные предложения.", uk: "Я використав(-ла) повні речення." }
     model_answer: "Ich heiße Elena. Ich bin 31 Jahre alt und komme aus Spanien. Jetzt wohne ich in Bremen. Ich spreche Spanisch, Englisch und ein bisschen Deutsch. Ich arbeite als Designerin."
-    explain: { en: "Short independent sentences are safer and clearer than one long memorized chain.", ru: "Короткие самостоятельные предложения надёжнее и понятнее одной длинной заученной цепочки.", uk: "Короткі самостійні речення надійніші й зрозуміліші за один довгий завчений ланцюжок." }
+    explain: { en: 'Say one thing in each sentence: Ich heiße Elena. Ich komme aus Spanien. Short sentences are easy to say and easy to understand.', ru: 'В каждом предложении говорите что-то одно: Ich heiße Elena. Ich komme aus Spanien. Короткие предложения легче сказать и легче понять.', uk: 'У кожному реченні кажіть щось одне: Ich heiße Elena. Ich komme aus Spanien. Короткі речення легше сказати й легше зрозуміти.' }
   - id: sprechen-frage-wochenende
     type: speak
     target_mode: spoken-interaction
@@ -22,7 +22,7 @@ items:
     goal: { en: "Form a complete relevant question.", ru: "Сформулируйте полный вопрос по теме.", uk: "Сформулюйте повне запитання за темою." }
     checklist: [{ en: "My verb was in the correct question position.", ru: "Глагол стоял на правильном месте в вопросе.", uk: "Дієслово стояло на правильному місці в запитанні." }]
     model_answer: "Was machst du am Wochenende?"
-    explain: { en: "A keyword is a topic, not a word to repeat mechanically; build a useful W-question around it.", ru: "Ключевое слово задаёт тему, а не готовую реплику; постройте вокруг него полезный W-вопрос.", uk: "Ключове слово задає тему, а не готову репліку; побудуйте навколо нього корисне W-запитання." }
+    explain: { en: 'The card gives you only the topic. Make a whole question about it: Was machst du am Wochenende?', ru: 'На карточке написана только тема. Задайте о ней полный вопрос: Was machst du am Wochenende?', uk: 'На картці написано лише тему. Поставте про неї повне питання: Was machst du am Wochenende?' }
   - id: sprechen-antwort-wohnen
     type: speak
     target_mode: spoken-interaction
@@ -32,7 +32,7 @@ items:
     goal: { en: "Give a direct answer plus one useful fact.", ru: "Дайте прямой ответ и один дополнительный факт.", uk: "Дайте пряму відповідь і один додатковий факт." }
     checklist: [{ en: "I named a place and added a detail.", ru: "Я назвал(а) место и добавил(а) подробность.", uk: "Я назвав(-ла) місце й додав(-ла) подробицю." }]
     model_answer: "Ich wohne in Leipzig. Meine Wohnung ist klein, aber sehr hell."
-    explain: { en: "The added detail turns a minimal answer into a conversational turn.", ru: "Дополнительная подробность превращает минимальный ответ в полноценную реплику.", uk: "Додаткова подробиця перетворює мінімальну відповідь на повноцінну репліку." }
+    explain: { en: 'First answer the question: Ich wohne in Leipzig. Then add one more sentence, for example about your flat.', ru: 'Сначала ответьте на вопрос: Ich wohne in Leipzig. Потом добавьте ещё одно предложение, например о квартире.', uk: 'Спочатку дайте відповідь: Ich wohne in Leipzig. Потім додайте ще одне речення, наприклад про квартиру.' }
   - id: sprechen-bitte-fenster
     type: speak
     target_mode: spoken-interaction
@@ -42,14 +42,14 @@ items:
     goal: { en: "Ask someone to close the window and react to the answer.", ru: "Попросите закрыть окно и отреагируйте на ответ.", uk: "Попросіть зачинити вікно й відреагуйте на відповідь." }
     checklist: [{ en: "I used bitte and a complete request.", ru: "Я использовал(а) bitte и полную просьбу.", uk: "Я використав(-ла) bitte й повне прохання." }]
     model_answer: "Können Sie bitte das Fenster zumachen? — Ja, natürlich. — Vielen Dank."
-    explain: { en: "A request-and-reaction task needs both the request and a short social response.", ru: "В задании на просьбу и реакцию нужны сама просьба и короткий социальный ответ.", uk: "У завданні на прохання й реакцію потрібні саме прохання та коротка соціальна відповідь." }
+    explain: { en: 'Ask politely with Können Sie bitte, and put the verb at the end: zumachen. When the person agrees, say Vielen Dank.', ru: 'Попросите вежливо: Können Sie bitte, а глагол zumachen поставьте в конец. Если человек согласился, скажите Vielen Dank.', uk: 'Попросіть ввічливо: Können Sie bitte, а дієслово zumachen поставте в кінець. Якщо людина погодилася, скажіть Vielen Dank.' }
   - id: sprechen-bitte-wasser
     type: speak
     target_mode: spoken-interaction
     outcomes: [essen-bestellen]
     mode: spoken-interaction
     prompt: { en: "Picture card: a bottle of water. Ask for it politely.", ru: "Карточка: бутылка воды. Вежливо попросите её.", uk: "Картка: пляшка води. Ввічливо попросіть її." }
-    goal: { en: "Use a polite ordering chunk.", ru: "Используйте вежливую формулу заказа.", uk: "Використайте ввічливу формулу замовлення." }
+    goal: { en: 'Ask politely with möchte and bitte.', ru: 'Попросите вежливо, с möchte и bitte.', uk: 'Попросіть ввічливо, з möchte та bitte.' }
     checklist: [{ en: "I named the item and used bitte.", ru: "Я назвал(а) предмет и использовал(а) bitte.", uk: "Я назвав(-ла) предмет і використав(-ла) bitte." }]
     model_answer: "Ich möchte bitte eine Flasche Wasser."
-    explain: { en: "möchte + accusative is the standard polite ordering frame.", ru: "möchte + Akkusativ — стандартная вежливая рамка заказа.", uk: "möchte + Akkusativ — стандартна ввічлива рамка замовлення." }
+    explain: { en: 'After ich möchte you need the accusative. Flasche is feminine, so nothing changes: eine Flasche Wasser.', ru: 'После ich möchte нужен Akkusativ. Flasche женского рода, поэтому ничего не меняется: eine Flasche Wasser.', uk: 'Після ich möchte потрібен Akkusativ. Flasche жіночого роду, тому нічого не змінюється: eine Flasche Wasser.' }

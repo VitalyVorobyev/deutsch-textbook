@@ -34,9 +34,10 @@ items:
     options: ["null drei zwei acht sechs", "null drei acht zwei sechs", "null neun zwei acht sechs"]
     correct: 0
     translation: { en: "What is the language school's telephone number?", ru: "Какой номер телефона у языковой школы?", uk: "Який номер телефону в мовної школи?" }
-    explain: { en: "Phone numbers are read digit by digit. The order matters: zwei acht, not acht zwei. The last number in the announcement, sechzehn, is the closing time, not part of the number.", ru: "Номера телефонов называют по одной цифре. Порядок важен: zwei acht, а не acht zwei. Последнее число в объявлении, sechzehn, — это время закрытия, а не часть номера.", uk: "Номери телефонів називають по одній цифрі. Порядок важливий: zwei acht, а не acht zwei. Останнє число в оголошенні, sechzehn, — це час закриття, а не частина номера." }
+    explain: { en: 'You hear the digits in this order: null drei zwei acht sechs. Neun and sechzehn are the opening hours.', ru: 'Цифры называют в таком порядке: null drei zwei acht sechs. Neun и sechzehn — это часы работы.', uk: 'Цифри називають у такому порядку: null drei zwei acht sechs. Neun і sechzehn — це години роботи.' }
 
   - id: erste-herkunft-sprachen
+    revision: 2
     outcomes: [erste-sich-vorstellen]
     type: translate
     focus: verb-endungen
@@ -46,8 +47,8 @@ items:
     prompt_uk: "Я з Польщі й розмовляю польською та німецькою."
     answer: "Ich komme aus Polen und spreche Polnisch und Deutsch."
     key_tokens: ["komme", "spreche"]
-    accept: ["Ich komme aus Polen und ich spreche Polnisch und Deutsch."]
-    explain: { en: "Origin is aus + country: aus Polen. Both verbs belong to ich and both take -e: ich komme, ich spreche. Language names are nouns in German and are capitalized — Polnisch, Deutsch.", ru: "Происхождение выражается через aus + страна: aus Polen. Оба глагола относятся к ich и получают -e: ich komme, ich spreche. Названия языков в немецком — существительные и пишутся с заглавной буквы: Polnisch, Deutsch.", uk: "Походження виражається через aus + країна: aus Polen. Обидва дієслова стосуються ich і отримують -e: ich komme, ich spreche. Назви мов у німецькій — іменники й пишуться з великої літери: Polnisch, Deutsch." }
+    accept: ["Ich komme aus Polen und ich spreche Polnisch und Deutsch.", "Ich bin aus Polen und ich spreche Polnisch und Deutsch.", "Ich bin aus Polen und spreche Polnisch und Deutsch."]
+    explain: { en: 'For your country you say aus: Ich komme aus Polen. With ich both verbs end in -e. Polnisch and Deutsch have a capital letter.', ru: 'О стране говорят с aus: Ich komme aus Polen. С ich оба глагола оканчиваются на -e. Polnisch и Deutsch пишутся с заглавной буквы.', uk: 'Про країну кажуть з aus: Ich komme aus Polen. З ich обидва дієслова закінчуються на -e. Polnisch і Deutsch пишуться з великої літери.' }
 
   # --- praesens-wortstellung ---
   - id: praesens-endungen-arbeiten
@@ -57,9 +58,10 @@ items:
     instruction: { en: "Fill in the correct present-tense form of arbeiten.", ru: "Вставьте правильную форму глагола arbeiten в настоящем времени.", uk: "Вставте правильну форму дієслова arbeiten у теперішньому часі." }
     text: "Ich {{arbeite}} in einem Büro. Meine Schwester {{arbeitet}} in einer Schule. Wo {{arbeitest}} du?"
     translation: { en: "I work in an office. My sister works in a school. Where do you work?", ru: "Я работаю в офисе. Моя сестра работает в школе. А где работаешь ты?", uk: "Я працюю в офісі. Моя сестра працює в школі. А де працюєш ти?" }
-    explain: { en: "A stem ending in -t inserts an -e- before the ending, so the forms are arbeitest and arbeitet, not arbeitst and arbeitt. The endings themselves are the regular ones: ich -e, du -st, er/sie -t.", ru: "Если основа оканчивается на -t, перед окончанием вставляется -e-, поэтому формы arbeitest и arbeitet, а не arbeitst и arbeitt. Сами окончания обычные: ich -e, du -st, er/sie -t.", uk: "Якщо основа закінчується на -t, перед закінченням вставляється -e-, тому форми arbeitest і arbeitet, а не arbeitst і arbeitt. Самі закінчення звичайні: ich -e, du -st, er/sie -t." }
+    explain: { en: 'After the t of arbeit- you add an e before -st and -t: du arbeitest, sie arbeitet. Without it the word is hard to say.', ru: 'После t в arbeit- перед -st и -t вставляют e: du arbeitest, sie arbeitet. Без него слово трудно произнести.', uk: 'Після t в arbeit- перед -st і -t вставляють e: du arbeitest, sie arbeitet. Без нього слово важко вимовити.' }
 
   - id: praesens-verbzweit-abend
+    revision: 2
     outcomes: [praesens-verbzweit]
     type: translate
     focus: verbzweit
@@ -69,8 +71,8 @@ items:
     prompt_uk: "Увечері я читаю книжку."
     answer: "Am Abend lese ich ein Buch."
     key_tokens: ["lese", "ich"]
-    accept: ["Ich lese am Abend ein Buch."]
-    explain: { en: "Only one element may stand before the conjugated verb. If the time phrase takes that slot, the subject moves behind the verb: Am Abend lese ich — never Am Abend ich lese.", ru: "Перед спрягаемым глаголом может стоять только один член предложения. Если это место занимает обстоятельство времени, подлежащее уходит за глагол: Am Abend lese ich — но не Am Abend ich lese, как подсказывает русский порядок слов.", uk: "Перед відмінюваним дієсловом може стояти лише один член речення. Якщо це місце займає обставина часу, підмет іде за дієслово: Am Abend lese ich — але не Am Abend ich lese, як підказує український порядок слів." }
+    accept: ["Ich lese am Abend ein Buch.", "Abends lese ich ein Buch.", "Ich lese abends ein Buch."]
+    explain: { en: 'If Am Abend is first, the verb comes next and ich after it: Am Abend lese ich ein Buch.', ru: 'Если первым стоит Am Abend, дальше идёт глагол, а ich — после него: Am Abend lese ich ein Buch.', uk: 'Якщо першим стоїть Am Abend, далі йде дієслово, а ich — після нього: Am Abend lese ich ein Buch.' }
 
   - id: praesens-negation-sonntag
     outcomes: [praesens-verneinung]
@@ -83,7 +85,7 @@ items:
     answer: "Am Sonntag arbeite ich nicht."
     key_tokens: ["arbeite", "nicht"]
     accept: ["Ich arbeite am Sonntag nicht."]
-    explain: { en: "German has no helper verb for negation: the conjugated verb stays where it is and nicht comes after it, at the end of this sentence. Putting nicht in front of the verb copies a pattern German does not have.", ru: "В немецком нет вспомогательного глагола для отрицания: спрягаемый глагол остаётся на своём месте, а nicht идёт после него — здесь в конце предложения. Постановка nicht перед глаголом копирует русское «не работаю», чего немецкий не допускает.", uk: "У німецькій немає допоміжного дієслова для заперечення: відмінюване дієслово залишається на своєму місці, а nicht іде після нього — тут у кінці речення. Постановка nicht перед дієсловом копіює українське «не працюю», чого німецька не допускає." }
+    explain: { en: 'Nicht stands after the verb, here at the end of the sentence: Am Sonntag arbeite ich nicht. You do not need a word for "do".', ru: 'По-русски «не» стоит перед глаголом, а nicht — после него, здесь в самом конце: Am Sonntag arbeite ich nicht.', uk: 'Українською «не» стоїть перед дієсловом, а nicht — після нього, тут у самому кінці: Am Sonntag arbeite ich nicht.' }
 
   # --- artikel-genus ---
   - id: artikel-genus-wohnung
@@ -93,7 +95,7 @@ items:
     instruction: { en: "Fill in der, die or das.", ru: "Вставьте der, die или das.", uk: "Вставте der, die або das." }
     text: "Hier ist {{die}} Wohnung. Links steht {{der}} Tisch, und rechts ist {{das}} Fenster."
     translation: { en: "Here is the flat. On the left stands the table, and on the right is the window.", ru: "Вот квартира. Слева стоит стол, а справа — окно.", uk: "Ось квартира. Ліворуч стоїть стіл, а праворуч — вікно." }
-    explain: { en: "Gender belongs to the word and has to be learned with it: die Wohnung, der Tisch, das Fenster. One signal is reliable, though — every noun ending in -ung is feminine.", ru: "Род принадлежит самому слову и запоминается вместе с ним: die Wohnung, der Tisch, das Fenster. Он не совпадает с русским: «стол» мужского рода и в немецком тоже, а «окно» среднего — но так везёт далеко не всегда. Один признак надёжен: все существительные на -ung женского рода.", uk: "Рід належить самому слову й запам'ятовується разом з ним: die Wohnung, der Tisch, das Fenster. Він не збігається з українським: «стіл» чоловічого роду й у німецькій теж, а «вікно» середнього — але так щастить далеко не завжди. Одна ознака надійна: усі іменники на -ung жіночого роду." }
+    explain: { en: 'You learn the article together with the noun: der Tisch, das Fenster. Wohnung has the ending -ung, so it is feminine: die Wohnung.', ru: 'Артикль учат вместе со словом: der Tisch, das Fenster. У слова Wohnung суффикс -ung, поэтому оно женского рода: die Wohnung.', uk: 'Артикль вчать разом зі словом: der Tisch, das Fenster. У слова Wohnung суфікс -ung, тому воно жіночого роду: die Wohnung.' }
 
   - id: artikel-genus-endungen
     outcomes: [artikel-genus-erkennen]
@@ -102,7 +104,7 @@ items:
     options: ["die Zeitung, das Mädchen, die Wohnung", "der Zeitung, die Mädchen, das Wohnung", "das Zeitung, der Mädchen, die Wohnung"]
     correct: 0
     translation: { en: "Which row is correct?", ru: "Какой ряд верный?", uk: "Який ряд правильний?" }
-    explain: { en: "Two endings give the gender away with no exceptions worth worrying about at A1: -ung is always feminine (die Zeitung, die Wohnung) and -chen is always neuter (das Mädchen) — even when, as here, the person meant is a girl.", ru: "Два окончания выдают род без исключений, о которых стоило бы думать на уровне A1: -ung всегда женского рода (die Zeitung, die Wohnung), а -chen всегда среднего (das Mädchen) — даже когда речь, как здесь, идёт о девочке.", uk: "Два закінчення видають рід без винятків, про які варто було б думати на рівні A1: -ung завжди жіночого роду (die Zeitung, die Wohnung), а -chen завжди середнього (das Mädchen) — навіть коли йдеться, як тут, про дівчинку." }
+    explain: { en: 'Nouns with the ending -ung are feminine: die Zeitung, die Wohnung. Words with -chen are neuter, even das Mädchen, "the girl".', ru: 'Слова с суффиксом -ung женского рода: die Zeitung, die Wohnung. Слова на -chen среднего рода, даже das Mädchen — «девочка».', uk: 'Слова із суфіксом -ung жіночого роду: die Zeitung, die Wohnung. Слова на -chen середнього роду, навіть das Mädchen — «дівчинка».' }
 
   - id: artikel-kein-zeit
     outcomes: [artikel-kein-verwenden]
@@ -115,28 +117,28 @@ items:
     answer: "Ich habe heute keine Zeit."
     key_tokens: ["keine"]
     accept: ["Heute habe ich keine Zeit."]
-    explain: { en: "A noun is negated with kein-, not with nicht, and kein- takes the same endings as ein-: die Zeit is feminine, so keine Zeit. Also note that German cannot drop haben here the way some languages drop the verb of possession.", ru: "Существительное отрицается через kein-, а не через nicht, и kein- получает те же окончания, что и ein-: die Zeit женского рода, поэтому keine Zeit. Обратите также внимание: конструкция «у меня нет» передаётся глаголом haben, который в немецком опустить нельзя.", uk: "Іменник заперечується через kein-, а не через nicht, і kein- отримує ті самі закінчення, що й ein-: die Zeit жіночого роду, тому keine Zeit. Зверніть також увагу: конструкція «у мене немає» передається дієсловом haben, яке в німецькій опустити не можна." }
+    explain: { en: '"No time" is keine Zeit: kein, not nicht. Zeit is feminine, so you add -e.', ru: '«Нет времени» — ich habe keine Zeit: нужен глагол haben и kein, а не nicht. Zeit женского рода, поэтому keine.', uk: '«Немає часу» — ich habe keine Zeit: потрібне дієслово haben і kein, а не nicht. Zeit жіночого роду, тому keine.' }
 
   # --- wortbildung ---
   - id: wortbildung-kompositum
     outcomes: [wortbildung-komposita]
     type: cloze
     focus: wortbildung-nomen
-    instruction: { en: "Complete the compound with its article.", ru: "Дополните сложное слово артиклем.", uk: "Доповніть складне слово артиклем." }
+    instruction: { en: 'Fill in the article of the whole word.', ru: 'Вставьте артикль всего слова.', uk: 'Вставте артикль цілого слова.' }
     text: "Wörter + das Buch = {{das}} Wörterbuch"
-    explain: { en: "The final noun controls the whole compound: das Buch → das Wörterbuch. Wörter only specifies what kind of book it is.", ru: "Последнее существительное управляет всем сложным словом: das Buch → das Wörterbuch. Wörter лишь уточняет вид книги.", uk: "Останній іменник керує всім складним словом: das Buch → das Wörterbuch. Wörter лише уточнює вид книжки." }
+    explain: { en: 'The last part decides the article: das Buch, so das Wörterbuch.', ru: 'Артикль определяет последняя часть слова: das Buch, поэтому das Wörterbuch.', uk: 'Артикль визначає остання частина слова: das Buch, тому das Wörterbuch.' }
 
   - id: wortbildung-adjektiv
     outcomes: [wortbildung-adjektive]
     type: translate
     focus: wortbildung-adjektiv
-    instruction: { en: "Use the adjective kostenlos.", ru: "Используйте прилагательное kostenlos.", uk: "Використайте прикметник kostenlos." }
+    instruction: { en: 'Translate into German. Use the adjective kostenlos.', ru: 'Переведите на немецкий. Используйте прилагательное kostenlos.', uk: 'Перекладіть німецькою. Вживайте прикметник kostenlos.' }
     prompt_en: "The course is free of charge."
     prompt_ru: "Курс бесплатный."
     prompt_uk: "Курс безкоштовний."
     answer: "Der Kurs ist kostenlos."
     key_tokens: ["kostenlos"]
-    explain: { en: "Kosten + -los means without costs: kostenlos. The suffix expresses absence, not merely a low price.", ru: "Kosten + -los означает «без расходов»: kostenlos. Суффикс выражает отсутствие, а не просто низкую цену.", uk: "Kosten + -los означає «без витрат»: kostenlos. Суфікс виражає відсутність, а не просто низьку ціну." }
+    explain: { en: 'The ending -los means "without": kostenlos means that you pay nothing. After ist the adjective has no other ending.', ru: 'Суффикс -los значит «без»: kostenlos — «бесплатный». Глагол ist пропускать нельзя: Der Kurs ist kostenlos.', uk: 'Суфікс -los означає «без»: kostenlos — «безкоштовний». Дієслово ist пропускати не можна: Der Kurs ist kostenlos.' }
 
   # --- menschen-familie ---
   - id: familie-possessiv-vorstellen
@@ -146,7 +148,7 @@ items:
     instruction: { en: "Fill in the correct form of mein.", ru: "Вставьте правильную форму mein.", uk: "Вставте правильну форму mein." }
     text: "Hier ist {{mein}} Bruder. Rechts steht {{meine}} Schwester, und hinten sind {{meine}} Eltern."
     translation: { en: "Here is my brother. On the right stands my sister, and at the back are my parents.", ru: "Вот мой брат. Справа стоит моя сестра, а сзади — мои родители.", uk: "Ось мій брат. Праворуч стоїть моя сестра, а позаду — мої батьки." }
-    explain: { en: "mein takes the same endings as ein: no ending before a masculine or neuter noun (mein Bruder), -e before a feminine one (meine Schwester). The plural is the one place ein has no form of its own — there mein simply takes -e as well: meine Eltern.", ru: "mein получает те же окончания, что и ein: без окончания перед мужским и средним родом (mein Bruder), с -e перед женским (meine Schwester). Множественное число — единственное место, где у ein своей формы нет; там mein тоже получает -e: meine Eltern.", uk: "mein отримує ті самі закінчення, що й ein: без закінчення перед чоловічим і середнім родом (mein Bruder), із -e перед жіночим (meine Schwester). Множина — єдине місце, де в ein своєї форми немає; там mein теж отримує -e: meine Eltern." }
+    explain: { en: 'Bruder is masculine: mein Bruder. Schwester is feminine and Eltern is plural, so you add -e: meine Schwester, meine Eltern.', ru: 'Bruder мужского рода: mein Bruder. Schwester женского рода, а Eltern — множественное число, поэтому meine Schwester, meine Eltern.', uk: 'Bruder чоловічого роду: mein Bruder. Schwester жіночого роду, а Eltern — множина, тому meine Schwester, meine Eltern.' }
 
   - id: familie-hoeren-geschwister
     outcomes: [familie-verstehen]
@@ -164,7 +166,7 @@ items:
     options: ["Sein Bruder ist Lehrer und wohnt in Wien.", "Seine Schwestern sind Lehrerinnen in Wien.", "Er hat zwei Brüder und eine Schwester."]
     correct: 0
     translation: { en: "What is correct about Jan's family?", ru: "Что верно о семье Яна?", uk: "Що правильно про сім'ю Яна?" }
-    explain: { en: "Jan says: Mein Bruder ist Lehrer und wohnt in Wien. The numbers are the other thing to catch — einen Bruder und zwei Schwestern, so one brother and two sisters, not the other way round.", ru: "Ян говорит: Mein Bruder ist Lehrer und wohnt in Wien. Второе, что важно расслышать, — числа: einen Bruder und zwei Schwestern, то есть один брат и две сестры, а не наоборот.", uk: "Ян каже: Mein Bruder ist Lehrer und wohnt in Wien. Друге, що важливо розчути, — числа: einen Bruder und zwei Schwestern, тобто один брат і дві сестри, а не навпаки." }
+    explain: { en: 'Jan says: Mein Bruder ist Lehrer und wohnt in Wien. He has one brother and two sisters: einen Bruder und zwei Schwestern.', ru: 'Ян говорит: Mein Bruder ist Lehrer und wohnt in Wien. У него один брат и две сестры: einen Bruder und zwei Schwestern.', uk: 'Ян каже: Mein Bruder ist Lehrer und wohnt in Wien. У нього один брат і дві сестри: einen Bruder und zwei Schwestern.' }
 
   # --- akkusativ ---
   - id: akkusativ-artikel-kaufen
@@ -174,7 +176,7 @@ items:
     instruction: { en: "Fill in ein in the correct form.", ru: "Вставьте ein в правильной форме.", uk: "Вставте ein у правильній формі." }
     text: "Für die Wohnung kaufe ich {{einen}} Tisch, {{eine}} Lampe und {{ein}} Bett."
     translation: { en: "For the flat I am buying a table, a lamp and a bed.", ru: "Для квартиры я покупаю стол, лампу и кровать.", uk: "Для квартири я купую стіл, лампу та ліжко." }
-    explain: { en: "kaufen takes an accusative object, but only the masculine article actually changes: der Tisch → einen Tisch. die Lampe stays eine and das Bett stays ein — the feminine and neuter forms look exactly like the nominative.", ru: "kaufen требует дополнения в Akkusativ, но реально меняется только мужской артикль: der Tisch → einen Tisch. die Lampe остаётся eine, а das Bett — ein: женская и средняя формы выглядят точно так же, как в номинативе.", uk: "kaufen вимагає додатка в Akkusativ, але реально змінюється лише чоловічий артикль: der Tisch → einen Tisch. die Lampe залишається eine, а das Bett — ein: жіноча й середня форми виглядають точно так само, як у номінативі." }
+    explain: { en: 'After kaufen you need the accusative. Only the masculine changes: einen Tisch. The others stay the same: eine Lampe, ein Bett.', ru: 'После kaufen нужен Akkusativ. Меняется только мужской род: einen Tisch. Остальные остаются: eine Lampe, ein Bett.', uk: 'Після kaufen потрібен Akkusativ. Змінюється лише чоловічий рід: einen Tisch. Решта лишається: eine Lampe, ein Bett.' }
 
   - id: akkusativ-fuer-vater
     outcomes: [akkusativ-praepositionen]
@@ -187,10 +189,11 @@ items:
     answer: "Ich kaufe ein Buch für meinen Vater."
     key_tokens: ["meinen"]
     accept: ["Ich kaufe für meinen Vater ein Buch."]
-    explain: { en: "für always governs the accusative — there is no second reading to weigh up, unlike the two-way prepositions. der Vater is masculine, so mein becomes meinen.", ru: "für всегда требует Akkusativ — здесь нет второго варианта, как у предлогов с двойным управлением. der Vater мужского рода, поэтому mein превращается в meinen.", uk: "für завжди вимагає Akkusativ — тут немає другого варіанта, як у прийменників із подвійним керуванням. der Vater чоловічого роду, тому mein перетворюється на meinen." }
+    explain: { en: 'After für you need the accusative. Vater is masculine, so mein becomes meinen: für meinen Vater.', ru: 'После für нужен Akkusativ. Vater мужского рода, поэтому mein меняется на meinen: für meinen Vater.', uk: 'Після für потрібен Akkusativ. Vater чоловічого роду, тому mein змінюється на meinen: für meinen Vater.' }
 
   # --- essen-trinken ---
   - id: essen-bestellen-kaffee
+    revision: 2
     outcomes: [essen-bestellen]
     type: translate
     instruction: { en: "Translate into German. Use möchten.", ru: "Переведите на немецкий. Используйте möchten.", uk: "Перекладіть німецькою. Вживайте möchten." }
@@ -201,8 +204,8 @@ items:
     # Deliberately untagged, so no key_tokens either: an order is a communicative chunk
     # (möchte + accusative + a quantity phrase) rather than one confusion, and tagging it
     # would file any of those three failures under whichever tag was picked.
-    accept: ["Ich möchte bitte einen Kaffee und ein Stück Kuchen."]
-    explain: { en: "möchte is the polite way to order, and the ich-form has no ending: ich möchte, never ich möchte-e or ich möchten. der Kaffee is masculine, so it becomes einen Kaffee after it.", ru: "möchte — вежливая форма заказа, и в форме ich у неё нет окончания: ich möchte, а не ich möchten. der Kaffee мужского рода, поэтому после möchte он превращается в einen Kaffee.", uk: "möchte — ввічлива форма замовлення, і у формі ich вона не має закінчення: ich möchte, а не ich möchten. der Kaffee чоловічого роду, тому після möchte він перетворюється на einen Kaffee." }
+    accept: ["Ich möchte bitte einen Kaffee und ein Stück Kuchen.", "Ich möchte einen Kaffee und ein Stück Torte, bitte.", "Ich möchte bitte einen Kaffee und ein Stück Torte."]
+    explain: { en: 'Ich möchte is the polite way to order. Kaffee is masculine, so einen Kaffee. Stück is neuter: ein Stück.', ru: 'Ich möchte — вежливая форма заказа. Kaffee мужского рода, поэтому einen Kaffee. Stück среднего рода: ein Stück.', uk: 'Ich möchte — ввічлива форма замовлення. Kaffee чоловічого роду, тому einen Kaffee. Stück середнього роду: ein Stück.' }
 
   - id: essen-grundwortschatz-match
     outcomes: [essen-grundwortschatz]
@@ -214,7 +217,7 @@ items:
       - { left: "das Ei", right: { en: "egg", ru: "яйцо", uk: "яйце" } }
       - { left: "der Saft", right: { en: "juice", ru: "сок", uk: "сік" } }
       - { left: "das Gemüse", right: { en: "vegetables", ru: "овощи", uk: "овочі" } }
-    explain: { en: "Everyday food words. Note that das Gemüse is singular in German where English uses a plural, so it takes a singular verb: Das Gemüse ist frisch.", ru: "Базовые слова о еде. Обратите внимание: das Gemüse в немецком стоит в единственном числе, хотя по-русски «овощи» — множественное, поэтому и глагол единственного числа: Das Gemüse ist frisch.", uk: "Базові слова про їжу. Зверніть увагу: das Gemüse у німецькій стоїть в однині, хоча українською «овочі» — множина, тому й дієслово в однині: Das Gemüse ist frisch." }
+    explain: { en: 'Learn these words with their articles. Das Gemüse is singular in German: Das Gemüse ist frisch.', ru: 'Учите эти слова с артиклями. «Овощи» — множественное число, а das Gemüse — единственное: Das Gemüse ist frisch.', uk: 'Вчіть ці слова з артиклями. «Овочі» — множина, а das Gemüse — однина: Das Gemüse ist frisch.' }
 
   # --- alltag-zeit ---
   - id: zeit-um-am-im
@@ -224,7 +227,7 @@ items:
     instruction: { en: "um, am or im?", ru: "um, am или im?", uk: "um, am чи im?" }
     text: "Der Kurs beginnt {{um}} neun Uhr. {{Am}} Freitag habe ich frei, und {{im}} Juli fahre ich nach Spanien."
     translation: { en: "The course begins at nine o'clock. On Friday I am off, and in July I am going to Spain.", ru: "Курс начинается в девять часов. В пятницу у меня выходной, а в июле я еду в Испанию.", uk: "Курс починається о дев'ятій годині. У п'ятницю в мене вихідний, а в липні я їду до Іспанії." }
-    explain: { en: "Three different prepositions where English uses at, on and in: um + clock time, am + day, im + month or season. The one to watch is am for days, since a day is a point in time in German thinking, not a container.", ru: "Три разных предлога там, где по-русски везде «в»: um + время по часам, am + день, im + месяц или время года. Труднее всего запомнить am для дней недели.", uk: "Три різні прийменники там, де українською скрізь «в/у»: um + час за годинником, am + день, im + місяць або пора року. Найважче запам'ятати am для днів тижня." }
+    explain: { en: 'Um goes with the time, am with a day and im with a month: um neun Uhr, am Freitag, im Juli.', ru: 'Um — для времени на часах, am — для дня, im — для месяца: um neun Uhr, am Freitag, im Juli.', uk: 'Um — для часу на годиннику, am — для дня, im — для місяця: um neun Uhr, am Freitag, im Juli.' }
 
   - id: zeit-oeffnungszeiten-lesen
     outcomes: [zeit-wochenplan-lesen]
@@ -233,7 +236,7 @@ items:
     options: ["Die Bibliothek ist jetzt geschlossen.", "Die Bibliothek ist noch drei Stunden geöffnet.", "Die Bibliothek ist bis neunzehn Uhr geöffnet."]
     correct: 0
     translation: { en: "You read a sign at a library. It is Friday, 4 p.m. What is correct?", ru: "Вы читаете табличку у библиотеки. Сейчас пятница, 16 часов. Что верно?", uk: "Ви читаєте табличку біля бібліотеки. Зараз п'ятниця, 16 година. Що правильно?" }
-    explain: { en: "Friday has its own, shorter line: 10–14 Uhr. At 16 Uhr that is already past, so the library is closed. The 19 Uhr closing time applies from Monday to Thursday only.", ru: "У пятницы своя, более короткая строка: 10–14 Uhr. В 16 часов это время уже прошло, значит библиотека закрыта. Закрытие в 19 часов относится только к периоду с понедельника по четверг.", uk: "У п'ятниці свій, коротший рядок: 10–14 Uhr. О 16 годині цей час уже минув, отже бібліотека зачинена. Закриття о 19 годині стосується лише періоду з понеділка по четвер." }
+    explain: { en: 'It is Friday, so read the line for Freitag: 10–14 Uhr. At 16 Uhr the library is already closed.', ru: 'Сегодня пятница, поэтому смотрите строку Freitag: 10–14 Uhr. В 16 часов библиотека уже закрыта.', uk: 'Сьогодні п''ятниця, тому дивіться рядок Freitag: 10–14 Uhr. О 16 годині бібліотека вже зачинена.' }
 
   # --- wohnen ---
   - id: wohnen-zimmer-beschreiben
@@ -246,7 +249,7 @@ items:
     prompt_uk: "Моя кімната маленька, але світла."
     answer: "Mein Zimmer ist klein, aber hell."
     key_tokens: ["ist"]
-    explain: { en: "German cannot leave the linking verb out: an adjective describing the subject always needs sein. And an adjective after sein takes no ending at all — klein and hell stay bare, however the noun behaves.", ru: "В немецком глагол-связку опустить нельзя: прилагательное, описывающее подлежащее, всегда требует sein — «моя комната маленькая» превращается в Mein Zimmer ist klein. При этом после sein прилагательное не получает никакого окончания.", uk: "У німецькій дієслово-зв'язку опустити не можна: прикметник, що описує підмет, завжди вимагає sein — «моя кімната маленька» перетворюється на Mein Zimmer ist klein. При цьому після sein прикметник не отримує жодного закінчення." }
+    explain: { en: 'You need the verb ist, and after it the adjectives have no ending: klein, hell.', ru: 'По-русски глагола здесь нет, а по-немецки нужно ist: Mein Zimmer ist klein. Прилагательные после ist стоят без окончания.', uk: 'Українською дієслова тут немає, а німецькою потрібне ist: Mein Zimmer ist klein. Прикметники після ist стоять без закінчення.' }
 
   - id: wohnen-anzeige-lesen
     outcomes: [wohnen-anzeige-verstehen]
@@ -255,10 +258,11 @@ items:
     options: ["Die Wohnung hat keinen Aufzug.", "Die Wohnung ist im ersten Stock.", "Die Wohnung ist ab Mai frei."]
     correct: 0
     translation: { en: "You read a housing advertisement. What is correct?", ru: "Вы читаете объявление о квартире. Что верно?", uk: "Ви читаєте оголошення про квартиру. Що правильно?" }
-    explain: { en: "ohne Aufzug means there is no lift, and vierter Stock is the fourth floor, not the first. Frei ab März gives March as the date the flat becomes available.", ru: "ohne Aufzug значит, что лифта нет, а vierter Stock — это наш пятый этаж, а не erster Stock (наш второй). Frei ab März указывает, что квартира освобождается в марте.", uk: "ohne Aufzug означає, що ліфта немає, а vierter Stock — це наш п'ятий поверх, а не erster Stock (наш другий). Frei ab März вказує, що квартира звільняється в березні." }
+    explain: { en: 'Ohne Aufzug means that there is no lift. The flat is im vierten Stock, and it is free from March.', ru: 'Ohne Aufzug — «без лифта». Vierter Stock — это четвёртый этаж над первым, по-русски пятый. Квартира свободна с марта.', uk: 'Ohne Aufzug — «без ліфта». Vierter Stock — це четвертий поверх над першим, українською п''ятий. Квартира вільна з березня.' }
 
   # --- stadt-wege ---
   - id: stadt-weg-bahnhof
+    revision: 2
     outcomes: [stadt-weg-erfragen]
     type: translate
     focus: dativ-praepositionen
@@ -269,7 +273,9 @@ items:
     prompt_uk: "Вибачте, як мені дістатися до вокзалу?"
     answer: "Entschuldigung, wie komme ich zum Bahnhof?"
     key_tokens: ["zum"]
-    explain: { en: "Asking the way is the fixed question wie komme ich zu …?, and zu merges with the article: zu + dem Bahnhof becomes zum Bahnhof. With a feminine place it would be zur: zur Post.", ru: "Дорогу спрашивают устойчивым вопросом wie komme ich zu …?, а zu сливается с артиклем: zu + dem Bahnhof даёт zum Bahnhof. С женским родом было бы zur: zur Post.", uk: "Дорогу питають сталим питанням wie komme ich zu …?, а zu зливається з артиклем: zu + dem Bahnhof дає zum Bahnhof. З жіночим родом було б zur: zur Post." }
+    accept:
+      - "Entschuldigen Sie, wie komme ich zum Bahnhof?"
+    explain: { en: 'Bahnhof is masculine: der Bahnhof, so zum Bahnhof. With die words it is zur: zur Post.', ru: 'Bahnhof мужского рода: der Bahnhof, поэтому zum Bahnhof. Со словами на die говорят zur: zur Post.', uk: 'Bahnhof чоловічого роду: der Bahnhof, тому zum Bahnhof. Зі словами на die кажуть zur: zur Post.' }
 
   - id: stadt-wegbeschreibung-hoeren
     outcomes: [stadt-wegbeschreibung-verstehen]
@@ -286,7 +292,7 @@ items:
     options: ["Nach der Ampel die zweite Straße links, neben dem Supermarkt.", "Nach der Ampel die zweite Straße rechts, neben der Schule.", "Direkt an der Ampel, gegenüber dem Supermarkt."]
     correct: 0
     translation: { en: "Where is the pharmacy?", ru: "Где находится аптека?", uk: "Де знаходиться аптека?" }
-    explain: { en: "Three details have to survive the listening: geradeaus bis zur Ampel, then die zweite Straße links — not rechts, and not the first street — and finally neben dem Supermarkt.", ru: "На слух нужно удержать три детали: geradeaus bis zur Ampel, затем die zweite Straße links — не rechts и не первая улица — и наконец neben dem Supermarkt.", uk: "На слух потрібно втримати три деталі: geradeaus bis zur Ampel, потім die zweite Straße links — не rechts і не перша вулиця — і нарешті neben dem Supermarkt." }
+    explain: { en: 'The woman says: bis zur Ampel, dann die zweite Straße links. The pharmacy is next to the supermarket: neben dem Supermarkt.', ru: 'Женщина говорит: bis zur Ampel, dann die zweite Straße links. Аптека рядом с супермаркетом: neben dem Supermarkt.', uk: 'Жінка каже: bis zur Ampel, dann die zweite Straße links. Аптека поруч із супермаркетом: neben dem Supermarkt.' }
 
   - id: stadt-schild-lesen
     outcomes: [stadt-schilder-verstehen]
@@ -295,7 +301,7 @@ items:
     options: ["Man muss den anderen Eingang an der Marktstraße nehmen.", "Der Eingang an der Marktstraße ist geschlossen.", "Das Geschäft ist heute geschlossen."]
     correct: 0
     translation: { en: "There is a sign on the door. What does it mean?", ru: "На двери висит табличка. Что это значит?", uk: "На дверях висить табличка. Що це означає?" }
-    explain: { en: "Kein Eingang says this door is not an entrance; the second sentence sends you to the other one — benutzen Sie den Eingang an der Marktstraße. Nothing on the sign says the shop is shut.", ru: "Kein Eingang сообщает, что эта дверь — не вход; второе предложение отправляет к другому: benutzen Sie den Eingang an der Marktstraße. О том, что магазин закрыт, на табличке ничего нет.", uk: "Kein Eingang повідомляє, що ці двері — не вхід; друге речення відправляє до іншого: benutzen Sie den Eingang an der Marktstraße. Про те, що магазин зачинений, на табличці нічого немає." }
+    explain: { en: 'Kein Eingang means that you cannot go in here. The sign asks you to use the entrance in the Marktstraße.', ru: 'Kein Eingang значит, что здесь войти нельзя. На табличке просят пользоваться входом на Marktstraße.', uk: 'Kein Eingang означає, що тут увійти не можна. На табличці просять користуватися входом на Marktstraße.' }
 
   # --- ort-richtung-praepositionen ---
   - id: ort-wohin-woher-luecke
@@ -309,6 +315,7 @@ items:
     explain: { en: "The two questions have different prepositions. Wohin? is in die Schule, or zur Schule. Woher? is aus der Schule, because she was inside. Von der Schule is correct too and only says where she comes from.", ru: "На два вопроса отвечают разные предлоги. Wohin? — in die Schule или zur Schule. Woher? — aus der Schule, потому что девочка была внутри. Von der Schule тоже правильно: так называют только место, откуда она идёт.", uk: "На два питання відповідають різні прийменники. Wohin? — in die Schule або zur Schule. Woher? — aus der Schule, бо дівчинка була всередині. Von der Schule теж правильно: так називають лише місце, звідки вона йде." }
 
   - id: ort-person-uebersetzen
+    revision: 2
     outcomes: [ziel-nennen, ort-nennen]
     type: translate
     focus: wohin-wo-woher
@@ -317,9 +324,9 @@ items:
     prompt_ru: "Во вторник я иду к врачу. В четыре я ещё у врача."
     prompt_uk: "У вівторок я йду до лікаря. О четвертій я ще в лікаря."
     answer: "Am Dienstag gehe ich zum Arzt. Um vier bin ich noch beim Arzt."
-    accept: ["Ich gehe am Dienstag zum Arzt. Ich bin um vier noch beim Arzt."]
+    accept: ["Ich gehe am Dienstag zum Arzt. Ich bin um vier noch beim Arzt.", "Am Dienstag gehe ich zum Arzt. Ich bin um vier noch beim Arzt.", "Ich gehe am Dienstag zum Arzt. Um vier bin ich noch beim Arzt.", "Am Dienstag gehe ich zum Arzt. Um vier Uhr bin ich noch beim Arzt.", "Am Dienstag gehe ich zum Arzt. Ich bin um vier Uhr noch beim Arzt.", "Ich gehe am Dienstag zum Arzt. Um vier Uhr bin ich noch beim Arzt.", "Ich gehe am Dienstag zum Arzt. Ich bin um vier Uhr noch beim Arzt."]
     key_tokens: ["zum", "beim"]
-    explain: { en: "A person is a destination as a point, never a place you go inside: zu for the way there, bei for being there, von for coming back. Only the preposition ever changes — zu dem merges into zum, bei dem into beim, and Arzt is untouched in all three. in den Arzt and zum Arzt sein are the two errors this pattern produces.", ru: "Человек — это цель-точка, а не помещение, куда входят: zu — путь туда, bei — нахождение там, von — возвращение. Меняется только предлог: zu dem сливается в zum, bei dem — в beim, а само Arzt во всех трёх формах остаётся нетронутым. Две типичные ошибки этой схемы — in den Arzt и zum Arzt sein.", uk: "Людина — це ціль-точка, а не приміщення, куди заходять: zu — шлях туди, bei — перебування там, von — повернення. Змінюється лише прийменник: zu dem зливається в zum, bei dem — у beim, а саме Arzt в усіх трьох формах лишається недоторканим. Дві типові помилки цієї схеми — in den Arzt і zum Arzt sein." }
+    explain: { en: 'With a person you say zu for where you are going and bei for where you are: zum Arzt, beim Arzt.', ru: 'К человеку — zu, у человека — bei: zum Arzt, beim Arzt. In с людьми здесь не употребляют.', uk: 'До людини — zu, у людини — bei: zum Arzt, beim Arzt. In з людьми тут не вживають.' }
 
   # --- freizeit-koennen ---
   - id: freizeit-koennen-schwimmen
@@ -332,9 +339,10 @@ items:
     prompt_uk: "Мій брат уміє дуже добре готувати."
     answer: "Mein Bruder kann sehr gut kochen."
     key_tokens: ["kann", "kochen"]
-    explain: { en: "The modal bracket: kann in position 2 and the infinitive kochen at the very end, with everything else in between. Note also that kann has no -t in the er-form.", ru: "Модальная рамка: kann на втором месте, а инфинитив kochen — в самом конце, всё остальное между ними. Обратите также внимание, что в форме er у kann нет окончания -t.", uk: "Модальна рамка: kann на другому місці, а інфінітив kochen — у самому кінці, усе інше між ними. Зверніть також увагу, що у формі er у kann немає закінчення -t." }
+    explain: { en: 'Kann is in second position and kochen at the end. With er there is no ending -t: er kann.', ru: 'Kann стоит на втором месте, а kochen — в самом конце. Окончания -t у формы er kann нет.', uk: 'Kann стоїть на другому місці, а kochen — у самому кінці. Закінчення -t у формі er kann немає.' }
 
   - id: freizeit-hobbys-gern
+    revision: 2
     outcomes: [freizeit-hobbys]
     type: translate
     focus: gern-moegen
@@ -344,7 +352,11 @@ items:
     prompt_uk: "Я люблю грати у футбол."
     answer: "Ich spiele gern Fußball."
     key_tokens: ["spiele", "gern"]
-    explain: { en: "Liking an activity is expressed with the ordinary verb plus gern — the activity is not turned into an object. There is no German sentence built like 'I love to play', so mögen with an infinitive is not the route here.", ru: "Любимое занятие выражается обычным глаголом плюс gern — само занятие не превращается в дополнение. Конструкции вроде «люблю играть» в немецком нет, поэтому mögen с инфинитивом здесь не подходит.", uk: "Улюблене заняття виражається звичайним дієсловом плюс gern — саме заняття не перетворюється на додаток. Конструкції на кшталт «люблю грати» у німецькій немає, тому mögen з інфінітивом тут не підходить." }
+    accept:
+      - "Ich spiele gerne Fußball."
+      - "Fußball spiele ich gern."
+      - "Fußball spiele ich gerne."
+    explain: { en: '"I like playing" is ich spiele gern. You do not need a second verb for "like".', ru: '«Люблю играть» — ich spiele gern. Второй глагол для слова «люблю» не нужен.', uk: '«Люблю грати» — ich spiele gern. Друге дієслово для слова «люблю» не потрібне.' }
 
   - id: freizeit-verabredung-hoeren
     outcomes: [freizeit-gespraech-verstehen]
@@ -362,8 +374,8 @@ items:
     options: ["Am Sonntag um sieben Uhr.", "Am Samstag um sieben Uhr.", "Am Sonntag um sechs Uhr."]
     correct: 0
     translation: { en: "When are Sara and Tim going to the cinema?", ru: "Когда Сара и Тим идут в кино?", uk: "Коли Сара й Тім ідуть у кіно?" }
-    explain: { en: "Tim turns Saturday down — am Samstag kann ich leider nicht, da arbeite ich — and offers Sunday instead. The time is agreed at the end: Um sieben Uhr? — Ja, gern.", ru: "Тим отказывается от субботы — am Samstag kann ich leider nicht, da arbeite ich — и предлагает вместо неё воскресенье. Время договаривают в конце: Um sieben Uhr? — Ja, gern.", uk: "Тім відмовляється від суботи — am Samstag kann ich leider nicht, da arbeite ich — і пропонує натомість неділю. Час домовляють у кінці: Um sieben Uhr? — Ja, gern." }
-  - { id: stadt-register-regel, type: cloze, outcomes: [stadt-weg-erfragen], focus: du-sie, text: "Entschuldigung, können {{Sie}} mir helfen?", explain: { en: "A stranger takes polite Sie.", ru: "К незнакомому человеку обращаются на Sie.", uk: "До незнайомої людини звертаються на Sie." } }
-  - { id: stadt-imperativ-regel, revision: 2, type: cloze, outcomes: [stadt-wegbeschreibung-geben], focus: imperativ-form, text: "{{Gehen}} Sie geradeaus!", translation: { en: "Go straight ahead!", ru: "Идите прямо!", uk: "Ідіть прямо!" }, explain: { en: "The polite imperative is verb + Sie.", ru: "Вежливый Imperativ: глагол + Sie.", uk: "Ввічливий Imperativ: дієслово + Sie." } }
-  - { id: alltag-trennbar-regel, revision: 2, type: cloze, outcomes: [zeit-tagesablauf-beschreiben], focus: trennbar-wortstellung, text: "Um sieben Uhr {{stehe}} ich {{auf}}. (aufstehen)", explain: { en: "The separable prefix closes the clause.", ru: "Отделяемая приставка закрывает предложение.", uk: "Відокремлюваний префікс закриває речення." } }
-  - { id: freizeit-perfekt-regel, revision: 2, type: cloze, outcomes: [freizeit-vergangenheit], focus: perfekt-satzklammer, text: "Am Samstag {{habe}} ich Fußball {{gespielt}}. (spielen)", explain: { en: "The auxiliary stands second and the participle last.", ru: "Вспомогательный глагол стоит вторым, Partizip II — последним.", uk: "Допоміжне дієслово стоїть другим, Partizip II — останнім." } }
+    explain: { en: 'Tim works on Saturday, but he has time on Sunday. Sara asks: Um sieben Uhr? Tim answers: Ja, gern.', ru: 'В субботу Тим работает, а в воскресенье у него есть время. Сара спрашивает: Um sieben Uhr? Тим отвечает: Ja, gern.', uk: 'У суботу Тім працює, а в неділю в нього є час. Сара питає: Um sieben Uhr? Тім відповідає: Ja, gern.' }
+  - { id: stadt-register-regel, revision: 2, type: cloze, instruction: {en: 'Fill in du or Sie.', ru: 'Вставьте du или Sie.', uk: 'Вставте du або Sie.'}, outcomes: [stadt-weg-erfragen], focus: du-sie, text: "Entschuldigung, können {{Sie}} mir helfen?", explain: { en: 'You are asking a stranger, so you use the polite Sie. The verb können also shows this.', ru: 'Вы обращаетесь к незнакомому человеку, поэтому Sie. На это указывает и форма können.', uk: 'Ви звертаєтеся до незнайомої людини, тому Sie. На це вказує й форма können.' } }
+  - { id: stadt-imperativ-regel, revision: 3, type: cloze, instruction: {en: 'Fill in the verb gehen in the right form.', ru: 'Вставьте глагол gehen в нужной форме.', uk: 'Вставте дієслово gehen у потрібній формі.'}, outcomes: [stadt-wegbeschreibung-geben], focus: imperativ-form, text: "{{Gehen}} Sie geradeaus!", translation: { en: "Go straight ahead!", ru: "Идите прямо!", uk: "Ідіть прямо!" }, explain: { en: 'A polite instruction is the verb and then Sie: Gehen Sie geradeaus!', ru: 'Вежливое указание — это глагол и сразу за ним Sie: Gehen Sie geradeaus!', uk: 'Ввічлива вказівка — це дієслово й одразу за ним Sie: Gehen Sie geradeaus!' } }
+  - { id: alltag-trennbar-regel, revision: 2, type: cloze, outcomes: [zeit-tagesablauf-beschreiben], focus: trennbar-wortstellung, text: "Um sieben Uhr {{stehe}} ich {{auf}}. (aufstehen)", explain: { en: 'Aufstehen is a separable verb. Stehe is in second position, and auf stands at the end of the sentence.', ru: 'Aufstehen — глагол с отделяемой приставкой. Stehe стоит на втором месте, а auf — в конце предложения.', uk: 'Aufstehen — дієслово з відокремлюваним префіксом. Stehe стоїть на другому місці, а auf — у кінці речення.' } }
+  - { id: freizeit-perfekt-regel, revision: 2, type: cloze, outcomes: [freizeit-vergangenheit], focus: perfekt-satzklammer, text: "Am Samstag {{habe}} ich Fußball {{gespielt}}. (spielen)", explain: { en: 'Habe is in second position and gespielt at the end: Am Samstag habe ich Fußball gespielt.', ru: 'Habe стоит на втором месте, а gespielt — в самом конце: Am Samstag habe ich Fußball gespielt.', uk: 'Habe стоїть на другому місці, а gespielt — у самому кінці: Am Samstag habe ich Fußball gespielt.' } }

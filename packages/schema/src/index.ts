@@ -2868,6 +2868,8 @@ export const gradingDecisionsSchema = z.array(gradingDecisionSchema);
 export const REVIEW_STATES = ['claude-reviewed', 'owner-reviewed'] as const;
 export type ReviewState = (typeof REVIEW_STATES)[number];
 
+export const LEDGER_DEFAULT_REVIEWER = 'Claude Code';
+
 export const reviewLedgerEntrySchema = z
   .object({
     /** repo-relative path of the reviewed file */
@@ -2875,7 +2877,8 @@ export const reviewLedgerEntrySchema = z
     state: z.enum(REVIEW_STATES),
     /** git blob hash (SHA-1) of the bytes that were reviewed */
     revision: z.string().regex(/^[0-9a-f]{40}$/, 'must be a 40-hex git blob hash'),
-    by: z.string().min(1),
+    /** Who read it. Left out of the file when it is `LEDGER_DEFAULT_REVIEWER`. */
+    by: z.string().min(1).default(LEDGER_DEFAULT_REVIEWER),
     at: z.iso.date(),
     note: z.string().min(1).optional(),
     /**
@@ -2887,7 +2890,11 @@ export const reviewLedgerEntrySchema = z
       .regex(/^[0-9a-f]{40}$/)
       .optional(),
   })
-  .strict();
+  .strict()
+  .refine((row) => row.state !== 'owner-reviewed' || row.by !== LEDGER_DEFAULT_REVIEWER, {
+    path: ['by'],
+    message: 'an owner-reviewed row names its reviewer',
+  });
 export type ReviewLedgerEntry = z.infer<typeof reviewLedgerEntrySchema>;
 
 export const reviewLedgerSchema = z

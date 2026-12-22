@@ -6,56 +6,63 @@ title_de: "Anwenden — Hinweise entschlüsseln und Wörter bilden"
 title: {en: "Apply — decode a notice and build useful words", ru: "Применение — разбираем объявление и строим слова", uk: "Застосування — розбираємо оголошення й будуємо слова"}
 items:
   - id: translate-arbeitszeit
+    revision: 2
     outcomes: [wortbildung-komposita]
     type: translate
     focus: wortbildung-nomen
-    instruction: {en: "Use the compound Arbeitszeit.", ru: "Используйте сложное слово Arbeitszeit.", uk: "Використайте складне слово Arbeitszeit."}
+    instruction: {en: 'Translate into German. Use the word Arbeitszeit.', ru: 'Переведите на немецкий. Используйте слово Arbeitszeit.', uk: 'Перекладіть німецькою. Вживайте слово Arbeitszeit.'}
     prompt_en: "The working time is from eight to four."
     prompt_ru: "Рабочее время — с восьми до четырёх."
     prompt_uk: "Робочий час — з восьмої до четвертої."
     answer: "Die Arbeitszeit ist von acht bis vier."
     key_tokens: ["Die", "Arbeitszeit", "von", "bis"]
-    explain: {en: "The final noun is die Zeit, so the compound is die Arbeitszeit. Arbeit narrows the kind of time; it does not provide the article.", ru: "Последнее существительное — die Zeit, поэтому всё слово — die Arbeitszeit. Arbeit уточняет вид времени, но не даёт артикль.", uk: "Останній іменник — die Zeit, тому все слово — die Arbeitszeit. Arbeit уточнює вид часу, але не дає артикль."}
+    accept:
+      - "Die Arbeitszeit ist von acht bis vier Uhr."
+      - "Die Arbeitszeit geht von acht bis vier Uhr."
+      - "Die Arbeitszeit geht von acht bis vier."
+      - "Die Arbeitszeit dauert von acht bis vier Uhr."
+      - "Die Arbeitszeit dauert von acht bis vier."
+    explain: {en: 'The last part decides the article: die Zeit, so die Arbeitszeit.', ru: 'Артикль определяет последняя часть слова: die Zeit, поэтому die Arbeitszeit.', uk: 'Артикль визначає остання частина слова: die Zeit, тому die Arbeitszeit.'}
   - id: translate-katzchen
     outcomes: [wortbildung-nomenformen]
     type: translate
     focus: wortbildung-nomen
-    instruction: {en: "Use the diminutive Kätzchen.", ru: "Используйте уменьшительное Kätzchen.", uk: "Використайте зменшувальне Kätzchen."}
+    instruction: {en: 'Translate into German. Use the word Kätzchen.', ru: 'Переведите на немецкий. Используйте слово Kätzchen.', uk: 'Перекладіть німецькою. Вживайте слово Kätzchen.'}
     prompt_en: "The kitten is small."
     prompt_ru: "Котёнок маленький."
     prompt_uk: "Кошеня маленьке."
     answer: "Das Kätzchen ist klein."
     key_tokens: ["Das", "Kätzchen"]
-    explain: {en: "die Katze becomes the genuine diminutive das Kätzchen: umlaut plus -chen, and the result is neuter.", ru: "die Katze превращается в настоящее уменьшительное das Kätzchen: умлаут плюс -chen, результат среднего рода.", uk: "die Katze перетворюється на справжнє зменшувальне das Kätzchen: умлаут плюс -chen, результат середнього роду."}
+    explain: {en: 'The cat is die Katze, but words with -chen are always neuter: das Kätzchen.', ru: '«Кошка» — die Katze, но слова на -chen всегда среднего рода: das Kätzchen.', uk: '«Кішка» — die Katze, але слова на -chen завжди середнього роду: das Kätzchen.'}
   - id: translate-unlesbar
     outcomes: [wortbildung-adjektive]
     type: translate
     focus: wortbildung-adjektiv
-    instruction: {en: "Build one adjective from un- and lesbar.", ru: "Образуйте одно прилагательное из un- и lesbar.", uk: "Утворіть один прикметник з un- і lesbar."}
+    instruction: {en: 'Translate into German. Make one adjective from un- and lesbar.', ru: 'Переведите на немецкий. Составьте одно прилагательное из un- и lesbar.', uk: 'Перекладіть німецькою. Складіть один прикметник з un- і lesbar.'}
     prompt_en: "The address is illegible."
     prompt_ru: "Адрес невозможно прочитать."
     prompt_uk: "Адресу неможливо прочитати."
     answer: "Die Adresse ist unlesbar."
     key_tokens: ["unlesbar"]
-    explain: {en: "lesbar means can be read; un- reverses it: unlesbar. One transparent adjective carries the whole proposition.", ru: "lesbar означает «можно прочитать»; un- переворачивает значение: unlesbar. Одно прозрачное прилагательное передаёт всю мысль.", uk: "lesbar означає «можна прочитати»; un- перевертає значення: unlesbar. Один прозорий прикметник передає всю думку."}
+    explain: {en: 'Lesbar means that you can read it. Un- means "not", so unlesbar means that you cannot read it.', ru: 'Lesbar — «можно прочитать». Un- значит «не», поэтому unlesbar — «нельзя прочитать».', uk: 'Lesbar — «можна прочитати». Un- означає «не», тому unlesbar — «не можна прочитати».'}
   - id: mc-schild-verstehen
     outcomes: [wortbildung-adjektive]
     type: mc
     focus: wortbildung-adjektiv
-    instruction: {en: "A café sign says Zuckerlose Getränke. What does it promise?", ru: "На вывеске кафе написано Zuckerlose Getränke. Что это обещает?", uk: "На вивісці кафе написано Zuckerlose Getränke. Що це обіцяє?"}
+    instruction: {en: 'A café sign says Zuckerlose Getränke. What does it mean?', ru: 'На вывеске кафе написано Zuckerlose Getränke. Что это значит?', uk: 'На вивісці кафе написано Zuckerlose Getränke. Що це означає?'}
     prompt: "Zuckerlose Getränke"
     options: ["Getränke ohne Zucker", "Getränke mit wenig Wasser", "Zucker kann getrunken werden"]
     correct: 0
-    explain: {en: "-los means without, so the drinks contain no sugar. The final adjective ending -e only agrees with the plural noun and does not change that meaning.", ru: "-los означает «без», значит в напитках нет сахара. Конечное -e лишь согласует прилагательное с существительным во множественном числе и не меняет значение.", uk: "-los означає «без», отже в напоях немає цукру. Кінцеве -e лише узгоджує прикметник з іменником у множині й не змінює значення."}
+    explain: {en: 'The ending -los means "without", so zuckerlos means without sugar.', ru: 'Суффикс -los значит «без», поэтому zuckerlos — «без сахара».', uk: 'Суфікс -los означає «без», тому zuckerlos — «без цукру».'}
   - id: write-drei-woerter
     outcomes: [wortbildung-komposita, wortbildung-nomenformen, wortbildung-adjektive]
     type: write
     prompt: {en: "Write three short sentences: one with a compound noun, one with an -ung or -chen noun, and one with an adjective containing un-, -los or -bar. Use only words you have met.", ru: "Напишите три коротких предложения: одно со сложным существительным, одно с существительным на -ung или -chen и одно с прилагательным с un-, -los или -bar. Используйте только знакомые слова.", uk: "Напишіть три короткі речення: одне зі складним іменником, одне з іменником на -ung або -chen та одне з прикметником з un-, -los або -bar. Використайте лише знайомі слова."}
-    goal: {en: "Three transparent words used in complete sentences, with form and meaning both checked.", ru: "Три прозрачных слова в полных предложениях с проверкой формы и значения.", uk: "Три прозорі слова в повних реченнях із перевіркою форми та значення."}
+    goal: {en: 'Write three short sentences. Each of them has one word of the kind you have learnt in this topic.', ru: 'Напишите три коротких предложения. В каждом есть одно слово из тех, которые вы изучали в этой теме.', uk: 'Напишіть три короткі речення. У кожному є одне слово з тих, які ви вивчали в цій темі.'}
     requirements:
-      - {en: "Underline the final noun in the compound and check its article.", ru: "Подчеркните последнее существительное в сложном слове и проверьте его артикль.", uk: "Підкресліть останній іменник у складному слові й перевірте його артикль."}
-      - {en: "Capitalise both nouns and explain the affix in the adjective.", ru: "Напишите оба существительных с большой буквы и объясните аффикс в прилагательном.", uk: "Напишіть обидва іменники з великої літери й поясніть афікс у прикметнику."}
+      - {en: 'Check the article of the long noun: the last part decides it.', ru: 'Проверьте артикль сложного слова: его определяет последняя часть.', uk: 'Перевірте артикль складного слова: його визначає остання частина.'}
+      - {en: 'Write the nouns with a capital letter, and check the meaning of un-, -los or -bar.', ru: 'Напишите существительные с заглавной буквы и проверьте значение un-, -los или -bar.', uk: 'Напишіть іменники з великої літери й перевірте значення un-, -los або -bar.'}
     min_words: 9
     model_answer: "Der Fahrplan ist neu. Die Wohnung ist klein. Die Information ist unklar."
     model_translation: {en: "The timetable is new. The flat is small. The information is unclear.", ru: "Расписание новое. Квартира маленькая. Информация непонятна.", uk: "Розклад новий. Квартира маленька. Інформація незрозуміла."}
-    explain: {en: "The check has three independent passes: final noun for compound article, suffix for noun gender, affix for adjective meaning. A plausible sentence with the wrong article or an invented adjective is not finished.", ru: "Проверка идёт в три независимых прохода: последнее существительное для артикля сложного слова, суффикс для рода существительного, аффикс для значения прилагательного. Правдоподобное предложение с неверным артиклем или выдуманным прилагательным не закончено.", uk: "Перевірка йде в три незалежні проходи: останній іменник для артикля складного слова, суфікс для роду іменника, афікс для значення прикметника. Правдоподібне речення з неправильним артиклем або вигаданим прикметником не завершене."}
+    explain: {en: 'Check the articles: der Fahrplan because of der Plan, die Wohnung because of -ung. Use only adjectives that you already know.', ru: 'Проверьте артикли: der Fahrplan, потому что der Plan; die Wohnung, потому что -ung. Прилагательные берите только знакомые.', uk: 'Перевірте артиклі: der Fahrplan, бо der Plan; die Wohnung, бо -ung. Прикметники беріть лише знайомі.'}

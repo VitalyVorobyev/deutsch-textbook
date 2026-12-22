@@ -19,8 +19,9 @@ items:
     prompt_uk: "Проблема нова."
     answer: "Das Problem ist neu."
     key_tokens: ["Das"]
-    explain: { en: "Problem is neuter: das Problem. Do not transfer the gender of problem in another language.", ru: "Problem среднего рода: das Problem. Русский женский род слова «проблема» сюда не переносится.", uk: "Problem середнього роду: das Problem. Український жіночий рід слова «проблема» сюди не переноситься." }
+    explain: { en: 'Problem is neuter: das Problem. Learn the noun with its article.', ru: 'Problem среднего рода: das Problem, хотя «проблема» по-русски женского рода.', uk: 'Problem середнього роду: das Problem, хоча «проблема» українською жіночого роду.' }
   - id: uebersetzen-antwort
+    revision: 2
     outcomes: [artikel-genus-erkennen]
     type: translate
     focus: genus
@@ -30,7 +31,10 @@ items:
     prompt_uk: "Відповідь правильна."
     answer: "Die Antwort ist richtig."
     key_tokens: ["Die"]
-    explain: { en: "Antwort is feminine: die Antwort.", ru: "Antwort женского рода: die Antwort, несмотря на мужской род русского «ответ».", uk: "Antwort жіночого роду: die Antwort." }
+    accept:
+      - "Die Antwort ist korrekt."
+      - "Die Antwort stimmt."
+    explain: { en: 'Antwort is feminine: die Antwort. Learn the noun with its article.', ru: 'Antwort женского рода: die Antwort, хотя «ответ» по-русски мужского рода.', uk: 'Antwort жіночого роду: die Antwort. «Відповідь» українською теж жіночого роду.' }
   - id: uebersetzen-termin
     revision: 2
     outcomes: [artikel-genus-erkennen]
@@ -42,8 +46,9 @@ items:
     prompt_uk: "Зустріч важлива."
     answer: "Der Termin ist wichtig."
     key_tokens: ["Der"]
-    explain: { en: "Termin is masculine: der Termin.", ru: "Termin мужского рода: der Termin. Род русского слова «встреча» не является подсказкой.", uk: "Termin чоловічого роду: der Termin. Рід українського слова «зустріч» не є підказкою." }
+    explain: { en: 'Termin is masculine: der Termin. Learn the noun with its article.', ru: 'Termin мужского рода: der Termin, хотя «встреча» по-русски женского рода.', uk: 'Termin чоловічого роду: der Termin, хоча «зустріч» українською жіночого роду.' }
   - id: uebersetzen-maedchen
+    revision: 2
     outcomes: [artikel-genus-erkennen]
     type: translate
     focus: genus
@@ -53,7 +58,9 @@ items:
     prompt_uk: "Дівчинці шість років."
     answer: "Das Mädchen ist sechs Jahre alt."
     key_tokens: ["Das"]
-    explain: { en: "The diminutive suffix -chen always makes a noun neuter: das Mädchen.", ru: "Уменьшительный суффикс -chen всегда делает существительное средним: das Mädchen.", uk: "Зменшувальний суфікс -chen завжди робить іменник середнього роду: das Mädchen." }
+    accept:
+      - "Das Mädchen ist sechs."
+    explain: { en: 'Nouns with -chen are always neuter: das Mädchen. The age is said with sein: Das Mädchen ist sechs Jahre alt.', ru: 'Слова на -chen всегда среднего рода: das Mädchen. О возрасте говорят с глаголом sein: Das Mädchen ist sechs Jahre alt.', uk: 'Слова на -chen завжди середнього роду: das Mädchen. Про вік кажуть із дієсловом sein: Das Mädchen ist sechs Jahre alt.' }
   - id: uebersetzen-zeitung
     outcomes: [artikel-genus-erkennen]
     type: translate
@@ -64,7 +71,7 @@ items:
     prompt_uk: "Газета тут."
     answer: "Die Zeitung ist hier."
     key_tokens: ["Die"]
-    explain: { en: "Nouns formed with the suffix -ung are feminine: die Zeitung.", ru: "Существительные с суффиксом -ung женского рода: die Zeitung.", uk: "Іменники із суфіксом -ung жіночого роду: die Zeitung." }
+    explain: { en: 'Nouns with the suffix -ung are feminine: die Zeitung.', ru: 'Слова с суффиксом -ung женского рода: die Zeitung. Глагол ist пропускать нельзя.', uk: 'Слова із суфіксом -ung жіночого роду: die Zeitung. Дієслово ist пропускати не можна.' }
   - id: uebersetzen-schluessel
     outcomes: [artikel-genus-erkennen]
     type: translate
@@ -75,4 +82,4 @@ items:
     prompt_uk: "Ключ тут."
     answer: "Der Schlüssel ist hier."
     key_tokens: ["Der"]
-    explain: { en: "Schlüssel is masculine: der Schlüssel. Learn the article with the noun.", ru: "Schlüssel мужского рода: der Schlüssel. Учите артикль вместе со словом.", uk: "Schlüssel чоловічого роду: der Schlüssel. Учіть артикль разом зі словом." }
+    explain: { en: 'Schlüssel is masculine: der Schlüssel. Learn the noun with its article.', ru: 'Schlüssel мужского рода, как и русское «ключ»: der Schlüssel. Глагол ist пропускать нельзя.', uk: 'Schlüssel чоловічого роду, як і українське «ключ»: der Schlüssel. Дієслово ist пропускати не можна.' }

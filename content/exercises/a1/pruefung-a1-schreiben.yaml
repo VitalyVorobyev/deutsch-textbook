@@ -14,8 +14,9 @@ items:
       - { id: geburtsdatum, label: "Geburtsdatum", answer: "14.05.1995", accept: ["14. Mai 1995"] }
       - { id: adresse, label: "Adresse", answer: "Gartenstraße 8, Bonn", accept: ["Gartenstraße 8 in Bonn"] }
       - { id: telefon, label: "Telefon", answer: "0176 482913", accept: ["0176482913"] }
-    explain: { en: "Copy facts exactly and match them to the labels; do not add information the source does not give.", ru: "Переносите данные точно и соотносите их с названиями полей; не добавляйте сведения, которых нет в источнике.", uk: "Переносьте дані точно й співвідносьте їх із назвами полів; не додавайте відомостей, яких немає в джерелі." }
+    explain: { en: 'Familienname is the surname, Vorname the first name, Geburtsdatum the date after geboren. Copy the numbers exactly.', ru: 'Familienname — фамилия, Vorname — имя, Geburtsdatum — дата после слова geboren. Цифры перепишите точно.', uk: 'Familienname — прізвище, Vorname — ім''я, Geburtsdatum — дата після слова geboren. Цифри перепишіть точно.' }
   - id: form-fahrradverleih
+    revision: 2
     type: form
     target_mode: writing
     outcomes: [stadt-verkehrsmittel-nennen]
@@ -24,12 +25,13 @@ items:
     source: ["Buchung für Pavel Ivanov", "Samstag, 9. August · 10:00 bis 18:00", "Ein Cityrad · Abholung: Bahnhof"]
     fields:
       - { id: name, label: "Name", answer: "Pavel Ivanov" }
-      - { id: datum, label: "Datum", answer: "09.08.", accept: ["9. August", "09.08.2026"] }
+      - { id: datum, label: "Datum", answer: "09.08.", accept: ["9. August", "Samstag, 9. August", "09.08.2026"] }
       - { id: von, label: "Von", answer: "10:00", accept: ["10 Uhr"] }
       - { id: bis, label: "Bis", answer: "18:00", accept: ["18 Uhr"] }
       - { id: abholung, label: "Abholung", answer: "Bahnhof", accept: ["am Bahnhof"] }
-    explain: { en: "The task tests extraction: date, times and pickup place each belong in their own field.", ru: "Задание проверяет извлечение данных: дата, время и место получения записываются в отдельные поля.", uk: "Завдання перевіряє вилучення даних: дата, час і місце отримання записуються в окремі поля." }
+    explain: { en: '10:00 bis 18:00 gives you two answers: Von is the beginning and Bis the end. Abholung is the place where you collect the bike.', ru: '10:00 bis 18:00 — это два поля: Von — начало, Bis — конец. Abholung — место, где забирают велосипед.', uk: '10:00 bis 18:00 — це два поля: Von — початок, Bis — кінець. Abholung — місце, де забирають велосипед.' }
   - id: form-arztpraxis
+    revision: 2
     type: form
     target_mode: writing
     outcomes: [zeit-wochenplan-lesen]
@@ -40,9 +42,9 @@ items:
       - { id: familienname, label: "Familienname", answer: "Haddad" }
       - { id: vorname, label: "Vorname", answer: "Mina" }
       - { id: geburtsdatum, label: "Geburtsdatum", answer: "22.11.1988", accept: ["22. November 1988"] }
-      - { id: termin, label: "Termin", answer: "17.08., 9:30 Uhr", accept: ["Montag, 17. August, 9:30 Uhr"] }
+      - { id: termin, label: "Termin", answer: "17.08., 9:30 Uhr", accept: ["17. August, 9:30 Uhr", "Montag, 17. August, 9:30 Uhr", "Montag, 17.08., 9:30 Uhr"] }
       - { id: grund, label: "Grund", answer: "Husten", accept: ["Husten seit drei Tagen"] }
-    explain: { en: "Use the field labels to decide how much of each source line belongs in the answer.", ru: "Название поля показывает, какую часть исходной строки нужно перенести.", uk: "Назва поля показує, яку частину вихідного рядка треба перенести." }
+    explain: { en: 'There are two dates. Geburtsdatum is the date after geboren am, and Termin is the appointment. Grund asks why she is coming: Husten.', ru: 'Здесь две даты. Geburtsdatum — дата после geboren am, а Termin — время приёма. Grund — причина визита: Husten.', uk: 'Тут дві дати. Geburtsdatum — дата після geboren am, а Termin — час прийому. Grund — причина візиту: Husten.' }
   - id: schreiben-einladung
     type: write
     target_mode: writing
@@ -55,7 +57,7 @@ items:
       - { en: "Make the request clearly.", ru: "Сформулируйте просьбу ясно.", uk: "Сформулюйте прохання чітко." }
     min_words: 24
     model_answer: "Hallo Mia, am Samstag feiere ich meinen Geburtstag bei mir zu Hause. Die Party beginnt um 18 Uhr. Kannst du bitte Saft mitbringen? Ich freue mich auf dich! Liebe Grüße, Nina"
-    explain: { en: "A complete message addresses every bullet and uses an opening and closing; the model is one possible solution, not an answer key.", ru: "Полное сообщение отвечает на каждый пункт и содержит начало и завершение; образец — один из вариантов, а не единственный правильный ответ.", uk: "Повне повідомлення відповідає на кожен пункт і містить початок та завершення; зразок — один із варіантів, а не єдина правильна відповідь." }
+    explain: { en: 'Check that all three points are there: the day and time, the place, and the drink. You can ask: Kannst du bitte Saft mitbringen?', ru: 'Проверьте, всё ли есть: день и время, место и просьба о напитке. Попросить можно так: Kannst du bitte Saft mitbringen?', uk: 'Перевірте, чи є все: день і час, місце та прохання про напій. Попросити можна так: Kannst du bitte Saft mitbringen?' }
   - id: schreiben-absage
     type: write
     target_mode: writing
@@ -68,7 +70,7 @@ items:
       - { en: "Suggest a concrete alternative.", ru: "Предложите конкретный другой вариант.", uk: "Запропонуйте конкретний інший варіант." }
     min_words: 22
     model_answer: "Hallo Tom, es tut mir leid, aber am Samstag kann ich nicht ins Kino kommen. Ich muss arbeiten. Hast du am Sonntagnachmittag Zeit? Dann können wir zusammen gehen. Viele Grüße, Alex"
-    explain: { en: "A useful refusal reacts, gives a reason and keeps the conversation moving with a concrete alternative.", ru: "Полезный отказ содержит реакцию, причину и конкретную альтернативу, чтобы разговор продолжился.", uk: "Корисна відмова містить реакцію, причину й конкретну альтернативу, щоб розмова продовжилася." }
+    explain: { en: 'Begin with Es tut mir leid. Say why you cannot come, and then ask about Sunday: Hast du am Sonntagnachmittag Zeit?', ru: 'Начните с Es tut mir leid. Назовите причину, а потом спросите о воскресенье: Hast du am Sonntagnachmittag Zeit?', uk: 'Почніть з Es tut mir leid. Назвіть причину, а потім запитайте про неділю: Hast du am Sonntagnachmittag Zeit?' }
   - id: schreiben-information
     type: write
     target_mode: writing
@@ -76,8 +78,8 @@ items:
     prompt: { en: "Write to a language school: ask when the A1 course starts, what it costs, and how to get there from the station.", ru: "Напишите в языковую школу: спросите, когда начинается курс A1, сколько он стоит и как добраться от вокзала.", uk: "Напишіть до мовної школи: запитайте, коли починається курс A1, скільки він коштує і як дістатися від вокзалу." }
     goal: { en: "Write about 30 words with a polite greeting and three questions.", ru: "Напишите около 30 слов с вежливым обращением и тремя вопросами.", uk: "Напишіть приблизно 30 слів із ввічливим звертанням і трьома запитаннями." }
     requirements:
-      - { en: "Use Sie-register.", ru: "Используйте обращение на Sie.", uk: "Використайте звертання на Sie." }
+      - { en: 'Use the polite Sie.', ru: 'Обращайтесь на Sie.', uk: 'Звертайтеся на Sie.' }
       - { en: "Ask all three questions.", ru: "Задайте все три вопроса.", uk: "Поставте всі три запитання." }
     min_words: 24
     model_answer: "Guten Tag, ich interessiere mich für Ihren A1-Kurs. Wann beginnt der Kurs und wie viel kostet er? Wie komme ich vom Bahnhof zu Ihrer Schule? Vielen Dank und freundliche Grüße, Maria Costa"
-    explain: { en: "In a formal message, use Guten Tag and Sie/Ihr forms, then make each requested information point visible as a question.", ru: "В официальном сообщении используйте Guten Tag и формы Sie/Ihr, а каждый требуемый пункт оформите отдельным вопросом.", uk: "В офіційному повідомленні використайте Guten Tag і форми Sie/Ihr, а кожен потрібний пункт оформіть окремим запитанням." }
+    explain: { en: 'You are writing to a school, so use Guten Tag and the polite Ihr: zu Ihrer Schule. Ask one question for each point.', ru: 'Вы пишете в школу, поэтому начните с Guten Tag и обращайтесь вежливо: zu Ihrer Schule. Каждому пункту — свой вопрос.', uk: 'Ви пишете до школи, тому почніть з Guten Tag і звертайтеся ввічливо: zu Ihrer Schule. До кожного пункту поставте питання.' }

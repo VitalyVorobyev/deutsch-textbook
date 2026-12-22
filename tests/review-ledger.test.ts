@@ -125,6 +125,10 @@ describe('the ledger as text', () => {
 
     const text = readFileSync(join(root, REVIEW_LEDGER_FILE), 'utf8');
     expect(text.split(shared)).toHaveLength(2);
+    // One line per row, whatever its fields hold.
+    expect(text.split('\n').filter((line) => /^ {2}- \{ file: .* \}$/.test(line))).toHaveLength(
+      loadReviewLedger(root).entries.length,
+    );
     // More references than the parser's default allows (100).
     const notes = loadReviewLedger(root).entries.map((entry) => entry.note);
     expect(notes.filter((note) => note === shared)).toHaveLength(149);
@@ -133,6 +137,16 @@ describe('the ledger as text', () => {
 });
 
 describe('ledger problems', () => {
+  test('a row without a reviewer was read by Claude, and an owner row must name its reader', () => {
+    const rev = blobRevision('a: 1\n');
+    const row = (state: string) =>
+      `version: 1\nentries:\n  - { file: content/a.yaml, state: ${state}, revision: ${rev}, at: 2026-11-01 }\n`;
+    const read = (state: string) =>
+      loadReviewLedger(checkout({ 'content/a.yaml': 'a: 1\n', [REVIEW_LEDGER_FILE]: row(state) }));
+    expect(read('claude-reviewed').entries[0]!.by).toBe('Claude Code');
+    expect(() => read('owner-reviewed')).toThrow('names its reviewer');
+  });
+
   test('a row for a missing file, and two rows for one file', () => {
     const rev = blobRevision('a: 1\n');
     const row = (file: string) =>

@@ -25,7 +25,7 @@ items:
         cells: [{ answer: könnt }]
       - label: sie/Sie
         cells: [{ answer: können }]
-    explain: { en: "The vowel changes only in the singular (können → kann), and the ich and er/sie/es forms are identical with no ending: ich kann — er kann. The plural is regular: wir können, ihr könnt, sie können.", ru: "Гласная меняется только в единственном числе (können → kann), а формы ich и er/sie/es совпадают и не имеют окончания: ich kann — er kann. Множественное число правильное: wir können, ihr könnt, sie können.", uk: "Голосна змінюється лише в однині (können → kann), а форми ich та er/sie/es збігаються і не мають закінчення: ich kann — er kann. Множина правильна: wir können, ihr könnt, sie können." }
+    explain: { en: 'With ich, du and er you say a: ich kann, du kannst, er kann. With wir, ihr and sie you say ö: wir können, ihr könnt.', ru: 'С ich, du и er гласная a: ich kann, du kannst, er kann. С wir, ihr и sie — ö: wir können, ihr könnt.', uk: 'З ich, du та er голосний a: ich kann, du kannst, er kann. З wir, ihr та sie — ö: wir können, ihr könnt.' }
   - id: cloze-kann-kannst
     outcomes: [freizeit-koennen-satz]
     type: cloze
@@ -33,7 +33,7 @@ items:
     instruction: { en: "Fill in the correct form of können.", ru: "Вставьте правильную форму глагола können.", uk: "Вставте правильну форму дієслова können." }
     text: "Ich {{kann}} gut schwimmen. Und du? Was {{kannst}} du gut? Meine Freunde {{können}} super tanzen."
     translation: { en: "I can swim well. And you? What can you do well? My friends can dance really well.", ru: "Я умею хорошо плавать. А ты? Что ты умеешь делать хорошо? Мои друзья отлично танцуют.", uk: "Я вмію добре плавати. А ти? Що ти вмієш робити добре? Мої друзі чудово танцюють." }
-    explain: { en: "ich kann without an ending, du kannst with -st, and in the plural the vowel comes back: die Freunde können. The vowel change kann/kannst lives only in the singular.", ru: "ich kann — без окончания, du kannst — с -st, а во множественном числе возвращается гласная инфинитива: die Freunde können. Смена гласной kann/kannst — только в единственном числе.", uk: "ich kann — без закінчення, du kannst — з -st, а в множині повертається голосна інфінітива: die Freunde können. Зміна голосної kann/kannst — лише в однині." }
+    explain: { en: 'Ich kann has no ending, du kannst has -st. Meine Freunde is plural, so können.', ru: 'У ich kann нет окончания, у du kannst окончание -st. Meine Freunde — множественное число, поэтому können.', uk: 'В ich kann немає закінчення, у du kannst закінчення -st. Meine Freunde — множина, тому können.' }
   - id: mc-satzklammer
     outcomes: [freizeit-koennen-satz]
     type: mc
@@ -42,21 +42,21 @@ items:
     options: ["Ich kann heute nicht ins Kino gehen.", "Ich kann gehe heute nicht ins Kino.", "Ich kann heute nicht ins Kino gehe."]
     correct: 0
     translation: { en: "Which sentence is correct? — I cannot go to the cinema today.", ru: "Какое предложение правильное? — Я не могу сегодня пойти в кино.", uk: "Яке речення правильне? — Я не можу сьогодні піти в кіно." }
-    explain: { en: "können in position 2, the bare infinitive gehen at the very end: Ich kann heute nicht ins Kino gehen. A second conjugated verb (kann gehe) is impossible, and the final verb must stay an infinitive, not gehe.", ru: "können на втором месте, инфинитив gehen в самом конце: Ich kann heute nicht ins Kino gehen. Второй спрягаемый глагол (kann gehe) невозможен, и глагол в конце — только инфинитив, не gehe.", uk: "können на другому місці, інфінітив gehen у самому кінці: Ich kann heute nicht ins Kino gehen. Друге відмінюване дієслово (kann gehe) неможливе, і дієслово в кінці — лише інфінітив, не gehe." }
+    explain: { en: 'Kann is in second position. The other verb is an infinitive at the end: Ich kann heute nicht ins Kino gehen.', ru: 'Kann стоит на втором месте, а второй глагол — в конце, в инфинитиве: Ich kann heute nicht ins Kino gehen.', uk: 'Kann стоїть на другому місці, а друге дієслово — в кінці, в інфінітиві: Ich kann heute nicht ins Kino gehen.' }
   - id: order-kann-aussage
     outcomes: [freizeit-koennen-satz]
     type: order
     focus: modal-satzklammer
     words: ["Ich", "kann", "sehr", "gut", "schwimmen", "."]
     translation: { en: "I can swim very well.", ru: "Я умею очень хорошо плавать.", uk: "Я вмію дуже добре плавати." }
-    explain: { en: "The bracket: kann in position 2, the infinitive schwimmen at the very end, everything else in the middle — Ich kann sehr gut schwimmen.", ru: "Рамка: kann на втором месте, инфинитив schwimmen в самом конце, всё остальное в середине — Ich kann sehr gut schwimmen.", uk: "Рамка: kann на другому місці, інфінітив schwimmen у самому кінці, все інше в середині — Ich kann sehr gut schwimmen." }
+    explain: { en: 'Kann is in second position and schwimmen at the end. Sehr gut stands between them.', ru: 'Kann стоит на втором месте, schwimmen — в конце, а sehr gut — между ними.', uk: 'Kann стоїть на другому місці, schwimmen — у кінці, а sehr gut — між ними.' }
   - id: order-kann-frage
     outcomes: [freizeit-koennen-satz, freizeit-verabredung]
     type: order
     focus: modal-satzklammer
     words: ["Kannst", "du", "am", "Sonntag", "kommen", "?"]
     translation: { en: "Can you come on Sunday?", ru: "Ты можешь прийти в воскресенье?", uk: "Ти можеш прийти в неділю?" }
-    explain: { en: "In a yes/no question the modal opens the sentence, but the infinitive still waits at the very end: Kannst du am Sonntag kommen?", ru: "В вопросе без вопросительного слова модальный глагол открывает предложение, но инфинитив всё равно стоит в самом конце: Kannst du am Sonntag kommen?", uk: "У питанні без питального слова модальне дієслово відкриває речення, але інфінітив все одно стоїть у самому кінці: Kannst du am Sonntag kommen?" }
+    explain: { en: 'The question begins with kannst. The infinitive kommen stays at the end: Kannst du am Sonntag kommen?', ru: 'Вопрос начинается с kannst, а инфинитив kommen стоит в конце: Kannst du am Sonntag kommen?', uk: 'Питання починається з kannst, а інфінітив kommen стоїть у кінці: Kannst du am Sonntag kommen?' }
   - id: cloze-gern-lieber
     outcomes: [freizeit-hobbys]
     type: cloze
@@ -64,7 +64,7 @@ items:
     instruction: { en: "gern or lieber?", ru: "gern или lieber?", uk: "gern чи lieber?" }
     text: "Ich schwimme {{gern}}, aber Tanzen ist mein Hobby Nummer eins: ich tanze {{lieber}}."
     translation: { en: "I like swimming, but dancing is my number-one hobby: I prefer dancing.", ru: "Я люблю плавать, но танцы — моё хобби номер один: танцевать мне нравится больше.", uk: "Я люблю плавати, але танці — моє хобі номер один: танцювати мені подобається більше." }
-    explain: { en: "gern says you like doing something; lieber is its comparative and marks the preference. Both stand after the conjugated verb: ich schwimme gern — ich tanze lieber.", ru: "gern значит «люблю это делать», lieber — его сравнительная степень, «больше нравится». Оба стоят после спрягаемого глагола: ich schwimme gern — ich tanze lieber.", uk: "gern означає «люблю це робити», lieber — його вищий ступінь, «більше подобається». Обидва стоять після відмінюваного дієслова: ich schwimme gern — ich tanze lieber." }
+    explain: { en: 'Gern shows that you like something. Lieber goes with the thing you like more: Ich tanze lieber.', ru: 'Gern значит, что занятие нравится. Lieber говорят о том, что нравится больше: Ich tanze lieber.', uk: 'Gern означає, що заняття подобається. Lieber кажуть про те, що подобається більше: Ich tanze lieber.' }
   - id: mc-gern-falle
     outcomes: [freizeit-hobbys]
     type: mc
@@ -73,7 +73,7 @@ items:
     options: ["Ich spiele gern Fußball.", "Ich liebe spielen Fußball.", "Ich mag spielen Fußball."]
     correct: 0
     translation: { en: "Which sentence is correct? — I like playing football.", ru: "Какой вариант правильный? — Я люблю играть в футбол.", uk: "Який варіант правильний? — Я люблю грати у футбол." }
-    explain: { en: "Liking an activity is verb + gern: Ich spiele gern Fußball. At A1 mögen goes only with nouns (Ich mag Fußball), and lieben + infinitive is a word-for-word calque that German does not use.", ru: "Любимое занятие — это глагол + gern: Ich spiele gern Fußball. На уровне A1 mögen сочетается только с существительными (Ich mag Fußball), а «lieben + инфинитив» — дословная калька с русского «люблю играть», по-немецки так не говорят.", uk: "Улюблене заняття — це дієслово + gern: Ich spiele gern Fußball. На рівні A1 mögen поєднується лише з іменниками (Ich mag Fußball), а «lieben + інфінітив» — дослівна калька з українського «люблю грати», німецькою так не кажуть." }
+    explain: { en: 'With a verb you use gern: Ich spiele gern Fußball. Mögen goes with a noun: Ich mag Fußball.', ru: 'С глаголом говорят gern: Ich spiele gern Fußball. Mögen ставят с существительным: Ich mag Fußball.', uk: 'З дієсловом кажуть gern: Ich spiele gern Fußball. Mögen ставлять з іменником: Ich mag Fußball.' }
   - id: match-freizeitorte
     outcomes: [freizeit-hobbys]
     type: match
@@ -83,7 +83,7 @@ items:
       - { left: "das Schwimmbad", right: "Wir schwimmen." }
       - { left: "der Park", right: "Wir spielen Fußball." }
       - { left: "das Konzert", right: "Wir hören Musik." }
-    explain: { en: "The classic free-time pairs: ins Kino gehen — einen Film sehen, ins Schwimmbad gehen — schwimmen, im Park Fußball spielen, im Konzert Musik hören.", ru: "Классические пары свободного времени: ins Kino gehen — смотреть фильм, ins Schwimmbad gehen — плавать, im Park — играть в футбол, im Konzert — слушать музыку.", uk: "Класичні пари вільного часу: ins Kino gehen — дивитися фільм, ins Schwimmbad gehen — плавати, im Park — грати у футбол, im Konzert — слухати музику." }
+    explain: { en: 'Think what people do there: films in the cinema, music at the concert. You swim in the Schwimmbad and play football in the park.', ru: 'Подумайте, что там делают: в кино смотрят фильм, на концерте слушают музыку, в Schwimmbad плавают, в парке играют в футбол.', uk: 'Подумайте, що там роблять: у кіно дивляться фільм, на концерті слухають музику, у Schwimmbad плавають, у парку грають у футбол.' }
   - id: mc-absagen
     outcomes: [freizeit-verabredung]
     type: mc
@@ -91,7 +91,7 @@ items:
     options: ["Leider kann ich am Samstag nicht. Hast du am Sonntag Zeit?", "Nein! Kino ist langweilig.", "Ich kann nicht gehen ins Kino."]
     correct: 0
     translation: { en: "A friend asks: 'Shall we go to the cinema on Saturday?' You have no time. What do you say?", ru: "Друг спрашивает: «Пойдём в субботу в кино?» У вас нет времени. Что вы скажете?", uk: "Друг питає: «Підемо в суботу в кіно?» У вас немає часу. Що ви скажете?" }
-    explain: { en: "Decline politely with leider plus a reason or a counter-suggestion: Leider kann ich nicht … A bare Nein! sounds rude, and in the bracket the infinitive must go to the very end: Ich kann nicht ins Kino gehen.", ru: "Отказывайтесь вежливо: leider плюс причина или встречное предложение — Leider kann ich nicht … Голое Nein! звучит грубо, а в рамке инфинитив обязан стоять в самом конце: Ich kann nicht ins Kino gehen.", uk: "Відмовляйтеся ввічливо: leider плюс причина або зустрічна пропозиція — Leider kann ich nicht … Голе Nein! звучить грубо, а в рамці інфінітив мусить стояти в самому кінці: Ich kann nicht ins Kino gehen." }
+    explain: { en: 'Leider means "unfortunately" and makes the "no" polite. It is friendly to suggest another day too: Hast du am Sonntag Zeit?', ru: 'Leider («к сожалению») делает отказ вежливым. Хорошо сразу предложить другой день: Hast du am Sonntag Zeit?', uk: 'Leider («на жаль») робить відмову ввічливою. Добре одразу запропонувати інший день: Hast du am Sonntag Zeit?' }
   - id: translate-kann-schwimmen
     outcomes: [freizeit-koennen-satz]
     type: translate
@@ -104,7 +104,7 @@ items:
     # collapse the tag names (Ich kann schwimmen gut) is a displacement of the *infinitive*,
     # and pinning only `kann` graded the one word this error leaves alone.
     key_tokens: ["kann", "schwimmen"]
-    explain: { en: "können in position 2, the bare infinitive at the very end: Ich kann gut schwimmen — never kann schwimme.", ru: "können на втором месте, инфинитив в самом конце: Ich kann gut schwimmen — не kann schwimme, хотя по-русски порядок свободный.", uk: "können на другому місці, інфінітив у самому кінці: Ich kann gut schwimmen — не kann schwimme, хоча українською порядок вільний." }
+    explain: { en: 'Kann is in second position and the infinitive schwimmen at the end: Ich kann gut schwimmen.', ru: 'Kann стоит на втором месте, а инфинитив schwimmen — в самом конце: Ich kann gut schwimmen.', uk: 'Kann стоїть на другому місці, а інфінітив schwimmen — у самому кінці: Ich kann gut schwimmen.' }
   - id: translate-gern-fussball
     outcomes: [freizeit-hobbys]
     type: translate
@@ -118,20 +118,20 @@ items:
     key_tokens: ["gern", "gerne"]
     revision: 2
     accept: ["Ich spiele gerne Fußball.", "Fußball spiele ich gern.", "Fußball spiele ich gerne."]
-    explain: { en: "No like-verb: the liking lives in gern after the verb — Ich spiele gern Fußball. gerne is an equally correct variant of gern.", ru: "Без глагола «любить»: любовь к занятию выражает gern после глагола — Ich spiele gern Fußball. gerne — равноправный вариант слова gern.", uk: "Без дієслова «любити»: любов до заняття виражає gern після дієслова — Ich spiele gern Fußball. gerne — рівноправний варіант слова gern." }
+    explain: { en: '"I like playing" is ich spiele gern. You do not need a second verb for "like". Gerne is correct too.', ru: '«Люблю играть» — ich spiele gern. Второй глагол для слова «люблю» не нужен. Gerne тоже правильно.', uk: '«Люблю грати» — ich spiele gern. Друге дієслово для слова «люблю» не потрібне. Gerne теж правильно.' }
   - id: schreiben-meine-hobbys
     outcomes: [freizeit-hobbys, freizeit-koennen-satz]
     type: write
     prompt: { en: "Meine Hobbys — introduce your hobbies to your German course group.", ru: "Meine Hobbys — расскажите группе курса немецкого о своих хобби.", uk: "Meine Hobbys — розкажіть групі курсу німецької про свої хобі." }
     goal: { en: "Write three to four simple sentences about your free time.", ru: "Напишите три-четыре простых предложения о своём свободном времени.", uk: "Напишіть три-чотири прості речення про свій вільний час." }
     requirements:
-      - { en: "Use at least one sentence with können: können in position 2, the infinitive at the end.", ru: "Используйте хотя бы одно предложение с können: können на втором месте, инфинитив в конце.", uk: "Використайте принаймні одне речення з können: können на другому місці, інфінітив у кінці." }
-      - { en: "Use at least one sentence with verb + gern: Ich spiele gern …", ru: "Используйте хотя бы одно предложение с глаголом + gern: Ich spiele gern …", uk: "Використайте принаймні одне речення з дієсловом + gern: Ich spiele gern …" }
+      - { en: 'Write at least one sentence with können. The other verb stands at the end: Ich kann gut schwimmen.', ru: 'Напишите хотя бы одно предложение с können. Второй глагол стоит в конце: Ich kann gut schwimmen.', uk: 'Напишіть хоча б одне речення з können. Друге дієслово стоїть у кінці: Ich kann gut schwimmen.' }
+      - { en: 'Write at least one sentence with gern: Ich spiele gern …', ru: 'Напишите хотя бы одно предложение с gern: Ich spiele gern …', uk: 'Напишіть хоча б одне речення з gern: Ich spiele gern …' }
       - { en: "Name at least two different hobbies or activities.", ru: "Назовите минимум два разных хобби или занятия.", uk: "Назвіть щонайменше два різні хобі чи заняття." }
     min_words: 18
     model_answer: "Meine Hobbys sind Musik und Sport. Ich höre gern Musik, und ich spiele gern Gitarre. Ich kann gut schwimmen, aber ich kann nicht gut tanzen. Ich mag auch Filme."
     model_translation: { en: "My hobbies are music and sport. I like listening to music, and I like playing the guitar. I can swim well, but I cannot dance well. I also like films.", ru: "Мои хобби — музыка и спорт. Я люблю слушать музыку и играть на гитаре. Я умею хорошо плавать, но не умею хорошо танцевать. Ещё я люблю фильмы.", uk: "Мої хобі — музика і спорт. Я люблю слухати музику і грати на гітарі. Я вмію добре плавати, але не вмію добре танцювати. Ще я люблю фільми." }
-    explain: { en: "Pattern: verb in position 2, gern right after it, and with können the infinitive at the very end. Things you like are mögen + noun: Ich mag Filme.", ru: "Схема: глагол на втором месте, gern сразу после него, а с können инфинитив в самом конце. Любимые вещи — mögen + существительное: Ich mag Filme.", uk: "Схема: дієслово на другому місці, gern одразу після нього, а з können інфінітив у самому кінці. Улюблені речі — mögen + іменник: Ich mag Filme." }
+    explain: { en: 'After kann the second verb stands at the end: Ich kann gut schwimmen. Gern stands after the verb: Ich höre gern Musik.', ru: 'После kann второй глагол стоит в конце: Ich kann gut schwimmen. Gern стоит после глагола: Ich höre gern Musik.', uk: 'Після kann друге дієслово стоїть у кінці: Ich kann gut schwimmen. Gern стоїть після дієслова: Ich höre gern Musik.' }
   - id: speak-invitation
     outcomes: [freizeit-verabredung]
     type: speak
@@ -140,8 +140,8 @@ items:
     goal: { en: "Accept or decline politely and add one useful detail.", ru: "Вежливо согласитесь или откажитесь и добавьте одну полезную деталь.", uk: "Ввічливо погодьтеся або відмовтеся і додайте одну корисну деталь." }
     checklist:
       - { en: "I clearly accepted or declined.", ru: "Я ясно согласился(-ась) или отказался(-ась).", uk: "Я чітко погодився(-лась) або відмовився(-лась)." }
-      - { en: "I used a polite chunk such as Ja, gern or Leider kann ich nicht.", ru: "Я использовал(а) вежливую связку, например Ja, gern или Leider kann ich nicht.", uk: "Я використав(-ла) ввічливу зв'язку, наприклад Ja, gern або Leider kann ich nicht." }
+      - { en: 'I used a polite phrase such as Ja, gern or Leider kann ich nicht.', ru: 'Я использовал(а) вежливую фразу, например Ja, gern или Leider kann ich nicht.', uk: 'Я використав(-ла) ввічливу фразу, наприклад Ja, gern або Leider kann ich nicht.' }
       - { en: "I added a time or an alternative suggestion.", ru: "Я добавил(а) время или предложил(а) другой вариант.", uk: "Я додав(-ла) час або запропонував(-ла) інший варіант." }
     model_answer: "Ja, gern! Am Samstag habe ich Zeit. Können wir um sieben Uhr ins Kino gehen?"
     model_translation: { en: "Yes, gladly! I have time on Saturday. Can we go to the cinema at seven?", ru: "Да, с удовольствием! В субботу у меня есть время. Мы можем пойти в кино в семь?", uk: "Так, залюбки! У суботу я маю час. Ми можемо піти в кіно о сьомій?" }
-    explain: { en: "Interaction needs a complete turn: react first, then add a concrete time or alternative.", ru: "В диалоге нужен законченный ответ: сначала реакция, затем конкретное время или другой вариант.", uk: "У діалозі потрібна завершена репліка: спочатку реакція, потім конкретний час або інший варіант." }
+    explain: { en: 'First say yes or no: Ja, gern! or Leider kann ich nicht. Then add a time or another day.', ru: 'Сначала согласитесь или откажитесь: Ja, gern! или Leider kann ich nicht. Потом назовите время или другой день.', uk: 'Спочатку погодьтеся або відмовтеся: Ja, gern! або Leider kann ich nicht. Потім назвіть час чи інший день.' }

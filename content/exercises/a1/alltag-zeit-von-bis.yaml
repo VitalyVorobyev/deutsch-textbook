@@ -12,27 +12,27 @@ items:
     instruction: { en: "You are reading the opening hours on a door. Fill in both words of each pair.", ru: "Вы читаете часы работы на двери. Вставьте оба слова каждой пары.", uk: "Ви читаєте години роботи на дверях. Вставте обидва слова кожної пари." }
     text: "Die Bibliothek ist {{von}} Montag {{bis}} Samstag geöffnet. Der Unterricht ist {{von}} acht {{bis}} zwölf Uhr."
     translation: { en: "The library is open from Monday to Saturday. The lesson runs from eight to twelve o'clock.", ru: "Библиотека открыта с понедельника по субботу. Занятия идут с восьми до двенадцати часов.", uk: "Бібліотека відчинена з понеділка до суботи. Заняття тривають з восьмої до дванадцятої години." }
-    explain: { en: "A stretch of time has two ends and German marks both: von opens it, bis closes it, and neither half may be dropped. Before a bare day name or number nothing else joins them — von Montag bis Samstag, von acht bis zwölf Uhr.", ru: "У отрезка времени два конца, и немецкий отмечает оба: *von* открывает, *bis* закрывает, и ни одну половину выбросить нельзя. Перед голым названием дня или числом больше ничего не нужно: von Montag bis Samstag, von acht bis zwölf Uhr. Русское «по» в «с понедельника по субботу» — это тот же bis.", uk: "У відрізка часу два кінці, і німецька позначає обидва: *von* відкриває, *bis* закриває, і жодну половину викинути не можна. Перед голою назвою дня або числом більше нічого не потрібно: von Montag bis Samstag, von acht bis zwölf Uhr. Українське «по» в «з понеділка по суботу» — це той самий bis." }
+    explain: { en: 'Von … bis … is "from … to …": von Montag bis Samstag, von acht bis zwölf Uhr. Here the days have no article.', ru: 'Von … bis … — это «с … до …» или «с … по …»: von Montag bis Samstag, von acht bis zwölf Uhr. Артикль перед днями здесь не нужен.', uk: 'Von … bis … — це «з … до …»: von Montag bis Samstag, von acht bis zwölf Uhr. Артикль перед днями тут не потрібен.' }
   - id: cloze-in-minuten
     outcomes: [zeit-tagesablauf-beschreiben]
     type: cloze
     focus: von-bis-in-zeit
-    instruction: { en: "Fill in the one preposition that measures forward from now.", ru: "Вставьте предлог, отмеряющий расстояние вперёд от сейчас.", uk: "Вставте прийменник, що відміряє відстань уперед від зараз." }
+    instruction: { en: 'Fill in the preposition. It is the same in both gaps.', ru: 'Вставьте предлог. В обоих пропусках он один и тот же.', uk: 'Вставте прийменник. В обох пропусках він той самий.' }
     text: "Der Zug kommt {{in}} fünf Minuten. Der Kurs beginnt {{in}} einer Stunde."
     translation: { en: "The train comes in five minutes. The course begins in an hour.", ru: "Поезд придёт через пять минут. Курс начнётся через час.", uk: "Потяг прийде через п'ять хвилин. Курс почнеться через годину." }
-    explain: { en: "With a length of time in measures forward from now — and it stays bare, so in fünf Minuten, never im. nach fünf Minuten is a different sentence: it counts from some other moment, not from now.", ru: "С отрезком длины *in* отмеряет расстояние вперёд от сейчас — и остаётся без артикля: in fünf Minuten, а не im. Русское «через» здесь не *durch*: *durch* — это «через» в пространстве. И не *nach*: *nach fünf Minuten* считает от какого-то другого момента, а не от сейчас. *in einer Stunde* запоминайте целиком, как *in der Nacht*.", uk: "З відрізком довжини *in* відміряє відстань уперед від зараз — і залишається без артикля: in fünf Minuten, а не im. Українське «через» тут не *durch*: *durch* — це «через» у просторі. І не *nach*: *nach fünf Minuten* рахує від якогось іншого моменту, а не від зараз. *in einer Stunde* запам'ятовуйте цілком, як *in der Nacht*." }
+    explain: { en: 'Five minutes from now is in fünf Minuten. An hour from now is in einer Stunde.', ru: '«Через» какое-то время — это in: in fünf Minuten, in einer Stunde. Предлог durch здесь не подходит, он означает «через» место: durch den Park.', uk: '«Через» якийсь час — це in: in fünf Minuten, in einer Stunde. Прийменник durch тут не підходить, він означає «через» місце: durch den Park.' }
   - id: translate-arbeitswoche
     outcomes: [zeit-tagesablauf-beschreiben]
     type: translate
     focus: von-bis-in-zeit
-    instruction: { en: "Mark both ends of the span with the preposition pair.", ru: "Отметьте оба конца отрезка парой предлогов.", uk: "Позначте обидва кінці відрізка парою прийменників." }
+    instruction: { en: 'Translate into German. You need two prepositions.', ru: 'Переведите на немецкий. Нужны два предлога.', uk: 'Перекладіть німецькою. Потрібні два прийменники.' }
     prompt_en: "I work from Monday to Friday."
     prompt_ru: "Я работаю с понедельника по пятницу."
     prompt_uk: "Я працюю з понеділка до п'ятниці."
     answer: "Ich arbeite von Montag bis Freitag."
     key_tokens: ["von", "bis"]
     accept: ["Von Montag bis Freitag arbeite ich."]
-    explain: { en: "The pair is von … bis, and both words are needed. English 'from … to' is the trap: the German span never closes with zu. Day names take no article here.", ru: "Пара — *von … bis*, и нужны оба слова. Русское «с» здесь не *mit*: начало отрезка времени открывает только *von*, а «по» в «с понедельника по пятницу» — это *bis*. Названия дней стоят без артикля.", uk: "Пара — *von … bis*, і потрібні обидва слова. Українське «з» тут не *mit*: початок часового відрізка відкриває лише *von*, а «до»/«по» — це *bis*. Назви днів стоять без артикля." }
+    explain: { en: '"From … to" with time is von … bis: von Montag bis Freitag. For the end of the time you need bis, not zu.', ru: '«С … по …» — это von … bis: von Montag bis Freitag. Предлог mit здесь не подходит, хотя по-русски стоит «с».', uk: '«З … до …» — це von … bis: von Montag bis Freitag. Прийменник mit тут не підходить, хоча українською стоїть «з».' }
   - id: translate-zug-minuten
     outcomes: [zeit-tagesablauf-beschreiben]
     type: translate
@@ -46,7 +46,7 @@ items:
       - "In fünf Minuten kommt der Zug."
       - "Der Zug kommt in fünf Minuten an."
       - "In fünf Minuten kommt der Zug an."
-    explain: { en: "'In five minutes' maps straight across: in + a length of time, with no article — in fünf Minuten. German uses the present tense for something this close ahead.", ru: "«Через пять минут» — это *in fünf Minuten*, без артикля. Не *durch* (это «через» в пространстве) и не *nach* (это отсчёт от какого-то другого момента). Немецкий ставит здесь настоящее время, хотя по-русски будущее.", uk: "«Через п'ять хвилин» — це *in fünf Minuten*, без артикля. Не *durch* (це «через» у просторі) і не *nach* (це відлік від якогось іншого моменту). Німецька ставить тут теперішній час, хоча українською майбутній." }
+    explain: { en: 'Five minutes from now is in fünf Minuten. The verb is in the present tense: Der Zug kommt in fünf Minuten.', ru: '«Через пять минут» — in fünf Minuten. Глагол стоит в настоящем времени, хотя по-русски здесь будущее: Der Zug kommt.', uk: '«Через п''ять хвилин» — in fünf Minuten. Дієслово стоїть у теперішньому часі, хоча українською тут майбутній: Der Zug kommt.' }
   - id: hoeren-von-bis
     outcomes: [zeit-uhrzeit-verstehen]
     type: listen
@@ -57,4 +57,4 @@ items:
     instruction: { en: "Listen and type what you hear. Write numbers as words.", ru: "Прослушайте и напишите, что вы слышите. Числа пишите словами.", uk: "Прослухайте й напишіть, що ви чуєте. Числа пишіть словами." }
     text: "Der Unterricht ist von acht bis zwölf Uhr."
     translation: { en: "The lesson runs from eight to twelve o'clock.", ru: "Занятия идут с восьми до двенадцати часов.", uk: "Заняття тривають з восьмої до дванадцятої години." }
-    explain: { en: "You hear both ends of the pair: von acht bis zwölf Uhr. Unterricht is a noun and is capitalized; the numbers stay lowercase.", ru: "В записи звучат оба конца пары: von acht bis zwölf Uhr. Unterricht — существительное, с большой буквы; числительные — со строчной.", uk: "У записі звучать обидва кінці пари: von acht bis zwölf Uhr. Unterricht — іменник, з великої літери; числівники — з малої." }
+    explain: { en: '"From eight to twelve" is von acht bis zwölf Uhr. The noun Unterricht has a capital letter, the numbers do not.', ru: '«С восьми до двенадцати» — von acht bis zwölf Uhr. Существительное Unterricht пишется с заглавной буквы, числа — со строчной.', uk: '«З восьмої до дванадцятої» — von acht bis zwölf Uhr. Іменник Unterricht пишеться з великої літери, числа — з малої.' }

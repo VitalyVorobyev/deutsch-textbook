@@ -12,7 +12,7 @@ items:
     prompt: "___ Tisch ist frei."
     options: ["Dieser", "Diese", "Dieses"]
     correct: 0
-    explain: {en: "der Tisch gives the visible -er ending: dieser Tisch. The demonstrative replaces der; both never stand together.", ru: "der Tisch подсказывает видимое окончание -er: dieser Tisch. Указательное слово заменяет der; вместе они не стоят.", uk: "der Tisch підказує видиме закінчення -er: dieser Tisch. Вказівне слово замінює der; разом вони не стоять."}
+    explain: {en: 'Dieser has the same ending as the article: der Tisch, dieser Tisch. It stands instead of der.', ru: 'У dieser то же окончание, что у артикля: der Tisch — dieser Tisch. Сам артикль der уже не нужен.', uk: 'У dieser те саме закінчення, що в артикля: der Tisch — dieser Tisch. Сам артикль der уже не потрібен.'}
   - id: mc-diese-tasche
     outcomes: [artikel-demonstrativ-verwenden]
     type: mc
@@ -20,14 +20,14 @@ items:
     prompt: "___ Tasche ist neu."
     options: ["Dieser", "Diese", "Dieses"]
     correct: 1
-    explain: {en: "die Tasche → diese Tasche. The -e carries the feminine nominative form you already know from die.", ru: "die Tasche → diese Tasche. Окончание -e показывает знакомую форму женского рода.", uk: "die Tasche → diese Tasche. Закінчення -e показує знайому форму жіночого роду."}
+    explain: {en: 'Tasche is feminine: die Tasche, diese Tasche. Diese ends in -e, as die does.', ru: 'Tasche женского рода: die Tasche — diese Tasche. У diese, как и у die, на конце -e.', uk: 'Tasche жіночого роду: die Tasche — diese Tasche. У diese, як і в die, на кінці -e.'}
   - id: cloze-dieses-buch
     outcomes: [artikel-demonstrativ-verwenden]
     type: cloze
     focus: demonstrativartikel
-    instruction: {en: "Complete with the demonstrative for das Buch.", ru: "Вставьте указательное слово для das Buch.", uk: "Вставте вказівне слово для das Buch."}
+    instruction: {en: 'Fill in the word for "this". The noun is das Buch.', ru: 'Вставьте слово «эта» в нужной форме. «Книга» — das Buch.', uk: 'Вставте слово «ця» в потрібній формі. «Книга» — das Buch.'}
     text: "{{Dieses}} Buch ist interessant."
-    explain: {en: "das Buch → dieses Buch. Neuter nominative carries -es.", ru: "das Buch → dieses Buch. Средний род в именительном падеже получает -es.", uk: "das Buch → dieses Buch. Середній рід у називному відмінку отримує -es."}
+    explain: {en: 'Buch is neuter: das Buch, dieses Buch. Both words end in -s.', ru: 'Buch среднего рода: das Buch — dieses Buch. Оба слова оканчиваются на -s.', uk: 'Buch середнього роду: das Buch — dieses Buch. Обидва слова закінчуються на -s.'}
   - id: table-nominativ
     outcomes: [artikel-demonstrativ-verwenden]
     type: table
@@ -40,7 +40,7 @@ items:
       - {label: "die Lampe", cells: [{answer: "diese Lampe"}]}
       - {label: "das Fenster", cells: [{answer: "dieses Fenster"}]}
       - {label: "die Stühle", cells: [{answer: "diese Stühle"}]}
-    explain: {en: "Copy the article ending: der/-er, die/-e, das/-es, plural die/-e.", ru: "Повторите окончание артикля: der/-er, die/-e, das/-es, множественное die/-e.", uk: "Повторіть закінчення артикля: der/-er, die/-e, das/-es, множина die/-e."}
+    explain: {en: 'The ending is the same as in the article: der – dieser, die – diese, das – dieses. In the plural it is always diese.', ru: 'Окончание такое же, как у артикля: der — dieser, die — diese, das — dieses. Во множественном числе всегда diese.', uk: 'Закінчення таке саме, як в артикля: der — dieser, die — diese, das — dieses. У множині завжди diese.'}
   - id: mc-kein-doppelartikel
     outcomes: [artikel-demonstrativ-verwenden]
     type: mc
@@ -49,4 +49,4 @@ items:
     prompt: "this child"
     options: ["dieses Kind", "dieses das Kind", "dies Kind"]
     correct: 0
-    explain: {en: "dieses already occupies the article position and carries the neuter ending. A second article is impossible, and bare dies lacks the required ending.", ru: "dieses уже занимает место артикля и несёт окончание среднего рода. Второй артикль невозможен, а dies без окончания неполно.", uk: "dieses уже займає місце артикля й несе закінчення середнього роду. Другий артикль неможливий, а dies без закінчення неповне."}
+    explain: {en: 'Dieses stands instead of das, so you use only one of them: das Kind or dieses Kind. The ending -es is needed here.', ru: 'Dieses стоит вместо das, вместе их не ставят: das Kind или dieses Kind. Окончание -es здесь нужно.', uk: 'Dieses стоїть замість das, разом їх не ставлять: das Kind або dieses Kind. Закінчення -es тут потрібне.'}

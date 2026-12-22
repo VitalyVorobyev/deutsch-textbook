@@ -9,6 +9,7 @@ title:
   uk: "Тренажер — закінчення в теперішньому часі: ich helfe, du hilfst"
 items:
   - id: uebersetzen-ich-helfe
+    revision: 2
     outcomes: [praesens-konjugation]
     type: translate
     focus: verb-endungen
@@ -23,12 +24,15 @@ items:
     key_tokens: ["helfe"]
     accept:
       - "Heute helfe ich zu Hause."
+      - "Ich helfe heute zuhause."
+      - "Heute helfe ich zuhause."
     explain:
-      en: "helfen changes its stem only for du and er/sie/es: du hilfst, er hilft. The ich form keeps the e of the infinitive: ich helfe — 'ich hilfe' does not exist."
-      ru: "У helfen корень меняется только в формах du и er/sie/es: du hilfst, er hilft. Форма ich сохраняет e инфинитива: ich helfe — «ich hilfe» не существует."
-      uk: "У helfen корінь змінюється лише у формах du та er/sie/es: du hilfst, er hilft. Форма ich зберігає e інфінітива: ich helfe — «ich hilfe» не існує."
+      en: 'The vowel of helfen changes only with du and er: du hilfst, er hilft. With ich it stays the same: ich helfe.'
+      ru: 'Гласная в helfen меняется только с du и er: du hilfst, er hilft. С ich она остаётся: ich helfe.'
+      uk: 'Голосний у helfen змінюється лише з du та er: du hilfst, er hilft. З ich він лишається: ich helfe.'
 
   - id: uebersetzen-bruder-spricht
+    revision: 2
     outcomes: [praesens-konjugation]
     type: translate
     focus: verb-endungen
@@ -41,10 +45,13 @@ items:
     prompt_uk: "Мій брат трохи розмовляє німецькою."
     answer: "Mein Bruder spricht ein bisschen Deutsch."
     key_tokens: ["spricht"]
+    accept:
+      - "Mein Bruder spricht ein wenig Deutsch."
+      - "Mein Bruder spricht etwas Deutsch."
     explain:
-      en: "sprechen changes e → i in the du and er/sie/es forms: er spricht. 'Er sprecht' uses the wrong stem — sprecht is the ihr form, the er form is spricht."
-      ru: "У sprechen e меняется на i в формах du и er/sie/es: er spricht. «Er sprecht» — не та основа: sprecht — форма для ihr, а для er — spricht."
-      uk: "У sprechen e змінюється на i у формах du та er/sie/es: er spricht. «Er sprecht» — не та основа: sprecht — форма для ihr, а для er — spricht."
+      en: 'With du and er the vowel of sprechen changes: du sprichst, er spricht. Mein Bruder is er, so you need spricht.'
+      ru: 'С du и er гласная в sprechen меняется: du sprichst, er spricht. Mein Bruder — это er, поэтому нужно spricht.'
+      uk: 'З du та er голосний у sprechen змінюється: du sprichst, er spricht. Mein Bruder — це er, тому потрібне spricht.'
 
   - id: cloze-du-hilfst
     outcomes: [praesens-konjugation]
@@ -60,9 +67,9 @@ items:
       ru: "Почему ты не помогаешь? Я всё делаю сам."
       uk: "Чому ти не допомагаєш? Я все роблю сам."
     explain:
-      en: "du is exactly where the stem changes: du hilfst (e → i), with the regular -st ending on top. Compare the full row: ich helfe — du hilfst — er hilft — wir helfen."
-      ru: "Именно в форме du корень и меняется: du hilfst (e → i) плюс правильное окончание -st. Сравните весь ряд: ich helfe — du hilfst — er hilft — wir helfen."
-      uk: "Саме у формі du корінь і змінюється: du hilfst (e → i) плюс звичайне закінчення -st. Порівняйте весь ряд: ich helfe — du hilfst — er hilft — wir helfen."
+      en: 'With du the vowel of helfen changes from e to i: ich helfe, du hilfst. The ending is -st, as always with du.'
+      ru: 'С du гласная e в helfen меняется на i: ich helfe, du hilfst. Окончание обычное, -st.'
+      uk: 'З du голосний e в helfen змінюється на i: ich helfe, du hilfst. Закінчення звичайне, -st.'
 
   - id: cloze-esse-isst
     outcomes: [praesens-konjugation]
@@ -78,9 +85,9 @@ items:
       ru: "Я не ем мясо, а мой брат ест всё."
       uk: "Я не їм м'яса, а мій брат їсть усе."
     explain:
-      en: "The stem change of essen belongs to du and er/sie/es only: er isst. The ich form keeps the e: ich esse — the two forms stand side by side in this sentence on purpose."
-      ru: "Смена корня у essen — только в формах du и er/sie/es: er isst. Форма ich сохраняет e: ich esse — обе формы нарочно стоят в этом предложении рядом."
-      uk: "Зміна кореня в essen — лише у формах du та er/sie/es: er isst. Форма ich зберігає e: ich esse — обидві форми навмисно стоять у цьому реченні поряд."
+      en: 'With ich the vowel of essen does not change: ich esse. It changes only with du and er: du isst, er isst.'
+      ru: 'С ich гласная в essen не меняется: ich esse. Она меняется только с du и er: du isst, er isst.'
+      uk: 'З ich голосний в essen не змінюється: ich esse. Він змінюється лише з du та er: du isst, er isst.'
 
   - id: hoeren-schwester-spricht
     outcomes: [praesens-konjugation]
@@ -99,6 +106,6 @@ items:
       ru: "Моя сестра говорит на трёх языках."
       uk: "Моя сестра розмовляє трьома мовами."
     explain:
-      en: "er/sie spricht — the stem vowel you hear is i, not e. The -t ending is there (a regular verb keeps it), but the stem has changed: sprechen → spricht."
-      ru: "er/sie spricht — в корне звучит i, а не e. Окончание -t на месте (у обычного глагола оно сохраняется), но корень изменился: sprechen → spricht."
-      uk: "er/sie spricht — у корені звучить i, а не e. Закінчення -t на місці (звичайне дієслово його зберігає), але корінь змінився: sprechen → spricht."
+      en: 'Meine Schwester is sie, so sprechen becomes spricht: the vowel is i and the ending is -t.'
+      ru: 'Meine Schwester — это sie, поэтому sprechen превращается в spricht: гласная i, окончание -t.'
+      uk: 'Meine Schwester — це sie, тому sprechen перетворюється на spricht: голосний i, закінчення -t.'

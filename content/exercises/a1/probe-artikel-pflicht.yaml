@@ -16,7 +16,7 @@ items:
     prompt_uk: "У мене є велосипед."
     answer: "Ich habe ein Fahrrad."
     key_tokens: ["ein", "Fahrrad"]
-    explain: {en: "A singular countable noun introduced for the first time needs a determiner: ein Fahrrad. The source languages may omit it; German does not.", ru: "Исчисляемому существительному в единственном числе при первом упоминании нужен определитель: ein Fahrrad. В русском его нет, в немецком он обязателен.", uk: "Злічуваному іменнику в однині при першій згадці потрібен визначник: ein Fahrrad. В українській його немає, у німецькій він обов'язковий."}
+    explain: {en: 'You need an article here, as in English "a bicycle". Fahrrad is neuter, so it is ein Fahrrad.', ru: 'По-русски артикля нет, а по-немецки он здесь обязателен. Fahrrad среднего рода, поэтому ein Fahrrad.', uk: 'Українською артикля немає, а німецькою він тут обов''язковий. Fahrrad середнього роду, тому ein Fahrrad.'}
   - id: variant-b
     outcomes: [artikel-richtig-verwenden]
     type: translate
@@ -28,8 +28,9 @@ items:
     answer: "Sie ist Lehrerin."
     accept: ["Sie ist eine Lehrerin."]
     key_tokens: ["Lehrerin"]
-    explain: {en: "A profession after sein normally stands without an article: Sie ist Lehrerin. eine Lehrerin is possible when classification is stressed, so it is accepted; the important point is that the zero is licensed here, unlike Ich habe Fahrrad.", ru: "Профессия после sein обычно стоит без артикля: Sie ist Lehrerin. Вариант eine Lehrerin возможен при подчёркнутой классификации и принят; важно, что нулевой артикль здесь разрешён, в отличие от Ich habe Fahrrad.", uk: "Професія після sein зазвичай стоїть без артикля: Sie ist Lehrerin. Варіант eine Lehrerin можливий за підкресленої класифікації й приймається; важливо, що нульовий артикль тут дозволений, на відміну від Ich habe Fahrrad."}
+    explain: {en: 'Before a job after sein you normally have no article: Sie ist Lehrerin. English says "a teacher" here.', ru: 'Перед профессией после sein артикль обычно не ставят: Sie ist Lehrerin. Но сам глагол ist нужен.', uk: 'Перед професією після sein артикль зазвичай не ставлять: Sie ist Lehrerin. Але саме дієслово ist потрібне.'}
   - id: variant-c
+    revision: 2
     outcomes: [artikel-richtig-verwenden]
     type: translate
     focus: artikel-pflicht
@@ -38,5 +39,7 @@ items:
     prompt_ru: "Мы покупаем лампу."
     prompt_uk: "Ми купуємо лампу."
     answer: "Wir kaufen eine Lampe."
-    key_tokens: ["eine", "Lampe"]
-    explain: {en: "A new singular countable object needs ein/eine: die Lampe → eine Lampe. The article cannot be dropped.", ru: "Новому исчисляемому объекту в единственном числе нужен ein/eine: die Lampe → eine Lampe. Артикль нельзя опустить.", uk: "Новому злічуваному об'єкту в однині потрібен ein/eine: die Lampe → eine Lampe. Артикль не можна пропустити."}
+    key_tokens: ["eine", "Lampe", "die"]
+    accept:
+      - "Wir kaufen die Lampe."
+    explain: {en: 'You need an article here, as in English "a lamp". Lampe is feminine, so it is eine Lampe.', ru: 'По-русски артикля нет, а по-немецки он здесь обязателен. Lampe женского рода, поэтому eine Lampe.', uk: 'Українською артикля немає, а німецькою він тут обов''язковий. Lampe жіночого роду, тому eine Lampe.'}

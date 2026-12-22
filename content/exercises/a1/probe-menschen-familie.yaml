@@ -33,11 +33,12 @@ items:
     accept:
       - "Mein Sohn ist Ingenieur. Er lebt in Köln."
     explain:
-      en: "mein is declined like ein: der Sohn is masculine, so the possessive stays bare — mein Sohn. Note also that a profession takes no article after sein: er ist Ingenieur."
-      ru: "mein склоняется как ein: der Sohn мужского рода, поэтому притяжательное слово остаётся без окончания — mein Sohn. И помните: перед профессией после sein артикль не ставится — er ist Ingenieur."
-      uk: "mein відмінюється як ein: der Sohn чоловічого роду, тому присвійне слово лишається без закінчення — mein Sohn. І пам'ятайте: перед професією після sein артикль не ставиться — er ist Ingenieur."
+      en: 'Sohn is masculine, so mein has no ending: mein Sohn. The job has no article here: Er ist Ingenieur.'
+      ru: 'Sohn мужского рода, поэтому mein без окончания: mein Sohn. Профессия здесь стоит без артикля: Er ist Ingenieur.'
+      uk: 'Sohn чоловічого роду, тому mein без закінчення: mein Sohn. Професія тут стоїть без артикля: Er ist Ingenieur.'
 
   - id: variant-b
+    revision: 2
     outcomes: [familie-vorstellen, menschen-beschreiben]
     type: translate
     focus: possessivartikel
@@ -50,10 +51,14 @@ items:
     prompt_uk: "Мій дідусь — продавець, а моя бабуся — лікарка."
     answer: "Mein Großvater ist Verkäufer und meine Großmutter ist Ärztin."
     key_tokens: ["Mein", "meine"]
+    accept:
+      - "Mein Großvater ist Verkäufer und meine Oma ist Ärztin."
+      - "Mein Opa ist Verkäufer und meine Großmutter ist Ärztin."
+      - "Mein Opa ist Verkäufer und meine Oma ist Ärztin."
     explain:
-      en: "One owner, two endings: the noun decides, not the speaker. der Großvater is masculine → mein Großvater with no ending; die Großmutter is feminine → meine Großmutter with -e. A profession after sein takes no article at all."
-      ru: "Владелец один, а окончания два: их задаёт существительное, а не говорящий. der Großvater — мужского рода → mein Großvater без окончания; die Großmutter — женского → meine Großmutter с -e. Перед названием профессии после sein артикль не ставится."
-      uk: "Власник один, а закінчення два: їх задає іменник, а не мовець. der Großvater — чоловічого роду → mein Großvater без закінчення; die Großmutter — жіночого → meine Großmutter з -e. Перед назвою професії після sein артикль не ставиться."
+      en: 'Großvater is masculine: mein Großvater. Großmutter is feminine: meine Großmutter, with -e.'
+      ru: 'Großvater мужского рода: mein Großvater. Großmutter женского рода: meine Großmutter, с окончанием -e.'
+      uk: 'Großvater чоловічого роду: mein Großvater. Großmutter жіночого роду: meine Großmutter, із закінченням -e.'
 
   - id: variant-c
     revision: 2
@@ -76,6 +81,6 @@ items:
       - "Das ist meine Tochter. Ihr Mann ist von Beruf Arzt."
     key_tokens: ["meine", "Ihr"]
     explain:
-      en: "Two possessives at once: meine Tochter (my + feminine noun → -e) and ihr Mann (her + masculine noun → no ending). The owner picks the word (mein/ihr); the noun picks the ending."
-      ru: "Здесь сразу два притяжательных слова: meine Tochter (моя + женский род → -e) и ihr Mann (её + мужской род → без окончания). Владелец определяет слово (mein/ihr), а существительное — окончание."
-      uk: "Тут одразу два присвійні слова: meine Tochter (моя + жіночий рід → -e) та ihr Mann (її + чоловічий рід → без закінчення). Власник визначає слово (mein/ihr), а іменник — закінчення."
+      en: 'Tochter is feminine: meine Tochter. "Her" is ihr, and Mann is masculine, so there is no ending: ihr Mann.'
+      ru: 'Tochter женского рода: meine Tochter. «Её» — это ihr, а Mann мужского рода, поэтому окончания нет: ihr Mann.'
+      uk: 'Tochter жіночого роду: meine Tochter. «Її» — це ihr, а Mann чоловічого роду, тому закінчення немає: ihr Mann.'

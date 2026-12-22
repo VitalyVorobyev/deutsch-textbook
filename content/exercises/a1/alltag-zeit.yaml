@@ -14,7 +14,7 @@ items:
       - { left: "8:30", right: "halb neun" }
       - { left: "9:30", right: "halb zehn" }
       - { left: "10:00", right: "zehn Uhr" }
-    explain: { en: "halb looks forward to the coming hour: halb neun = 8:30, halb zehn = 9:30. British 'half nine' (9:30) is exactly one hour off.", ru: "halb смотрит вперёд, на следующий час: halb neun = 8:30, halb zehn = 9:30 — как русское «половина девятого».", uk: "halb дивиться вперед, на наступну годину: halb neun = 8:30, halb zehn = 9:30 — як українське «пів на дев'яту»." }
+    explain: { en: 'Halb neun is half an hour before nine: 8:30. Be careful if you know the British "half nine", which means 9:30.', ru: 'Halb neun — это «половина девятого», 8:30. Halb zehn — «половина десятого», 9:30.', uk: 'Halb neun — це пів на дев''яту, 8:30. Halb zehn — пів на десяту, 9:30.' }
   - id: table-um-am-im
     outcomes: [zeit-praepositionen]
     type: table
@@ -37,7 +37,7 @@ items:
         cells: [{ answer: "im" }]
       - label: "Nacht"
         cells: [{ answer: "in der" }]
-    explain: { en: "um + clock time, am + day or part of the day (also am Wochenende), im + month or season — and the one exception: in der Nacht.", ru: "um + время по часам, am + день или часть суток (также am Wochenende), im + месяц или время года — и единственное исключение: in der Nacht.", uk: "um + час за годинником, am + день або частина доби (також am Wochenende), im + місяць або пора року — і єдиний виняток: in der Nacht." }
+    explain: { en: 'Um goes with clock times, am with days and parts of the day, im with months and seasons. Only the night is different: in der Nacht.', ru: 'Um — для времени по часам, am — для дней и частей суток, im — для месяцев и времён года. Только ночь иначе: in der Nacht.', uk: 'Um — для часу на годиннику, am — для днів і частин доби, im — для місяців і пір року. Лише ніч інакше: in der Nacht.' }
   - id: cloze-praeposition-wahl
     outcomes: [zeit-praepositionen]
     type: cloze
@@ -45,7 +45,7 @@ items:
     instruction: { en: "Fill in um, am or im.", ru: "Вставьте um, am или im.", uk: "Вставте um, am або im." }
     text: "Der Deutschkurs beginnt {{um}} neun Uhr. Ich lerne {{am}} Dienstag, und {{im}} Sommer lerne ich viel."
     translation: { en: "The German course begins at nine o'clock. I study on Tuesday, and in summer I study a lot.", ru: "Курс немецкого начинается в девять часов. Я занимаюсь во вторник, а летом занимаюсь много.", uk: "Курс німецької починається о дев'ятій годині. Я займаюся у вівторок, а влітку займаюся багато." }
-    explain: { en: "Three rules in one text: um + clock time (um neun Uhr), am + day (am Dienstag), im + season (im Sommer).", ru: "Три правила в одном тексте: um + время по часам (um neun Uhr), am + день (am Dienstag), im + время года (im Sommer). Русское «в» здесь не подсказка — предлог зависит от типа времени.", uk: "Три правила в одному тексті: um + час за годинником (um neun Uhr), am + день (am Dienstag), im + пора року (im Sommer). Українське «у» тут не підказка — прийменник залежить від типу часу." }
+    explain: { en: 'Look at the kind of time: neun Uhr is a clock time, Dienstag is a day, and Sommer is a season. So: um, am, im.', ru: 'Смотрите, какое это время: neun Uhr — часы, Dienstag — день, Sommer — время года. Поэтому um, am, im.', uk: 'Дивіться, який це час: neun Uhr — години, Dienstag — день, Sommer — пора року. Тому um, am, im.' }
   - id: cloze-nacht
     outcomes: [zeit-praepositionen]
     type: cloze
@@ -53,28 +53,28 @@ items:
     instruction: { en: "Fill in the missing words.", ru: "Вставьте пропущенные слова.", uk: "Вставте пропущені слова." }
     text: "Am Morgen trinke ich Kaffee, aber {{in der}} Nacht schlafe ich."
     translation: { en: "In the morning I drink coffee, but at night I sleep.", ru: "Утром я пью кофе, а ночью я сплю.", uk: "Вранці я п'ю каву, а вночі я сплю." }
-    explain: { en: "die Nacht is the one exception in the system: not am, but the fixed chunk in der Nacht — learn it whole.", ru: "die Nacht — единственное исключение: не am, а фиксированное сочетание in der Nacht. Запомните его целиком.", uk: "die Nacht — єдиний виняток у системі: не am, а фіксоване сполучення in der Nacht. Запам'ятайте його цілком." }
+    explain: { en: 'You say am Morgen and am Abend, but in der Nacht. Learn this phrase as it is.', ru: 'Говорят am Morgen, am Abend, но in der Nacht. Запомните это выражение целиком.', uk: 'Кажуть am Morgen, am Abend, але in der Nacht. Запам''ятайте цей вислів цілком.' }
   - id: cloze-nie
     outcomes: [zeit-tagesablauf-beschreiben]
     type: cloze
     instruction: { en: "Fill in the frequency adverb that matches the translation.", ru: "Вставьте наречие частотности, соответствующее переводу.", uk: "Вставте прислівник частотності, що відповідає перекладу." }
     text: "Ich arbeite {{nie}} am Sonntag."
     translation: { en: "I never work on Sunday.", ru: "Я никогда не работаю по воскресеньям.", uk: "Я ніколи не працюю в неділю." }
-    explain: { en: "Frequency adverbs stand right after the verb, and nie negates on its own — no extra nicht.", ru: "Наречия частотности стоят сразу после глагола, и nie отрицает сам по себе: двойного отрицания, как в русском «никогда не работаю», в немецком нет.", uk: "Прислівники частотності стоять одразу після дієслова, а nie заперечує сам собою: подвійного заперечення, як в українському «ніколи не працюю», у німецькій немає." }
+    explain: { en: 'Nie means "never" and is enough by itself. You do not add nicht.', ru: 'Nie — это «никогда». Второе отрицание не нужно: Ich arbeite nie, без nicht.', uk: 'Nie — це «ніколи». Друге заперечення не потрібне: Ich arbeite nie, без nicht.' }
   - id: order-sonntag
     outcomes: [zeit-tagesablauf-beschreiben]
     type: order
     focus: verbzweit
     words: ["Am", "Sonntag", "koche", "ich", "für", "meine", "Familie", "."]
     translation: { en: "On Sunday I cook for my family.", ru: "В воскресенье я готовлю для своей семьи.", uk: "У неділю я готую для своєї сім'ї." }
-    explain: { en: "Am Sonntag fills position 1, so the verb koche comes second and ich third: Am Sonntag koche ich …", ru: "Am Sonntag занимает первую позицию, поэтому глагол koche стоит на втором месте, а ich — после него: Am Sonntag koche ich …", uk: "Am Sonntag займає першу позицію, тому дієслово koche стоїть на другому місці, а ich — після нього: Am Sonntag koche ich …" }
+    explain: { en: 'Am Sonntag is in first position. The verb koche is second, and ich goes after it.', ru: 'Am Sonntag стоит на первом месте. Глагол koche идёт вторым, а ich — после него.', uk: 'Am Sonntag стоїть на першому місці. Дієслово koche йде другим, а ich — після нього.' }
   - id: order-halb
     outcomes: [zeit-tagesablauf-beschreiben]
     type: order
     focus: verbzweit
     words: ["Um", "halb", "sieben", "frühstücke", "ich", "."]
     translation: { en: "At half past six (6:30) I have breakfast.", ru: "В половине седьмого (6:30) я завтракаю.", uk: "О пів на сьому (6:30) я снідаю." }
-    explain: { en: "The whole time phrase Um halb sieben is one unit in position 1; the verb stays second: … frühstücke ich.", ru: "Всё выражение Um halb sieben целиком занимает первую позицию; глагол остаётся на втором месте: … frühstücke ich.", uk: "Увесь вираз Um halb sieben цілком займає першу позицію; дієслово залишається на другому місці: … frühstücke ich." }
+    explain: { en: 'Um halb sieben belongs together and takes the first position. The verb comes straight after it: Um halb sieben frühstücke ich.', ru: 'Um halb sieben — одно указание времени, оно занимает первое место. Сразу за ним стоит глагол: Um halb sieben frühstücke ich.', uk: 'Um halb sieben — одна вказівка часу, вона займає перше місце. Одразу за нею стоїть дієслово: Um halb sieben frühstücke ich.' }
   - id: mc-halb-verstehen
     outcomes: [zeit-uhrzeit-verstehen]
     type: mc
@@ -82,7 +82,7 @@ items:
     options: ["um neun Uhr dreißig (9:30)", "um zehn Uhr dreißig (10:30)", "um zehn Uhr (10:00)"]
     correct: 0
     translation: { en: "The film begins at halb zehn. When does the film begin?", ru: "Фильм начинается в halb zehn. Когда начинается фильм?", uk: "Фільм починається о halb zehn. Коли починається фільм?" }
-    explain: { en: "halb zehn = half of the tenth hour = 9:30. British 'half ten' (10:30) is a false friend — German halb zehn is an hour earlier.", ru: "halb zehn = «половина десятого» = 9:30 — русская логика здесь совпадает с немецкой.", uk: "halb zehn = «пів на десяту» = 9:30 — українська логіка тут збігається з німецькою." }
+    explain: { en: 'Halb zehn is half an hour before ten: 9:30. The British "half ten" is an hour later.', ru: 'Halb zehn — «половина десятого», то есть 9:30.', uk: 'Halb zehn — пів на десяту, тобто 9:30.' }
   - id: mc-fehler-satz
     outcomes: [zeit-tagesablauf-beschreiben]
     type: mc
@@ -91,7 +91,7 @@ items:
     options: ["Am Abend koche ich Suppe.", "Am Abend ich koche Suppe.", "Am Abend ich Suppe koche."]
     correct: 0
     translation: { en: "Which sentence is correct? — In the evening I cook soup.", ru: "Какое предложение правильное? — Вечером я варю суп.", uk: "Яке речення правильне? — Увечері я варю суп." }
-    explain: { en: "After a fronted time phrase the conjugated verb must stay in position 2: Am Abend koche ich Suppe. The subject moves behind the verb.", ru: "После вынесенного времени спрягаемый глагол обязан стоять на втором месте: Am Abend koche ich Suppe. В русском порядок слов свободный, в немецком правило V2 жёсткое.", uk: "Після винесеного часу відмінюване дієслово мусить стояти на другому місці: Am Abend koche ich Suppe. В українській порядок слів вільний, у німецькій правило V2 жорстке." }
+    explain: { en: 'Am Abend is in first position, so the verb must be second: Am Abend koche ich Suppe.', ru: 'Am Abend стоит на первом месте, значит, вторым идёт глагол: Am Abend koche ich Suppe. По-русски подлежащее могло бы стоять раньше глагола.', uk: 'Am Abend стоїть на першому місці, отже, другим іде дієслово: Am Abend koche ich Suppe. Українською підмет міг би стояти раніше за дієслово.' }
   - id: translate-sonntag
     outcomes: [zeit-praepositionen]
     type: translate
@@ -102,7 +102,7 @@ items:
     answer: "Am Sonntag arbeite ich nicht."
     key_tokens: ["Am"]
     accept: ["Ich arbeite am Sonntag nicht.", "Ich arbeite nicht am Sonntag."]
-    explain: { en: "Days take am: am Sonntag. If the time phrase opens the sentence, the verb keeps position 2: Am Sonntag arbeite ich nicht.", ru: "С днями недели — am: am Sonntag, не in. Если время стоит в начале, глагол всё равно на втором месте: Am Sonntag arbeite ich nicht.", uk: "З днями тижня — am: am Sonntag, не in. Якщо час стоїть на початку, дієслово все одно на другому місці: Am Sonntag arbeite ich nicht." }
+    explain: { en: 'With days you say am: am Sonntag. If the day comes first, the verb is second: Am Sonntag arbeite ich nicht.', ru: 'С днями недели говорят am, а не in: am Sonntag. Если день стоит первым, глагол идёт вторым: Am Sonntag arbeite ich nicht.', uk: 'З днями тижня кажуть am, а не in: am Sonntag. Якщо день стоїть першим, дієслово йде другим: Am Sonntag arbeite ich nicht.' }
   - id: translate-januar
     outcomes: [zeit-praepositionen]
     type: translate
@@ -113,7 +113,7 @@ items:
     answer: "Im Januar lerne ich jeden Tag Deutsch."
     key_tokens: ["Im"]
     accept: ["Ich lerne im Januar jeden Tag Deutsch."]
-    explain: { en: "Months take im: im Januar. jeden Tag needs no preposition at all.", ru: "С месяцами — im: im Januar. «Каждый день» — просто jeden Tag, без предлога.", uk: "З місяцями — im: im Januar. «Щодня» — просто jeden Tag, без прийменника." }
+    explain: { en: 'With months you say im: im Januar. "Every day" is jeden Tag, without a preposition.', ru: 'С месяцами говорят im: im Januar. «Каждый день» — jeden Tag, без предлога.', uk: 'З місяцями кажуть im: im Januar. «Щодня» — jeden Tag, без прийменника.' }
   - id: schreiben-tagesplan
     outcomes: [zeit-tagesablauf-beschreiben]
     type: write
@@ -123,8 +123,8 @@ items:
       - { en: "Use um with a clock time (um acht Uhr, um halb neun).", ru: "Используйте um со временем по часам (um acht Uhr, um halb neun).", uk: "Використайте um з часом за годинником (um acht Uhr, um halb neun)." }
       - { en: "Use am with a day or part of the day (am Montag, am Abend).", ru: "Используйте am с днём недели или частью суток (am Montag, am Abend).", uk: "Використайте am з днем тижня або частиною доби (am Montag, am Abend)." }
       - { en: "Use one frequency adverb: immer, oft, manchmal or nie.", ru: "Используйте одно наречие частотности: immer, oft, manchmal или nie.", uk: "Використайте один прислівник частотності: immer, oft, manchmal або nie." }
-      - { en: "Start at least one sentence with a time phrase — verb in position 2.", ru: "Начните хотя бы одно предложение со времени — глагол на втором месте.", uk: "Почніть принаймні одне речення з часу — дієслово на другому місці." }
+      - { en: 'Start at least one sentence with a time phrase. The verb comes straight after it.', ru: 'Начните хотя бы одно предложение со слов о времени. Сразу после них идёт глагол.', uk: 'Почніть хоча б одне речення зі слів про час. Одразу після них іде дієслово.' }
     min_words: 18
     model_answer: "Um sieben Uhr frühstücke ich. Am Vormittag arbeite ich immer. Um halb eins koche ich Suppe. Am Abend lerne ich oft Deutsch."
     model_translation: { en: "At seven o'clock I have breakfast. Before noon I always work. At half past twelve I cook soup. In the evening I often study German.", ru: "В семь часов я завтракаю. В первой половине дня я всегда работаю. В половине первого я варю суп. Вечером я часто учу немецкий.", uk: "О сьомій годині я снідаю. У першій половині дня я завжди працюю. О пів на першу я варю суп. Увечері я часто вчу німецьку." }
-    explain: { en: "Pattern: time phrase first, verb second — Um sieben Uhr frühstücke ich. Pick um for clock times, am for days and parts of the day, im for months and seasons.", ru: "Схема: время в начале, глагол на втором месте — Um sieben Uhr frühstücke ich. Для часов — um, для дней и частей суток — am, для месяцев и времён года — im.", uk: "Схема: час на початку, дієслово на другому місці — Um sieben Uhr frühstücke ich. Для годин — um, для днів і частин доби — am, для місяців і пір року — im." }
+    explain: { en: 'If you begin with the time, the verb comes second: Um sieben Uhr frühstücke ich. Am Abend lerne ich Deutsch.', ru: 'Если начать со времени, глагол стоит вторым: Um sieben Uhr frühstücke ich. Am Abend lerne ich Deutsch.', uk: 'Якщо почати з часу, дієслово стоїть другим: Um sieben Uhr frühstücke ich. Am Abend lerne ich Deutsch.' }

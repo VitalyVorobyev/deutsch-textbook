@@ -9,14 +9,14 @@ items:
     outcomes: [wortbildung-komposita]
     type: cloze
     focus: wortbildung-nomen
-    instruction: {en: "Build the compound and add its article.", ru: "Составьте сложное слово и добавьте его артикль.", uk: "Складіть складне слово й додайте його артикль."}
+    instruction: {en: 'Write the two nouns as one word, with its article.', ru: 'Напишите два существительных одним словом, с артиклем.', uk: 'Напишіть два іменники одним словом, з артиклем.'}
     text: "Kinder + das Zimmer = {{das Kinderzimmer}}"
-    explain: {en: "The final noun das Zimmer determines the article of das Kinderzimmer.", ru: "Последнее существительное das Zimmer определяет артикль всего слова das Kinderzimmer.", uk: "Останній іменник das Zimmer визначає артикль усього слова das Kinderzimmer."}
+    explain: {en: 'The last part decides the article: das Zimmer, so das Kinderzimmer. You write it as one word.', ru: 'Артикль определяет последняя часть: das Zimmer, поэтому das Kinderzimmer. Пишется в одно слово.', uk: 'Артикль визначає остання частина: das Zimmer, тому das Kinderzimmer. Пишеться одним словом.'}
   - id: translate-fahrerin
     outcomes: [wortbildung-nomenformen]
     type: translate
     focus: wortbildung-nomen
-    instruction: {en: "Translate, naming the profession with one compound word.", ru: "Переведите, назвав профессию одним сложным словом.", uk: "Перекладіть, назвавши професію одним складним словом."}
+    instruction: {en: 'Translate into German. Say the job in one word.', ru: 'Переведите на немецкий. Назовите профессию одним словом.', uk: 'Перекладіть німецькою. Назвіть професію одним словом.'}
     prompt_en: "The bus driver is called Aylin."
     # revision 2: the name is written as German writes it — «Айлин» leaves Aylin, Ailin and Eilin open.
     # revision 3: the instruction asks for the compound the item grades; Fahrerin von dem Bus
@@ -26,22 +26,23 @@ items:
     revision: 3
     answer: "Die Busfahrerin heißt Aylin."
     key_tokens: ["Busfahrerin"]
-    explain: {en: "Bus + Fahrer + -in produces the female profession Busfahrerin; the final -in also makes the article die. German names a job with one compound: die Fahrerin vom Bus is understood, but it describes the person instead of naming the profession.", ru: "Bus + Fahrer + -in образует женское название Busfahrerin; конечное -in также требует артикль die. Профессию немецкий называет одним сложным словом: die Fahrerin vom Bus поймут, но это описание человека, а не название профессии.", uk: "Bus + Fahrer + -in утворює жіночу назву Busfahrerin; кінцеве -in також вимагає артикль die. Професію німецька називає одним складним словом: die Fahrerin vom Bus зрозуміють, але це опис людини, а не назва професії."}
+    explain: {en: 'A job is usually one word in German: Bus + Fahrerin is die Busfahrerin. The ending -in shows that it is a woman.', ru: 'Профессию по-немецки обычно называют одним словом: Bus + Fahrerin — die Busfahrerin. Суффикс -in показывает, что это женщина.', uk: 'Професію німецькою зазвичай називають одним словом: Bus + Fahrerin — die Busfahrerin. Суфікс -in показує, що це жінка.'}
   - id: cloze-kostenlos
+    revision: 2
     outcomes: [wortbildung-adjektive]
     type: cloze
     focus: wortbildung-adjektiv
-    instruction: {en: "Form the adjective meaning without cost.", ru: "Образуйте прилагательное со значением «без оплаты».", uk: "Утворіть прикметник зі значенням «без оплати»."}
+    instruction: {en: 'Write the adjective with -los that means "without cost".', ru: 'Напишите прилагательное с -los: «бесплатный».', uk: 'Напишіть прикметник з -los: «безкоштовний».'}
     text: "Der Eintritt kostet nichts. Er ist {{kostenlos}}."
-    explain: {en: "-los means without: kostenlos is without cost, not merely cheap.", ru: "-los означает «без»: kostenlos — бесплатно, а не просто дёшево.", uk: "-los означає «без»: kostenlos — безкоштовно, а не просто дешево."}
+    explain: {en: 'The ending -los means "without": kostenlos means that you pay nothing.', ru: 'Суффикс -los значит «без»: kostenlos — «бесплатный».', uk: 'Суфікс -los означає «без»: kostenlos — «безкоштовний».'}
   - id: translate-unklar
     outcomes: [wortbildung-adjektive]
     type: translate
     focus: wortbildung-adjektiv
-    instruction: {en: "Translate with an adjective formed with un-.", ru: "Переведите с прилагательным на un-.", uk: "Перекладіть із прикметником на un-."}
+    instruction: {en: 'Translate into German. Use an adjective with un-.', ru: 'Переведите на немецкий. Используйте прилагательное с un-.', uk: 'Перекладіть німецькою. Вживайте прикметник з un-.'}
     prompt_en: "The address is unclear."
     prompt_ru: "Адрес непонятен."
     prompt_uk: "Адреса незрозуміла."
     answer: "Die Adresse ist unklar."
     key_tokens: ["unklar"]
-    explain: {en: "un- reverses klar: unklar. The adjective after ist has no ending.", ru: "un- меняет klar на противоположное: unklar. Прилагательное после ist не получает окончания.", uk: "un- змінює klar на протилежне: unklar. Прикметник після ist не отримує закінчення."}
+    explain: {en: 'Un- means "not": klar, unklar. After ist the adjective has no ending.', ru: 'Un- значит «не»: klar — unklar. После ist прилагательное стоит без окончания.', uk: 'Un- означає «не»: klar — unklar. Після ist прикметник стоїть без закінчення.'}
