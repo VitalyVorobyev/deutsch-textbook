@@ -10,6 +10,9 @@
  * form. A text with no listed form comes back untouched, so every other verdict, slip and
  * attribution stays what it was, and an item's `key_tokens` keep matching the words its author
  * wrote.
+ *
+ * A whole cardinal in figures and in words (`9`, `neun`) is the same kind of pair and is read the
+ * same way, in a sentence only: a gap or a cell may be asking for the word.
  */
 
 /**
@@ -20,7 +23,8 @@
 export const OPENS_SENTENCE = /(?:^|[.!?…:])[\s"'„“”»«‚‘’()[\]–—-]*$/u;
 
 interface Variant {
-  forms: readonly [split: string, joined: string];
+  /** the split and the joined spelling, or a number in words and in figures */
+  forms: readonly [string, string];
   /**
    * The split form also has a literal reading the joined one cannot spell — *auf Grund laufen*,
    * *in Frage 3*, *auf Seiten 3 und 4*, *mit Hilfe* with nothing after it. The split form is then
@@ -28,6 +32,25 @@ interface Variant {
    */
   splitIsAmbiguous?: true;
 }
+
+const UNITS =
+  'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split(
+    ' ',
+  );
+const TENS = 'zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split(' ');
+
+function cardinal(n: number): string {
+  if (n === 100) return 'hundert';
+  if (n < 20) return UNITS[n]!;
+  const unit = n % 10;
+  const tens = TENS[Math.floor(n / 10) - 2]!;
+  return unit === 0 ? tens : `${unit === 1 ? 'ein' : UNITS[unit]}und${tens}`;
+}
+
+/** The cardinals 0–100, words first. 1 is `ein`, and only before *Uhr*: elsewhere it is an article. */
+const NUMBERS: readonly Variant[] = Array.from({ length: 101 }, (_, n) => ({
+  forms: [n === 1 ? 'ein' : cardinal(n), String(n)] as const,
+}));
 
 const VARIANTS: readonly Variant[] = [
   { forms: ['zu Hause', 'zuhause'] },
@@ -45,7 +68,7 @@ const VARIANTS: readonly Variant[] = [
 ];
 
 const BY_FORM = new Map(
-  VARIANTS.flatMap((variant) =>
+  [...VARIANTS, ...NUMBERS].flatMap((variant) =>
     variant.forms.map((form, side) => [form, { variant, side: side as 0 | 1 }] as const),
   ),
 );
@@ -53,11 +76,19 @@ const BY_FORM = new Map(
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Any listed form as a whole word, its first letter in either case, after the character before it. */
+const isFigure = (form: string) => /^\d/.test(form);
+
+/**
+ * Any listed form as a whole word, its first letter in either case, after the character before it.
+ * A figure inside `9:30`, `2,5` or `3-mal` is not a whole word.
+ */
 const FORM_RE = new RegExp(
-  `(^|[^\\p{L}\\p{N}-])(${[...BY_FORM.keys()]
-    .map((form) => `[${upperFirst(form)[0]}${form[0]}]${form.slice(1).replace(' ', '\\s+')}`)
-    .join('|')})(?![\\p{L}\\p{N}-])`,
+  `(^|[^\\p{L}\\p{N}.,:-])(${[...BY_FORM.keys()]
+    .map((form) => {
+      const either = `[${upperFirst(form)[0]}${form[0]}]${form.slice(1).replace(' ', '\\s+')}`;
+      return form === 'ein' || form === '1' ? `${either}(?=\\s+Uhr(?!\\p{L}))` : either;
+    })
+    .join('|')})(?![\\p{L}\\p{N}-]|[.,:]\\d)`,
   'gu',
 );
 
@@ -77,13 +108,20 @@ export function respellLike(
     const capital = form !== lowerFirst(form);
     if (capital && (fragment || !OPENS_SENTENCE.test(before))) return undefined;
     const hit = BY_FORM.get(lowerFirst(form).replace(/\s+/g, ' '));
-    return hit && { ...hit, capital };
+    if (!hit || (fragment && isFigure(hit.variant.forms[1]))) return undefined;
+    return { ...hit, capital: capital || (isFigure(form) && OPENS_SENTENCE.test(before)) };
   };
 
   const written = new Set<string>();
+  // `3.` is an ordinal wherever a word may follow it (*am 3. Mai*), so *drei* is never read as it.
+  const ordinals = new Set<string>();
   for (const m of like.matchAll(FORM_RE)) {
-    const hit = lookup(m[2]!, like.slice(0, m.index + m[1]!.length));
-    if (hit) written.add(hit.variant.forms[hit.side]);
+    const end = m.index + m[0].length;
+    const hit = lookup(m[2]!, like.slice(0, end - m[2]!.length));
+    if (!hit) continue;
+    const form = hit.variant.forms[hit.side];
+    written.add(form);
+    if (isFigure(form) && like[end] === '.') ordinals.add(form);
   }
   if (written.size === 0) return text;
 
@@ -92,7 +130,8 @@ export function respellLike(
     if (!hit) return whole;
     const { variant, side, capital } = hit;
     const other = variant.forms[side === 0 ? 1 : 0];
-    if (written.has(variant.forms[side]) || !written.has(other)) return whole;
+    if (written.has(variant.forms[side]) || !written.has(other) || ordinals.has(other))
+      return whole;
     if (side === 1 && variant.splitIsAmbiguous) return whole;
     return lead + (capital ? upperFirst(other) : other);
   });
