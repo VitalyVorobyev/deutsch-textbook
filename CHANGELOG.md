@@ -54,6 +54,11 @@ GitHub Release notes.
 
 ### Fixed
 
+- **Wrong statements about Russian and Ukrainian corrected.** «Нельзя» is not always *darf nicht*
+  (it is often *kann nicht*); Russian does tell *ob* and *wenn* apart, as «ли» and «если»; and a
+  sentence like «я устал» is no example of a missing *sein*. Two surname glosses, eight set titles
+  and several unclear Russian and Ukrainian texts in the app are reworded.
+
 - **The daily session recovers when your progress could not be read.** *Retry* now loads again
   everything that failed, instead of leaving the page loading.
 
