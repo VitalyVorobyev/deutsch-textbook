@@ -166,6 +166,9 @@ export const focusIntroducedBy: Record<string, string> = {
   'es-korrelat': 'konsum-gestaltung',
   'ohne-statt-dass': 'konsum-gestaltung',
   'final-nominal': 'konsum-gestaltung',
+  'modalsatz-indem': 'arbeitswelt',
+  'adjektiv-praeposition': 'arbeitswelt',
+  'nomen-verb-amtlich': 'arbeitswelt',
 };
 
 /**
