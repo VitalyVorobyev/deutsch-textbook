@@ -46,9 +46,9 @@ items:
       failed: ["(?<!\\p{L})Preis\\s+(?:des|die|dem|den|das|von|vom)(?!\\p{L})", "(?<!\\p{L})Lieferungs(?!\\p{L})", "(?<!\\p{L})Liefer(?:ungs)?preis"]
       retained: ["(?<!\\p{L})Preis\\s+der\\s+Lieferung(?!\\p{L})"]
     explain:
-      en: "Graded is the genitive group: der Lieferung, the article word carrying the case while the feminine noun stays bare. The estimate is where this form does its work — a line names what a price belongs to before anybody owes anything, and der Preis von der Lieferung says the same thing in the register of speech rather than of paper."
-      ru: "Оценивается родительная группа: der Lieferung, где падеж несёт артикль, а существительное женского рода остаётся без окончания. В смете эта форма и работает: строка называет, к чему относится цена, ещё до того, как кто-то что-то должен, — а der Preis von der Lieferung говорит то же самое в регистре речи, а не бумаги."
-      uk: "Оцінюється родова група: der Lieferung, де відмінок несе артикль, а іменник жіночого роду лишається без закінчення. У кошторисі ця форма й працює: рядок називає, до чого належить ціна, ще до того, як хтось щось винен, — а der Preis von der Lieferung каже те саме в регістрі мовлення, а не паперу."
+      en: 'In the genitive the feminine article die becomes der, and the noun itself does not change: der Preis der Lieferung. In conversation you will also hear der Preis von der Lieferung, but in a written document the genitive is usual.'
+      ru: 'В родительном падеже артикль женского рода die превращается в der, а само существительное не меняется: der Preis der Lieferung. В разговоре можно услышать и der Preis von der Lieferung, но в письменном документе обычен генитив.'
+      uk: 'У родовому відмінку артикль жіночого роду die перетворюється на der, а сам іменник не змінюється: der Preis der Lieferung. У розмові можна почути й der Preis von der Lieferung, але в письмовому документі звичайний генітив.'
       de: "Bewertet wird die Genitivgruppe: der Lieferung, wo das Artikelwort den Kasus trägt und das feminine Nomen leer bleibt. Im Kostenvoranschlag tut diese Form ihre Arbeit — eine Zeile nennt, wozu ein Preis gehört, bevor jemand etwas schuldet —, und der Preis von der Lieferung sagt dasselbe im Register des Sprechens statt des Papiers."
 
   - id: uebersetzen-bedingung-passiv
@@ -81,9 +81,9 @@ items:
       failed: ["^(?!.*(?<!\\p{L})werden(?!\\p{L}))", "(?<!\\p{L})wird(?!\\p{L})", "(?<!\\p{L})werden\\s+\\p{L}", "(?<!\\p{L})können(?!\\p{L})", "(?<!\\p{L})sein$", "(?<!\\p{L})ändern\\s+werden(?!\\p{L})"]
       retained: ["(?<!\\p{L})kann(?!\\p{L})", "(?<!\\p{L})geändert\\s+werden$"]
     explain:
-      en: "Graded are the three anchors: kann agreeing with der Tarif, and the pair geändert werden closing the clause in that order. This is the sentence to turn into a question at the counter, and the turn is mechanical — kann geändert werden becomes Kann ich den Tarif einmal im Jahr ändern? The condition names no person; the question puts you back into it."
-      ru: "Оцениваются три якоря: kann, согласованный с der Tarif, и пара geändert werden, закрывающая предложение именно в этом порядке. Это и есть фраза, которую у стойки превращают в вопрос, и превращение механическое: из kann geändert werden получается Kann ich den Tarif einmal im Jahr ändern? Условие не называет человека — вопрос возвращает вас в него."
-      uk: "Оцінюються три якорі: kann, узгоджений із der Tarif, і пара geändert werden, що закриває речення саме в цьому порядку. Це й є фраза, яку біля стійки перетворюють на питання, і перетворення механічне: з kann geändert werden виходить Kann ich den Tarif einmal im Jahr ändern? Умова не називає людину — питання повертає вас у неї."
+      en: 'Kann stands in second position and agrees with der Tarif. At the end come the participle and werden: geändert werden. The sentence does not say who changes the plan. If you want to ask about yourself, use the active: Kann ich den Tarif einmal im Jahr ändern?'
+      ru: 'Kann стоит на втором месте и согласуется с der Tarif. В конце стоят причастие и werden: geändert werden. Кто меняет тариф, в предложении не сказано. Если вы спрашиваете о себе, нужен актив: Kann ich den Tarif einmal im Jahr ändern?'
+      uk: 'Kann стоїть на другому місці й узгоджується з der Tarif. У кінці стоять дієприкметник і werden: geändert werden. Хто змінює тариф, у реченні не сказано. Якщо ви питаєте про себе, потрібен актив: Kann ich den Tarif einmal im Jahr ändern?'
       de: "Bewertet werden die drei Anker: kann, passend zu der Tarif, und das Paar geändert werden, das den Satz in dieser Reihenfolge schließt. Aus genau diesem Satz wird am Schalter eine Frage, und zwar mechanisch: Aus kann geändert werden wird Kann ich den Tarif einmal im Jahr ändern? Die Bedingung nennt niemanden; die Frage setzt dich wieder hinein."
 
   # The genitive behind a plural noun, with the weak adjective ending of B1.2.
@@ -111,9 +111,9 @@ items:
       - "Mir sind die Bedingungen des neuen Vertrages unklar."
     key_tokens: ["des", "neuen", "Vertrags", "Vertrages"]
     explain:
-      en: "Graded is the genitive group: *des neuen Vertrags*. The masculine article becomes *des*, the adjective after it takes the weak *-en*, and the noun itself carries *-s* (or *-es*). *von dem neuen Vertrag* is what speech often does; a contract question in writing uses the genitive. The plural *Bedingungen* is the subject, so the verb is *sind*."
-      ru: "Оценивается группа в генитиве: *des neuen Vertrags*. Артикль мужского рода становится *des*, прилагательное после него берёт слабое *-en*, а само существительное получает *-s* (или *-es*). *von dem neuen Vertrag* часто звучит в речи; письменный вопрос по договору использует генитив. Русский родительный падеж есть, но окончание в нём одно — немецкий ставит его трижды: артикль, прилагательное, существительное."
-      uk: "Оцінюється група в генітиві: *des neuen Vertrags*. Артикль чоловічого роду стає *des*, прикметник після нього бере слабке *-en*, а сам іменник отримує *-s* (або *-es*). *von dem neuen Vertrag* часто звучить у мовленні; письмове питання щодо договору використовує генітив. Український родовий відмінок теж є, але закінчення в ньому одне — німецька ставить його тричі: артикль, прикметник, іменник."
+      en: 'In the masculine genitive three words change: the article becomes des, the adjective ends in -en, and the noun gets -s or -es: des neuen Vertrags. The subject is the plural Bedingungen, so the verb is sind.'
+      ru: 'В родительном падеже мужского рода меняются все три слова: артикль — des, у прилагательного окончание -en, у существительного -s или -es: des neuen Vertrags. Подлежащее Bedingungen стоит во множественном числе, поэтому глагол — sind.'
+      uk: 'У родовому відмінку чоловічого роду змінюються всі три слова: артикль — des, прикметник має закінчення -en, іменник — -s або -es: des neuen Vertrags. Підмет Bedingungen стоїть у множині, тому дієслово — sind.'
       de: "Bewertet wird die Genitivgruppe: *des neuen Vertrags*. Der maskuline Artikel wird zu *des*, das Adjektiv dahinter bekommt das schwache *-en*, und das Nomen selbst trägt *-s* (oder *-es*). *von dem neuen Vertrag* hört man oft im Gespräch; eine schriftliche Frage zum Vertrag nimmt den Genitiv. Subjekt ist der Plural *Bedingungen*, deshalb heißt das Verb *sind*."
 
   # A2's embedded yes/no question at the counter, with a modal at the end.
@@ -150,9 +150,9 @@ items:
       - "Könnten Sie mir bitte sagen, ob ich zusätzlich für das Gerät zahlen muss?"
     key_tokens: ["ob", "muss"]
     explain:
-      en: "Graded are *ob* and the clause-final *muss*. A yes/no question embedded in *Könnten Sie mir sagen, …* is opened by *ob* — never *wenn*, although English *if* does both jobs — and its conjugated verb goes last, behind the infinitive: *bezahlen muss*."
-      ru: "Оцениваются *ob* и *muss* в конце. Вопрос «да или нет» внутри *Könnten Sie mir sagen, …* открывается словом *ob*, а спрягаемый глагол уходит в конец, за инфинитив: *bezahlen muss*. Русское «нужно ли мне» ставит «ли» после слова, о котором спрашивают; немецкое *ob* всегда стоит в начале придаточного."
-      uk: "Оцінюються *ob* і *muss* у кінці. Питання «так чи ні» всередині *Könnten Sie mir sagen, …* відкривається словом *ob*, а відмінюване дієслово стає в кінець, після інфінітива: *bezahlen muss*. Українське «чи треба мені» теж починається з «чи» — це і є *ob*; а от дієслово німецька відсуває в самий кінець."
+      en: 'The question can be answered with yes or no, so ob introduces it after Könnten Sie mir sagen. English allows "if" here, but German wenn is wrong. The conjugated verb stands at the very end: bezahlen muss.'
+      ru: 'На этот вопрос отвечают «да» или «нет», поэтому после Könnten Sie mir sagen он начинается с ob. По-русски здесь частица «ли», она стоит после слова, а ob всегда в начале придаточного. Спрягаемый глагол стоит в самом конце: bezahlen muss.'
+      uk: 'На це запитання відповідають «так» або «ні», тому після Könnten Sie mir sagen воно починається з ob. Українською тут «чи», і воно теж стоїть на початку. Дієслово в особовій формі стоїть у самому кінці: bezahlen muss.'
       de: "Bewertet werden *ob* und das *muss* am Ende. Eine Ja-Nein-Frage in *Könnten Sie mir sagen, …* wird mit *ob* eingeleitet — nie mit *wenn* —, und ihr konjugiertes Verb steht zuletzt, hinter dem Infinitiv: *bezahlen muss*."
 
   - id: uebersetzen-guenstigerer-tarif
@@ -196,7 +196,7 @@ items:
       - "Wir wählten in diesem Jahr einen preiswerteren Tarif."
     key_tokens: ["günstigeren", "billigeren", "preiswerteren"]
     explain:
-      en: "Graded is the comparative in front of the noun. It declines like any adjective on top of its *-er*: after *einen* in the masculine accusative it takes *-en* — *einen günstiger-en Tarif*. *einen günstiger Tarif* forgets the second ending, and *einen mehr günstigen Tarif* is the English *more* carried over: German builds the comparative with *-er*."
-      ru: "Оценивается сравнительная степень перед существительным. Она склоняется, как любое прилагательное, поверх своего *-er*: после *einen* в аккузативе мужского рода — *-en*: *einen günstiger-en Tarif*. *einen günstiger Tarif* теряет второе окончание, а *einen mehr günstigen Tarif* — калька с русского «более дешёвый»: немецкий строит сравнительную степень суффиксом *-er*."
-      uk: "Оцінюється вищий ступінь перед іменником. Він відмінюється, як будь-який прикметник, поверх свого *-er*: після *einen* в акузативі чоловічого роду — *-en*: *einen günstiger-en Tarif*. *einen günstiger Tarif* губить друге закінчення, а *einen mehr günstigen Tarif* — калька з «більш дешевий»: німецька будує вищий ступінь суфіксом *-er*."
+      en: 'Before a noun the comparative needs an adjective ending as well. First comes -er, then the ending for the masculine accusative after einen, -en: einen günstigeren Tarif. German does not form the comparative with mehr.'
+      ru: 'Перед существительным сравнительная степень получает ещё и окончание прилагательного. Сначала идёт -er, затем -en, как нужно в винительном падеже после einen: einen günstigeren Tarif. Сравнительная степень со словом mehr, по образцу «более дешёвый», в немецком не образуется.'
+      uk: 'Перед іменником вищий ступінь отримує ще й закінчення прикметника. Спочатку йде -er, потім -en, як треба в знахідному відмінку після einen: einen günstigeren Tarif. Вищий ступінь зі словом mehr, за зразком «більш дешевий», у німецькій не утворюється.'
       de: "Bewertet wird der Komparativ vor dem Nomen. Er wird zusätzlich zu seinem *-er* wie jedes Adjektiv dekliniert: nach *einen* im Akkusativ Maskulin mit *-en* — *einen günstiger-en Tarif*. Bei *einen günstiger Tarif* fehlt die zweite Endung, und *einen mehr günstigen Tarif* gibt es nicht: Der Komparativ entsteht mit *-er*."

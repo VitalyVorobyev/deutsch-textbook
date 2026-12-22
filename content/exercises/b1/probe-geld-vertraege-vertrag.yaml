@@ -96,9 +96,9 @@ items:
       failed: ["^(?!.*(?<!\\p{L})werden(?!\\p{L}))", "(?<!\\p{L})wird(?!\\p{L})", "(?<!\\p{L})werden\\s+\\p{L}", "(?<!\\p{L})können(?!\\p{L})", "(?<!\\p{L})sein$", "(?<!\\p{L})unterschreiben\\s+werden(?!\\p{L})"]
       retained: ["(?<!\\p{L})kann(?!\\p{L})", "(?<!\\p{L})unterschrieben\\s+werden$"]
     explain:
-      en: "Three graded forms. kann is the only conjugated verb and agrees with der Vertrag; unterschrieben is the participle of an inseparable verb, so no ge- appears anywhere in it; and werden closes the clause behind it, in its dictionary form, because after a modal every verb is an infinitive. wird there is the standing error — the ear wants a second conjugated verb, and the modal has already been it."
-      ru: "Три оцениваемые формы. kann — единственный спрягаемый глагол, и он согласуется с der Vertrag; unterschrieben — причастие неотделяемого глагола, поэтому никакого ge- в нём нет; а werden закрывает предложение следом, в словарной форме, потому что после модального глагола все глаголы стоят в инфинитиве. wird на этом месте — постоянная ошибка: слух требует второго спрягаемого глагола, а им уже был модальный."
-      uk: "Три оцінювані форми. kann — єдине відмінюване дієслово, і воно узгоджується з der Vertrag; unterschrieben — дієприкметник невідокремлюваного дієслова, тому жодного ge- у ньому немає; а werden закриває речення слідом, у словниковій формі, бо після модального дієслова всі дієслова стоять в інфінітиві. wird на цьому місці — постійна помилка: слух вимагає другого відмінюваного дієслова, а ним уже було модальне."
+      en: 'Kann agrees with der Vertrag, and the participle and werden stand at the end: unterschrieben werden. Unterschreiben has an inseparable prefix, so there is no ge-. After a modal verb you need the infinitive werden, not wird.'
+      ru: 'Kann согласуется с der Vertrag, а в конце стоят причастие и werden: unterschrieben werden. У unterschreiben неотделяемая приставка, поэтому ge- нет. После модального глагола нужен инфинитив werden, а не wird.'
+      uk: 'Kann узгоджується з der Vertrag, а в кінці стоять дієприкметник і werden: unterschrieben werden. Unterschreiben має невідокремлюваний префікс, тому ge- немає. Після модального дієслова потрібен інфінітив werden, а не wird.'
       de: "Drei bewertete Formen. kann ist das einzige konjugierte Verb und richtet sich nach der Vertrag; unterschrieben ist das Partizip eines untrennbaren Verbs, also taucht darin kein ge- auf; und werden schließt den Satz dahinter, in der Grundform, denn nach einem Modalverb steht jedes Verb im Infinitiv. wird an dieser Stelle ist der stehende Fehler — das Ohr will ein zweites konjugiertes Verb, und das war das Modalverb schon."
 
   - id: variant-b
@@ -132,9 +132,9 @@ items:
       failed: ["^(?!.*(?<!\\p{L})werden(?!\\p{L}))", "(?<!\\p{L})wird(?!\\p{L})", "(?<!\\p{L})werden\\s+\\p{L}", "(?<!\\p{L})muss(?!\\p{L})", "(?<!\\p{L})sein$", "(?<!\\p{L})überweisen\\s+werden(?!\\p{L})"]
       retained: ["(?<!\\p{L})müssen(?!\\p{L})", "(?<!\\p{L})überwiesen\\s+werden$"]
     explain:
-      en: "The number is the cell here: the modal agrees with what the sentence is about, and that is beide Beträge, so it is müssen and not muss. Nothing else in the frame moves with it — überwiesen werden closes the clause exactly as it did in the singular, because both of them are infinitives and infinitives do not agree with anything."
-      ru: "Здесь проверяется число: модальный глагол согласуется с тем, о чём предложение, а это beide Beträge, значит müssen, а не muss. Всё остальное в рамке за ним не меняется — überwiesen werden закрывает предложение ровно так же, как и в единственном числе, потому что оба стоят в инфинитиве, а инфинитивы ни с чем не согласуются."
-      uk: "Тут перевіряється число: модальне дієслово узгоджується з тим, про що речення, а це beide Beträge, отже müssen, а не muss. Усе інше в рамці за ним не змінюється — überwiesen werden закриває речення рівно так само, як і в однині, бо обидва стоять в інфінітиві, а інфінітиви ні з чим не узгоджуються."
+      en: 'The subject is the plural beide Beträge, so the modal verb is müssen. The two forms at the end do not change with the subject: überwiesen werden.'
+      ru: 'Подлежащее beide Beträge стоит во множественном числе, поэтому нужно müssen. Две формы в конце от подлежащего не зависят: überwiesen werden.'
+      uk: 'Підмет beide Beträge стоїть у множині, тому потрібне müssen. Дві форми в кінці від підмета не залежать: überwiesen werden.'
       de: "Der Numerus ist hier die Zelle: Das Modalverb richtet sich nach dem, worum es im Satz geht, und das sind beide Beträge — also müssen und nicht muss. Sonst bewegt sich in der Klammer nichts: überwiesen werden schließt den Satz genau wie im Singular, denn beide sind Infinitive, und Infinitive richten sich nach nichts."
 
   - id: variant-c
@@ -158,7 +158,7 @@ items:
       failed: ["^(?!.*(?<!\\p{L})werden(?!\\p{L}))", "(?<!\\p{L})wird(?!\\p{L})", "(?<!\\p{L})(?:darf|dürfen)\\s+\\p{L}", "(?<!\\p{L})werden\\s+(?!darf(?!\\p{L}))\\p{L}", "(?<!\\p{L})dürfen(?!\\p{L})", "(?<!\\p{L})sein\\s+darf(?!\\p{L})", "(?<!\\p{L})erhöhen\\s+werden(?!\\p{L})"]
       retained: ["(?<!\\p{L})erhöht\\s+werden\\s+darf$"]
     explain:
-      en: "Inside a Nebensatz the whole stack moves to the wall and the order inverts: the pair erhöht werden stays glued exactly as it was, and the conjugated darf goes behind it, last of the three. That is the one place where the modal is not the second word of anything, and it is the shape a question about a contract usually arrives in — wrapped in Ich möchte wissen, ob …"
-      ru: "В придаточном вся стопка уезжает к стене, и порядок внутри неё переворачивается: пара erhöht werden остаётся склеенной точно как была, а спрягаемое darf становится за ней, последним из трёх. Это единственное место, где модальный глагол не стоит вторым, — и именно так обычно и приходит вопрос о договоре, завёрнутый в Ich möchte wissen, ob …"
-      uk: "У підрядному вся стопка їде до стіни, і порядок усередині неї перевертається: пара erhöht werden лишається склеєною точно як була, а відмінюване darf стає за нею, останнім із трьох. Це єдине місце, де модальне дієслово не стоїть другим, — і саме так зазвичай і приходить питання про договір, загорнуте в Ich möchte wissen, ob …"
+      en: 'After ob the conjugated verb goes to the very end. The participle and werden keep their order, and darf comes after them: erhöht werden darf. Dürfen asks here whether the increase is allowed.'
+      ru: 'После ob спрягаемый глагол стоит в самом конце. Причастие и werden сохраняют свой порядок, а darf идёт после них: erhöht werden darf. Dürfen здесь спрашивает о разрешении: имеют ли право повышать цену.'
+      uk: 'Після ob дієслово в особовій формі стоїть у самому кінці. Дієприкметник і werden зберігають свій порядок, а darf іде після них: erhöht werden darf. Dürfen тут питає про дозвіл: чи мають право підвищувати ціну.'
       de: "Im Nebensatz wandert der ganze Stapel an die Wand, und die Reihenfolge darin kippt: Das Paar erhöht werden bleibt genau so verklebt, wie es war, und das konjugierte darf stellt sich dahinter, als letztes der drei. Das ist die einzige Stelle, an der das Modalverb nicht das zweite Wort ist — und die Gestalt, in der eine Vertragsfrage meist ankommt: verpackt in Ich möchte wissen, ob …"
