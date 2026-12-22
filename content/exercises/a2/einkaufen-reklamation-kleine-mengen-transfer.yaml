@@ -3,7 +3,7 @@ role: practice
 stage: transfer
 activity: application
 title_de: "Transfer — Mengen in Haushalt und Arbeit"
-title: {en: "Transfer — quantities at home and work", ru: "Перенос — количества дома и на работе", uk: "Перенесення — кількості вдома й на роботі"}
+title: {en: 'Apply — quantities at home and work', ru: 'Применение — количество дома и на работе', uk: 'Застосування — кількість удома й на роботі'}
 items:
   - id: translate-stuehle
     outcomes: [produkte-vergleichen]
@@ -66,11 +66,11 @@ items:
     outcomes: [produkte-vergleichen]
     type: write
     focus: wenig-ein-paar
-    prompt: {en: "Write a short stock note containing one countable small number and one non-count amount.", ru: "Напишите короткую заметку о запасах с одним небольшим числом предметов и одним неисчисляемым количеством.", uk: "Напишіть коротку нотатку про запаси з однією невеликою кількістю предметів і однією незлічуваною величиною."}
-    goal: {en: "Show countability through the noun forms, not through a translation label.", ru: "Покажите счётность формами существительных, а не пояснением перевода.", uk: "Покажіть злічуваність формами іменників, а не поясненням перекладу."}
+    prompt: {en: 'Write a short note about what you have left: one thing you can count and one you cannot.', ru: 'Напишите коротко, что у вас осталось: одно, что можно сосчитать, и одно, что сосчитать нельзя.', uk: 'Напишіть коротко, що у вас залишилося: одне, що можна порахувати, і одне, що порахувати не можна.'}
+    goal: {en: 'Show by the form of the word whether you can count the thing.', ru: 'Покажите по форме слова, можно ли это сосчитать.', uk: 'Покажіть за формою слова, чи можна це порахувати.'}
     requirements:
       - {en: "Use ein paar or wenige with a plural noun.", ru: "Используйте ein paar или wenige с существительным во множественном числе.", uk: "Використайте ein paar або wenige з іменником у множині."}
-      - {en: "Use wenig with a singular amount noun.", ru: "Используйте wenig с существительным количества в единственном числе.", uk: "Використайте wenig з іменником величини в однині."}
+      - {en: 'Use wenig with a singular noun.', ru: 'Используйте wenig с существительным в единственном числе.', uk: 'Використайте wenig з іменником в однині.'}
     min_words: 12
     model_answer: "Wir haben noch ein paar Flaschen Wasser, aber nur wenig Kaffee für das Treffen."
     model_translation: {en: "We still have a few bottles of water, but only a little coffee for the meeting.", ru: "У нас осталось несколько бутылок воды, но для встречи мало кофе.", uk: "У нас лишилося кілька пляшок води, але для зустрічі мало кави."}

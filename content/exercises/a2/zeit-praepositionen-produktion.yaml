@@ -4,7 +4,7 @@ stage: transfer
 activity: application
 title_de: "Anwenden — Einen Kursplan bekannt geben"
 title:
-  en: Application — announce and explain a course schedule
+  en: 'Apply — announce and explain a course schedule'
   ru: Применение — объявите и объясните расписание курса
   uk: Застосування — оголосіть і поясніть розклад курсу
 items:
@@ -54,12 +54,12 @@ items:
     type: write
     outcomes: [zeitpunkt-nennen, dauer-nennen, zeitraum-nennen]
     focus: zeitangaben-system
-    prompt: { en: "The evening course changes rooms and times next month. Write a notice giving the new start date, weekly time and how long the arrangement remains valid.", ru: "В следующем месяце у вечернего курса меняются аудитория и время. Напишите объявление с новой датой начала, еженедельным временем и сроком действия изменения.", uk: "Наступного місяця вечірній курс змінює аудиторію й час. Напишіть оголошення з новою датою початку, щотижневим часом і строком дії зміни." }
-    goal: { en: "Write a schedule somebody can actually follow; every time expression must have one clear function.", ru: "Напишите расписание, которому можно реально следовать; у каждого выражения времени должна быть одна ясная функция.", uk: "Напишіть розклад, якого можна реально дотримуватися; кожен вираз часу має мати одну чітку функцію." }
+    prompt: { en: 'The evening course changes rooms and times next month. Write a notice: when the new schedule starts, what time the course is each week, and how long this applies.', ru: 'В следующем месяце у вечернего курса меняются аудитория и время. Напишите объявление: с какого дня действует новое расписание, когда занятия каждую неделю и до какого времени так будет.', uk: 'Наступного місяця у вечірнього курсу змінюються аудиторія й час. Напишіть оголошення: з якого дня діє новий розклад, коли заняття щотижня і до якого часу так буде.' }
+    goal: { en: 'Write a clear schedule: a reader must be able to see what applies from when and until when.', ru: 'Напишите понятное расписание: из него должно быть ясно, что, с какого и до какого времени действует.', uk: 'Напишіть зрозумілий розклад: з нього має бути ясно, що, з якого і до якого часу діє.' }
     requirements:
-      - { en: "Use ab for the new starting point.", ru: "Используйте ab для новой точки начала.", uk: "Використайте ab для нової точки початку." }
+      - { en: 'Say with ab when the new schedule starts.', ru: 'Скажите с ab, когда начинается новое расписание.', uk: 'Скажіть з ab, коли починається новий розклад.' }
       - { en: "Use am + weekday and um + clock time.", ru: "Используйте am + день недели и um + время.", uk: "Використайте am + день тижня й um + час." }
-      - { en: "Use bis or von … bis for the end of the arrangement.", ru: "Используйте bis или von … bis для окончания периода.", uk: "Використайте bis або von … bis для завершення періоду." }
+      - { en: 'Say with bis or von … bis how long it applies.', ru: 'Скажите с bis или von … bis, до какого времени оно действует.', uk: 'Скажіть з bis або von … bis, до якого часу він діє.' }
     min_words: 24
     model_answer: "Ab dem ersten September findet der Abendkurs am Dienstag um 18 Uhr in Raum 4 statt. Diese Regel gilt bis Ende Oktober. Im November beginnt wieder der normale Plan."
     model_translation: { en: "From 1 September, the evening course takes place on Tuesday at 6 p.m. in room 4. This arrangement applies until the end of October. The normal schedule resumes in November.", ru: "С 1 сентября вечерний курс проходит по вторникам в 18:00 в аудитории 4. Это правило действует до конца октября. В ноябре возвращается обычное расписание.", uk: "З 1 вересня вечірній курс відбувається у вівторок о 18:00 в аудиторії 4. Це правило діє до кінця жовтня. У листопаді повертається звичайний розклад." }

@@ -4,7 +4,7 @@ stage: transfer
 activity: application
 title_de: "Anwenden — Wer hilft wem und ruft wen an?"
 title:
-  en: Application — coordinate help for a neighbour
+  en: 'Apply — coordinate help for a neighbour'
   ru: Применение — организуйте помощь соседу
   uk: Застосування — організуйте допомогу сусідові
 items:
@@ -26,11 +26,11 @@ items:
     outcomes: [akkusativ-person-nennen, dativ-person-nennen, verbchunk-nennen]
     focus: verb-kasus
     prompt: { en: "Your neighbour is moving. Write a group message: say whom you are helping, whom you will call, and what you are waiting for.", ru: "Сосед переезжает. Напишите в общий чат: кому вы помогаете, кому позвоните и чего ждёте.", uk: "Сусід переїжджає. Напишіть у спільний чат: кому ви допомагаєте, кому зателефонуєте й на що чекаєте." }
-    goal: { en: "Use one dative verb, one accusative verb and one fixed verb-preposition chunk in a real coordination message.", ru: "Используйте в реальном сообщении один глагол с Dativ, один с Akkusativ и одно сочетание глагол + предлог.", uk: "Використайте в реальному повідомленні одне дієслово з Dativ, одне з Akkusativ і одну сполуку дієслово + прийменник." }
+    goal: { en: 'In one message, use a verb with the dative, a verb with the accusative and a verb with a fixed preposition.', ru: 'Используйте в одном сообщении глагол с Dativ, глагол с Akkusativ и глагол с постоянным предлогом.', uk: 'Використайте в одному повідомленні дієслово з Dativ, дієслово з Akkusativ і дієслово з постійним прийменником.' }
     requirements:
-      - { en: "Use helfen or danken with a dative person.", ru: "Используйте helfen или danken с человеком в Dativ.", uk: "Використайте helfen або danken з людиною в Dativ." }
-      - { en: "Use anrufen, fragen or stören with an accusative person.", ru: "Используйте anrufen, fragen или stören с человеком в Akkusativ.", uk: "Використайте anrufen, fragen або stören з людиною в Akkusativ." }
-      - { en: "Use warten auf or another taught fixed-preposition verb.", ru: "Используйте warten auf или другой изученный глагол с фиксированным предлогом.", uk: "Використайте warten auf або інше вивчене дієслово з фіксованим прийменником." }
+      - { en: 'Use helfen or danken with the person in the dative.', ru: 'Используйте helfen или danken: человек стоит в Dativ.', uk: 'Використайте helfen або danken: людина стоїть у Dativ.' }
+      - { en: 'Use anrufen, fragen or stören with the person in the accusative.', ru: 'Используйте anrufen, fragen или stören: человек стоит в Akkusativ.', uk: 'Використайте anrufen, fragen або stören: людина стоїть в Akkusativ.' }
+      - { en: 'Use warten auf or another verb with a fixed preposition that you have learnt.', ru: 'Используйте warten auf или другой изученный глагол с постоянным предлогом.', uk: 'Використайте warten auf або інше вивчене дієслово з постійним прийменником.' }
     min_words: 24
     model_answer: "Ich helfe unserem Nachbarn am Samstag. Ich rufe ihn heute Abend an. Wir warten noch auf den Transporter. Kann jemand dem Fahrer die Adresse schicken?"
     model_translation: { en: "I am helping our neighbour on Saturday. I will call him this evening. We are still waiting for the van. Can someone send the driver the address?", ru: "В субботу я помогаю нашему соседу. Сегодня вечером я ему позвоню. Мы ещё ждём фургон. Может кто-нибудь отправить водителю адрес?", uk: "У суботу я допомагаю нашому сусідові. Сьогодні ввечері я йому зателефоную. Ми ще чекаємо на фургон. Чи може хтось надіслати водієві адресу?" }
