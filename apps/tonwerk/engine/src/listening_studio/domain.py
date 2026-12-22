@@ -208,6 +208,9 @@ _TEENS = {
 }
 COMPOUND_NUMBER = re.compile(f"^({'|'.join(_UNITS)})und({'|'.join(_TENS)})$")
 
+#: `fünfeinhalb Meter` comes back as `5,5 Meter`.
+AND_A_HALF = re.compile(f"^({'|'.join({**_UNITS, **_TEENS})})einhalb$")
+
 
 def _below_hundred(word: str) -> int | None:
     compound = COMPOUND_NUMBER.match(word)
@@ -249,6 +252,11 @@ def german_number(word: str) -> str | None:
         if thousands is None or rest is None:
             return None
         return str(thousands * 1000 + rest)
+    # A year before 2000 is said in hundreds: `vierzehnhundertvier` is `1404`.
+    head, hundred, tail = word.partition("hundert")
+    if hundred and _TEENS.get(head, 0) > 10:
+        rest = 0 if not tail else _below_hundred(tail)
+        return None if rest is None else str(_TEENS[head] * 100 + rest)
     value = _below_thousand(word)
     return None if value is None else str(value)
 
@@ -328,6 +336,10 @@ def normalized_words(text: str) -> list[str]:
     out: list[str] = []
     for word in words:
         word = ASR_SPELLINGS.get(word, word)
+        half = AND_A_HALF.match(word)
+        if half:
+            out.extend([*str((_UNITS | _TEENS)[half[1]]), "5"])
+            continue
         mapped = (
             german_number(word) or ordinal_number(word) or GERMAN_NUMBER_WORDS.get(word, word)
         )
