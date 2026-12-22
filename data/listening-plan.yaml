@@ -1529,6 +1529,301 @@ collections:
         item_types: [audio-comprehension]
         questions: 5
         context_sound: null
+  # The B1 Hören practice set. One recording per script: Teil 1 asks two questions on each of its
+  # five texts, Teil 2 five, Teil 3 seven and Teil 4 eight on one recording. The duration window is
+  # the script's word count at 2.4 to 1.5 words per second, as for the A2 sets.
+  - collection: pruefung-b1-1-hoeren
+    level: B1
+    artifacts:
+      - id: ls-pruefung-b1-1-hoeren-01
+        serves: [teil1-fahrschule-stunde, teil1-fahrschule-tun]
+        wave: 2
+        purpose: exam-practice
+        scenario: "Fahrschule auf dem Anrufbeantworter: Der Fahrlehrer ist krank, der Kunde soll zwischen zwei Möglichkeiten wählen"
+        outcomes: [termine-zeit-verstehen]
+        required_vocabulary: [Fahrschule, krank, morgen, Kollegin, nächste Woche, heute Abend, Foto]
+        grammar_target: "Nebensätze mit was und dass; Zeitangaben (noch heute Abend, bis nächste Woche); jemandem Bescheid sagen"
+        duration_seconds: { min: 36, max: 57 }
+        speakers: { min: 1, max: 1 }
+        register: "telefonisch, formell"
+        item_types: [audio-comprehension]
+        questions: 2
+        context_sound: null
+      - id: ls-pruefung-b1-1-hoeren-02
+        serves: [teil1-stadtlauf-bahn, teil1-stadtlauf-tipp]
+        wave: 2
+        purpose: exam-practice
+        scenario: "Verkehrshinweis im Radio: Wegen des Stadtlaufs ist die Innenstadt am Sonntag gesperrt"
+        outcomes: [durchsage-verstehen]
+        required_vocabulary: [Stadtlauf, Sonntag, neun, fünfzehn, Straßenbahnen, U-Bahn, Fahrrad, Rathaus, kostenlos]
+        grammar_target: "wegen + Genitiv; Zustand mit sein (ist gesperrt); Relativsatz ohne Bezugswort (Wer noch mitlaufen will)"
+        duration_seconds: { min: 34, max: 55 }
+        speakers: { min: 1, max: 1 }
+        register: "Radio, neutral"
+        item_types: [audio-comprehension]
+        questions: 2
+        context_sound: null
+      - id: ls-pruefung-b1-1-hoeren-03
+        serves: [teil1-faehre-bus, teil1-faehre-angebot]
+        wave: 2
+        purpose: exam-practice
+        scenario: "Durchsage auf einer Fähre: Wegen des Windes dauert die Fahrt länger, und einiges ist heute anders"
+        outcomes: [durchsage-verstehen]
+        required_vocabulary: [Insel, Wind, zwanzig, Bus, wartet, Türen, kalte, Fahrkarten, Kasse]
+        grammar_target: "wegen + Genitiv; schon jetzt und dann nicht mehr; Aufforderungen mit Sie"
+        duration_seconds: { min: 38, max: 60 }
+        speakers: { min: 1, max: 1 }
+        register: "Durchsage, formell"
+        item_types: [audio-comprehension]
+        questions: 2
+        context_sound: "leises Schiffsgeräusch"
+      - id: ls-pruefung-b1-1-hoeren-04
+        serves: [teil1-geschenk-ilona, teil1-geschenk-sandra]
+        wave: 2
+        purpose: exam-practice
+        scenario: "Ein Kollege auf der Mailbox: Das Abschiedsgeschenk für eine Kollegin hat sich geändert"
+        outcomes: [arbeitsanweisung-verstehen]
+        required_vocabulary: [Geschenk, Ilona, Rente, Theater, Radtour, Fahrradtasche, Geld, Petra, Karte, Freitag]
+        grammar_target: "Konjunktiv II als Bitte (Könntest du …); Perfekt; deshalb mit dem Verb danach"
+        duration_seconds: { min: 37, max: 59 }
+        speakers: { min: 1, max: 1 }
+        register: "telefonisch, informell"
+        item_types: [audio-comprehension]
+        questions: 2
+        context_sound: null
+      - id: ls-pruefung-b1-1-hoeren-05
+        serves: [teil1-rueckruf-geld, teil1-rueckruf-tun]
+        wave: 2
+        purpose: exam-practice
+        scenario: "Verbraucherhinweis im Radio: Eine Firma ruft einen Wasserkocher zurück"
+        outcomes: [durchsage-verstehen]
+        required_vocabulary: [Tavello, Wasserkocher, heiß, März, Juni, Geschäft, Geld, Kassenzettel, Post]
+        grammar_target: "so … dass; Passiv Präteritum (verkauft wurden); Imperativ mit Sie; Relativsatz (ein Geschäft, das Tavello verkauft)"
+        duration_seconds: { min: 38, max: 61 }
+        speakers: { min: 1, max: 1 }
+        register: "Radio, formell"
+        item_types: [audio-comprehension]
+        questions: 2
+        context_sound: null
+      - id: ls-pruefung-b1-1-hoeren-06
+        serves: [teil2-fundbuero-meist, teil2-fundbuero-dauer, teil2-fundbuero-grund, teil2-fundbuero-kleid, teil2-fundbuero-verkauf]
+        wave: 2
+        purpose: exam-practice
+        scenario: "Führung durch das Fundbüro einer Stadt: Ein Mitarbeiter zeigt, was mit verlorenen Dingen passiert"
+        outcomes: [interview-verstehen]
+        required_vocabulary: [Fundbüro, Regenschirme, Handys, Schlüssel, halbes Jahr, ganzes Jahr, fünf Euro, Zähne, Geige, Hochzeitskleid, Taxi, Internet, Hof, Kleidung]
+        grammar_target: "Passiv (wird in den Computer eingetragen, werden verkauft); Relativsätze (die Dinge, die niemand abholt); weil- und dass-Sätze"
+        duration_seconds: { min: 148, max: 236 }
+        speakers: { min: 1, max: 1 }
+        register: "Führung, neutral, trockener Humor"
+        item_types: [audio-comprehension]
+        questions: 5
+        context_sound: null
+      - id: ls-pruefung-b1-1-hoeren-07
+        serves: [teil3-jens-anmeldung, teil3-jens-absagen, teil3-jens-angst, teil3-jens-dauer, teil3-carola-fluss, teil3-jens-preis, teil3-jens-geld]
+        wave: 2
+        purpose: exam-practice
+        scenario: "An der Bushaltestelle: Carola hat ihren Bekannten Jens in einer Quizshow im Fernsehen gesehen"
+        outcomes: [interview-verstehen]
+        required_vocabulary: [Fernsehen, Tochter, angemeldet, absagen, nervös, neun, sieben, Fluss, Elbe, Donau, Dresden, Reise, Island, Zweiter, zweitausend, Waschmaschine]
+        grammar_target: "Perfekt und Präteritum im Gespräch; Konjunktiv II (Würdest du noch einmal mitmachen?); ohne etwas zu sagen"
+        duration_seconds: { min: 146, max: 233 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, Bekannte, du, Alltagstempo"
+        item_types: [audio-comprehension]
+        questions: 7
+        context_sound: "leise Straße"
+      - id: ls-pruefung-b1-1-hoeren-08
+        serves: [teil4-eigene-kinder, teil4-eltern, teil4-stellen, teil4-frueher, teil4-putzfirma, teil4-schulzeit, teil4-unfall, teil4-dreihundert]
+        wave: 2
+        purpose: exam-practice
+        scenario: "Radiodiskussion: Sollen Schüler ihr Klassenzimmer selbst putzen? Eine Lehrerin ist dafür, ein Hausmeister dagegen"
+        outcomes: [diskussion-folgen]
+        required_vocabulary: [Japan, Klassenzimmer, Freitag, Eltern, Stellen, Firma, Müll, Brot, grüßen, Schulzeit, Arm, Wasser, Seife, Tag, dreihundert]
+        grammar_target: "Meinungen begründen (weil, deshalb, trotzdem); indirekte Fragen (wer bei uns sauber macht); Relativsätze; seit + Nebensatz"
+        duration_seconds: { min: 202, max: 323 }
+        speakers: { min: 3, max: 3 }
+        register: "Radiodiskussion, Sie, höflich, aber deutlich"
+        item_types: [audio-comprehension]
+        questions: 8
+        context_sound: null
+  - collection: pruefung-b2-1-hoeren
+    level: B2
+    artifacts:
+      - id: ls-pruefung-b2-1-hoeren-01
+        serves:
+          - teil1-ausflug-rf
+          - teil1-ausflug-wahl
+        wave: 2
+        purpose: exam-practice
+        scenario: "Zwei Kollegen im Büro: Der Ausflug am Freitag findet statt, aber statt der Schifffahrt gibt es eine Führung in einer alten Schokoladenfabrik"
+        outcomes:
+          - weitergegebenes-verstehen
+        duration_seconds:
+          min: 54
+          max: 88
+        speakers:
+          min: 2
+          max: 2
+        register: informell, Alltagstempo
+        item_types:
+          - audio-comprehension
+        questions: 2
+        context_sound: null
+      - id: ls-pruefung-b2-1-hoeren-02
+        serves:
+          - teil1-fundbuero-rf
+          - teil1-fundbuero-wahl
+        wave: 2
+        purpose: exam-practice
+        scenario: "Fundbüro der Verkehrsbetriebe am Telefon: ein Kunde sucht seinen Rucksack"
+        outcomes:
+          - was-getan-werden-muss-verstehen
+        duration_seconds:
+          min: 57
+          max: 92
+        speakers:
+          min: 2
+          max: 2
+        register: telefonisch, formell
+        item_types:
+          - audio-comprehension
+        questions: 2
+        context_sound: null
+      - id: ls-pruefung-b2-1-hoeren-03
+        serves:
+          - teil1-dampfzug-rf
+          - teil1-dampfzug-wahl
+        wave: 2
+        purpose: exam-practice
+        scenario: "Ausflugstipp im Radio: Der Dampfzug zwischen Altenfels und Moosbruck fährt wieder"
+        outcomes:
+          - was-getan-werden-muss-verstehen
+        duration_seconds:
+          min: 57
+          max: 93
+        speakers:
+          min: 1
+          max: 1
+        register: Radio, locker
+        item_types:
+          - audio-comprehension
+        questions: 2
+        context_sound: null
+      - id: ls-pruefung-b2-1-hoeren-04
+        serves:
+          - teil1-chor-rf
+          - teil1-chor-wahl
+        wave: 2
+        purpose: exam-practice
+        scenario: Zwei Bekannte sprechen über den Chor, in dem die Frau seit September singt
+        outcomes:
+          - abwaegung-verstehen
+        duration_seconds:
+          min: 53
+          max: 86
+        speakers:
+          min: 2
+          max: 2
+        register: informell, Alltagstempo
+        item_types:
+          - audio-comprehension
+        questions: 2
+        context_sound: null
+      - id: ls-pruefung-b2-1-hoeren-05
+        serves:
+          - teil1-ferienhof-rf
+          - teil1-ferienhof-wahl
+        wave: 2
+        purpose: exam-practice
+        scenario: "Vermieterin eines Ferienhofs auf dem Anrufbeantworter: Baustelle, Fahrräder, ein Kindersitz"
+        outcomes:
+          - was-getan-werden-muss-verstehen
+        duration_seconds:
+          min: 57
+          max: 93
+        speakers:
+          min: 1
+          max: 1
+        register: telefonisch, formell
+        item_types:
+          - audio-comprehension
+        questions: 2
+        context_sound: null
+      - id: ls-pruefung-b2-1-hoeren-06
+        serves:
+          - teil2-stadt
+          - teil2-nahrung
+          - teil2-stehen-bleiben
+          - teil2-fuettern
+          - teil2-stall
+          - teil2-schuhe
+        wave: 2
+        purpose: exam-practice
+        scenario: Radio-Interview mit der Biologin Vera Seidel über Füchse in der Stadt
+        outcomes:
+          - interview-verstehen
+        duration_seconds:
+          min: 225
+          max: 360
+        speakers:
+          min: 2
+          max: 2
+        register: Radio-Interview, neutral
+        item_types:
+          - audio-comprehension
+        questions: 6
+        context_sound: null
+      - id: ls-pruefung-b2-1-hoeren-07
+        serves:
+          - teil3-teurer
+          - teil3-ersatz
+          - teil3-branche
+          - teil3-umsatz
+          - teil3-einig
+          - teil3-kindheit
+        wave: 2
+        purpose: exam-practice
+        scenario: "Radio-Diskussion: Sollen Geschäfte am Sonntag öffnen? Moderator, Verkäuferin Sandra Janke, Kunde Florian Brandes"
+        outcomes:
+          - diskussion-folgen
+        duration_seconds:
+          min: 203
+          max: 326
+        speakers:
+          min: 3
+          max: 3
+        register: Radio-Diskussion, lebhaft
+        item_types:
+          - audio-comprehension
+        questions: 6
+        context_sound: null
+      - id: ls-pruefung-b2-1-hoeren-08
+        serves:
+          - teil4-sonne
+          - teil4-kutsche
+          - teil4-gleis
+          - teil4-zwei-zeiten
+          - teil4-bodensee
+          - teil4-moltke
+          - teil4-goerlitz
+          - teil4-verabredung
+        wave: 2
+        purpose: exam-practice
+        scenario: "Vortrag im Museum: Wie die Eisenbahn unsere Uhren verändert hat"
+        outcomes:
+          - interview-verstehen
+        duration_seconds:
+          min: 230
+          max: 370
+        speakers:
+          min: 1
+          max: 1
+        register: Vortrag, formell
+        item_types:
+          - audio-comprehension
+        questions: 8
+        context_sound: null
   # The sets whose audio items were written for the browser voice: practice, checkpoint and
   # placement sets that belong to no unit's recording. One recording per script, played by every
   # item written with it; the script is the items' own turns, so a recording changes no question.

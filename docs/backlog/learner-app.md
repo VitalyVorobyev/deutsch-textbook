@@ -2,6 +2,9 @@
 
 Surfaces the learner uses, and the triaged learner feedback. The format and the ID rule are in the [backlog README](README.md).
 
+- **APP-7 · At 200% text size on a phone the site header is wider than the screen.** At 390 px the
+  one-row header needs 495 px, so every page scrolls sideways. First step: let the header wrap, or
+  drop the wordmark, when it does not fit.
 - **P24-5 · Cross-links and Referenz IA, what remains.** In-page anchor navigation for the long
   reference pages, and finer per-section edges where the data supports them
   ([ADR 0001](../adrs/0001-repository-is-the-content-database.md): add the datum, never a link).

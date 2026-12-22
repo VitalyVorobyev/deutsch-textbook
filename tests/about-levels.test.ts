@@ -31,8 +31,8 @@ test('the B2 card is there, says all units are published, and types no figure by
   expect(card).toBeDefined();
   for (const words of [
     'all units published',
-    'все юниты опубликованы',
-    'усі юніти опубліковано',
+    'все уроки опубликованы',
+    'усі уроки опубліковано',
     'alle Einheiten veröffentlicht',
   ])
     expect(card).toContain(words);

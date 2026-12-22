@@ -1,0 +1,306 @@
+role: exam-practice
+title_de: "Übungssatz 1 · Lesen"
+title: { en: "Goethe-style practice set 1 — Reading", ru: "Пробный комплект 1 в формате Goethe — чтение", uk: "Пробний комплект 1 у форматі Goethe — читання" }
+# Five Teile and 30 items, in the exam's order: a blog post (richtig/falsch), two newspaper
+# articles (a/b/c), ten ads for seven people, seven opinions (ja/nein), a set of rules (a/b/c).
+# Teil 4 asks about one person at a time, so each item carries that person's opinion as its prompt.
+# Every wrong option has a place in its text that suggests it and one that rules it out.
+items:
+  # --- Teil 1: Blog, sechs Aussagen ---
+  - id: teil1-lohn
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-blog
+    instruction: &t1 { en: "Teil 1 · Read the blog post. Is the statement richtig or falsch? The exam gives about 10 minutes for these six statements.", ru: "Teil 1 · Прочитайте запись в блоге. Верно ли утверждение: richtig или falsch? На экзамене на эти шесть утверждений есть около 10 минут.", uk: "Teil 1 · Прочитайте допис у блозі. Чи правильне твердження: richtig чи falsch? На іспиті на ці шість тверджень є приблизно 10 хвилин." }
+    prompt: "Kathrin hat auf der Hütte Geld verdient."
+    options: ["Richtig", "Falsch"]
+    correct: 1
+    explain: { en: "She worked nicht für Geld, sondern nur für das Essen und ein Bett. It was work and not a holiday, but nobody paid her for it.", ru: "Она работала nicht für Geld, sondern nur für das Essen und ein Bett. Это был не отпуск, а работа, но без зарплаты: только еда и ночлег.", uk: "Вона працювала nicht für Geld, sondern nur für das Essen und ein Bett. Це справді була робота, а не відпустка, проте платили за неї лише їжею та ночівлею." }
+  - id: teil1-allein
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-blog
+    instruction: *t1
+    prompt: "Kathrin ist ohne ihre Kollegin auf die Hütte gefahren."
+    options: ["Richtig", "Falsch"]
+    correct: 0
+    explain: { en: "Svenja wollte mitfahren, but she hurt her foot two days before. Kathrin thought about staying at home as well, then went: Zum Glück bin ich trotzdem losgefahren.", ru: "Svenja wollte mitfahren — это был только план: за два дня до отъезда она повредила ногу. Катрин сначала сомневалась, но всё же поехала: Zum Glück bin ich trotzdem losgefahren.", uk: "Свеня лише збиралася їхати (wollte mitfahren), але за два дні до від'їзду пошкодила ногу. Катрін повагалася й усе-таки вирушила: Zum Glück bin ich trotzdem losgefahren." }
+  - id: teil1-kueche
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-blog
+    instruction: *t1
+    prompt: "Kathrin hat vor allem in der Küche gearbeitet."
+    options: ["Richtig", "Falsch"]
+    correct: 1
+    explain: { en: "The kitchen is what she expected: Ich hatte gedacht, dass ich in der Küche helfe. There were already enough people there, so she made beds, cleaned tables and fetched wood.", ru: "Кухня была только её ожиданием: Ich hatte gedacht, dass ich in der Küche helfe. Там людей уже хватало, и она застилала кровати, вытирала столы и носила дрова.", uk: "На кухні вона тільки сподівалася працювати: Ich hatte gedacht, dass ich in der Küche helfe. Людей там уже вистачало, тому вона стелила ліжка, витирала столи й носила дрова." }
+  - id: teil1-gaeste
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-blog
+    instruction: *t1
+    prompt: "In den ersten Tagen waren nur wenige Gäste auf der Hütte."
+    options: ["Richtig", "Falsch"]
+    correct: 0
+    explain: { en: "Kaum jemand means almost nobody: because of the rain, very few people came. All sixty places were taken only on Wednesday, when the sun came out.", ru: "Kaum jemand значит «почти никто»: из-за дождя гостей было очень мало. Все шестьдесят мест заняли только в среду, когда вышло солнце.", uk: "Kaum jemand означає «майже ніхто»: через дощ гостей було дуже мало. Усі шістдесят місць зайняли аж у середу, коли визирнуло сонце." }
+  - id: teil1-handy
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-blog
+    instruction: *t1
+    prompt: "Kathrin hat ihr Handy die ganze Woche vermisst."
+    options: ["Richtig", "Falsch"]
+    correct: 1
+    explain: { en: "Ohne mein Handy ging es mir schon nach zwei Tagen sehr gut. The only thing she missed was fresh fruit: Gefehlt hat mir nur frisches Obst.", ru: "Ohne mein Handy ging es mir schon nach zwei Tagen sehr gut — значит, без телефона она обходилась легко. Не хватало ей только свежих фруктов: Gefehlt hat mir nur frisches Obst.", uk: "Уже за два дні їй було добре й без телефону: Ohne mein Handy ging es mir schon nach zwei Tagen sehr gut. Бракувало тільки свіжих фруктів: Gefehlt hat mir nur frisches Obst." }
+  - id: teil1-sommer
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-blog
+    instruction: *t1
+    prompt: "Im nächsten Sommer möchte Kathrin länger auf der Hütte bleiben."
+    options: ["Richtig", "Falsch"]
+    correct: 0
+    explain: { en: "This time it was one week; next summer she wants to go gleich für zwei Wochen.", ru: "В этот раз она провела там неделю, а следующим летом хочет поехать gleich für zwei Wochen, то есть сразу на две.", uk: "Цього разу вона була там тиждень, а наступного літа хоче поїхати gleich für zwei Wochen, тобто одразу на два." }
+  # --- Teil 2: zwei Zeitungsartikel, je drei Fragen ---
+  - id: teil2-laden-thema
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-dorfladen
+    instruction: &t2 { en: "Teil 2 · Read the newspaper article. Which answer is correct? The exam gives about 20 minutes for both articles, with three questions on each.", ru: "Teil 2 · Прочитайте газетную статью. Какой ответ правильный? На экзамене на обе статьи, по три вопроса к каждой, есть около 20 минут.", uk: "Teil 2 · Прочитайте газетну статтю. Яка відповідь правильна? На іспиті на обидві статті, по три запитання до кожної, є приблизно 20 хвилин." }
+    prompt: "In diesem Text geht es darum, …"
+    options: ["wie die Einwohner gemeinsam ein Geschäft eröffnet haben.", "warum das alte Geschäft im Dorf schließen musste.", "wie ein Supermarkt in ein kleines Dorf gekommen ist."]
+    correct: 0
+    explain: { en: "The whole article follows the residents: they paid, rebuilt the old post office and now run a shop. The old shop closing is only the starting point, and the supermarkets thought the village was too small.", ru: "Вся статья о том, как жители сложились, перестроили старую почту и открыли магазин. Закрытие старого магазина — лишь начало истории, а супермаркеты сочли деревню слишком маленькой.", uk: "Уся стаття про те, як мешканці скинулися грішми, перебудували стару пошту й відкрили крамницю. Закриття старого магазину — лише початок історії, а супермаркети вважали село замалим." }
+  - id: teil2-laden-geld
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-dorfladen
+    instruction: *t2
+    prompt: "Das Geld für den neuen Laden kam …"
+    options: ["von den Leuten aus dem Dorf.", "von mehreren Supermärkten.", "aus dem Verkauf der alten Post."]
+    correct: 0
+    explain: { en: "Deshalb haben am Ende 240 Einwohner je 150 Euro bezahlt. The mayor asked the supermarkets, but they were not interested. The old post office was not sold: it was rebuilt and is now the shop.", ru: "Deshalb haben am Ende 240 Einwohner je 150 Euro bezahlt. Бургомистр обращался в супермаркеты, но им это было неинтересно. А старую почту не продали: её перестроили под магазин.", uk: "Deshalb haben am Ende 240 Einwohner je 150 Euro bezahlt. Бургомістр звертався до супермаркетів, але їх це не зацікавило. А стару пошту не продали: її перебудували під крамницю." }
+  - id: teil2-laden-heute
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-dorfladen
+    instruction: *t2
+    prompt: "Der Dorfladen …"
+    options: ["verkauft nur Lebensmittel aus der Umgebung.", "ist billiger als die Geschäfte in der Stadt.", "ist auch ein Ort, an dem man andere Leute trifft."]
+    correct: 2
+    explain: { en: "There are tables and a coffee machine by the till, and people sit there every morning who hardly saw each other before. Only die meisten Lebensmittel are local, and some things cost etwas mehr than in town.", ru: "У кассы стоят столики и кофемашина, и каждое утро там сидят люди, которые раньше почти не виделись. Местные продукты — это die meisten, но не все, а некоторые товары стоят etwas mehr, чем в городе.", uk: "Біля каси є столики й кавоварка, і щоранку там сидять люди, які раніше майже не бачилися. Місцевих продуктів більшість (die meisten), але не всі, а дещо коштує etwas mehr, ніж у місті." }
+  - id: teil2-schafe-grund
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-schafe
+    instruction: *t2
+    prompt: "Die Stadt hat Schafe in den Park geholt, weil …"
+    options: ["das weniger kostet als die Maschinen.", "das besser für die Natur ist.", "viele Familien sich das gewünscht haben."]
+    correct: 1
+    explain: { en: "The gardener gives the reason: die Maschinen töten viele kleine Tiere. Das wollten wir ändern. The sheep cost almost as much as the machines, and the families only started coming more often once the sheep were there.", ru: "Причину называет садовница: die Maschinen töten viele kleine Tiere. Das wollten wir ändern. Овцы стоят почти столько же, сколько машины, а семьи стали приходить чаще уже потом.", uk: "Причину пояснює садівниця: die Maschinen töten viele kleine Tiere. Das wollten wir ändern. Вівці коштують майже стільки ж, скільки машини, а родини почали приходити частіше вже згодом." }
+  - id: teil2-schafe-hunde
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-schafe
+    instruction: *t2
+    prompt: "Einige Hundebesitzer ärgern sich, weil …"
+    options: ["Hunde nicht mehr in den Park dürfen.", "ihre Hunde nicht mehr frei laufen dürfen.", "es im Park unangenehm riecht."]
+    correct: 1
+    explain: { en: "What is forbidden now is running ohne Leine; dogs may still come into the park. The smell annoyed some visitors at first, but most of them have got used to it.", ru: "Теперь собакам нельзя бегать ohne Leine, без поводка, но приходить в парк с ними по-прежнему можно. Запах вначале не нравился некоторым посетителям, но большинство к нему привыкло.", uk: "Тепер собакам не можна бігати ohne Leine, без повідка, але приходити з ними в парк можна, як і раніше. Запах спершу не подобався деяким відвідувачам, але більшість до нього звикла." }
+  - id: teil2-schafe-zukunft
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b1/pruefung-b1-1-schafe
+    instruction: *t2
+    prompt: "Was ist über das nächste Jahr bekannt?"
+    options: ["Die Stadt kauft dann eigene Schafe.", "Die Schafe bleiben dann auch im Winter.", "Es ist noch nicht sicher, ob die Schafe wiederkommen."]
+    correct: 2
+    explain: { en: "Ob die Schafe auch im nächsten Sommer in den Park kommen, ist offen — it has not been decided. This year the sheep are rented, not bought, and they go back to the farm in October.", ru: "Ob die Schafe auch im nächsten Sommer in den Park kommen, ist offen — решения ещё нет. В этом году овец взяли напрокат, а не купили, и в октябре они возвращаются на ферму.", uk: "Ob die Schafe auch im nächsten Sommer in den Park kommen, ist offen, тобто рішення ще немає. Цього року овець орендували, а не купили, і в жовтні вони повертаються на ферму." }
+  # --- Teil 3: zehn Anzeigen, sieben Personen ---
+  - id: teil3-arslan
+    type: mc
+    target_mode: reading
+    outcomes: [adjektiv-anzeige-verstehen]
+    stimulus: b1/pruefung-b1-1-anzeigen
+    instruction: &t3 { en: "Teil 3 · Seven people are planning a party. Read ads a–j: which one fits? Each ad fits one person at most. For one person no ad fits — then choose keine passende Anzeige. The exam gives about 10 minutes.", ru: "Teil 3 · Семь человек готовят праздник. Прочитайте объявления a–j: какое подходит? Каждое объявление подходит не больше чем одному человеку. Одному не подходит ни одно — тогда выберите keine passende Anzeige. На экзамене на это есть около 10 минут.", uk: "Teil 3 · Семеро людей готують свято. Прочитайте оголошення a–j: яке підходить? Кожне оголошення підходить щонайбільше одній людині. Одній не підходить жодне — тоді оберіть keine passende Anzeige. На іспиті на це є приблизно 10 хвилин." }
+    prompt: "Herr Arslan feiert mit 40 Gästen seinen 60. Geburtstag und sucht einen Raum. Seine Familie möchte das Essen selbst kochen."
+    options: &ads ["Anzeige a", "Anzeige b", "Anzeige c", "Anzeige d", "Anzeige e", "Anzeige f", "Anzeige g", "Anzeige h", "Anzeige i", "Anzeige j", "keine passende Anzeige"]
+    correct: 1
+    explain: { en: "Ad b has rooms for up to 50 guests, each with a kitchen: Um das Essen kümmern Sie sich selbst. Ad a also has room, but you may not bring your own food.", ru: "Объявление b: помещения на 50 гостей, и в каждом есть кухня — Um das Essen kümmern Sie sich selbst. В a места тоже хватит, но свою еду туда приносить нельзя.", uk: "Оголошення b: приміщення до 50 гостей, у кожному є кухня — Um das Essen kümmern Sie sich selbst. В a місця теж вистачить, але власну їжу туди приносити не можна." }
+  - id: teil3-miriam
+    type: mc
+    target_mode: reading
+    outcomes: [adjektiv-anzeige-verstehen]
+    stimulus: b1/pruefung-b1-1-anzeigen
+    instruction: *t3
+    prompt: "Miriams Sohn wird neun Jahre alt. Er möchte mit seinen Freunden feiern. Miriam muss an diesem Nachmittag arbeiten."
+    options: *ads
+    correct: 3
+    explain: { en: "Ad d takes children ab 8 Jahren, and die Eltern müssen nicht dabei sein. The farm in e is for children up to seven and wants a parent there.", ru: "Объявление d — для детей ab 8 Jahren, и die Eltern müssen nicht dabei sein. Ферма e принимает детей только до семи лет, и с ними должны быть родители.", uk: "Оголошення d — для дітей ab 8 Jahren, і die Eltern müssen nicht dabei sein. Ферма e приймає дітей лише до семи років, і разом із ними мають бути батьки." }
+  - id: teil3-pohl
+    type: mc
+    target_mode: reading
+    outcomes: [adjektiv-anzeige-verstehen]
+    stimulus: b1/pruefung-b1-1-anzeigen
+    instruction: *t3
+    prompt: "Die Firma von Frau Pohl feiert nächsten Donnerstag im Büro. Frau Pohl sucht noch jemanden, der Musik zum Tanzen macht."
+    options: *ads
+    correct: 5
+    explain: { en: "Ad f offers Musik zum Tanzen and often has dates free from Monday to Friday. The duo in g plays at company parties too, but keine Tanzmusik.", ru: "Объявление f: Musik zum Tanzen, а с понедельника по пятницу часто есть свободные дни. Дуэт g тоже играет на праздниках фирм, но keine Tanzmusik.", uk: "Оголошення f: Musik zum Tanzen, а з понеділка до п'ятниці часто є вільні дні. Дует g теж грає на святах фірм, але keine Tanzmusik." }
+  - id: teil3-vogel
+    type: mc
+    target_mode: reading
+    outcomes: [adjektiv-anzeige-verstehen]
+    stimulus: b1/pruefung-b1-1-anzeigen
+    instruction: *t3
+    prompt: "Herr Vogel möchte im August mit 50 Kollegen einen besonderen Abend erleben. Um Essen und Musik möchte er sich nicht selbst kümmern."
+    options: *ads
+    correct: 2
+    explain: { en: "On the boat in ad c both are included: Fahrt mit DJ und warmem Buffet, for 40 to 80 people, and it runs in August. The Gasthof in a cooks for you but says nothing about music.", ru: "На теплоходе из объявления c есть и то и другое: Fahrt mit DJ und warmem Buffet, на 40–80 человек, и в августе он ходит. В ресторане a гостей накормят, но музыку там не предлагают.", uk: "На теплоході з оголошення c є і те, і те: Fahrt mit DJ und warmem Buffet, на 40–80 осіб, і в серпні він ходить. У ресторані a гостей нагодують, але музики не пропонують." }
+  - id: teil3-paul
+    type: mc
+    target_mode: reading
+    outcomes: [adjektiv-anzeige-verstehen]
+    stimulus: b1/pruefung-b1-1-anzeigen
+    instruction: *t3
+    prompt: "Paul möchte seine Eltern mit einer Torte überraschen. Er arbeitet jeden Tag bis 20 Uhr, deshalb soll man ihm die Torte nach Hause bringen."
+    options: *ads
+    correct: 10
+    explain: { en: "The cakes in ad j have to be collected by 6 p.m.: wir liefern nicht. Ad h does deliver, but keine Kuchen und Desserts. So no ad fits Paul.", ru: "Торты из объявления j нужно забирать самому до 18 часов: wir liefern nicht. В h доставка есть, но keine Kuchen und Desserts. Поэтому Паулю не подходит ни одно.", uk: "Торти з оголошення j треба забирати самому до 18-ї: wir liefern nicht. В h доставка є, але keine Kuchen und Desserts. Тому Паулю не підходить жодне." }
+  - id: teil3-ines
+    type: mc
+    target_mode: reading
+    outcomes: [adjektiv-anzeige-verstehen]
+    stimulus: b1/pruefung-b1-1-anzeigen
+    instruction: *t3
+    prompt: "Zur Hochzeit von Ines kommen 100 Gäste. Sie sucht einen Ort, an dem alle zusammen essen und tanzen können."
+    options: *ads
+    correct: 0
+    explain: { en: "The hall in ad a holds 120 people, and there is food and space to dance. The boat in c also has both, but only for up to 80 people.", ru: "Зал из объявления a рассчитан на 120 человек, там кормят и есть место для танцев. На теплоходе c тоже можно поесть и потанцевать, но не больше чем 80 гостям.", uk: "Зала з оголошення a розрахована на 120 осіб, там годують і є місце для танців. На теплоході c теж можна поїсти й потанцювати, але щонайбільше 80 гостям." }
+  - id: teil3-okoye
+    type: mc
+    target_mode: reading
+    outcomes: [adjektiv-anzeige-verstehen]
+    stimulus: b1/pruefung-b1-1-anzeigen
+    instruction: *t3
+    prompt: "Familie Okoye hat 30 Gäste eingeladen und schon viel gekocht. Sie hat aber nicht genug Teller und möchte nach dem Fest nicht abwaschen."
+    options: *ads
+    correct: 8
+    explain: { en: "Ad i hires out plates and glasses and takes everything back dirty: wir waschen ab. Ad h brings food, which the family already has, and plates are not included.", ru: "Объявление i: тарелки и бокалы напрокат, а вернуть их можно немытыми — wir waschen ab. В h привозят еду, а она у семьи уже есть, и посуда туда не входит.", uk: "Оголошення i: тарілки й келихи напрокат, а повернути їх можна немитими — wir waschen ab. В h привозять їжу, а вона в родини вже є, та й посуду до неї не додають." }
+  # --- Teil 4: sieben Meinungen ---
+  - id: teil4-holger
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    instruction: &t4 { en: "Teil 4 · Readers of a magazine discuss the question: Sollen Mitarbeiter ihren Hund zur Arbeit mitbringen dürfen? Is this person in favour? Choose Ja or Nein. The exam gives about 15 minutes for all seven opinions.", ru: "Teil 4 · Читатели журнала обсуждают вопрос: Sollen Mitarbeiter ihren Hund zur Arbeit mitbringen dürfen? Этот человек за? Выберите Ja или Nein. На экзамене на все семь мнений есть около 15 минут.", uk: "Teil 4 · Читачі журналу обговорюють питання: Sollen Mitarbeiter ihren Hund zur Arbeit mitbringen dürfen? Ця людина за? Оберіть Ja або Nein. На іспиті на всі сім думок є приблизно 15 хвилин." }
+    prompt: "Holger, 51, Kassel: „Ich bin mit Hunden aufgewachsen und habe selbst zwei. Gerade deshalb lasse ich sie zu Hause, wo meine Frau sich um sie kümmert. Acht Stunden zwischen Telefonen und fremden Leuten, das ist für ein Tier kein schönes Leben. Wer das jeden Tag mit seinem Hund macht, denkt mehr an sich als an das Tier.“ – Ist Holger dafür, dass man Hunde zur Arbeit mitbringen darf?"
+    options: ["Ja", "Nein"]
+    correct: 1
+    explain: { en: "Holger has two dogs himself and leaves them at home gerade deshalb: he thinks an office is kein schönes Leben for an animal.", ru: "У Хольгера самого две собаки, и gerade deshalb он оставляет их дома: офис для животного — kein schönes Leben.", uk: "Гольґер сам має двох собак і gerade deshalb лишає їх удома: офіс для тварини — kein schönes Leben." }
+  - id: teil4-nadine
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    instruction: *t4
+    prompt: "Nadine, 34, Köln: „Ich habe keinen Hund und eigentlich auch ein bisschen Angst vor großen Tieren. Als eine Kollegin ihren Hund mitbringen wollte, war ich deshalb nicht begeistert. Aber seit er bei uns unter dem Schreibtisch liegt, ist die Stimmung viel besser. Mittags gehen wir jetzt alle zusammen raus. Das sollten andere Firmen ruhig auch einmal versuchen.“ – Ist Nadine dafür, dass man Hunde zur Arbeit mitbringen darf?"
+    options: ["Ja", "Nein"]
+    correct: 0
+    explain: { en: "Her fear of dogs describes how she felt at the start. Now die Stimmung ist viel besser, and she recommends the idea to other companies.", ru: "О страхе перед собаками она говорит в начале, но это уже в прошлом. Теперь die Stimmung ist viel besser, и она советует другим фирмам тоже попробовать.", uk: "Про страх перед собаками вона згадує на початку, але потім змінила думку. Тепер die Stimmung ist viel besser, і вона радить іншим фірмам теж спробувати." }
+  - id: teil4-dragan
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    instruction: *t4
+    prompt: "Dragan, 28, Leipzig: „Viele sagen, ein Hund stört bei der Arbeit. Komisch, über Kollegen, die den ganzen Tag laut telefonieren, beschwert sich keiner! Ich lebe allein und könnte sonst gar keinen Hund haben. Meine Arbeit schaffe ich trotzdem, und Pausen mache ich sogar regelmäßiger als früher. Schade, dass so viele Chefs noch Nein sagen.“ – Ist Dragan dafür, dass man Hunde zur Arbeit mitbringen darf?"
+    options: ["Ja", "Nein"]
+    correct: 0
+    explain: { en: "That a dog disturbs people is what others say (Viele sagen …), and Dragan disagrees. He finds it a pity that so many bosses still say no: Schade, dass so viele Chefs noch Nein sagen.", ru: "Что собака мешает, говорят другие (Viele sagen …), а Драган с ними не согласен. Он жалеет, что начальники часто против: Schade, dass so viele Chefs noch Nein sagen.", uk: "Що собака заважає, кажуть інші (Viele sagen …), а Драган із ними не згоден. Йому шкода, що керівники часто проти: Schade, dass so viele Chefs noch Nein sagen." }
+  - id: teil4-yvonne
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    instruction: *t4
+    prompt: "Yvonne, 45, Mainz: „In unserer Abteilung haben wir es ein halbes Jahr lang ausprobiert. Ich fand die beiden Hunde süß und habe oft mit ihnen gespielt. Aber genau das war das Problem: Ständig stand jemand auf, um sie zu füttern oder mit ihnen rauszugehen, und die Arbeit blieb liegen. Ich bin froh, dass unsere Chefin das wieder beendet hat.“ – Ist Yvonne dafür, dass man Hunde zur Arbeit mitbringen darf?"
+    options: ["Ja", "Nein"]
+    correct: 1
+    explain: { en: "She liked the two dogs, but the work did not get done. She is glad the experiment is over: Ich bin froh, dass unsere Chefin das wieder beendet hat.", ru: "Собаки ей нравились, но работа из-за них стояла. Она рада, что опыт закончился: Ich bin froh, dass unsere Chefin das wieder beendet hat.", uk: "Собаки їй подобалися, але робота через них не рухалася. Вона рада, що все припинили: Ich bin froh, dass unsere Chefin das wieder beendet hat." }
+  - id: teil4-emine
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    instruction: *t4
+    prompt: "Emine, 39, Bremen: „Bei uns wurde darüber abgestimmt, und fast alle waren dafür. Natürlich verstehe ich, dass die Kollegen sich freuen. Nur fragt niemand, wie es denen geht, die von Tierhaaren krank werden. Ich nehme jetzt jeden Morgen Tabletten, damit ich arbeiten kann. Gesundheit muss doch wichtiger sein als ein bisschen Spaß.“ – Ist Emine dafür, dass man Hunde zur Arbeit mitbringen darf?"
+    options: ["Ja", "Nein"]
+    correct: 1
+    explain: { en: "Almost everyone voted for it, but those were her colleagues. Emine needs tablets because of the animal hair, and for her health comes first: Gesundheit muss doch wichtiger sein.", ru: "Почти все проголосовали за, но это её коллеги. Самой Эмине из-за шерсти приходится пить таблетки, и для неё важнее здоровье: Gesundheit muss doch wichtiger sein.", uk: "Майже всі проголосували за, але то її колеги. Самій Еміне через шерсть доводиться пити таблетки, і здоров'я для неї важливіше: Gesundheit muss doch wichtiger sein." }
+  - id: teil4-rolf
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    instruction: *t4
+    prompt: "Rolf, 60, Ulm: „Natürlich geht das nicht überall, in einem Krankenhaus oder in einer Küche zum Beispiel. Und ein Hund, der ständig laut ist, muss zu Hause bleiben. Aber wenn es klare Regeln gibt und das Tier ruhig ist, sehe ich keinen Grund, es zu verbieten. In meiner alten Firma hat das jahrelang wunderbar funktioniert.“ – Ist Rolf dafür, dass man Hunde zur Arbeit mitbringen darf?"
+    options: ["Ja", "Nein"]
+    correct: 0
+    explain: { en: "The hospital and the noisy dog are exceptions. With clear rules he sees keinen Grund, es zu verbieten.", ru: "Больница и шумная собака — это исключения. Если есть ясные правила, он не видит причин запрещать: ich sehe keinen Grund, es zu verbieten.", uk: "Лікарня й галасливий собака — це винятки. Якщо є чіткі правила, він не бачить причин забороняти: ich sehe keinen Grund, es zu verbieten." }
+  - id: teil4-tobias
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    instruction: *t4
+    prompt: "Tobias, 31, Kiel: „Unser Chef war lange dagegen. Er meinte, dass Kunden so ein Büro nicht ernst nehmen. Dann musste er seinen eigenen Hund einmal mitbringen, weil seine Frau krank war. Seitdem ist es erlaubt, und kein einziger Kunde hat sich beschwert. Mich hat das nicht überrascht. Oft haben die Leute nur Angst vor etwas Neuem.“ – Ist Tobias dafür, dass man Hunde zur Arbeit mitbringen darf?"
+    options: ["Ja", "Nein"]
+    correct: 0
+    explain: { en: "It was the boss who was against it at first, not Tobias. No customer has complained, and that did not surprise him; people are often just afraid of something new.", ru: "Против сначала был начальник, а не Тобиас. Ни один клиент не пожаловался, и Тобиаса это не удивило: по его мнению, люди часто просто боятся нового.", uk: "Проти спершу був керівник, а не Тобіас. Жоден клієнт не поскаржився, і Тобіаса це не здивувало: на його думку, люди часто просто бояться нового." }
+  # --- Teil 5: Regeln, vier Fragen ---
+  - id: teil5-kosten
+    type: mc
+    target_mode: reading
+    outcomes: [pflichten-verstehen]
+    stimulus: b1/pruefung-b1-1-leihladen
+    instruction: &t5 { en: "Teil 5 · You would like to borrow something from the lending shop. Read the rules. Which answer is correct? The exam gives about 10 minutes.", ru: "Teil 5 · Вы хотите взять что-нибудь в прокате. Прочитайте правила. Какой ответ правильный? На экзамене на это есть около 10 минут.", uk: "Teil 5 · Ви хочете взяти щось у прокаті. Прочитайте правила. Яка відповідь правильна? На іспиті на це є приблизно 10 хвилин." }
+    prompt: "Mitglieder des Leihladens …"
+    options: ["müssen in der Stadt Lindstadt wohnen.", "müssen für jedes Gerät 30 Euro Kaution zahlen.", "zahlen einmal im Jahr und können dann ausleihen."]
+    correct: 2
+    explain: { en: "Members pay 24 euros a year, and Das Ausleihen selbst kostet dann nichts mehr. The deposit is only for machines with a red dot, and people from the surrounding area may join too.", ru: "Взнос — 24 евро в год, а дальше Das Ausleihen selbst kostet dann nichts mehr. Залог нужен только для приборов с красной точкой, а жить можно и в окрестностях города.", uk: "Внесок — 24 євро на рік, а далі Das Ausleihen selbst kostet dann nichts mehr. Застава потрібна лише для приладів із червоною крапкою, а жити можна й в околицях міста." }
+  - id: teil5-dauer
+    type: mc
+    target_mode: reading
+    outcomes: [pflichten-verstehen]
+    stimulus: b1/pruefung-b1-1-leihladen
+    instruction: *t5
+    prompt: "Man kann etwas zwei Wochen lang behalten, wenn …"
+    options: ["kein anderer es haben möchte.", "man einen Euro pro Tag bezahlt.", "man nur ein einziges Ding ausleiht."]
+    correct: 0
+    explain: { en: "Wenn niemand darauf wartet, können Sie die Zeit einmal um eine Woche verlängern. The euro a day is the charge for bringing something back late, and three is only the largest number you may borrow at once.", ru: "Wenn niemand darauf wartet, können Sie die Zeit einmal um eine Woche verlängern. Евро в день платят за опоздание, а число три означает лишь, сколько вещей можно взять сразу.", uk: "Wenn niemand darauf wartet, können Sie die Zeit einmal um eine Woche verlängern. Євро на день платять за запізнення, а число три означає лише, скільки речей можна взяти одразу." }
+  - id: teil5-kaputt
+    type: mc
+    target_mode: reading
+    outcomes: [pflichten-verstehen]
+    stimulus: b1/pruefung-b1-1-leihladen
+    instruction: *t5
+    prompt: "Wenn ein Gerät kaputtgeht, …"
+    options: ["soll man es zuerst selbst reparieren.", "soll man den Laden gleich informieren.", "muss man die Reparatur immer bezahlen."]
+    correct: 1
+    explain: { en: "Sagen Sie uns sofort Bescheid means: tell us straight away. You should not repair anything yourself, and you pay only if you used the machine wrongly.", ru: "Sagen Sie uns sofort Bescheid значит «сразу сообщите нам». Чинить самому нельзя, а платить нужно, только если вы неправильно пользовались прибором.", uk: "Sagen Sie uns sofort Bescheid означає «одразу повідомте нас». Лагодити самому не можна, а платити треба, лише якщо ви неправильно користувалися приладом." }
+  - id: teil5-abgeben
+    type: mc
+    target_mode: reading
+    outcomes: [pflichten-verstehen]
+    stimulus: b1/pruefung-b1-1-leihladen
+    instruction: *t5
+    prompt: "Wer dem Leihladen etwas geben möchte, …"
+    options: ["soll vorher Kontakt aufnehmen.", "kann es vor die Tür stellen.", "kann auch einen Tisch bringen."]
+    correct: 0
+    explain: { en: "Melden Sie sich bitte immer, bevor Sie etwas bringen — the storeroom is small. Nothing may be left at the door, and a table is furniture: Möbel können wir nicht annehmen.", ru: "Melden Sie sich bitte immer, bevor Sie etwas bringen: склад маленький. Оставлять вещи у двери нельзя, а стол — это мебель, её не принимают: Möbel können wir nicht annehmen.", uk: "Melden Sie sich bitte immer, bevor Sie etwas bringen: склад маленький. Лишати речі під дверима не можна, а стіл — це меблі, їх не приймають: Möbel können wir nicht annehmen." }

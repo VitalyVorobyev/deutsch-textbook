@@ -7,13 +7,14 @@ import GoetheExamSimulator from '../../components/pruefung/GoetheExamSimulator';
 import { builtExamManifest } from '../../lib/exam-materials';
 import UebungsSaetze from '../../components/pruefung/UebungsSaetze';
 import { uebungssaetze } from '../../lib/exam-practice';
-import { GOETHE_EXAMS } from '../../lib/pruefung';
+import { GOETHE_EXAMS, type GoetheExam } from '../../lib/pruefung';
+import { MODULE_LABEL } from '../../components/pruefung/shared';
 
 export function getStaticPaths() {
   return GOETHE_EXAMS.map((exam) => ({ params: { level: exam.level }, props: { exam } }));
 }
 
-const { exam } = Astro.props as { exam: (typeof GOETHE_EXAMS)[number] };
+const { exam } = Astro.props as { exam: GoetheExam };
 const level = exam.level;
 // The course's own Goethe-style sets — committed, repeatable, and present in
 // every build, unlike the official sets above them.
@@ -42,6 +43,39 @@ const documents = Object.fromEntries(
       {exam.subtitle && <span class="block text-base font-medium text-stone-500 sm:inline sm:text-lg dark:text-stone-400"> · {exam.subtitle}</span>}
     </h1>
   </header>
+
+  {
+    exam.aufbau && (
+      <section aria-labelledby="aufbau" data-exam-aside class="mb-12">
+        <h2 id="aufbau" lang="de" class="text-lg font-bold">Aufbau der Prüfung</h2>
+        <p class="mb-4 mt-1 max-w-prose text-sm text-stone-500 dark:text-stone-400">
+          <span class="lang-en">Four modules with up to 100 points each. You pass each module on its own, with at least 60 points, and you can take or repeat it separately. In Lesen and Hören that is 18 of 30 tasks.</span>
+          <span class="lang-ru">Четыре модуля, за каждый можно получить до 100 баллов. Каждый модуль засчитывается отдельно, если набрано не меньше 60 баллов, и сдавать или пересдавать его тоже можно отдельно. В Lesen и Hören это 18 заданий из 30.</span>
+          <span class="lang-uk">Чотири модулі, за кожен можна отримати до 100 балів. Кожен модуль зараховують окремо, якщо набрано щонайменше 60 балів, і складати чи перескладати його теж можна окремо. У Lesen і Hören це 18 завдань із 30.</span>
+          <span class="lang-de">Vier Module mit je höchstens 100 Punkten. Jedes Modul bestehst du für sich, mit mindestens 60 Punkten, und du kannst es einzeln ablegen oder wiederholen. In Lesen und Hören sind das 18 von 30 Aufgaben.</span>
+        </p>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {exam.aufbau.map((part) => (
+            <li class="rounded-lg border border-stone-200 bg-white p-4 dark:border-stone-700 dark:bg-stone-800">
+              <h3 lang="de" class="font-semibold">{MODULE_LABEL[part.modul]}</h3>
+              <p lang="de" class="mt-0.5 text-sm text-stone-600 dark:text-stone-300">
+                {part.dauer}
+                <span class="block">
+                  {part.teile} Teile{part.aufgaben && ` · ${part.aufgaben} Aufgaben`}
+                </span>
+              </p>
+              <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                <span class="lang-en">{part.inhalt.en}</span>
+                <span class="lang-ru">{part.inhalt.ru}</span>
+                <span class="lang-uk">{part.inhalt.uk}</span>
+                <span class="lang-de">{part.inhalt.de}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
   <section aria-labelledby="official">
     <h2 id="official" lang="de" class="text-lg font-bold">Offizielle Übungssätze</h2>

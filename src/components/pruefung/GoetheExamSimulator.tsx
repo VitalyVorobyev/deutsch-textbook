@@ -5,8 +5,8 @@
  * matters most here: **absence**. The official materials never enter the repository
  * (ADR 0009), so a build made anywhere but the owner's machine serves no manifest at all.
  * That is the normal case, not an error case: the island says plainly that the materials are
- * not on this device and names the command that would put them there. No spinner theatre, no
- * player with nothing behind it.
+ * not on this device and where goethe.de offers them; how they are put on a device is in
+ * docs/architecture/exam-trainer.md. No spinner theatre, no player with nothing behind it.
  *
  * The only writes are finished runs and their self-assessment (`useExamRuns`), kept in the
  * profile store and synced with the snapshot (ADR 0028) as what the learner produced and the
@@ -36,9 +36,12 @@ import {
   type ExamRun,
   type GoetheExamRun,
 } from '../../lib/exam-runs';
+import { pick } from '../../lib/prefs';
 import { getActiveProfileId } from '../../lib/profile';
+import { officialPracticeUrl } from '../../lib/pruefung';
 import { logExamRuns } from '../../lib/store';
 import { withBase } from '../../lib/url';
+import { useExplainLang } from '../hooks';
 import ProgressLoadError from '../ProgressLoadError';
 import ExamFullRun from './ExamFullRun';
 import ExamPractice from './ExamPractice';
@@ -59,6 +62,16 @@ import {
   type ExamMode,
 } from './shared';
 import { useExamRuns } from './useExamRuns';
+
+/** Explanation-language strings (docs/adrs/0005-explanation-languages.md). */
+const UI = {
+  absent: {
+    en: 'The official sets open here only where their files have been stored on the device. The Goethe-Institut offers them free of charge on its website. The course’s own practice sets on this page work everywhere.',
+    ru: 'Официальные комплекты открываются здесь только там, где их файлы сохранены на устройстве. Гёте-Институт предлагает их бесплатно на своём сайте. Собственные задания курса на этой странице работают везде.',
+    uk: 'Офіційні комплекти відкриваються тут лише там, де їхні файли збережено на пристрої. Ґете-Інститут пропонує їх безкоштовно на своєму сайті. Власні завдання курсу на цій сторінці працюють усюди.',
+    de: 'Die offiziellen Übungssätze öffnen sich hier nur, wenn ihre Dateien auf dem Gerät gespeichert sind. Das Goethe-Institut bietet sie auf seiner Website kostenlos an. Die eigenen Übungen des Kurses auf dieser Seite funktionieren überall.',
+  },
+} as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 type Load =
   | { status: 'loading' }
@@ -111,7 +124,8 @@ function AbsentRuns({ runs }: { runs: GoetheExamRun[] }) {
 
 /** The absence state; a level's kept runs open from a toggle in its title row, so a card with
  * history is no taller than one without until the learner asks for the list. */
-function AbsenceCard({ runs }: { runs: GoetheExamRun[] }) {
+function AbsenceCard({ runs, level }: { runs: GoetheExamRun[]; level?: string }) {
+  const lang = useExplainLang();
   const [open, setOpen] = useState(false);
   return (
     <div lang="de" className={`${CARD} p-6`}>
@@ -130,17 +144,19 @@ function AbsenceCard({ runs }: { runs: GoetheExamRun[] }) {
           </button>
         )}
       </div>
-      <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
-        Sie bleiben absichtlich lokal: Dateien ablegen,{' '}
-        <code className="rounded bg-stone-100 px-1 py-0.5 text-xs dark:bg-stone-900">
-          bun run exam:ingest
-        </code>{' '}
-        ausführen — die Anleitung steht in{' '}
-        <code className="rounded bg-stone-100 px-1 py-0.5 text-xs dark:bg-stone-900">
-          docs/architecture/exam-trainer.md
-        </code>
-        .
+      <p lang={lang} className="mt-2 text-sm text-stone-500 dark:text-stone-400">
+        {pick(lang, UI.absent)}
       </p>
+      {level && (
+        <a
+          href={officialPracticeUrl(level)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center text-sm font-medium text-sky-700 hover:underline dark:text-sky-400"
+        >
+          Offizielle Übungssätze auf goethe.de ↗
+        </a>
+      )}
       {open && runs.length > 0 && <AbsentRuns runs={runs} />}
     </div>
   );
@@ -305,7 +321,7 @@ export default function GoetheExamSimulator({
     return (
       <>
         {loadError}
-        <AbsenceCard runs={goetheRunsOfLevel(history, level)} />
+        <AbsenceCard runs={goetheRunsOfLevel(history, level)} level={level} />
       </>
     );
   }

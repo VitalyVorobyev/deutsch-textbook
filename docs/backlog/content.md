@@ -59,8 +59,11 @@ Course content: articles, items, probes, vocabulary, readings and their language
   place for *nicht* only, because the tag names *nicht* and an adverb under it would be a false
   tag. First step: wait for a second item showing the slip, then decide the tag it belongs to
   ([focus-tags.md](../authoring/focus-tags.md)).
-- **CON-5 · Original B1 practice sets.** `/pruefung/b1` serves the official sets only where the
-  materials are local, so a clean build has nothing to practise there.
+- **CON-20 · The A1 exam gets new speaking material in 2027.** The Goethe-Institut's practice set for
+  *Start Deutsch 1* is said to announce a new design for the speaking part, used beside the old one from
+  1 January to 31 March 2027 and alone from 1 April (`sd_1_uebungssatz01.pdf` on goethe.de, read as
+  a search summary only; the site refuses automated requests). First step: open the PDF in a
+  browser and compare it with the speaking part of `content/exercises/a1/pruefung-*`.
 - **CON-10 · Roll the task shape out** ([ADR 0016](../adrs/0016-lessons-are-tasks-and-a-cast-carries-them.md)).
   Every B2 unit is written as tasks; below B2 two topics are converted. `a2/freunde-feste-aufgabe`
   is a bakery scene with Lena and Mira.

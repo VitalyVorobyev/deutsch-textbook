@@ -1219,8 +1219,21 @@ export const listeningPlanArtifactSchema =
  * share one script.
  */
 export const listeningCollectionArtifactSchema = listeningPlanArtifactFields
-  .extend({ serves: z.array(slug).min(1) })
-  .superRefine(checkPlanArtifact);
+  .extend({
+    serves: z.array(slug).min(1),
+    // The course's own scenes ask at most six questions. An exam practice set asks what the exam
+    // asks: B1 has seven on the conversation in Hören Teil 3 and eight on the discussion in Teil 4.
+    questions: z.number().int().min(1).max(8).default(3),
+  })
+  .superRefine((artifact, ctx) => {
+    checkPlanArtifact(artifact, ctx);
+    if (artifact.questions > 6 && artifact.purpose !== 'exam-practice')
+      ctx.addIssue({
+        code: 'custom',
+        path: ['questions'],
+        message: 'only an exam-practice recording may carry more than six questions',
+      });
+  });
 
 export const listeningPlanSchema = z.object({
   version: z.literal(1),
@@ -1346,6 +1359,28 @@ export type ReadingAudioArtifact = z.infer<typeof readingAudioArtifactSchema>;
 // Visual documents (content/documents/<level>/<id>.yaml)
 // ---------------------------------------------------------------------------
 
+/** One of several texts in a document: an ad, a forum statement, a headed rule. */
+const documentPartSchema = z.strictObject({
+  /** the letter an item answers with ("Anzeige c") */
+  letter: z
+    .string()
+    .regex(/^[a-z]$/)
+    .optional(),
+  heading: z.string().min(1).optional(),
+  /** its paragraphs */
+  text: z.array(z.string().min(1)).min(1),
+});
+
+/**
+ * A text shown beside its questions, in one of two forms.
+ *
+ * With an `asset` it is a picture, because its layout is part of what is read (a form, a
+ * timetable, a store directory); `transcript` is the picture's text, line by line.
+ *
+ * Without one the app sets the text itself (a blog, an article, ads, rules), so that it wraps,
+ * grows with the font size and is read out as text: `byline` and `title_de` stand above it, and
+ * `transcript` is its paragraphs and lettered or headed parts.
+ */
 export const visualDocumentSchema = z
   .object({
     /** the owning topic; absent for a document only level-owned sets use, such as an exam's */
@@ -1364,9 +1399,17 @@ export const visualDocumentSchema = z
       'article',
     ]),
     sourceClass: z.enum(['real', 'adapted', 'simulated']),
-    asset: z.string().min(1),
+    asset: z.string().min(1).optional(),
     description: bilingualSchema,
-    transcript: z.array(z.string().min(1)).min(1),
+    /** name of the publication or blog, and the date; only for a document without an asset */
+    byline: z.string().min(1).optional(),
+    transcript: z
+      .array(
+        z.union([z.string().min(1), documentPartSchema], {
+          error: 'must be a paragraph or a part { letter?, heading?, text: [paragraphs] }',
+        }),
+      )
+      .min(1),
     attribution: z.string().min(1).optional(),
     license: z.string().min(1).optional(),
   })
@@ -1377,6 +1420,38 @@ export const visualDocumentSchema = z
         message: 'real/adapted documents require attribution and license',
       });
     }
+    const parts = document.transcript.filter((entry) => typeof entry !== 'string');
+    if (document.asset) {
+      if (document.byline !== undefined || parts.length > 0)
+        ctx.addIssue({
+          code: 'custom',
+          message:
+            'byline and parts are for a document the app sets as text; a picture has them drawn in it',
+        });
+      return;
+    }
+    if (parts.some((part) => !part.letter && !part.heading))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['transcript'],
+        message: 'a part needs a letter or a heading; plain text is a paragraph',
+      });
+    // An item names a part by its letter, so a gap or a repeat is an item that points nowhere.
+    if (
+      parts.some((part) => part.letter) &&
+      parts.some((part, index) => part.letter !== String.fromCharCode(97 + index))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['transcript'],
+        message: 'the letters of the parts must run a, b, c … over every part',
+      });
+    if (document.transcript.some((entry) => typeof entry === 'string' && /^[a-z]\)\s/.test(entry)))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['transcript'],
+        message: 'a lettered text is a part { letter, heading, text }, not a paragraph "a) …"',
+      });
   });
 export type VisualDocument = z.infer<typeof visualDocumentSchema>;
 

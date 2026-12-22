@@ -20,6 +20,7 @@ maintenance cost exceeds its learning job.
 | Need | Use | Do not use |
 | --- | --- | --- |
 | Extract facts from a form, listing, receipt or notice | `content/documents/` stimulus, visible during its task | A prose description of a document |
+| Read a blog, an article, ads or rules for a task | `content/documents/` without an `asset`, set as text | A picture of running text |
 | Explain a spatial or temporal relation | Semantic HTML/SVG or a controlled generated scene | Decorative character art |
 | Provide dense lookup | `/referenz` projection from canonical data | A second hand-maintained copy |
 | Add culture, place or history | Reviewed `content/discovery/` article | A fact list or stereotype |
@@ -32,6 +33,21 @@ maintenance cost exceeds its learning job.
   originality or copyrightability.
 - Generated raster artwork contains no load-bearing words, arrows, article forms or case labels.
   Exact instructional information belongs to HTML/SVG.
+- **A document is a picture only when its layout is part of what is read** (a form, a timetable, a
+  store directory, a notice). It then has an `asset`, and its `transcript` is the picture's text,
+  line by line. A blog, an article, ads, forum statements or rules have no `asset`: the app sets
+  them as text, so they wrap, grow with the font size and are read out. Such a file needs no
+  provenance row. Its shape (`visualDocumentSchema`, validator-enforced):
+
+  ```yaml
+  title_de: "Wir feiern! Räume, Musik, Essen" # printed as the heading
+  byline: "Lindstädter Zeitung · 19. Juli" # optional: name of the paper or blog, date
+  transcript:
+    - "A paragraph is a string."
+    - letter: a # optional; the letters run a, b, c … over every part, or no part has one
+      heading: "Gasthof Zur Linde" # a part needs a letter or a heading
+      text: ["Its paragraphs."]
+  ```
 - A document remains visible while its questions are answered. Viewing it is input, never evidence.
 - Preserve the source’s communicative shape while removing accidental difficulty that is unrelated
   to the outcome.

@@ -43,7 +43,6 @@ row of them, and each leaves `main` complete. A finished step is deleted here; `
    structure does not (`bun run progress:audit --profile vitaly`, the `translate` score and the
    *readable competences at ≥80%* lines). Next: sessions that
    lean toward production where selection is already safe.
-3. **Exam practice** at B1 and B2 with original sets (CON-5).
 
 ### Next
 

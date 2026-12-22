@@ -219,10 +219,13 @@ const openDemoSet = async (module: RegExp, mode: RegExp) => {
 describe('absence', () => {
   test('a build without the materials gets the absence card, not a spinner', async () => {
     serveManifest(false, null);
-    render(<GoetheExamSimulator />);
+    const { container } = render(<GoetheExamSimulator level="b2" />);
     expect(await screen.findByText(/nicht vorhanden/)).toBeTruthy();
-    expect(screen.getByText(/exam:ingest/)).toBeTruthy();
-    expect(screen.getByText(/exam-trainer\.md/)).toBeTruthy();
+    // It speaks to a learner: where the sets are, never how a developer installs them.
+    expect(screen.getByRole('link', { name: /goethe\.de/ }).getAttribute('href')).toBe(
+      'https://www.goethe.de/de/spr/prf/ueb/pb2.html',
+    );
+    expect(container.textContent).not.toMatch(/bun run|\.md/);
   });
 
   test('a build that knows it has no materials does not ask for them', async () => {

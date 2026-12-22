@@ -918,7 +918,7 @@ for (const file of listFiles(join(CONTENT, 'documents'), '.yaml')) {
     .join('/')
     .replace(/\.yaml$/, '');
   documents.set(id, { file: rel(file), data });
-  if (!existsSync(join(ROOT, 'public', data.asset.replace(/^\//, ''))))
+  if (data.asset && !existsSync(join(ROOT, 'public', data.asset.replace(/^\//, ''))))
     fail(rel(file), `asset "${data.asset}" does not exist under public/`);
 }
 

@@ -1,0 +1,203 @@
+role: exam-practice
+title_de: "Übungssatz 1 · Sprechen"
+title: { en: "Goethe-style practice set 1 — Speaking", ru: "Пробный комплект 1 в формате Goethe — говорение", uk: "Пробний комплект 1 у форматі Goethe — говоріння", de: "Übungssatz 1 im Goethe-Format — Sprechen" }
+# The exam's two Teile: a talk of about four minutes on one of two topics, then a question about it
+# (44 points), and a discussion of about five minutes with a partner (40 points). Pronunciation
+# counts over both (16 points). The two topics of Teil 1 are two items: the learner does one of
+# them. The partner's lines stand in the prompt of Teil 2 and as a dialogue in its model.
+items:
+  - id: teil1-thema-a-instrument
+    type: speak
+    mode: spoken-production
+    target_mode: spoken-production
+    outcomes: [vor-und-nachteile-abwaegen]
+    instruction: &t1
+      en: "Teil 1 · 44 of 100 points. In the exam you choose one of two topics and have 15 minutes to prepare both parts. Speak freely for about four minutes, with an introduction, a main part and a conclusion. Then answer a question from your partner."
+      ru: "Teil 1 · 44 из 100 баллов. На экзамене вы выбираете одну из двух тем, на подготовку обеих частей даётся 15 минут. Говорите свободно около четырёх минут: вступление, основная часть, заключение. Потом ответьте на вопрос партнёра."
+      uk: "Teil 1 · 44 зі 100 балів. На іспиті ви обираєте одну з двох тем, на підготовку обох частин дається 15 хвилин. Говоріть вільно близько чотирьох хвилин: вступ, основна частина, висновок. Потім дайте відповідь на запитання партнера."
+      de: "Teil 1 · 44 von 100 Punkten. In der Prüfung wählst du eins von zwei Themen und hast 15 Minuten Zeit, um beide Teile vorzubereiten. Sprich etwa vier Minuten frei, mit Einleitung, Hauptteil und Schluss. Beantworte danach eine Frage deines Partners."
+    prompt:
+      en: |-
+        Topic A: „Als Erwachsener ein Instrument lernen“
+        1. Describe several ways to learn an instrument.
+        2. Describe one of them in more detail.
+        3. Name advantages and disadvantages and give your opinion.
+        Your partner asks afterwards: „Und was würdest du jemandem raten, der meint, er ist nicht musikalisch?“
+      ru: |-
+        Тема A: „Als Erwachsener ein Instrument lernen“
+        1. Опишите несколько способов научиться играть на инструменте.
+        2. Об одном из них расскажите подробнее.
+        3. Назовите преимущества и недостатки и скажите, что думаете вы сами.
+        Потом партнёр спрашивает: „Und was würdest du jemandem raten, der meint, er ist nicht musikalisch?“
+      uk: |-
+        Тема A: „Als Erwachsener ein Instrument lernen“
+        1. Опишіть кілька способів навчитися грати на інструменті.
+        2. Про один із них розкажіть докладніше.
+        3. Назвіть переваги й недоліки та скажіть, що думаєте ви самі.
+        Потім партнер запитує: „Und was würdest du jemandem raten, der meint, er ist nicht musikalisch?“
+      de: |-
+        Thema A: „Als Erwachsener ein Instrument lernen“
+        1. Beschreib mehrere Möglichkeiten, ein Instrument zu lernen.
+        2. Beschreib eine davon genauer.
+        3. Nenn Vor- und Nachteile und sag deine Meinung dazu.
+        Danach fragt dein Partner: „Und was würdest du jemandem raten, der meint, er ist nicht musikalisch?“
+    goal:
+      en: "Your listeners can follow the talk without seeing your notes and know at the end what you think."
+      ru: "Слушатели понимают доклад, не видя ваших заметок, и в конце знают, что думаете вы."
+      uk: "Слухачі розуміють доповідь, не бачачи ваших нотаток, і наприкінці знають, що думаєте ви."
+      de: "Deine Zuhörer können dem Vortrag folgen, ohne deine Notizen zu sehen, und wissen am Ende, was du denkst."
+    checklist: &t1check
+      - { en: "Erfüllung: you dealt with all three points and spoke for about four minutes.", ru: "Erfüllung: вы раскрыли все три пункта и говорили около четырёх минут.", uk: "Erfüllung: ви розкрили всі три пункти й говорили близько чотирьох хвилин.", de: "Erfüllung: Du bist auf alle drei Punkte eingegangen und hast etwa vier Minuten gesprochen." }
+      - { en: "Kohärenz: you announced each new part, and the talk had an introduction and a conclusion.", ru: "Kohärenz: вы объявляли каждую новую часть, были вступление и заключение.", uk: "Kohärenz: ви оголошували кожну нову частину, були вступ і висновок.", de: "Kohärenz: Du hast jeden neuen Teil angekündigt, und es gab Einleitung und Schluss." }
+      - { en: "Wortschatz und Strukturen: you used exact words and also longer sentences, and corrected yourself when needed.", ru: "Wortschatz und Strukturen: вы подбирали точные слова, строили и длинные предложения, при необходимости исправлялись.", uk: "Wortschatz und Strukturen: ви добирали точні слова, будували й довгі речення, за потреби виправлялися.", de: "Wortschatz und Strukturen: Du hast genaue Wörter und auch längere Sätze benutzt und dich verbessert, wenn es nötig war." }
+      - { en: "Aussprache: you spoke clearly, with pauses between the parts.", ru: "Aussprache: вы говорили отчётливо, с паузами между частями.", uk: "Aussprache: ви говорили чітко, з паузами між частинами.", de: "Aussprache: Du hast deutlich gesprochen und zwischen den Teilen Pausen gemacht." }
+      - { en: "Questions: you answered your partner's question directly and gave a reason.", ru: "Вопросы: вы прямо ответили на вопрос партнёра и обосновали ответ.", uk: "Запитання: ви прямо відповіли на запитання партнера й обґрунтували відповідь.", de: "Fragen: Du hast die Frage deines Partners direkt beantwortet und deine Antwort begründet." }
+    model_answer: |-
+      Guten Tag, ich möchte heute darüber sprechen, wie man als Erwachsener ein Instrument lernen kann. Zuerst stelle ich verschiedene Möglichkeiten vor, dann beschreibe ich eine davon genauer, und zum Schluss gehe ich auf die Vor- und Nachteile ein.
+
+      Wer mit dreißig oder fünfzig noch anfangen will, hat heute viel mehr Möglichkeiten als früher. Der klassische Weg ist der Einzelunterricht, entweder an einer Musikschule oder bei einem privaten Lehrer. Viele Volkshochschulen bieten außerdem Kurse in kleinen Gruppen an. Man kann aber auch ganz allein lernen, mit einer App oder mit Videos im Internet. Und schließlich gibt es Vereine, etwa ein Blasorchester, in denen Anfänger das Instrument sogar leihen dürfen.
+
+      Genauer möchte ich über den Einzelunterricht reden, weil ich ihn aus eigener Erfahrung kenne. Vor zwei Jahren habe ich mit dem Klavier begonnen. Einmal pro Woche gehe ich für eine halbe Stunde zu meiner Lehrerin. Sie hört sofort, wenn etwas nicht stimmt, und zeigt mir, woran es liegt. Meistens ist es die linke Hand. Zu Hause übe ich fast jeden Abend zwanzig Minuten, und zwar mit Kopfhörern, damit sich die Nachbarn nicht beschweren. Am Anfang war ich ungeduldig, denn im Kopf wusste ich genau, wie das Stück klingen sollte, aber meine Finger waren viel zu langsam. Inzwischen spiele ich einfache Lieder, und das macht mich ziemlich stolz.
+
+      Damit komme ich zu den Vor- und Nachteilen. Für den Unterricht bei einer Lehrerin spricht, dass man Fehler früh bemerkt und einen festen Termin hat. Ohne diesen Termin hätte ich wahrscheinlich längst aufgehört. Der größte Nachteil ist der Preis: Ich bezahle im Monat ungefähr neunzig Euro. Eine App ist deutlich billiger, und man kann üben, wann man will. Dafür merkt sie nicht, dass man falsch sitzt. In der Gruppe wiederum lernt man Leute kennen, muss aber auf die anderen warten oder kommt selbst nicht mit.
+
+      Meiner Meinung nach lohnt es sich in jedem Alter, ein Instrument zu lernen, selbst wenn man nie auf einer Bühne stehen wird. Man vergisst dabei die Arbeit und lernt, mit kleinen Schritten zufrieden zu sein. Wer unsicher ist, sollte ein Instrument erst einmal leihen und ein paar Stunden nehmen, bevor er viel Geld ausgibt. Damit bin ich am Ende. Vielen Dank fürs Zuhören! Habt ihr Fragen?
+
+      – Und was würdest du jemandem raten, der meint, er ist nicht musikalisch?
+
+      – Das habe ich von mir auch gedacht. Ich würde ihm raten, es drei Monate lang zu versuchen und sich nicht mit anderen zu vergleichen. Oft fehlt es gar nicht am Talent, sondern an der Zeit zum Üben.
+    explain:
+      en: "Each part is announced before it begins: Genauer möchte ich über … reden, Damit komme ich zu den Vor- und Nachteilen. The third point asks for advantages and disadvantages, so the model compares the lessons with the app and the group instead of listing one after the other. It is one possible talk, not a text to learn by heart."
+      ru: "Каждая часть объявлена заранее: Genauer möchte ich über … reden, Damit komme ich zu den Vor- und Nachteilen. В третьем пункте нужны плюсы и минусы, поэтому уроки сравниваются с приложением и группой, а не просто перечисляются. Это один из возможных докладов, заучивать его не нужно."
+      uk: "Кожну частину оголошено заздалегідь: Genauer möchte ich über … reden, Damit komme ich zu den Vor- und Nachteilen. У третьому пункті потрібні плюси й мінуси, тож уроки порівнюються із застосунком і групою, а не просто перелічуються. Це одна з можливих доповідей, учити її напам'ять не треба."
+      de: "Jeder Teil wird angekündigt: Genauer möchte ich über … reden, Damit komme ich zu den Vor- und Nachteilen. Beim dritten Punkt vergleicht das Muster den Unterricht mit der App und der Gruppe, statt nur aufzuzählen. Es ist ein möglicher Vortrag, kein Text zum Auswendiglernen."
+  - id: teil1-thema-b-ferien
+    type: speak
+    mode: spoken-production
+    target_mode: spoken-production
+    outcomes: [vor-und-nachteile-abwaegen]
+    instruction: *t1
+    prompt:
+      en: |-
+        Topic B: „Ferien, ohne zu verreisen“
+        1. Describe several ways to spend a holiday at home.
+        2. Describe one of them in more detail.
+        3. Name advantages and disadvantages and give your opinion.
+        Your partner asks afterwards: „Wird dir zu Hause nicht irgendwann langweilig?“
+      ru: |-
+        Тема B: „Ferien, ohne zu verreisen“
+        1. Опишите несколько способов провести отпуск дома.
+        2. Об одном из них расскажите подробнее.
+        3. Назовите преимущества и недостатки и скажите, что думаете вы сами.
+        Потом партнёр спрашивает: „Wird dir zu Hause nicht irgendwann langweilig?“
+      uk: |-
+        Тема B: „Ferien, ohne zu verreisen“
+        1. Опишіть кілька способів провести відпустку вдома.
+        2. Про один із них розкажіть докладніше.
+        3. Назвіть переваги й недоліки та скажіть, що думаєте ви самі.
+        Потім партнер запитує: „Wird dir zu Hause nicht irgendwann langweilig?“
+      de: |-
+        Thema B: „Ferien, ohne zu verreisen“
+        1. Beschreib mehrere Möglichkeiten, den Urlaub zu Hause zu verbringen.
+        2. Beschreib eine davon genauer.
+        3. Nenn Vor- und Nachteile und sag deine Meinung dazu.
+        Danach fragt dein Partner: „Wird dir zu Hause nicht irgendwann langweilig?“
+    goal:
+      en: "Your listeners get ideas for their own holiday and know at the end what you think."
+      ru: "Слушатели получают идеи для собственного отпуска и в конце знают, что думаете вы."
+      uk: "Слухачі отримують ідеї для власної відпустки й наприкінці знають, що думаєте ви."
+      de: "Deine Zuhörer bekommen Ideen für den eigenen Urlaub und wissen am Ende, was du denkst."
+    checklist: *t1check
+    model_answer: |-
+      Hallo, mein Thema heißt „Ferien, ohne zu verreisen“. Ich nenne euch zuerst ein paar Ideen, danach erzähle ich genauer von einer Woche, die ich selbst so verbracht habe, und am Ende vergleiche ich die Vor- und Nachteile.
+
+      Wenn man zu Hause bleibt, heißt das ja nicht, dass man auf dem Sofa liegen muss. Man kann jeden Tag einen Ausflug machen und abends im eigenen Bett schlafen. Man kann in der eigenen Stadt Tourist sein, also eine Führung buchen oder endlich in das Museum gehen, an dem man sonst nur vorbeifährt. Manche nutzen die freien Tage, um etwas zu lernen, zum Beispiel Kochen oder Schwimmen. Und andere bauen das Regal auf, das seit Monaten im Keller steht.
+
+      Ich möchte euch die Tagesausflüge genauer beschreiben. Im letzten Sommer wollten wir eigentlich ans Meer, aber dann musste meine Schwester ins Krankenhaus, und ich wollte in der Nähe bleiben. Also haben mein Freund und ich fünf Zettel geschrieben, auf jedem stand ein Ort, der höchstens eine Stunde entfernt ist. Jeden Morgen haben wir einen gezogen. Einmal sind wir an einem Fluss entlanggefahren, bis uns die Beine wehtaten. Ein anderes Mal standen wir in einer kleinen Stadt, in der alles geschlossen war, und haben auf einer Bank Kirschen gegessen. Gerade daran denken wir heute am liebsten.
+
+      Was spricht für solche Ferien? Erstens spart man viel Geld, weil man kein Hotel braucht. Zweitens entfällt der Stress mit dem Packen und der Fahrt. Und drittens lernt man die eigene Umgebung besser kennen. Allerdings gibt es auch Nachteile. Zu Hause sieht man ständig, was noch erledigt werden müsste. Außerdem rufen die Kollegen eher an, wenn sie wissen, dass man nicht weg ist. Und natürlich fehlt etwas, das ich am Reisen liebe: eine fremde Sprache auf der Straße zu hören.
+
+      Ich persönlich möchte auf große Reisen nicht ganz verzichten. Aber ich finde, dass sich eine Woche zu Hause genauso gut anfühlen kann, vorausgesetzt, man plant sie wie einen richtigen Urlaub und schaltet das Diensthandy aus. Beim nächsten Mal würde ich vorher aufräumen, damit mich die Wohnung nicht ständig an die Arbeit erinnert. So viel zu meinem Thema. Danke, dass ihr zugehört habt! Gibt es noch Fragen?
+
+      – Wird dir zu Hause nicht irgendwann langweilig?
+
+      – Doch, am dritten Tag ein bisschen. Aber genau dann fällt mir meistens etwas ein, worauf ich sonst nie gekommen wäre. Länger als eine Woche würde ich es trotzdem nicht machen.
+    explain:
+      en: "The second point is where most of the time goes: a small story with one or two details stays in the listeners' minds longer than another list. Erstens … zweitens … drittens and Allerdings gibt es auch Nachteile then show where the argument stands. It is one possible talk, not a text to learn by heart."
+      ru: "Больше всего времени уходит на второй пункт: небольшая история с одной-двумя подробностями запоминается лучше, чем ещё один список. Затем Erstens … zweitens … drittens и Allerdings gibt es auch Nachteile помогают следить за доводами. Это один из возможных докладов, заучивать его не нужно."
+      uk: "Найбільше часу йде на другий пункт: невелика історія з однією-двома подробицями запам'ятовується краще, ніж іще один перелік. Далі Erstens … zweitens … drittens і Allerdings gibt es auch Nachteile допомагають стежити за аргументами. Це одна з можливих доповідей, учити її напам'ять не треба."
+      de: "Der zweite Punkt bekommt die meiste Zeit: Eine kleine Geschichte mit ein, zwei Einzelheiten merkt man sich besser als noch eine Liste. Danach zeigen Erstens … zweitens … drittens und Allerdings gibt es auch Nachteile, wo man gerade ist. Es ist ein möglicher Vortrag, kein Text zum Auswendiglernen."
+  - id: teil2-diskussion-nahverkehr
+    type: speak
+    mode: spoken-interaction
+    target_mode: spoken-interaction
+    outcomes: [einwand-ausdruecken]
+    instruction:
+      en: "Teil 2 · 40 of 100 points. Discuss the question with your partner for about five minutes. Say what you think, give reasons, react to the partner's arguments and say at the end where you agree. Without a partner, read one of the lines aloud, answer it, then take the next one."
+      ru: "Teil 2 · 40 из 100 баллов. Обсуждайте вопрос с партнёром около пяти минут. Выскажите своё мнение, обоснуйте его, отвечайте на доводы партнёра и в конце скажите, в чём вы согласны. Если партнёра нет, прочитайте вслух одну реплику, ответьте на неё и переходите к следующей."
+      uk: "Teil 2 · 40 зі 100 балів. Обговорюйте запитання з партнером близько п'яти хвилин. Висловіть свою думку, обґрунтуйте її, відповідайте на аргументи партнера і наприкінці скажіть, у чому ви згодні. Якщо партнера немає, прочитайте вголос одну репліку, дайте на неї відповідь і переходьте до наступної."
+      de: "Teil 2 · 40 von 100 Punkten. Diskutier die Frage etwa fünf Minuten mit deinem Partner. Sag deine Meinung und begründe sie, geh auf die Argumente deines Partners ein und sag am Ende, worin ihr euch einig seid. Ohne Partner liest du eine Äußerung laut vor, antwortest darauf und nimmst dann die nächste."
+    prompt:
+      en: |-
+        In a debating club you discuss the question: „Sollen Busse und Bahnen in Städten für alle kostenlos sein?“ Your partner is in favour and says:
+        1. „Wenn die Fahrt nichts kostet, lassen die Leute doch endlich ihr Auto stehen.“
+        2. „Und es wäre gerechter. Wer wenig verdient, überlegt sich heute jede Fahrt zweimal.“
+        3. „Bezahlen könnte das die Stadt, zum Beispiel mit höheren Parkgebühren.“
+        4. „Worauf können wir uns denn einigen?“
+      ru: |-
+        В дискуссионном клубе вы обсуждаете вопрос: „Sollen Busse und Bahnen in Städten für alle kostenlos sein?“ Ваш партнёр выступает за и говорит:
+        1. „Wenn die Fahrt nichts kostet, lassen die Leute doch endlich ihr Auto stehen.“
+        2. „Und es wäre gerechter. Wer wenig verdient, überlegt sich heute jede Fahrt zweimal.“
+        3. „Bezahlen könnte das die Stadt, zum Beispiel mit höheren Parkgebühren.“
+        4. „Worauf können wir uns denn einigen?“
+      uk: |-
+        У дискусійному клубі ви обговорюєте запитання: „Sollen Busse und Bahnen in Städten für alle kostenlos sein?“ Ваш партнер виступає за і каже:
+        1. „Wenn die Fahrt nichts kostet, lassen die Leute doch endlich ihr Auto stehen.“
+        2. „Und es wäre gerechter. Wer wenig verdient, überlegt sich heute jede Fahrt zweimal.“
+        3. „Bezahlen könnte das die Stadt, zum Beispiel mit höheren Parkgebühren.“
+        4. „Worauf können wir uns denn einigen?“
+      de: |-
+        In einem Debattierclub diskutiert ihr die Frage: „Sollen Busse und Bahnen in Städten für alle kostenlos sein?“ Dein Partner ist dafür und sagt:
+        1. „Wenn die Fahrt nichts kostet, lassen die Leute doch endlich ihr Auto stehen.“
+        2. „Und es wäre gerechter. Wer wenig verdient, überlegt sich heute jede Fahrt zweimal.“
+        3. „Bezahlen könnte das die Stadt, zum Beispiel mit höheren Parkgebühren.“
+        4. „Worauf können wir uns denn einigen?“
+    goal:
+      en: "You have answered each argument, and at the end both of you know where you agree and where you do not."
+      ru: "Вы ответили на каждый довод, и в конце обоим ясно, в чём вы согласны, а в чём нет."
+      uk: "Ви відповіли на кожен аргумент, і наприкінці обом зрозуміло, у чому ви згодні, а в чому ні."
+      de: "Du hast auf jedes Argument geantwortet, und am Ende wisst ihr beide, worin ihr euch einig seid und worin nicht."
+    checklist:
+      - { en: "Erfüllung: you gave your opinion with reasons and an example.", ru: "Erfüllung: вы высказали мнение, обосновали его и привели пример.", uk: "Erfüllung: ви висловили думку, обґрунтували її та навели приклад.", de: "Erfüllung: Du hast deine Meinung mit Gründen und einem Beispiel gesagt." }
+      - { en: "Interaktion: you reacted to each argument before you brought in a new one, and asked something back.", ru: "Interaktion: вы отвечали на каждый довод, прежде чем приводить новый, и сами что-то спросили.", uk: "Interaktion: ви відповідали на кожен аргумент, перш ніж наводити новий, і самі щось запитали.", de: "Interaktion: Du hast auf jedes Argument reagiert, bevor ein neues kam, und auch selbst etwas gefragt." }
+      - { en: "Wortschatz und Strukturen: you contradicted politely and in different words each time.", ru: "Wortschatz und Strukturen: вы возражали вежливо и каждый раз по-разному.", uk: "Wortschatz und Strukturen: ви заперечували ввічливо і щоразу по-різному.", de: "Wortschatz und Strukturen: Du hast höflich und jedes Mal mit anderen Worten widersprochen." }
+      - { en: "At the end you summed up the result.", ru: "В конце вы подвели итог.", uk: "Наприкінці ви підбили підсумок.", de: "Am Ende hast du das Ergebnis zusammengefasst." }
+    model_answer: |-
+      – Wenn die Fahrt nichts kostet, lassen die Leute doch endlich ihr Auto stehen.
+
+      – Das wäre schön, aber ich habe da meine Zweifel. Ich glaube nicht, dass es den meisten Autofahrern um den Preis geht. Mein Kollege wohnt am Stadtrand, und bei ihm fährt der letzte Bus um halb neun. Selbst wenn der nichts kosten würde, käme mein Kollege nach dem Spätdienst nicht nach Hause. Wie ist das denn bei dir? Würdest du öfter fahren?
+
+      – Ich schon, vor allem am Wochenende. Und es wäre gerechter. Wer wenig verdient, überlegt sich heute jede Fahrt zweimal.
+
+      – Da gebe ich dir recht, das ist wirklich ein Problem. Aber muss es deshalb für alle kostenlos sein? Jemand, der gut verdient, kann seine Karte ruhig bezahlen. Ich fände es sinnvoller, wenn Schüler, Rentner und Menschen mit wenig Geld umsonst fahren dürften und die anderen einen fairen Preis zahlen.
+
+      – Dann muss aber wieder jeder beweisen, wie viel er verdient, und viele schämen sich dafür. Bezahlen könnte das die Stadt, zum Beispiel mit höheren Parkgebühren.
+
+      – Mit dem Beweisen hast du recht, daran hatte ich nicht gedacht. Vielleicht ließe sich das einfacher regeln. Aber was die Parkgebühren betrifft: Je mehr Leute auf den Bus umsteigen, desto weniger Geld kommt dadurch herein. Und gerade dann bräuchte man mehr Busse und mehr Fahrer. Woher soll das Geld dann kommen?
+
+      – Gut, das müsste man genauer rechnen. Worauf können wir uns denn einigen?
+
+      – Ich denke, wir wollen beide, dass mehr Menschen mit Bus und Bahn fahren und dass es niemandem am Geld scheitert. Ich würde zuerst dafür sorgen, dass die Busse auch abends und am Stadtrand fahren. Danach könnte man die Preise senken, zuerst für die, die es am nötigsten haben.
+
+      – Und wovon willst du die Abendbusse bezahlen? Du hast doch selbst gesagt, dass das Geld fehlt.
+
+      – Stimmt, auch das kostet etwas. Aber viel weniger, als wenn alle umsonst fahren, denn die Fahrkarten würden ja weiter verkauft. Außerdem könnten sich große Firmen beteiligen. Meine Schwester bekommt ihre Monatskarte vom Arbeitgeber, und seitdem lässt sie das Auto fast immer zu Hause. So etwas müsste es viel öfter geben. Könntest du dich damit anfreunden?
+
+      – Mit der Reihenfolge und den Firmen ja. Für mich bleibt das Ziel aber, dass es eines Tages für alle kostenlos ist.
+
+      – Dann sind wir uns beim Weg einig und beim Ziel nicht ganz. Das ist doch schon etwas.
+    explain:
+      en: "Every answer first takes up what the partner said and only then disagrees: Das wäre schön, aber …, Da gebe ich dir recht … Aber …, Mit dem Beweisen hast du recht. Questions such as Wie ist das denn bei dir? keep it a conversation. The end names what the two agree on and what stays open; full agreement is not required."
+      ru: "Каждый ответ сначала откликается на слова партнёра и лишь потом возражает: Das wäre schön, aber …, Da gebe ich dir recht … Aber …, Mit dem Beweisen hast du recht. Вопросы вроде Wie ist das denn bei dir? не дают разговору превратиться в монолог. В конце названо, в чём оба согласны и что осталось спорным; полного согласия не требуется."
+      uk: "Кожна відповідь спершу відгукується на слова партнера й лише потім заперечує: Das wäre schön, aber …, Da gebe ich dir recht … Aber …, Mit dem Beweisen hast du recht. Запитання на зразок Wie ist das denn bei dir? не дають розмові стати монологом. Наприкінці названо, у чому обоє згодні і що лишилося спірним; повної згоди не вимагають."
+      de: "Jede Antwort geht zuerst auf den Partner ein und widerspricht erst dann: Das wäre schön, aber …, Da gebe ich dir recht … Aber …, Mit dem Beweisen hast du recht. Fragen wie Wie ist das denn bei dir? machen daraus ein Gespräch. Am Schluss wird gesagt, worin man sich einig ist und was offenbleibt; ganz einig werden muss man nicht."

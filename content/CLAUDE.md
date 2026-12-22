@@ -25,7 +25,7 @@ Claude Code loads this file when you work in this directory; the root [`CLAUDE.m
 | `content/muster/<id>.yaml` | authored patterns (`kind: rektion`, `kollokation`, `redemittel`, `umformung`, `deklination`, `praeposition`); **every entry becomes one Muster card** (a sentence frame with one `___`), pattern family, never vocabulary — no Wortliste, vocab page or IPA reads it → [`item-authoring.md`](../docs/authoring/item-authoring.md#muster-entries) |
 | `content/exercises/<level>/<set-id>.yaml` | exercise sets, embedded on the owning topic's page |
 | `content/reading/<level>/<id>.yaml` | graded reading; `kind: intensive` and `kind: extensive` are **different artifacts for different purposes** |
-| `content/documents/` | reusable visual stimuli; **viewing is never evidence**; real/adapted assets require `attribution` + `license` |
+| `content/documents/` | reusable stimuli: a picture where the layout matters, otherwise text that the app sets; **viewing is never evidence**; real/adapted assets require `attribution` + `license` |
 | `content/wortfelder/`, `content/wortnetze/` | lexical overlays and word families; **enrich only the answer side** — receptive members create no cards and no mastery |
 | `content/discovery/`, `content/reference-data/` | optional Entdecken material; canonical lookup data |
 | `content/atlas.yaml` | the `groups:` taxonomy **and the curriculum spine** (`units:`) |

@@ -38,7 +38,7 @@ import { usePlayBudgets } from '../exercises/RecordingPlayer';
 import { isLastOnRecording, recordingKeyOf } from '../../lib/recording-run';
 import type { ItemResult } from '../exercises/shared';
 import { focusForAttempt, responseModeForItem } from '../../lib/evidence';
-import DocumentStimulus from '../exercises/DocumentStimulus';
+import DocumentStimulus, { stimulusGrid } from '../exercises/DocumentStimulus';
 
 // re-exported so the pages and SessionFlow keep importing it from here
 export type { TrainingSet } from '../../lib/training';
@@ -489,11 +489,9 @@ export default function MixedTraining({
       </div>
 
       {entry && (
-        <div
-          className={entry.document ? 'grid gap-5 lg:grid-cols-[minmax(18rem,0.85fr)_1.15fr]' : ''}
-        >
+        <div className={entry.document ? stimulusGrid(entry.document) : ''}>
           {entry.document && (
-            <div className="lg:sticky lg:top-4 lg:self-start">
+            <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
               <DocumentStimulus document={entry.document} />
             </div>
           )}

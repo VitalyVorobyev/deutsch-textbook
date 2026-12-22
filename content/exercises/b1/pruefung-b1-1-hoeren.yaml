@@ -1,0 +1,416 @@
+role: exam-practice
+title_de: "Übungssatz 1 · Hören"
+title: { en: "Goethe-style practice set 1 — Listening", ru: "Пробный комплект 1 в формате Goethe — аудирование", uk: "Пробний комплект 1 у форматі Goethe — аудіювання" }
+# Four Teile and 30 items, in the exam's order: five short texts heard twice (one richtig/falsch and
+# one a/b/c item each), a guided tour heard once (a/b/c), a conversation heard once (richtig/falsch),
+# a radio discussion heard twice (which of three people says it). The items on one recording share
+# its script and one play budget.
+items:
+  # --- Teil 1: fünf kurze Texte, zweimal; je zwei Aufgaben ---
+  - id: teil1-fahrschule-stunde
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [termine-zeit-verstehen]
+    instruction: &t1 { en: "Teil 1 · Read the question first, then listen. In the exam you hear each of the five short texts twice and answer two questions on it.", ru: "Teil 1 · Сначала прочитайте вопрос, потом слушайте. На экзамене каждый из пяти коротких текстов звучит дважды, к каждому — два вопроса.", uk: "Teil 1 · Спершу прочитайте запитання, потім слухайте. На іспиті кожен із п'яти коротких текстів звучить двічі, до кожного — два запитання." }
+    source: &src1
+      kind: tts
+      turns:
+        - { speaker: Mitarbeiterin, text: "Guten Tag, Herr Novak, hier ist die Fahrschule am Markt. Es geht um Ihre Fahrstunde morgen um sechzehn Uhr. Ihr Fahrlehrer, Herr Seidel, ist leider krank geworden." }
+        - { speaker: Mitarbeiterin, text: "Sie können trotzdem morgen fahren, eine Kollegin hat um achtzehn Uhr noch Zeit. Oder Sie warten bis nächste Woche, dann ist Herr Seidel wieder da. Sagen Sie uns bitte noch heute Abend Bescheid, was Ihnen lieber ist." }
+        - { speaker: Mitarbeiterin, text: "Und noch etwas: Für die Prüfung brauchen wir ein Foto von Ihnen. Das bringen Sie einfach zur nächsten Stunde mit. Auf Wiederhören!" }
+    question: "Herr Novak kann morgen nicht Auto fahren."
+    options: ["Richtig", "Falsch"]
+    correct: 1
+    max_replays: 2
+    explain: { en: "His own instructor is ill, but Sie können trotzdem morgen fahren: a colleague has time at six in the evening.", ru: "Его инструктор заболел, но Sie können trotzdem morgen fahren: в шесть вечера может провести занятие другой инструктор, женщина.", uk: "Його інструктор захворів, але Sie können trotzdem morgen fahren: о шостій вечора заняття може провести інша інструкторка." }
+  - id: teil1-fahrschule-tun
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [termine-zeit-verstehen]
+    instruction: *t1
+    source: *src1
+    question: "Was soll Herr Novak heute noch machen?"
+    options: ["der Fahrschule seine Entscheidung sagen", "ein Foto in die Fahrschule bringen", "seinen Fahrlehrer anrufen"]
+    correct: 0
+    max_replays: 2
+    explain: { en: "Sagen Sie uns bitte noch heute Abend Bescheid, was Ihnen lieber ist. The photo can wait until the next lesson, and the instructor is ill.", ru: "Sagen Sie uns bitte noch heute Abend Bescheid, was Ihnen lieber ist. Фотография нужна только к следующему занятию, а инструктор болен, и звонить ему не просят.", uk: "Sagen Sie uns bitte noch heute Abend Bescheid, was Ihnen lieber ist. Фотографія потрібна лише на наступне заняття, а інструктор хворий, і телефонувати йому не просять." }
+  - id: teil1-stadtlauf-bahn
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [durchsage-verstehen]
+    instruction: *t1
+    source: &src2
+      kind: tts
+      turns:
+        - { speaker: Moderator, text: "Und jetzt noch ein Hinweis für morgen: Wegen des Stadtlaufs ist die Innenstadt am Sonntag von neun bis fünfzehn Uhr für Autos gesperrt. Auch die Straßenbahnen fahren in dieser Zeit nicht durch das Zentrum." }
+        - { speaker: Moderator, text: "Die U-Bahn fährt zwar, aber sie wird sicher sehr voll. Nehmen Sie also am besten das Fahrrad! Am Rathaus gibt es dafür einen großen Parkplatz, und der ist kostenlos." }
+        - { speaker: Moderator, text: "Wer noch mitlaufen will, hat leider Pech gehabt: Es gibt keine freien Plätze mehr. Aber zuschauen kann natürlich jeder." }
+    question: "Am Sonntagvormittag fahren im Zentrum keine Straßenbahnen."
+    options: ["Richtig", "Falsch"]
+    correct: 0
+    max_replays: 2
+    explain: { en: "The centre is closed from nine to three, and the trams do not run through it in dieser Zeit either.", ru: "Центр закрыт с девяти до пятнадцати часов, и трамваи in dieser Zeit через него тоже не ходят.", uk: "Центр закрито з дев'ятої до п'ятнадцятої, і трамваї in dieser Zeit через нього теж не їздять." }
+  - id: teil1-stadtlauf-tipp
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [durchsage-verstehen]
+    instruction: *t1
+    source: *src2
+    question: "Was empfiehlt der Moderator?"
+    options: ["mit der U-Bahn zu fahren", "mit dem Fahrrad zu kommen", "sich noch für den Lauf anzumelden"]
+    correct: 1
+    max_replays: 2
+    explain: { en: "Nehmen Sie also am besten das Fahrrad! The underground does run, but it will be very full, and there are no places left in the race.", ru: "Nehmen Sie also am besten das Fahrrad! Метро работает, но будет переполнено, а мест среди участников забега уже нет.", uk: "Nehmen Sie also am besten das Fahrrad! Метро працює, але буде переповнене, а місць серед учасників забігу вже немає." }
+  - id: teil1-faehre-bus
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [durchsage-verstehen]
+    instruction: *t1
+    source: &src3
+      kind: tts
+      turns:
+        - { speaker: Durchsage, text: "Meine Damen und Herren, herzlich willkommen auf unserem Schiff zur Insel Möwensand. Wegen des starken Windes kommen wir heute ungefähr zwanzig Minuten später an. Der Bus auf der Insel wartet natürlich auf Sie." }
+        - { speaker: Durchsage, text: "Bitte bleiben Sie während der Fahrt drinnen, die Türen nach draußen sind heute geschlossen. Und noch eine Bitte um Verständnis: In unserem Restaurant gibt es heute nur kalte Speisen." }
+        - { speaker: Durchsage, text: "Die Fahrkarten für den Bus bekommen Sie schon jetzt an der Kasse neben dem Restaurant. Dann geht es auf der Insel schneller. Wir wünschen Ihnen eine gute Fahrt!" }
+    question: "Wegen der Verspätung fährt der Bus ohne die Fahrgäste ab."
+    options: ["Richtig", "Falsch"]
+    correct: 1
+    max_replays: 2
+    explain: { en: "The ship arrives twenty minutes late, but Der Bus auf der Insel wartet natürlich auf Sie.", ru: "Корабль опоздает минут на двадцать, но автобус подождёт: Der Bus auf der Insel wartet natürlich auf Sie.", uk: "Корабель запізниться хвилин на двадцять, але автобус зачекає: Der Bus auf der Insel wartet natürlich auf Sie." }
+  - id: teil1-faehre-angebot
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [durchsage-verstehen]
+    instruction: *t1
+    source: *src3
+    question: "Was können die Fahrgäste heute auf dem Schiff machen?"
+    options: ["draußen sitzen", "etwas Warmes essen", "Fahrkarten für den Bus kaufen"]
+    correct: 2
+    max_replays: 2
+    explain: { en: "Bus tickets are sold schon jetzt an der Kasse. The doors to the outside are closed because of the wind, and the restaurant has only cold food today.", ru: "Билеты на автобус продают schon jetzt an der Kasse. Выходить на палубу нельзя: двери закрыты, а в ресторане сегодня только холодные блюда.", uk: "Квитки на автобус продають schon jetzt an der Kasse. Виходити на палубу не можна: двері зачинені, а в ресторані сьогодні лише холодні страви." }
+  - id: teil1-geschenk-ilona
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [arbeitsanweisung-verstehen]
+    instruction: *t1
+    source: &src4
+      kind: tts
+      turns:
+        - { speaker: Kollege, text: "Hallo Sandra, hier ist Marco aus dem Büro. Es geht um das Geschenk für Ilona, sie geht ja am Freitag in Rente." }
+        - { speaker: Kollege, text: "Wir wollten ihr doch Karten fürs Theater schenken. Aber Petra hat mir gerade erzählt, dass Ilona im Sommer eine große Radtour plant. Deshalb schenken wir ihr jetzt eine Fahrradtasche. Die habe ich heute schon bestellt." }
+        - { speaker: Kollege, text: "Petra sammelt gerade das Geld ein, darum musst du dich also nicht kümmern. Aber könntest du noch eine schöne Karte kaufen? Unterschreiben können wir dann alle am Freitagmorgen. Danke dir, bis morgen!" }
+    question: "Ilona hört bald auf zu arbeiten."
+    options: ["Richtig", "Falsch"]
+    correct: 0
+    max_replays: 2
+    explain: { en: "Marco says sie geht ja am Freitag in Rente: she retires on Friday, so she stops working. The bicycle tour is what she plans for the summer after that.", ru: "Марко говорит: sie geht ja am Freitag in Rente. Значит, в пятницу она выходит на пенсию. Велосипедный поход она планирует уже на лето.", uk: "Марко каже: sie geht ja am Freitag in Rente. Тобто в п'ятницю вона виходить на пенсію. Велосипедний похід вона планує вже на літо." }
+  - id: teil1-geschenk-sandra
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [arbeitsanweisung-verstehen]
+    instruction: *t1
+    source: *src4
+    question: "Worum bittet Marco seine Kollegin Sandra?"
+    options: ["Karten für das Theater zu kaufen", "das Geld für das Geschenk zu sammeln", "eine Karte zum Unterschreiben zu besorgen"]
+    correct: 2
+    max_replays: 2
+    explain: { en: "Könntest du noch eine schöne Karte kaufen? Everybody will sign it on Friday. The theatre tickets were the old plan, and Petra is collecting the money.", ru: "Könntest du noch eine schöne Karte kaufen? В пятницу её подпишут все. Билеты в театр — это прежняя идея, а деньги собирает Петра.", uk: "Könntest du noch eine schöne Karte kaufen? У п'ятницю її підпишуть усі. Квитки в театр — це попередня ідея, а гроші збирає Петра." }
+  - id: teil1-rueckruf-geld
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [durchsage-verstehen]
+    instruction: *t1
+    source: &src5
+      kind: tts
+      turns:
+        - { speaker: Radio, text: "Und nun eine wichtige Information für alle, die einen Wasserkocher der Firma Tavello haben. Bei einigen Geräten wird der Griff so heiß, dass man sich die Hand verbrennen kann. Das Problem haben nur Wasserkocher, die zwischen März und Juni verkauft wurden." }
+        - { speaker: Radio, text: "Bitte benutzen Sie diese Geräte auf keinen Fall weiter! Bringen Sie den Wasserkocher in ein Geschäft, das Tavello verkauft. Dort bekommen Sie Ihr Geld zurück, und zwar auch ohne Kassenzettel." }
+        - { speaker: Radio, text: "Schicken Sie die Geräte aber bitte nicht mit der Post an die Firma. Alle Informationen finden Sie auch im Internet." }
+    question: "Man bekommt das Geld nur mit Kassenzettel zurück."
+    options: ["Richtig", "Falsch"]
+    correct: 1
+    max_replays: 2
+    explain: { en: "You get the money back auch ohne Kassenzettel — without the receipt too.", ru: "Деньги вернут auch ohne Kassenzettel, то есть и без чека.", uk: "Гроші повернуть auch ohne Kassenzettel, тобто й без чека." }
+  - id: teil1-rueckruf-tun
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [durchsage-verstehen]
+    instruction: *t1
+    source: *src5
+    question: "Was sollen Kunden mit einem gefährlichen Gerät machen?"
+    options: ["es in ein Geschäft bringen", "es mit der Post zurückschicken", "es nur noch vorsichtig benutzen"]
+    correct: 0
+    max_replays: 2
+    explain: { en: "Bringen Sie den Wasserkocher in ein Geschäft, das Tavello verkauft. The radio asks people not to post it, and nobody should go on using it: auf keinen Fall weiter.", ru: "Bringen Sie den Wasserkocher in ein Geschäft, das Tavello verkauft. По радио просят не отправлять его по почте, а пользоваться им дальше нельзя совсем: auf keinen Fall weiter.", uk: "Bringen Sie den Wasserkocher in ein Geschäft, das Tavello verkauft. По радіо просять не надсилати його поштою, а користуватися ним далі зовсім не можна: auf keinen Fall weiter." }
+  # --- Teil 2: eine Führung, einmal; fünf Aufgaben ---
+  - id: teil2-fundbuero-meist
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: &t2 { en: "Teil 2 · You are on a guided tour of a town's lost property office. Read the question first, then listen. In the exam you hear the tour once and answer all five questions.", ru: "Teil 2 · Вы на экскурсии в городском бюро находок. Сначала прочитайте вопрос, потом слушайте. На экзамене рассказ звучит один раз, и за это время нужно ответить на все пять вопросов.", uk: "Teil 2 · Ви на екскурсії в міському бюро знахідок. Спершу прочитайте запитання, потім слухайте. На іспиті розповідь звучить один раз, і за цей час треба відповісти на всі п'ять запитань." }
+    source: &src6
+      kind: tts
+      turns:
+        - { speaker: Mitarbeiter, text: "Guten Tag und herzlich willkommen im Fundbüro! Mein Name ist Lorenz, ich arbeite hier seit zweiundzwanzig Jahren. Heute zeige ich Ihnen, was mit den Dingen passiert, die andere Leute verlieren." }
+        - { speaker: Mitarbeiter, text: "Wir stehen hier am Schalter. Jeden Tag bringen uns die Leute ungefähr vierzig Dinge. Als ich angefangen habe, waren das vor allem Regenschirme. Heute sind Schirme so billig, dass sie kaum noch jemand abgibt. Viele Besucher denken jetzt natürlich an Handys. Davon bekommen wir auch wirklich viele. Aber auf Platz eins stehen die Schlüssel." }
+        - { speaker: Mitarbeiter, text: "So, kommen Sie bitte mit ins Lager. Vorsicht, es ist ein bisschen eng! Jedes Ding bekommt eine Nummer und wird in den Computer eingetragen. Dann wartet es hier ein halbes Jahr. Ganz früher war es sogar ein ganzes Jahr, aber dafür reicht unser Platz nicht mehr. Nur Ausweise bleiben nicht hier, die schicken wir schon nach einer Woche weiter ans Amt." }
+        - { speaker: Mitarbeiter, text: "Leider holt nur jeder Dritte seine Sachen wieder ab. Und warum? Am Preis liegt es nicht, das kostet bei uns nur fünf Euro. Und wer kommt, der kann seine Tasche oder sein Handy auch fast immer genau beschreiben. Nein, die meisten kommen gar nicht erst! Sie glauben einfach nicht, dass jemand ihre Sachen gefunden und abgegeben hat. Das finde ich wirklich schade." }
+        - { speaker: Mitarbeiter, text: "Hier in diesem Schrank sind meine besonderen Stücke. Ja, das sind falsche Zähne, da lachen immer alle. Die bekommen wir aber jeden Monat, das ist für uns ganz normal. Eine Geige hatten wir auch schon. Der Musiker stand noch am selben Abend vor der Tür, ganz blass. Aber sehen Sie das Hochzeitskleid dort? Es lag in einem Taxi, ganz neu, und kein Mensch hat jemals danach gefragt. Das verstehe ich bis heute nicht." }
+        - { speaker: Mitarbeiter, text: "Und was passiert mit den Dingen, die niemand abholt? Kleidung geben wir an soziale Organisationen. Alles andere wird verkauft. Früher haben wir das zweimal im Jahr unten im Hof gemacht, mit Musik und Würstchen. Das war immer ein richtiges Fest! Seit drei Jahren läuft der Verkauf leider nur noch im Internet." }
+        - { speaker: Mitarbeiter, text: "So, das war unsere kleine Führung. Und wenn Ihnen selbst etwas fehlt: Der Schalter ist noch bis achtzehn Uhr geöffnet. Fragen Sie ruhig!" }
+    question: "Was wird heute am häufigsten abgegeben?"
+    options: ["Regenschirme", "Handys", "Schlüssel"]
+    correct: 2
+    max_replays: 1
+    explain: { en: "Auf Platz eins stehen die Schlüssel. Umbrellas were the most common thing when he started, and phones are only what visitors expect.", ru: "Auf Platz eins stehen die Schlüssel. Зонты были на первом месте, когда он начинал, а о телефонах обычно думают посетители.", uk: "Auf Platz eins stehen die Schlüssel. Парасольки були на першому місці, коли він починав, а про телефони зазвичай думають відвідувачі." }
+  - id: teil2-fundbuero-dauer
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t2
+    source: *src6
+    question: "Wie lange bleiben die meisten Dinge im Lager?"
+    options: ["eine Woche", "sechs Monate", "ein Jahr"]
+    correct: 1
+    max_replays: 1
+    explain: { en: "Ein halbes Jahr is six months. A whole year was the rule ganz früher, and only identity cards leave after a week.", ru: "Ein halbes Jahr — это шесть месяцев. Целый год вещи хранили ganz früher, а через неделю отправляют только удостоверения.", uk: "Ein halbes Jahr — це шість місяців. Цілий рік речі зберігали ganz früher, а за тиждень відправляють лише посвідчення." }
+  - id: teil2-fundbuero-grund
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t2
+    source: *src6
+    question: "Warum bekommen viele Leute ihre Sachen nicht zurück?"
+    options: ["Es kostet ihnen zu viel.", "Sie fragen im Fundbüro gar nicht nach.", "Sie können die Sachen nicht genau beschreiben."]
+    correct: 1
+    max_replays: 1
+    explain: { en: "Die meisten kommen gar nicht erst, because they do not believe anybody has handed their things in. Five euros is not the problem, and those who come can nearly always describe what they lost.", ru: "Die meisten kommen gar nicht erst: люди не верят, что кто-то нашёл и отдал их вещи. Дело не в цене, это всего пять евро, а описать вещь почти всем удаётся.", uk: "Die meisten kommen gar nicht erst: люди не вірять, що хтось знайшов і віддав їхні речі. Річ не в ціні, це лише п'ять євро, а описати річ майже всім вдається." }
+  - id: teil2-fundbuero-kleid
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t2
+    source: *src6
+    question: "Was kann Herr Lorenz bis heute nicht verstehen?"
+    options: ["dass niemand das Hochzeitskleid gesucht hat", "dass Leute ihre Zähne verlieren", "dass ein Musiker seine Geige vergessen hat"]
+    correct: 0
+    max_replays: 1
+    explain: { en: "Nobody ever asked about the wedding dress: kein Mensch hat jemals danach gefragt. False teeth come in every month, and the musician fetched his violin the same evening.", ru: "О свадебном платье никто не спросил: kein Mensch hat jemals danach gefragt. Искусственные зубы приносят каждый месяц, а музыкант пришёл за скрипкой в тот же вечер.", uk: "Про весільну сукню ніхто не запитав: kein Mensch hat jemals danach gefragt. Штучні зуби приносять щомісяця, а музикант прийшов по скрипку того ж вечора." }
+  - id: teil2-fundbuero-verkauf
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t2
+    source: *src6
+    question: "Wo werden die Dinge verkauft, die niemand abholt?"
+    options: ["im Hof des Fundbüros", "im Internet", "bei sozialen Organisationen"]
+    correct: 1
+    max_replays: 1
+    explain: { en: "For the past three years the sale has been nur noch im Internet. The sale in the yard is what they used to do, and clothes are given away, not sold.", ru: "Уже три года вещи продают nur noch im Internet. Распродажа во дворе была раньше, а одежду не продают, а отдают социальным организациям.", uk: "Уже три роки речі продають nur noch im Internet. Розпродаж у дворі був раніше, а одяг не продають, а віддають соціальним організаціям." }
+  # --- Teil 3: ein Gespräch, einmal; sieben Aussagen ---
+  - id: teil3-jens-anmeldung
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: &t3 { en: "Teil 3 · You are waiting at a bus stop and overhear a man and a woman. Is the statement richtig or falsch? In the exam you hear the conversation once and answer all seven items.", ru: "Teil 3 · Вы ждёте автобус и слышите разговор мужчины и женщины. Верно ли утверждение: richtig или falsch? На экзамене разговор звучит один раз, и за это время нужно оценить все семь утверждений.", uk: "Teil 3 · Ви чекаєте на автобус і чуєте розмову чоловіка й жінки. Чи правильне твердження: richtig чи falsch? На іспиті розмова звучить один раз, і за цей час треба оцінити всі сім тверджень." }
+    source: &src7
+      kind: tts
+      turns:
+        - { speaker: Frau, text: "Jens! Das ist ja ein Zufall. Ich habe dich am Samstag im Fernsehen gesehen!" }
+        - { speaker: Mann, text: "Carola, hallo! Oh nein, du auch? Meine ganze Straße hat das gesehen. Im Supermarkt sprechen mich jetzt Leute an, die ich gar nicht kenne." }
+        - { speaker: Frau, text: "Ja klar, du bist jetzt berühmt! Aber sag mal, wie bist du denn in diese Quizshow gekommen? Hast du da einfach angerufen?" }
+        - { speaker: Mann, text: "Ich? Nie im Leben! Das war meine Tochter. Die hat mich angemeldet, ohne mir etwas zu sagen. Und eines Tages klingelt das Telefon, und das Fernsehen ist dran." }
+        - { speaker: Frau, text: "Und da hast du gleich Ja gesagt?" }
+        - { speaker: Mann, text: "Na ja, eigentlich wollte ich absagen. Vor so vielen Leuten sprechen, das ist nichts für mich. Aber meine Tochter hat eine Woche lang nicht aufgehört zu fragen." }
+        - { speaker: Frau, text: "Du warst bestimmt furchtbar nervös, oder?" }
+        - { speaker: Mann, text: "Vorher schon. In der Nacht davor habe ich kaum geschlafen. Aber im Studio waren alle so nett, und nach der ersten Frage war die Angst plötzlich weg." }
+        - { speaker: Frau, text: "Das hat man auch gesehen. Wie lange dauert so etwas eigentlich? Die Sendung war ja nur eine Stunde lang." }
+        - { speaker: Mann, text: "Den ganzen Tag! Um neun mussten wir da sein, und gegen sieben Uhr abends waren wir endlich fertig. Die meiste Zeit haben wir gewartet." }
+        - { speaker: Frau, text: "Und dann die Frage mit dem Fluss! Ich saß auf dem Sofa und habe laut gerufen: die Elbe, Jens, die Elbe!" }
+        - { speaker: Mann, text: "Ach, hör auf! Ich bin in Dresden geboren, direkt an der Elbe. Und dann sage ich: die Donau. Mein Bruder lacht heute noch." }
+        - { speaker: Frau, text: "Das Ende habe ich leider nicht mehr gesehen, da hat meine Mutter angerufen. Hast du die Reise nach Island gewonnen?" }
+        - { speaker: Mann, text: "Schön wär's. Die Reise hat die Frau aus Kiel bekommen. Ich bin Zweiter geworden. Aber dafür gab es immerhin zweitausend Euro." }
+        - { speaker: Frau, text: "Das ist doch auch nicht schlecht! Und, was machst du damit? Fliegst du jetzt selbst nach Island?" }
+        - { speaker: Mann, text: "Daran habe ich auch zuerst gedacht. Aber letzte Woche ist unsere Waschmaschine kaputtgegangen, und das Auto muss auch in die Werkstatt. Da bleibt nicht viel übrig." }
+        - { speaker: Frau, text: "Schade! Würdest du denn noch einmal mitmachen?" }
+        - { speaker: Mann, text: "Sofort! Aber beim nächsten Mal melde ich meine Tochter an." }
+        - { speaker: Frau, text: "Das ist nur fair. Oh, da kommt mein Bus. Tschüss, Jens, und grüß deine Familie!" }
+    question: "Jens hat sich selbst für die Quizshow angemeldet."
+    options: ["Richtig", "Falsch"]
+    correct: 1
+    max_replays: 1
+    explain: { en: "His daughter did it ohne mir etwas zu sagen; he only found out when the television people rang.", ru: "Это сделала его дочь, ohne mir etwas zu sagen. Сам он узнал обо всём, только когда позвонили с телевидения.", uk: "Це зробила його донька, ohne mir etwas zu sagen. Сам він дізнався про все, лише коли зателефонували з телебачення." }
+  - id: teil3-jens-absagen
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t3
+    source: *src7
+    question: "Zuerst wollte Jens nicht mitmachen."
+    options: ["Richtig", "Falsch"]
+    correct: 0
+    max_replays: 1
+    explain: { en: "Eigentlich wollte ich absagen — he does not like speaking to a lot of people. His daughter went on asking for a week until he agreed.", ru: "Eigentlich wollte ich absagen: выступать перед публикой он не любит. Но дочь уговаривала его целую неделю.", uk: "Eigentlich wollte ich absagen: виступати перед публікою він не любить. Але донька вмовляла його цілий тиждень." }
+  - id: teil3-jens-angst
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t3
+    source: *src7
+    question: "Jens war während der ganzen Sendung sehr nervös."
+    options: ["Richtig", "Falsch"]
+    correct: 1
+    max_replays: 1
+    explain: { en: "He was nervous beforehand and hardly slept, but nach der ersten Frage war die Angst plötzlich weg.", ru: "Волновался он до передачи и почти не спал, но nach der ersten Frage war die Angst plötzlich weg.", uk: "Хвилювався він до передачі й майже не спав, але nach der ersten Frage war die Angst plötzlich weg." }
+  - id: teil3-jens-dauer
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t3
+    source: *src7
+    question: "Der Tag im Studio hat viel länger gedauert als die Sendung."
+    options: ["Richtig", "Falsch"]
+    correct: 0
+    max_replays: 1
+    explain: { en: "The programme lasted an hour, but Jens was in the studio from nine in the morning until about seven in the evening.", ru: "Передача шла час, а в студии Йенс провёл весь день: с девяти утра примерно до семи вечера.", uk: "Передача тривала годину, а в студії Єнс провів цілий день: від дев'ятої ранку приблизно до сьомої вечора." }
+  - id: teil3-carola-fluss
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t3
+    source: *src7
+    question: "Carola wusste die richtige Antwort auf die Frage nach dem Fluss."
+    options: ["Richtig", "Falsch"]
+    correct: 0
+    max_replays: 1
+    explain: { en: "On her sofa she called out die Elbe, and that was right. It was Jens who said the Danube, although he was born on the Elbe.", ru: "Она кричала с дивана die Elbe, и это было верно. Ошибся Йенс: он назвал Дунай, хотя сам родился на Эльбе.", uk: "Вона гукала з дивана die Elbe, і це було правильно. Помилився Єнс: він назвав Дунай, хоча сам народився на Ельбі." }
+  - id: teil3-jens-preis
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t3
+    source: *src7
+    question: "Jens hat eine Reise gewonnen."
+    options: ["Richtig", "Falsch"]
+    correct: 1
+    max_replays: 1
+    explain: { en: "The trip to Iceland went to the woman from Kiel. Jens came second and got two thousand euros.", ru: "Поездка в Исландию досталась женщине из Киля. Йенс занял второе место и получил две тысячи евро.", uk: "Подорож до Ісландії дісталася жінці з Кіля. Єнс посів друге місце й отримав дві тисячі євро." }
+  - id: teil3-jens-geld
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t3
+    source: *src7
+    question: "Jens hat im Moment hohe Kosten."
+    options: ["Richtig", "Falsch"]
+    correct: 0
+    max_replays: 1
+    explain: { en: "The washing machine has broken down and the car has to go to the garage. Of the two thousand euros, nicht viel will be left.", ru: "Сломалась стиральная машина, и автомобиль тоже пора везти в мастерскую. От двух тысяч евро, говорит он, bleibt nicht viel übrig.", uk: "Зламалася пральна машина, і авто теж треба везти до майстерні. Від двох тисяч євро, каже він, bleibt nicht viel übrig." }
+  # --- Teil 4: eine Radiodiskussion, zweimal; acht Aussagen, drei Personen ---
+  - id: teil4-eigene-kinder
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: &t4 { en: "Teil 4 · Listen to the radio discussion about whether pupils should clean their own classroom. Who says this? In the exam you hear the discussion twice and match all eight statements.", ru: "Teil 4 · Послушайте дискуссию на радио о том, должны ли школьники сами убирать свой класс. Кто это говорит? На экзамене дискуссия звучит дважды, нужно распределить все восемь высказываний.", uk: "Teil 4 · Послухайте дискусію на радіо про те, чи мають школярі самі прибирати свій клас. Хто це каже? На іспиті дискусія звучить двічі, треба розподілити всі вісім висловлювань." }
+    source: &src8
+      kind: tts
+      turns:
+        - { speaker: Moderator, text: "Guten Abend bei unserer Sendung „Offen gesagt“. In Japan putzen die Schüler ihre Klassenzimmer meistens selbst. Sollten sie das auch bei uns tun? Darüber spreche ich heute mit der Lehrerin Anke Sommer und mit Herbert Kranz, Hausmeister an einer Schule. Frau Sommer, bei Ihnen gibt es das schon, nicht wahr?" }
+        - { speaker: Lehrerin, text: "Ja, seit einem Jahr. Jeden Freitag putzen die fünften und sechsten Klassen eine halbe Stunde lang ihr Zimmer. Sie machen den Boden und die Tische sauber und bringen den Müll weg. Die Toiletten putzt natürlich weiter eine Firma." }
+        - { speaker: Moderator, text: "Also, wenn ich an meine zwei Kinder denke: Bei denen liegt zu Hause alles auf dem Boden! Da sind Ihre Schüler doch sicher nicht begeistert, oder?" }
+        - { speaker: Lehrerin, text: "Das habe ich am Anfang auch gedacht. Aber die Kinder machen das gern, weil sie es zusammen machen. Schwieriger waren, ehrlich gesagt, die Eltern. Einige haben sich beschwert: Mein Kind soll in der Schule lernen und nicht putzen!" }
+        - { speaker: Hausmeister, text: "Da haben die Eltern auch recht! Damit Sie mich nicht falsch verstehen: Müll wegbringen, das ist völlig in Ordnung. Aber richtig putzen, das ist ein Beruf! Davon leben Menschen. Wenn die Kinder das umsonst machen, dann spart die Stadt doch als Erstes bei diesen Leuten." }
+        - { speaker: Lehrerin, text: "Bei uns hat niemand seine Stelle verloren, Herr Kranz. Die Firma kommt genauso oft wie vorher." }
+        - { speaker: Hausmeister, text: "Noch! Warten Sie mal ab, bis das Geld knapp wird." }
+        - { speaker: Moderator, text: "Herr Kranz, Sie sehen die Schule ja auch am Abend, wenn alle weg sind. Wie sieht es da aus?" }
+        - { speaker: Hausmeister, text: "Papier auf dem Boden, Flaschen in der Ecke, halbe Pizzas unter dem Tisch. Und das ist schlimmer geworden, seit es an jeder Ecke Essen zum Mitnehmen gibt. Als ich angefangen habe, hatten die Kinder ihr Brot von zu Hause dabei. Da war abends fast nichts zu tun." }
+        - { speaker: Lehrerin, text: "Aber genau deshalb machen wir es ja! Wer am Freitag selbst den Boden putzt, der wirft am Montag nichts mehr auf den Boden. Und noch etwas hat sich geändert: Die Kinder grüßen jetzt die Frauen von der Putzfirma. Vorher haben sie die gar nicht gesehen." }
+        - { speaker: Moderator, text: "Das finde ich interessant. Wenn ich ehrlich bin: Wer bei uns in der Schule geputzt hat, das weiß ich gar nicht. Danach habe ich in meiner ganzen Schulzeit nie gefragt." }
+        - { speaker: Hausmeister, text: "Das mit dem Grüßen freut mich auch, wirklich. Trotzdem: Der Boden ist nass, ein Kind fällt hin und bricht sich den Arm. Und wer ist dann schuld? Der Hausmeister natürlich!" }
+        - { speaker: Lehrerin, text: "Also, passiert ist bisher nichts. Wir benutzen auch nur Wasser und Seife." }
+        - { speaker: Moderator, text: "Gibt es denn etwas, was Sie beide gut finden würden?" }
+        - { speaker: Hausmeister, text: "Ich hätte einen Vorschlag. Die Schüler arbeiten einen Tag lang mit mir zusammen: Lampen wechseln, Heizung prüfen, im Winter Schnee räumen. Dann sehen sie, wie viel Arbeit so ein Haus macht." }
+        - { speaker: Lehrerin, text: "Eine schöne Idee, da würde ich sogar selbst mitmachen! Aber wie soll das gehen? Mit drei Schülern vielleicht. Wir haben aber dreihundert." }
+        - { speaker: Moderator, text: "Dann sprechen Sie doch gleich nach der Sendung darüber weiter. Frau Sommer, Herr Kranz, vielen Dank!" }
+    question: "Meine eigenen Kinder sind nicht besonders ordentlich."
+    options: ["Moderator", "Lehrerin", "Hausmeister"]
+    correct: 0
+    max_replays: 2
+    explain: { en: "The presenter is thinking of his own two: Bei denen liegt zu Hause alles auf dem Boden. The teacher then talks about her pupils, who like doing it.", ru: "Ведущий вспоминает своих двоих: Bei denen liegt zu Hause alles auf dem Boden. Учительница после этого говорит об учениках, и им уборка нравится.", uk: "Ведучий згадує своїх двох: Bei denen liegt zu Hause alles auf dem Boden. Учителька після цього говорить про учнів, і їм прибирання подобається." }
+  - id: teil4-eltern
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t4
+    source: *src8
+    question: "Einige Eltern waren mit dem Projekt nicht zufrieden."
+    options: ["Moderator", "Lehrerin", "Hausmeister"]
+    correct: 1
+    max_replays: 2
+    explain: { en: "The teacher reports what happened at her school: Einige haben sich beschwert. The caretaker only agrees with them.", ru: "О жалобах рассказывает учительница, это было в её школе: Einige haben sich beschwert. Завхоз только соглашается с этими родителями.", uk: "Про скарги розповідає вчителька, це було в її школі: Einige haben sich beschwert. Завгосп лише погоджується з цими батьками." }
+  - id: teil4-stellen
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t4
+    source: *src8
+    question: "Wegen solcher Projekte könnten Leute ihre Arbeit verlieren."
+    options: ["Moderator", "Lehrerin", "Hausmeister"]
+    correct: 2
+    max_replays: 2
+    explain: { en: "The caretaker fears that the town will save on these jobs: dann spart die Stadt doch als Erstes bei diesen Leuten. The teacher answers that nobody has lost a job at her school.", ru: "Завхоз опасается, что город сократит уборщиц: dann spart die Stadt doch als Erstes bei diesen Leuten. Учительница возражает: у них никто работу не потерял.", uk: "Завгосп побоюється, що місто скоротить прибиральниць: dann spart die Stadt doch als Erstes bei diesen Leuten. Учителька заперечує: у них ніхто роботи не втратив." }
+  - id: teil4-frueher
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t4
+    source: *src8
+    question: "Früher gab es in der Schule weniger Müll als heute."
+    options: ["Moderator", "Lehrerin", "Hausmeister"]
+    correct: 2
+    max_replays: 2
+    explain: { en: "The caretaker compares: when he started, children brought bread from home and there was fast nichts zu tun in the evening. Takeaway food has made it worse.", ru: "Сравнивает завхоз: когда он начинал, дети приносили хлеб из дома и вечером было fast nichts zu tun. С едой навынос стало хуже.", uk: "Порівнює завгосп: коли він починав, діти приносили хліб із дому й увечері було fast nichts zu tun. З їжею навинос стало гірше." }
+  - id: teil4-putzfirma
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t4
+    source: *src8
+    question: "Die Kinder sind jetzt höflicher zu den Leuten, die in der Schule putzen."
+    options: ["Moderator", "Lehrerin", "Hausmeister"]
+    correct: 1
+    max_replays: 2
+    explain: { en: "The teacher has noticed it: Die Kinder grüßen jetzt die Frauen von der Putzfirma. The caretaker is pleased to hear it, but he did not say it first.", ru: "Это заметила учительница: Die Kinder grüßen jetzt die Frauen von der Putzfirma. Завхоз потом лишь говорит, что рад этому.", uk: "Це помітила вчителька: Die Kinder grüßen jetzt die Frauen von der Putzfirma. Завгосп потім лише каже, що радий цьому." }
+  - id: teil4-schulzeit
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t4
+    source: *src8
+    question: "Als Schüler habe ich mich nicht dafür interessiert, wer bei uns sauber macht."
+    options: ["Moderator", "Lehrerin", "Hausmeister"]
+    correct: 0
+    max_replays: 2
+    explain: { en: "The presenter admits it about himself: Danach habe ich in meiner ganzen Schulzeit nie gefragt.", ru: "В этом признаётся ведущий, и говорит он о себе: Danach habe ich in meiner ganzen Schulzeit nie gefragt.", uk: "У цьому зізнається ведучий, і говорить він про себе: Danach habe ich in meiner ganzen Schulzeit nie gefragt." }
+  - id: teil4-unfall
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t4
+    source: *src8
+    question: "Beim Putzen kann den Schülern etwas passieren."
+    options: ["Moderator", "Lehrerin", "Hausmeister"]
+    correct: 2
+    max_replays: 2
+    explain: { en: "The caretaker imagines the accident: a wet floor, a child falls and breaks an arm, and he gets the blame. The teacher says the opposite: passiert ist bisher nichts.", ru: "Несчастный случай описывает завхоз: пол мокрый, ребёнок падает и ломает руку, а виноват будет он. Учительница, наоборот, успокаивает: passiert ist bisher nichts.", uk: "Нещасний випадок описує завгосп: підлога мокра, дитина падає й ламає руку, а винен буде він. Учителька, навпаки, заспокоює: passiert ist bisher nichts." }
+  - id: teil4-dreihundert
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t4
+    source: *src8
+    question: "Der Vorschlag ist gut, aber die Schule hat zu viele Schüler dafür."
+    options: ["Moderator", "Lehrerin", "Hausmeister"]
+    correct: 1
+    max_replays: 2
+    explain: { en: "The day with the caretaker is his own suggestion. The teacher likes it and names the problem: Mit drei Schülern vielleicht. Wir haben aber dreihundert.", ru: "День вместе с завхозом предлагает он сам. Учительнице идея нравится, но она называет трудность: Mit drei Schülern vielleicht. Wir haben aber dreihundert.", uk: "День разом із завгоспом пропонує він сам. Учительці ідея подобається, але вона називає перешкоду: Mit drei Schülern vielleicht. Wir haben aber dreihundert." }
