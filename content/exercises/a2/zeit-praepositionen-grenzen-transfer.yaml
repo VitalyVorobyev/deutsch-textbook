@@ -6,6 +6,7 @@ title_de: "Transfer — Lebensphasen und Lieferfenster"
 title: {en: "Transfer — life stages and delivery windows", ru: "Перенос — этапы жизни и интервалы доставки", uk: "Перенесення — етапи життя та інтервали доставки"}
 items:
   - id: translate-fuehrerschein
+    revision: 2
     outcomes: [zeitraum-nennen]
     type: translate
     focus: zeitgrenzen-mit-zwischen
@@ -14,9 +15,12 @@ items:
     prompt_ru: "Она получила водительские права в восемнадцать лет."
     prompt_uk: "Вона отримала водійські права у вісімнадцять років."
     answer: "Mit 18 hat sie den Führerschein gemacht."
-    accept: ["Sie hat mit 18 den Führerschein gemacht."]
-    key_tokens: ["mit", "18", "Führerschein", "gemacht"]
-    explain: {en: 'The age at which something happens goes with mit: mit 18. Um 18 would mean six in the evening. In German you "make" a driving licence: den Führerschein machen, in the Perfekt hat … gemacht.', ru: 'Возраст, в котором что-то произошло, называют с предлогом mit: mit 18. А um 18 — это шесть часов вечера. «Получить права» по-немецки den Führerschein machen, в Perfekt hat … gemacht.', uk: 'Вік, у якому щось сталося, називають із прийменником mit: mit 18. А um 18 — це шоста вечора. «Отримати права» німецькою den Führerschein machen, у Perfekt hat … gemacht.'}
+    accept:
+      - "Sie hat mit 18 den Führerschein gemacht."
+      - "Mit 18 hat sie den Führerschein bekommen."
+      - "Sie hat mit 18 den Führerschein bekommen."
+    key_tokens: ["mit", "18", "Führerschein", "gemacht", "bekommen"]
+    explain: {en: 'The age at which something happens goes with mit: mit 18. Um 18 would mean six in the evening. In German you usually "make" a driving licence: den Führerschein machen, in the Perfekt hat … gemacht.', ru: 'Возраст, в котором что-то произошло, называют с предлогом mit: mit 18. А um 18 — это шесть часов вечера. «Получить права» по-немецки обычно den Führerschein machen, в Perfekt hat … gemacht.', uk: 'Вік, у якому щось сталося, називають із прийменником mit: mit 18. А um 18 — це шоста вечора. «Отримати права» німецькою зазвичай den Führerschein machen, у Perfekt hat … gemacht.'}
   - id: translate-lieferung
     outcomes: [zeitraum-nennen]
     type: translate

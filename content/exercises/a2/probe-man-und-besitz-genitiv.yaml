@@ -48,21 +48,26 @@ items:
       uk: 'Ім''я отримує -s без апострофа і стоїть перед іменником замість артикля: Mareks Wohnung. Die Wohnung von Marek теж правильно, але в завданні потрібна форма з -s.'
 
   - id: probe-genitiv-von-nachbarn
+    revision: 2
     outcomes: [besitz-ausdruecken]
     type: translate
     focus: genitiv-eigenname
+    instruction:
+      en: "Translate into German. Use von."
+      ru: "Переведите на немецкий. Используйте von."
+      uk: "Перекладіть німецькою. Вживайте von."
     prompt_en: "That is our neighbours' dog."
     prompt_ru: "Это собака наших соседей."
     prompt_uk: "Це собака наших сусідів."
     answer: "Das ist der Hund von unseren Nachbarn."
     key_tokens: ["von"]
     explain:
-      en: 'Unsere Nachbarn is not a name, so you need von with the dative. In the dative plural unsere becomes unseren: der Hund von unseren Nachbarn.'
-      ru: 'Unsere Nachbarn — не имя, поэтому нужен von с Dativ. Во множественном числе unsere превращается в unseren: der Hund von unseren Nachbarn.'
-      uk: 'Unsere Nachbarn — не ім''я, тому потрібен von із Dativ. У множині unsere перетворюється на unseren: der Hund von unseren Nachbarn.'
+      en: 'Unsere Nachbarn is not a name, so you cannot add -s. Here you use von with the dative. In the dative plural unsere becomes unseren: der Hund von unseren Nachbarn.'
+      ru: 'Unsere Nachbarn — не имя, поэтому -s добавить нельзя. Здесь употребляется von с Dativ. Во множественном числе unsere превращается в unseren: der Hund von unseren Nachbarn.'
+      uk: 'Unsere Nachbarn — не ім''я, тому -s додати не можна. Тут вживається von із Dativ. У множині unsere перетворюється на unseren: der Hund von unseren Nachbarn.'
 
   - id: probe-genitiv-von-kollegin
-    revision: 3
+    revision: 4
     outcomes: [besitz-ausdruecken]
     type: translate
     focus: genitiv-eigenname
@@ -70,9 +75,9 @@ items:
     # the instruction fixes the noun. RU/UK «книгу коллеги» carries no possessive, so the
     # definite article is licensed beside meiner — both renderings carry the graded von.
     instruction:
-      en: "Translate into German. For 'colleague' take die Kollegin."
-      ru: "Переведите на немецкий. Для «коллега» возьмите die Kollegin."
-      uk: "Перекладіть німецькою. Для «колега» візьміть die Kollegin."
+      en: "Translate into German. For 'colleague' take die Kollegin. Use von."
+      ru: "Переведите на немецкий. Для «коллега» возьмите die Kollegin. Используйте von."
+      uk: "Перекладіть німецькою. Для «колега» візьміть die Kollegin. Вживайте von."
     prompt_en: "I am reading my colleague's book."
     prompt_ru: "Я читаю книгу коллеги."
     prompt_uk: "Я читаю книжку колеги."
@@ -86,6 +91,6 @@ items:
       - "Ich lese ein Buch von der Kollegin."
     key_tokens: ["von"]
     explain:
-      en: 'Meine Kollegin is not a name, so you cannot add -s. Use von with the dative: das Buch von meiner Kollegin.'
-      ru: 'Meine Kollegin — не имя, поэтому -s добавить нельзя. Нужен von с Dativ: das Buch von meiner Kollegin.'
-      uk: 'Meine Kollegin — не ім''я, тому -s додати не можна. Потрібен von із Dativ: das Buch von meiner Kollegin.'
+      en: 'Meine Kollegin is not a name, so you cannot add -s. Here you use von with the dative: das Buch von meiner Kollegin.'
+      ru: 'Meine Kollegin — не имя, поэтому -s добавить нельзя. Здесь употребляется von с Dativ: das Buch von meiner Kollegin.'
+      uk: 'Meine Kollegin — не ім''я, тому -s додати не можна. Тут вживається von із Dativ: das Buch von meiner Kollegin.'

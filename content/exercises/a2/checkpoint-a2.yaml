@@ -199,6 +199,7 @@ items:
       - "Die blaue Jacke ist teurer als die graue Jacke."
     explain: { en: 'German forms the comparative with -er: teuer → teurer, and the e before the r disappears. "Mehr teuer" is wrong. After a comparative "than" is als. Wie is used when two things are equal: so teuer wie.', ru: 'Сравнительная степень образуется с -er: teuer → teurer, и e перед r выпадает. Сказать «mehr teuer» нельзя. После сравнительной степени стоит als. Wie нужно, когда вещи одинаковы: so teuer wie.', uk: 'Вищий ступінь утворюється з -er: teuer → teurer, і e перед r випадає. Сказати «mehr teuer» не можна. Після вищого ступеня стоїть als. Wie потрібне, коли речі однакові: so teuer wie.' }
   - id: uebersetzen-amt-anmelden
+    revision: 2
     outcomes: [anliegen-nennen]
     type: translate
     focus: hoeflich-konjunktiv
@@ -207,10 +208,13 @@ items:
     prompt_ru: "Я хотел(а) бы зарегистрировать свой новый адрес."
     prompt_uk: "Я хотів(-ла) би зареєструвати свою нову адресу."
     answer: "Ich würde gern meine neue Adresse anmelden."
-    key_tokens: ["würde", "anmelden"]
+    key_tokens: ["würde", "anmelden", "möchte"]
     accept:
       - "Ich würde gerne meine neue Adresse anmelden."
-    explain: { en: 'When you politely say what you would like to do, use ich würde gern with an infinitive at the end: Ich würde gern … anmelden. For a thing you would like to have, use ich hätte gern: Ich hätte gern eine Bescheinigung. Ich will sounds like a demand.', ru: 'Чтобы вежливо сказать, что вы хотели бы сделать, говорят ich würde gern и ставят инфинитив в конец: Ich würde gern … anmelden. Если вы хотите что-то получить, говорят ich hätte gern: Ich hätte gern eine Bescheinigung. Ich will звучит как требование.', uk: 'Щоб увічливо сказати, що ви хотіли б зробити, кажуть ich würde gern і ставлять інфінітив у кінець: Ich würde gern … anmelden. Якщо ви хочете щось отримати, кажуть ich hätte gern: Ich hätte gern eine Bescheinigung. Ich will звучить як вимога.' }
+      - "Ich möchte meine neue Adresse anmelden."
+      - "Ich möchte gern meine neue Adresse anmelden."
+      - "Ich möchte gerne meine neue Adresse anmelden."
+    explain: { en: 'When you politely say what you would like to do, use ich würde gern with an infinitive at the end: Ich würde gern … anmelden. For a thing you would like to have, use ich hätte gern: Ich hätte gern eine Bescheinigung. Ich möchte is just as polite. Ich will sounds like a demand.', ru: 'Чтобы вежливо сказать, что вы хотели бы сделать, говорят ich würde gern и ставят инфинитив в конец: Ich würde gern … anmelden. Если вы хотите что-то получить, говорят ich hätte gern: Ich hätte gern eine Bescheinigung. Ich möchte звучит так же вежливо. Ich will звучит как требование.', uk: 'Щоб увічливо сказати, що ви хотіли б зробити, кажуть ich würde gern і ставлять інфінітив у кінець: Ich würde gern … anmelden. Якщо ви хочете щось отримати, кажуть ich hätte gern: Ich hätte gern eine Bescheinigung. Ich möchte звучить так само ввічливо. Ich will звучить як вимога.' }
   - id: tabelle-da-wo
     outcomes: [da-wort-sache, wo-wort-fragen]
     type: table

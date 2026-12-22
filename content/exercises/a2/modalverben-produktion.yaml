@@ -199,6 +199,7 @@ items:
       ru: 'Курить здесь запрещено, поэтому darf nicht. Muss nicht значило бы, что курить не обязательно.'
       uk: 'Курити тут заборонено, тому darf nicht. Muss nicht означало б, що курити не обов''язково.'
   - id: uebersetzen-moechte-bestellen
+    revision: 2
     outcomes: [modal-hoefliche-wuensche, modal-satzklammer]
     type: translate
     focus: will-moechte
@@ -210,8 +211,13 @@ items:
     prompt_ru: "Я хотел бы заказать кофе."
     prompt_uk: "Я хотів би замовити каву."
     answer: "Ich möchte einen Kaffee bestellen."
-    key_tokens: ["möchte"]
+    accept:
+      - "Ich möchte gern einen Kaffee bestellen."
+      - "Ich möchte gerne einen Kaffee bestellen."
+      - "Ich würde gern einen Kaffee bestellen."
+      - "Ich würde gerne einen Kaffee bestellen."
+    key_tokens: ["möchte", "würde"]
     explain:
-      en: 'For a polite wish you use ich möchte. Ich will sounds like a demand here. The infinitive bestellen stands at the end.'
-      ru: 'Вежливое желание выражают словами ich möchte. Ich will здесь звучит как требование. Инфинитив bestellen стоит в конце.'
-      uk: 'Ввічливе бажання висловлюють словами ich möchte. Ich will тут звучить як вимога. Інфінітив bestellen стоїть у кінці.'
+      en: 'For a polite wish you use ich möchte or ich würde gern. Ich will sounds like a demand here. The infinitive bestellen stands at the end.'
+      ru: 'Вежливое желание выражают словами ich möchte или ich würde gern. Ich will здесь звучит как требование. Инфинитив bestellen стоит в конце.'
+      uk: 'Ввічливе бажання висловлюють словами ich möchte або ich würde gern. Ich will тут звучить як вимога. Інфінітив bestellen стоїть у кінці.'

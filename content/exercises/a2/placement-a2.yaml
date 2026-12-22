@@ -144,6 +144,7 @@ items:
     explain: { en: 'Am goes with days, um with clock times and im with months and seasons. Halb sieben is 6:30, not 7:30: German counts towards the next hour.', ru: 'Am ставится перед днями, um перед временем по часам, im перед месяцами и временами года. Halb sieben — это 6:30, как и русское «половина седьмого».', uk: 'Am ставиться перед днями, um перед часом за годинником, im перед місяцями й порами року. Halb sieben — це 6:30, як і українське «пів на сьому».' }
 
   - id: alltag-einkaufen-nach-arbeit
+    revision: 2
     outcomes: [alltag-beschreiben]
     type: translate
     focus: trennbar-wortstellung
@@ -152,8 +153,15 @@ items:
     prompt_ru: "После работы я каждый день хожу за покупками."
     prompt_uk: "Після роботи я щодня ходжу за покупками."
     answer: "Nach der Arbeit kaufe ich jeden Tag ein."
-    key_tokens: ["kaufe", "ein"]
-    accept: ["Ich kaufe nach der Arbeit jeden Tag ein."]
+    key_tokens: ["kaufe", "ein", "gehe", "einkaufen"]
+    accept:
+      - "Ich kaufe nach der Arbeit jeden Tag ein."
+      - "Jeden Tag kaufe ich nach der Arbeit ein."
+      - "Nach der Arbeit gehe ich jeden Tag einkaufen."
+      - "Ich gehe nach der Arbeit jeden Tag einkaufen."
+      - "Jeden Tag gehe ich nach der Arbeit einkaufen."
+      - "Ich kaufe jeden Tag nach der Arbeit ein."
+      - "Ich gehe jeden Tag nach der Arbeit einkaufen."
     explain: { en: 'After nach the dative always follows: nach der Arbeit. Einkaufen, "to do the shopping", is separable, so ein stands at the end. Kaufen without ein needs an object: Ich kaufe Brot.', ru: 'После nach стоит Dativ: nach der Arbeit. У einkaufen («делать покупки») приставка отделяется, поэтому ein стоит в конце. При kaufen без ein нужно сказать, что вы покупаете: Ich kaufe Brot.', uk: 'Після nach стоїть Dativ: nach der Arbeit. В einkaufen («робити покупки») префікс відокремлюється, тому ein стоїть у кінці. При kaufen без ein треба сказати, що ви купуєте: Ich kaufe Brot.' }
 
   # --- termine-vereinbaren ---
@@ -280,6 +288,7 @@ items:
 
   # --- gesundheit-arzttermin ---
   - id: gesundheit-seit-tagen
+    revision: 2
     outcomes: [beschwerden-beschreiben]
     type: translate
     focus: seit-vor-zeit
@@ -288,6 +297,8 @@ items:
     prompt_ru: "У меня уже три дня болит голова."
     prompt_uk: "У мене вже три дні болить голова."
     answer: "Ich habe seit drei Tagen Kopfschmerzen."
+    accept:
+      - "Seit drei Tagen habe ich Kopfschmerzen."
     key_tokens: ["seit", "Tagen"]
     explain: { en: 'The headache began three days ago and is still there. For this German uses seit with the dative and the present tense: Ich habe seit drei Tagen … Vor drei Tagen means "three days ago".', ru: 'Голова заболела три дня назад и болит до сих пор. Для этого нужен seit с Dativ и настоящее время: Ich habe seit drei Tagen … Vor drei Tagen значит «три дня назад».', uk: 'Голова заболіла три дні тому й болить досі. Для цього потрібне seit із Dativ і теперішній час: Ich habe seit drei Tagen … Vor drei Tagen означає «три дні тому».' }
 
@@ -317,19 +328,21 @@ items:
     explain: { en: 'You have to learn each verb with its preposition and case: warten auf with the accusative, träumen von with the dative, sprechen über with the accusative.', ru: 'Каждый такой глагол заучивают с предлогом и падежом: warten auf с Akkusativ, träumen von с Dativ, sprechen über с Akkusativ. По-русски предлог бывает другим, а в «ждать автобус» его нет совсем.', uk: 'Кожне таке дієслово заучують із прийменником і відмінком: warten auf з Akkusativ, träumen von з Dativ, sprechen über з Akkusativ. Українською прийменник може бути іншим: träumen von, але «мріяти про».' }
 
   - id: da-wort-freuen
+    revision: 2
     outcomes: [da-wort-sache]
     type: translate
     focus: da-wo-woerter
     instruction: { en: "Translate into German. Refer back to something already mentioned.", ru: "Переведите на немецкий. Сошлитесь на уже упомянутое.", uk: "Перекладіть німецькою. Пошліться на вже згадане." }
     prompt_en: "I'm looking forward to it."
-    prompt_ru: "Я этому очень рад."
-    prompt_uk: "Я цьому дуже радий."
+    prompt_ru: "Я жду этого с нетерпением."
+    prompt_uk: "Я чекаю на це з нетерпінням."
     answer: "Ich freue mich darauf."
     key_tokens: ["darauf"]
-    explain: { en: '"To look forward to" is sich freuen auf. When "it" is a thing or an event, da- is joined to the preposition: darauf. The r is added because auf begins with a vowel; compare davon.', ru: '«Радоваться тому, что будет» — sich freuen auf. Если речь о предмете или событии, к предлогу присоединяется da-: darauf. Буква r добавляется, потому что auf начинается с гласной; сравните davon.', uk: '«Радіти тому, що буде» — sich freuen auf. Якщо йдеться про річ або подію, до прийменника приєднується da-: darauf. Літера r додається, бо auf починається з голосної; порівняйте davon.' }
+    explain: { en: '"To look forward to" is sich freuen auf. When "it" is a thing or an event, da- is joined to the preposition: darauf. The r is added because auf begins with a vowel; compare davon.', ru: '«С нетерпением ждать чего-то приятного» — sich freuen auf. Если речь о предмете или событии, к предлогу присоединяется da-: darauf. Буква r добавляется, потому что auf начинается с гласной; сравните davon.', uk: '«З нетерпінням чекати на щось приємне» — sich freuen auf. Якщо йдеться про річ або подію, до прийменника приєднується da-: darauf. Літера r додається, бо auf починається з голосної; порівняйте davon.' }
 
   # --- arbeit-beruf ---
   - id: arbeit-aufgaben-buero
+    revision: 2
     outcomes: [aufgaben-beschreiben]
     type: translate
     instruction: { en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою." }
@@ -337,7 +350,12 @@ items:
     prompt_ru: "Я работаю в офисе и часто отвечаю на электронные письма."
     prompt_uk: "Я працюю в офісі й часто відповідаю на електронні листи."
     answer: "Ich arbeite in einem Büro und beantworte oft E-Mails."
-    accept: ["Ich arbeite in einem Büro und antworte oft auf E-Mails."]
+    accept:
+      - "Ich arbeite in einem Büro und antworte oft auf E-Mails."
+      - "Ich arbeite im Büro und beantworte oft E-Mails."
+      - "Ich arbeite im Büro und antworte oft auf E-Mails."
+    # im: "in Büro" lacks the article and must not pass as a spelling slip.
+    key_tokens: ["im"]
     explain: { en: 'Where do you work? After in you need the dative: in einem Büro. Beantworten has an object in the accusative: E-Mails beantworten. With antworten you need auf: auf E-Mails antworten.', ru: 'Где вы работаете? После in нужен Dativ: in einem Büro. При beantworten стоит дополнение в Akkusativ: E-Mails beantworten. С antworten нужен предлог auf: auf E-Mails antworten.', uk: 'Де ви працюєте? Після in потрібен Dativ: in einem Büro. При beantworten стоїть додаток в Akkusativ: E-Mails beantworten. З antworten потрібен прийменник auf: auf E-Mails antworten.' }
 
   - id: arbeit-anweisung-hoeren
@@ -382,6 +400,7 @@ items:
 
   # --- infinitiv-mit-zu ---
   - id: infinitiv-zu-vorhaben
+    revision: 2
     outcomes: [plan-zu-infinitiv]
     type: translate
     focus: zu-infinitiv
@@ -390,6 +409,8 @@ items:
     prompt_ru: "Завтра я собираюсь позвонить сестре."
     prompt_uk: "Завтра я збираюся зателефонувати сестрі."
     answer: "Ich habe vor, morgen meine Schwester anzurufen."
+    accept:
+      - "Ich habe vor, meine Schwester morgen anzurufen."
     key_tokens: ["vor", "anzurufen"]
     explain: { en: 'Vorhaben means "to plan" and is separable: Ich habe vor. After the comma comes the infinitive with zu. In a separable verb zu stands between the prefix and the stem: anzurufen.', ru: 'Vorhaben («собираться») — глагол с отделяемой приставкой: Ich habe vor. После запятой стоит инфинитив с zu. У глаголов с отделяемой приставкой zu стоит между приставкой и основой: anzurufen.', uk: 'Vorhaben («збиратися») — дієслово з відокремлюваним префіксом: Ich habe vor. Після коми стоїть інфінітив із zu. У дієслів із відокремлюваним префіксом zu стоїть між префіксом і основою: anzurufen.' }
 
@@ -438,6 +459,7 @@ items:
     explain: { en: 'With sein, haben and the modal verbs, German usually uses the Präteritum for the past, in conversation too: war, hatte, konnte. With most other verbs people use the Perfekt when they speak.', ru: 'О прошлом с глаголами sein, haben и модальными даже в разговоре обычно говорят в Präteritum: war, hatte, konnte. С большинством других глаголов в разговоре употребляется Perfekt.', uk: 'Про минуле з дієсловами sein, haben і модальними навіть у розмові зазвичай кажуть у Präteritum: war, hatte, konnte. З більшістю інших дієслів у розмові вживається Perfekt.' }
 
   - id: biografie-stationen-uebersetzen
+    revision: 2
     outcomes: [lebensstationen-ordnen]
     type: translate
     focus: partizip2-form
@@ -446,6 +468,10 @@ items:
     prompt_ru: "После школы он учился в Мюнхене, а потом работал в Берлине."
     prompt_uk: "Після школи він навчався в Мюнхені, а потім працював у Берліні."
     answer: "Nach der Schule hat er in München studiert und dann in Berlin gearbeitet."
+    accept:
+      - "Nach der Schule hat er in München studiert und danach in Berlin gearbeitet."
+      - "Er hat nach der Schule in München studiert und dann in Berlin gearbeitet."
+      - "Er hat nach der Schule in München studiert und danach in Berlin gearbeitet."
     key_tokens: ["studiert", "gearbeitet"]
     explain: { en: 'Studieren ends in -ieren, so its participle has no ge-: studiert. Arbeiten is regular, and because its stem ends in t, the ending is -et: gearbeitet. Hat goes with both participles and is not repeated.', ru: 'Studieren оканчивается на -ieren, поэтому причастие без ge-: studiert. Arbeiten — правильный глагол, но его основа оканчивается на t, поэтому окончание -et: gearbeitet. Hat относится к обоим причастиям, повторять его не нужно.', uk: 'Studieren закінчується на -ieren, тому дієприкметник без ge-: studiert. Arbeiten — правильне дієслово, але його основа закінчується на t, тому закінчення -et: gearbeitet. Hat стосується обох дієприкметників, повторювати його не треба.' }
 
@@ -544,6 +570,7 @@ items:
     explain: { en: 'The teacher says: Arbeiten Sie bitte zu zweit. Zu zweit means "in pairs". Now they read the text and write five questions. The homework comes next week: erst nächste Woche.', ru: 'Учительница говорит: arbeiten Sie bitte zu zweit. Zu zweit значит «вдвоём, в парах». Сейчас нужно прочитать текст и написать пять вопросов. Домашнее задание будет только на следующей неделе: erst nächste Woche.', uk: 'Учителька каже: arbeiten Sie bitte zu zweit. Zu zweit означає «удвох, у парах». Зараз треба прочитати текст і написати п''ять запитань. Домашнє завдання буде лише наступного тижня: erst nächste Woche.' }
 
   - id: lernen-nachfragen-uebersetzen
+    revision: 2
     outcomes: [nachfragen-klaeren]
     type: translate
     focus: indirekte-frage
@@ -552,6 +579,8 @@ items:
     prompt_ru: "Не могли бы Вы сказать мне, что означает это слово?"
     prompt_uk: "Чи не могли б Ви сказати мені, що означає це слово?"
     answer: "Können Sie mir sagen, was dieses Wort bedeutet?"
+    accept:
+      - "Könnten Sie mir sagen, was dieses Wort bedeutet?"
     key_tokens: ["was", "bedeutet"]
     explain: { en: 'After Können Sie mir sagen the question becomes a subordinate clause, so its verb stands at the end: was dieses Wort bedeutet. Only the direct question is Was bedeutet dieses Wort?', ru: 'После Können Sie mir sagen вопрос становится придаточным, и глагол стоит в конце: was dieses Wort bedeutet. Порядок Was bedeutet dieses Wort? бывает только в прямом вопросе.', uk: 'Після Können Sie mir sagen питання стає підрядним, і дієслово стоїть у кінці: was dieses Wort bedeutet. Порядок Was bedeutet dieses Wort? буває лише в прямому питанні.' }
 
@@ -566,6 +595,7 @@ items:
     explain: { en: 'Familienname is the surname and Vorname the first name. Polen has to do with the field Staatsangehörigkeit, "nationality".', ru: 'Familienname — фамилия, Vorname — имя. Страна относится к полю Staatsangehörigkeit («гражданство»).', uk: 'Familienname — прізвище, Vorname — ім''я. Країна стосується поля Staatsangehörigkeit («громадянство»).' }
 
   - id: aemter-anliegen-uebersetzen
+    revision: 2
     outcomes: [anliegen-nennen]
     type: translate
     focus: hoeflich-konjunktiv
@@ -574,7 +604,13 @@ items:
     prompt_ru: "Не могли бы Вы мне помочь? Я хотел бы зарегистрироваться."
     prompt_uk: "Чи не могли б Ви мені допомогти? Я хотів би зареєструватися."
     answer: "Könnten Sie mir bitte helfen? Ich möchte mich anmelden."
-    key_tokens: ["Könnten", "möchte"]
+    accept:
+      - "Könnten Sie mir bitte helfen? Ich würde mich gern anmelden."
+      - "Könnten Sie mir bitte helfen? Ich würde mich gerne anmelden."
+      - "Könnten Sie mir helfen, bitte? Ich möchte mich anmelden."
+      - "Könnten Sie mir helfen, bitte? Ich würde mich gern anmelden."
+      - "Könnten Sie mir helfen, bitte? Ich würde mich gerne anmelden."
+    key_tokens: ["Könnten", "möchte", "würde"]
     explain: { en: 'Könnten Sie …? is a polite request, and ich möchte a polite wish. After helfen the person is in the dative: mir. "To register" is sich anmelden, and with ich you need mich.', ru: 'Könnten Sie …? — вежливая просьба, ich möchte — вежливое желание. После helfen человек стоит в Dativ: mir. «Зарегистрироваться» — sich anmelden, с ich нужно mich.', uk: 'Könnten Sie …? — ввічливе прохання, ich möchte — ввічливе бажання. Після helfen людина стоїть у Dativ: mir. «Зареєструватися» — sich anmelden, з ich потрібно mich.' }
 
   # --- verben-mit-kasus ---
@@ -628,6 +664,7 @@ items:
   # taught again and the confusion it owns is exactly the kind a recognition item flatters:
   # a learner who has never written `es` will still recognise it in a list.
   - id: natur-es-uebersetzen
+    revision: 2
     outcomes: [wetter-beschreiben]
     type: translate
     focus: es-unpersoenlich
@@ -636,7 +673,9 @@ items:
     prompt_ru: "В ноябре здесь почти каждый день идёт дождь."
     prompt_uk: "У листопаді тут майже щодня йде дощ."
     answer: "Im November regnet es hier fast jeden Tag."
-    accept: ["Es regnet hier im November fast jeden Tag."]
+    accept:
+      - "Es regnet hier im November fast jeden Tag."
+      - "Hier regnet es im November fast jeden Tag."
     key_tokens: ["regnet", "es"]
     explain: { en: '"It rains" is es regnet, and es cannot be left out. If you begin with Im November, the verb comes second and es third: Im November regnet es.', ru: '«Идёт дождь» — es regnet, и es опускать нельзя. Если начать с Im November, глагол идёт вторым, а es третьим: Im November regnet es.', uk: '«Іде дощ» — es regnet, і es пропускати не можна. Якщо почати з Im November, дієслово йде другим, а es третім: Im November regnet es.' }
 

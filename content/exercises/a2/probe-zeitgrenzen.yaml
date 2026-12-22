@@ -11,6 +11,7 @@ arming:
   - a2/zeit-praepositionen-grenzen-transfer::translate-feiertage
 items:
   - id: variant-a
+    revision: 2
     outcomes: [zeitraum-nennen]
     type: translate
     focus: zeitgrenzen-mit-zwischen
@@ -19,8 +20,11 @@ items:
     prompt_ru: "В шестнадцать лет он начал профессиональное обучение."
     prompt_uk: "У шістнадцять років він почав професійне навчання."
     answer: "Mit 16 hat er eine Ausbildung angefangen."
-    accept: ["Er hat mit 16 eine Ausbildung angefangen."]
-    key_tokens: ["mit", "16", "Ausbildung", "angefangen"]
+    accept:
+      - "Er hat mit 16 eine Ausbildung angefangen."
+      - "Mit 16 hat er eine Ausbildung begonnen."
+      - "Er hat mit 16 eine Ausbildung begonnen."
+    key_tokens: ["mit", "16", "Ausbildung", "angefangen", "begonnen"]
     explain: {en: 'To say at what age something happened, German uses mit and the number: mit 16. Um 16 would be a clock time, four in the afternoon.', ru: 'Чтобы сказать, в каком возрасте что-то произошло, по-немецки употребляют mit и число: mit 16. А um 16 означало бы время на часах, то есть четыре часа дня.', uk: 'Щоб сказати, у якому віці щось сталося, німецькою вживають mit і число: mit 16. А um 16 означало б час на годиннику, тобто четверту годину дня.'}
   - id: variant-b
     outcomes: [zeitraum-nennen]

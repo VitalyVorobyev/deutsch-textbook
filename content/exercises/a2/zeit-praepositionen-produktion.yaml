@@ -23,7 +23,7 @@ items:
   # reason for this item to have an opinion about it.
   - id: uebersetzen-kursplan
     type: translate
-    revision: 2
+    revision: 3
     outcomes: [zeitpunkt-nennen, zeitraum-nennen]
     focus: zeitangaben-system
     instruction: { en: "Translate the announcement. Decide separately how German marks the day, the clock time and the date range.", ru: "Переведите объявление. Отдельно решите, как по-немецки обозначить день, время на часах и диапазон дат.", uk: "Перекладіть оголошення. Окремо вирішіть, як німецькою позначити день, час на годиннику й діапазон дат." }
@@ -33,14 +33,22 @@ items:
     answer: "Der Kurs beginnt am Montag um neun Uhr und dauert vom 3. Mai bis zum 28. Juni."
     accept:
       - "Der Kurs beginnt am Montag um neun Uhr und geht vom 3. Mai bis zum 28. Juni."
-      - "Der Kurs beginnt am Montag um neun Uhr und dauert vom dritten Mai bis zum achtundzwanzigsten Juni."
-      - "Der Kurs beginnt am Montag um neun Uhr und geht vom dritten Mai bis zum achtundzwanzigsten Juni."
       - "Am Montag um neun Uhr beginnt der Kurs und dauert vom 3. Mai bis zum 28. Juni."
       - "Am Montag um neun Uhr beginnt der Kurs und geht vom 3. Mai bis zum 28. Juni."
+      - "Der Kurs beginnt am Montag um neun Uhr und dauert vom dritten Mai bis zum achtundzwanzigsten Juni."
+      - "Der Kurs beginnt am Montag um neun Uhr und geht vom dritten Mai bis zum achtundzwanzigsten Juni."
       - "Am Montag um neun Uhr beginnt der Kurs und dauert vom dritten Mai bis zum achtundzwanzigsten Juni."
       - "Am Montag um neun Uhr beginnt der Kurs und geht vom dritten Mai bis zum achtundzwanzigsten Juni."
+      - "Der Kurs beginnt am Montag um neun Uhr und dauert vom 3. Mai bis 28. Juni."
+      - "Der Kurs beginnt am Montag um neun Uhr und geht vom 3. Mai bis 28. Juni."
+      - "Am Montag um neun Uhr beginnt der Kurs und dauert vom 3. Mai bis 28. Juni."
+      - "Am Montag um neun Uhr beginnt der Kurs und geht vom 3. Mai bis 28. Juni."
+      - "Der Kurs beginnt am Montag um neun Uhr und dauert vom dritten Mai bis achtundzwanzigsten Juni."
+      - "Der Kurs beginnt am Montag um neun Uhr und geht vom dritten Mai bis achtundzwanzigsten Juni."
+      - "Am Montag um neun Uhr beginnt der Kurs und dauert vom dritten Mai bis achtundzwanzigsten Juni."
+      - "Am Montag um neun Uhr beginnt der Kurs und geht vom dritten Mai bis achtundzwanzigsten Juni."
     key_tokens: ["am", "um", "vom", "bis", "zum"]
-    explain: { en: 'Each time expression has its own preposition: am Montag for the day, um neun Uhr for the clock time, vom … bis zum … for the period between two dates. Vom and zum contain the article dem, so the dates end in -en: vom dritten bis zum achtundzwanzigsten.', ru: 'У каждого выражения времени свой предлог: am Montag для дня, um neun Uhr для времени на часах, vom … bis zum … для периода между двумя датами. В vom и zum уже есть артикль dem, поэтому даты оканчиваются на -en: vom dritten bis zum achtundzwanzigsten.', uk: 'Кожен вираз часу має свій прийменник: am Montag для дня, um neun Uhr для часу на годиннику, vom … bis zum … для періоду між двома датами. У vom і zum уже є артикль dem, тому дати закінчуються на -en: vom dritten bis zum achtundzwanzigsten.' }
+    explain: { en: 'Each time expression has its own preposition: am Montag for the day, um neun Uhr for the clock time, vom … bis zum … for the period between two dates. Vom and zum contain the article dem, so the dates end in -en: vom dritten bis zum achtundzwanzigsten. You can also leave zum out: bis 28. Juni.', ru: 'У каждого выражения времени свой предлог: am Montag для дня, um neun Uhr для времени на часах, vom … bis zum … для периода между двумя датами. В vom и zum уже есть артикль dem, поэтому даты оканчиваются на -en: vom dritten bis zum achtundzwanzigsten. Можно сказать и без zum: bis 28. Juni.', uk: 'Кожен вираз часу має свій прийменник: am Montag для дня, um neun Uhr для часу на годиннику, vom … bis zum … для періоду між двома датами. У vom і zum уже є артикль dem, тому дати закінчуються на -en: vom dritten bis zum achtundzwanzigsten. Можна сказати й без zum: bis 28. Juni.' }
 
   - id: schreiben-kursaenderung
     type: write

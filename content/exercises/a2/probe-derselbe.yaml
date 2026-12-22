@@ -11,6 +11,7 @@ arming:
   - a2/adjektive-deklination-derselbe-transfer::translate-projekt
 items:
   - id: variant-a
+    revision: 2
     outcomes: [identitaet-derselbe-ausdruecken]
     type: translate
     focus: derselbe-identitaet
@@ -19,6 +20,8 @@ items:
     prompt_ru: "На обоих письмах один и тот же адрес."
     prompt_uk: "На обох листах та сама адреса."
     answer: "Auf beiden Briefen steht dieselbe Adresse."
+    accept:
+      - "Beide Briefe haben dieselbe Adresse."
     key_tokens: ["beiden", "Briefen", "dieselbe", "Adresse"]
     explain: {en: 'Both letters show one and the same address, so you need derselbe. Adresse is feminine and the subject of steht: dieselbe Adresse.', ru: 'На письмах один и тот же адрес, поэтому derselbe. Adresse женского рода и здесь подлежащее при steht: dieselbe Adresse.', uk: 'На листах та сама адреса, тому derselbe. Adresse жіночого роду і тут підмет при steht: dieselbe Adresse.'}
   - id: variant-b
