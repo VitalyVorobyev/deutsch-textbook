@@ -46,8 +46,8 @@ row of them, and each leaves `main` complete. A finished step is deleted here; `
    length, *ü* and *ö*, *ich* and *ach*, the hard ending of *Tag*, word stress.
 3. **Production.** Selection and recognition hold; building a German sentence around a taught
    structure does not (`bun run progress:audit --profile vitaly`, the `translate` score and the
-   *readable competences at ≥80%* lines). Cards for adjective endings and word order (CON-17), and
-   sessions that lean toward production where selection is already safe.
+   *readable competences at ≥80%* lines). Next: sessions that
+   lean toward production where selection is already safe.
 4. **The rest of the B2 path**, one unit per pull request
    ([`curriculum/b1-b2.md`](curriculum/b1-b2.md), CON-11), with a monologue and a discussion of
    three among their recordings.
