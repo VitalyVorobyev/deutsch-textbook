@@ -10,49 +10,49 @@ import { explanationStyleHits, STYLE_PATTERNS, styleHits } from '@da/content/exp
 import { repoRoot } from '@da/content/repo-root';
 
 const CEILINGS: Record<string, number> = {
-  'ru-takes': 59,
-  'ru-carries': 21,
-  'ru-holds': 9,
-  'ru-bare': 15,
+  'ru-takes': 44,
+  'ru-carries': 12,
+  'ru-holds': 5,
+  'ru-bare': 2,
   'ru-wall': 64,
-  'ru-chunk': 19,
-  'ru-hand': 2,
+  'ru-chunk': 12,
+  'ru-hand': 1,
   'ru-parks': 2,
-  'ru-graded': 4,
-  'ru-exactly': 26,
+  'ru-graded': 3,
+  'ru-exactly': 14,
+  'ru-case': 0,
   'ru-deck': 0,
-  'uk-takes': 66,
-  'uk-carries': 19,
-  'uk-holds': 9,
-  'uk-bare': 15,
+  'uk-takes': 51,
+  'uk-carries': 8,
+  'uk-holds': 5,
+  'uk-bare': 2,
   'uk-wall': 42,
-  'uk-chunk': 19,
-  'uk-hand': 2,
+  'uk-chunk': 12,
+  'uk-hand': 1,
   'uk-parks': 1,
-  'uk-graded': 3,
-  'uk-exactly': 19,
+  'uk-graded': 2,
+  'uk-exactly': 13,
   'uk-deck': 0,
-  'uk-accusative': 0,
-  'en-carries': 50,
-  'en-bare': 26,
+  'en-carries': 30,
+  'en-bare': 8,
   'en-wall': 34,
   'en-hand': 2,
   'en-parks': 13,
   'en-graded': 0,
   'en-deck': 0,
-  'de-takes': 1,
-  'de-carries': 6,
-  'de-holds': 1,
-  'de-bare': 3,
-  'de-wall': 1,
+  'de-takes': 0,
+  'de-carries': 0,
+  'de-holds': 0,
+  'de-bare': 0,
+  'de-wall': 0,
   'de-chunk': 0,
   'de-hand': 0,
   'de-parks': 0,
   'de-graded': 2,
-  'de-frame': 8,
-  'de-move': 3,
-  'de-signal': 2,
-  'de-count': 1,
+  'de-frame': 0,
+  'de-move': 0,
+  'de-signal': 0,
+  'de-count': 0,
   'de-chapter': 0,
 };
 
@@ -76,8 +76,8 @@ test('a pattern matches whole words, in explanation lines only', () => {
   expect(ids('ru: "глагол берёт окончание у стены"')).toEqual(['ru-takes', 'ru-wall']);
   expect(ids('ru: "одинаковый голос, растение"')).toEqual([]);
   expect(ids('uk: "дієслово бере закінчення"')).toEqual(['uk-takes']);
-  expect(ids('uk: "пан", ru: "в аккузативе", uk: "в акузативі"')).toEqual([]);
-  expect(ids('ru: "в аккузативе", uk: "в аккузативі"')).toEqual(['uk-accusative']);
+  expect(ids('ru: "в винительном падеже", uk: "у знахідному відмінку"')).toEqual([]);
+  expect(ids('ru: "в аккузативе", uk: "у дативі"')).toEqual(['ru-case', 'ru-case']);
   expect(ids('# the bare form at the wall')).toEqual([]);
   expect(ids('# the bare form', 'x.mdx')).toEqual(['en-bare']);
 });

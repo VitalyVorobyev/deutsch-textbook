@@ -115,8 +115,8 @@ items:
       retained: ["(?<!\\p{L})Datum\\s+der\\s+Zahlung(?!\\p{L})"]
     explain:
       en: 'Zahlung is feminine, so in the genitive only the article changes: das Datum der Zahlung. Von der Zahlung and das Zahlungsdatum are correct German too, but the instruction asks for the genitive, which is usual in written documents.'
-      ru: 'Zahlung женского рода, поэтому в родительном падеже меняется только артикль: das Datum der Zahlung. Von der Zahlung и das Zahlungsdatum тоже правильны, но в задании нужен генитив, обычный для письменных документов.'
-      uk: 'Zahlung жіночого роду, тому в родовому відмінку змінюється лише артикль: das Datum der Zahlung. Von der Zahlung і das Zahlungsdatum теж правильні, але в завданні потрібен генітив, звичайний для письмових документів.'
+      ru: 'Zahlung женского рода, поэтому в родительном падеже меняется только артикль: das Datum der Zahlung. Von der Zahlung и das Zahlungsdatum тоже правильны, но в задании нужен родительный падеж, обычный для письменных документов.'
+      uk: 'Zahlung жіночого роду, тому в родовому відмінку змінюється лише артикль: das Datum der Zahlung. Von der Zahlung і das Zahlungsdatum теж правильні, але в завданні потрібен родовий відмінок, звичайний для письмових документів.'
       de: "„Zahlung“ ist feminin, deshalb ändert sich im Genitiv nur der Artikel: „das Datum der Zahlung“. „Von der Zahlung“ und „das Zahlungsdatum“ sind auch richtiges Deutsch. Die Aufgabe fragt aber nach dem Genitiv, der in schriftlichen Texten üblich ist."
 
   - id: mc-unstimmigkeit
@@ -139,6 +139,7 @@ items:
       de: "Der erste Satz nennt die Zeile und beide Preise. Damit kann das Büro sofort prüfen, was nicht stimmt. Die beiden anderen Sätze sagen nur, dass du unzufrieden bist. Was an der Rechnung falsch ist, erfährt man daraus nicht."
 
   - id: mc-faellig-gueltig
+    revision: 2
     outcomes: [rechnung-pruefen]
     type: mc
     prompt: "Unten auf der Rechnung steht: fällig am 30. Juni. Was heißt das?"
@@ -148,9 +149,9 @@ items:
       - "Ab diesem Tag kostet die Reparatur mehr als vorher."
     correct: 0
     translation:
-      en: "At the bottom of the bill it says: due on 30 June. What does that mean?"
-      ru: "Внизу счёта написано: срок оплаты 30 июня. Что это значит?"
-      uk: "Унизу рахунку написано: строк оплати 30 червня. Що це означає?"
+      en: 'At the bottom of the bill it says: „fällig am 30. Juni“. What does that mean?'
+      ru: 'Внизу счёта написано: „fällig am 30. Juni“. Что это значит?'
+      uk: 'Унизу рахунку написано: „fällig am 30. Juni“. Що це означає?'
     explain:
       en: 'Fällig names the day by which the money must have arrived. After that day you still have to pay, and you may get a Mahnung, a reminder, sometimes with a fee. For something that really expires, such as an offer or a ticket, German uses gültig bis.'
       ru: 'Fällig называет день, к которому деньги должны поступить. После этого дня платить всё равно придётся, и может прийти Mahnung, напоминание, иногда с дополнительной платой. О том, что действительно теряет силу, например о билете или предложении, говорят gültig bis.'

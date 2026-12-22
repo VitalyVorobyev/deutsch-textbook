@@ -163,6 +163,7 @@ items:
     explain: { en: 'Polite advice is given with würde + infinitive at the end. An deiner Stelle fills the first position, so würde comes second and ich follows it: An deiner Stelle würde ich …. Geh zum Arzt! is also possible, but it is more direct.', ru: 'Совет вежливо дают с würde + инфинитив в конце. An deiner Stelle занимает первое место, поэтому würde идёт вторым, а ich после него: An deiner Stelle würde ich …. Можно сказать и Geh zum Arzt!, но это звучит прямее.', uk: 'Пораду ввічливо дають із würde + інфінітив у кінці. An deiner Stelle займає перше місце, тому würde йде другим, а ich після нього: An deiner Stelle würde ich …. Можна сказати й Geh zum Arzt!, але це звучить пряміше.', de: "Einen höflichen Rat gibst du mit „würde“ + Infinitiv am Ende. „An deiner Stelle“ steht auf Position 1, deshalb kommt danach „würde“ und dann „ich“: „An deiner Stelle würde ich …“. „Geh zum Arzt!“ ist auch möglich, klingt aber direkter." }
 
   - id: gesundheit-packung-mc
+    revision: 2
     outcomes: [empfehlungen-verstehen]
     type: mc
     prompt: "Auf der Packung steht: „Erwachsene nehmen dreimal täglich eine Tablette, jeweils nach dem Essen. Nicht länger als sieben Tage einnehmen.“ Was ist richtig?"
@@ -171,11 +172,15 @@ items:
       - "Man nimmt die Tabletten vor dem Essen und höchstens eine Woche lang."
       - "Man nimmt dreimal täglich drei Tabletten."
     correct: 0
-    translation: { en: "A package says: „Adults take one tablet three times a day, in each case after meals. Do not take for longer than seven days.“ What is correct?", ru: "На упаковке написано: «Взрослым принимать по одной таблетке три раза в день, каждый раз после еды. Не принимать дольше семи дней». Что верно?", uk: "На упаковці написано: «Дорослим приймати по одній таблетці тричі на день, щоразу після їжі. Не приймати довше семи днів». Що правильно?" }
+    translation:
+      en: 'A package says: „Erwachsene nehmen dreimal täglich eine Tablette, jeweils nach dem Essen. Nicht länger als sieben Tage einnehmen.“ What is correct?'
+      ru: 'На упаковке написано: „Erwachsene nehmen dreimal täglich eine Tablette, jeweils nach dem Essen. Nicht länger als sieben Tage einnehmen.“ Что верно?'
+      uk: 'На упаковці написано: „Erwachsene nehmen dreimal täglich eine Tablette, jeweils nach dem Essen. Nicht länger als sieben Tage einnehmen.“ Що правильно?'
     explain: { en: 'Three details matter. Nach dem Essen means after the meal, not before it. Dreimal täglich eine Tablette is three tablets a day in all, one each time (jeweils). Nicht länger als sieben Tage means a week at the most.', ru: 'Важны три детали. Nach dem Essen — после еды, а не до неё. Dreimal täglich eine Tablette — по одной таблетке три раза в день, jeweils значит «каждый раз». Nicht länger als sieben Tage — не дольше недели.', uk: 'Важливі три деталі. Nach dem Essen — після їжі, а не до неї. Dreimal täglich eine Tablette — по одній таблетці тричі на день, jeweils означає «щоразу». Nicht länger als sieben Tage — не довше тижня.', de: "Drei Angaben sind wichtig. „Nach dem Essen“ heißt nicht vor dem Essen. „Dreimal täglich eine Tablette“ heißt drei Tabletten am Tag, aber jedes Mal („jeweils“) nur eine. „Nicht länger als sieben Tage“ heißt höchstens eine Woche." }
 
   # --- arbeit-bewerbung ---
   - id: arbeit-stellenanzeige-mc
+    revision: 2
     outcomes: [stellenanzeige-verstehen]
     type: mc
     prompt: "In der Anzeige steht: „Wir suchen eine Mitarbeiterin für unser Büro. Erfahrung im Kundenkontakt ist erwünscht, gute Deutschkenntnisse sind Voraussetzung. Bewerbungen bitte bis zum 15. Mai per E-Mail.“ Was ist unbedingt nötig?"
@@ -184,7 +189,10 @@ items:
       - "Erfahrung im Kundenkontakt."
       - "Eine Bewerbung auf Papier."
     correct: 0
-    translation: { en: "An advertisement reads: „We are looking for a member of staff for our office. Experience in customer contact is desirable, good German is a requirement. Applications by e-mail by 15 May, please.“ What is absolutely necessary?", ru: "В объявлении написано: «Мы ищем сотрудницу в наш офис. Опыт работы с клиентами приветствуется, хорошее знание немецкого — обязательное условие. Заявки, пожалуйста, по электронной почте до 15 мая». Что обязательно?", uk: "В оголошенні написано: «Ми шукаємо співробітницю в наш офіс. Досвід роботи з клієнтами вітається, добре знання німецької — обов'язкова умова. Заявки, будь ласка, електронною поштою до 15 травня». Що обов'язково?" }
+    translation:
+      en: 'An advertisement reads: „Wir suchen eine Mitarbeiterin für unser Büro. Erfahrung im Kundenkontakt ist erwünscht, gute Deutschkenntnisse sind Voraussetzung. Bewerbungen bitte bis zum 15. Mai per E-Mail.“ What is absolutely necessary?'
+      ru: 'В объявлении написано: „Wir suchen eine Mitarbeiterin für unser Büro. Erfahrung im Kundenkontakt ist erwünscht, gute Deutschkenntnisse sind Voraussetzung. Bewerbungen bitte bis zum 15. Mai per E-Mail.“ Что обязательно?'
+      uk: 'В оголошенні написано: „Wir suchen eine Mitarbeiterin für unser Büro. Erfahrung im Kundenkontakt ist erwünscht, gute Deutschkenntnisse sind Voraussetzung. Bewerbungen bitte bis zum 15. Mai per E-Mail.“ Що обов''язково?'
     explain: { en: 'Voraussetzung is something you must have, here good German. Erwünscht means that experience would be welcome, but you can apply without it. The advertisement asks for applications by email, so nothing has to be on paper.', ru: 'Voraussetzung — обязательное условие, здесь это хорошее знание немецкого. Erwünscht значит «желательно»: без опыта тоже можно подать заявку. Документы просят прислать по электронной почте, поэтому бумага не нужна.', uk: 'Voraussetzung — обов''язкова умова, тут це добре знання німецької. Erwünscht означає «бажано»: без досвіду теж можна подати заявку. Документи просять надіслати електронною поштою, тому папір не потрібен.', de: "„Voraussetzung“ ist etwas, was man unbedingt haben muss, hier gute Deutschkenntnisse. „Erwünscht“ heißt, dass die Firma sich Erfahrung wünscht, aber man kann sich auch ohne sie bewerben. Die Bewerbung soll per E-Mail kommen, also nicht auf Papier." }
 
   - id: arbeit-n-deklination-luecke
@@ -485,6 +493,7 @@ items:
 
   # --- digitales-leben ---
   - id: digitales-anleitung-mc
+    revision: 2
     outcomes: [anleitung-verstehen]
     type: mc
     prompt: "In der Anleitung steht: „Schalten Sie das Gerät aus, bevor Sie die Batterie herausnehmen. Setzen Sie danach die neue Batterie ein und schalten Sie das Gerät wieder ein.“ Was macht man zuerst?"
@@ -493,7 +502,10 @@ items:
       - "Die Batterie herausnehmen."
       - "Das Gerät wieder einschalten."
     correct: 0
-    translation: { en: "A set of instructions reads: „Switch the device off before you take the battery out. Then insert the new battery and switch the device back on.“ What do you do first?", ru: "В инструкции написано: «Выключите устройство, прежде чем вынимать батарею. Затем вставьте новую батарею и снова включите устройство». Что делают первым?", uk: "В інструкції написано: «Вимкніть пристрій, перш ніж виймати батарею. Потім вставте нову батарею і знову ввімкніть пристрій». Що роблять першим?" }
+    translation:
+      en: 'A set of instructions reads: „Schalten Sie das Gerät aus, bevor Sie die Batterie herausnehmen. Setzen Sie danach die neue Batterie ein und schalten Sie das Gerät wieder ein.“ What do you do first?'
+      ru: 'В инструкции написано: „Schalten Sie das Gerät aus, bevor Sie die Batterie herausnehmen. Setzen Sie danach die neue Batterie ein und schalten Sie das Gerät wieder ein.“ Что делают первым?'
+      uk: 'В інструкції написано: „Schalten Sie das Gerät aus, bevor Sie die Batterie herausnehmen. Setzen Sie danach die neue Batterie ein und schalten Sie das Gerät wieder ein.“ Що роблять першим?'
     explain: { en: 'Bevor means "before", so the action after bevor happens later. You switch the device off first and then take the battery out. Danach introduces the next steps: put in the new battery and switch the device on again.', ru: 'Bevor значит «прежде чем», поэтому действие после bevor происходит позже. Сначала устройство выключают, потом вынимают батарею. Danach вводит следующие шаги: вставить новую и снова включить устройство.', uk: 'Bevor означає «перш ніж», тому дія після bevor відбувається пізніше. Спершу пристрій вимикають, потім виймають батарею. Danach вводить наступні кроки: вставити нову і знову ввімкнути пристрій.', de: "Was nach „bevor“ steht, passiert später. Du schaltest also zuerst das Gerät aus und nimmst dann die Batterie heraus. „Danach“ nennt die nächsten Schritte: die neue Batterie einsetzen und das Gerät wieder einschalten." }
 
   - id: digitales-problem-uebersetzen
@@ -522,6 +534,7 @@ items:
 
   # --- kultur-freizeit ---
   - id: kultur-programm-mc
+    revision: 2
     outcomes: [programm-verstehen]
     type: mc
     prompt: "Im Programm steht: „Konzert im Stadtpark, Freitag 19 Uhr. Bei Regen findet die Veranstaltung in der Halle statt. Eintritt: 8 Euro, ermäßigt 5 Euro.“ Was passiert, wenn es regnet?"
@@ -530,7 +543,10 @@ items:
       - "Das Konzert fällt aus."
       - "Das Konzert beginnt später."
     correct: 0
-    translation: { en: "An events programme reads: „Concert in the town park, Friday 7 p.m. In case of rain the event takes place in the hall. Admission: 8 euros, reduced 5 euros.“ What happens if it rains?", ru: "В программе написано: «Концерт в городском парке, пятница, 19:00. В случае дождя мероприятие проходит в зале. Вход: 8 евро, льготный 5 евро». Что будет, если пойдёт дождь?", uk: "У програмі написано: «Концерт у міському парку, п'ятниця, 19:00. У разі дощу захід відбувається в залі. Вхід: 8 євро, пільговий 5 євро». Що буде, якщо піде дощ?" }
+    translation:
+      en: 'An events programme reads: „Konzert im Stadtpark, Freitag 19 Uhr. Bei Regen findet die Veranstaltung in der Halle statt. Eintritt: 8 Euro, ermäßigt 5 Euro.“ What happens if it rains?'
+      ru: 'В программе написано: „Konzert im Stadtpark, Freitag 19 Uhr. Bei Regen findet die Veranstaltung in der Halle statt. Eintritt: 8 Euro, ermäßigt 5 Euro.“ Что будет, если пойдёт дождь?'
+      uk: 'У програмі написано: „Konzert im Stadtpark, Freitag 19 Uhr. Bei Regen findet die Veranstaltung in der Halle statt. Eintritt: 8 Euro, ermäßigt 5 Euro.“ Що буде, якщо піде дощ?'
     explain: { en: 'Bei Regen means "if it rains". The programme then says what happens: findet … in der Halle statt. The verb is stattfinden, "to take place", so the concert is moved indoors and not cancelled. A later time is not mentioned.', ru: 'Bei Regen значит «в случае дождя». Дальше сказано, что тогда будет: findet … in der Halle statt. Глагол stattfinden — «состояться», то есть концерт переносят в зал, а не отменяют. О другом времени речи нет.', uk: 'Bei Regen означає «у разі дощу». Далі сказано, що тоді буде: findet … in der Halle statt. Дієслово stattfinden — «відбутися», тобто концерт переносять до зали, а не скасовують. Про інший час не йдеться.', de: "„Bei Regen“ heißt: wenn es regnet. Danach steht, was dann passiert: „findet die Veranstaltung in der Halle statt“. Das Verb ist „stattfinden“. Das Konzert fällt also nicht aus, es ist nur an einem anderen Ort. Von einer späteren Uhrzeit steht dort nichts." }
 
   - id: kultur-verabredung-hoeren
@@ -553,6 +569,7 @@ items:
 
   # --- geld-vertraege ---
   - id: geld-rechnung-mc
+    revision: 2
     outcomes: [rechnung-pruefen]
     type: mc
     prompt: "Auf der Rechnung steht: „Grundpreis 19,90 € · Verbrauch 34,10 € · Zwischensumme 54,00 € · MwSt. 19 % 10,26 € · Gesamtbetrag 64,26 €“. Sie haben 54,00 Euro überwiesen. Was stimmt?"
@@ -561,7 +578,10 @@ items:
       - "Die Rechnung ist damit vollständig bezahlt."
       - "Sie haben 10,26 Euro zu viel bezahlt."
     correct: 0
-    translation: { en: "A bill reads: „Base price 19.90 € · Usage 34.10 € · Subtotal 54.00 € · VAT 19% 10.26 € · Total 64.26 €“. You transferred 54.00 euros. What is true?", ru: "В счёте указано: «Базовая плата 19,90 € · Потребление 34,10 € · Промежуточная сумма 54,00 € · НДС 19 % 10,26 € · Итого 64,26 €». Вы перевели 54,00 евро. Что верно?", uk: "У рахунку зазначено: «Базова плата 19,90 € · Споживання 34,10 € · Проміжна сума 54,00 € · ПДВ 19 % 10,26 € · Разом 64,26 €». Ви переказали 54,00 євро. Що правильно?" }
+    translation:
+      en: 'A bill reads: „Grundpreis 19,90 € · Verbrauch 34,10 € · Zwischensumme 54,00 € · MwSt. 19 % 10,26 € · Gesamtbetrag 64,26 €“ You transferred 54.00 euros. What is true?'
+      ru: 'В счёте указано: „Grundpreis 19,90 € · Verbrauch 34,10 € · Zwischensumme 54,00 € · MwSt. 19 % 10,26 € · Gesamtbetrag 64,26 €“ Вы перевели 54,00 евро. Что верно?'
+      uk: 'У рахунку зазначено: „Grundpreis 19,90 € · Verbrauch 34,10 € · Zwischensumme 54,00 € · MwSt. 19 % 10,26 € · Gesamtbetrag 64,26 €“ Ви переказали 54,00 євро. Що правильно?'
     explain: { en: 'You have to pay the Gesamtbetrag, the total. The Zwischensumme is only a subtotal, before tax. If you transferred 54,00 euros, the MwSt. is still missing: 64,26 minus 54,00 is 10,26 euros.', ru: 'Платить нужно Gesamtbetrag, то есть итоговую сумму. Zwischensumme — промежуточный итог, без налога. Вы перевели 54,00 евро, и не хватает НДС (MwSt.): 64,26 минус 54,00 — это 10,26 евро.', uk: 'Платити треба Gesamtbetrag, тобто загальну суму. Zwischensumme — проміжний підсумок, без податку. Ви переказали 54,00 євро, і бракує ПДВ (MwSt.): 64,26 мінус 54,00 — це 10,26 євро.', de: "Bezahlen muss man den Gesamtbetrag. Die Zwischensumme ist der Betrag ohne Steuer, danach kommt noch die MwSt. dazu. Wer nur 54,00 Euro überweist, muss also noch die Steuer bezahlen: 64,26 minus 54,00 sind 10,26 Euro." }
 
   - id: geld-tarif-uebersetzen

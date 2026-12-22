@@ -77,6 +77,13 @@ export const STYLE_PATTERNS: readonly StylePattern[] = [
     instead: 'главное здесь',
   },
   { id: 'ru-exactly', lang: 'ru', pattern: cyr('ровно'), instead: 'так же, как' },
+  {
+    // Both languages: one line often holds the two halves, and the words differ by a letter.
+    id: 'ru-case',
+    lang: 'ru',
+    pattern: /(?:датив|акк?узатив|ген[иі]тив|ном[иі]натив)[а-яёіїє]*/giu,
+    instead: 'the school name of the case, or the German term',
+  },
   { id: 'ru-deck', lang: 'ru', pattern: /из колоды `/gu, instead: 'name the word' },
 
   { id: 'uk-takes', lang: 'uk', pattern: cyr('бере|беруть'), instead: 'вживається з, має' },
@@ -115,13 +122,6 @@ export const STYLE_PATTERNS: readonly StylePattern[] = [
   },
   { id: 'uk-exactly', lang: 'uk', pattern: cyr('рівно'), instead: 'так само, як' },
   { id: 'uk-deck', lang: 'uk', pattern: /з колоди `/gu, instead: 'name the word' },
-  {
-    id: 'uk-accusative',
-    lang: 'uk',
-    // Two к are right in Russian, so the pattern stays inside the quoted text after `uk:`.
-    pattern: /\buk: (?:"[^"]*|'(?:[^']|'')*)аккузатив/giu,
-    instead: 'акузатив',
-  },
 
   { id: 'en-carries', lang: 'en', pattern: /\bcarr(?:y|ies)\b/gi, instead: 'has, shows' },
   { id: 'en-bare', lang: 'en', pattern: /\bbare\b/gi, instead: 'without an ending / zu / article' },

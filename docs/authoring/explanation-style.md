@@ -79,6 +79,11 @@ Russian and Ukrainian address the learner as «вы» / «ви», lower case. Ge
 Grammatical terms are the ones of that language's school grammar; the German term may follow in
 brackets once: «придаточное предложение (Nebensatz)», afterwards one of the two.
 
+The cases are «именительный, родительный, дательный, винительный падеж» and «називний, родовий,
+давальний, знахідний відмінок», or the German term (*mit* + Dativ). Never the transliterations
+«датив», «аккузатив», «генитив», «номинатив»: a reader who learned the cases at school does not know
+them. The test holds this at zero.
+
 ## The ratchet
 
 `tests/explanation-style.test.ts` counts the patterns a search can find, per language, and fails when

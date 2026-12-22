@@ -37,21 +37,16 @@ row of them, and each leaves `main` complete. A finished step is deleted here; `
 
 ### Now: repair, then complete
 
-1. **Plain language.** The explanations grew a private jargon that no Russian or Ukrainian reader
-   would use. The articles, the word notes and all exercise explanations are done. Left: task
-   the readings, the reference pages, and one set of names
-   for the cases ([`authoring/explanation-style.md`](authoring/explanation-style.md); the ceilings in
-   `tests/explanation-style.test.ts` show the count per surface).
-2. **Pronunciation.** The inventories read complete, and none of them has a row for it: vowel
+1. **Pronunciation.** The inventories read complete, and none of them has a row for it: vowel
    length, *ü* and *ö*, *ich* and *ach*, the hard ending of *Tag*, word stress.
-3. **Production.** Selection and recognition hold; building a German sentence around a taught
+2. **Production.** Selection and recognition hold; building a German sentence around a taught
    structure does not (`bun run progress:audit --profile vitaly`, the `translate` score and the
    *readable competences at ≥80%* lines). Next: sessions that
    lean toward production where selection is already safe.
-4. **The rest of the B2 path**, one unit per pull request
+3. **The rest of the B2 path**, one unit per pull request
    ([`curriculum/b1-b2.md`](curriculum/b1-b2.md), CON-11), with a monologue and a discussion of
    three among their recordings.
-5. **Exam practice** at B1 and B2 with original sets (CON-5).
+4. **Exam practice** at B1 and B2 with original sets (CON-5).
 
 ### Next
 
