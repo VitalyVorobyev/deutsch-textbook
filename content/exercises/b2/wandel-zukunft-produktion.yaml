@@ -31,11 +31,11 @@ items:
     answer: "Aus der alten Fabrik wurde eine Schule."
     accept:
       - "Aus der alten Fabrik ist eine Schule geworden."
-    key_tokens: ["Aus", "der", "alten", "eine"]
+    key_tokens: ["Aus", "der", "alten", "wurde", "eine"]
     explain:
       en: "The old thing stands after aus in the dative: aus der alten Fabrik. The new one is the subject: eine Schule. In English the factory is the subject, so the sentence has to be turned round."
-      ru: "Старое стоит после aus в дативе: aus der alten Fabrik. Новое — подлежащее: eine Schule. По-русски подлежащее — фабрика, поэтому предложение приходится перестроить."
-      uk: "Старе стоїть після aus у дативі: aus der alten Fabrik. Нове — підмет: eine Schule. Українською підмет — фабрика, тому речення доводиться перебудувати."
+      ru: "Старое стоит после aus в дательном падеже: aus der alten Fabrik. Новое — подлежащее: eine Schule. По-русски подлежащее — фабрика, поэтому предложение приходится перестроить."
+      uk: "Старе стоїть після aus у давальному відмінку: aus der alten Fabrik. Нове — підмет: eine Schule. Українською підмет — фабрика, тому речення доводиться перебудувати."
       de: "Das Alte steht nach aus im Dativ: aus der alten Fabrik. Das Neue ist das Subjekt: eine Schule. Deshalb steht wurde im Singular und richtet sich nach der Schule."
 
   - id: uebersetzen-ueberall-wohin
@@ -58,7 +58,8 @@ items:
       - "Überall, wohin ich gekommen bin, standen neue Häuser."
       - "Überall standen neue Häuser, wohin ich kam."
       - "Überall, wohin ich auch kam, standen neue Häuser."
-    key_tokens: ["wohin", "hinkam"]
+      - "Überall, wo ich hingekommen bin, standen neue Häuser."
+    key_tokens: ["wohin", "hinkam", "hingekommen"]
     explain:
       en: "kommen here names a destination, so the clause begins with wohin. The whole group with überall is position 1, and the verb follows straight after the comma: standen neue Häuser."
       ru: "kommen здесь указывает, куда человек пришёл, поэтому придаточное начинается с wohin. Вся группа с überall занимает первую позицию, и сразу после запятой идёт глагол: standen neue Häuser. Частица «ни» из русского предложения не переводится."
@@ -74,16 +75,16 @@ items:
       ru: "Заметка о деревенском магазине. Поставьте слово в скобках в нужную форму или выберите одно из двух."
       uk: "Допис про сільську крамницю. Поставте слово в дужках у потрібну форму або виберіть одне з двох."
       de: "Ein Beitrag über einen Dorfladen. Setz das Wort in der Klammer in die richtige Form, oder wähl eins von beiden."
-    text: "Die {{damalige}} (damals) Besitzerin hat den Laden 2009 aufgegeben. {{Seither}} (seither / künftig) mussten wir für jedes Brot acht Kilometer fahren. Im letzten Winter haben sich dann vierzig Familien getroffen und {{innerhalb}} (innerhalb / seit) weniger Monate genug Geld gesammelt. Der {{jetzige}} (jetzt) Laden gehört uns allen."
+    text: "Die {{damalige}} (damals) Besitzerin hat den Laden 2009 aufgegeben, und wir mussten für jedes Brot acht Kilometer fahren. Im letzten Winter haben sich dann vierzig Familien getroffen und {{innerhalb}} (innerhalb / seit) weniger Monate genug Geld gesammelt. Im Mai haben wir eröffnet. {{Seither}} (seither / künftig) hat sich im Dorf viel verändert. Der {{jetzige}} (jetzt) Laden gehört uns allen."
     translation:
-      en: "The owner at the time gave up the shop in 2009. Since then we have had to drive eight kilometres for every loaf of bread. Then last winter forty families met and raised enough money within a few months. The present shop belongs to all of us."
-      ru: "Тогдашняя хозяйка закрыла магазин в 2009 году. С тех пор за каждой буханкой хлеба приходилось ехать восемь километров. А прошлой зимой собрались сорок семей и за несколько месяцев набрали достаточно денег. Нынешний магазин принадлежит нам всем."
-      uk: "Тодішня власниця закрила крамницю 2009 року. Відтоді по кожну хлібину доводилося їхати вісім кілометрів. А минулої зими зібралися сорок родин і за кілька місяців назбирали досить грошей. Теперішня крамниця належить нам усім."
+      en: "The owner at the time gave up the shop in 2009, and we had to drive eight kilometres for every loaf of bread. Then last winter forty families met and raised enough money within a few months. In May we opened. Since then a lot has changed in the village. The present shop belongs to all of us."
+      ru: "Тогдашняя хозяйка закрыла магазин в 2009 году, и за каждой буханкой хлеба приходилось ехать восемь километров. А прошлой зимой собрались сорок семей и за несколько месяцев набрали достаточно денег. В мае мы открылись. С тех пор в деревне многое изменилось. Нынешний магазин принадлежит нам всем."
+      uk: "Тодішня власниця закрила крамницю 2009 року, і по кожну хлібину доводилося їхати вісім кілометрів. А минулої зими зібралися сорок родин і за кілька місяців назбирали досить грошей. У травні ми відкрилися. Відтоді в селі багато що змінилося. Теперішня крамниця належить нам усім."
     explain:
-      en: "In front of a noun the adverb becomes an adjective with an ending: die damalige Besitzerin, der jetzige Laden. The year 2009 is the starting point, so seither. The families needed only a few months, and weniger Monate is a genitive, so innerhalb; seit goes with the dative and would mean that they are still collecting."
-      ru: "Перед существительным наречие превращается в прилагательное с окончанием: die damalige Besitzerin, der jetzige Laden. Точка отсчёта — 2009 год, поэтому seither. На сбор денег хватило нескольких месяцев, и weniger Monate стоит в генитиве, поэтому innerhalb. После seit нужен датив, и получилось бы, что деньги собирают до сих пор."
-      uk: "Перед іменником прислівник перетворюється на прикметник із закінченням: die damalige Besitzerin, der jetzige Laden. Точка відліку — 2009 рік, тому seither. На збір грошей вистачило кількох місяців, і weniger Monate стоїть у генітиві, тому innerhalb. Після seit потрібен датив, і вийшло б, що гроші збирають досі."
-      de: "Vor einem Nomen wird aus dem Adverb ein Adjektiv mit Endung: die damalige Besitzerin, der jetzige Laden. Das Jahr 2009 ist der Anfang, deshalb seither. Die Familien haben nur wenige Monate gebraucht, und weniger Monate ist ein Genitiv, deshalb innerhalb. Nach seit steht der Dativ, und dann würden sie heute noch sammeln."
+      en: "In front of a noun the adverb becomes an adjective with an ending: die damalige Besitzerin, der jetzige Laden. The opening in May is the starting point and the change lasts until today, so seither. The families needed only a few months, and weniger Monate is a genitive, so innerhalb; seit goes with the dative and would mean that they are still collecting."
+      ru: "Перед существительным наречие превращается в прилагательное с окончанием: die damalige Besitzerin, der jetzige Laden. Точка отсчёта — открытие в мае, а перемены длятся до сих пор, поэтому seither. На сбор денег хватило нескольких месяцев, и weniger Monate стоит в родительном падеже, поэтому innerhalb. После seit нужен дательный падеж, и получилось бы, что деньги собирают до сих пор."
+      uk: "Перед іменником прислівник перетворюється на прикметник із закінченням: die damalige Besitzerin, der jetzige Laden. Точка відліку — відкриття в травні, а зміни тривають досі, тому seither. На збір грошей вистачило кількох місяців, і weniger Monate стоїть у родовому відмінку, тому innerhalb. Після seit потрібен давальний відмінок, і вийшло б, що гроші збирають досі."
+      de: "Vor einem Nomen wird aus dem Adverb ein Adjektiv mit Endung: die damalige Besitzerin, der jetzige Laden. Die Eröffnung im Mai ist der Anfang, und die Veränderung reicht bis heute, deshalb seither. Die Familien haben nur wenige Monate gebraucht, und weniger Monate ist ein Genitiv, deshalb innerhalb. Nach seit steht der Dativ, und dann würden sie heute noch sammeln."
 
   - id: uebersetzen-naechstes-jahr-gesperrt
     outcomes: [prognose-einschaetzen]
@@ -103,15 +104,17 @@ items:
       - "Im nächsten Jahr wird die Straße gesperrt."
       - "Kommendes Jahr wird die Straße gesperrt."
       - "Im nächsten Jahr wird die Straße gesperrt werden."
-    key_tokens: ["Nächstes", "Kommendes", "gesperrt"]
+      - "Im kommenden Jahr wird die Straße gesperrt."
+      - "Im kommenden Jahr wird die Straße gesperrt werden."
+    key_tokens: ["Nächstes", "Kommendes", "Im", "gesperrt"]
     focus_evidence:
       failed:
         - "(?<!\\p{L})(?:am|an|in|zum)\\s+nächst"
         - "^nächste(?:r|n|m)?\\s+jahr"
     explain:
       en: "nächstes Jahr stands without a preposition in the accusative. The passive in the present is enough here, because the time already points to the future."
-      ru: "nächstes Jahr употребляется без предлога, в аккузативе; «в» из русского предложения не переводится. Настоящего времени пассива здесь достаточно: на будущее уже указывает время."
-      uk: "nächstes Jahr уживається без прийменника, в акузативі. Теперішнього часу пасиву тут досить: на майбутнє вже вказує час."
+      ru: "nächstes Jahr употребляется без предлога, в винительном падеже; «в» из русского предложения не переводится. Настоящего времени пассива здесь достаточно: на будущее уже указывает время."
+      uk: "nächstes Jahr уживається без прийменника, у знахідному відмінку. Теперішнього часу пасиву тут досить: на майбутнє вже вказує час."
       de: "nächstes Jahr steht ohne Präposition im Akkusativ. Das Passiv im Präsens reicht hier, weil die Zeitangabe schon in die Zukunft zeigt."
 
   - id: uebersetzen-bibliothek-gefallen
@@ -133,15 +136,14 @@ items:
       - "Bestimmt wird dir die neue Bibliothek gefallen."
       - "Bestimmt wird die neue Bibliothek dir gefallen."
       - "Die neue Bibliothek wird bestimmt dir gefallen."
-      - "Die neue Bibliothek gefällt dir bestimmt."
     key_tokens: ["dir"]
     focus_evidence:
       failed:
         - "(?<!\\p{L})zu\\s+gefallen(?!\\p{L})"
     explain:
       en: "The library is the subject, and the person stands in the dative: dir. wird stands in second position and gefallen at the end, without zu."
-      ru: "Подлежащее — библиотека, а человек стоит в дативе, как и в русском «тебе понравится»: dir. wird стоит на втором месте, gefallen — в конце, без zu."
-      uk: "Підмет — бібліотека, а людина стоїть у дативі, як і в українському «тобі сподобається»: dir. wird стоїть на другому місці, gefallen — у кінці, без zu."
+      ru: "Подлежащее — библиотека, а человек стоит в дательном падеже, как и в русском «тебе понравится»: dir. wird стоит на втором месте, gefallen — в конце, без zu."
+      uk: "Підмет — бібліотека, а людина стоїть у давальному відмінку, як і в українському «тобі сподобається»: dir. wird стоїть на другому місці, gefallen — у кінці, без zu."
       de: "Die Bibliothek ist das Subjekt, und die Person steht im Dativ: dir. wird steht auf Position 2 und gefallen am Ende, ohne zu."
 
   - id: cloze-prognosen-mit-grund
@@ -155,9 +157,9 @@ items:
       de: "Lies den Grund für jede Prognose. Wähl dann bestimmt, vielleicht oder wohl kaum, jedes einmal."
     text: "Das Freibad öffnet dieses Jahr {{wohl kaum}} pünktlich, denn im Becken ist noch nicht einmal Wasser. Zur Eröffnung kommt der Bürgermeister {{bestimmt}}, er hat es mir ja selbst versprochen. {{Vielleicht}} springt er sogar ins Wasser. Bei ihm weiß man das nie."
     translation:
-      en: "The open-air pool will hardly open on time this year, because there isn't even any water in it yet. The mayor is sure to come to the opening; after all, he promised me himself. Perhaps he'll even jump into the water. With him you never know."
-      ru: "Открытый бассейн в этом году вряд ли откроется вовремя: в нём ещё даже воды нет. На открытие мэр точно придёт, он ведь сам мне обещал. Может быть, он даже прыгнет в воду. С ним никогда не знаешь."
-      uk: "Відкритий басейн цього року навряд чи відкриється вчасно: у ньому ще навіть води немає. На відкриття мер точно прийде, він же сам мені обіцяв. Може, він навіть стрибне у воду. З ним ніколи не знаєш."
+      en: "The open-air pool will … open on time this year, because there isn't even any water in it yet. The mayor will … come to the opening; after all, he promised me himself. … he'll even jump into the water. With him you never know."
+      ru: "Открытый бассейн в этом году … откроется вовремя: в нём ещё даже воды нет. На открытие мэр … придёт, он ведь сам мне обещал. … он даже прыгнет в воду. С ним никогда не знаешь."
+      uk: "Відкритий басейн цього року … відкриється вчасно: у ньому ще навіть води немає. На відкриття мер … прийде, він же сам мені обіцяв. … він навіть стрибне у воду. З ним ніколи не знаєш."
     explain:
       en: "A pool without water speaks against an opening, so wohl kaum. The mayor's promise is a strong reason: bestimmt. The last sentence says that nobody can know, so only vielleicht is left."
       ru: "Бассейн без воды говорит о том, что открытия в срок не будет, поэтому wohl kaum. Обещание мэра — сильное основание: bestimmt. В последнем предложении сказано, что заранее ничего не узнаешь, и остаётся vielleicht."
@@ -203,9 +205,9 @@ items:
       - "Sie wissen, dass die Brücke zu Weihnachten wieder offen ist."
     correct: 0
     translation:
-      en: "“The Rhine bridge has been closed since Monday. It is to be repaired by Christmas, the town announces. In the opinion of experts, however, it is likely to be Easter.” What do the experts expect?"
-      ru: "«С понедельника мост через Рейн закрыт. К Рождеству его должны отремонтировать, сообщает город. По мнению специалистов, это, однако, будет скорее к Пасхе». Чего ожидают специалисты?"
-      uk: "«Від понеділка міст через Рейн закритий. До Різдва його мають відремонтувати, повідомляє місто. На думку фахівців, це, однак, буде радше до Великодня». Чого очікують фахівці?"
+      en: "„Seit Montag ist die Rheinbrücke gesperrt. Bis Weihnachten soll sie repariert sein, teilt die Stadt mit. Nach Meinung von Fachleuten dürfte es allerdings Ostern werden.“ What do the experts expect?"
+      ru: "„Seit Montag ist die Rheinbrücke gesperrt. Bis Weihnachten soll sie repariert sein, teilt die Stadt mit. Nach Meinung von Fachleuten dürfte es allerdings Ostern werden.“ Чего ожидают специалисты?"
+      uk: "„Seit Montag ist die Rheinbrücke gesperrt. Bis Weihnachten soll sie repariert sein, teilt die Stadt mit. Nach Meinung von Fachleuten dürfte es allerdings Ostern werden.“ Чого очікують фахівці?"
     explain:
       en: "dürfte es Ostern werden is the experts' guess: probably not before Easter. Nobody gives a permission here. Christmas is the town's plan, and soll shows that."
       ru: "dürfte es Ostern werden — предположение специалистов: скорее всего, не раньше Пасхи. Разрешения здесь никто не даёт. Рождество — это план города, на что указывает soll."
@@ -227,7 +229,7 @@ items:
       - left: "Sie dürfte im Zug sitzen."
         right: "Wahrscheinlich sitzt sie im Zug."
       - left: "Sie müsste im Zug sitzen."
-        right: "Sie hat eine Karte und ist pünktlich losgegangen, also sitzt sie im Zug."
+        right: "Nach allem, was ich weiß, sitzt sie im Zug."
       - left: "Sie wird im Zug gesessen haben."
         right: "Wahrscheinlich hat sie im Zug gesessen."
     explain:

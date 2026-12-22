@@ -10,10 +10,16 @@ title:
 # the tags reach 29 of the 35 rows of `data/grammar-inventory.yaml` that are at B2 in
 # reception or in production.
 #
-# Rows left out on purpose: the order of the Mittelfeld, where more than one order is correct;
-# negation, consequence and generalising relative clauses, each close to a row that is here; and
-# the relative clause with wohin and woher. How certain a forecast is belongs to the writing
-# task, because there the learner decides it.
+# The six rows that no task tests, with the reason:
+#   negation-negationswoerter     close to the tasks on weder … noch and ohne dass
+#   relativsatz-generalisierend   close to the genitive relative clause, which is here
+#   mittelfeld-angaben-fokus      more than one order is correct, so a key would refuse good German
+#   konzessive-zusammenhaenge     obwohl is a gap in the contrast task, but trotz is not tested
+#   relativsatz-wo-wohin-woher    the choice follows from the verb and is practised in its topic
+#   vermutung-futur-adverbien     a reason decides only between the ends of the scale; the learner
+#                                 weighs a forecast in the letter, and nothing scores that
+# Speaking is not tested at all: outcomes of spoken production that are reached here are reached
+# by typing. The letter at the end has no focus and is not scored either.
 #
 # Re-derive both figures — the tags here against the `focus:` lists of the level's rows:
 #   bun -e 'const {parse}=await import("yaml");const fs=await import("node:fs");
@@ -107,7 +113,7 @@ items:
     outcomes: [gefuehlsbericht-verstehen]
     type: audio-comprehension
     instruction:
-      en: "A woman tells about a drive with her son. Listen for the reason he was so quiet, then choose the answer."
+      en: "A woman talks about a drive with her son. Listen for the reason he was so quiet, then choose the answer."
       ru: "Женщина рассказывает о поездке на машине с сыном. Послушайте, почему он молчал, и выберите ответ."
       uk: "Жінка розповідає про поїздку машиною із сином. Послухайте, чому він мовчав, і виберіть відповідь."
       de: "Eine Frau erzählt von einer Autofahrt mit ihrem Sohn. Hör darauf, warum er so still war, und wähl dann die Antwort."
@@ -214,7 +220,7 @@ items:
       uk: "Учора прийшов рахунок за опалення. Він більший, ніж торік. А я ж пів зими навіть не був удома: я два місяці працював в Іспанії."
     explain:
       en: "die Rechnung is feminine, so sie. dabei brings in a fact that does not fit what was said before. nämlich gives the reason afterwards and never stands in position 1."
-      ru: "die Rechnung — женского рода, поэтому sie, хотя счёт по-русски «он». dabei вводит факт, который не вяжется со сказанным. nämlich объясняет причину задним числом и никогда не стоит на первом месте."
+      ru: "die Rechnung — женского рода, поэтому sie, хотя счёт по-русски «он». dabei вводит факт, который не вяжется со сказанным. nämlich называет причину уже после сказанного и никогда не стоит на первом месте."
       uk: "die Rechnung — жіночого роду, тому sie, хоча рахунок українською «він». dabei вводить факт, який не в'яжеться зі сказаним. nämlich пояснює причину вже після сказаного й ніколи не стоїть на першому місці."
       de: "die Rechnung ist feminin, also sie. dabei bringt eine Tatsache, die nicht zum Satz davor passt. nämlich nennt den Grund nachträglich und steht nie auf Position 1."
 
@@ -223,20 +229,20 @@ items:
     type: mc
     focus: partizip-erweitert
     instruction:
-      en: "Read the sentence from a local paper. What is correct?"
-      ru: "Прочитайте предложение из местной газеты. Что верно?"
-      uk: "Прочитайте речення з місцевої газети. Що правильно?"
-      de: "Lies den Satz aus einer Lokalzeitung. Was ist richtig?"
-    prompt: "„Der von drei Schülerinnen für Rollstuhlfahrer gezeichnete Stadtplan ist ab heute kostenlos erhältlich.“"
+      en: "Read the sentence carefully, then choose the answer."
+      ru: "Внимательно прочитайте предложение и выберите ответ."
+      uk: "Уважно прочитайте речення й виберіть відповідь."
+      de: "Lies den Satz genau und wähl dann die Antwort."
+    prompt: "In der Lokalzeitung steht: „Der von drei Schülerinnen für Rollstuhlfahrer gezeichnete Stadtplan ist ab heute kostenlos erhältlich.“ Was ist richtig?"
     options:
       - "Rollstuhlfahrer haben einen Plan für drei Schülerinnen gezeichnet."
       - "Drei Schülerinnen haben einen Plan für Rollstuhlfahrer gezeichnet."
       - "Drei Schülerinnen im Rollstuhl haben einen Plan bekommen."
     correct: 1
     translation:
-      en: "“The city map drawn by three schoolgirls for wheelchair users is available free of charge from today.”"
-      ru: "«План города, который три школьницы нарисовали для людей на инвалидных колясках, с сегодняшнего дня можно получить бесплатно»"
-      uk: "«План міста, який три школярки намалювали для людей на кріслах колісних, від сьогодні можна отримати безкоштовно»"
+      en: "The local paper says: „Der von drei Schülerinnen für Rollstuhlfahrer gezeichnete Stadtplan ist ab heute kostenlos erhältlich.“ What is correct?"
+      ru: "В местной газете написано: „Der von drei Schülerinnen für Rollstuhlfahrer gezeichnete Stadtplan ist ab heute kostenlos erhältlich.“ Что верно?"
+      uk: "У місцевій газеті написано: „Der von drei Schülerinnen für Rollstuhlfahrer gezeichnete Stadtplan ist ab heute kostenlos erhältlich.“ Що правильно?"
     explain:
       en: "Read der … Stadtplan first, then what stands between them. von names the people who did it, für the people it is meant for. As a relative clause: der Stadtplan, der von drei Schülerinnen gezeichnet wurde."
       ru: "Сначала прочитайте der … Stadtplan, а потом то, что стоит между ними. von указывает, кто это сделал, für — для кого. Придаточным это было бы так: der Stadtplan, der von drei Schülerinnen gezeichnet wurde."
@@ -281,8 +287,8 @@ items:
       uk: "Спогад про перший день у школі досі його хвилює. Тому він добре розуміє доньку і її страх перед новим класом."
     explain:
       en: "die Erinnerung an + accusative, das Verständnis für + accusative, die Angst vor + dative. English \"of\" does not help here: it stands for an once and for vor once."
-      ru: "die Erinnerung an + аккузатив, das Verständnis für + аккузатив, die Angst vor + датив. С русским совпадает только «страх перед», остальное нужно запомнить вместе с существительным."
-      uk: "die Erinnerung an + акузатив, das Verständnis für + акузатив, die Angst vor + датив. З українською збігається лише «страх перед», решту треба запам'ятати разом з іменником."
+      ru: "die Erinnerung an + винительный падеж, das Verständnis für + винительный падеж, die Angst vor + дательный падеж. С русским совпадает только «страх перед», остальное нужно запомнить вместе с существительным."
+      uk: "die Erinnerung an + знахідний відмінок, das Verständnis für + знахідний відмінок, die Angst vor + давальний відмінок. З українською збігається лише «страх перед», решту треба запам'ятати разом з іменником."
       de: "die Erinnerung an + Akkusativ, das Verständnis für + Akkusativ, die Angst vor + Dativ. Die Präposition lernst du am besten gleich mit dem Nomen."
 
   - id: mc-doch-nachricht
@@ -315,10 +321,10 @@ items:
     type: translate
     focus: als-ob-irreal
     instruction:
-      en: "Use als ob. Take das Zimmer, aussehen, hier, niemand and schlafen."
-      ru: "Используйте als ob. Возьмите das Zimmer, aussehen, hier, niemand и schlafen."
-      uk: "Ужийте als ob. Візьміть das Zimmer, aussehen, hier, niemand і schlafen."
-      de: "Nimm als ob, dazu das Zimmer, aussehen, hier, niemand und schlafen."
+      en: "Use als ob and the Konjunktiv II. Take das Zimmer, aussehen, hier, niemand and schlafen."
+      ru: "Используйте als ob и Konjunktiv II. Возьмите das Zimmer, aussehen, hier, niemand и schlafen."
+      uk: "Ужийте als ob і Konjunktiv II. Візьміть das Zimmer, aussehen, hier, niemand і schlafen."
+      de: "Nimm als ob und den Konjunktiv II, dazu das Zimmer, aussehen, hier, niemand und schlafen."
     prompt_en: "The room looks as if nobody had slept here."
     prompt_ru: "Комната выглядит так, будто здесь никто не спал."
     prompt_uk: "Кімната має такий вигляд, ніби тут ніхто не спав."
@@ -332,6 +338,9 @@ items:
       - "Das Zimmer sieht so aus, als hätte hier niemand geschlafen."
       - "Das Zimmer sieht aus, als wenn hier niemand geschlafen hätte."
       - "Das Zimmer sieht so aus, als wenn hier niemand geschlafen hätte."
+      - "Das Zimmer sieht so aus, als hätte niemand hier geschlafen."
+      - "Das Zimmer sieht aus, als wenn niemand hier geschlafen hätte."
+      - "Das Zimmer sieht so aus, als wenn niemand hier geschlafen hätte."
     key_tokens: ["geschlafen", "hätte"]
     explain:
       en: "The night is over, so the past form: geschlafen hätte, although sieht … aus is in the present. After als ob the verb is at the end. With als alone it stands straight after it: als hätte hier niemand geschlafen."
@@ -354,10 +363,10 @@ items:
       ru: "Если бы я выехал на полчаса раньше, я бы не пропустил начало концерта."
       uk: "Якби я виїхав на пів години раніше, я б не пропустив початок концерту."
     explain:
-      en: "Both halves are about something that did not happen, so both have the Konjunktiv II with a participle. losfahren forms it with sein, verpassen with haben. würde does not go with a participle."
-      ru: "Обе части говорят о том, чего не было, поэтому в обеих Konjunktiv II с причастием. losfahren образует его с sein, verpassen — с haben. «Бы» здесь не переводится как würde: würde с причастием не сочетается."
-      uk: "Обидві частини говорять про те, чого не було, тому в обох Konjunktiv II із дієприкметником. losfahren утворює його із sein, verpassen — із haben. «Би» тут не перекладається як würde: würde з дієприкметником не поєднується."
-      de: "Beide Teile sprechen von etwas, was nicht passiert ist, deshalb steht zweimal der Konjunktiv II mit Partizip. losfahren bildet ihn mit sein, verpassen mit haben. würde passt nicht zu einem Partizip."
+      en: "Both halves are about something that did not happen, so both have the Konjunktiv II with a participle. losfahren forms it with sein, verpassen with haben. würde is not used for the past: ich würde … verpasst is wrong."
+      ru: "Обе части говорят о том, чего не было, поэтому в обеих Konjunktiv II с причастием. losfahren образует его с sein, verpassen — с haben. «Бы» здесь не переводится как würde: в прошедшем времени стоит hätte или wäre с причастием."
+      uk: "Обидві частини говорять про те, чого не було, тому в обох Konjunktiv II із дієприкметником. losfahren утворює його із sein, verpassen — із haben. «Би» тут не перекладається як würde: у минулому стоїть hätte або wäre з дієприкметником."
+      de: "Beide Teile sprechen von etwas, was nicht passiert ist, deshalb steht zweimal der Konjunktiv II mit Partizip. losfahren bildet ihn mit sein, verpassen mit haben. Für die Vergangenheit nimmt man nicht würde: ich würde … verpasst ist falsch."
 
   # --- Gesundheit, Verein, Haus ---
 
@@ -367,8 +376,8 @@ items:
     focus: kausal-nominal
     instruction:
       en: "An announcement on a plane. Use wegen with the genitive; take der Nebel, dicht, wir, landen and Köln."
-      ru: "Объявление в самолёте. Используйте wegen с генитивом; возьмите der Nebel, dicht, wir, landen и Köln."
-      uk: "Оголошення в літаку. Ужийте wegen із генітивом; візьміть der Nebel, dicht, wir, landen і Köln."
+      ru: "Объявление в самолёте. Используйте wegen с родительным падежом; возьмите der Nebel, dicht, wir, landen и Köln."
+      uk: "Оголошення в літаку. Ужийте wegen із родовим відмінком; візьміть der Nebel, dicht, wir, landen і Köln."
       de: "Eine Durchsage im Flugzeug. Nimm wegen mit dem Genitiv, dazu der Nebel, dicht, wir, landen und Köln."
     prompt_en: "Because of the thick fog we are landing in Cologne."
     prompt_ru: "Из-за густого тумана мы приземлимся в Кёльне."
@@ -380,14 +389,16 @@ items:
       - "Wir landen wegen dichten Nebels in Köln."
       - "Wegen des dichten Nebels werden wir in Köln landen."
       - "Wir werden wegen des dichten Nebels in Köln landen."
+      - "Wir landen in Köln wegen des dichten Nebels."
+      - "Wir landen in Köln wegen dichten Nebels."
     key_tokens: ["Wegen", "des", "dichten", "Nebels"]
     explain:
       en: "wegen is followed by the genitive in writing: des dichten Nebels, with -en on the adjective and -s on the noun. As a clause it would be: weil der Nebel so dicht ist."
-      ru: "На письме и в официальной речи после wegen стоит генитив: des dichten Nebels, у прилагательного -en, у существительного -s. Придаточным это было бы так: weil der Nebel so dicht ist."
-      uk: "На письмі й в офіційному мовленні після wegen стоїть генітив: des dichten Nebels, у прикметника -en, в іменника -s. Підрядним це було б так: weil der Nebel so dicht ist."
+      ru: "На письме и в официальной речи после wegen стоит родительный падеж: des dichten Nebels, у прилагательного -en, у существительного -s. Придаточным это было бы так: weil der Nebel so dicht ist."
+      uk: "На письмі й в офіційному мовленні після wegen стоїть родовий відмінок: des dichten Nebels, у прикметника -en, в іменника -s. Підрядним це було б так: weil der Nebel so dicht ist."
       de: "Nach wegen steht in Texten und Durchsagen der Genitiv: des dichten Nebels, mit -en am Adjektiv und -s am Nomen. Als Nebensatz: weil der Nebel so dicht ist."
 
-  - id: satz-je-mehr-sport
+  - id: satz-je-mehr-leute
     outcomes: [rat-geben]
     type: order
     focus: je-desto-nomen
@@ -396,18 +407,18 @@ items:
       ru: "Составьте предложение из этих слов. Оно начинается с Je."
       uk: "Складіть речення із цих слів. Воно починається з Je."
       de: "Bring die Wörter in die richtige Reihenfolge. Der Satz beginnt mit Je."
-    words: ["Je", "mehr", "Sport", "er", "treibt,", "desto", "weniger", "Tabletten", "braucht", "er", "."]
+    words: ["Je", "mehr", "Leute", "im Zug", "sitzen,", "desto", "weniger", "Plätze", "sind", "frei", "."]
     translation:
-      en: "The more sport he does, the fewer tablets he needs."
-      ru: "Чем больше он занимается спортом, тем меньше таблеток ему нужно."
-      uk: "Що більше він займається спортом, то менше таблеток йому потрібно."
+      en: "The more people are sitting on the train, the fewer seats are free."
+      ru: "Чем больше людей сидит в поезде, тем меньше свободных мест."
+      uk: "Що більше людей сидить у потязі, то менше вільних місць."
     explain:
-      en: "The noun stays with its quantity word: mehr Sport, weniger Tabletten. After je the verb is at the end, and after desto weniger Tabletten it follows at once: braucht er."
-      ru: "Существительное стоит рядом со словом, которое показывает количество: mehr Sport, weniger Tabletten. В части с je глагол в конце, а после desto weniger Tabletten он идёт сразу: braucht er."
-      uk: "Іменник стоїть поруч зі словом, яке показує кількість: mehr Sport, weniger Tabletten. У частині з je дієслово в кінці, а після desto weniger Tabletten воно йде одразу: braucht er."
-      de: "Das Nomen bleibt bei seinem Mengenwort: mehr Sport, weniger Tabletten. Nach je steht das Verb am Ende, und nach desto weniger Tabletten folgt es sofort: braucht er."
+      en: "The noun stays with its quantity word: mehr Leute, weniger Plätze. After je the verb is at the end, and after desto weniger Plätze it follows at once: sind."
+      ru: "Существительное стоит рядом со словом, которое показывает количество: mehr Leute, weniger Plätze. В части с je глагол в конце, а после desto weniger Plätze он идёт сразу: sind."
+      uk: "Іменник стоїть поруч зі словом, яке показує кількість: mehr Leute, weniger Plätze. У частині з je дієслово в кінці, а після desto weniger Plätze воно йде одразу: sind."
+      de: "Das Nomen bleibt bei seinem Mengenwort: mehr Leute, weniger Plätze. Nach je steht das Verb am Ende, und nach desto weniger Plätze folgt es sofort: sind."
 
-  - id: mc-bibliothek-zustand
+  - id: mc-vereinsbuero-zustand
     outcomes: [projekt-vorstellen]
     type: mc
     focus: zustandspassiv
@@ -452,27 +463,47 @@ items:
       uk: "Дивіться на слово перед комою: Familien — множина, Frau Roth — жіночий рід, тому deren; Mann — чоловічий, тому dessen. Слова Kinder, Idee й Auto на вибір не впливають, і артикля в них немає."
       de: "Schau auf das Nomen vor dem Komma: Familien ist Plural, Frau Roth feminin, also deren; Mann ist maskulin, also dessen. Kinder, Idee und Auto ändern daran nichts und haben keinen Artikel."
 
+  - id: luecke-keller-folgen
+    outcomes: [ursachen-folgen-erklaeren]
+    type: cloze
+    focus: konsekutiv-nominal
+    instruction:
+      en: "Fill in folglich, infolge and sodass, each once. A capital letter shows where a sentence begins."
+      ru: "Впишите folglich, infolge и sodass, каждое один раз. В начале предложения пишите с большой буквы."
+      uk: "Впишіть folglich, infolge і sodass, кожне один раз. На початку речення пишіть із великої літери."
+      de: "Ergänze folglich, infolge und sodass, jedes Wort einmal. Am Satzanfang schreibst du groß."
+    text: "{{Infolge}} des heftigen Gewitters stand der Keller unter Wasser. Das Wasser stieg schnell, {{sodass|so dass}} niemand mehr die Fahrräder holen konnte. Auch der Strom fiel aus. {{Folglich}} blieb die Heizung kalt."
+    translation:
+      en: "As a result of the violent thunderstorm the cellar was under water. The water rose quickly, so nobody could get the bicycles out any more. The power failed too. Consequently the heating stayed cold."
+      ru: "Из-за сильной грозы подвал затопило. Вода быстро поднималась, так что забрать велосипеды уже никто не мог. Отключилось и электричество. Поэтому батареи остались холодными."
+      uk: "Через сильну грозу підвал затопило. Вода швидко піднімалася, тож забрати велосипеди вже ніхто не міг. Зникла й електрика. Тому батареї лишилися холодними."
+    explain:
+      en: "The place in the sentence decides. infolge stands before a noun in the genitive: des heftigen Gewitters. sodass begins a clause with the verb at the end: holen konnte. folglich stands in a main clause, and the verb follows at once: blieb."
+      ru: "Решает место в предложении. infolge стоит перед существительным в родительном падеже: des heftigen Gewitters. sodass вводит придаточное с глаголом в конце: holen konnte. folglich стоит в главном предложении, и глагол идёт сразу за ним: blieb."
+      uk: "Вирішує місце в реченні. infolge стоїть перед іменником у родовому відмінку: des heftigen Gewitters. sodass вводить підрядне з дієсловом у кінці: holen konnte. folglich стоїть у головному реченні, і дієслово йде одразу за ним: blieb."
+      de: "Der Platz im Satz entscheidet. infolge steht vor einem Nomen im Genitiv: des heftigen Gewitters. sodass leitet einen Nebensatz ein, das Verb steht am Ende: holen konnte. folglich steht im Hauptsatz, und das Verb folgt sofort: blieb."
+
   # --- Technik, Kauf, Arbeit ---
 
-  - id: luecke-gebrauchtes-tablet
+  - id: luecke-gebrauchter-laptop
     outcomes: [vor-und-nachteile-abwaegen]
     type: cloze
     focus: sowohl-weder-einerseits
     instruction:
-      en: "Fill in weder … noch and einerseits … andererseits."
-      ru: "Впишите weder … noch и einerseits … andererseits."
-      uk: "Впишіть weder … noch і einerseits … andererseits."
-      de: "Ergänze weder … noch und einerseits … andererseits."
+      en: "Fill in the two pairs that fit; one pair is left over: als auch, andererseits, einerseits, noch, sowohl, weder."
+      ru: "Впишите две подходящие пары, одна пара лишняя: als auch, andererseits, einerseits, noch, sowohl, weder."
+      uk: "Впишіть дві пари, які підходять; одна пара зайва: als auch, andererseits, einerseits, noch, sowohl, weder."
+      de: "Ergänze die zwei Paare, die passen; ein Paar bleibt übrig: als auch, andererseits, einerseits, noch, sowohl, weder."
     text: "Der gebrauchte Laptop ist {{weder}} schnell {{noch}} schön, dafür kostet er fast nichts. {{Einerseits}} muss ich gerade sparen, {{andererseits}} will ich mich nicht jeden Tag über das Gerät ärgern."
     translation:
       en: "The used laptop is neither fast nor nice to look at, but it costs next to nothing. On the one hand I have to save money at the moment, on the other hand I don't want to be annoyed by it every day."
-      ru: "Подержанный ноутбук не быстрый и не красивый, зато стоит почти ничего. С одной стороны, мне сейчас нужно экономить, с другой — не хочется каждый день злиться на него."
-      uk: "Уживаний ноутбук не швидкий і не гарний, зате коштує майже нічого. З одного боку, мені зараз треба заощаджувати, з іншого — не хочеться щодня на нього злитися."
+      ru: "Подержанный ноутбук не быстрый и не красивый, зато почти ничего не стоит. С одной стороны, мне сейчас нужно экономить, с другой — не хочется каждый день злиться на него."
+      uk: "Уживаний ноутбук не швидкий і не гарний, зате майже нічого не коштує. З одного боку, мені зараз треба заощаджувати, з іншого — не хочеться щодня на нього злитися."
     explain:
-      en: "weder … noch says no to both qualities. einerseits … andererseits sets a reason for against a reason against. Both words stand in position 1 here, so the verb follows: muss ich, will ich."
-      ru: "weder … noch отрицает оба качества, второе отрицание не нужно. einerseits … andererseits ставит рядом довод «за» и довод «против». Оба слова здесь на первом месте, поэтому дальше сразу глагол: muss ich, will ich."
-      uk: "weder … noch заперечує обидві якості, друге заперечення не потрібне. einerseits … andererseits ставить поруч довід «за» і довід «проти». Обидва слова тут на першому місці, тому далі одразу дієслово: muss ich, will ich."
-      de: "weder … noch verneint beide Eigenschaften. einerseits … andererseits stellt einen Grund dafür und einen dagegen nebeneinander. Beide Wörter stehen hier auf Position 1, deshalb folgt das Verb: muss ich, will ich."
+      en: "weder … noch says no to both qualities, and the low price is what makes up for them; sowohl … als auch would praise the laptop. einerseits … andererseits sets a reason for against a reason against. Both words stand in position 1 here, so the verb follows: muss ich, will ich."
+      ru: "weder … noch отрицает оба качества, второе отрицание не нужно; низкая цена это и возмещает. С sowohl … als auch ноутбук бы хвалили. einerseits … andererseits ставит рядом довод «за» и довод «против». Оба слова здесь на первом месте, поэтому дальше сразу глагол: muss ich, will ich."
+      uk: "weder … noch заперечує обидві якості, друге заперечення не потрібне; низька ціна це й компенсує. Із sowohl … als auch ноутбук би хвалили. einerseits … andererseits ставить поруч довід «за» і довід «проти». Обидва слова тут на першому місці, тому далі одразу дієслово: muss ich, will ich."
+      de: "weder … noch verneint beide Eigenschaften, dafür ist der Preis niedrig. Mit sowohl … als auch würde man den Laptop loben. einerseits … andererseits stellt einen Grund dafür und einen dagegen nebeneinander. Beide Wörter stehen hier auf Position 1, deshalb folgt das Verb: muss ich, will ich."
 
   - id: luecke-lampe-anleitung
     outcomes: [vorgaben-verstehen]
@@ -483,11 +514,11 @@ items:
       ru: "Из инструкции к лампе. В скобках сказано, что значит каждое предложение. Впишите недостающие части без man, können, müssen и werden."
       uk: "З інструкції до лампи. У дужках сказано, що означає кожне речення. Впишіть пропущені частини без man, können, müssen і werden."
       de: "Aus der Anleitung für eine Lampe. Die Klammer sagt, was der Satz bedeutet. Ergänze, was fehlt, ohne man, können, müssen und werden."
-    text: "Die Lampe {{lässt}} sich an jeder Decke befestigen (man kann sie befestigen). Der Schirm ist {{abwaschbar}} (man kann ihn abwaschen). Vor der Reinigung ist der Stecker {{zu}} ziehen (man muss ihn ziehen)."
+    text: "Die Lampe {{lässt}} sich an jeder Decke befestigen (man kann sie befestigen). Der Schirm ist {{abwaschbar}} (man kann ihn abwaschen; ein Adjektiv). Vor der Reinigung ist der Stecker {{zu}} ziehen (man muss ihn ziehen)."
     translation:
       en: "The lamp can be fixed to any ceiling. The shade is washable. The plug must be pulled out before cleaning."
       ru: "Лампу можно закрепить на любом потолке. Абажур моющийся. Перед чисткой нужно вынуть вилку из розетки."
-      uk: "Лампу можна закріпити на будь-якій стелі. Абажур миється. Перед чищенням треба витягти вилку з розетки."
+      uk: "Лампу можна закріпити на будь-якій стелі. Абажур можна мити. Перед чищенням треба витягти вилку з розетки."
     explain:
       en: "sich lassen + infinitive and an adjective in -bar say what is possible. sein + zu + infinitive says here what has to be done. All three replace a passive with a modal verb."
       ru: "sich lassen + инфинитив и прилагательное на -bar говорят о том, что возможно. sein + zu + инфинитив говорит здесь о том, что необходимо сделать. Все три варианта заменяют пассив с модальным глаголом."
@@ -499,23 +530,23 @@ items:
     type: translate
     focus: infinitivsatz-dass
     instruction:
-      en: "Take erwarten, der Hersteller, die Batterie and umtauschen."
-      ru: "Возьмите erwarten, der Hersteller, die Batterie и umtauschen."
-      uk: "Візьміть erwarten, der Hersteller, die Batterie й umtauschen."
-      de: "Nimm erwarten, der Hersteller, die Batterie und umtauschen."
-    prompt_en: "I expect the manufacturer to exchange the battery."
-    prompt_ru: "Я ожидаю, что производитель обменяет аккумулятор."
-    prompt_uk: "Я очікую, що виробник обміняє акумулятор."
-    answer: "Ich erwarte, dass der Hersteller die Batterie umtauscht."
+      en: "Take möchten, der Hersteller, die Batterie and umtauschen, in the present."
+      ru: "Возьмите möchten, der Hersteller, die Batterie и umtauschen, всё в настоящем времени."
+      uk: "Візьміть möchten, der Hersteller, die Batterie й umtauschen, усе в теперішньому часі."
+      de: "Nimm möchten, der Hersteller, die Batterie und umtauschen im Präsens."
+    prompt_en: "I would like the manufacturer to exchange the battery."
+    prompt_ru: "Я хочу, чтобы производитель обменял аккумулятор."
+    prompt_uk: "Я хочу, щоб виробник обміняв акумулятор."
+    answer: "Ich möchte, dass der Hersteller die Batterie umtauscht."
     accept:
-      - "Ich erwarte vom Hersteller, dass er die Batterie umtauscht."
-      - "Vom Hersteller erwarte ich, dass er die Batterie umtauscht."
+      - "Ich möchte, dass der Hersteller mir die Batterie umtauscht."
+      - "Ich möchte, dass mir der Hersteller die Batterie umtauscht."
     key_tokens: ["dass", "umtauscht"]
     explain:
-      en: "I expect it, and the manufacturer does it: two different people, so a clause with dass. The infinitive with zu would only fit if one person did both."
-      ru: "Ожидаю я, а меняет производитель: лица разные, поэтому придаточное с dass. Инфинитив с zu подошёл бы, только если бы всё делал один человек."
-      uk: "Очікую я, а міняє виробник: особи різні, тому підрядне з dass. Інфінітив із zu підійшов би, лише якби все робила одна людина."
-      de: "Ich erwarte, aber der Hersteller tauscht um: zwei verschiedene Personen, also ein Satz mit dass. Der Infinitiv mit zu passt nur, wenn eine Person beides tut."
+      en: "I want it, and the manufacturer does it: two different people, so a clause with dass. möchten cannot have the other person as an object, so an infinitive with zu is not possible here."
+      ru: "Хочу я, а меняет производитель: лица разные, поэтому придаточное с dass. Другой человек не может быть дополнением при möchten, поэтому инфинитив с zu здесь невозможен."
+      uk: "Хочу я, а міняє виробник: особи різні, тому підрядне з dass. Інша особа не може бути додатком при möchten, тому інфінітив із zu тут неможливий."
+      de: "Ich möchte es, aber der Hersteller tauscht um: zwei verschiedene Personen, also ein Satz mit dass. Bei möchten kann die andere Person kein Objekt sein, deshalb ist hier kein Infinitiv mit zu möglich."
 
   - id: uebersetzen-licht-ohne-dass
     outcomes: [gegenstand-beschreiben-beurteilen]
@@ -533,6 +564,11 @@ items:
     accept:
       - "Ohne dass jemand den Schalter drückt, geht das Licht aus."
       - "Das Licht geht aus, ohne dass jemand auf den Schalter drückt."
+      - "Ohne dass jemand auf den Schalter drückt, geht das Licht aus."
+      - "Das Licht geht aus, ohne dass jemand den Schalter gedrückt hat."
+      - "Das Licht geht aus, ohne dass jemand auf den Schalter gedrückt hat."
+      - "Ohne dass jemand den Schalter gedrückt hat, geht das Licht aus."
+      - "Ohne dass jemand auf den Schalter gedrückt hat, geht das Licht aus."
     key_tokens: ["ohne", "dass", "jemand", "drückt"]
     explain:
       en: "The light goes out, somebody else would press the switch: two subjects, so ohne dass and not ohne … zu. ohne already contains the negative, so it is jemand, not niemand."
@@ -556,6 +592,7 @@ items:
     accept:
       - "Indem die Firma höhere Löhne zahlt, gewinnt sie neue Mitarbeiter."
       - "Indem sie höhere Löhne zahlt, gewinnt die Firma neue Mitarbeiter."
+      - "Neue Mitarbeiter gewinnt die Firma, indem sie höhere Löhne zahlt."
     key_tokens: ["indem", "zahlt"]
     explain:
       en: "indem opens the clause that says how, and the verb is at the end. There is no dass after indem. With dadurch it would be: Die Firma gewinnt dadurch neue Mitarbeiter, dass sie …"
@@ -579,8 +616,8 @@ items:
       uk: "Наша нова колега відповідає за касу. До ранніх змін вона вже звикла, а з нашою програмою освоїлася за два дні."
     explain:
       en: "The adjective comes at the end, but it decides the preposition at the beginning: zuständig für, gewöhnt an + accusative, vertraut mit + dative. gewöhnt zu, after English \"used to\", does not exist."
-      ru: "Прилагательное стоит в конце, но предлог в начале зависит от него: zuständig für, gewöhnt an + аккузатив, vertraut mit + датив. По-русски «привыкла к», а по-немецки gewöhnt an."
-      uk: "Прикметник стоїть у кінці, але прийменник на початку залежить від нього: zuständig für, gewöhnt an + акузатив, vertraut mit + датив. Українською «звикла до», а німецькою gewöhnt an."
+      ru: "Прилагательное стоит в конце, но предлог в начале зависит от него: zuständig für, gewöhnt an + винительный падеж, vertraut mit + дательный падеж. По-русски «привыкла к», а по-немецки gewöhnt an."
+      uk: "Прикметник стоїть у кінці, але прийменник на початку залежить від нього: zuständig für, gewöhnt an + знахідний відмінок, vertraut mit + давальний відмінок. Українською «звикла до», а німецькою gewöhnt an."
       de: "Das Adjektiv steht am Ende, bestimmt aber die Präposition am Anfang: zuständig für, gewöhnt an + Akkusativ, vertraut mit + Dativ."
 
   - id: luecke-parkordnung-amtlich
@@ -604,30 +641,6 @@ items:
       de: "Jedes Nomen hat sein festes Verb: in Kraft treten, in Kenntnis setzen, zum Ausdruck bringen. Einfach gesagt: gelten, informieren, sagen. Im zweiten Satz steht das Passiv, deshalb gesetzt."
 
   # --- Kultur, Reise, Zukunft ---
-
-  - id: uebersetzen-schlange-freundlich
-    outcomes: [meinung-einraeumen]
-    type: translate
-    focus: konzessiv-formen
-    instruction:
-      en: "Use trotz with the genitive. Take die lange Schlange, die Kassiererin, freundlich and bleiben in the Präteritum."
-      ru: "Используйте trotz с генитивом. Возьмите die lange Schlange, die Kassiererin, freundlich и bleiben в претерите."
-      uk: "Ужийте trotz із генітивом. Візьміть die lange Schlange, die Kassiererin, freundlich і bleiben у претериті."
-      de: "Nimm trotz mit dem Genitiv, dazu die lange Schlange, die Kassiererin, freundlich und bleiben im Präteritum."
-    prompt_en: "In spite of the long queue the cashier stayed friendly."
-    prompt_ru: "Несмотря на длинную очередь, кассирша оставалась приветливой."
-    prompt_uk: "Попри довгу чергу, касирка залишалася привітною."
-    answer: "Trotz der langen Schlange blieb die Kassiererin freundlich."
-    accept:
-      - "Die Kassiererin blieb trotz der langen Schlange freundlich."
-      - "Trotz der langen Schlange ist die Kassiererin freundlich geblieben."
-      - "Die Kassiererin ist trotz der langen Schlange freundlich geblieben."
-    key_tokens: ["Trotz", "der", "langen"]
-    explain:
-      en: "trotz stands before a noun group: trotz der langen Schlange. As a clause it would be obwohl die Schlange lang war, and with an adverb: Die Schlange war lang. Trotzdem blieb sie freundlich."
-      ru: "trotz стоит перед группой с существительным: trotz der langen Schlange. Придаточным это было бы obwohl die Schlange lang war, а с наречием: Die Schlange war lang. Trotzdem blieb sie freundlich."
-      uk: "trotz стоїть перед групою з іменником: trotz der langen Schlange. Підрядним це було б obwohl die Schlange lang war, а з прислівником: Die Schlange war lang. Trotzdem blieb sie freundlich."
-      de: "trotz steht vor einer Nomengruppe: trotz der langen Schlange. Als Nebensatz: obwohl die Schlange lang war. Mit Adverb: Die Schlange war lang. Trotzdem blieb sie freundlich."
 
   - id: luecke-cafe-burg
     outcomes: [ort-werk-vorstellen]
@@ -678,16 +691,16 @@ items:
       ru: "Впишите andernfalls, es sei denn и sofern, каждое один раз."
       uk: "Впишіть andernfalls, es sei denn і sofern, кожне один раз."
       de: "Ergänze andernfalls, es sei denn und sofern, jeden Ausdruck einmal."
-    text: "{{Sofern}} alle einverstanden sind, nehmen wir den Nachtzug. Wir fahren am Freitag, {{es sei denn}}, alle Betten sind schon ausgebucht. Bitte antwortet bis morgen, {{andernfalls}} buche ich allein."
+    text: "{{Sofern}} der Preis nicht steigt, nehmen wir den Nachtzug. Wir fahren am Freitag, {{es sei denn}}, alle Betten sind schon ausgebucht. Bitte antwortet bis morgen, {{andernfalls}} buche ich allein."
     translation:
-      en: "Provided everyone agrees, we'll take the night train. We're going on Friday unless all the berths are already booked. Please answer by tomorrow, otherwise I'll book on my own."
-      ru: "Если все согласны, поедем ночным поездом. Едем в пятницу, если только все спальные места уже не разобрали. Ответьте, пожалуйста, до завтра, иначе я забронирую сам."
-      uk: "Якщо всі згодні, поїдемо нічним потягом. Їдемо в п'ятницю, хіба що всі спальні місця вже розібрали. Дайте, будь ласка, відповідь до завтра, інакше я забронюю сам."
+      en: "Provided the price doesn't go up, we'll take the night train. We're going on Friday unless all the berths are already booked. Please answer by tomorrow, otherwise I'll book on my own."
+      ru: "Если цена не вырастет, поедем ночным поездом. Едем в пятницу, если только все спальные места уже не разобрали. Ответьте, пожалуйста, до завтра, иначе я забронирую сам."
+      uk: "Якщо ціна не зросте, поїдемо нічним потягом. Їдемо в п'ятницю, хіба що всі спальні місця вже розібрали. Дайте, будь ласка, відповідь до завтра, інакше я забронюю сам."
     explain:
-      en: "sofern names what is needed first. es sei denn names the one case in which the plan fails, and a main clause without a negative follows: alle Betten sind schon ausgebucht. andernfalls says what happens if nobody answers."
-      ru: "sofern называет необходимое условие. es sei denn называет единственный случай, когда план сорвётся, и за ним идёт главное предложение без отрицания: alle Betten sind schon ausgebucht. andernfalls говорит, что будет, если ответа не придёт."
-      uk: "sofern називає потрібну умову. es sei denn називає єдиний випадок, коли план зірветься, і за ним іде головне речення без заперечення: alle Betten sind schon ausgebucht. andernfalls каже, що буде, якщо відповіді не надійде."
-      de: "sofern nennt, was da sein muss. es sei denn nennt den einen Fall, in dem der Plan nicht klappt, danach steht ein Hauptsatz ohne Verneinung: alle Betten sind schon ausgebucht. andernfalls sagt, was ohne Antwort passiert."
+      en: "sofern names what is needed first. es sei denn names the one case in which the plan fails, and here a main clause follows, with no extra nicht: alle Betten sind schon ausgebucht. andernfalls says what happens if nobody answers."
+      ru: "sofern называет необходимое условие. es sei denn называет единственный случай, когда план сорвётся, и здесь за ним идёт главное предложение, лишнее nicht не нужно: alle Betten sind schon ausgebucht. andernfalls говорит, что будет, если ответа не придёт."
+      uk: "sofern називає потрібну умову. es sei denn називає єдиний випадок, коли план зірветься, і тут за ним іде головне речення, зайве nicht не потрібне: alle Betten sind schon ausgebucht. andernfalls каже, що буде, якщо відповіді не надійде."
+      de: "sofern nennt, was da sein muss. es sei denn nennt den einen Fall, in dem der Plan nicht klappt, danach steht hier ein Hauptsatz, und zwar ohne ein zusätzliches nicht: alle Betten sind schon ausgebucht. andernfalls sagt, was ohne Antwort passiert."
 
   - id: uebersetzen-worauf-wartet
     outcomes: [reiseplan-bedingungen]
@@ -727,8 +740,8 @@ items:
       uk: "П'ять років тому книгарня виїхала. Відтоді жоден заклад тут надовго не затримується. Остання крамниця закрилася лише за кілька місяців. Але незабаром сюди має в'їхати перукарня."
     explain:
       en: "The move is the starting point, and the sentence is in the present, so seither. innerhalb is followed by the genitive weniger Monate. The hairdresser is still to come: demnächst."
-      ru: "Точка отсчёта — отъезд книжного, а глагол стоит в настоящем времени, поэтому seither. После innerhalb идёт генитив weniger Monate. Парикмахерская ещё только появится: demnächst."
-      uk: "Точка відліку — від'їзд книгарні, а дієслово стоїть у теперішньому часі, тому seither. Після innerhalb іде генітив weniger Monate. Перукарня ще тільки з'явиться: demnächst."
+      ru: "Точка отсчёта — отъезд книжного, а глагол стоит в настоящем времени, поэтому seither. После innerhalb идёт родительный падеж: weniger Monate. Парикмахерская ещё только появится: demnächst."
+      uk: "Точка відліку — від'їзд книгарні, а дієслово стоїть у теперішньому часі, тому seither. Після innerhalb іде родовий відмінок: weniger Monate. Перукарня ще тільки з'явиться: demnächst."
       de: "Der Auszug ist der Anfang, und das Verb steht im Präsens, also seither. Nach innerhalb steht der Genitiv weniger Monate. Der Friseur kommt erst noch: demnächst."
 
   - id: luecke-roman-werden
@@ -751,35 +764,35 @@ items:
       uk: "Хобі перетворилося на професію: geworden. Роман сам нічого не перекладав, його переклали: übersetzt worden. Після модального soll у кінці стоїть інфінітив: gedreht werden."
       de: "Ein Hobby hat sich in einen Beruf verwandelt: geworden. Der Roman hat nichts übersetzt, er ist übersetzt worden. Nach dem Modalverb soll steht am Ende der Infinitiv: gedreht werden."
 
-  - id: mc-frost-duerfte
+  - id: mc-hallenbad-duerfte
     outcomes: [zukunftstext-verstehen]
     type: mc
     focus: vermutung-modal
     instruction:
-      en: "A sentence from the weather report. What does it say?"
-      ru: "Предложение из прогноза погоды. Что в нём говорится?"
-      uk: "Речення з прогнозу погоди. Що в ньому сказано?"
-      de: "Ein Satz aus dem Wetterbericht. Was sagt er?"
-    prompt: "„Im Süden dürfte es heute Nacht den ersten Frost geben.“"
+      en: "Read the news item to the end, then choose the answer."
+      ru: "Дочитайте новость до конца и выберите ответ."
+      uk: "Дочитайте новину до кінця й виберіть відповідь."
+      de: "Lies die Nachricht bis zum Ende und wähl dann die Antwort."
+    prompt: "In der Zeitung steht: „Das Hallenbad bleibt geschlossen. Bei der letzten Prüfung wurden Schäden am Dach entdeckt. Zunächst war die Stadt davon ausgegangen, dass sie sich bis zum Herbst beheben lassen, doch damit rechnet inzwischen niemand mehr. Die Reparatur dürfte bis zum Frühjahr dauern. Die Schulen können so lange das Bad im Nachbarort benutzen, ohne dass ihnen dafür Kosten entstehen.“ Was ist richtig?"
     options:
-      - "Im Süden darf man heute Nacht nicht ins Freie."
-      - "Im Süden hat es heute schon Frost gegeben."
-      - "Im Süden rechnet man heute Nacht mit Frost."
-    correct: 2
+      - "Das Bad öffnet wahrscheinlich erst im Frühjahr wieder."
+      - "Die Schäden am Dach sind im Herbst behoben."
+      - "Die Schulen müssen für das andere Bad bezahlen."
+    correct: 0
     translation:
-      en: "“The south is likely to have its first frost tonight.”"
-      ru: "«На юге сегодня ночью, скорее всего, будут первые заморозки»"
-      uk: "«На півдні сьогодні вночі, найімовірніше, будуть перші заморозки»"
+      en: "The newspaper says: „Das Hallenbad bleibt geschlossen. Bei der letzten Prüfung wurden Schäden am Dach entdeckt. Zunächst war die Stadt davon ausgegangen, dass sie sich bis zum Herbst beheben lassen, doch damit rechnet inzwischen niemand mehr. Die Reparatur dürfte bis zum Frühjahr dauern. Die Schulen können so lange das Bad im Nachbarort benutzen, ohne dass ihnen dafür Kosten entstehen.“ What is correct?"
+      ru: "В газете написано: „Das Hallenbad bleibt geschlossen. Bei der letzten Prüfung wurden Schäden am Dach entdeckt. Zunächst war die Stadt davon ausgegangen, dass sie sich bis zum Herbst beheben lassen, doch damit rechnet inzwischen niemand mehr. Die Reparatur dürfte bis zum Frühjahr dauern. Die Schulen können so lange das Bad im Nachbarort benutzen, ohne dass ihnen dafür Kosten entstehen.“ Что верно?"
+      uk: "У газеті написано: „Das Hallenbad bleibt geschlossen. Bei der letzten Prüfung wurden Schäden am Dach entdeckt. Zunächst war die Stadt davon ausgegangen, dass sie sich bis zum Herbst beheben lassen, doch damit rechnet inzwischen niemand mehr. Die Reparatur dürfte bis zum Frühjahr dauern. Die Schulen können so lange das Bad im Nachbarort benutzen, ohne dass ihnen dafür Kosten entstehen.“ Що правильно?"
     explain:
-      en: "Nobody can allow the frost to come, so dürfte says how likely it is: probably. With an adverb it would be: Im Süden gibt es heute Nacht wahrscheinlich Frost."
-      ru: "Разрешить заморозкам прийти никто не может, поэтому dürfte говорит о вероятности: «скорее всего». С наречием это было бы так: Im Süden gibt es heute Nacht wahrscheinlich Frost."
-      uk: "Дозволити заморозкам прийти ніхто не може, тому dürfte говорить про ймовірність: «найімовірніше». Із прислівником це було б так: Im Süden gibt es heute Nacht wahrscheinlich Frost."
-      de: "Dem Frost kann niemand etwas erlauben, deshalb sagt dürfte hier, wie wahrscheinlich er ist. Mit Adverb: Im Süden gibt es heute Nacht wahrscheinlich Frost."
+      en: "Die Reparatur dürfte bis zum Frühjahr dauern is a guess: probably until spring. Autumn was only the town's first plan, and nobody expects that any more. ohne dass ihnen dafür Kosten entstehen means that the schools pay nothing."
+      ru: "Die Reparatur dürfte bis zum Frühjahr dauern — это предположение: «скорее всего, до весны». Осень была лишь первым планом города, на неё уже никто не рассчитывает. ohne dass ihnen dafür Kosten entstehen значит, что школы ничего не платят."
+      uk: "Die Reparatur dürfte bis zum Frühjahr dauern — це припущення: «найімовірніше, до весни». Осінь була лише першим планом міста, на неї вже ніхто не розраховує. ohne dass ihnen dafür Kosten entstehen означає, що школи нічого не платять."
+      de: "Die Reparatur dürfte bis zum Frühjahr dauern ist eine Vermutung: wahrscheinlich bis zum Frühjahr. Der Herbst war nur der erste Plan der Stadt, damit rechnet niemand mehr. ohne dass ihnen dafür Kosten entstehen heißt: Die Schulen bezahlen nichts."
 
   # --- Schreiben ---
 
-  - id: schreiben-fortbildung-absage
-    outcomes: [offizielle-nachricht-schreiben, prognose-einschaetzen]
+  - id: schreiben-fortbildung-freitag
+    outcomes: [offizielle-nachricht-schreiben]
     type: write
     instruction:
       en: "Write the message yourself; the list shows what belongs in it."
@@ -814,11 +827,11 @@ items:
         uk: "Напишіть, що, найімовірніше, буде, якщо ваш варіант не підійде, і ввічливо завершіть листа."
         de: "Sag, was wahrscheinlich passiert, wenn dein Vorschlag nicht möglich ist, und schließ höflich."
     min_words: 100
-    model_answer: "Sehr geehrte Frau Winter,\n\nvielen Dank, dass Sie mich für den Kurs „Umgang mit schwierigen Gästen“ angemeldet haben. Ich freue mich sehr darauf. Leider gibt es ein Problem mit dem zweiten Tag: Am Freitag wird meine Mutter operiert, und ich muss sie ins Krankenhaus bringen und am Abend wieder abholen.\n\nIch möchte den Kurs trotzdem gern machen. Wäre es möglich, dass ich nur am Donnerstag teilnehme und den zweiten Teil im Frühjahr nachhole? Laut Programm wird der Kurs im April wiederholt. Es müsste nur geklärt werden, ob die Kosten dann noch einmal bezahlt werden müssen.\n\nSollte das nicht gehen, nimmt vermutlich Herr Yildiz meinen Platz. Er hat mir gesagt, dass er sich ebenfalls für das Thema interessiert.\n\nIch bitte Sie um Verständnis und um eine kurze Antwort.\n\nMit freundlichen Grüßen\nNina Sommer"
+    model_answer: "Sehr geehrte Frau Winter,\n\nvielen Dank, dass Sie mich für den Kurs „Umgang mit schwierigen Gästen“ angemeldet haben. Ich freue mich sehr darauf. Leider kann ich am Freitag nicht kommen, weil meine Mutter operiert wird. Ich muss sie ins Krankenhaus bringen und am Abend wieder abholen.\n\nIch möchte den Kurs trotzdem gern machen. Wäre es möglich, dass ich nur am Donnerstag teilnehme und den zweiten Teil im Frühjahr nachhole? Laut Programm wird der Kurs im April wiederholt. Es müsste nur geklärt werden, ob die Kosten dann noch einmal bezahlt werden müssen.\n\nSollte das nicht gehen, nimmt vermutlich Herr Yildiz meinen Platz. Er hat mir gesagt, dass er sich ebenfalls für das Thema interessiert.\n\nIch bitte Sie um Verständnis und um eine kurze Antwort.\n\nMit freundlichen Grüßen\nNina Sommer"
     model_translation:
-      en: "Dear Ms Winter,\n\nThank you very much for registering me for the course “Dealing with difficult guests”. I am looking forward to it very much. Unfortunately there is a problem with the second day: my mother is having an operation on Friday, and I have to take her to hospital and collect her again in the evening.\n\nI would still like to do the course. Would it be possible for me to attend on Thursday only and to make up the second part in spring? According to the programme the course will be repeated in April. We would only have to find out whether the costs have to be paid again.\n\nIf that is not possible, Mr Yildiz will presumably take my place. He told me that he is interested in the subject too.\n\nI hope for your understanding and would be grateful for a short reply.\n\nYours sincerely,\nNina Sommer"
-      ru: "Уважаемая госпожа Винтер!\n\nБольшое спасибо, что записали меня на курс «Как общаться с трудными гостями». Я его очень жду. К сожалению, со вторым днём возникла сложность: в пятницу моей маме делают операцию, и мне нужно отвезти её в больницу, а вечером забрать.\n\nМне всё-таки очень хочется пройти этот курс. Можно ли мне прийти только в четверг, а вторую часть пройти весной? По программе курс повторят в апреле. Нужно только выяснить, придётся ли платить за него ещё раз.\n\nЕсли это невозможно, моё место, скорее всего, займёт господин Йылдыз. Он сказал, что эта тема ему тоже интересна.\n\nНадеюсь на ваше понимание и буду благодарна за короткий ответ.\n\nС уважением,\nНина Зоммер"
-      uk: "Шановна пані Вінтер!\n\nДуже дякую, що записали мене на курс «Як спілкуватися зі складними гостями». Я дуже на нього чекаю. На жаль, із другим днем виникла складність: у п'ятницю моїй мамі роблять операцію, і мені треба відвезти її до лікарні, а ввечері забрати.\n\nМені все-таки дуже хочеться пройти цей курс. Чи можна мені прийти лише в четвер, а другу частину пройти навесні? За програмою курс повторять у квітні. Треба тільки з'ясувати, чи доведеться платити за нього ще раз.\n\nЯкщо це неможливо, моє місце, найімовірніше, займе пан Їлдиз. Він сказав, що ця тема йому теж цікава.\n\nСподіваюся на ваше розуміння і буду вдячна за коротку відповідь.\n\nЗ повагою\nНіна Зоммер"
+      en: "Dear Ms Winter,\n\nThank you very much for registering me for the course “Dealing with difficult guests”. I am looking forward to it very much. Unfortunately I can't come on Friday because my mother is having an operation. I have to take her to hospital and collect her again in the evening.\n\nI would still like to do the course. Would it be possible for me to attend on Thursday only and to make up the second part in spring? According to the programme the course will be repeated in April. We would only have to find out whether the costs have to be paid again.\n\nIf that is not possible, Mr Yildiz will presumably take my place. He told me that he is interested in the subject too.\n\nI hope for your understanding and would be grateful for a short reply.\n\nYours sincerely,\nNina Sommer"
+      ru: "Уважаемая госпожа Винтер!\n\nБольшое спасибо, что записали меня на курс «Как общаться с трудными гостями». Я его очень жду. К сожалению, в пятницу я прийти не смогу, потому что моей маме делают операцию. Мне нужно отвезти её в больницу, а вечером забрать.\n\nМне всё-таки очень хочется пройти этот курс. Можно ли мне прийти только в четверг, а вторую часть пройти весной? По программе курс повторят в апреле. Нужно только выяснить, придётся ли платить за него ещё раз.\n\nЕсли это невозможно, моё место, скорее всего, займёт господин Йылдыз. Он сказал, что эта тема ему тоже интересна.\n\nНадеюсь на ваше понимание и буду благодарна за короткий ответ.\n\nС уважением,\nНина Зоммер"
+      uk: "Шановна пані Вінтер!\n\nДуже дякую, що записали мене на курс «Як спілкуватися зі складними гостями». Я дуже на нього чекаю. На жаль, у п'ятницю я прийти не зможу, бо моїй мамі роблять операцію. Мені треба відвезти її до лікарні, а ввечері забрати.\n\nМені все-таки дуже хочеться пройти цей курс. Чи можна мені прийти лише в четвер, а другу частину пройти навесні? За програмою курс повторять у квітні. Треба тільки з'ясувати, чи доведеться платити за нього ще раз.\n\nЯкщо це неможливо, моє місце, найімовірніше, займе пан Їлдиз. Він сказав, що ця тема йому теж цікава.\n\nСподіваюся на ваше розуміння і буду вдячна за коротку відповідь.\n\nЗ повагою\nНіна Зоммер"
     explain:
       en: "The model stays polite without apologising many times. The question with wäre es möglich leaves the decision to Frau Winter, and Laut Programm shows that Nina has already found out about April. vermutlich marks the last point as a guess, because Frau Winter decides about the place."
       ru: "Образец остаётся вежливым без многократных извинений. Вопрос с wäre es möglich оставляет решение за фрау Винтер, а Laut Programm показывает, что про апрель Нина уже всё узнала. vermutlich говорит, что последнее — лишь предположение: место распределяет фрау Винтер."
