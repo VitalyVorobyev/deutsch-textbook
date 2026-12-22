@@ -73,9 +73,9 @@ items:
       failed: ["^(?!.*(?<!\\p{L})dass(?!\\p{L}))", "(?<!\\p{L})(?:ob|wenn)(?!\\p{L})", "(?<!\\p{L})dass(?!\\p{L}).*(?<!\\p{L})(?:hatte|findet)(?!\\p{L})"]
       retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})(?:hat|fand)$"]
     explain:
-      en: "A reported statement opens with *dass*, and the clause it opens puts its conjugated verb last. In a perfect that conjugated part is the auxiliary, so the order is *gefunden hat*. Note what stays unchanged: the reporting verb is present here, but even a past *sagte* would leave the reported tense alone — German does not shift tenses to match."
-      ru: "Переданное утверждение открывается словом *dass*, а открытое им придаточное ставит спрягаемый глагол последним. В перфекте спрягаемая часть — вспомогательный, поэтому порядок *gefunden hat*. Обратите внимание на то, что не меняется: глагол передачи здесь в настоящем, но даже прошедшее *sagte* оставило бы время придаточного в покое — согласования времён в немецком нет."
-      uk: "Передане твердження відкривається словом *dass*, а відкрите ним підрядне ставить відмінюване дієслово останнім. У перфекті відмінювана частина — допоміжне, тому порядок *gefunden hat*. Зверніть увагу на те, що не змінюється: дієслово передавання тут у теперішньому, але навіть минуле *sagte* лишило б час підрядного в спокої — узгодження часів у німецькій немає."
+      en: 'You report a statement with dass, and the conjugated verb goes to the end: dass sie die Geldbörse gefunden hat. The tense does not depend on the main verb: after sagte it would also be gefunden hat.'
+      ru: 'Утверждение передают с dass, и спрягаемый глагол стоит в конце: dass sie die Geldbörse gefunden hat. Время не зависит от главного предложения: после sagte тоже было бы gefunden hat.'
+      uk: 'Твердження передають із dass, і дієслово в особовій формі стоїть у кінці: dass sie die Geldbörse gefunden hat. Час не залежить від головного речення: після sagte теж було б gefunden hat.'
       de: "Eine wiedergegebene Aussage beginnt mit *dass*, und der Nebensatz stellt sein konjugiertes Verb ans Ende. Im Perfekt ist dieser konjugierte Teil das Hilfsverb, also *gefunden hat*. Beachte, was gleich bleibt: Das Verb des Sagens steht hier im Präsens, aber auch ein vergangenes *sagte* ließe die Zeit im wiedergegebenen Satz unverändert — im Deutschen verschiebt man die Zeit nicht."
 
   - id: variant-b
@@ -91,17 +91,19 @@ items:
     prompt_uk: "Він питає, чи був мій сусід удома."
     answer: "Er fragt, ob mein Nachbar zu Hause war."
     accept:
+      - "Er fragt, ob mein Nachbar zuhause war."
+      - "Er fragt, ob mein Nachbar zuhause gewesen ist."
       - "Er fragt, ob mein Nachbar zu Hause gewesen ist."
       - "Er fragt, ob meine Nachbarin zu Hause war."
       - "Er fragt, ob meine Nachbarin zu Hause gewesen ist."
-    revision: 2
+    revision: 3
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})ob(?!\\p{L}))", "(?<!\\p{L})(?:wenn|dass|falls)(?!\\p{L})", "^(?!.*(?<!\\p{L})gewesen(?!\\p{L})).*(?<!\\p{L})ob(?!\\p{L}).*(?<!\\p{L})ist(?!\\p{L})", "(?<!\\p{L})gewesen\\s+war(?!\\p{L})"]
       retained: ["(?<!\\p{L})ob(?!\\p{L})", "(?<!\\p{L})(?:war|ist)$"]
     explain:
-      en: "A yes/no question carries no question word to keep, so German has to supply one: *ob*. Behind it the clause takes ordinary subject-first order with the verb at the end — there is no inversion, even though the original was a question. The commonest wrong answer keeps the question shape, *ob war mein Nachbar zu Hause*, which is a main clause wearing a conjunction."
-      ru: "У вопроса «да/нет» нет вопросительного слова, которое можно сохранить, поэтому немецкий подставляет союз: *ob*. За ним придаточное с обычным порядком «подлежащее первым» и глаголом в конце — никакой инверсии, хотя оригинал был вопросом. Самый частый неверный ответ сохраняет форму вопроса: *ob war mein Nachbar zu Hause* — это главное предложение, надевшее союз."
-      uk: "У питання «так/ні» немає питального слова, яке можна зберегти, тому німецька підставляє сполучник: *ob*. За ним підрядне зі звичайним порядком «підмет першим» і дієсловом у кінці — жодної інверсії, хоча оригінал був питанням. Найчастіша хибна відповідь зберігає форму питання: *ob war mein Nachbar zu Hause* — це головне речення, що вдягло сполучник."
+      en: 'The question has no question word and can be answered with yes or no, so you report it with ob. After ob the subject comes first and the verb last: ob mein Nachbar zu Hause war.'
+      ru: 'Вопросительного слова здесь нет, на вопрос отвечают «да» или «нет», поэтому его передают с ob. После ob сначала идёт подлежащее, а глагол стоит последним: ob mein Nachbar zu Hause war.'
+      uk: 'Питального слова тут немає, на запитання відповідають «так» або «ні», тому його передають з ob. Після ob спочатку йде підмет, а дієслово стоїть останнім: ob mein Nachbar zu Hause war.'
       de: "Eine Ja-Nein-Frage hat kein Fragewort, das man behalten könnte, also muss man eins einsetzen: *ob*. Dahinter hat der Nebensatz die normale Reihenfolge mit dem Subjekt zuerst und dem Verb am Ende — keine Umstellung, obwohl das Original eine Frage war. Die häufigste falsche Antwort behält die Form der Frage, *ob war mein Nachbar zu Hause*: ein Hauptsatz mit einer Konjunktion davor."
 
   - id: variant-c
@@ -131,7 +133,7 @@ items:
       failed: ["^(?!.*(?<!\\p{L})dass(?!\\p{L}))", "(?<!\\p{L})(?:ob|wenn)(?!\\p{L})", "^(?!.*(?<!\\p{L})soll(?:e|te)?(?!\\p{L}))"]
       retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})soll(?:te)?$"]
     explain:
-      en: "An instruction cannot be reported as an imperative — there is no imperative inside a Nebensatz — so *sollen* carries it. The modal is then the conjugated verb and lands at the very end, behind its own infinitive: *ausfüllen soll*. The accepted renderings differ only in where *zuerst* sits, in *das* or *ein Formular*, and in *soll* or the softer *sollte* — both forms of *sollen*, which is what the focus grades."
-      ru: "Указание нельзя передать императивом — внутри придаточного императива не бывает, — поэтому его несёт *sollen*. Модальный глагол оказывается спрягаемым и встаёт в самый конец, за собственным инфинитивом: *ausfüllen soll*. Принимаемые варианты различаются лишь местом *zuerst*, артиклем *das* или *ein* при *Formular* и формой *soll* или более мягкой *sollte* — обе это *sollen*, а его фокус и оценивает."
-      uk: "Вказівку не можна передати імперативом — усередині підрядного імператива не буває, — тому її несе *sollen*. Модальне дієслово виявляється відмінюваним і стає в самий кінець, за власним інфінітивом: *ausfüllen soll*. Прийняті варіанти різняться лише місцем *zuerst*, артиклем *das* чи *ein* при *Formular* і формою *soll* чи м'якшою *sollte* — обидві це *sollen*, а його фокус і оцінює."
+      en: 'You report an instruction with sollen. The modal verb is conjugated and stands last, after the infinitive: ausfüllen soll. Sollte is possible too and sounds softer. Zuerst can stand before or after das Formular.'
+      ru: 'Указание передают с глаголом sollen. Он спрягается и стоит последним, после инфинитива: ausfüllen soll. Возможно и sollte, оно звучит мягче. Zuerst может стоять до или после das Formular.'
+      uk: 'Вказівку передають із дієсловом sollen. Воно має особову форму і стоїть останнім, після інфінітива: ausfüllen soll. Можливе й sollte, воно звучить м''якше. Zuerst може стояти до або після das Formular.'
       de: "Eine Aufforderung kann man nicht als Imperativ wiedergeben — in einem Nebensatz gibt es keinen Imperativ —, also trägt *sollen* sie. Das Modalverb ist dann das konjugierte Verb und landet ganz am Ende, hinter seinem Infinitiv: *ausfüllen soll*. Die akzeptierten Lösungen unterscheiden sich nur darin, wo *zuerst* steht, in *das* oder *ein Formular* und in *soll* oder dem weicheren *sollte* — beides Formen von *sollen*, und genau das wird bewertet."

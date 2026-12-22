@@ -44,9 +44,9 @@ items:
       ru: "Свидетель говорит, что ничего не видел. Полицейская спрашивает, терял ли я ключ. Она также спрашивает, когда я вернулся домой."
       uk: "Свідок каже, що нічого не бачив. Поліцейська питає, чи губив я ключ. Вона також питає, коли я повернувся додому."
     explain:
-      en: "Three reported clauses, three different openings, and the choice is made by what was said, not by the reporting verb. A statement takes *dass*. A yes/no question has no question word to keep, so German supplies *ob*. A question that already has one keeps it — *wann*, and never *wenn*, which opens a condition or a time clause, not a question. All three end with the conjugated verb."
-      ru: "Три переданных придаточных, три разных начала, и выбор определяется тем, что было сказано, а не глаголом передачи. Утверждение берёт *dass*. У вопроса «да/нет» сохранять нечего, поэтому немецкий подставляет *ob*. Вопрос, у которого слово уже есть, сохраняет его — *wann*, и никогда *wenn*, которое вводит условие или время, а не вопрос. Все три заканчиваются спрягаемым глаголом."
-      uk: "Три передані підрядні, три різні початки, і вибір визначається тим, що було сказано, а не дієсловом передавання. Твердження бере *dass*. У питання «так/ні» зберігати нічого, тому німецька підставляє *ob*. Питання, у якого слово вже є, зберігає його — *wann*, і ніколи *wenn*, яке вводить умову або час, а не питання. Усі три закінчуються відмінюваним дієсловом."
+      en: 'A statement is reported with dass. A question that can be answered with yes or no is reported with ob. A question with a question word keeps it, here wann, not wenn. In all three clauses the conjugated verb stands at the end.'
+      ru: 'Утверждение передают с dass. Вопрос, на который отвечают «да» или «нет», — с ob. В вопросе с вопросительным словом это слово остаётся, здесь wann, а не wenn. Во всех трёх придаточных спрягаемый глагол стоит в конце.'
+      uk: 'Твердження передають із dass. Запитання, на яке відповідають «так» або «ні», — з ob. У запитанні з питальним словом це слово лишається, тут wann, а не wenn. В усіх трьох підрядних дієслово в особовій формі стоїть у кінці.'
       de: "Drei wiedergegebene Sätze, drei verschiedene Anfänge — und die Wahl hängt davon ab, was gesagt wurde, nicht vom Verb davor. Eine Aussage bekommt *dass*. Eine Ja-Nein-Frage hat kein Fragewort, das man behalten könnte, also setzt man *ob* ein. Eine Frage, die schon ein Fragewort hat, behält es — *wann*, und nie *wenn*, denn *wenn* eröffnet eine Bedingung oder einen Zeitsatz, keine Frage. Alle drei enden mit dem konjugierten Verb."
 
   - id: uebersetzen-dass
@@ -88,9 +88,9 @@ items:
       failed: ["^(?!.*(?<!\\p{L})dass(?!\\p{L}))", "(?<!\\p{L})(?:ob|wenn)(?!\\p{L})", "(?<!\\p{L})dass(?!\\p{L}).*(?<!\\p{L})(?:hatte|hört)(?!\\p{L})"]
       retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})(?:hat|hörte)$"]
     explain:
-      en: "The auxiliary closes the clause, behind the participle — or, in the Präteritum, *hörte* closes it on its own. Note also what does *not* happen: the reporting verb is present, but even with *sagte* the reported tense would stay as it is. German has no backshift, so you never move a tense to match the main clause."
-      ru: "Вспомогательный глагол закрывает придаточное, стоя за причастием, — а в претерите его закрывает само *hörte*. Обратите внимание и на то, чего *не* происходит: глагол передачи здесь в настоящем, но даже при *sagte* время в придаточном осталось бы прежним. Согласования времён в немецком нет, так что подгонять время под главное предложение не нужно никогда."
-      uk: "Допоміжне дієслово закриває підрядне, стоячи за дієприкметником, — а в претериті його закриває саме *hörte*. Зверніть увагу і на те, чого *не* відбувається: дієслово передавання тут у теперішньому, але навіть за *sagte* час у підрядному лишився б тим самим. Узгодження часів у німецькій немає, тож підганяти час під головне речення не потрібно ніколи."
+      en: 'After dass the conjugated verb goes to the end: gehört hat, or hörte in the Präteritum. The tense does not depend on the main verb. After sagte it would also be dass sie Lärm gehört hat.'
+      ru: 'После dass спрягаемый глагол стоит в конце: gehört hat, а в Präteritum — hörte. Время не зависит от главного предложения. После sagte тоже было бы dass sie Lärm gehört hat.'
+      uk: 'Після dass дієслово в особовій формі стоїть у кінці: gehört hat, а в Präteritum — hörte. Час не залежить від головного речення. Після sagte теж було б dass sie Lärm gehört hat.'
       de: "Das Hilfsverb schließt den Nebensatz, hinter dem Partizip — oder im Präteritum schließt *hörte* ihn allein. Beachte auch, was *nicht* passiert: Das Verb des Sagens steht im Präsens, aber auch mit *sagte* bliebe die Zeit im wiedergegebenen Satz, wie sie ist. Im Deutschen verschiebt man die Zeit nicht, damit sie zum Hauptsatz passt."
 
   - id: table-indirekt
@@ -128,9 +128,9 @@ items:
         cells:
           - { answer: "dass ich mitkommen soll" }
     explain:
-      en: "The last row is the one that has to be learned as a chunk rather than derived: an imperative cannot survive inside a Nebensatz, so the instruction is carried by *sollen*, which then lands at the end like every other conjugated verb. The second and third rows show the person shift every report makes quietly — the officer's *Sie* becomes *ich*, because the person reporting is the one who was asked."
-      ru: "Последнюю строку приходится запоминать целиком, а не выводить: императив внутри придаточного не выживает, поэтому указание несёт *sollen*, который затем встаёт в конец, как всякий спрягаемый глагол. Вторая и третья строки показывают сдвиг лица, который тихо делает любая передача: *Sie* полицейского превращается в *ich*, потому что передаёт тот, кого спрашивали."
-      uk: "Останній рядок доводиться запам'ятовувати цілком, а не виводити: імператив усередині підрядного не виживає, тому вказівку несе *sollen*, який потім стає в кінець, як будь-яке відмінюване дієслово. Другий і третій рядки показують зсув особи, який тихо робить будь-яке передавання: *Sie* поліціянта перетворюється на *ich*, бо передає той, кого питали."
+      en: 'You were asked, so Sie in the direct question becomes ich in your report. A yes/no question begins with ob; a question with wo keeps wo. An instruction is reported with sollen: Kommen Sie bitte mit becomes dass ich mitkommen soll.'
+      ru: 'Спрашивали вас, поэтому Sie из прямой речи превращается в ich. Вопрос с ответом «да» или «нет» вводится словом ob, а в вопросе с wo это слово остаётся. Просьбу или указание передают с sollen: Kommen Sie bitte mit — dass ich mitkommen soll.'
+      uk: 'Запитували вас, тому Sie з прямої мови перетворюється на ich. Запитання з відповіддю «так» або «ні» вводить слово ob, а в запитанні з wo це слово лишається. Прохання або вказівку передають із sollen: Kommen Sie bitte mit — dass ich mitkommen soll.'
       de: "Die letzte Zeile muss man als festes Muster lernen, nicht ableiten: Ein Imperativ kann in einem Nebensatz nicht stehen, also trägt *sollen* die Aufforderung, und es landet dann wie jedes andere konjugierte Verb am Ende. Die zweite und dritte Zeile zeigen den Personenwechsel, den jeder Bericht still macht — aus dem *Sie* der Polizei wird *ich*, weil die berichtende Person die ist, die gefragt wurde."
 
   - id: uebersetzen-frage
@@ -161,9 +161,9 @@ items:
       failed: ["^(?!.*(?<!\\p{L})ob(?!\\p{L}))", "(?<!\\p{L})(?:wenn|dass|falls)(?!\\p{L})", "^(?!.*(?<!\\p{L})gewesen(?!\\p{L})).*(?<!\\p{L})ob(?!\\p{L}).*(?<!\\p{L})ist(?!\\p{L})", "(?<!\\p{L})gewesen\\s+war(?!\\p{L})"]
       retained: ["(?<!\\p{L})ob(?!\\p{L})", "(?<!\\p{L})(?:war|ist)$"]
     explain:
-      en: "A yes/no question becomes *ob*, and behind it the clause has ordinary subject-first order with the verb at the end — no inversion, even though the original was a question. English marks the same thing with *whether* or *if*; German has one word for it, *ob*, because *wenn* would turn the question into a condition."
-      ru: "Вопрос «да/нет» превращается в *ob*, и за ним придаточное с обычным порядком «подлежащее первым» и глаголом в конце — никакой инверсии, хотя оригинал был вопросом. Русский отмечает то же самое частицей «ли» при глаголе, так что переводить в *ob* нечего: союз приходится ставить самому."
-      uk: "Питання «так/ні» перетворюється на *ob*, і за ним підрядне зі звичайним порядком «підмет першим» і дієсловом у кінці — жодної інверсії, хоча оригінал був питанням. Українська позначає те саме часткою «чи», яка стоїть на початку, тож відповідність є — але порядок слів за нею інший: німецьке дієслово йде в кінець."
+      en: 'The question can be answered with yes or no, so it begins with ob. After ob comes the subject, and the verb stands at the end: ob die Tür offen war. English can say "if" here, but German wenn is not possible.'
+      ru: 'На такой вопрос отвечают «да» или «нет», поэтому он вводится словом ob. Русское «ли» стоит после глагола, а ob — в самом начале придаточного. За ним идёт подлежащее, а глагол стоит в конце: ob die Tür offen war.'
+      uk: 'На таке запитання відповідають «так» або «ні», тому його вводить слово ob. Воно стоїть на початку підрядного, як українське «чи». За ним іде підмет, а дієслово стоїть у кінці: ob die Tür offen war.'
       de: "Eine Ja-Nein-Frage wird zu *ob*, und dahinter hat der Nebensatz die normale Reihenfolge mit dem Subjekt zuerst und dem Verb am Ende — keine Umstellung, obwohl das Original eine Frage war. Dafür gibt es im Deutschen nur das eine Wort *ob*, denn *wenn* würde aus der Frage eine Bedingung machen."
 
   - id: order-ob
@@ -181,9 +181,9 @@ items:
       ru: "Она спрашивает, хочу ли я подать заявление."
       uk: "Вона питає, чи хочу я подати заяву."
     explain:
-      en: "With a modal the clause ends in two verbs, and the order inside that pair is fixed: the infinitive first, the conjugated modal last — *schreiben will*. Putting *will* before *schreiben* is the shape of a main clause and is the commonest way this construction goes wrong."
-      ru: "С модальным глаголом придаточное заканчивается двумя глаголами, и порядок внутри этой пары закреплён: сначала инфинитив, спрягаемый модальный — последним: *schreiben will*. Поставить *will* перед *schreiben* — это форма главного предложения, и именно так эта конструкция чаще всего ломается."
-      uk: "З модальним дієсловом підрядне закінчується двома дієсловами, і порядок усередині цієї пари закріплений: спершу інфінітив, відмінюване модальне — останнім: *schreiben will*. Поставити *will* перед *schreiben* — це форма головного речення, і саме так ця конструкція найчастіше ламається."
+      en: 'At the end of the clause there are two verbs: first the infinitive, then the conjugated modal verb, schreiben will. In a main clause will would come second: Ich will eine Anzeige schreiben.'
+      ru: 'В конце придаточного стоят два глагола: сначала инфинитив, потом спрягаемый модальный глагол, schreiben will. В главном предложении will стояло бы на втором месте: Ich will eine Anzeige schreiben.'
+      uk: 'У кінці підрядного стоять два дієслова: спочатку інфінітив, потім модальне дієслово в особовій формі, schreiben will. У головному реченні will стояло б на другому місці: Ich will eine Anzeige schreiben.'
       de: "Mit einem Modalverb endet der Nebensatz mit zwei Verben, und ihre Reihenfolge ist fest: zuerst der Infinitiv, zuletzt das konjugierte Modalverb — *schreiben will*. *will* vor *schreiben* ist die Form eines Hauptsatzes und der häufigste Fehler bei dieser Konstruktion."
 
   - id: cloze-partizip
@@ -201,9 +201,9 @@ items:
       ru: "Украденный велосипед стоял во дворе. Задержанный мужчина ничего не говорит."
       uk: "Украдений велосипед стояв у дворі. Затриманий чоловік нічого не каже."
     explain:
-      en: "Both participles stand in front of a noun after a definite article, so both take the weak ending *-e* in the nominative singular. Note that *festgenommen* keeps its separable prefix and puts the *ge-* in the middle — the participle is one word, and the ending is added to the end of that one word."
-      ru: "Оба причастия стоят перед существительным после определённого артикля, поэтому оба берут слабое окончание *-e* в именительном единственного числа. Обратите внимание: *festgenommen* сохраняет отделяемую приставку и ставит *ge-* в середину — причастие есть одно слово, и окончание добавляется к концу этого одного слова."
-      uk: "Обидва дієприкметники стоять перед іменником після означеного артикля, тому обидва беруть слабке закінчення *-e* в називному однини. Зверніть увагу: *festgenommen* зберігає відокремлюваний префікс і ставить *ge-* всередину — дієприкметник є одним словом, і закінчення додається до кінця цього одного слова."
+      en: 'Both participles stand before a noun, after das and der in the nominative, so both have the ending -e. In festgenommen, from the separable verb festnehmen, ge stands in the middle. The word is written as one.'
+      ru: 'Оба причастия стоят перед существительным после das и der в именительном падеже, поэтому у обоих окончание -e. В festgenommen, от отделяемого глагола festnehmen, ge стоит в середине. Причастие пишется в одно слово.'
+      uk: 'Обидва дієприкметники стоять перед іменником після das і der у називному відмінку, тому обидва мають закінчення -e. У festgenommen, від відокремлюваного дієслова festnehmen, ge стоїть усередині. Дієприкметник пишуть одним словом.'
       de: "Beide Partizipien stehen vor einem Nomen nach einem bestimmten Artikel, also bekommen beide im Nominativ Singular die schwache Endung *-e*. Beachte, dass *festgenommen* sein trennbares Präfix behält und das *ge-* in die Mitte setzt — das Partizip ist ein Wort, und die Endung kommt an das Ende dieses einen Worts."
 
   - id: uebersetzen-partizip
@@ -233,9 +233,9 @@ items:
     accept:
       - "Die Polizei fotografierte die aufgebrochene Tür."
     explain:
-      en: "*Die Tür* is feminine and stands in the accusative after *fotografieren*, but the accusative feminine looks identical to the nominative after a definite article, so the ending is *-e* either way. The instruction rules out *die Tür, die aufgebrochen wurde* — correct German, and exactly the long form the participle exists to replace."
-      ru: "*Die Tür* женского рода и стоит в аккузативе после *fotografieren*, но аккузатив женского рода после определённого артикля выглядит так же, как номинатив, поэтому окончание в обоих случаях *-e*. Инструкция исключает *die Tür, die aufgebrochen wurde* — правильный немецкий и ровно та длинная форма, ради замены которой причастие и существует."
-      uk: "*Die Tür* жіночого роду і стоїть у знахідному після *fotografieren*, але знахідний жіночого роду після означеного артикля виглядає так само, як називний, тому закінчення в обох випадках *-e*. Інструкція виключає *die Tür, die aufgebrochen wurde* — правильна німецька і рівно та довга форма, заради заміни якої дієприкметник і існує."
+      en: 'Fotografieren needs the accusative, but die is the same in the nominative and the accusative, and the ending after it is -e: die aufgebrochene Tür. Die Tür, die aufgebrochen wurde is correct German too; here the instruction asks for the shorter form with a participle.'
+      ru: 'Fotografieren требует винительного падежа, но die в именительном и винительном одинаково, и окончание после него -e: die aufgebrochene Tür. Die Tür, die aufgebrochen wurde — тоже верно, но в задании нужна короткая форма с причастием.'
+      uk: 'Fotografieren вимагає знахідного відмінка, але die в називному і знахідному однакове, і закінчення після нього -e: die aufgebrochene Tür. Die Tür, die aufgebrochen wurde — теж правильно, але в завданні потрібна коротка форма з дієприкметником.'
       de: "*Die Tür* ist feminin und steht nach *fotografieren* im Akkusativ. Nach dem bestimmten Artikel sieht der Akkusativ feminin aber genauso aus wie der Nominativ, also ist die Endung in beiden Fällen *-e*. Die Aufgabe schließt *die Tür, die aufgebrochen wurde* aus — richtiges Deutsch, aber genau die lange Form, die das Partizip ersetzen soll."
 
   - id: table-partizip
@@ -263,9 +263,9 @@ items:
         cells:
           - { answer: "der gefundene Schlüssel" }
     explain:
-      en: "Each row is the same move: take what was done, put it in front of the thing it was done to, and give it an adjective ending. All four are nominative after a definite article, so all four end in *-e* — which is deliberate, so that the transformation itself is what you practise here rather than the declension table. The case endings come back in the application set."
-      ru: "Каждая строка — одно и то же действие: возьмите то, что было сделано, поставьте перед предметом, с которым это сделали, и дайте окончание прилагательного. Все четыре — именительный после определённого артикля, поэтому все четыре кончаются на *-e*. Так задумано: отрабатывается именно преобразование, а не таблица склонения. Падежные окончания вернутся в блоке «Применение»."
-      uk: "Кожен рядок — та сама дія: візьміть те, що було зроблено, поставте перед предметом, із яким це зробили, і дайте закінчення прикметника. Усі чотири — називний після означеного артикля, тому всі чотири закінчуються на *-e*. Так задумано: відпрацьовується саме перетворення, а не таблиця відмінювання. Відмінкові закінчення повернуться в блоці «Застосування»."
+      en: 'Put the participle between the article and the noun and add an adjective ending. After der, die and das in the nominative singular it is always -e: der festgenommene Täter, die geschriebene Anzeige.'
+      ru: 'Поставьте причастие между артиклем и существительным и добавьте окончание прилагательного. После der, die и das в именительном падеже единственного числа это всегда -e: der festgenommene Täter, die geschriebene Anzeige.'
+      uk: 'Поставте дієприкметник між артиклем та іменником і додайте закінчення прикметника. Після der, die і das у називному відмінку однини це завжди -e: der festgenommene Täter, die geschriebene Anzeige.'
       de: "Jede Zeile macht denselben Schritt: Nimm, was getan wurde, stell es vor das, womit es getan wurde, und gib ihm eine Adjektivendung. Alle vier stehen im Nominativ nach einem bestimmten Artikel, also enden alle vier auf *-e* — mit Absicht, damit du hier die Umformung selbst übst und nicht die Deklinationstabelle. Die Kasusendungen kommen in der Anwendungsübung zurück."
 
   - id: mc-stehlen-einbrechen
@@ -278,9 +278,9 @@ items:
       - "Man ist den Keller eingebrochen und hat Werkzeug gestohlen."
     correct: 0
     explain:
-      en: "*Einbrechen* is about the place and takes a direction — *in den Keller*, accusative — and builds its perfect with *sein*. *Stehlen* is about the thing and takes a direct object with *haben*. The near-miss to watch for is *Man ist den Keller eingebrochen* — right verbs, missing preposition — which is the version that actually happens: without *in*, *einbrechen* looks like an ordinary transitive verb."
-      ru: "*Einbrechen* относится к месту, требует направления — *in den Keller*, аккузатив — и строит перфект с *sein*. *Stehlen* относится к вещи и берёт прямое дополнение с *haben*. Опасная почти-верная форма — *Man ist den Keller eingebrochen*: глаголы правильные, предлог пропущен. Именно так ошибаются на практике: без *in* глагол *einbrechen* выглядит обычным переходным."
-      uk: "*Einbrechen* стосується місця, потребує напрямку — *in den Keller*, знахідний — і будує перфект із *sein*. *Stehlen* стосується речі й бере прямий додаток із *haben*. Небезпечна майже-правильна форма — *Man ist den Keller eingebrochen*: дієслова правильні, прийменник пропущено. Саме так помиляються на практиці: без *in* дієслово *einbrechen* виглядає звичайним перехідним."
+      en: 'With einbrechen you name the place, here in den Keller, and the Perfekt has sein. With stehlen you name the thing that was taken, and the Perfekt has haben. In den Keller cannot lose its preposition, so den Keller eingebrochen is wrong.'
+      ru: 'При einbrechen называют место, здесь in den Keller, а Perfekt образуется с sein. При stehlen называют украденную вещь, а Perfekt образуется с haben. Предлог in пропускать нельзя, поэтому den Keller eingebrochen — ошибка.'
+      uk: 'При einbrechen називають місце, тут in den Keller, а Perfekt утворюється із sein. При stehlen називають украдену річ, а Perfekt утворюється з haben. Прийменник in пропускати не можна, тому den Keller eingebrochen — помилка.'
       de: "*Einbrechen* beschreibt den Ort und verlangt eine Richtung — *in den Keller*, Akkusativ — und bildet das Perfekt mit *sein*. *Stehlen* beschreibt die Sache und nimmt ein direktes Objekt, mit *haben*. Achte auf den Beinahe-Treffer *Man ist den Keller eingebrochen* — richtige Verben, aber die Präposition fehlt. Genau dieser Fehler passiert wirklich: Ohne *in* sieht *einbrechen* aus wie ein normales Verb mit Akkusativobjekt."
 
   - id: cloze-anzeige
@@ -295,11 +295,11 @@ items:
     translation:
       en: "I filed a report with the police. A witness heard something during the night. I have a suspicion but no proof."
       ru: "Я подал заявление в полицию. Свидетельница ночью что-то слышала. У меня есть подозрение, но нет доказательства."
-      uk: "Я подав заяву в поліцію. Свідка вночі щось чула. У мене є підозра, але немає доказу."
+      uk: "Я подав заяву в поліцію. Свідкиня вночі щось чула. У мене є підозра, але немає доказу."
     explain:
-      en: "Two of these are worth keeping apart. A *Verdacht* is what you think and may be stated without naming anyone; a *Beweis* is what would settle it, and a report keeps the two apart. Note also *Zeugin* with the *-in* ending: German marks the feminine on the noun, and a report that names a woman as *Zeuge* reads as careless rather than neutral."
-      ru: "Две из них стоит держать порознь. *Verdacht* — то, что вы думаете, и высказать его можно, никого не называя; *Beweis* — то, что решило бы дело, и в заявлении их держат порознь. Обратите внимание и на *Zeugin* с окончанием *-in*: немецкий отмечает женский род на существительном, и заявление, называющее женщину *Zeuge*, читается как небрежное, а не нейтральное."
-      uk: "Дві з них варто тримати нарізно. *Verdacht* — те, що ви думаєте, і висловити його можна, нікого не називаючи; *Beweis* — те, що вирішило б справу, і в заяві їх тримають окремо. Зверніть увагу й на *Zeugin* із закінченням *-in*: німецька позначає жіночий рід на іменнику, і заява, що називає жінку *Zeuge*, читається як недбала, а не нейтральна."
+      en: 'A Verdacht is what you suspect; a Beweis shows that it is true. In a report to the police keep the two apart. Keinen shows that the last word is masculine: der Beweis. A female witness is die Zeugin, a male one der Zeuge.'
+      ru: 'Verdacht — это подозрение, а Beweis доказывает, что оно верно. В заявлении в полицию одно с другим не смешивают. Keinen показывает, что последнее слово мужского рода: der Beweis. Свидетельница — die Zeugin, свидетель — der Zeuge.'
+      uk: 'Verdacht — це підозра, а Beweis доводить, що вона правильна. У заяві до поліції одне з одним не змішують. Keinen показує, що останнє слово чоловічого роду: der Beweis. Свідкиня — die Zeugin, свідок — der Zeuge.'
       de: "Zwei dieser Wörter muss man auseinanderhalten. Ein *Verdacht* ist das, was man denkt, und man kann ihn äußern, ohne jemanden zu nennen; ein *Beweis* ist das, was die Sache entscheiden würde, und eine Anzeige hält die beiden auseinander. Beachte auch *Zeugin* mit der Endung *-in*: Das Deutsche markiert das Femininum am Nomen, und eine Anzeige, die eine Frau *Zeuge* nennt, wirkt nachlässig, nicht neutral."
 
   - id: match-recht
@@ -324,7 +324,7 @@ items:
       - left: "die Strafe"
         right: { en: "penalty, punishment", ru: "наказание, штраф", uk: "покарання, штраф" }
     explain:
-      en: "*Täter* names somebody who did it, and once it points at a particular person that is a stronger claim than it looks: until a court has decided, police and press usually call that person *der Verdächtige*. A report should say what you saw, not who you think it was — which is why it keeps *Verdacht* and *Beweis* apart."
-      ru: "*Täter* называет того, кто это сделал, и, когда речь о конкретном человеке, это утверждение сильнее, чем кажется: пока суд не решил, полиция и пресса обычно называют его *der Verdächtige*. Заявление должно говорить о том, что вы видели, а не о том, кто это, по-вашему, был, — потому *Verdacht* и *Beweis* в нём и держат порознь."
-      uk: "*Täter* називає того, хто це зробив, і коли йдеться про конкретну людину, це твердження сильніше, ніж здається: доки суд не вирішив, поліція і преса зазвичай називають її *der Verdächtige*. Заява має говорити про те, що ви бачили, а не про те, хто це, на вашу думку, був, — тому *Verdacht* і *Beweis* у ній і тримають окремо."
+      en: 'Täter is the person who did it. Before a court has decided, the police and newspapers usually say der Verdächtige, the suspect. In your own report describe what you saw, and call a suspicion a Verdacht.'
+      ru: 'Täter — тот, кто совершил преступление. Пока суд не вынес решения, полиция и газеты обычно говорят der Verdächtige, «подозреваемый». В заявлении описывайте то, что видели сами, а предположение называйте словом Verdacht.'
+      uk: 'Täter — той, хто вчинив злочин. Поки суд не ухвалив рішення, поліція й газети зазвичай кажуть der Verdächtige, «підозрюваний». У заяві описуйте те, що бачили самі, а припущення називайте словом Verdacht.'
       de: "*Täter* nennt jemanden, der es getan hat, und sobald das Wort auf eine bestimmte Person zeigt, ist es eine stärkere Behauptung, als es aussieht: Bis ein Gericht entschieden hat, nennen Polizei und Presse diese Person meist *der Verdächtige*. Eine Anzeige sagt, was man gesehen hat, nicht, wer es nach der eigenen Meinung war — deshalb hält sie *Verdacht* und *Beweis* auseinander."
