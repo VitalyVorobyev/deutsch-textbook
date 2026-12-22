@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **New B2 unit *Gefühle & Wahrnehmung*:** say what something felt like (*als ob*, *als wäre …*), what
+  you regret (*Ich hätte dich fragen sollen*), and set two views side by side with *während* and
+  *dagegen*. Frau Kern tells Lena about her visit to Munich; with a message and a discussion at exam length.
+
 - **New B2 unit *Kunst & Kultur*:** present a place or a work of art, give an honest opinion with
   *obwohl*, *trotzdem* and *trotz*, and say what happens when. With an audio guide through Bremen, a
   forum post and a discussion at exam length.
