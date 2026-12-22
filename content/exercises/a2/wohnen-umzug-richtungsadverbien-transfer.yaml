@@ -16,7 +16,7 @@ items:
     answer: "Bringen Sie das Paket bitte herauf."
     accept: ["Bitte bringen Sie das Paket herauf."]
     key_tokens: ["bringen", "Paket", "herauf"]
-    explain: {en: "The destination is the speaker's upstairs position, so the full direction is herauf.", ru: "Цель — место говорящего наверху, поэтому полная форма направления — herauf.", uk: "Мета — місце мовця нагорі, тому повна форма напрямку — herauf."}
+    explain: {en: 'You are upstairs, and the parcel should come up to you. Movement towards the speaker is her-, and "up" is -auf: herauf.', ru: 'Вы наверху, и посылку должны принести к вам. Движение к говорящему обозначает her-, вверх — -auf: herauf.', uk: 'Ви нагорі, і посилку мають принести до вас. Рух до мовця позначає her-, угору — -auf: herauf.'}
   - id: translate-gleis-hinueber
     outcomes: [wo-wohin-position]
     type: translate
@@ -28,7 +28,7 @@ items:
     answer: "Gehen Sie zum Gleis drei hinüber."
     accept: ["Gehen Sie hinüber zum Gleis drei."]
     key_tokens: ["Gehen", "Gleis", "hinüber"]
-    explain: {en: "The traveller moves away from the speaker and across to the other side: hin- plus -über.", ru: "Пассажир движется от говорящего на другую сторону: hin- + -über.", uk: "Пасажир рухається від мовця на інший бік: hin- + -über."}
+    explain: {en: 'The traveller goes away from you to the other side. Movement away from the speaker is hin-, and "across" is -über: hinüber.', ru: 'Пассажир идёт от вас на другую сторону. Движение от говорящего обозначает hin-, на другую сторону — -über: hinüber.', uk: 'Пасажир іде від вас на інший бік. Рух від мовця позначає hin-, на інший бік — -über: hinüber.'}
   - id: translate-werkzeug-herunter
     outcomes: [wo-wohin-position]
     type: translate
@@ -40,7 +40,7 @@ items:
     answer: "Bringen Sie das Werkzeug bitte herunter."
     accept: ["Bitte bringen Sie das Werkzeug herunter."]
     key_tokens: ["Bringen", "Werkzeug", "herunter"]
-    explain: {en: "The path goes down and ends at the speaker, so her- and -unter combine as herunter.", ru: "Путь идёт вниз и заканчивается у говорящего, поэтому her- и -unter образуют herunter.", uk: "Шлях іде вниз і закінчується біля мовця, тому her- та -unter утворюють herunter."}
+    explain: {en: 'You are in the basement, and the tools should come down to you. Movement towards the speaker is her-, and "down" is -unter: herunter.', ru: 'Вы в подвале, и инструменты должны принести вниз к вам. Движение к говорящему обозначает her-, вниз — -unter: herunter.', uk: 'Ви в підвалі, і інструменти мають принести вниз до вас. Рух до мовця позначає her-, униз — -unter: herunter.'}
   - id: translate-balkon-hinauf
     outcomes: [wo-wohin-position]
     type: translate
@@ -52,7 +52,7 @@ items:
     answer: "Gehen Sie bitte zum Balkon hinauf."
     accept: ["Bitte gehen Sie zum Balkon hinauf."]
     key_tokens: ["Gehen", "Balkon", "hinauf"]
-    explain: {en: "The visitor moves up and away from the speaker's position: hinauf. herauf would bring the visitor to a speaker already upstairs.", ru: "Посетитель движется вверх от места говорящего: hinauf. herauf привело бы его к говорящему, уже находящемуся наверху.", uk: "Відвідувач рухається вгору від місця мовця: hinauf. herauf привело б його до мовця, який уже перебуває нагорі."}
+    explain: {en: 'You stay downstairs, and the visitor goes up, away from you: hinauf. You would say herauf if you were already up on the balcony yourself.', ru: 'Вы остаётесь внизу, а посетитель поднимается, то есть удаляется от вас: hinauf. Herauf вы сказали бы, если бы сами уже стояли на балконе.', uk: 'Ви залишаєтеся внизу, а відвідувач піднімається, тобто віддаляється від вас: hinauf. Herauf ви сказали б, якби самі вже стояли на балконі.'}
   - id: write-umzug-richtung
     outcomes: [wo-wohin-position]
     type: write
@@ -65,4 +65,4 @@ items:
     min_words: 10
     model_answer: "Bringt den Tisch bitte herein. Tragt die alten Stühle danach hinaus."
     model_translation: {en: "Please bring the table in here. Then carry the old chairs out.", ru: "Пожалуйста, внесите стол сюда. Затем вынесите старые стулья наружу.", uk: "Будь ласка, занесіть стіл сюди. Потім винесіть старі стільці назовні."}
-    explain: {en: "herein ends at the speaker's inside position; hinaus leaves that position. Naming two opposed paths proves the deictic contrast rather than only recalling one word.", ru: "herein заканчивается у говорящего внутри, hinaus уводит от него наружу. Два противоположных пути проверяют сам контраст, а не память одного слова.", uk: "herein закінчується біля мовця всередині, hinaus веде від нього назовні. Два протилежні шляхи перевіряють сам контраст, а не пам'ять одного слова."}
+    explain: {en: 'Imagine where you are standing. If somebody brings something in to you, say herein. If somebody carries something out, away from you, say hinaus.', ru: 'Представьте, где вы стоите. Если что-то вносят к вам, говорите herein. Если что-то выносят, от вас наружу, говорите hinaus.', uk: 'Уявіть, де ви стоїте. Якщо щось заносять до вас, кажіть herein. Якщо щось виносять, від вас назовні, кажіть hinaus.'}
