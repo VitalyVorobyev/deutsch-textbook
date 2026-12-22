@@ -54,6 +54,12 @@ GitHub Release notes.
 
 ### Changed
 
+- **The notes on the A1 and A2 word cards are rewritten**, in English, Russian and Ukrainian. A note
+  now says one useful thing in about twenty words: what the word does not mean, which word people
+  use instead, or the form that surprises. Notes that only repeated the example are gone. Some
+  translations on the front of the card are shorter, so that two similar words can be told apart,
+  and *der Nachname* and *der Familienname* each accept the other.
+
 - **Translation exercises say which form they want.** Where German has two correct ways and the
   exercise practises one — *uns* or *einander*, *brauchen nicht zu* or *müssen nicht*, *Futur I* or
   the present — the instruction now names it.
