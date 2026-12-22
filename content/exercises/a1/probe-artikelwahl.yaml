@@ -1,0 +1,42 @@
+topic: artikel-genus
+role: probe
+title: {en: "Probe — new or already known", ru: "Проверка — новое или уже известное", uk: "Перевірка — нове чи вже відоме"}
+arming:
+  - a1/artikel-genus-artikelwahl::cloze-lampe
+  - a1/artikel-genus-artikelwahl::cloze-beruf-restaurant
+  - a1/artikel-genus-artikelwahl::uebersetzen-zimmer
+  - a1/artikel-genus-artikelwahl::uebersetzen-tuer
+items:
+  - id: variant-a
+    outcomes: [artikel-richtig-verwenden]
+    type: translate
+    focus: artikelwahl
+    instruction: {en: "Translate both sentences into German.", ru: "Переведите оба предложения на немецкий.", uk: "Перекладіть обидва речення німецькою."}
+    prompt_en: "They have a house. The house is very old."
+    prompt_ru: "У них есть дом. Дом очень старый."
+    prompt_uk: "У них є будинок. Будинок дуже старий."
+    answer: "Sie haben ein Haus. Das Haus ist sehr alt."
+    key_tokens: ["ein", "Das"]
+    explain: {en: "The house is new in the conversation, so ein Haus. The second sentence is about that same house: Das Haus.", ru: "О доме говорят впервые, поэтому ein Haus. Второе предложение — о том же доме: Das Haus.", uk: "Про будинок згадують уперше, тому ein Haus. Друге речення про той самий будинок: Das Haus."}
+  - id: variant-b
+    outcomes: [artikel-richtig-verwenden]
+    type: translate
+    focus: artikelwahl
+    instruction: {en: "Translate both sentences into German.", ru: "Переведите оба предложения на немецкий.", uk: "Перекладіть обидва речення німецькою."}
+    prompt_en: "I have a bag. The bag is black."
+    prompt_ru: "У меня есть сумка. Сумка чёрная."
+    prompt_uk: "У мене є сумка. Сумка чорна."
+    answer: "Ich habe eine Tasche. Die Tasche ist schwarz."
+    key_tokens: ["eine", "Die"]
+    explain: {en: "First you tell the other person that there is a bag: eine Tasche. Now both of you know which bag you mean: Die Tasche.", ru: "Сначала вы сообщаете, что сумка есть: eine Tasche. Теперь понятно, о какой сумке речь: Die Tasche.", uk: "Спершу ви повідомляєте, що сумка є: eine Tasche. Тепер зрозуміло, про яку сумку мова: Die Tasche."}
+  - id: variant-c
+    outcomes: [artikel-richtig-verwenden]
+    type: translate
+    focus: artikelwahl
+    instruction: {en: "Translate both sentences into German.", ru: "Переведите оба предложения на немецкий.", uk: "Перекладіть обидва речення німецькою."}
+    prompt_en: "We have a car. The car is broken."
+    prompt_ru: "У нас есть машина. Машина сломана."
+    prompt_uk: "У нас є машина. Машина зламана."
+    answer: "Wir haben ein Auto. Das Auto ist kaputt."
+    key_tokens: ["ein", "Das"]
+    explain: {en: "The car is mentioned for the first time, so ein Auto. After that it is already known: Das Auto.", ru: "Машину упоминают впервые, поэтому ein Auto. Дальше она уже известна: Das Auto.", uk: "Машину згадують уперше, тому ein Auto. Далі вона вже відома: Das Auto."}

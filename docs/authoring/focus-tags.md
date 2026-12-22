@@ -20,6 +20,7 @@ Use existing tags whenever possible; add a new one only for a genuinely new conf
 | `genus` | noun gender / der–die–das, incl. -ung/-chen signals; no transfer from Russian |
 | `plural-artikel` | plural article is always die |
 | `artikel-pflicht` | dropping the article (❌ Ich habe Frage) |
+| `artikelwahl` | choosing among *ein*, *der* and **no article** by what the listener already knows: a first mention is *ein* (*Ich habe **ein** Fahrrad*), the same thing again, the only one of its kind or the one the situation fixes is *der* (***Das** Fahrrad ist neu, **die** Sonne, Wo ist **der** Bahnhof?*), and an unspecified plural, an uncounted material, a name or a job after *sein* has none (*Haben Sie Äpfel? Sie ist Ärztin*). Both articles are often grammatical in a lone sentence, so an item supplies the context that leaves one. Distinct from `artikel-pflicht` (that a singular countable noun needs some article at all) and from `genus` (which form) |
 | `kein-nicht` | negating nouns with kein-, not nicht |
 | `nicht-position` | placing nicht correctly: after verb and object, before predicative adjectives/adverbs (❌ Ich nicht arbeite) |
 | `koordination-position-null` | *und, oder, aber, denn* join two main clauses from position zero: each clause keeps its own verb in position 2 (❌ *denn arbeite ich heute*); unlike *deshalb*, the connector does not itself occupy position 1, and unlike *weil* it never sends the verb to the end |
@@ -189,4 +190,7 @@ by hand: `indefinitpronomen`'s second negative (❌ *Niemand kommt nicht*) has n
 today's family probes *man* only. `negationswort`'s second negative (❌ *nie keine Zeit*) has none
 either, and its family declares the predicates by hand, in every variant. `relativ-genitiv`'s kept
 article (❌ *dessen die Tochter*) follows a pronoun that is itself the pin, so no pin marks the
-site, and its family declares the predicates by hand as well.
+site, and its family declares the predicates by hand as well. `artikelwahl`'s extra article
+(❌ *Sie ist eine Ärztin*) has no site its pins could mark in general: today's family asks for *ein*
+and then *der*, where both articles are pinned, and a variant that asks for a noun without an
+article needs a `failed` predicate.

@@ -26,6 +26,7 @@ export const focusIntroducedBy: Record<string, string> = {
   genus: 'artikel-genus',
   'plural-artikel': 'artikel-genus',
   'artikel-pflicht': 'artikel-genus',
+  artikelwahl: 'artikel-genus',
   'kein-nicht': 'artikel-genus',
   demonstrativartikel: 'artikel-genus',
   'wortbildung-nomen': 'wortbildung',
