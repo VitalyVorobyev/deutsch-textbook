@@ -43,7 +43,7 @@ GitHub Release notes.
   corrected.
 
 - **B1 word notes say one useful thing.** The note on the back of a B1 card used to be a paragraph of
-  word history and pointers to other entries. In 19 decks it is now two or three plain sentences:
+  word history and pointers to other entries. In 48 decks it is now two or three plain sentences:
   the preposition or case the word needs, the word it is confused with, where it is said. Notes that
   only repeated the card are gone. Your card history is unchanged.
 
