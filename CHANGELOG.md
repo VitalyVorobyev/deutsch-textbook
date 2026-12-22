@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **New B2 unit *Arbeitswelt*:** say how something is done with *indem* and *dadurch, dass*, use
+  adjectives with their prepositions, and write official messages that are clear and not stiff. It
+  includes a message and a talk at exam length, and a scene in which Lena resigns from the bakery.
+
 - **Two new kinds of card in *Formen & Muster*.** One gives a phrase to put into the right form
   (*ein guter Freund* → *bei einem guten Freund*); the other asks for the preposition with its
   article (*an den Tisch*, *seit einem Jahr*). 197 sentences from A1 to B1.
