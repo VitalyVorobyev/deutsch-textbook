@@ -301,7 +301,8 @@ precached, so a no-op rebuild does not invalidate a learner's cache.
 read every card from `data/cards-<hash>.json` and every exercise set from `data/sets-<hash>.json`,
 built once per build by `src/lib/corpus-payload.ts`; the pages carry only the URLs. A file's name
 is its content hash, so it is immutable and shared by every page that needs it
-([ADR 0008](adrs/0008-delivery-static-site-desktop-shell-worker.md)). `scripts/page-weight.ts` holds
+([ADR 0008](adrs/0008-delivery-static-site-desktop-shell-worker.md)). Heute, Karten and Fortschritt
+only count, so they carry headwords in their props instead, each list once. `scripts/page-weight.ts` holds
 every HTML page under 1.5 MB in CI.
 
 Four caches on four lifecycles. The **shell** is precached and versioned — content-hashed

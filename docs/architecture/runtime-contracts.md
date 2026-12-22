@@ -9,6 +9,7 @@ authoring rules.
 | Curriculum order and graph | `content/atlas.yaml`, `packages/content/src/curriculum.ts` | contracts/deepens tests |
 | Review queue and daily new-card budget | `src/lib/decks.ts` | review-plan tests |
 | Karten counts and vocabulary card presentation | `src/lib/karten.ts` (`planKarten`: each start button plans as the run it starts), `src/lib/card-presentation.ts` (`cardPresentation`) | karten, card-presentation and flashcard-grade-optimistic tests |
+| Fortschritt's vocabulary groups (level, deck, part of speech): each headword shipped once, the groups' card ids rebuilt in the island | `src/lib/vocab-groups.ts` | vocab-groups tests |
 | In-session retry after "Again" or a missed LiD question | `src/lib/requeue.ts` | requeue tests, `tests/lid-question.test.tsx` |
 | Training eligibility and interleaving | `src/lib/training.ts` (`isServed`: a retired set is never served, while `revisionLookup` still resolves it; `allocatePrioritySlots`: band 1 at most half the priority slots, bands 2 and 3 one each when non-empty; band 3 deals `unarmedArmingKeys` first, then never-attempted sets) | eligibility/broad-retrieval, session-serving and task-set tests |
 | In-run retry of a failed `translate` | `src/lib/training.ts` (`withRetry`), `src/components/training/MixedTraining.tsx` | session-serving and mixed-training-retry tests |
@@ -154,6 +155,11 @@ authoring rules.
   (`corpusUrl`), and an island never mounts on a missing file: `CorpusGate` shows loading or an
   error with a retry until every file has arrived, because an empty list would plan "nothing due".
   No HTML page may exceed 1.5 MB (`scripts/page-weight.ts`, run in CI).
+- Bulk data that stays in a page's props is in the page once. An island's props are its own copy, so
+  parts that read the same list share one island and render into the static page's slots through
+  portals: `HeuteIsland` (`[data-heute]`; topic graph, decks, probe families) and `KartenIsland`
+  (`[data-karten-due]`, `[data-deck-summary]`). Each part keeps its own store read and its own
+  loading and failure states.
 - No database is created before a learner profile exists; the final profile cannot be deleted.
 - References, documents, discovery pieces and learning figures create no progress or review debt.
 - Persisted UI choices receive migrations when their value domain changes.

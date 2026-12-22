@@ -4,39 +4,16 @@ import Chrome from '../components/Chrome.astro';
 import ProgressPanel from '../components/progress/ProgressPanel';
 import { getTopicNodes } from '../lib/content';
 import { getAllCards } from '../lib/content';
-import { decksOf } from '../lib/vocab-mastery';
+import { groupedDecksOf } from '../lib/vocab-groups';
 import { directionFamily } from '../lib/srs';
 import { getCollection } from 'astro:content';
 import { probeFamilies } from '../lib/probes';
-import type { VocabGroup } from '../components/vocab/VocabMastery';
-import type { StringKey } from '../lib/strings';
 
 const nodes = await getTopicNodes();
 // Vocabulary progress is vocabulary cards: a Formen card is a pattern card (ADR 0029).
 const cards = (await getAllCards()).filter((card) => directionFamily(card.dir) === 'vocab');
 const vocab = await getCollection('vocab');
-const cardsByDeck = new Map<string, string[]>();
-for (const card of cards) cardsByDeck.set(card.deckId, [...(cardsByDeck.get(card.deckId) ?? []), card.id]);
-// Group titles are chrome-string keys (rendered via t() in VocabularyProgress).
-const vocabularyGroups: Array<{ title: StringKey; items: VocabGroup[] }> = [
-  {
-    title: 'filter.level',
-    // Derived from the authored decks, so a new level appears here the day its
-    // first deck ships — CEFR level names sort correctly as plain strings.
-    items: [...new Set(vocab.map((deck) => deck.data.level))].sort().map((level) => ({
-      id: level, label: level,
-      cardIds: vocab.filter((deck) => deck.data.level === level).flatMap((deck) => cardsByDeck.get(deck.data.id) ?? []),
-    })),
-  },
-  {
-    title: 'vocab.groupTopic',
-    items: vocab.map((deck) => ({ id: deck.data.id, label: deck.data.title_de, cardIds: cardsByDeck.get(deck.data.id) ?? [] })),
-  },
-  {
-    title: 'vocab.groupPos',
-    items: [...new Set(cards.map((card) => card.pos))].sort().map((pos) => ({ id: pos, label: pos, cardIds: cards.filter((card) => card.pos === pos).map((card) => card.id) })),
-  },
-];
+const vocabulary = groupedDecksOf(vocab.map((deck) => deck.data), cards);
 const exercises = await getCollection('exercises');
 const families = probeFamilies(
   exercises.map((e) => ({
@@ -65,6 +42,6 @@ const probeTopicPaths = Object.fromEntries(nodes.map((node) => [node.id, node.pa
   <h1 class="sr-only"><Chrome k="nav.fortschritt" /></h1>
 
   <div>
-    <ProgressPanel client:only="react" decks={decksOf(cards)} vocabularyGroups={vocabularyGroups} probeFamilies={families} probeLabels={probeLabels} probeTopicPaths={probeTopicPaths} />
+    <ProgressPanel client:only="react" vocabulary={vocabulary} probeFamilies={families} probeLabels={probeLabels} probeTopicPaths={probeTopicPaths} />
   </div>
 </Base>

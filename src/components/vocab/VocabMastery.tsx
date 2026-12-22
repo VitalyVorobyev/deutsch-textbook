@@ -13,8 +13,9 @@ import {
   type WordMastery,
   type WordRollup,
 } from '../../lib/vocab-mastery';
+import type { VocabGroups } from '../../lib/vocab-groups';
 import { pick } from '../../lib/prefs';
-import { t, type StringKey } from '../../lib/strings';
+import { t } from '../../lib/strings';
 import { useExplainLang, useUiLang } from '../hooks';
 import { Tip } from '../Tip';
 
@@ -387,31 +388,25 @@ export function VocabWordTable({ cards }: { cards: CardDef[] }) {
   );
 }
 
-export interface VocabGroup {
-  id: string;
-  label: string;
-  cardIds: string[];
-}
 // Card states come in as a prop (not via useStates) so the Fortschritt import
 // flow's refresh() re-renders the bars with the merged data. Group titles are
-// chrome-string keys: the .astro page passes keys, this island renders
-// them in the profile's UI language.
+// chrome-string keys (src/lib/vocab-groups.ts), rendered here in the
+// profile's UI language.
 //
 // Only the first group (the per-level bars) is open by default; the per-topic
-// and per-POS breakdowns sit behind one <details>. Render-only: the groups prop
-// and its card-id lists are unchanged, nothing new is computed or inlined.
+// and per-POS breakdowns sit behind one <details>.
 export function VocabularyProgress({
   cards,
   groups,
   states,
 }: {
   cards: readonly CardRef[];
-  groups: Array<{ title: StringKey; items: VocabGroup[] }>;
+  groups: VocabGroups;
   states: CardStates;
 }) {
   const lang = useExplainLang();
   const uiLang = useUiLang();
-  const renderGroup = (group: { title: StringKey; items: VocabGroup[] }) => (
+  const renderGroup = (group: VocabGroups[number]) => (
     <div key={group.title} className="mt-5">
       <h3 className="text-xs font-semibold uppercase tracking-wide text-stone-400">
         {t(group.title, uiLang)}
