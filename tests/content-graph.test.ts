@@ -126,7 +126,7 @@ describe('content graph', () => {
       'lesetext-intensiv': 76,
       'lid-lektion': 12,
       muster: 4,
-      praxis: 364,
+      praxis: 368,
       pretest: 65,
       probe: 195,
       pruefungspraxis: 12,
@@ -146,12 +146,12 @@ describe('content graph', () => {
       byStage.set(element.stage, (byStage.get(element.stage) ?? 0) + 1);
     for (const stage of byStage.keys()) expect(LESSON_STAGES).toContain(stage);
 
-    expect(byStage.get('transfer')).toBe(284);
+    expect(byStage.get('transfer')).toBe(292);
     expect(byStage.get('geruest')).toBe(85);
     expect(byStage.get('nachpruefung')).toBe(198);
 
     const teaching = graph.elements.filter((element) => element.activity);
-    expect(teaching).toHaveLength(395);
+    expect(teaching).toHaveLength(399);
     expect(
       Object.fromEntries(
         LEARNING_ACTIVITIES.map((activity) => [
@@ -159,7 +159,7 @@ describe('content graph', () => {
           teaching.filter((element) => element.activity === activity).length,
         ]),
       ),
-    ).toEqual({ core: 65, extension: 27, application: 78, task: 194, remediation: 31 });
+    ).toEqual({ core: 65, extension: 23, application: 78, task: 202, remediation: 31 });
     expect(
       [...graph.topics.keys()].filter(
         (topic) =>
