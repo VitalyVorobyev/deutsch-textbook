@@ -4812,10 +4812,10 @@ entries:
     note: &n3b9d6727 "Muster decks deklination and praeposition: 66 entries, 197 frames; independent read of every frame and its alternatives, 12 findings applied, then read once more by the lead."
   - file: content/muster/muster-kollokation.yaml
     state: claude-reviewed
-    revision: 7d4a4573b606bd12c1d764000860fcfa0424f1d3
+    revision: 25ade985b9a7071792cd9d5d1046e38310863362
     by: Claude Code
-    at: 2026-12-21
-    note: "70 new collocation entries (27 A2, 43 B1) appended after rede-halten. Check: (1) accept lists, especially kredit-aufnehmen (bekommen and beantragt are not accepted), nummer-waehlen (angerufen accepted), vorschlag-machen (gehabt accepted), familie-gruenden (haben accepted; its second frame is die Firma gründen); (2) finite-verb gaps where only the meaning line fixes the tense (verspaetung-haben, geduld-haben, schuld-geben); (3) the RU and UK meaning lines read naturally; (4) verbs above the level appear only in accept lists, so that correct German is never rejected (versäumen, einschalten, absperren, beheben, ergreifen)."
+    at: 2026-12-22
+    note: &n09cbd407 Review findings applied; meaning unchanged elsewhere.
     since: 55f92cc891627d8ffa2a22c839519478972ecd25
   - file: content/muster/muster-praeposition.yaml
     state: claude-reviewed
@@ -4924,6 +4924,12 @@ entries:
     revision: 0b06ef1b7e9c512a137b09b5dc8c9e3de1651d52
     by: Vitaly Vorobyev
     at: 2026-11-29
+  - file: content/reading/a2/natur-wetter.yaml
+    state: claude-reviewed
+    revision: cecf883219faf4931dc04236245d47bb97749dcf
+    by: Claude Code
+    at: 2026-12-22
+    note: *n09cbd407
   - file: content/reading/a2/nebensaetze-plaene.yaml
     state: owner-reviewed
     revision: ef68a6196d2928518dee6399d7a7f4c2c74ee769
@@ -4959,29 +4965,33 @@ entries:
     by: Vitaly Vorobyev
     at: 2026-11-21
   - file: content/reading/b1/bildungswege.yaml
-    state: owner-reviewed
-    revision: bceb9816d116388597db0dc293d3fbc5f105bcdd
-    by: Vitaly Vorobyev
-    at: 2026-11-21
-  - file: content/reading/b1/erfahrungen-erzaehlen.yaml
     state: claude-reviewed
-    revision: 8962ba0106b614a2561fa36dd3c4f71df90b2214
+    revision: 3c16a4a29f0773d11162e77bdc35179a939843fd
     by: Claude Code
     at: 2026-12-22
-    note: &ncddc122e Articles in plain EN/RU/UK; comma rule by the 2024 official text; read by an independent reader.
+    note: *n09cbd407
+    since: bceb9816d116388597db0dc293d3fbc5f105bcdd
+  - file: content/reading/b1/erfahrungen-erzaehlen.yaml
+    state: claude-reviewed
+    revision: 006bcdcd86a1eea09d9d157a12794ba9db954c1d
+    by: Claude Code
+    at: 2026-12-22
+    note: *n09cbd407
     since: bd49b082177c659856d61c3cd38b444b985dbd87
   - file: content/reading/b1/gesundheit-wohlbefinden.yaml
-    state: owner-reviewed
-    revision: ff56d4ad1339243fb4404a901dee38f2c2b8f2aa
-    by: Vitaly Vorobyev
-    at: 2026-11-01
-    note: *n604e0ae9
+    state: claude-reviewed
+    revision: 29a4c4ed2d8ea3550207795257c71d2d23b5a100
+    by: Claude Code
+    at: 2026-12-22
+    note: *n09cbd407
+    since: ff56d4ad1339243fb4404a901dee38f2c2b8f2aa
   - file: content/reading/b1/klassiker-10-das-kalte-herz.yaml
-    state: owner-reviewed
-    revision: e9327749d9de627d99c51edf45d7a950e48ba4f7
-    by: Vitaly Vorobyev
-    at: 2026-11-01
-    note: *n604e0ae9
+    state: claude-reviewed
+    revision: 2ab9001184cd6d8bc22b2b73d5a5d04ea7ab58ec
+    by: Claude Code
+    at: 2026-12-22
+    note: *n09cbd407
+    since: e9327749d9de627d99c51edf45d7a950e48ba4f7
   - file: content/reading/b1/klassiker-5-hans-im-glueck.yaml
     state: owner-reviewed
     revision: 558d56657458fa983f5ea6af6129877e74bc2f3d
@@ -5030,11 +5040,23 @@ entries:
     by: Vitaly Vorobyev
     at: 2026-11-01
     note: *n604e0ae9
+  - file: content/reading/b1/regeln-verantwortung.yaml
+    state: claude-reviewed
+    revision: 7f30f4cff6caa279faf4411c047f395bdbe76ae0
+    by: Claude Code
+    at: 2026-12-22
+    note: *n09cbd407
   - file: content/reading/b1/reisen-probleme.yaml
     state: owner-reviewed
     revision: 64ebced349851237c42a3b79d649203ab74e8244
     by: Vitaly Vorobyev
     at: 2026-11-21
+  - file: content/reading/b1/unfall-notruf.yaml
+    state: claude-reviewed
+    revision: c060dfc0ae4bd995abc63a8bd5a4a8c9e7b15eea
+    by: Claude Code
+    at: 2026-12-22
+    note: *n09cbd407
   - file: content/reading/b2/arbeitswelt.yaml
     state: claude-reviewed
     revision: ee8e3be99d3e040c8f0c72b2d10c2db6ad1b07fd
@@ -5251,10 +5273,10 @@ entries:
     note: *n17365aa9
   - file: content/topics/a2/adjektive-deklination.mdx
     state: claude-reviewed
-    revision: acb78580038f75744c811b99131c534021aeeaad
+    revision: 53a7dfa73ee0aa76ee5434fffebfd7a03c13ffdb
     by: Claude Code
     at: 2026-12-22
-    note: *n17365aa9
+    note: *n09cbd407
   - file: content/topics/a2/adjektive-deklination.topic.yaml
     state: owner-reviewed
     revision: d21ffab2c14c6bff1fcad519bcee817aba29509a
@@ -5317,10 +5339,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/a2/einkaufen-reklamation.mdx
     state: claude-reviewed
-    revision: bdb1ea6dfdbd0d8c64b7c179c6efd58399165a43
+    revision: 9e392f19d4c9469ecea8846b1461aa02bfe9cee5
     by: Claude Code
     at: 2026-12-22
-    note: *n17365aa9
+    note: *n09cbd407
     since: 948cf99da07a7a852fe8e13a976b4c2828cd50ae
   - file: content/topics/a2/einkaufen-reklamation.topic.yaml
     state: owner-reviewed
@@ -5355,7 +5377,7 @@ entries:
     revision: 5614dc25b2cad33110ae478b63d7a9570e25e11a
     by: Claude Code
     at: 2026-12-22
-    note: *ncddc122e
+    note: &ncddc122e Articles in plain EN/RU/UK; comma rule by the 2024 official text; read by an independent reader.
   - file: content/topics/a2/infinitiv-mit-zu.topic.yaml
     state: owner-reviewed
     revision: bed7dd5b3697a9fd336a7ae8735296da642e6ac2
@@ -5532,10 +5554,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/b1/arbeit-bewerbung.mdx
     state: claude-reviewed
-    revision: 0886af26c6c80c3d19da53b3cb731437c6593113
+    revision: 8b64e983a7531c384975cf1fe56a4458f4b61b1a
     by: Claude Code
     at: 2026-12-22
-    note: &nc3e2bc12 Articles rewritten in plain EN/RU/UK; read in full by an independent reader.
+    note: *n09cbd407
   - file: content/topics/b1/arbeit-bewerbung.topic.yaml
     state: owner-reviewed
     revision: b77c4f35512fc5e652f4a9160883c06f4dba7eb6
@@ -5543,10 +5565,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/b1/bildungswege.mdx
     state: claude-reviewed
-    revision: a5bd4c7213c5c9d57966930fe7dcb8008b867de7
+    revision: 0ff6f2a86c816e2314b8cf0a616d5b4e33e1f459
     by: Claude Code
     at: 2026-12-22
-    note: *nc3e2bc12
+    note: *n09cbd407
   - file: content/topics/b1/bildungswege.topic.yaml
     state: owner-reviewed
     revision: 9ee092bfd3eb49097a1c0993079721000df5db4e
@@ -5554,10 +5576,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/b1/digitales-leben.mdx
     state: claude-reviewed
-    revision: 8966b7599ca0b8f85158fb4948e3da4f8283bf8e
+    revision: aa869d34fbbdb9591d5fadf8e8518f715969ac42
     by: Claude Code
     at: 2026-12-22
-    note: *ncddc122e
+    note: *n09cbd407
   - file: content/topics/b1/digitales-leben.topic.yaml
     state: owner-reviewed
     revision: 890590e75a388594d814656437825749321d3667
@@ -5577,10 +5599,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/b1/geld-vertraege.mdx
     state: claude-reviewed
-    revision: bdcaf50f756d0a3ac4b1a838d8b475850bb1be90
+    revision: abe898b869ff1ae046091baafcae57379700cb71
     by: Claude Code
     at: 2026-12-22
-    note: *ncddc122e
+    note: *n09cbd407
   - file: content/topics/b1/geld-vertraege.topic.yaml
     state: owner-reviewed
     revision: 778f70411bbd2738d4670c03ac2f11181055cd91
@@ -5591,7 +5613,7 @@ entries:
     revision: 88b5dd47efdbe2fbfece8675a0b2ed4d3e541957
     by: Claude Code
     at: 2026-12-22
-    note: *nc3e2bc12
+    note: &nc3e2bc12 Articles rewritten in plain EN/RU/UK; read in full by an independent reader.
   - file: content/topics/b1/gesellschaft-zusammenleben.topic.yaml
     state: owner-reviewed
     revision: 172228ef13f4ec8a176c965aefd53facdd9c4161
@@ -5610,10 +5632,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/b1/gesundheit-wohlbefinden.mdx
     state: claude-reviewed
-    revision: 926c39d40288dc535c557ceafb6409a4b71800ae
+    revision: 514bbece060c8bfe25d9f0d95490350eee31eefe
     by: Claude Code
     at: 2026-12-22
-    note: *nc3e2bc12
+    note: *n09cbd407
     since: 474ccb0b42186c7d1c7613914ba210485f9193a4
   - file: content/topics/b1/gesundheit-wohlbefinden.topic.yaml
     state: owner-reviewed
@@ -5655,10 +5677,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/b1/leben-veraendern.mdx
     state: claude-reviewed
-    revision: a2c051559f848eaa6f95afefab98210125710f70
+    revision: 82ebac11b8ce07188957fe6b5fa494014fb42883
     by: Claude Code
     at: 2026-12-22
-    note: *ncddc122e
+    note: *n09cbd407
     since: 211c5af607ccf21c3bbbd46b7a6940ead603f9a6
   - file: content/topics/b1/leben-veraendern.topic.yaml
     state: owner-reviewed
@@ -5689,10 +5711,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/b1/polizei-anzeige.mdx
     state: claude-reviewed
-    revision: 97f9bfd953d96b8126812b54c21e815571d6efa7
+    revision: e086d523f994a0ea0224ad889459d1cabd863f21
     by: Claude Code
     at: 2026-12-22
-    note: *nc3e2bc12
+    note: *n09cbd407
   - file: content/topics/b1/polizei-anzeige.topic.yaml
     state: owner-reviewed
     revision: 898f78c27f7d70965feebaa3dfd4d85e803b47fa
@@ -5700,10 +5722,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/b1/regeln-verantwortung.mdx
     state: claude-reviewed
-    revision: b203b56360522a9c5262c9e77f81dc428e9eb071
+    revision: 010beb65011370777d4ae38ed6bc36931dce7c1a
     by: Claude Code
     at: 2026-12-22
-    note: *nc3e2bc12
+    note: *n09cbd407
   - file: content/topics/b1/regeln-verantwortung.topic.yaml
     state: owner-reviewed
     revision: c87fcff3a7007a11779e19bebfde5c637344ff10
@@ -5733,10 +5755,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/b1/unfall-notruf.mdx
     state: claude-reviewed
-    revision: f1fd5c52740f829e3eb2ed1fa9da2f68376b3a1a
+    revision: 6340316a8d1744dcd7d9d2e0fe1b780137573cc0
     by: Claude Code
     at: 2026-12-22
-    note: *nc3e2bc12
+    note: *n09cbd407
   - file: content/topics/b1/unfall-notruf.topic.yaml
     state: owner-reviewed
     revision: bb70f08b5c3d59ff1675f586465b565dcf68f596
@@ -5744,10 +5766,10 @@ entries:
     at: 2026-12-20
   - file: content/topics/b1/versicherungen-behoerden.mdx
     state: claude-reviewed
-    revision: fc77560e4f8f7a8110b7c652bbaf57b350f70ddb
+    revision: 64a3943d8b3101bd95eece20691679bc1396a2db
     by: Claude Code
     at: 2026-12-22
-    note: *nc3e2bc12
+    note: *n09cbd407
   - file: content/topics/b1/versicherungen-behoerden.topic.yaml
     state: owner-reviewed
     revision: 92fda66acc667fbb4f035162d7cb309f95b783d2
@@ -5884,17 +5906,17 @@ entries:
     since: e752503f630dca737d5ed6ea607c5dd6e0211227
   - file: content/vocab/aemter-dienstleistungen.yaml
     state: claude-reviewed
-    revision: c88685534fb6f79f19b29cc4a4b8c949dae8326c
+    revision: e85c4942964614e8b3b45690478ce72234ce7f3a
     by: Claude Code
     at: 2026-12-22
-    note: &n9fba1a4c A1–A2 word notes rewritten; read by an independent reader.
+    note: *n09cbd407
     since: 303ca93db77bd2c99ab89ebfea294d620b686adf
   - file: content/vocab/alltag-a1-ergaenzung.yaml
     state: claude-reviewed
     revision: 423e1078cffe69bbb17aef0e5f2b69220f88852c
     by: Claude Code
     at: 2026-12-22
-    note: *n9fba1a4c
+    note: &n9fba1a4c A1–A2 word notes rewritten; read by an independent reader.
     since: c1c9b79405a95fa86a8f36f97d652f28b316cbb9
   - file: content/vocab/alltag-tagesablauf.yaml
     state: claude-reviewed
@@ -5926,10 +5948,10 @@ entries:
     since: 03228afd088b37c67db52bc84cdae4be06fa669c
   - file: content/vocab/arbeit-beruf.yaml
     state: claude-reviewed
-    revision: 550bdb0a8dbed167157971a67b6d562950bdecea
+    revision: 58580141f42ff5fd311cd73c90443f868f342cc6
     by: Claude Code
     at: 2026-12-22
-    note: *n9fba1a4c
+    note: *n09cbd407
     since: 2247b82e67d16ac22bb093c96d0c74cf074285f9
   - file: content/vocab/arbeit-bewerbung.yaml
     state: claude-reviewed
@@ -6028,10 +6050,10 @@ entries:
     since: 453670c3a8ad92f00fcdc13f535d74aed1baf4b4
   - file: content/vocab/digitales-leben.yaml
     state: claude-reviewed
-    revision: 54a79df7373ed65ef74bd0b3eb9b3915f06f4313
+    revision: bfd73249c6e33ab9c10bbce46a0bd8341ca31903
     by: Claude Code
     at: 2026-12-22
-    note: *nde404f64
+    note: *n09cbd407
     since: d8c1e6720e8f751b018e04b39ca97ea6f7a6406b
   - file: content/vocab/dinge-sachen-a2.yaml
     state: claude-reviewed
@@ -6100,10 +6122,10 @@ entries:
     note: *nde404f64
   - file: content/vocab/essen-trinken-a2.yaml
     state: claude-reviewed
-    revision: c42871860ca0474a0d51a353d7c568703a7a9464
+    revision: b95ee0e3abe6a38ebacf124fa9f87ddfa346d401
     by: Claude Code
     at: 2026-12-22
-    note: *n9fba1a4c
+    note: *n09cbd407
     since: 6ac834bdddfff15ee318c1ac442272a033d7aa37
   - file: content/vocab/essen-trinken.yaml
     state: claude-reviewed
@@ -6156,10 +6178,10 @@ entries:
     since: ad4a0ee235ebba15febda383f05c7e96aa9e97b9
   - file: content/vocab/geld-vertraege.yaml
     state: claude-reviewed
-    revision: 13c1aca23b9722ca8e47be90401c94c010b675b5
+    revision: f43fb30bb7bfa3411d4e784ebc135359a6b9d2d7
     by: Claude Code
     at: 2026-12-22
-    note: *nde404f64
+    note: *n09cbd407
     since: 405750d6255f9d13d7152dc2e04bb567e1f45bce
   - file: content/vocab/gesellschaft-engagement.yaml
     state: owner-reviewed
@@ -6274,10 +6296,10 @@ entries:
     note: *n9fba1a4c
   - file: content/vocab/koerper-gesundheit.yaml
     state: claude-reviewed
-    revision: 035172b2fcefb8fcd8528ffa707e8b41b0cfa116
+    revision: 3ab6aa949c7dfa6406be8865e3edff9f43f3f05b
     by: Claude Code
     at: 2026-12-22
-    note: *n9fba1a4c
+    note: *n09cbd407
     since: f79967a88a8a8bf511fabf7b3f06e180f191cf7e
   - file: content/vocab/koerper-medizin-b1.yaml
     state: claude-reviewed
@@ -6320,10 +6342,10 @@ entries:
     note: *n19d50c71
   - file: content/vocab/konsum-umwelt.yaml
     state: claude-reviewed
-    revision: e74d822542156eb15a7a9bcebdd65678ab018938
+    revision: e9db636b2a149ef76b4d53b20ac413888acceae9
     by: Claude Code
     at: 2026-12-22
-    note: *n9fba1a4c
+    note: *n09cbd407
     since: 5c651377427ba5fb9a840bd928aabeb553ada346
   - file: content/vocab/kultur-freizeit.yaml
     state: claude-reviewed
@@ -6352,10 +6374,10 @@ entries:
     note: *n9fba1a4c
   - file: content/vocab/leben-veraendern.yaml
     state: claude-reviewed
-    revision: 8dd341e2798fe013d373fd3966a2453e55b30202
+    revision: 6b72ed69fd577b542df0f243d1d244fed532e3b0
     by: Claude Code
     at: 2026-12-22
-    note: *n17365aa9
+    note: *n09cbd407
     since: 5222c51babf55f03c18ca533c2342ed53cbba55f
   - file: content/vocab/lernen-verstehen.yaml
     state: claude-reviewed
@@ -6403,10 +6425,10 @@ entries:
     note: *n9fba1a4c
   - file: content/vocab/menschen-familie.yaml
     state: claude-reviewed
-    revision: 9867359d85d34ce59f4b7fafad3d1e4e38a01d26
+    revision: 9ed9ff6269d8813cb1aee1c615606d24a3fbfe2e
     by: Claude Code
     at: 2026-12-22
-    note: *n9fba1a4c
+    note: *n09cbd407
     since: b98448eaa811193a416b2ee8c7f2e29a7978d69f
   - file: content/vocab/modalverben.yaml
     state: claude-reviewed
@@ -6469,10 +6491,10 @@ entries:
     note: *n9fba1a4c
   - file: content/vocab/regeln-verantwortung.yaml
     state: claude-reviewed
-    revision: 5b0561a70150143d12eec973b1e9c4d4de529058
+    revision: ff681b902bf81a39849727489a2a8a30a7f3197e
     by: Claude Code
     at: 2026-12-22
-    note: *n9fba1a4c
+    note: *n09cbd407
     since: ab58edb9b2c81b56ee6b5c700a2ace48f03b1f25
   - file: content/vocab/reisen-laender-b1.yaml
     state: claude-reviewed
@@ -6495,10 +6517,10 @@ entries:
     since: b9a07d6fb7e60e77e6d1c083370936142b262050
   - file: content/vocab/reisen-urlaub.yaml
     state: claude-reviewed
-    revision: b9d73d6b7825d7e5da2d8a104f8f56c6ee07c394
+    revision: 5533a64744331a310fd71d493fae24460f9b7dbd
     by: Claude Code
     at: 2026-12-22
-    note: *n9fba1a4c
+    note: *n09cbd407
     since: 1744d3a2e9193c7ff3afb83d96ecfaa39668de73
   - file: content/vocab/reisen-verkehr.yaml
     state: claude-reviewed
@@ -6722,10 +6744,10 @@ entries:
     at: 2026-12-15
   - file: content/vocab/wohnen-umzug.yaml
     state: claude-reviewed
-    revision: e59d9bfeed592c0f41756cc5e4c2dddcd5645fef
+    revision: 1748b4a68149805ee1ffaa1f470c73937474c83d
     by: Claude Code
     at: 2026-12-22
-    note: *n17365aa9
+    note: *n09cbd407
     since: 0e5c324ae931258758d9a3ae0426f20baaff1bcc
   - file: content/vocab/wohnen.yaml
     state: claude-reviewed
