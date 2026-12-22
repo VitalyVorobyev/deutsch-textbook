@@ -4,16 +4,18 @@
 # leaves the decision with the other person — and in a situation that is neither Lena's sleep
 # nor a sentence of the practice sets.
 # Untagged: unverified production never feeds the weakness signal.
+# Then a discussion at the exam's length: the partner's three arguments are printed, and the
+# model holds the learner's own turns, one paragraph per turn.
 topic: gesundheit-lebensstil
 role: practice
 stage: transfer
 activity: task
 skill: sprechen
 title:
-  en: "Speaking — a voice message to a friend with a sore back"
-  ru: "Говорение — голосовое сообщение другу, у которого болит спина"
-  uk: "Говоріння — голосове повідомлення другові, у якого болить спина"
-  de: "Sprechen — eine Sprachnachricht an einen Freund mit Rückenschmerzen"
+  en: "Speaking — advice for a friend with a sore back, and a discussion about the canteen"
+  ru: "Говорение — совет другу, у которого болит спина, и дискуссия о столовой"
+  uk: "Говоріння — порада другові, у якого болить спина, і дискусія про їдальню"
+  de: "Sprechen — ein Rat für einen Freund mit Rückenschmerzen und eine Diskussion über die Kantine"
 items:
   - id: sprechen-sprachnachricht-rat
     outcomes: [rat-geben]
@@ -57,3 +59,98 @@ items:
       ru: "Образец сначала объясняет, а потом советует. Das liegt an der neuen Stelle называет причину и при этом не винит друга, а je länger du sitzt, desto weniger bewegst du dich показывает, как одно тянет за собой другое. Оба совета оставляют ему свободу: An deiner Stelle würde ich … говорит о самом говорящем, а Wie wäre es, wenn …? — это вопрос. abraten требует von: Von Schmerztabletten würde ich dir abraten. А Aber das entscheidest natürlich du произносит вслух то, что Konjunktiv II и так подразумевал."
       uk: "Зразок спершу пояснює, а потім радить. Das liegt an der neuen Stelle називає причину й не звинувачує друга, а je länger du sitzt, desto weniger bewegst du dich показує, як одне тягне за собою інше. Обидві поради лишають йому свободу: An deiner Stelle würde ich … говорить про самого мовця, а Wie wäre es, wenn …? — це запитання. abraten вимагає von: Von Schmerztabletten würde ich dir abraten. А Aber das entscheidest natürlich du каже вголос те, що Konjunktiv II і так мав на увазі."
       de: "Das Muster erklärt zuerst und rät dann. Das liegt an der neuen Stelle nennt die Ursache, ohne dem Freund die Schuld zu geben, und je länger du sitzt, desto weniger bewegst du dich zeigt, wie das eine zum anderen führt. Beide Ratschläge lassen ihm die Freiheit: An deiner Stelle würde ich … spricht über den Sprecher, und Wie wäre es, wenn …? ist eine Frage. abraten steht mit von: Von Schmerztabletten würde ich dir abraten. Und Aber das entscheidest natürlich du sagt laut, was der Konjunktiv II schon gemeint hat."
+
+  - id: sprechen-diskussion-kantine
+    outcomes: [rat-geben]
+    type: speak
+    mode: spoken-interaction
+    instruction:
+      en: "Hold the discussion aloud: say where you stand, answer each argument and sum up at the end. Speak for two to three minutes in all."
+      ru: "Проведите дискуссию вслух: выскажите свою позицию, ответьте на каждый аргумент и в конце подведите итог. Всего говорите две-три минуты."
+      uk: "Проведіть дискусію вголос: висловте свою позицію, дайте відповідь на кожен аргумент і наприкінці підбийте підсумок. Загалом говоріть дві-три хвилини."
+      de: "Führ die Diskussion laut: Sag, wo du stehst, antworte auf jedes Argument und fass am Ende zusammen. Sprich insgesamt zwei bis drei Minuten."
+    prompt:
+      en: |-
+        In your company this question is being discussed: „Soll es in der Kantine nur noch gesundes Essen geben?“ A colleague is in favour. She says:
+        1. „Wenn es Pommes und Kuchen gibt, nehmen die Leute Pommes und Kuchen. Nur ein Verbot ändert etwas.“
+        2. „Wer ungesund isst, ist öfter krank, und die anderen müssen dann seine Arbeit machen.“
+        3. „In der Schule meines Sohnes gibt es seit einem Jahr keine Süßigkeiten mehr, und niemand beschwert sich.“
+      ru: |-
+        В вашей фирме обсуждают вопрос: „Soll es in der Kantine nur noch gesundes Essen geben?“ Коллега — за. Она говорит:
+        1. „Wenn es Pommes und Kuchen gibt, nehmen die Leute Pommes und Kuchen. Nur ein Verbot ändert etwas.“
+        2. „Wer ungesund isst, ist öfter krank, und die anderen müssen dann seine Arbeit machen.“
+        3. „In der Schule meines Sohnes gibt es seit einem Jahr keine Süßigkeiten mehr, und niemand beschwert sich.“
+      uk: |-
+        У вашій фірмі обговорюють питання: „Soll es in der Kantine nur noch gesundes Essen geben?“ Колега — за. Вона каже:
+        1. „Wenn es Pommes und Kuchen gibt, nehmen die Leute Pommes und Kuchen. Nur ein Verbot ändert etwas.“
+        2. „Wer ungesund isst, ist öfter krank, und die anderen müssen dann seine Arbeit machen.“
+        3. „In der Schule meines Sohnes gibt es seit einem Jahr keine Süßigkeiten mehr, und niemand beschwert sich.“
+      de: |-
+        In deiner Firma wird diese Frage diskutiert: „Soll es in der Kantine nur noch gesundes Essen geben?“ Eine Kollegin ist dafür. Sie sagt:
+        1. „Wenn es Pommes und Kuchen gibt, nehmen die Leute Pommes und Kuchen. Nur ein Verbot ändert etwas.“
+        2. „Wer ungesund isst, ist öfter krank, und die anderen müssen dann seine Arbeit machen.“
+        3. „In der Schule meines Sohnes gibt es seit einem Jahr keine Süßigkeiten mehr, und niemand beschwert sich.“
+    goal:
+      en: "Your colleague hears that you share her aim and would advise people rather than forbid things."
+      ru: "Коллега слышит, что цель у вас общая, но вы бы скорее советовали, чем запрещали."
+      uk: "Колега чує, що мета у вас спільна, але ви радше радили б, ніж забороняли."
+      de: "Deine Kollegin hört, dass ihr das gleiche Ziel habt und dass du lieber etwas raten als verbieten würdest."
+    checklist:
+      - en: "You said at the start where you stand and why."
+        ru: "Вы сразу сказали, какова ваша позиция и почему."
+        uk: "Ви одразу сказали, яка ваша позиція і чому."
+        de: "Du hast am Anfang gesagt, wo du stehst und warum."
+      - en: "You answered each of the three arguments: you agreed with a part of it, or you said what speaks against it."
+        ru: "Вы ответили на каждый из трёх аргументов: в чём-то согласились или сказали, что говорит против."
+        uk: "Ви відповіли на кожен із трьох аргументів: у чомусь погодилися або сказали, що свідчить проти."
+        de: "Du hast auf jedes der drei Argumente geantwortet: Du hast einem Teil zugestimmt oder gesagt, was dagegen spricht."
+      - en: "You summed up your opinion at the end."
+        ru: "В конце вы подвели итог и назвали своё мнение."
+        uk: "Наприкінці ви підбили підсумок і назвали свою думку."
+        de: "Du hast am Ende deine Meinung zusammengefasst."
+    model_answer: |-
+      Gesundes Essen ist mir auch wichtig, aber ich bin gegen ein Verbot. Erwachsene wissen selbst, was ihnen guttut. Man kann ihnen etwas raten, aber man sollte ihnen nichts vorschreiben.
+
+      So einfach ist das nicht. Je strenger eine Regel ist, desto mehr Leute suchen einen anderen Weg. Dann holen sie sich ihre Pommes eben am Bahnhof. Ich würde lieber das gesunde Essen billiger machen. Wenn der Salat drei Euro kostet und die Pommes fünf, überlegen sich viele noch einmal, was sie nehmen.
+
+      Das ist ein guter Punkt. Natürlich kann ungesundes Essen krank machen. Viele Kollegen sind aber krank, weil sie kaum schlafen oder zu viel Stress haben. Daran ändert ein anderes Mittagessen nichts. Und niemand muss uns erklären, was er in der Pause isst. Das ist privat.
+
+      Daran habe ich noch nicht gedacht. Für Kinder finde ich die Regel richtig, denn sie lernen erst, was gesund ist. Aber eine Firma ist keine Schule. Meinen Kollegen würde ich höchstens einen Rat geben, zum Beispiel: Wie wäre es, wenn wir heute mal zusammen eine Suppe essen?
+
+      Ich fasse mal zusammen: Ich bin für mehr gesundes Essen, aber gegen ein Verbot. Die Kantine sollte jeden Tag etwas Frisches anbieten, das weder teuer noch langweilig ist. Dann entscheidet jeder selbst. Ich glaube, damit erreicht man mehr als mit Vorschriften.
+    model_translation:
+      en: |-
+        Healthy food is important to me too, but I am against a ban. Adults know for themselves what does them good. You can give them advice, but you should not dictate to them.
+
+        It is not that simple. The stricter a rule is, the more people look for another way. Then they just get their chips at the station. I would rather make the healthy food cheaper. If the salad costs three euros and the chips five, many people will think again about what they take.
+
+        That is a good point. Of course unhealthy food can make you ill. But many colleagues are ill because they hardly sleep or have too much stress. A different lunch does not change that. And nobody has to explain to us what they eat in their break. That is private.
+
+        I had not thought of that. For children I think the rule is right, because they are only just learning what is healthy. But a company is not a school. At most I would give my colleagues some advice, for example: how about having some soup together today?
+
+        Let me sum up: I am for more healthy food, but against a ban. Every day the canteen should offer something fresh that is neither expensive nor boring. Then everybody decides for themselves. I think you achieve more that way than with rules.
+      ru: |-
+        Здоровая еда важна и для меня, но я против запрета. Взрослые сами знают, что им полезно. Можно что-то посоветовать, но не стоит им указывать.
+
+        Всё не так просто. Чем строже правило, тем больше людей ищет обходной путь. Тогда они просто купят картошку фри на вокзале. Я бы лучше сделал здоровую еду дешевле. Если салат стоит три евро, а картошка фри — пять, многие ещё раз подумают, что взять.
+
+        Это хороший довод. Конечно, от нездоровой еды можно заболеть. Но многие коллеги болеют потому, что почти не спят или у них слишком много стресса. Другой обед этого не изменит. И никто не обязан объяснять нам, что он ест в перерыве. Это личное дело.
+
+        Об этом я ещё не думал. Для детей я считаю это правило правильным, ведь они только учатся понимать, что полезно. Но фирма — не школа. Коллегам я бы разве что дал совет, например: а не съесть ли нам сегодня вместе супа?
+
+        Подведу итог: я за то, чтобы здоровой еды было больше, но против запрета. Столовая должна каждый день предлагать что-нибудь свежее, недорогое и нескучное. А дальше каждый решит сам. Думаю, так добьёшься большего, чем предписаниями.
+      uk: |-
+        Здорова їжа важлива й для мене, але я проти заборони. Дорослі самі знають, що їм корисно. Можна щось порадити, але не варто їм указувати.
+
+        Усе не так просто. Що суворіше правило, то більше людей шукає обхідний шлях. Тоді вони просто куплять картоплю фрі на вокзалі. Я радше зробив би здорову їжу дешевшою. Якщо салат коштує три євро, а картопля фрі — п'ять, багато хто ще раз подумає, що взяти.
+
+        Це слушна думка. Звісно, від нездорової їжі можна захворіти. Але багато колег хворіють тому, що майже не сплять або мають забагато стресу. Інший обід цього не змінить. І ніхто не мусить пояснювати нам, що він їсть на перерві. Це особиста справа.
+
+        Про це я ще не думав. Для дітей я вважаю це правило правильним, адже вони тільки вчаться розуміти, що корисно. Але фірма — не школа. Колегам я хіба що дав би пораду, наприклад: а чи не з'їсти нам сьогодні разом супу?
+
+        Підсумую: я за те, щоб здорової їжі було більше, але проти заборони. Їдальня має щодня пропонувати щось свіже, недороге й ненудне. А далі кожен вирішить сам. Думаю, так доб'єшся більшого, ніж приписами.
+    explain:
+      en: "The model says at once what both sides want, healthy food, and disagrees only about the way there. Each answer first takes up the argument: So einfach ist das nicht rejects it, Das ist ein guter Punkt and Daran habe ich noch nicht gedacht agree with a part. The difference between advice and a rule can be heard in the verbs: raten and einen Rat geben on one side, verbieten and vorschreiben on the other. All of them have the person in the dative."
+      ru: "Образец сразу называет то, чего хотят обе стороны, — здоровую еду, и спорит только о способе. Каждый ответ сначала откликается на аргумент: So einfach ist das nicht его отклоняет, Das ist ein guter Punkt и Daran habe ich noch nicht gedacht частично соглашаются. Разницу между советом и правилом слышно в глаголах: raten и einen Rat geben с одной стороны, verbieten и vorschreiben — с другой. Человек при всех этих глаголах стоит в Dativ."
+      uk: "Зразок одразу називає те, чого хочуть обидві сторони, — здорову їжу, і сперечається лише про спосіб. Кожна відповідь спершу відгукується на аргумент: So einfach ist das nicht його відхиляє, Das ist ein guter Punkt і Daran habe ich noch nicht gedacht частково погоджуються. Різницю між порадою і правилом чути в дієсловах: raten та einen Rat geben з одного боку, verbieten і vorschreiben — з іншого. Людина при всіх цих дієсловах стоїть у Dativ."
+      de: "Das Muster nennt sofort, was beide Seiten wollen, nämlich gesundes Essen, und widerspricht nur beim Weg dorthin. Jede Antwort geht zuerst auf das Argument ein: So einfach ist das nicht lehnt es ab, Das ist ein guter Punkt und Daran habe ich noch nicht gedacht stimmen einem Teil zu. Den Unterschied zwischen Rat und Regel hört man an den Verben: raten und einen Rat geben auf der einen Seite, verbieten und vorschreiben auf der anderen. Bei allen steht die Person im Dativ."
