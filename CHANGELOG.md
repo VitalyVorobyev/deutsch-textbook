@@ -51,6 +51,14 @@ GitHub Release notes.
 
 ### Fixed
 
+- **The daily session recovers when your progress could not be read.** *Retry* now loads again
+  everything that failed, instead of leaving the page loading.
+
+- **Connecting a profile to your account waits for this device's progress.** If it cannot be read,
+  nothing is connected: you see a message and can try again.
+
+- **Security: a sign-in link can no longer send you to another website.**
+
 - The Windows installer builds again: two checks that failed only on Windows are corrected.
 
 ## [0.7.0] — 2026-12-19
