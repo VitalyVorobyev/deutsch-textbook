@@ -13,7 +13,7 @@ items:
     prompt: "Kommen Sie bitte ___."
     options: ["herein", "hinaus", "hinunter"]
     correct: 0
-    explain: {en: "The movement ends where the speaker is, so her- is required; the path is into the flat, so -ein gives herein.", ru: "Движение заканчивается у говорящего, поэтому нужна часть her-; путь ведёт внутрь, поэтому -ein даёт herein.", uk: "Рух закінчується біля мовця, тому потрібна частина her-; шлях веде всередину, тому -ein дає herein."}
+    explain: {en: 'You are inside, and the mover should come in to you. Her- means towards the speaker, and -ein means "in": herein. The other two begin with hin-, which means away from the speaker.', ru: 'Вы внутри и приглашаете грузчика к себе. Her- означает движение к говорящему, -ein — внутрь: herein. Два других слова начинаются с hin-, то есть «от говорящего».', uk: 'Ви всередині й запрошуєте вантажника до себе. Her- означає рух до мовця, -ein — усередину: herein. Два інші слова починаються з hin-, тобто «від мовця».'}
   - id: mc-hinaus
     outcomes: [wo-wohin-position]
     type: mc
@@ -22,14 +22,14 @@ items:
     prompt: "Geh bitte ___."
     options: ["herein", "hinaus", "herauf"]
     correct: 1
-    explain: {en: "The person moves away from the speaker, hence hin-, and out of the room, hence -aus: hinaus.", ru: "Человек движется от говорящего — hin-, и наружу из комнаты — -aus: hinaus.", uk: "Людина рухається від мовця — hin-, і назовні з кімнати — -aus: hinaus."}
+    explain: {en: 'The person should leave the room and move away from you. Hin- means away from the speaker, and -aus means "out": hinaus.', ru: 'Человек должен выйти из комнаты, то есть удалиться от вас. Hin- означает движение от говорящего, -aus — наружу: hinaus.', uk: 'Людина має вийти з кімнати, тобто віддалитися від вас. Hin- означає рух від мовця, -aus — назовні: hinaus.'}
   - id: cloze-herauf-hinunter
     outcomes: [wo-wohin-position]
     type: cloze
     focus: richtungsadverb-her-hin
     instruction: {en: "Complete the directions from the speaker's position.", ru: "Дополните указания с учётом места говорящего.", uk: "Доповніть вказівки з огляду на місце мовця."}
     text: "Ich stehe oben: Bringt die Kartons {{herauf}}! Danach bleibe ich hier und ihr tragt die leeren Kisten wieder {{hinunter}}."
-    explain: {en: "Up towards the speaker is herauf; down away from that speaker is hinunter. The vertical path alone does not choose her- or hin-.", ru: "Вверх к говорящему — herauf, вниз от него — hinunter. Одного направления вверх/вниз недостаточно для выбора her- или hin-.", uk: "Угору до мовця — herauf, униз від нього — hinunter. Самого напрямку вгору/вниз недостатньо для вибору her- чи hin-."}
+    explain: {en: 'You are standing upstairs. The boxes come up to you, so herauf. The empty ones go down, away from you, so hinunter. Her- and hin- depend on where the speaker is, not on up or down.', ru: 'Вы стоите наверху. Коробки несут вверх к вам: herauf. Пустые ящики несут вниз, от вас: hinunter. Выбор между her- и hin- зависит от того, где стоит говорящий, а не от направления вверх или вниз.', uk: 'Ви стоїте нагорі. Коробки несуть угору до вас: herauf. Порожні ящики несуть униз, від вас: hinunter. Вибір між her- і hin- залежить від того, де стоїть мовець, а не від напрямку вгору чи вниз.'}
   - id: mc-kurzform
     outcomes: [wo-wohin-position]
     type: mc
@@ -40,4 +40,4 @@ items:
     prompt: "Komm ___! / Geh ___!"
     options: ["rein", "raus", "rüber"]
     correct: 0
-    explain: {en: "rein is the everyday reduction for movement in. It leaves the towards/away contrast to context; raus is out and rüber is across.", ru: "rein — обычная разговорная форма движения внутрь. Направление к/от говорящего уточняет контекст; raus значит наружу, rüber — на другую сторону.", uk: "rein — звичайна розмовна форма руху всередину. Напрямок до/від мовця уточнює контекст; raus означає назовні, rüber — на інший бік."}
+    explain: {en: 'In everyday speech rein replaces both herein and hinein, so it fits both sentences. Raus means "out", and rüber means "across".', ru: 'В разговорной речи rein заменяет и herein, и hinein, поэтому подходит к обоим предложениям. Raus значит «наружу», rüber — «на другую сторону».', uk: 'У розмовній мові rein замінює і herein, і hinein, тому підходить до обох речень. Raus означає «назовні», rüber — «на інший бік».'}

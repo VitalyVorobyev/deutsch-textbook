@@ -23,18 +23,19 @@ items:
     accept: ["Das Geschäft ist schon geschlossen. Darum kommen wir morgen zurück."]
     key_tokens: ["Geschäft", "geschlossen", "Darum", "kommen", "wir", "morgen"]
     revision: 2
-    explain: {en: "The closure is the cause; darum introduces the result and is followed by the finite verb kommen.", ru: "Закрытие — причина; darum вводит следствие, сразу после него стоит спрягаемое kommen.", uk: "Зачинення — причина; darum вводить наслідок, одразу після нього стоїть відмінюване kommen."}
+    explain: {en: 'Darum means "that''s why" and introduces the result: the shop is closed, so you come back tomorrow. It stands first in the sentence, so the verb comes next and wir after it: Darum kommen wir …', ru: 'Darum значит «поэтому» и вводит следствие: магазин закрыт, и вы вернётесь завтра. Оно стоит в предложении первым, поэтому дальше идёт глагол, а wir после него: Darum kommen wir …', uk: 'Darum означає «тому» і вводить наслідок: магазин зачинений, і ви повернетеся завтра. Воно стоїть у реченні першим, тому далі йде дієслово, а wir після нього: Darum kommen wir …'}
   - id: variant-b
+    revision: 2
     outcomes: [folge-mit-register-ausdruecken]
     type: translate
     focus: darum-daher
-    instruction: {en: "Translate the formal result clause with correct V2 order.", ru: "Переведите официальное предложение-следствие с правильным Verbzweit.", uk: "Перекладіть офіційне речення-наслідок із правильним Verbzweit."}
+    instruction: {en: "Translate the formal result clause with correct V2 order. Use daher.", ru: "Переведите официальное предложение-следствие с правильным Verbzweit. Используйте daher.", uk: "Перекладіть офіційне речення-наслідок із правильним Verbzweit. Вживайте daher."}
     prompt_en: "The road is closed. Therefore the bus is taking a different route today."
     prompt_ru: "Дорога перекрыта. Поэтому автобус сегодня идёт по другому маршруту."
     prompt_uk: "Дорогу перекрито. Тому автобус сьогодні їде іншим маршрутом."
     answer: "Die Straße ist gesperrt. Daher fährt der Bus heute eine andere Strecke."
     key_tokens: ["Straße", "gesperrt", "Daher", "fährt", "Bus", "Strecke"]
-    explain: {en: "daher fits the written explanation and occupies position 1; fährt is therefore position 2.", ru: "daher подходит письменному объяснению и занимает позицию 1; fährt поэтому стоит на позиции 2.", uk: "daher пасує письмовому поясненню й займає позицію 1; fährt тому стоїть на позиції 2."}
+    explain: {en: 'Daher means "therefore" and is common in written explanations. It stands first, so the verb comes second and the subject third: Daher fährt der Bus …', ru: 'Daher значит «поэтому» и часто встречается в письменных объяснениях. Оно стоит первым, поэтому глагол на втором месте, а подлежащее на третьем: Daher fährt der Bus …', uk: 'Daher означає «тому» і часто трапляється в письмових поясненнях. Воно стоїть першим, тому дієслово на другому місці, а підмет на третьому: Daher fährt der Bus …'}
   - id: variant-c
     outcomes: [folge-mit-register-ausdruecken]
     type: translate
@@ -45,4 +46,4 @@ items:
     prompt_uk: "Реєстрацію заповнено повністю. Тому ми можемо опрацювати заяву."
     answer: "Die Anmeldung ist vollständig. Daher können wir den Antrag bearbeiten."
     key_tokens: ["Anmeldung", "vollständig", "Daher", "können", "Antrag", "bearbeiten"]
-    explain: {en: "A complete registration enables processing; daher introduces that result and is followed by the finite modal können.", ru: "Полная регистрация позволяет обработать заявление; daher вводит это следствие, затем стоит спрягаемый модальный глагол können.", uk: "Повна реєстрація дає змогу опрацювати заяву; daher вводить цей наслідок, далі стоїть відмінюване модальне können."}
+    explain: {en: 'After daher the conjugated verb comes directly, here the modal können. The infinitive bearbeiten stands at the end: Daher können wir den Antrag bearbeiten.', ru: 'Сразу после daher идёт спрягаемый глагол, здесь это модальный können. Инфинитив bearbeiten стоит в конце: Daher können wir den Antrag bearbeiten.', uk: 'Одразу після daher іде відмінюване дієслово, тут це модальне können. Інфінітив bearbeiten стоїть у кінці: Daher können wir den Antrag bearbeiten.'}

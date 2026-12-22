@@ -12,14 +12,15 @@ items:
     outcomes: [beschwerden-beschreiben]
     type: translate
     focus: reflexiv-dativ
-    instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
+    instruction: {en: "Translate into German. Use a reflexive pronoun.", ru: "Переведите на немецкий. Используйте возвратное местоимение.", uk: "Перекладіть німецькою. Використайте зворотний займенник."}
     prompt_en: "I wash my hands before eating."
     prompt_ru: "Я мою руки перед едой."
     prompt_uk: "Я мию руки перед їжею."
     answer: "Ich wasche mir vor dem Essen die Hände."
-    accept: ["Vor dem Essen wasche ich mir die Hände."]
+    accept: ["Vor dem Essen wasche ich mir die Hände.", "Ich wasche mir die Hände vor dem Essen."]
     key_tokens: ["wasche", "mir", "die", "Hände"]
-    explain: {en: "die Hände is the accusative object, so the affected person becomes dative mir; the body part normally keeps the definite article.", ru: "die Hände — дополнение в Akkusativ, поэтому затронутый человек получает Dativ mir; часть тела обычно сохраняет определённый артикль.", uk: "die Hände — додаток в Akkusativ, тому заторкнута особа має Dativ mir; частина тіла зазвичай зберігає означений артикль."}
+    revision: 2
+    explain: {en: 'Die Hände is the accusative object, so the pronoun is in the dative: mir. The part of the body normally has the definite article, not mein.', ru: 'Die Hände — дополнение в Akkusativ, поэтому местоимение стоит в Dativ: mir. Перед частью тела обычно ставят определённый артикль, а не mein.', uk: 'Die Hände — додаток в Akkusativ, тому займенник стоїть у Dativ: mir. Перед частиною тіла зазвичай ставлять означений артикль, а не mein.'}
   - id: variant-b
     outcomes: [beschwerden-beschreiben]
     type: translate
@@ -30,7 +31,7 @@ items:
     prompt_uk: "Під час готування Анна порізала палець."
     answer: "Beim Kochen hat Anna sich den Finger geschnitten."
     key_tokens: ["Anna", "sich", "den", "Finger", "geschnitten"]
-    explain: {en: "den Finger already fills the accusative slot, so Anna is the affected dative person. Third person uses sich in both cases, but the two-object structure proves it is dative here.", ru: "den Finger уже занимает позицию Akkusativ, поэтому Anna — затронутый человек в Dativ. В третьем лице обе формы выглядят как sich, но структура с двумя дополнениями доказывает Dativ.", uk: "den Finger уже займає позицію Akkusativ, тому Anna — заторкнута особа в Dativ. У третій особі обидві форми виглядають як sich, але структура з двома додатками доводить Dativ."}
+    explain: {en: 'Den Finger is the accusative object, so sich is in the dative here. For er, sie and es you cannot see this, because sich is the same in both cases. With ich it would be mir: Ich habe mir den Finger geschnitten.', ru: 'Den Finger — дополнение в Akkusativ, поэтому sich здесь стоит в Dativ. По форме этого не видно: в третьем лице sich одинаково в обоих падежах. С ich было бы mir: Ich habe mir den Finger geschnitten.', uk: 'Den Finger — додаток в Akkusativ, тому sich тут стоїть у Dativ. За формою цього не видно: у третій особі sich однакове в обох відмінках. З ich було б mir: Ich habe mir den Finger geschnitten.'}
   - id: variant-c
     outcomes: [beschwerden-beschreiben]
     type: translate
@@ -41,4 +42,4 @@ items:
     prompt_uk: "Ти пошкодив коліно?"
     answer: "Hast du dir das Knie verletzt?"
     key_tokens: ["Hast", "du", "dir", "das", "Knie", "verletzt"]
-    explain: {en: "das Knie is the accusative object; du therefore becomes dative dir.", ru: "das Knie — дополнение в Akkusativ; поэтому du превращается в Dativ dir.", uk: "das Knie — додаток в Akkusativ; тому du перетворюється на Dativ dir."}
+    explain: {en: 'Das Knie is the accusative object, so the pronoun for du is in the dative: dir. "Your knee" is dir … das Knie, without dein.', ru: 'Das Knie — дополнение в Akkusativ, поэтому местоимение для du стоит в Dativ: dir. Оно и показывает, чьё это колено, так что dein не нужно.', uk: 'Das Knie — додаток в Akkusativ, тому займенник для du стоїть у Dativ: dir. Він і показує, чиє це коліно, тож dein не потрібне.'}

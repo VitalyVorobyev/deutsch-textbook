@@ -13,7 +13,7 @@ items:
     prompt: "___ darf man in Deutschland wählen."
     options: ["Mit 18", "Um 18", "Seit 18"]
     correct: 0
-    explain: {en: "mit 18 names the age threshold. um 18 would mean at 18:00, while seit 18 is incomplete and would describe a duration already running.", ru: "mit 18 называет возрастной порог. um 18 означало бы в 18:00, seit 18 неполно и описывало бы уже продолжающийся период.", uk: "mit 18 називає віковий поріг. um 18 означало б о 18:00, seit 18 неповне й описувало б уже тривалий період."}
+    explain: {en: 'The age at which something becomes possible goes with mit: mit 18. Um 18 would be a clock time, six in the evening. Seit 18 does not work as a phrase: seit needs a time that has already begun, for example seit einem Jahr.', ru: 'Возраст, с которого что-то разрешено, называют с mit: mit 18. Um 18 — это время на часах, шесть вечера. Сказать seit 18 нельзя: после seit называют момент или срок, например seit einem Jahr.', uk: 'Вік, з якого щось дозволено, називають із mit: mit 18. Um 18 — це час на годиннику, шоста вечора. Сказати seit 18 не можна: після seit називають момент або термін, наприклад seit einem Jahr.'}
   - id: cloze-kursbeginn
     revision: 2
     outcomes: [zeitraum-nennen]
@@ -21,7 +21,7 @@ items:
     focus: zeitgrenzen-mit-zwischen
     instruction: {en: "Build the threshold phrase from the words in brackets, with the dative form visible.", ru: "Составьте выражение порога из слов в скобках так, чтобы форма Dativ была видна.", uk: "Складіть вираз порога зі слів у дужках так, щоб форму Dativ було видно."}
     text: "{{Mit dem Kursbeginn}} ändert sich mein Arbeitsplan. (mit + der Kursbeginn)"
-    explain: {en: "The change starts at the threshold named by Kursbeginn. mit governs the dative, so der Kursbeginn becomes dem Kursbeginn.", ru: "Изменение начинается на границе Kursbeginn. mit требует Dativ, поэтому der Kursbeginn превращается в dem Kursbeginn.", uk: "Зміна починається на межі Kursbeginn. mit потребує Dativ, тому der Kursbeginn перетворюється на dem Kursbeginn."}
+    explain: {en: 'Mit names the event with which the change begins: the start of the course. After mit the noun is always in the dative, so der Kursbeginn becomes dem Kursbeginn.', ru: 'Mit называет событие, с которого начинается перемена: здесь это начало курса. После mit существительное всегда стоит в Dativ, поэтому der Kursbeginn превращается в dem Kursbeginn.', uk: 'Mit називає подію, з якої починається зміна: тут це початок курсу. Після mit іменник завжди стоїть у Dativ, тому der Kursbeginn перетворюється на dem Kursbeginn.'}
   - id: mc-zwischen
     outcomes: [zeitraum-nennen]
     type: mc
@@ -30,7 +30,7 @@ items:
     prompt: "Der Techniker kommt ___."
     options: ["zwischen Montag und Mittwoch", "von Montag und Mittwoch", "zwischen Montag bis Mittwoch"]
     correct: 0
-    explain: {en: "zwischen pairs its first endpoint with und, not bis. The two days delimit one interval.", ru: "zwischen связывает первую границу с und, а не с bis. Два дня ограничивают один интервал.", uk: "zwischen поєднує першу межу з und, а не з bis. Два дні обмежують один інтервал."}
+    explain: {en: 'There are two pairs, and they do not mix: zwischen … und ("between … and") and von … bis ("from … to"). So after zwischen Montag only und Mittwoch is possible.', ru: 'Есть две пары слов, и смешивать их нельзя: zwischen … und («между … и») и von … bis («с … до»). Поэтому после zwischen Montag возможно только und Mittwoch.', uk: 'Є дві пари слів, і змішувати їх не можна: zwischen … und («між … і») та von … bis («з … до»). Тому після zwischen Montag можливе лише und Mittwoch.'}
   - id: cloze-zwischen-dativ
     revision: 2
     outcomes: [zeitraum-nennen]
@@ -38,4 +38,4 @@ items:
     focus: zeitgrenzen-mit-zwischen
     instruction: {en: "Build the interval from the two dates in brackets, with both endpoints in the dative.", ru: "Составьте интервал из двух дат в скобках; обе границы — в Dativ.", uk: "Складіть інтервал із двох дат у дужках; обидві межі — у Dativ."}
     text: "Der Termin liegt {{zwischen dem ersten und dem dritten Mai|zwischen dem 1. und dem 3. Mai|zwischen dem ersten und dritten Mai|zwischen dem 1. und 3. Mai}}. (zwischen … und: 1. Mai, 3. Mai)"
-    explain: {en: "A temporal interval answers wann? and uses the dative here: dem ersten and dem dritten. Both endpoints stay inside the zwischen … und frame.", ru: "Временной интервал отвечает на wann? и здесь стоит в Dativ: dem ersten и dem dritten. Обе границы входят в рамку zwischen … und.", uk: "Часовий інтервал відповідає на wann? і тут стоїть у Dativ: dem ersten та dem dritten. Обидві межі входять до рамки zwischen … und."}
+    explain: {en: 'When zwischen names a time (wann?), it is followed by the dative: zwischen dem ersten und dem dritten Mai. Both dates have the dative ending -en. The second dem may be left out.', ru: 'Когда zwischen говорит о времени (вопрос wann?), после него стоит Dativ: zwischen dem ersten und dem dritten Mai. Обе даты получают окончание -en. Второе dem можно опустить.', uk: 'Коли zwischen говорить про час (питання wann?), після нього стоїть Dativ: zwischen dem ersten und dem dritten Mai. Обидві дати мають закінчення -en. Друге dem можна опустити.'}

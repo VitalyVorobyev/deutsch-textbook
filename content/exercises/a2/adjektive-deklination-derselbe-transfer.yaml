@@ -15,8 +15,9 @@ items:
     prompt_uk: "Ми розмовляємо з тим самим колегою."
     answer: "Wir sprechen mit demselben Kollegen."
     key_tokens: ["sprechen", "mit", "demselben", "Kollegen"]
-    explain: {en: "mit selects the dative; one identical masculine colleague gives demselben Kollegen. The noun also shows its n-declension form.", ru: "mit требует Dativ; один и тот же коллега мужского рода даёт demselben Kollegen. Существительное также показывает слабое склонение.", uk: "mit потребує Dativ; той самий колега чоловічого роду дає demselben Kollegen. Іменник також показує слабку відміну."}
+    explain: {en: 'After mit the dative always follows, and Kollege is masculine: mit demselben Kollegen. Kollege also adds -n in the dative, as it does in every case except the nominative singular.', ru: 'После mit всегда стоит Dativ, а Kollege мужского рода: mit demselben Kollegen. Само слово Kollege тоже получает -n, как и во всех формах, кроме Nominativ единственного числа.', uk: 'Після mit завжди стоїть Dativ, а Kollege чоловічого роду: mit demselben Kollegen. Саме слово Kollege теж отримує -n, як і в усіх формах, крім Nominativ однини.'}
   - id: translate-zimmer
+    revision: 2
     outcomes: [identitaet-derselbe-ausdruecken]
     type: translate
     focus: derselbe-identitaet
@@ -25,10 +26,14 @@ items:
     prompt_ru: "Сегодня я работаю в той же комнате, что и вчера."
     prompt_uk: "Сьогодні я працюю в тій самій кімнаті, що й учора."
     answer: "Heute arbeite ich in demselben Zimmer wie gestern."
-    accept: ["Ich arbeite heute in demselben Zimmer wie gestern."]
-    key_tokens: ["heute", "demselben", "Zimmer", "gestern"]
-    explain: {en: "Static in governs the dative; neuter das Zimmer therefore becomes in demselben Zimmer. The point is one identical room across two days.", ru: "Статическое in требует Dativ; среднее das Zimmer превращается в in demselben Zimmer. Речь идёт об одной комнате в два разных дня.", uk: "Статичне in потребує Dativ; середнє das Zimmer перетворюється на in demselben Zimmer. Йдеться про ту саму кімнату у два різні дні."}
+    accept:
+      - "Ich arbeite heute in demselben Zimmer wie gestern."
+      - "Heute arbeite ich im selben Zimmer wie gestern."
+      - "Ich arbeite heute im selben Zimmer wie gestern."
+    key_tokens: ["heute", "demselben", "Zimmer", "gestern", "im", "selben"]
+    explain: {en: 'The sentence answers the question wo?, so after in you need the dative. Zimmer is neuter: in demselben Zimmer. You were in one and the same room on both days, and that is why derselbe fits.', ru: 'Предложение отвечает на вопрос wo?, поэтому после in нужен Dativ. Zimmer среднего рода: in demselben Zimmer. Вчера и сегодня это одна и та же комната, поэтому derselbe.', uk: 'Речення відповідає на питання wo?, тому після in потрібен Dativ. Zimmer середнього роду: in demselben Zimmer. Учора й сьогодні це та сама кімната, тому derselbe.'}
   - id: translate-projekt
+    revision: 2
     outcomes: [identitaet-derselbe-ausdruecken]
     type: translate
     focus: derselbe-identitaet
@@ -37,8 +42,10 @@ items:
     prompt_ru: "Обе команды работают над одним и тем же проектом."
     prompt_uk: "Обидві команди працюють над тим самим проєктом."
     answer: "Beide Teams arbeiten an demselben Projekt."
-    key_tokens: ["Beide", "Teams", "arbeiten", "an", "demselben", "Projekt"]
-    explain: {en: "One shared project requires derselbe. Static arbeiten an governs the dative here, and neuter das Projekt becomes demselben Projekt.", ru: "Один общий проект требует derselbe. Устойчивое arbeiten an здесь требует Dativ, среднее das Projekt превращается в demselben Projekt.", uk: "Один спільний проєкт потребує derselbe. Стале arbeiten an тут потребує Dativ, середнє das Projekt перетворюється на demselben Projekt."}
+    accept:
+      - "Beide Teams arbeiten am selben Projekt."
+    key_tokens: ["Beide", "Teams", "arbeiten", "an", "demselben", "Projekt", "am", "selben"]
+    explain: {en: 'Both teams share one project, so you need derselbe. "To work on something" is arbeiten an with the dative, and Projekt is neuter: an demselben Projekt.', ru: 'Проект у команд один на двоих, поэтому derselbe. «Работать над чем-то» — arbeiten an с Dativ, а Projekt среднего рода: an demselben Projekt.', uk: 'Проєкт у команд один на двох, тому derselbe. «Працювати над чимось» — arbeiten an з Dativ, а Projekt середнього роду: an demselben Projekt.'}
   - id: write-gemeinsame-sache
     outcomes: [identitaet-derselbe-ausdruecken]
     type: write
@@ -51,4 +58,4 @@ items:
     min_words: 14
     model_answer: "Meine Schwester und ich benutzen denselben Laptop. Wir haben aber nur gleiche Taschen: Jede hat ihre eigene."
     model_translation: {en: "My sister and I use the same laptop. Our matching bags, however, belong to each of us separately.", ru: "Мы с сестрой пользуемся одним ноутбуком. Но наши одинаковые сумки принадлежат каждой из нас отдельно.", uk: "Ми із сестрою користуємося тим самим ноутбуком. Але наші однакові сумки належать кожній із нас окремо."}
-    explain: {en: "denselben Laptop identifies one object; gleiche Taschen explicitly leaves two matching objects. The noun roles select the endings.", ru: "denselben Laptop называет один предмет; gleiche Taschen прямо оставляет два одинаковых предмета. Окончания задают роли существительных.", uk: "denselben Laptop називає одну річ; gleiche Taschen прямо залишає дві однакові речі. Закінчення задають ролі іменників."}
+    explain: {en: 'Check the meaning first: derselbe is one thing that two people share, gleiche are two separate things that look alike. Then check the case. In the model answer benutzen needs the accusative: denselben Laptop.', ru: 'Сначала проверьте смысл: derselbe — это одна общая вещь, а gleiche — две разные вещи, которые похожи. Потом проверьте падеж. В образце после benutzen стоит Akkusativ: denselben Laptop.', uk: 'Спочатку перевірте зміст: derselbe — це одна спільна річ, а gleiche — дві різні речі, які схожі. Потім перевірте відмінок. У зразку після benutzen стоїть Akkusativ: denselben Laptop.'}

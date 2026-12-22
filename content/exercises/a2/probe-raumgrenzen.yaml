@@ -20,7 +20,7 @@ items:
     prompt_uk: "Кемпінг розташований за межами села."
     answer: "Der Campingplatz liegt außerhalb des Dorfes."
     key_tokens: ["Campingplatz", "außerhalb", "des", "Dorfes"]
-    explain: {en: "The village is the crossed boundary; außerhalb governs the genitive des Dorfes.", ru: "Деревня — пересекаемая граница; außerhalb требует Genitiv des Dorfes.", uk: "Село — межа; außerhalb потребує Genitiv des Dorfes."}
+    explain: {en: 'außerhalb ("outside") is followed by the genitive. Das Dorf is neuter: außerhalb des Dorfes.', ru: 'После außerhalb («за пределами») стоит Genitiv. Das Dorf — средний род: außerhalb des Dorfes.', uk: 'Після außerhalb («за межами») стоїть Genitiv. Das Dorf — середній рід: außerhalb des Dorfes.'}
   - id: variant-b
     outcomes: [wohnung-beschreiben]
     type: translate
@@ -32,7 +32,7 @@ items:
     answer: "Der Bus fährt gegen das Auto."
     key_tokens: ["gegen", "das", "Auto"]
     revision: 2
-    explain: {en: "gegen always takes the accusative; neuter das Auto keeps das in the accusative.", ru: "gegen всегда требует Akkusativ; среднее das Auto сохраняет das в Akkusativ.", uk: "gegen завжди потребує Akkusativ; середнє das Auto зберігає das в Akkusativ."}
+    explain: {en: 'gegen means here that the bus hits the car. It is always followed by the accusative. Das Auto is neuter, so the article stays das: gegen das Auto.', ru: 'gegen здесь означает столкновение. После него всегда стоит Akkusativ. У слова среднего рода das Auto артикль при этом не меняется: gegen das Auto.', uk: 'gegen тут означає зіткнення. Після нього завжди стоїть Akkusativ. У слова середнього роду das Auto артикль при цьому не змінюється: gegen das Auto.'}
   - id: variant-c
     outcomes: [wohnung-beschreiben]
     type: translate
@@ -43,4 +43,4 @@ items:
     prompt_uk: "Ми їдемо велосипедами навколо озера."
     answer: "Wir fahren mit dem Fahrrad um den See herum."
     key_tokens: ["fahren", "um", "den", "See", "herum"]
-    explain: {en: "um and herum form the path frame; masculine der See becomes the accusative den See.", ru: "um и herum образуют рамку пути; мужское der See становится Akkusativ den See.", uk: "um і herum утворюють рамку шляху; чоловіче der See стає Akkusativ den See."}
+    explain: {en: '"Around the lake" is um den See herum. Um requires the accusative, so der See becomes den See. Herum stands at the end.', ru: '«Вокруг озера» — um den See herum. Um требует Akkusativ, поэтому der See → den See. Слово herum стоит в конце.', uk: '«Навколо озера» — um den See herum. Um вимагає Akkusativ, тому der See → den See. Слово herum стоїть у кінці.'}

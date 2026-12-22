@@ -26,7 +26,7 @@ items:
     instruction: { en: "Fill in the article in the correct dative form.", ru: "Вставьте артикль в правильной форме датива.", uk: "Вставте артикль у правильній формі давального." }
     text: "Ich fahre mit {{dem}} Bus zur Arbeit. Nach {{der}} Arbeit gehe ich zu {{den}} Nachbarn."
     translation: { en: "I take the bus to work. After work I go to the neighbours'.", ru: "На работу я езжу на автобусе. После работы я захожу к соседям.", uk: "На роботу я їжджу автобусом. Після роботи я заходжу до сусідів." }
-    explain: { en: "der Bus becomes dem, die Arbeit becomes der, and the dative plural is den with an -n on the noun itself: den Nachbarn. That extra -n on the noun is the part most often forgotten.", ru: "der Bus превращается в dem, die Arbeit — в der, а датив множественного числа — den, причём -n добавляется и к самому существительному: den Nachbarn. Именно это -n у существительного чаще всего забывают.", uk: "der Bus перетворюється на dem, die Arbeit — на der, а давальний множини — den, причому -n додається й до самого іменника: den Nachbarn. Саме це -n в іменника найчастіше забувають." }
+    explain: { en: 'After mit, nach and zu the dative always follows. Der Bus becomes dem Bus, die Arbeit becomes der Arbeit, and the plural die Nachbarn becomes den Nachbarn.', ru: 'После mit, nach и zu всегда стоит Dativ. Der Bus превращается в dem Bus, die Arbeit — в der Arbeit, а множественное число die Nachbarn — в den Nachbarn.', uk: 'Після mit, nach і zu завжди стоїть Dativ. Der Bus перетворюється на dem Bus, die Arbeit — на der Arbeit, а множина die Nachbarn — на den Nachbarn.' }
 
   - id: dativ-pronomen-buch
     outcomes: [dativ-pronomen]
@@ -38,7 +38,7 @@ items:
     prompt_uk: "Ти можеш дати мені книжку?"
     answer: "Kannst du mir das Buch geben?"
     key_tokens: ["mir"]
-    explain: { en: "The person who receives something stands in the dative: ich becomes mir. The thing given stays in the accusative — das Buch. Both objects together are the classic give-somebody-something pattern.", ru: "Тот, кто получает, стоит в дативе: ich превращается в mir. Сам предмет остаётся в аккузативе — das Buch. Два дополнения вместе и образуют классическую схему «дать кому-то что-то».", uk: "Той, хто отримує, стоїть у давальному: ich перетворюється на mir. Сам предмет залишається в акузативі — das Buch. Два додатки разом і утворюють класичну схему «дати комусь щось»." }
+    explain: { en: 'The person who gets something is in the dative: mir. The thing you give is in the accusative: das Buch.', ru: 'Тот, кому дают, стоит в Dativ: mir. То, что дают, стоит в Akkusativ: das Buch.', uk: 'Той, кому дають, стоїть у Dativ: mir. Те, що дають, стоїть в Akkusativ: das Buch.' }
 
   - id: dativ-verben-gefallen
     outcomes: [dativ-verben]
@@ -51,7 +51,7 @@ items:
     answer: "Die Wohnung gefällt mir sehr gut."
     key_tokens: ["gefällt", "mir"]
     accept: ["Mir gefällt die Wohnung sehr gut."]
-    explain: { en: "gefallen turns the sentence around: the thing that pleases is the subject and the person is in the dative. So it is die Wohnung gefällt mir, not ich gefalle die Wohnung — the English subject becomes the German dative object.", ru: "gefallen переворачивает предложение: подлежащее — то, что нравится, а человек стоит в дативе. Поэтому die Wohnung gefällt mir, а не ich gefalle die Wohnung. Русское «мне нравится» устроено так же, и это редкий случай, когда русский помогает.", uk: "gefallen перевертає речення: підмет — те, що подобається, а людина стоїть у давальному. Тому die Wohnung gefällt mir, а не ich gefalle die Wohnung. Українське «мені подобається» влаштоване так само, і це рідкісний випадок, коли українська допомагає." }
+    explain: { en: 'With gefallen the flat is the subject, and the person who likes it is in the dative: Die Wohnung gefällt mir. English says "I like", but "ich gefalle die Wohnung" is wrong.', ru: 'С gefallen подлежащее — die Wohnung, а человек стоит в Dativ: Die Wohnung gefällt mir. По-русски так же: «квартира мне нравится».', uk: 'З gefallen підмет — die Wohnung, а людина стоїть у Dativ: Die Wohnung gefällt mir. Українською так само: «квартира мені подобається».' }
 
   # --- trennbare-verben ---
   - id: trennbar-aufstehen
@@ -65,7 +65,7 @@ items:
     answer: "Ich stehe jeden Tag um sechs Uhr auf."
     key_tokens: ["stehe", "auf"]
     accept: ["Jeden Tag stehe ich um sechs Uhr auf."]
-    explain: { en: "aufstehen splits in a main clause: the conjugated part stays in position 2 and the prefix goes to the very end, however much stands in between. The two halves are one verb, so neither may be dropped.", ru: "aufstehen в главном предложении разделяется: спрягаемая часть остаётся на втором месте, а приставка уходит в самый конец, сколько бы слов между ними ни стояло. Обе половины — один глагол, и опустить нельзя ни одну.", uk: "aufstehen у головному реченні розділяється: відмінювана частина залишається на другому місці, а префікс іде в самий кінець, скільки б слів між ними не стояло. Обидві половини — одне дієслово, і опустити не можна жодну." }
+    explain: { en: 'Aufstehen is separable: stehe comes second, and auf stands at the very end of the sentence.', ru: 'У aufstehen приставка отделяется: stehe стоит на втором месте, а auf в самом конце предложения.', uk: 'У aufstehen префікс відокремлюється: stehe стоїть на другому місці, а auf у самому кінці речення.' }
 
   - id: trennbar-untrennbar-mc
     outcomes: [trennbar-erkennen]
@@ -75,7 +75,7 @@ items:
     options: ["Ich verstehe die Frage nicht, aber ich rufe dich später an.", "Ich stehe die Frage nicht ver, aber ich rufe dich später an.", "Ich verstehe die Frage nicht, aber ich anrufe dich später."]
     correct: 0
     translation: { en: "Which sentence is correct?", ru: "Какое предложение верное?", uk: "Яке речення правильне?" }
-    explain: { en: "Both verbs are in the same sentence on purpose. ver- is inseparable and never moves, so verstehe stays whole; an- is separable, so anrufen splits and the an goes to the end. The prefix itself tells you which: be-, ver-, er-, ent- and ge- never split.", ru: "Оба глагола стоят в одном предложении намеренно. ver- — неотделяемая приставка и никогда не двигается, поэтому verstehe остаётся целым; an- отделяемая, поэтому anrufen распадается и an уходит в конец. Ответ подсказывает сама приставка: be-, ver-, er-, ent- и ge- не отделяются никогда.", uk: "Обидва дієслова стоять в одному реченні навмисно. ver- — невідокремлюваний префікс і ніколи не рухається, тому verstehe залишається цілим; an- відокремлюваний, тому anrufen розпадається і an іде в кінець. Відповідь підказує сам префікс: be-, ver-, er-, ent- і ge- не відокремлюються ніколи." }
+    explain: { en: 'The prefix ver- never separates: ich verstehe. The prefix an- does, and it stands at the end: ich rufe dich später an. The prefixes be-, er-, ent- and ge- do not separate either.', ru: 'Приставка ver- никогда не отделяется: ich verstehe. Приставка an- отделяется и стоит в конце: ich rufe dich später an. Приставки be-, er-, ent- и ge- тоже не отделяются.', uk: 'Префікс ver- ніколи не відокремлюється: ich verstehe. Префікс an- відокремлюється і стоїть у кінці: ich rufe dich später an. Префікси be-, er-, ent- і ge- теж не відокремлюються.' }
 
   # --- modalverben ---
   - id: modal-satzklammer-arbeiten
@@ -89,7 +89,7 @@ items:
     answer: "Morgen muss ich länger arbeiten."
     key_tokens: ["muss", "arbeiten"]
     accept: ["Ich muss morgen länger arbeiten."]
-    explain: { en: "The modal bracket holds the sentence together: muss in position 2, the bare infinitive arbeiten at the very end. The infinitive never takes zu after a modal, and it never moves forward next to the modal.", ru: "Модальная рамка держит предложение: muss на втором месте, чистый инфинитив arbeiten — в самом конце. После модального глагола инфинитив не получает zu и не переезжает вперёд, к модальному глаголу.", uk: "Модальна рамка тримає речення: muss на другому місці, чистий інфінітив arbeiten — у самому кінці. Після модального дієслова інфінітив не отримує zu й не переїжджає вперед, до модального дієслова." }
+    explain: { en: 'Muss comes second, and the infinitive arbeiten stands at the end. After a modal verb the infinitive has no zu.', ru: 'Muss стоит на втором месте, а инфинитив arbeiten в конце. После модального глагола инфинитив употребляется без zu.', uk: 'Muss стоїть на другому місці, а інфінітив arbeiten у кінці. Після модального дієслова інфінітив уживається без zu.' }
 
   - id: modal-duerfen-muessen-mc
     outcomes: [modal-erlaubnis-notwendigkeit]
@@ -99,7 +99,7 @@ items:
     options: ["Parken ist hier verboten.", "Man kann hier parken, muss aber nicht.", "Man muss hier einen Parkschein kaufen."]
     correct: 0
     translation: { en: "A sign says: Hier darf man nicht parken. What does it mean?", ru: "На табличке написано: Hier darf man nicht parken. Что это значит?", uk: "На табличці написано: Hier darf man nicht parken. Що це означає?" }
-    explain: { en: "darf nicht is a prohibition — it is not allowed. muss nicht is the opposite kind of statement: it says there is no need. The two are easy to swap because a single English or Russian negation covers both.", ru: "darf nicht — это запрет: нельзя. muss nicht говорит совсем другое: не обязательно. Их легко перепутать, потому что русское «не» покрывает оба случая: «нельзя парковаться» и «не нужно парковаться».", uk: "darf nicht — це заборона: не можна. muss nicht каже зовсім інше: не обов'язково. Їх легко переплутати, бо українське «не» покриває обидва випадки: «не можна паркуватися» і «не потрібно паркуватися»." }
+    explain: { en: 'Darf nicht means that something is forbidden. If parking were only not necessary, the sign would say muss nicht.', ru: 'Darf nicht значит, что это запрещено. Если бы парковаться было просто не обязательно, говорили бы muss nicht.', uk: 'Darf nicht означає, що це заборонено. Якби паркуватися було просто не обов''язково, казали б muss nicht.' }
 
   # --- perfekt-haben-sein ---
   - id: perfekt-hilfsverb-luecke
@@ -109,7 +109,7 @@ items:
     instruction: { en: "Fill in haben or sein in the correct form.", ru: "Вставьте haben или sein в правильной форме.", uk: "Вставте haben або sein у правильній формі." }
     text: "Gestern {{bin}} ich nach Hamburg gefahren. Dort {{habe}} ich Freunde getroffen, und am Abend {{sind}} wir ins Theater gegangen."
     translation: { en: "Yesterday I travelled to Hamburg. There I met friends, and in the evening we went to the theatre.", ru: "Вчера я поехал в Гамбург. Там я встретил друзей, а вечером мы пошли в театр.", uk: "Учора я поїхав до Гамбурга. Там я зустрів друзів, а ввечері ми пішли в театр." }
-    explain: { en: "fahren and gehen move the subject from one place to another, so they take sein. treffen does not — it takes haben. The auxiliary follows the verb's meaning, not the sentence's, and it agrees with the subject: ich bin, wir sind.", ru: "fahren и gehen перемещают подлежащее из одной точки в другую, поэтому берут sein. У treffen такого перемещения нет — оно берёт haben. Выбор вспомогательного глагола зависит от значения самого глагола, а не от предложения, и он согласуется с подлежащим: ich bin, wir sind.", uk: "fahren і gehen переміщують підмет з однієї точки в іншу, тому беруть sein. У treffen такого переміщення немає — воно бере haben. Вибір допоміжного дієслова залежить від значення самого дієслова, а не від речення, і він узгоджується з підметом: ich bin, wir sind." }
+    explain: { en: 'Fahren and gehen mean moving to another place, so you need sein: ich bin, wir sind. Treffen has an object, Freunde, so you need haben: ich habe.', ru: 'Fahren и gehen — это движение в другое место, поэтому sein: ich bin, wir sind. При treffen есть дополнение Freunde, поэтому haben: ich habe.', uk: 'Fahren і gehen — це рух в інше місце, тому sein: ich bin, wir sind. При treffen є додаток Freunde, тому haben: ich habe.' }
 
   - id: perfekt-partizip-luecke
     outcomes: [perfekt-partizip]
@@ -118,7 +118,7 @@ items:
     instruction: { en: "Fill in the Partizip II of the verb in brackets.", ru: "Вставьте Partizip II глагола, указанного в скобках.", uk: "Вставте Partizip II дієслова, вказаного в дужках." }
     text: "Wir haben zwei Stunden {{telefoniert}} (telefonieren). Danach hat Ana das Fenster {{aufgemacht}} (aufmachen) und ich habe die Tür {{zugemacht}} (zumachen)."
     translation: { en: "We were on the phone for two hours. After that Ana opened the window and I closed the door.", ru: "Мы проговорили по телефону два часа. Потом Ана открыла окно, а я закрыл дверь.", uk: "Ми проговорили телефоном дві години. Потім Ана відчинила вікно, а я зачинив двері." }
-    explain: { en: "Verbs in -ieren build the participle without ge-: telefoniert. In a separable verb the ge- does not disappear — it moves inside, between the prefix and the stem: auf-ge-macht, zu-ge-macht.", ru: "Глаголы на -ieren образуют причастие без ge-: telefoniert. У отделяемых глаголов ge- не исчезает, а перемещается внутрь, между приставкой и корнем: auf-ge-macht, zu-ge-macht.", uk: "Дієслова на -ieren утворюють дієприкметник без ge-: telefoniert. У відокремлюваних дієслів ge- не зникає, а переміщується всередину, між префіксом і коренем: auf-ge-macht, zu-ge-macht." }
+    explain: { en: 'Verbs in -ieren form the participle without ge-: telefoniert. In separable verbs ge stands between the prefix and the stem: aufgemacht, zugemacht.', ru: 'Глаголы на -ieren образуют причастие без ge-: telefoniert. У глаголов с отделяемой приставкой ge стоит между приставкой и основой: aufgemacht, zugemacht.', uk: 'Дієслова на -ieren утворюють дієприкметник без ge-: telefoniert. У дієслів із відокремлюваним префіксом ge стоїть між префіксом і основою: aufgemacht, zugemacht.' }
 
   - id: perfekt-satzklammer-tisch
     outcomes: [perfekt-satzklammer]
@@ -131,7 +131,7 @@ items:
     answer: "Gestern haben wir einen neuen Tisch gekauft."
     key_tokens: ["haben", "gekauft"]
     accept: ["Wir haben gestern einen neuen Tisch gekauft."]
-    explain: { en: "The Perfekt is a bracket like the modal one: haben in position 2, the participle at the very end. Everything the sentence says goes between them, so the participle is the last word however long the sentence grows.", ru: "Перфект образует такую же рамку, как и модальная: haben на втором месте, причастие — в самом конце. Всё содержание предложения помещается между ними, поэтому причастие остаётся последним словом, как бы длинным предложение ни было.", uk: "Перфект утворює таку саму рамку, як і модальна: haben на другому місці, дієприкметник — у самому кінці. Увесь зміст речення розміщується між ними, тому дієприкметник залишається останнім словом, хоч би яким довгим було речення." }
+    explain: { en: 'The auxiliary haben comes second, and the participle gekauft stands at the end. The object goes between them: einen neuen Tisch.', ru: 'Вспомогательный глагол haben стоит на втором месте, а причастие gekauft в конце. Дополнение стоит между ними: einen neuen Tisch.', uk: 'Допоміжне дієслово haben стоїть на другому місці, а дієприкметник gekauft у кінці. Додаток стоїть між ними: einen neuen Tisch.' }
 
   # --- alltag-tagesablauf ---
   - id: alltag-zeitpraeposition-luecke
@@ -141,9 +141,10 @@ items:
     instruction: { en: "um, am or im?", ru: "um, am или im?", uk: "um, am чи im?" }
     text: "Ich stehe {{am}} Montag {{um}} halb sieben auf, aber {{im}} Sommer schlafe ich länger."
     translation: { en: "On Monday I get up at half past six, but in summer I sleep longer.", ru: "В понедельник я встаю в половине седьмого, а летом сплю дольше.", uk: "У понеділок я встаю о пів на сьому, а влітку сплю довше." }
-    explain: { en: "am for days, um for clock times, im for months and seasons. Watch halb sieben as well: German counts towards the coming hour, so it means 6:30, not 7:30.", ru: "am — для дней, um — для времени по часам, im — для месяцев и времён года. Обратите внимание и на halb sieben: немецкий отсчитывает к наступающему часу, поэтому это 6:30, а не 7:30.", uk: "am — для днів, um — для часу за годинником, im — для місяців і пір року. Зверніть увагу й на halb sieben: німецька відлічує до години, що настає, тому це 6:30, а не 7:30." }
+    explain: { en: 'Am goes with days, um with clock times and im with months and seasons. Halb sieben is 6:30, not 7:30: German counts towards the next hour.', ru: 'Am ставится перед днями, um перед временем по часам, im перед месяцами и временами года. Halb sieben — это 6:30, как и русское «половина седьмого».', uk: 'Am ставиться перед днями, um перед часом за годинником, im перед місяцями й порами року. Halb sieben — це 6:30, як і українське «пів на сьому».' }
 
   - id: alltag-einkaufen-nach-arbeit
+    revision: 2
     outcomes: [alltag-beschreiben]
     type: translate
     focus: trennbar-wortstellung
@@ -152,9 +153,16 @@ items:
     prompt_ru: "После работы я каждый день хожу за покупками."
     prompt_uk: "Після роботи я щодня ходжу за покупками."
     answer: "Nach der Arbeit kaufe ich jeden Tag ein."
-    key_tokens: ["kaufe", "ein"]
-    accept: ["Ich kaufe nach der Arbeit jeden Tag ein."]
-    explain: { en: "Two things at once: nach takes the dative (nach der Arbeit), and einkaufen splits, so the ein lands after the time phrase at the end of the clause. The prefix is not optional — kaufen on its own means to buy something specific.", ru: "Здесь сразу два момента: nach требует датива (nach der Arbeit), а einkaufen разделяется, поэтому ein оказывается после обстоятельства времени, в конце предложения. Приставка не факультативна: kaufen без неё значит «покупать что-то конкретное».", uk: "Тут одразу два моменти: nach вимагає давального (nach der Arbeit), а einkaufen розділяється, тому ein опиняється після обставини часу, у кінці речення. Префікс не факультативний: kaufen без нього означає «купувати щось конкретне»." }
+    key_tokens: ["kaufe", "ein", "gehe", "einkaufen"]
+    accept:
+      - "Ich kaufe nach der Arbeit jeden Tag ein."
+      - "Jeden Tag kaufe ich nach der Arbeit ein."
+      - "Nach der Arbeit gehe ich jeden Tag einkaufen."
+      - "Ich gehe nach der Arbeit jeden Tag einkaufen."
+      - "Jeden Tag gehe ich nach der Arbeit einkaufen."
+      - "Ich kaufe jeden Tag nach der Arbeit ein."
+      - "Ich gehe jeden Tag nach der Arbeit einkaufen."
+    explain: { en: 'After nach the dative always follows: nach der Arbeit. Einkaufen, "to do the shopping", is separable, so ein stands at the end. Kaufen without ein needs an object: Ich kaufe Brot.', ru: 'После nach стоит Dativ: nach der Arbeit. У einkaufen («делать покупки») приставка отделяется, поэтому ein стоит в конце. При kaufen без ein нужно сказать, что вы покупаете: Ich kaufe Brot.', uk: 'Після nach стоїть Dativ: nach der Arbeit. В einkaufen («робити покупки») префікс відокремлюється, тому ein стоїть у кінці. При kaufen без ein треба сказати, що ви купуєте: Ich kaufe Brot.' }
 
   # --- termine-vereinbaren ---
   - id: termine-zeit-hoeren
@@ -173,7 +181,7 @@ items:
     options: ["Am Mittwoch um 10:15 Uhr.", "Am Dienstag um 10:15 Uhr.", "Am Mittwoch um 10:45 Uhr."]
     correct: 0
     translation: { en: "When is Herr Roth's appointment?", ru: "На какое время назначен приём у господина Рота?", uk: "На який час призначено прийом у пана Рота?" }
-    explain: { en: "Tuesday is refused — am Dienstag ist leider alles voll — and Wednesday is offered instead. Viertel nach zehn is a quarter past ten, that is 10:15; a quarter to would be Viertel vor.", ru: "Вторник отклоняют — am Dienstag ist leider alles voll — и предлагают среду. Viertel nach zehn — это четверть одиннадцатого, то есть 10:15; «без четверти» было бы Viertel vor.", uk: "Вівторок відхиляють — am Dienstag ist leider alles voll — і пропонують середу. Viertel nach zehn — це чверть на одинадцяту, тобто 10:15; «за чверть» було б Viertel vor." }
+    explain: { en: 'On Tuesday everything is full, and Herr Roth agrees to Wednesday: Mittwoch passt mir gut. Viertel nach zehn is 10:15. Viertel vor elf would be 10:45.', ru: 'Во вторник всё занято, и господин Рот соглашается на среду: Mittwoch passt mir gut. Viertel nach zehn — это 10:15. 10:45 было бы Viertel vor elf.', uk: 'У вівторок усе зайнято, і пан Рот погоджується на середу: Mittwoch passt mir gut. Viertel nach zehn — це 10:15. 10:45 було б Viertel vor elf.' }
 
   - id: termine-hoeflich-bitten
     outcomes: [termine-hoeflich-telefonieren]
@@ -185,7 +193,7 @@ items:
     prompt_uk: "Чи не могли б Ви записати мене на четвер?"
     answer: "Könnten Sie mir am Donnerstag einen Termin geben?"
     key_tokens: ["Könnten"]
-    explain: { en: "könnten is the polite request form and is learned as a chunk — no paradigm to work out. Note that it is not the same as können: Können Sie …? asks whether you are able to, könnten Sie …? asks a favour.", ru: "könnten — вежливая форма просьбы, которая заучивается целиком, без разбора парадигмы. Обратите внимание, что это не то же самое, что können: Können Sie …? спрашивает о возможности, а Könnten Sie …? — это просьба.", uk: "könnten — ввічлива форма прохання, яка заучується цілком, без розбору парадигми. Зверніть увагу, що це не те саме, що können: Können Sie …? питає про можливість, а Könnten Sie …? — це прохання." }
+    explain: { en: 'Könnten Sie …? is a polite request, "could you …?". You can also ask Können Sie …?, but könnten is more polite. The infinitive geben stands at the end.', ru: 'Könnten Sie …? — вежливая просьба: «не могли бы вы …?» Просят и словами Können Sie …?, но könnten вежливее. Инфинитив geben стоит в конце.', uk: 'Könnten Sie …? — ввічливе прохання: «чи не могли б ви …?» Просять і словами Können Sie …?, але könnten ввічливіше. Інфінітив geben стоїть у кінці.' }
 
   # --- wohnen-umzug ---
   - id: wohnen-wo-wohin-luecke
@@ -195,7 +203,7 @@ items:
     instruction: { en: "Fill in the article in the correct case.", ru: "Вставьте артикль в правильном падеже.", uk: "Вставте артикль у правильному відмінку." }
     text: "Der Schlüssel liegt auf {{dem}} Tisch. Leg ihn bitte in {{die}} Schublade."
     translation: { en: "The key is lying on the table. Please put it in the drawer.", ru: "Ключ лежит на столе. Положи его, пожалуйста, в ящик.", uk: "Ключ лежить на столі. Поклади його, будь ласка, у шухляду." }
-    explain: { en: "The same prepositions take two cases. Ask Wo? and the answer is a position, so dative: auf dem Tisch. Ask Wohin? and the answer is a direction, so accusative: in die Schublade. The verb gives it away — liegen is a position, legen is a movement.", ru: "Одни и те же предлоги управляют двумя падежами. Вопрос Wo? — это положение, значит датив: auf dem Tisch. Вопрос Wohin? — это направление, значит аккузатив: in die Schublade. Подсказывает сам глагол: liegen — положение, legen — перемещение.", uk: "Ті самі прийменники керують двома відмінками. Питання Wo? — це положення, отже давальний: auf dem Tisch. Питання Wohin? — це напрямок, отже акузатив: in die Schublade. Підказує саме дієслово: liegen — положення, legen — переміщення." }
+    explain: { en: 'Where is the key? Wo? needs the dative: auf dem Tisch. Where should it go? Wohin? needs the accusative: in die Schublade. Liegen says where something is, legen where you put it.', ru: 'Где лежит ключ? Wo? — после предлога стоит Dativ: auf dem Tisch. Куда его положить? Wohin? — стоит Akkusativ: in die Schublade. Liegen — «лежать», legen — «класть».', uk: 'Де лежить ключ? Wo? — після прийменника стоїть Dativ: auf dem Tisch. Куди його покласти? Wohin? — стоїть Akkusativ: in die Schublade. Liegen — «лежати», legen — «класти».' }
 
   - id: wohnen-anzeige-mc
     outcomes: [wohnungsanzeige-lesen]
@@ -204,7 +212,7 @@ items:
     options: ["Die Wohnung kostet insgesamt 790 Euro im Monat.", "Die Wohnung kostet insgesamt 640 Euro im Monat.", "Man darf in der Wohnung eine Katze halten."]
     correct: 0
     translation: { en: "You read a flat advertisement. What is correct?", ru: "Вы читаете объявление о квартире. Что верно?", uk: "Ви читаєте оголошення про квартиру. Що правильно?" }
-    explain: { en: "Kaltmiete is the rent without heating and utilities, so the real monthly cost is Kaltmiete plus Nebenkosten: 640 + 150 = 790. This is the single most useful thing to know when reading German flat ads. Keine Haustiere rules the cat out.", ru: "Kaltmiete — это плата без отопления и коммунальных услуг, поэтому реальная сумма в месяц складывается из Kaltmiete и Nebenkosten: 640 + 150 = 790. Это самое полезное, что нужно знать при чтении немецких объявлений о квартирах. Keine Haustiere исключает кошку.", uk: "Kaltmiete — це плата без опалення та комунальних послуг, тому реальна сума на місяць складається з Kaltmiete та Nebenkosten: 640 + 150 = 790. Це найкорисніше, що треба знати, читаючи німецькі оголошення про квартири. Keine Haustiere виключає кішку." }
+    explain: { en: 'Kaltmiete is the rent without heating and other costs. You also pay the Nebenkosten, so the flat costs 640 + 150 = 790 euros a month. Keine Haustiere means that pets are not allowed.', ru: 'Kaltmiete — это плата за квартиру без отопления и коммунальных расходов. К ней добавляются Nebenkosten, поэтому в месяц выходит 640 + 150 = 790 евро. Keine Haustiere значит, что животных держать нельзя.', uk: 'Kaltmiete — це плата за квартиру без опалення й комунальних витрат. До неї додаються Nebenkosten, тому на місяць виходить 640 + 150 = 790 євро. Keine Haustiere означає, що тварин тримати не можна.' }
 
   # --- reisen-verkehr ---
   - id: reisen-durchsage-hoeren
@@ -220,7 +228,7 @@ items:
     options: ["Zu Gleis sieben gehen.", "Auf Gleis vier warten.", "Einen späteren Zug nehmen."]
     correct: 0
     translation: { en: "What do the passengers to Nuremberg have to do?", ru: "Что нужно сделать пассажирам, едущим в Нюрнберг?", uk: "Що потрібно зробити пасажирам, які їдуть до Нюрнберга?" }
-    explain: { en: "The announcement opens on platform four but the point comes at the end: fährt heute von Gleis sieben ab. Station announcements often name the old platform first, so the number that matters is the one after von.", ru: "Объявление начинается с четвёртого пути, но суть — в конце: fährt heute von Gleis sieben ab. На вокзалах часто сначала называют прежний путь, поэтому важен номер после von.", uk: "Оголошення починається з четвертої колії, але суть — у кінці: fährt heute von Gleis sieben ab. На вокзалах часто спочатку називають попередню колію, тому важливий номер після von." }
+    explain: { en: 'The important words come at the end: Der Zug fährt heute von Gleis sieben ab. Platform four is mentioned first because the passengers are waiting there.', ru: 'Главное сказано в конце: поезд fährt heute von Gleis sieben ab. Четвёртый путь называют сначала, потому что пассажиры ждут там.', uk: 'Головне сказано в кінці: потяг fährt heute von Gleis sieben ab. Четверту колію називають спочатку, бо пасажири чекають там.' }
 
   - id: reisen-verbindung-mc
     outcomes: [verbindung-waehlen]
@@ -229,7 +237,7 @@ items:
     options: ["Köln ab 8:12.", "Köln ab 8:44.", "Köln ab 9:12."]
     correct: 0
     translation: { en: "You read a timetable. You have to be in Frankfurt at ten o'clock. Which connection works?", ru: "Вы читаете расписание. Вам нужно быть во Франкфурте в десять часов. Какое соединение подходит?", uk: "Ви читаєте розклад. Вам потрібно бути у Франкфурті о десятій годині. Яке сполучення підходить?" }
-    explain: { en: "ab is the departure and an the arrival — the two words a timetable turns on. Only the 8:12 arrives before ten (9:20). The 8:44 leaves earlier than the 9:12 but arrives later, because it involves a change: einmal umsteigen.", ru: "ab — отправление, an — прибытие; на этих двух словах держится всё расписание. До десяти прибывает только поезд в 8:12 (9:20). Поезд в 8:44 отправляется раньше, чем в 9:12, но приходит позже, потому что с пересадкой: einmal umsteigen.", uk: "ab — відправлення, an — прибуття; на цих двох словах тримається весь розклад. До десятої прибуває лише потяг о 8:12 (9:20). Потяг о 8:44 відправляється раніше, ніж о 9:12, але приходить пізніше, бо з пересадкою: einmal umsteigen." }
+    explain: { en: 'In a timetable ab is the departure and an the arrival. Only the 8:12 train arrives before ten, at 9:20. The 8:44 train arrives at 10:55, because you have to change in Bonn, and the 9:12 train at 10:20.', ru: 'В расписании ab — отправление, а an — прибытие. До десяти прибывает только поезд в 8:12: он приходит в 9:20. Поезд в 8:44 с пересадкой в Бонне приходит в 10:55, а поезд в 9:12 — в 10:20.', uk: 'У розкладі ab — відправлення, а an — прибуття. До десятої прибуває лише потяг о 8:12: він приходить о 9:20. Потяг о 8:44 з пересадкою в Бонні приходить о 10:55, а потяг о 9:12 — о 10:20.' }
 
   # --- einkaufen-reklamation ---
   - id: einkaufen-vergleich-jacke
@@ -242,7 +250,7 @@ items:
     prompt_uk: "Ця куртка дешевша, ніж пальто."
     answer: "Diese Jacke ist billiger als der Mantel."
     key_tokens: ["billiger", "als"]
-    explain: { en: "The comparative is the plain -er ending, and the comparison itself is made with als — never with wie, which compares things that are equal (so groß wie). The second item stays in the nominative here: der Mantel.", ru: "Сравнительная степень — это окончание -er, а само сравнение вводится через als, а не через wie: wie сравнивает равные величины (so groß wie). Второй член сравнения остаётся здесь в номинативе: der Mantel.", uk: "Вищий ступінь — це закінчення -er, а саме порівняння вводиться через als, а не через wie: wie порівнює рівні величини (so groß wie). Другий член порівняння залишається тут у номінативі: der Mantel." }
+    explain: { en: 'The comparative ends in -er: billiger. After it "than" is als. Wie is used when two things are equal: so billig wie.', ru: 'Сравнительная степень оканчивается на -er: billiger. После неё стоит als. Wie нужно, когда вещи одинаковы: so billig wie.', uk: 'Вищий ступінь закінчується на -er: billiger. Після нього стоїть als. Wie потрібне, коли речі однакові: so billig wie.' }
 
   - id: einkaufen-passen-groesse
     outcomes: [gefallen-passen-sagen]
@@ -254,7 +262,7 @@ items:
     prompt_uk: "Куртка мені не підходить за розміром."
     answer: "Die Jacke passt mir nicht."
     key_tokens: ["passt", "mir"]
-    explain: { en: "passen works like gefallen: the garment is the subject and the person is in the dative, so it is passt mir and never passt mich. The same pattern returns for appointments — Passt es Ihnen am Montag?", ru: "passen устроен как gefallen: подлежащее — сама вещь, а человек стоит в дативе, поэтому passt mir, а не passt mich. Та же схема возвращается при договорённостях о времени: Passt es Ihnen am Montag?", uk: "passen влаштований як gefallen: підмет — сама річ, а людина стоїть у давальному, тому passt mir, а не passt mich. Та сама схема повертається при домовленостях про час: Passt es Ihnen am Montag?" }
+    explain: { en: 'With passen the jacket is the subject, and the person is in the dative: Die Jacke passt mir nicht. Mich would be wrong.', ru: 'С passen подлежащее — die Jacke, а человек стоит в Dativ: Die Jacke passt mir nicht. По-русски тоже дательный: «мне не подходит».', uk: 'З passen підмет — die Jacke, а людина стоїть у Dativ: Die Jacke passt mir nicht. Українською теж давальний: «мені не підходить».' }
 
   # --- adjektive-deklination ---
   - id: adjektiv-unbestimmt-luecke
@@ -264,7 +272,7 @@ items:
     instruction: { en: "Fill in neu, groß or klein in the correct form.", ru: "Вставьте neu, groß или klein в правильной форме.", uk: "Вставте neu, groß або klein у правильній формі." }
     text: "Wir haben eine {{neue}} Küche, einen {{großen}} Balkon und ein {{kleines}} Bad."
     translation: { en: "We have a new kitchen, a big balcony and a small bathroom.", ru: "У нас новая кухня, большой балкон и маленькая ванная.", uk: "У нас нова кухня, великий балкон і маленька ванна кімната." }
-    explain: { en: "After ein- the adjective has to supply the information the article hides. ein alone shows nothing, so the neuter adjective takes the -es that das would have carried: ein kleines Bad. Feminine and masculine accusative keep their own marks: eine neue, einen großen.", ru: "После ein- прилагательное обязано взять на себя ту информацию, которую артикль не показывает. Само по себе ein не выражает ничего, поэтому в среднем роде прилагательное получает -es, которое несло бы das: ein kleines Bad. Женский род и мужской аккузатив сохраняют свои показатели: eine neue, einen großen.", uk: "Після ein- прикметник зобов'язаний взяти на себе ту інформацію, якої артикль не показує. Саме по собі ein не виражає нічого, тому в середньому роді прикметник отримує -es, яке несло б das: ein kleines Bad. Жіночий рід і чоловічий акузатив зберігають свої показники: eine neue, einen großen." }
+    explain: { en: 'After haben you need the accusative. Küche is feminine: eine neue Küche. Balkon is masculine: einen großen Balkon. Bad is neuter, and ein does not show this, so the adjective ends in -es: ein kleines Bad.', ru: 'После haben нужен Akkusativ. Küche женского рода: eine neue Küche. Balkon мужского рода: einen großen Balkon. Bad среднего рода, по артиклю ein этого не видно, поэтому прилагательное оканчивается на -es: ein kleines Bad.', uk: 'Після haben потрібен Akkusativ. Küche жіночого роду: eine neue Küche. Balkon чоловічого роду: einen großen Balkon. Bad середнього роду, з артикля ein цього не видно, тому прикметник закінчується на -es: ein kleines Bad.' }
 
   - id: adjektiv-bestimmt-wohnung
     outcomes: [adjektiv-wunsch-sagen]
@@ -276,10 +284,11 @@ items:
     prompt_uk: "Я шукаю ту маленьку квартиру з новою кухнею."
     answer: "Ich suche die kleine Wohnung mit der neuen Küche."
     key_tokens: ["kleine", "neuen"]
-    explain: { en: "After der/die/das the adjective only ever ends in -e or -en, because the article has already done the work. -e appears in the five boxes at the top of the table, including feminine accusative (die kleine Wohnung); everywhere else, dative included, it is -en: mit der neuen Küche.", ru: "После der/die/das у прилагательного бывает только -e или -en, потому что артикль уже всё показал. -e стоит в пяти клетках в верхней части таблицы, включая женский аккузатив (die kleine Wohnung); во всех остальных, в том числе в дативе, — -en: mit der neuen Küche.", uk: "Після der/die/das у прикметника буває лише -e або -en, бо артикль уже все показав. -e стоїть у п'яти клітинках у верхній частині таблиці, включно з жіночим акузативом (die kleine Wohnung); в усіх інших, зокрема в давальному, — -en: mit der neuen Küche." }
+    explain: { en: 'Die kleine Wohnung is the feminine accusative, and after die the ending is then -e. After mit the dative follows, and after der in the dative the ending is -en: mit der neuen Küche.', ru: 'Die kleine Wohnung — Akkusativ женского рода, здесь окончание -e. После mit стоит Dativ, и там окончание -en: mit der neuen Küche.', uk: 'Die kleine Wohnung — Akkusativ жіночого роду, тут закінчення -e. Після mit стоїть Dativ, і там закінчення -en: mit der neuen Küche.' }
 
   # --- gesundheit-arzttermin ---
   - id: gesundheit-seit-tagen
+    revision: 2
     outcomes: [beschwerden-beschreiben]
     type: translate
     focus: seit-vor-zeit
@@ -288,8 +297,10 @@ items:
     prompt_ru: "У меня уже три дня болит голова."
     prompt_uk: "У мене вже три дні болить голова."
     answer: "Ich habe seit drei Tagen Kopfschmerzen."
+    accept:
+      - "Seit drei Tagen habe ich Kopfschmerzen."
     key_tokens: ["seit", "Tagen"]
-    explain: { en: "seit covers a stretch that started in the past and is still going, and it governs the dative, so drei Tage becomes seit drei Tagen. German keeps this in the present tense — the pain is still there. vor drei Tagen would mean three days ago, finished.", ru: "seit описывает промежуток, который начался в прошлом и продолжается, и требует датива, поэтому drei Tage превращается в seit drei Tagen. Немецкий ставит здесь настоящее время: боль ещё есть. vor drei Tagen значило бы «три дня назад», то есть уже закончилось.", uk: "seit описує проміжок, який почався в минулому й триває, і вимагає давального, тому drei Tage перетворюється на seit drei Tagen. Німецька ставить тут теперішній час: біль ще є. vor drei Tagen означало б «три дні тому», тобто вже закінчилося." }
+    explain: { en: 'The headache began three days ago and is still there. For this German uses seit with the dative and the present tense: Ich habe seit drei Tagen … Vor drei Tagen means "three days ago".', ru: 'Голова заболела три дня назад и болит до сих пор. Для этого нужен seit с Dativ и настоящее время: Ich habe seit drei Tagen … Vor drei Tagen значит «три дня назад».', uk: 'Голова заболіла три дні тому й болить досі. Для цього потрібне seit із Dativ і теперішній час: Ich habe seit drei Tagen … Vor drei Tagen означає «три дні тому».' }
 
   - id: gesundheit-anweisung-hoeren
     outcomes: [praxis-anweisungen-verstehen]
@@ -304,7 +315,7 @@ items:
     options: ["Dreimal am Tag nach dem Essen.", "Dreimal am Tag vor dem Essen.", "Einmal am Tag mit viel Wasser."]
     correct: 0
     translation: { en: "How should the patient take the tablets?", ru: "Как пациенту принимать таблетки?", uk: "Як пацієнтові приймати таблетки?" }
-    explain: { en: "Two details decide it: dreimal am Tag and nach dem Essen. nach and vor are one syllable apart and change the instruction completely, which is why pharmacy instructions repeat them slowly.", ru: "Решают две детали: dreimal am Tag и nach dem Essen. nach и vor различаются одним слогом и полностью меняют указание — поэтому в аптеке их проговаривают медленно.", uk: "Вирішують дві деталі: dreimal am Tag і nach dem Essen. nach і vor різняться одним складом і повністю змінюють вказівку — тому в аптеці їх промовляють повільно." }
+    explain: { en: 'The pharmacist says: dreimal am Tag, immer nach dem Essen. Nach dem Essen is "after the meal", vor dem Essen would be "before the meal".', ru: 'Аптекарь говорит: dreimal am Tag, immer nach dem Essen. Nach dem Essen — «после еды», а «до еды» было бы vor dem Essen.', uk: 'Аптекарка каже: dreimal am Tag, immer nach dem Essen. Nach dem Essen — «після їди», а «до їди» було б vor dem Essen.' }
 
   # --- verben-mit-praepositionen ---
   - id: verb-praeposition-luecke
@@ -314,22 +325,24 @@ items:
     instruction: { en: "Fill in the preposition.", ru: "Вставьте предлог.", uk: "Вставте прийменник." }
     text: "Ich warte {{auf}} den Bus. Meine Tochter träumt {{von}} einem Hund, und wir sprechen oft {{über}} die Zukunft."
     translation: { en: "I am waiting for the bus. My daughter dreams of a dog, and we often talk about the future.", ru: "Я жду автобус. Моя дочь мечтает о собаке, и мы часто говорим о будущем.", uk: "Я чекаю на автобус. Моя донька мріє про собаку, і ми часто говоримо про майбутнє." }
-    explain: { en: "The preposition belongs to the verb and has to be learned with it — there is no rule to derive it from, and it rarely matches the one another language would use. Learn the case with it too: warten auf + accusative, träumen von + dative, sprechen über + accusative.", ru: "Предлог принадлежит глаголу и заучивается вместе с ним — вывести его неоткуда, и он редко совпадает с русским: «ждать автобус» без предлога, но warten auf. Падеж запоминается вместе с предлогом: warten auf + Akkusativ, träumen von + Dativ, sprechen über + Akkusativ.", uk: "Прийменник належить дієслову й заучується разом з ним — вивести його немає звідки, і він рідко збігається з українським. Відмінок запам'ятовується разом із прийменником: warten auf + Akkusativ, träumen von + Dativ, sprechen über + Akkusativ." }
+    explain: { en: 'You have to learn each verb with its preposition and case: warten auf with the accusative, träumen von with the dative, sprechen über with the accusative.', ru: 'Каждый такой глагол заучивают с предлогом и падежом: warten auf с Akkusativ, träumen von с Dativ, sprechen über с Akkusativ. По-русски предлог бывает другим, а в «ждать автобус» его нет совсем.', uk: 'Кожне таке дієслово заучують із прийменником і відмінком: warten auf з Akkusativ, träumen von з Dativ, sprechen über з Akkusativ. Українською прийменник може бути іншим: träumen von, але «мріяти про».' }
 
   - id: da-wort-freuen
+    revision: 2
     outcomes: [da-wort-sache]
     type: translate
     focus: da-wo-woerter
     instruction: { en: "Translate into German. Refer back to something already mentioned.", ru: "Переведите на немецкий. Сошлитесь на уже упомянутое.", uk: "Перекладіть німецькою. Пошліться на вже згадане." }
     prompt_en: "I'm looking forward to it."
-    prompt_ru: "Я этому очень рад."
-    prompt_uk: "Я цьому дуже радий."
+    prompt_ru: "Я жду этого с нетерпением."
+    prompt_uk: "Я чекаю на це з нетерпінням."
     answer: "Ich freue mich darauf."
     key_tokens: ["darauf"]
-    explain: { en: "When a prepositional object is a thing rather than a person, German does not use a pronoun after the preposition — it fuses da- with the preposition instead: auf → darauf. The r appears only because auf begins with a vowel; with von it is davon, no r.", ru: "Когда предложное дополнение — вещь, а не человек, немецкий не ставит местоимение после предлога, а сливает da- с предлогом: auf → darauf. Буква r появляется только потому, что auf начинается с гласной; с von получается davon, без r.", uk: "Коли прийменниковий додаток — річ, а не людина, німецька не ставить займенник після прийменника, а зливає da- з прийменником: auf → darauf. Літера r з'являється лише тому, що auf починається з голосної; з von виходить davon, без r." }
+    explain: { en: '"To look forward to" is sich freuen auf. When "it" is a thing or an event, da- is joined to the preposition: darauf. The r is added because auf begins with a vowel; compare davon.', ru: '«С нетерпением ждать чего-то приятного» — sich freuen auf. Если речь о предмете или событии, к предлогу присоединяется da-: darauf. Буква r добавляется, потому что auf начинается с гласной; сравните davon.', uk: '«З нетерпінням чекати на щось приємне» — sich freuen auf. Якщо йдеться про річ або подію, до прийменника приєднується da-: darauf. Літера r додається, бо auf починається з голосної; порівняйте davon.' }
 
   # --- arbeit-beruf ---
   - id: arbeit-aufgaben-buero
+    revision: 2
     outcomes: [aufgaben-beschreiben]
     type: translate
     instruction: { en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою." }
@@ -337,8 +350,13 @@ items:
     prompt_ru: "Я работаю в офисе и часто отвечаю на электронные письма."
     prompt_uk: "Я працюю в офісі й часто відповідаю на електронні листи."
     answer: "Ich arbeite in einem Büro und beantworte oft E-Mails."
-    accept: ["Ich arbeite in einem Büro und antworte oft auf E-Mails."]
-    explain: { en: "in + dative for a place you are at: in einem Büro. beantworten takes a direct accusative object — the thing answered — while antworten needs auf: beantworte E-Mails but antworte auf E-Mails. Both renderings are accepted here.", ru: "in + датив для места, где вы находитесь: in einem Büro. beantworten требует прямого дополнения в аккузативе — того, на что отвечают, — а antworten требует auf: beantworte E-Mails, но antworte auf E-Mails. Оба варианта здесь принимаются.", uk: "in + давальний для місця, де ви перебуваєте: in einem Büro. beantworten вимагає прямого додатка в акузативі — того, на що відповідають, — а antworten вимагає auf: beantworte E-Mails, але antworte auf E-Mails. Обидва варіанти тут приймаються." }
+    accept:
+      - "Ich arbeite in einem Büro und antworte oft auf E-Mails."
+      - "Ich arbeite im Büro und beantworte oft E-Mails."
+      - "Ich arbeite im Büro und antworte oft auf E-Mails."
+    # im: "in Büro" lacks the article and must not pass as a spelling slip.
+    key_tokens: ["im"]
+    explain: { en: 'Where do you work? After in you need the dative: in einem Büro. Beantworten has an object in the accusative: E-Mails beantworten. With antworten you need auf: auf E-Mails antworten.', ru: 'Где вы работаете? После in нужен Dativ: in einem Büro. При beantworten стоит дополнение в Akkusativ: E-Mails beantworten. С antworten нужен предлог auf: auf E-Mails antworten.', uk: 'Де ви працюєте? Після in потрібен Dativ: in einem Büro. При beantworten стоїть додаток в Akkusativ: E-Mails beantworten. З antworten потрібен прийменник auf: auf E-Mails antworten.' }
 
   - id: arbeit-anweisung-hoeren
     outcomes: [arbeitsanweisung-verstehen]
@@ -353,7 +371,7 @@ items:
     options: ["Die Zahlen vom letzten Monat schicken.", "Die Besprechung um neun Uhr vorbereiten.", "Die Zahlen vom nächsten Monat schicken."]
     correct: 0
     translation: { en: "What should the employee do before eleven o'clock?", ru: "Что сотрудник должен сделать до одиннадцати часов?", uk: "Що співробітник має зробити до одинадцятої години?" }
-    explain: { en: "vorher points back to the new time: the figures are due before eleven. Also catch vom letzten Monat — last month, not next; letzt- and nächst- are the pair that decides which set of numbers is meant.", ru: "vorher отсылает к новому времени: цифры нужны до одиннадцати. Важно расслышать и vom letzten Monat — за прошлый месяц, а не за следующий; пара letzt- и nächst- как раз и решает, о каких цифрах речь.", uk: "vorher відсилає до нового часу: цифри потрібні до одинадцятої. Важливо розчути й vom letzten Monat — за минулий місяць, а не за наступний; пара letzt- і nächst- саме й вирішує, про які цифри йдеться." }
+    explain: { en: 'The meeting is at eleven today, and the boss says: Bitte schicken Sie mir vorher noch die Zahlen vom letzten Monat. Vorher means "before that". Letzten Monat is last month, not next month.', ru: 'Совещание сегодня в одиннадцать, и начальница говорит: Bitte schicken Sie mir vorher noch die Zahlen vom letzten Monat. Vorher — «до этого». Letzten Monat — прошлый месяц, а не следующий.', uk: 'Нарада сьогодні об одинадцятій, і начальниця каже: Bitte schicken Sie mir vorher noch die Zahlen vom letzten Monat. Vorher — «до цього». Letzten Monat — минулий місяць, а не наступний.' }
 
   # --- nebensaetze-plaene ---
   - id: nebensatz-weil-arbeiten
@@ -366,7 +384,7 @@ items:
     prompt_uk: "Я не можу прийти, бо сьогодні працюю."
     answer: "Ich kann nicht kommen, weil ich heute arbeite."
     key_tokens: ["weil", "arbeite"]
-    explain: { en: "weil sends its own verb to the very end of its clause: weil ich heute arbeite, not weil ich arbeite heute. The main clause in front is unaffected and keeps its ordinary order.", ru: "weil отправляет свой глагол в самый конец придаточного: weil ich heute arbeite, а не weil ich arbeite heute. На главное предложение впереди это не влияет — там порядок обычный.", uk: "weil відправляє своє дієслово в самий кінець підрядного: weil ich heute arbeite, а не weil ich arbeite heute. На головне речення попереду це не впливає — там порядок звичайний." }
+    explain: { en: 'After weil the verb stands at the end: weil ich heute arbeite, not "weil ich arbeite heute". The order in the main clause does not change.', ru: 'После weil глагол стоит в конце: weil ich heute arbeite, а не «weil ich arbeite heute». Порядок слов в главном предложении не меняется.', uk: 'Після weil дієслово стоїть у кінці: weil ich heute arbeite, а не «weil ich arbeite heute». Порядок слів у головному реченні не змінюється.' }
 
   - id: nebensatz-vorfeld-wenn
     outcomes: [nebensatz-vorfeld-stellung]
@@ -378,10 +396,11 @@ items:
     prompt_uk: "Коли в мене є час, я багато читаю."
     answer: "Wenn ich Zeit habe, lese ich viel."
     key_tokens: ["habe", "lese"]
-    explain: { en: "A fronted subordinate clause is one single element, so it fills position 1 on its own and the main verb comes immediately after the comma: …, lese ich viel. Writing …, ich lese viel is the standard mistake — the subject cannot come first as well.", ru: "Вынесенное вперёд придаточное — это один член предложения, поэтому оно целиком занимает первое место, и главный глагол идёт сразу после запятой: …, lese ich viel. Вариант …, ich lese viel — типичная ошибка: подлежащее не может стоять ещё и перед глаголом.", uk: "Винесене вперед підрядне — це один член речення, тому воно цілком займає перше місце, і головне дієслово йде одразу після коми: …, lese ich viel. Варіант …, ich lese viel — типова помилка: підмет не може стояти ще й перед дієсловом." }
+    explain: { en: 'When the wenn-clause comes first, the main clause begins with its verb: …, lese ich viel. "Wenn ich Zeit habe, ich lese viel" is a common mistake.', ru: 'Если придаточное с wenn стоит первым, главное предложение начинается с глагола: …, lese ich viel. «Wenn ich Zeit habe, ich lese viel» — частая ошибка.', uk: 'Якщо підрядне з wenn стоїть першим, головне речення починається з дієслова: …, lese ich viel. «Wenn ich Zeit habe, ich lese viel» — часта помилка.' }
 
   # --- infinitiv-mit-zu ---
   - id: infinitiv-zu-vorhaben
+    revision: 2
     outcomes: [plan-zu-infinitiv]
     type: translate
     focus: zu-infinitiv
@@ -390,8 +409,10 @@ items:
     prompt_ru: "Завтра я собираюсь позвонить сестре."
     prompt_uk: "Завтра я збираюся зателефонувати сестрі."
     answer: "Ich habe vor, morgen meine Schwester anzurufen."
+    accept:
+      - "Ich habe vor, meine Schwester morgen anzurufen."
     key_tokens: ["vor", "anzurufen"]
-    explain: { en: "Two separable verbs at once. vorhaben splits, so vor goes to the end of the main clause and the comma follows. anrufen keeps its zu inside the word — an-zu-rufen — because a separable verb wraps around it rather than putting it in front.", ru: "Здесь сразу два отделяемых глагола. vorhaben разделяется, поэтому vor уходит в конец главного предложения, а за ним идёт запятая. У anrufen zu стоит внутри слова — an-zu-rufen: отделяемый глагол обхватывает zu, а не пропускает его вперёд.", uk: "Тут одразу два відокремлювані дієслова. vorhaben розділяється, тому vor іде в кінець головного речення, а за ним кома. У anrufen zu стоїть усередині слова — an-zu-rufen: відокремлюване дієслово обхоплює zu, а не пропускає його вперед." }
+    explain: { en: 'Vorhaben means "to plan" and is separable: Ich habe vor. After the comma comes the infinitive with zu. In a separable verb zu stands between the prefix and the stem: anzurufen.', ru: 'Vorhaben («собираться») — глагол с отделяемой приставкой: Ich habe vor. После запятой стоит инфинитив с zu. У глаголов с отделяемой приставкой zu стоит между приставкой и основой: anzurufen.', uk: 'Vorhaben («збиратися») — дієслово з відокремлюваним префіксом: Ich habe vor. Після коми стоїть інфінітив із zu. У дієслів із відокремлюваним префіксом zu стоїть між префіксом і основою: anzurufen.' }
 
   - id: um-zu-oesterreich
     outcomes: [zweck-um-zu]
@@ -403,7 +424,7 @@ items:
     prompt_uk: "Я вчу німецьку, щоб працювати в Австрії."
     answer: "Ich lerne Deutsch, um in Österreich zu arbeiten."
     key_tokens: ["um", "zu", "arbeiten"]
-    explain: { en: "Purpose is a two-ended frame: um opens the clause and zu stands directly in front of the infinitive at the end. Both ends are required — um alone is not enough, and für plus an infinitive is not German at all.", ru: "Цель выражается двусторонней рамкой: um открывает придаточное, а zu стоит прямо перед инфинитивом в конце. Нужны оба конца: одного um мало, а конструкции für с инфинитивом в немецком просто нет.", uk: "Мета виражається двобічною рамкою: um відкриває підрядне, а zu стоїть прямо перед інфінітивом у кінці. Потрібні обидва кінці: самого um замало, а конструкції für з інфінітивом у німецькій просто немає." }
+    explain: { en: 'To say what you do something for, use um … zu. Um stands after the comma, and zu stands directly before the infinitive at the end: um in Österreich zu arbeiten. "Für" with an infinitive is not possible.', ru: 'Цель выражают словами um … zu. Um стоит после запятой, а zu прямо перед инфинитивом в конце: um in Österreich zu arbeiten. Поставить здесь für с инфинитивом нельзя.', uk: 'Мету виражають словами um … zu. Um стоїть після коми, а zu безпосередньо перед інфінітивом у кінці: um in Österreich zu arbeiten. Поставити тут für з інфінітивом не можна.' }
 
   # --- relativsaetze ---
   - id: relativ-kasus-luecke
@@ -413,7 +434,7 @@ items:
     instruction: { en: "Fill in the relative pronoun.", ru: "Вставьте относительное местоимение.", uk: "Вставте відносний займенник." }
     text: "Das ist der Mann, {{der}} nebenan wohnt. Und das ist der Kollege, {{den}} ich gestern getroffen habe."
     translation: { en: "That is the man who lives next door. And that is the colleague whom I met yesterday.", ru: "Это тот мужчина, который живёт по соседству. А это коллега, которого я вчера встретил.", uk: "Це той чоловік, який живе по сусідству. А це колега, якого я вчора зустрів." }
-    explain: { en: "Both nouns outside are masculine singular, so the form is decided entirely by the job the pronoun does inside its own clause. In the first it is the subject of wohnt, so der; in the second it is the object of getroffen habe, so den.", ru: "Оба существительных снаружи — мужского рода единственного числа, поэтому форму определяет исключительно роль местоимения внутри его собственного придаточного. В первом оно подлежащее при wohnt — значит der; во втором дополнение при getroffen habe — значит den.", uk: "Обидва іменники ззовні — чоловічого роду однини, тому форму визначає виключно роль займенника всередині його власного підрядного. У першому воно підмет при wohnt — отже der; у другому додаток при getroffen habe — отже den." }
+    explain: { en: 'Mann and Kollege are both masculine. In the first sentence the pronoun is the subject of wohnt, so it is der. In the second it is the object of getroffen habe, so it is den.', ru: 'Mann и Kollege мужского рода. В первом придаточном местоимение — подлежащее при wohnt, поэтому der. Во втором это дополнение при getroffen habe, поэтому den.', uk: 'Mann і Kollege чоловічого роду. У першому підрядному займенник — підмет при wohnt, тому der. У другому це додаток при getroffen habe, тому den.' }
 
   - id: relativ-kollege-uebersetzen
     outcomes: [person-beschreiben-relativ]
@@ -425,7 +446,7 @@ items:
     prompt_uk: "Мій колега, який тут працює, дуже приємний."
     answer: "Mein Kollege, der hier arbeitet, ist sehr nett."
     key_tokens: ["der", "arbeitet"]
-    explain: { en: "The relative clause is fenced off by commas on both sides, and its verb goes to the end: der hier arbeitet. The main clause simply continues afterwards — ist sehr nett — as if the clause in the middle were not there.", ru: "Придаточное определительное с обеих сторон отделяется запятыми, а его глагол уходит в конец: der hier arbeitet. Главное предложение затем просто продолжается — ist sehr nett, — как если бы вставки посередине не было.", uk: "Підрядне означальне з обох боків відокремлюється комами, а його дієслово йде в кінець: der hier arbeitet. Головне речення потім просто продовжується — ist sehr nett, — ніби вставки посередині не було." }
+    explain: { en: 'The colleague is the subject of arbeitet, so the pronoun is der. The verb stands at the end of the relative clause: der hier arbeitet. There is a comma before and after this clause, unlike in the English sentence.', ru: 'Коллега — подлежащее при arbeitet, поэтому местоимение der. Глагол стоит в конце придаточного: der hier arbeitet. Придаточное выделяется запятыми с обеих сторон, как и по-русски.', uk: 'Колега — підмет при arbeitet, тому займенник der. Дієслово стоїть у кінці підрядного: der hier arbeitet. Підрядне виділяється комами з обох боків, як і українською.' }
 
   # --- biografie-erfahrungen ---
   - id: biografie-praeteritum-luecke
@@ -435,9 +456,10 @@ items:
     instruction: { en: "Fill in war, hatte or konnte in the correct form.", ru: "Вставьте war, hatte или konnte в правильной форме.", uk: "Вставте war, hatte або konnte у правильній формі." }
     text: "Als Kind {{war}} ich oft krank. Ich {{hatte}} keine Geschwister und {{konnte}} noch nicht schwimmen."
     translation: { en: "As a child I was often ill. I had no brothers or sisters and could not swim yet.", ru: "В детстве я часто болел. У меня не было братьев и сестёр, и плавать я ещё не умел.", uk: "У дитинстві я часто хворів. У мене не було братів і сестер, і плавати я ще не вмів." }
-    explain: { en: "sein, haben and the modals are the verbs German really does put in the Präteritum in speech — war, hatte, konnte — where every other verb would use the Perfekt. Nobody says ich bin krank gewesen when they can say ich war krank.", ru: "sein, haben и модальные глаголы — это те глаголы, которые немецкий действительно ставит в Präteritum в устной речи: war, hatte, konnte, — тогда как все остальные употребляются в Perfekt. Никто не скажет ich bin krank gewesen, если можно сказать ich war krank.", uk: "sein, haben і модальні дієслова — це ті дієслова, які німецька справді ставить у Präteritum в усному мовленні: war, hatte, konnte, — тоді як усі інші вживаються в Perfekt. Ніхто не скаже ich bin krank gewesen, якщо можна сказати ich war krank." }
+    explain: { en: 'With sein, haben and the modal verbs, German usually uses the Präteritum for the past, in conversation too: war, hatte, konnte. With most other verbs people use the Perfekt when they speak.', ru: 'О прошлом с глаголами sein, haben и модальными даже в разговоре обычно говорят в Präteritum: war, hatte, konnte. С большинством других глаголов в разговоре употребляется Perfekt.', uk: 'Про минуле з дієсловами sein, haben і модальними навіть у розмові зазвичай кажуть у Präteritum: war, hatte, konnte. З більшістю інших дієслів у розмові вживається Perfekt.' }
 
   - id: biografie-stationen-uebersetzen
+    revision: 2
     outcomes: [lebensstationen-ordnen]
     type: translate
     focus: partizip2-form
@@ -446,8 +468,12 @@ items:
     prompt_ru: "После школы он учился в Мюнхене, а потом работал в Берлине."
     prompt_uk: "Після школи він навчався в Мюнхені, а потім працював у Берліні."
     answer: "Nach der Schule hat er in München studiert und dann in Berlin gearbeitet."
+    accept:
+      - "Nach der Schule hat er in München studiert und danach in Berlin gearbeitet."
+      - "Er hat nach der Schule in München studiert und dann in Berlin gearbeitet."
+      - "Er hat nach der Schule in München studiert und danach in Berlin gearbeitet."
     key_tokens: ["studiert", "gearbeitet"]
-    explain: { en: "Two participles, two different patterns. studieren ends in -ieren, so it takes no ge-: studiert. arbeiten is a regular verb whose stem ends in -t, so it takes both the ge- and an -et: gearbeitet. One auxiliary at the front serves both.", ru: "Два причастия — две разные модели. studieren оканчивается на -ieren, поэтому ge- не получает: studiert. arbeiten — правильный глагол с основой на -t, поэтому получает и ge-, и -et: gearbeitet. Один вспомогательный глагол в начале обслуживает оба.", uk: "Два дієприкметники — дві різні моделі. studieren закінчується на -ieren, тому ge- не отримує: studiert. arbeiten — правильне дієслово з основою на -t, тому отримує і ge-, і -et: gearbeitet. Одне допоміжне дієслово на початку обслуговує обидва." }
+    explain: { en: 'Studieren ends in -ieren, so its participle has no ge-: studiert. Arbeiten is regular, and because its stem ends in t, the ending is -et: gearbeitet. Hat goes with both participles and is not repeated.', ru: 'Studieren оканчивается на -ieren, поэтому причастие без ge-: studiert. Arbeiten — правильный глагол, но его основа оканчивается на t, поэтому окончание -et: gearbeitet. Hat относится к обоим причастиям, повторять его не нужно.', uk: 'Studieren закінчується на -ieren, тому дієприкметник без ge-: studiert. Arbeiten — правильне дієслово, але його основа закінчується на t, тому закінчення -et: gearbeitet. Hat стосується обох дієприкметників, повторювати його не треба.' }
 
   # --- verbindungen-folgen ---
   - id: verbindungen-deshalb-uebersetzen
@@ -460,7 +486,7 @@ items:
     prompt_uk: "Ішов дощ, тому ми залишилися вдома."
     answer: "Es hat geregnet, deshalb sind wir zu Hause geblieben."
     key_tokens: ["deshalb", "sind"]
-    explain: { en: "deshalb is an adverb, not a conjunction: it takes position 1 in its own clause, so the verb has to come second and the subject moves behind it — deshalb sind wir. Writing deshalb wir sind treats it like weil, which it is not.", ru: "deshalb — наречие, а не союз: оно занимает первое место в своём предложении, поэтому глагол обязан стоять вторым, а подлежащее уходит за него — deshalb sind wir. Вариант deshalb wir sind обращается с ним как с weil, чем оно не является.", uk: "deshalb — прислівник, а не сполучник: воно займає перше місце у своєму реченні, тому дієслово мусить стояти другим, а підмет іде за нього — deshalb sind wir. Варіант deshalb wir sind поводиться з ним як із weil, чим воно не є." }
+    explain: { en: 'Deshalb stands first in its part of the sentence, so the verb comes next and wir after it: deshalb sind wir. "Deshalb wir sind" is wrong.', ru: 'Deshalb стоит первым в своей части предложения, поэтому дальше идёт глагол, а wir после него: deshalb sind wir. Сказать «deshalb wir sind» нельзя.', uk: 'Deshalb стоїть першим у своїй частині речення, тому далі йде дієслово, а wir після нього: deshalb sind wir. Сказати «deshalb wir sind» не можна.' }
 
   - id: verbindungen-als-wenn-luecke
     outcomes: [vergangenheit-erzaehlen]
@@ -469,7 +495,7 @@ items:
     instruction: { en: "als or wenn?", ru: "als или wenn?", uk: "als чи wenn?" }
     text: "Ich bin nach Berlin gezogen, {{als}} ich zwölf war. Früher habe ich immer gelacht, {{wenn}} mein Opa Geschichten erzählt hat."
     translation: { en: "I moved to Berlin when I was twelve. I always used to laugh when my grandpa told stories.", ru: "Я переехал в Берлин, когда мне было двенадцать. Раньше я всегда смеялся, когда дедушка рассказывал истории.", uk: "Я переїхав до Берліна, коли мені було дванадцять. Раніше я завжди сміявся, коли дідусь розповідав історії." }
-    explain: { en: "In the past, als marks a single occasion that happened once, and wenn a situation that repeated. The signal words give it away: zwölf war happened once, while immer says the laughing happened again and again. Neither English nor Russian marks this difference at all.", ru: "В прошедшем времени als указывает на единичный случай, а wenn — на повторявшуюся ситуацию. Подсказывают слова-сигналы: zwölf war было один раз, а immer говорит, что смех повторялся. Ни английский, ни русский этого различия не выражают — «когда» покрывает оба случая.", uk: "У минулому часі als вказує на одиничний випадок, а wenn — на ситуацію, що повторювалася. Підказують слова-сигнали: zwölf war було один раз, а immer каже, що сміх повторювався. Ні англійська, ні українська цієї різниці не виражають — «коли» покриває обидва випадки." }
+    explain: { en: 'You were twelve only once, so you need als. Your grandpa told stories many times, and immer shows it, so you need wenn. English says "when" in both sentences.', ru: 'Двенадцать лет вам было один раз, поэтому als. Дедушка рассказывал истории много раз, на это указывает immer, поэтому wenn. По-русски в обоих предложениях «когда».', uk: 'Дванадцять років вам було один раз, тому als. Дідусь розповідав історії багато разів, на це вказує immer, тому wenn. Українською в обох реченнях «коли».' }
 
   # --- man-und-besitz ---
   - id: man-indefinit-luecke
@@ -479,7 +505,7 @@ items:
     instruction: { en: "Fill in man, niemand or nichts.", ru: "Вставьте man, niemand или nichts.", uk: "Вставте man, niemand або nichts." }
     text: "In der Bibliothek darf {{man}} nicht essen. Gestern war {{niemand}} da, und ich habe {{nichts}} gefunden."
     translation: { en: "You are not allowed to eat in the library. Yesterday nobody was there, and I found nothing.", ru: "В библиотеке нельзя есть. Вчера там никого не было, и я ничего не нашёл.", uk: "У бібліотеці не можна їсти. Учора там нікого не було, і я нічого не знайшов." }
-    explain: { en: "man is a subject German cannot leave out, and it takes the er-form of the verb. niemand and nichts already carry the negation themselves, so no second negative word joins them — ich habe nichts gefunden, never ich habe nicht nichts gefunden.", ru: "man — подлежащее, которое немецкий опустить не может, и глагол при нём стоит в форме er. niemand и nichts уже содержат отрицание сами по себе, поэтому второе отрицание к ним не добавляется: ich habe nichts gefunden, а не «я ничего не нашёл» с двумя отрицаниями, как по-русски.", uk: "man — підмет, який німецька опустити не може, і дієслово при ньому стоїть у формі er. niemand і nichts уже містять заперечення самі по собі, тому друге заперечення до них не додається: ich habe nichts gefunden, а не «я нічого не знайшов» із двома запереченнями, як українською." }
+    explain: { en: 'Man means "people in general", and the verb has the form for er: man darf. Niemand is "nobody" and nichts "nothing". They are negative already, so you do not add nicht: Ich habe nichts gefunden.', ru: 'Man — это «люди вообще», глагол стоит в форме для er: man darf. Niemand — «никто», nichts — «ничего». По-русски добавляют ещё и «не», а по-немецки nicht здесь не нужно: Ich habe nichts gefunden.', uk: 'Man — це «люди взагалі», дієслово стоїть у формі для er: man darf. Niemand — «ніхто», nichts — «нічого». Українською додають ще й «не», а німецькою nicht тут не потрібне: Ich habe nichts gefunden.' }
 
   - id: besitz-annas-auto
     outcomes: [besitz-ausdruecken]
@@ -495,7 +521,7 @@ items:
     key_tokens: ["Annas", "von"]
     revision: 2
     accept: ["Das ist das Auto von Anna."]
-    explain: { en: "A name takes a plain -s and no apostrophe: Annas Auto, not Anna's Auto. The possessor comes first, exactly as in English. The spoken alternative von + dative is equally correct and is accepted here.", ru: "К имени добавляется просто -s, без апострофа: Annas Auto, а не Anna's Auto. Владелец стоит впереди. Разговорный вариант von + датив столь же правилен и здесь тоже принимается.", uk: "До імені додається просто -s, без апострофа: Annas Auto, а не Anna's Auto. Власник стоїть попереду. Розмовний варіант von + давальний так само правильний і тут теж приймається." }
+    explain: { en: 'The name comes first and ends in -s, without an apostrophe: Annas Auto. You can also say das Auto von Anna.', ru: 'Имя стоит впереди и оканчивается на -s, без апострофа: Annas Auto. Можно сказать и das Auto von Anna.', uk: 'Ім''я стоїть попереду й закінчується на -s, без апострофа: Annas Auto. Можна сказати й das Auto von Anna.' }
 
   # --- freunde-feste ---
   - id: freunde-einladen-uebersetzen
@@ -507,7 +533,7 @@ items:
     prompt_uk: "Не хочеш прийти в суботу до мене на вечірку?"
     answer: "Möchtest du am Samstag zu meiner Party kommen?"
     accept: ["Hast du am Samstag Lust, zu meiner Party zu kommen?"]
-    explain: { en: "Möchtest du …? is the standard, friendly invitation. zu + dative for going to somebody's event: zu meiner Party. The Lust-haben version is a common alternative and is accepted here.", ru: "Möchtest du …? — стандартное дружеское приглашение. zu + датив, когда идут на чьё-то мероприятие: zu meiner Party. Вариант с Lust haben распространён не меньше и здесь тоже принимается.", uk: "Möchtest du …? — стандартне дружнє запрошення. zu + давальний, коли йдуть на чийсь захід: zu meiner Party. Варіант із Lust haben поширений не менше й тут теж приймається." }
+    explain: { en: 'A friendly invitation begins with Möchtest du …? or Hast du Lust …? To somebody''s party is zu with the dative: zu meiner Party.', ru: 'Друзей приглашают словами Möchtest du …? или Hast du Lust …? «Ко мне на вечеринку» — zu с Dativ: zu meiner Party.', uk: 'Друзів запрошують словами Möchtest du …? або Hast du Lust …? «До мене на вечірку» — zu з Dativ: zu meiner Party.' }
 
   - id: freunde-absprachen-hoeren
     outcomes: [absprachen-aushandeln]
@@ -525,7 +551,7 @@ items:
     options: ["Einen Kuchen.", "Den Salat.", "Die Getränke."]
     correct: 0
     translation: { en: "What is Ben bringing?", ru: "Что принесёт Бен?", uk: "Що принесе Бен?" }
-    explain: { en: "Ben says of himself: Ich kann einen Kuchen backen. The salad is Mia's and the drinks are Jonas's — the trap is that Ben is the one who mentions the drinks, but he is reporting what Jonas said.", ru: "О себе Бен говорит: Ich kann einen Kuchen backen. Салат — на Мие, напитки — на Йонасе; ловушка в том, что о напитках говорит именно Бен, но он лишь передаёт слова Йонаса.", uk: "Про себе Бен каже: Ich kann einen Kuchen backen. Салат — на Мії, напої — на Йонасі; пастка в тому, що про напої говорить саме Бен, але він лише передає слова Йонаса." }
+    explain: { en: 'Ben says: Ich kann einen Kuchen backen. Mia is bringing the salad. Ben also mentions the drinks, but it is Jonas who is buying them.', ru: 'Бен говорит: Ich kann einen Kuchen backen. Салат принесёт Мия. О напитках тоже говорит Бен, но покупает их Йонас.', uk: 'Бен каже: Ich kann einen Kuchen backen. Салат принесе Мія. Про напої теж каже Бен, але купує їх Йонас.' }
 
   # --- lernen-verstehen ---
   - id: lernen-kursanweisung-hoeren
@@ -541,9 +567,10 @@ items:
     options: ["Zu zweit einen Text lesen und fünf Fragen schreiben.", "Allein die Hausaufgabe machen.", "Fünf Fragen aus der Hausaufgabe beantworten."]
     correct: 0
     translation: { en: "What should the participants do now?", ru: "Что участникам нужно сделать сейчас?", uk: "Що учасникам потрібно зробити зараз?" }
-    explain: { en: "zu zweit means in pairs, not alone. The two tasks are lesen and schreiben; the homework is explicitly pushed to next week — erst nächste Woche — so it is not part of what to do now.", ru: "zu zweit значит «в парах», а не в одиночку. Задания два: lesen и schreiben; домашнее задание прямо перенесено на следующую неделю — erst nächste Woche — и в текущую работу не входит.", uk: "zu zweit означає «в парах», а не наодинці. Завдань два: lesen і schreiben; домашнє завдання прямо перенесено на наступний тиждень — erst nächste Woche — і в поточну роботу не входить." }
+    explain: { en: 'The teacher says: Arbeiten Sie bitte zu zweit. Zu zweit means "in pairs". Now they read the text and write five questions. The homework comes next week: erst nächste Woche.', ru: 'Учительница говорит: arbeiten Sie bitte zu zweit. Zu zweit значит «вдвоём, в парах». Сейчас нужно прочитать текст и написать пять вопросов. Домашнее задание будет только на следующей неделе: erst nächste Woche.', uk: 'Учителька каже: arbeiten Sie bitte zu zweit. Zu zweit означає «удвох, у парах». Зараз треба прочитати текст і написати п''ять запитань. Домашнє завдання буде лише наступного тижня: erst nächste Woche.' }
 
   - id: lernen-nachfragen-uebersetzen
+    revision: 2
     outcomes: [nachfragen-klaeren]
     type: translate
     focus: indirekte-frage
@@ -552,8 +579,10 @@ items:
     prompt_ru: "Не могли бы Вы сказать мне, что означает это слово?"
     prompt_uk: "Чи не могли б Ви сказати мені, що означає це слово?"
     answer: "Können Sie mir sagen, was dieses Wort bedeutet?"
+    accept:
+      - "Könnten Sie mir sagen, was dieses Wort bedeutet?"
     key_tokens: ["was", "bedeutet"]
-    explain: { en: "Built into a longer sentence, a question stops being a question in its word order: the verb leaves position 2 and goes to the end. Was bedeutet dieses Wort? on its own becomes …, was dieses Wort bedeutet.", ru: "Встроенный в более длинное предложение вопрос перестаёт быть вопросом по порядку слов: глагол уходит со второго места в конец. Отдельный вопрос Was bedeutet dieses Wort? превращается в …, was dieses Wort bedeutet.", uk: "Вбудоване в довше речення питання перестає бути питанням за порядком слів: дієслово йде з другого місця в кінець. Окреме питання Was bedeutet dieses Wort? перетворюється на …, was dieses Wort bedeutet." }
+    explain: { en: 'After Können Sie mir sagen the question becomes a subordinate clause, so its verb stands at the end: was dieses Wort bedeutet. Only the direct question is Was bedeutet dieses Wort?', ru: 'После Können Sie mir sagen вопрос становится придаточным, и глагол стоит в конце: was dieses Wort bedeutet. Порядок Was bedeutet dieses Wort? бывает только в прямом вопросе.', uk: 'Після Können Sie mir sagen питання стає підрядним, і дієслово стоїть у кінці: was dieses Wort bedeutet. Порядок Was bedeutet dieses Wort? буває лише в прямому питанні.' }
 
   # --- aemter-dienstleistungen ---
   - id: aemter-formular-mc
@@ -563,9 +592,10 @@ items:
     options: ["Kowalska", "Maria", "Polen"]
     correct: 0
     translation: { en: "A form has these fields. Your name is Maria Kowalska and you are from Poland. What goes in the Familienname field?", ru: "В формуляре есть такие поля. Вас зовут Мария Ковальская, вы из Польши. Что вписать в поле Familienname?", uk: "У формулярі є такі поля. Вас звати Марія Ковальська, ви з Польщі. Що вписати в поле Familienname?" }
-    explain: { en: "Familienname is the surname and Vorname the first name — the pair worth memorising, since German forms put the surname first and the words look nothing like each other. Polen would belong under Staatsangehörigkeit.", ru: "Familienname — фамилия, Vorname — имя; эту пару стоит запомнить, потому что в немецких формулярах фамилия идёт первой, а сами слова ничем не похожи. Polen относилось бы к полю Staatsangehörigkeit.", uk: "Familienname — прізвище, Vorname — ім'я; цю пару варто запам'ятати, бо в німецьких формулярах прізвище йде першим, а самі слова нічим не схожі. Polen стосувалося б поля Staatsangehörigkeit." }
+    explain: { en: 'Familienname is the surname and Vorname the first name. Polen has to do with the field Staatsangehörigkeit, "nationality".', ru: 'Familienname — фамилия, Vorname — имя. Страна относится к полю Staatsangehörigkeit («гражданство»).', uk: 'Familienname — прізвище, Vorname — ім''я. Країна стосується поля Staatsangehörigkeit («громадянство»).' }
 
   - id: aemter-anliegen-uebersetzen
+    revision: 2
     outcomes: [anliegen-nennen]
     type: translate
     focus: hoeflich-konjunktiv
@@ -574,8 +604,14 @@ items:
     prompt_ru: "Не могли бы Вы мне помочь? Я хотел бы зарегистрироваться."
     prompt_uk: "Чи не могли б Ви мені допомогти? Я хотів би зареєструватися."
     answer: "Könnten Sie mir bitte helfen? Ich möchte mich anmelden."
-    key_tokens: ["Könnten", "möchte"]
-    explain: { en: "Two polite chunks side by side: könnten Sie for the request and ich möchte for what you want. helfen takes the dative — mir, not mich — while sich anmelden is reflexive, so the mich in the second sentence belongs to the verb and is not the object of möchte.", ru: "Две вежливые формулы рядом: könnten Sie для просьбы и ich möchte для желания. helfen требует датива — mir, а не mich, — тогда как sich anmelden возвратный, поэтому mich во втором предложении принадлежит глаголу, а не является дополнением при möchte.", uk: "Дві ввічливі формули поруч: könnten Sie для прохання та ich möchte для бажання. helfen вимагає давального — mir, а не mich, — тоді як sich anmelden зворотний, тому mich у другому реченні належить дієслову, а не є додатком при möchte." }
+    accept:
+      - "Könnten Sie mir bitte helfen? Ich würde mich gern anmelden."
+      - "Könnten Sie mir bitte helfen? Ich würde mich gerne anmelden."
+      - "Könnten Sie mir helfen, bitte? Ich möchte mich anmelden."
+      - "Könnten Sie mir helfen, bitte? Ich würde mich gern anmelden."
+      - "Könnten Sie mir helfen, bitte? Ich würde mich gerne anmelden."
+    key_tokens: ["Könnten", "möchte", "würde"]
+    explain: { en: 'Könnten Sie …? is a polite request, and ich möchte a polite wish. After helfen the person is in the dative: mir. "To register" is sich anmelden, and with ich you need mich.', ru: 'Könnten Sie …? — вежливая просьба, ich möchte — вежливое желание. После helfen человек стоит в Dativ: mir. «Зарегистрироваться» — sich anmelden, с ich нужно mich.', uk: 'Könnten Sie …? — ввічливе прохання, ich möchte — ввічливе бажання. Після helfen людина стоїть у Dativ: mir. «Зареєструватися» — sich anmelden, з ich потрібно mich.' }
 
   # --- verben-mit-kasus ---
   - id: rektion-akkusativ-dativ-luecke
@@ -585,7 +621,7 @@ items:
     instruction: { en: "Fill in mein- in the form the verb demands.", ru: "Вставьте mein- в той форме, которой требует глагол.", uk: "Вставте mein- у тій формі, якої вимагає дієслово." }
     text: "Am Abend rufe ich {{meinen}} Vater an. Danach helfe ich {{meiner}} Mutter."
     translation: { en: "In the evening I call my father. Afterwards I help my mother.", ru: "Вечером я звоню отцу. Потом я помогаю маме.", uk: "Увечері я дзвоню батькові. Потім я допомагаю мамі." }
-    explain: { en: "The verb, not the person, picks the case. anrufen is an ordinary accusative verb, so it is meinen Vater; helfen belongs to the smaller group of dative verbs, so it is meiner Mutter. English marks neither, which is why both frames have to be stored with their verbs rather than worked out.", ru: "Падеж выбирает глагол, а не человек. anrufen — обычный глагол с Akkusativ, поэтому meinen Vater; helfen входит в меньшую группу дативных глаголов, поэтому meiner Mutter. Русский подсказывает неверно в первой половине («звонить кому?»), поэтому оба управления запоминают вместе с глаголами, а не выводят.", uk: "Відмінок обирає дієслово, а не людина. anrufen — звичайне дієслово з Akkusativ, тому meinen Vater; helfen входить до меншої групи давальних дієслів, тому meiner Mutter. Українська підказує неправильно в першій половині («дзвонити кому?»), тому обидва керування запам'ятовують разом із дієсловами, а не виводять." }
+    explain: { en: 'After anrufen the person is in the accusative: meinen Vater. After helfen the person is in the dative: meiner Mutter. You have to learn the case together with the verb.', ru: 'После anrufen стоит Akkusativ: meinen Vater, хотя по-русски «звонить отцу». После helfen стоит Dativ: meiner Mutter, как и по-русски «помогать маме». Падеж заучивают вместе с глаголом.', uk: 'Після anrufen стоїть Akkusativ: meinen Vater, хоча українською «дзвонити батькові». Після helfen стоїть Dativ: meiner Mutter, як і українською «допомагати мамі». Відмінок заучують разом із дієсловом.' }
 
   - id: rektion-verbchunk-uebersetzen
     outcomes: [verbchunk-nennen]
@@ -598,7 +634,7 @@ items:
     answer: "Wir warten auf den Bus und sprechen über die Reise."
     accept: ["Wir warten auf den Bus, und wir sprechen über die Reise."]
     key_tokens: ["den", "die"]
-    explain: { en: "Both prepositions arrived with their verbs, so neither case is chosen in the sentence: warten auf is accusative (auf den Bus) and sprechen über is accusative too (über die Reise). auf and über alternate only as prepositions of place; inside a verb chunk the case was settled when the chunk was learnt, and nothing here is going anywhere.", ru: "Оба предлога пришли вместе со своими глаголами, поэтому падеж внутри предложения не выбирается: warten auf требует Akkusativ (auf den Bus), и sprechen über тоже требует Akkusativ (über die Reise). Предлоги auf и über чередуют падежи только как предлоги места; внутри глагольного куска падеж решён в момент заучивания, а движения здесь нет никакого.", uk: "Обидва прийменники прийшли разом зі своїми дієсловами, тому відмінок усередині речення не обирається: warten auf вимагає Akkusativ (auf den Bus), і sprechen über теж вимагає Akkusativ (über die Reise). Прийменники auf та über чергують відмінки лише як прийменники місця; усередині дієслівного шматка відмінок вирішено в момент завчання, а руху тут немає жодного." }
+    explain: { en: '"To wait for" is warten auf, and "to talk about" is sprechen über. With both verbs the accusative follows: auf den Bus, über die Reise. The question wo? or wohin? does not matter here.', ru: '«Ждать» — warten auf, «говорить о» — sprechen über. С обоими глаголами стоит Akkusativ: auf den Bus, über die Reise. Вопросы wo? и wohin? здесь не помогают: падеж нужно запомнить вместе с глаголом.', uk: '«Чекати на» — warten auf, «говорити про» — sprechen über. З обома дієсловами стоїть Akkusativ: auf den Bus, über die Reise. Питання wo? і wohin? тут не допомагають: відмінок треба запам''ятати разом із дієсловом.' }
 
   # --- zeit-praepositionen ---
   - id: zeit-um-am-im-luecke
@@ -608,7 +644,7 @@ items:
     instruction: { en: "Fill in the time preposition — merged with the article where German merges the two.", ru: "Вставьте предлог времени — слитно с артиклем там, где немецкий их сливает.", uk: "Вставте прийменник часу — злито з артиклем там, де німецька їх зливає." }
     text: "{{Am}} Montag beginnt der Kurs {{um}} neun Uhr, und {{im}} Juli ist Pause."
     translation: { en: "On Monday the course begins at nine o'clock, and in July there is a break.", ru: "В понедельник курс начинается в девять часов, а в июле перерыв.", uk: "У понеділок курс починається о дев'ятій годині, а в липні перерва." }
-    explain: { en: "Three kinds of time, three prepositions: a weekday takes an (contracted to am), a clock time takes um, a month takes in (contracted to im). English pairs them differently — on, at, in — and 'at the weekend' shows the pairing is not reliable, so the question to ask is what kind of time is being named, not which English word was used.", ru: "Три типа времени — три предлога: день недели берёт an (слитно am), время по часам — um, месяц — in (слитно im). Русское «в» стоит во всех трёх случаях, поэтому подсказки от перевода нет вовсе: спрашивать надо не «как это по-русски», а какого типа названо время.", uk: "Три типи часу — три прийменники: день тижня бере an (злито am), час за годинником — um, місяць — in (злито im). Українська допомагає лише наполовину: «о дев'ятій» має своє «о», а «у понеділок» і «у липні» користуються одним «у» — саме на цій парі й виникають помилки." }
+    explain: { en: 'With days you use am: am Montag. With clock times you use um: um neun Uhr. With months you use im: im Juli.', ru: 'С днями недели употребляется am: am Montag. С временем по часам — um: um neun Uhr. С месяцами — im: im Juli. По-русски во всех трёх случаях «в».', uk: 'З днями тижня вживається am: am Montag. Із часом за годинником — um: um neun Uhr. З місяцями — im: im Juli. Українською і з днями, і з місяцями стоїть «у» («у понеділок», «у липні»), а німецькою прийменники різні.' }
 
   - id: zeit-seit-uebersetzen
     outcomes: [dauer-nennen]
@@ -621,13 +657,14 @@ items:
     answer: "Wir wohnen seit drei Jahren in München."
     accept: ["Seit drei Jahren wohnen wir in München.", "Wir leben seit drei Jahren in München."]
     key_tokens: ["seit"]
-    explain: { en: "seit names a stretch that began back then and is still running, and it takes the German present tense with it — the living is going on now, so wir wohnen and not wir haben gewohnt. vor drei Jahren would date a finished event instead: vor drei Jahren sind wir umgezogen.", ru: "seit называет отрезок, который начался тогда и продолжается сейчас, и тянет за собой настоящее время: жизнь там идёт до сих пор, поэтому wir wohnen, а не wir haben gewohnt. Подсказка по-русски — слово «уже». Вариант vor drei Jahren датировал бы законченное событие: vor drei Jahren sind wir umgezogen.", uk: "seit називає відрізок, що почався тоді й триває зараз, і тягне за собою теперішній час: життя там іде досі, тому wir wohnen, а не wir haben gewohnt. Підказка українською — слово «вже». Варіант vor drei Jahren датував би завершену подію: vor drei Jahren sind wir umgezogen." }
+    explain: { en: 'You moved there three years ago and still live there. For this German uses seit with the dative and the present tense: Wir wohnen seit drei Jahren … English says "have been living", but the German Perfekt would be wrong here.', ru: 'Вы переехали туда три года назад и живёте там до сих пор. Для этого нужен seit с Dativ и настоящее время: Wir wohnen seit drei Jahren … Vor drei Jahren значит «три года назад».', uk: 'Ви переїхали туди три роки тому й живете там досі. Для цього потрібне seit із Dativ і теперішній час: Wir wohnen seit drei Jahren … Vor drei Jahren означає «три роки тому».' }
 
   # --- natur-wetter ---
   # Two tasks, both produced rather than picked, because a topic this test passes is never
   # taught again and the confusion it owns is exactly the kind a recognition item flatters:
   # a learner who has never written `es` will still recognise it in a list.
   - id: natur-es-uebersetzen
+    revision: 2
     outcomes: [wetter-beschreiben]
     type: translate
     focus: es-unpersoenlich
@@ -636,9 +673,11 @@ items:
     prompt_ru: "В ноябре здесь почти каждый день идёт дождь."
     prompt_uk: "У листопаді тут майже щодня йде дощ."
     answer: "Im November regnet es hier fast jeden Tag."
-    accept: ["Es regnet hier im November fast jeden Tag."]
+    accept:
+      - "Es regnet hier im November fast jeden Tag."
+      - "Hier regnet es im November fast jeden Tag."
     key_tokens: ["regnet", "es"]
-    explain: { en: "A German weather sentence needs a subject even though nothing can be one: es holds the slot, and with the time phrase in front it lands behind the verb — Im November regnet es. Dropping it leaves the verb with nothing to agree with, and putting der Regen there instead is not German at all.", ru: "Немецкой погодной фразе нужно подлежащее, хотя быть им нечему: es держит место, и при вынесенном вперёд обстоятельстве оно оказывается за глаголом — Im November regnet es. Опустить его нельзя: глаголу не с чем согласовываться. Поставить туда der Regen — тоже не по-немецки, хотя русское «дождь идёт» именно это и подсказывает.", uk: "Німецькій погодній фразі потрібен підмет, хоча бути ним нема чому: es тримає місце, і за винесеної вперед обставини воно опиняється за дієсловом — Im November regnet es. Опустити його не можна: дієслову немає з чим узгоджуватися. Поставити туди der Regen — теж не по-німецьки, хоча українське «дощ іде» саме це й підказує." }
+    explain: { en: '"It rains" is es regnet, and es cannot be left out. If you begin with Im November, the verb comes second and es third: Im November regnet es.', ru: '«Идёт дождь» — es regnet, и es опускать нельзя. Если начать с Im November, глагол идёт вторым, а es третьим: Im November regnet es.', uk: '«Іде дощ» — es regnet, і es пропускати не можна. Якщо почати з Im November, дієслово йде другим, а es третім: Im November regnet es.' }
 
   - id: natur-praedikativ-luecke
     outcomes: [wetter-beschreiben]
@@ -647,4 +686,4 @@ items:
     instruction: { en: "Fill in the adjective in the form its position requires: kalt, warm.", ru: "Вставьте прилагательное в форме, которой требует его позиция: kalt, warm.", uk: "Вставте прикметник у формі, якої вимагає його позиція: kalt, warm." }
     text: "Gestern war es sehr {{kalt}}, aber heute haben wir einen {{warmen}} Tag."
     translation: { en: "Yesterday it was very cold, but today we are having a warm day.", ru: "Вчера было очень холодно, а сегодня у нас тёплый день.", uk: "Учора було дуже холодно, а сьогодні в нас теплий день." }
-    explain: { en: "After war the adjective is bare — kalt, no ending, ever. In front of Tag it must be declined, and einen is accusative masculine, so the ending is -en: einen warmen Tag. Position decides, not meaning.", ru: "После war прилагательное голое — kalt, без окончания, всегда. Перед Tag оно склоняется, а einen — винительный мужского рода, поэтому окончание -en: einen warmen Tag. Решает позиция, а не смысл: по-русски окончание есть и в «было холодно» нет, и в «тёплый день» есть — совпадение случайное.", uk: "Після war прикметник голий — kalt, без закінчення, завжди. Перед Tag він відмінюється, а einen — знахідний чоловічого роду, тому закінчення -en: einen warmen Tag. Вирішує позиція, а не зміст." }
+    explain: { en: 'After war the adjective has no ending: kalt. Before a noun it needs one. Tag is masculine and in the accusative, so the ending is -en: einen warmen Tag.', ru: 'После war прилагательное стоит без окончания: kalt. Перед существительным окончание нужно. Tag мужского рода и стоит в Akkusativ, поэтому -en: einen warmen Tag.', uk: 'Після war прикметник стоїть без закінчення: kalt. Перед іменником закінчення потрібне. Tag чоловічого роду і стоїть в Akkusativ, тому -en: einen warmen Tag.' }

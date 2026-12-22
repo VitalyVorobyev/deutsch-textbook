@@ -13,7 +13,7 @@ items:
     prompt: "Nina und ich: ___"
     options: ["Wir sehen uns morgen.", "Wir sehen sich morgen.", "Wir sehen einander uns morgen."]
     correct: 0
-    explain: {en: "The plural subject wir contains two people acting on each other, so the reciprocal object has the familiar form uns. German does not add einander as well. The form is identical to reflexive uns; the two-person situation supplies the reciprocal meaning.", ru: "Подлежащее wir включает двух людей, действующих друг на друга, поэтому взаимное дополнение имеет знакомую форму uns. Добавлять ещё einander не нужно. Форма совпадает с возвратным uns; взаимный смысл задаёт ситуация с двумя участниками.", uk: "Підмет wir охоплює двох людей, які діють одне на одного, тому взаємний додаток має знайому форму uns. Додавати ще einander не треба. Форма збігається зі зворотним uns; взаємний зміст задає ситуація з двома учасниками."}
+    explain: {en: 'For wir the pronoun is uns, and it can mean "each other": Wir sehen uns morgen. Sich does not go with wir. Einander also means "each other", so you do not use it together with uns.', ru: 'Для wir нужно местоимение uns, и оно может значить «друг друга»: Wir sehen uns morgen. Sich с wir не сочетается. Einander тоже значит «друг друга», поэтому вместе с uns его не ставят.', uk: 'Для wir потрібен займенник uns, і він може означати «одне одного»: Wir sehen uns morgen. Sich із wir не поєднується. Einander теж означає «одне одного», тому разом із uns його не ставлять.'}
   - id: mc-reflexiv-oder-reziprok
     outcomes: [beziehungen-reziprok-beschreiben]
     type: mc
@@ -22,23 +22,24 @@ items:
     prompt: "Welche Situation ist reziprok?"
     options: ["Mara wäscht sich.", "Mara und Leo schreiben sich jeden Tag.", "Leo rasiert sich."]
     correct: 1
-    explain: {en: "Mara and Leo can send messages in both directions, so sich means each other. With one singular person, wäscht sich and rasiert sich can only mean that the action returns to that same person.", ru: "Мара и Лео могут писать в обе стороны, поэтому sich значит «друг другу». При одном человеке wäscht sich и rasiert sich могут означать только действие, направленное на самого себя.", uk: "Мара й Лео можуть писати в обидва боки, тому sich означає «одне одному». За одного учасника wäscht sich і rasiert sich можуть означати лише дію, спрямовану на себе."}
+    explain: {en: 'Mara and Leo are two people, and each writes to the other, so sich means "each other". In the other two sentences there is only one person: Mara washes herself and Leo shaves himself.', ru: 'Мара и Лео пишут друг другу, поэтому sich здесь значит «друг другу». В двух других предложениях человек один: Мара моется, Лео бреется.', uk: 'Мара й Лео пишуть одне одному, тому sich тут означає «одне одному». У двох інших реченнях людина одна: Мара миється, Лео голиться.'}
   - id: cloze-uns-sich
     outcomes: [beziehungen-reziprok-beschreiben]
     type: cloze
     focus: reziprokpronomen
     instruction: {en: "Complete the reciprocal pronouns.", ru: "Вставьте взаимные местоимения.", uk: "Вставте взаємні займенники."}
     text: "Wir kennen {{uns}} seit dem Deutschkurs. Die beiden Familien besuchen {{sich}} oft."
-    explain: {en: "First person plural uses uns; third person plural uses sich. Both sentences describe a relationship running in both directions, not two separate acts of self-contact.", ru: "Первое лицо множественного числа требует uns, третье — sich. Оба предложения описывают отношение в двух направлениях, а не отдельные действия каждого на самого себя.", uk: "Перша особа множини потребує uns, третя — sich. Обидва речення описують взаємні стосунки, а не окремі дії кожного щодо себе."}
+    explain: {en: 'Wir needs uns. Die beiden Familien means "they", so the pronoun is sich. Both mean "each other" here: we know each other, the families visit each other.', ru: 'Для wir нужно uns. Die beiden Familien — это «они», поэтому sich. Здесь оба местоимения значат «друг друга»: мы знаем друг друга, семьи навещают друг друга.', uk: 'Для wir потрібне uns. Die beiden Familien — це «вони», тому sich. Тут обидва займенники означають «одне одного»: ми знаємо одне одного, родини відвідують одна одну.'}
   - id: translate-helfen
     outcomes: [beziehungen-reziprok-beschreiben]
     type: translate
     focus: reziprokpronomen
-    instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
+    instruction: {en: "Translate into German. Use uns or sich.", ru: "Переведите на немецкий. Используйте uns или sich.", uk: "Перекладіть німецькою. Використайте uns або sich."}
     prompt_en: "We help each other before the party."
     prompt_ru: "Перед праздником мы помогаем друг другу."
     prompt_uk: "Перед святом ми допомагаємо одне одному."
     answer: "Vor dem Fest helfen wir uns."
     accept: ["Wir helfen uns vor dem Fest."]
     key_tokens: ["helfen", "uns"]
-    explain: {en: "helfen governs the dative, but first-person plural uns has the same form in accusative and dative. The reciprocal meaning comes from the plural group and the two-way help; do not invent a separate German word for each other.", ru: "helfen требует Dativ, но у первого лица множественного числа форма uns одинакова в Akkusativ и Dativ. Взаимный смысл создают группа и помощь в обе стороны; отдельного обязательного слова для «друг другу» здесь нет.", uk: "helfen потребує Dativ, але в першій особі множини форма uns однакова в Akkusativ і Dativ. Взаємний зміст створюють група й допомога в обидва боки; окремого обов'язкового слова для «одне одному» тут немає."}
+    revision: 2
+    explain: {en: '"Each other" with wir is uns. Helfen requires the dative, but for wir the dative and the accusative have the same form. If you begin with Vor dem Fest, the verb comes next.', ru: '«Друг другу» при wir — это uns. Helfen требует Dativ, но у wir формы Dativ и Akkusativ совпадают. Если начать с Vor dem Fest, дальше идёт глагол.', uk: '«Одне одному» при wir — це uns. Helfen вимагає Dativ, але у wir форми Dativ і Akkusativ збігаються. Якщо почати з Vor dem Fest, далі йде дієслово.'}

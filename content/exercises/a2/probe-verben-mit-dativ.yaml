@@ -23,7 +23,7 @@ items:
     answer: "Die Suppe schmeckt meinen Eltern."
     accept: ["Meinen Eltern schmeckt die Suppe.", "Die Suppe schmeckt meinen Eltern gut."]
     key_tokens: ["schmeckt", "meinen", "Eltern"]
-    explain: {en: "schmecken makes the food the subject and the experiencer dative: meinen Eltern. English reverses that relation; the German verb decides the case.", ru: "У schmecken еда становится подлежащим, а тот, кому она нравится, — Dativ: meinen Eltern. Немецкий падеж задаёт сам глагол.", uk: "У schmecken їжа стає підметом, а той, кому вона смакує, — Dativ: meinen Eltern. Німецький відмінок задає саме дієслово."}
+    explain: {en: 'With schmecken the food is the subject, and the person who likes it is in the dative: meinen Eltern. English turns this around: "My parents like …".', ru: 'При schmecken подлежащее — еда, а тот, кому она нравится, стоит в Dativ: meinen Eltern. Так же строится и русское «нравиться (кому?)».', uk: 'При schmecken підмет — їжа, а той, кому вона смакує, стоїть у Dativ: meinen Eltern. Так само будується й українське «смакувати (кому?)».'}
   - id: variant-b
     outcomes: [dativ-verben]
     type: translate
@@ -34,7 +34,7 @@ items:
     prompt_uk: "Ти можеш допомогти нашому сусідові з коробкою?"
     answer: "Kannst du unserem Nachbarn mit der Kiste helfen?"
     key_tokens: ["unserem", "Nachbarn", "helfen"]
-    explain: {en: "helfen governs the dative: unser Nachbar becomes unserem Nachbarn. mit independently governs the dative too: mit der Kiste.", ru: "helfen требует Dativ: unser Nachbar превращается в unserem Nachbarn. mit отдельно тоже требует Dativ: mit der Kiste.", uk: "helfen вимагає Dativ: unser Nachbar перетворюється на unserem Nachbarn. mit окремо теж вимагає Dativ: mit der Kiste."}
+    explain: {en: 'helfen requires the dative: unser Nachbar → unserem Nachbarn. Der Nachbar gets -n in every case except the nominative singular. Mit also requires the dative: mit der Kiste.', ru: 'helfen требует Dativ: unser Nachbar → unserem Nachbarn. Слово der Nachbar получает -n во всех падежах, кроме Nominativ единственного числа. Mit тоже требует Dativ: mit der Kiste.', uk: 'helfen вимагає Dativ: unser Nachbar → unserem Nachbarn. Слово der Nachbar отримує -n в усіх відмінках, крім Nominativ однини. Mit теж вимагає Dativ: mit der Kiste.'}
   - id: variant-c
     outcomes: [dativ-verben]
     type: translate
@@ -45,4 +45,4 @@ items:
     prompt_uk: "Велосипед належить моїй сестрі."
     answer: "Das Fahrrad gehört meiner Schwester."
     key_tokens: ["gehört", "meiner", "Schwester"]
-    explain: {en: "gehören asks wem?, so the owner is dative: meiner Schwester. The bicycle remains the nominative subject.", ru: "gehören отвечает на wem?, поэтому владелец стоит в Dativ: meiner Schwester. Велосипед остаётся подлежащим в Nominativ.", uk: "gehören відповідає на wem?, тому власник стоїть у Dativ: meiner Schwester. Велосипед лишається підметом у Nominativ."}
+    explain: {en: 'gehören requires the dative for the owner: meine Schwester → meiner Schwester. The bicycle is the subject and stays in the nominative.', ru: 'При gehören владелец стоит в Dativ, как и в русском «принадлежать (кому?)»: meine Schwester → meiner Schwester. Велосипед — подлежащее, он стоит в Nominativ.', uk: 'При gehören власник стоїть у Dativ, як і в українському «належати (кому?)»: meine Schwester → meiner Schwester. Велосипед — підмет, він стоїть у Nominativ.'}

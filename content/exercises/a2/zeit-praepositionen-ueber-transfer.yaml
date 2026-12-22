@@ -6,16 +6,17 @@ title_de: "Transfer — Dauer im Termin- und Arbeitskontext"
 title: {en: "Transfer — durations in appointments and work", ru: "Перенос — длительность встреч и работы", uk: "Перенесення — тривалість зустрічей і роботи"}
 items:
   - id: translate-besprechung
+    revision: 2
     outcomes: [dauer-schwelle-nennen]
     type: translate
     focus: ueber-dauer
-    instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
+    instruction: {en: "Translate into German. Use über.", ru: "Переведите на немецкий. Используйте über.", uk: "Перекладіть німецькою. Вживайте über."}
     prompt_en: "The meeting lasted for over two hours."
     prompt_ru: "Совещание длилось больше двух часов."
     prompt_uk: "Нарада тривала понад дві години."
     answer: "Die Besprechung hat über zwei Stunden gedauert."
     key_tokens: ["über", "zwei", "Stunden", "gedauert"]
-    explain: {en: "The meeting is finished and crossed a two-hour threshold: über + accusative duration.", ru: "Совещание завершилось и превысило двухчасовой порог: über + длительность в Akkusativ.", uk: "Нарада завершилася й перевищила двогодинний поріг: über + тривалість в Akkusativ."}
+    explain: {en: 'Before a length of time, über means "more than": über zwei Stunden. The meeting is over, so the verb is in the Perfekt: hat … gedauert.', ru: 'Перед отрезком времени über значит «больше»: über zwei Stunden, «больше двух часов». Совещание уже закончилось, поэтому глагол стоит в Perfekt: hat … gedauert.', uk: 'Перед відрізком часу über означає «понад»: über zwei Stunden, «понад дві години». Нарада вже закінчилася, тому дієслово стоїть у Perfekt: hat … gedauert.'}
   - id: translate-arbeitsweg
     outcomes: [dauer-schwelle-nennen]
     type: translate
@@ -26,7 +27,7 @@ items:
     prompt_uk: "Сьогодні дорога на роботу тривала понад годину."
     answer: "Heute hat mein Arbeitsweg über eine Stunde gedauert."
     key_tokens: ["Heute", "Arbeitsweg", "über", "eine", "Stunde"]
-    explain: {en: "Heute can occupy position 1, so the finite hat follows immediately. über eine Stunde measures the completed duration.", ru: "Heute занимает позицию 1, поэтому спрягаемое hat идёт сразу после него. über eine Stunde измеряет завершённую длительность.", uk: "Heute займає позицію 1, тому відмінюване hat іде одразу після нього. über eine Stunde вимірює завершену тривалість."}
+    explain: {en: '"Over an hour" is über eine Stunde. The length of time stands in the accusative. Heute comes first in the sentence, so hat follows it directly: Heute hat mein Arbeitsweg …', ru: '«Больше часа» по-немецки über eine Stunde, срок стоит в Akkusativ. Предложение начинается с Heute, поэтому сразу за ним идёт hat: Heute hat mein Arbeitsweg …', uk: '«Понад годину» німецькою über eine Stunde, тривалість стоїть в Akkusativ. Речення починається з Heute, тому відразу за ним іде hat: Heute hat mein Arbeitsweg …'}
   - id: write-verspaetung
     outcomes: [dauer-schwelle-nennen]
     type: write
@@ -39,4 +40,4 @@ items:
     min_words: 12
     model_answer: "Der Zug hatte über eine Stunde Verspätung, deshalb bin ich zu spät zum Termin gekommen."
     model_translation: {en: "The train was delayed by over an hour, so I arrived late for the appointment.", ru: "Поезд опоздал больше чем на час, поэтому я поздно пришёл на встречу.", uk: "Потяг запізнився більш ніж на годину, тому я пізно прийшов на зустріч."}
-    explain: {en: "über must mean more than the stated duration, not merely during it. The model uses the common frame Verspätung haben.", ru: "über должно означать больше указанной длительности, а не просто в течение неё. В образце используется частая конструкция Verspätung haben.", uk: "über має означати понад зазначену тривалість, а не просто протягом неї. У зразку використано поширену конструкцію Verspätung haben."}
+    explain: {en: 'Check that über in your text means "more than": über eine Stunde, "over an hour". For delays German often says Verspätung haben: Der Zug hatte über eine Stunde Verspätung.', ru: 'Проверьте, что über в вашем тексте значит «больше»: über eine Stunde, «больше часа». Об опоздании поезда часто говорят Verspätung haben: Der Zug hatte über eine Stunde Verspätung.', uk: 'Перевірте, що über у вашому тексті означає «понад»: über eine Stunde, «понад годину». Про запізнення потяга часто кажуть Verspätung haben: Der Zug hatte über eine Stunde Verspätung.'}

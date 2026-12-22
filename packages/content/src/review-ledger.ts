@@ -64,7 +64,8 @@ export function fileRevision(root: string, file: string): string | undefined {
 export function loadReviewLedger(root: string): ReviewLedger {
   const path = join(root, REVIEW_LEDGER_FILE);
   if (!existsSync(path)) return { version: 1, entries: [] };
-  return reviewLedgerSchema.parse(YAML.parse(readFileSync(path, 'utf8')));
+  // A shared note is an alias, and the parser's default stops at 100 of them.
+  return reviewLedgerSchema.parse(YAML.parse(readFileSync(path, 'utf8'), { maxAliasCount: -1 }));
 }
 
 /** The review status of each file, in the order given. */
@@ -111,13 +112,30 @@ export function reviewLedgerProblems(root: string): string[] {
 /**
  * The ledger as text: rows sorted by file, so two writers produce the same bytes for the same
  * content and a diff of the file shows only the rows that changed.
+ *
+ * One hand-over writes the same note on every file it covers, up to hundreds. The first row holds
+ * the text under an anchor and the others refer to it, so the file grows by its rows and not by
+ * its notes. The anchor is the note's hash: it does not change when other notes do.
  */
 export function serializeReviewLedger(ledger: ReviewLedger): string {
   const entries = [...ledger.entries].sort((a, b) => a.file.localeCompare(b.file));
+  const doc = new YAML.Document({ version: 1, entries });
+  const first = new Map<string, YAML.Scalar>();
+  entries.forEach((entry, index) => {
+    if (!entry.note) return;
+    const path = ['entries', index, 'note'];
+    const source = first.get(entry.note);
+    if (!source) {
+      first.set(entry.note, doc.getIn(path, true) as YAML.Scalar);
+      return;
+    }
+    const anchor = `n${createHash('sha1').update(entry.note).digest('hex').slice(0, 8)}`;
+    doc.setIn(path, doc.createAlias(source, anchor));
+  });
   return (
     '# Who has read each material file, at which bytes (ADR 0014). Written by Redaktion and by\n' +
     '# `bun run review:claude`; a file with no row is a draft.\n' +
-    YAML.stringify({ version: 1, entries }, { lineWidth: 0 })
+    doc.toString({ lineWidth: 0 })
   );
 }
 

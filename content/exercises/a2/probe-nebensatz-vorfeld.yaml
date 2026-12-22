@@ -20,7 +20,7 @@ items:
     answer: "Wenn der Zug Verspätung hat, nehmen wir den Bus."
     accept: ["Wenn der Zug zu spät kommt, nehmen wir den Bus."]
     key_tokens: ["Wenn", "hat", "nehmen", "wir"]
-    explain: {en: "The wenn-clause fills position 1. The main-clause verb therefore follows the comma immediately: nehmen wir, never wir nehmen.", ru: "Придаточное с wenn занимает позицию 1. Поэтому глагол главного идёт сразу после запятой: nehmen wir, а не wir nehmen.", uk: "Підрядне з wenn займає позицію 1. Тому дієслово головного йде одразу після коми: nehmen wir, а не wir nehmen."}
+    explain: {en: 'The wenn-clause takes up the first position, so the main clause begins with its verb straight after the comma: nehmen wir, not wir nehmen.', ru: 'Придаточное с wenn занимает первое место в предложении, поэтому сразу после запятой стоит глагол главного предложения: nehmen wir, а не wir nehmen.', uk: 'Підрядне з wenn займає перше місце в реченні, тому одразу після коми стоїть дієслово головного речення: nehmen wir, а не wir nehmen.'}
   - id: variant-b
     outcomes: [nebensatz-vorfeld-stellung]
     type: translate
@@ -31,7 +31,7 @@ items:
     prompt_uk: "Оскільки я завтра працюю, сьогодні ввечері я залишаюся вдома."
     answer: "Weil ich morgen arbeite, bleibe ich heute Abend zu Hause."
     key_tokens: ["Weil", "arbeite", "bleibe"]
-    explain: {en: "arbeite closes the reason clause. That whole clause occupies position 1, so the main verb bleibe comes before its subject ich.", ru: "arbeite закрывает придаточное причины. Всё придаточное занимает позицию 1, поэтому глагол главного bleibe стоит перед подлежащим ich.", uk: "arbeite закриває підрядне причини. Усе підрядне займає позицію 1, тому дієслово головного bleibe стоїть перед підметом ich."}
+    explain: {en: 'The weil-clause ends with its verb: arbeite. The whole clause takes up the first position, so the main clause begins with the verb: bleibe ich, not ich bleibe.', ru: 'Придаточное с weil заканчивается глаголом arbeite. Всё придаточное занимает первое место, поэтому главное предложение начинается с глагола: bleibe ich, а не ich bleibe.', uk: 'Підрядне з weil закінчується дієсловом arbeite. Усе підрядне займає перше місце, тому головне речення починається з дієслова: bleibe ich, а не ich bleibe.'}
   - id: variant-c
     outcomes: [nebensatz-vorfeld-stellung]
     type: translate
@@ -42,4 +42,4 @@ items:
     prompt_uk: "Якщо Анна зателефонує, я все їй розповім."
     answer: "Wenn Anna anruft, erzähle ich ihr alles."
     key_tokens: ["Wenn", "anruft", "erzähle", "ich"]
-    explain: {en: "anruft closes the fronted subordinate clause; erzähle must then be the first word after the comma, followed by ich.", ru: "anruft закрывает вынесенное придаточное; затем первым словом после запятой обязан быть erzähle, а уже за ним ich.", uk: "anruft закриває винесене підрядне; далі першим словом після коми має бути erzähle, а вже за ним ich."}
+    explain: {en: 'In the wenn-clause the verb stands at the end, and the prefix is not separated: anruft. After the comma the main clause begins with its verb: erzähle ich.', ru: 'В придаточном с wenn глагол стоит в самом конце, и приставка не отделяется: anruft. После запятой главное предложение начинается с глагола: erzähle ich.', uk: 'У підрядному з wenn дієслово стоїть у самому кінці, і префікс не відокремлюється: anruft. Після коми головне речення починається з дієслова: erzähle ich.'}

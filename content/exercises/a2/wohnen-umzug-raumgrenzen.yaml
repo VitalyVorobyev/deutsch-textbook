@@ -12,7 +12,7 @@ items:
     prompt: "Die neue Wohnung liegt ___ des Zentrums."
     options: ["außerhalb", "gegen", "um"]
     correct: 0
-    explain: {en: "The flat lies beyond the centre's boundary, so außerhalb is the relevant relation and des Zentrums makes its genitive visible.", ru: "Квартира находится за границей центра, поэтому нужно außerhalb; форма des Zentrums явно показывает Genitiv.", uk: "Квартира розташована за межею центру, тому потрібне außerhalb; форма des Zentrums явно показує Genitiv."}
+    explain: {en: 'The article des is genitive, and of these three words only außerhalb is followed by the genitive. Außerhalb des Zentrums means "outside the centre". Gegen and um need the accusative.', ru: 'Артикль des — это Genitiv, а из трёх слов его требует только außerhalb. Außerhalb des Zentrums значит «за пределами центра». После gegen и um нужен Akkusativ.', uk: 'Артикль des — це Genitiv, а з трьох слів його вимагає лише außerhalb. Außerhalb des Zentrums означає «за межами центру». Після gegen і um потрібен Akkusativ.'}
   - id: cloze-gegen
     revision: 2
     outcomes: [wohnung-beschreiben]
@@ -20,7 +20,7 @@ items:
     focus: raumgrenze-pfad
     instruction: {en: "Build the phrase from the words in brackets, in the right case.", ru: "Составьте сочетание из слов в скобках в нужном падеже.", uk: "Складіть сполучення зі слів у дужках у потрібному відмінку."}
     text: "Beim Tragen stößt der Schrank {{gegen die Wand}}. (gegen + die Wand)"
-    explain: {en: "gegen points towards contact and always governs the accusative: die Wand stays die Wand.", ru: "gegen направляет к контакту и всегда требует Akkusativ: die Wand сохраняет форму die Wand.", uk: "gegen спрямовує до контакту й завжди потребує Akkusativ: die Wand зберігає форму die Wand."}
+    explain: {en: 'gegen means here that the wardrobe hits the wall. It is always followed by the accusative. With a feminine noun the article does not change: gegen die Wand.', ru: 'gegen здесь значит, что шкаф ударяется о стену. После него всегда стоит Akkusativ. У женского рода артикль при этом не меняется: gegen die Wand.', uk: 'gegen тут означає, що шафа вдаряється об стіну. Після нього завжди стоїть Akkusativ. У жіночого роду артикль при цьому не змінюється: gegen die Wand.'}
   - id: cloze-um-herum
     revision: 2
     outcomes: [wohnung-beschreiben]
@@ -28,7 +28,7 @@ items:
     focus: raumgrenze-pfad
     instruction: {en: "Build the full frame from the words in brackets, in the right case.", ru: "Составьте полную рамку из слов в скобках в нужном падеже.", uk: "Складіть повну рамку зі слів у дужках у потрібному відмінку."}
     text: "Wir gehen {{um den Park herum}}, weil der direkte Weg gesperrt ist. (um … herum + der Park)"
-    explain: {en: "um opens the frame, herum closes it, and the masculine object shows the accusative as den Park.", ru: "um открывает рамку, herum закрывает её, а мужской род показывает Akkusativ формой den Park.", uk: "um відкриває рамку, herum закриває її, а чоловічий рід показує Akkusativ формою den Park."}
+    explain: {en: 'um stands before the noun and herum after it. Um requires the accusative, so der Park becomes den Park: um den Park herum.', ru: 'um стоит перед существительным, а herum после него. Um требует Akkusativ, поэтому der Park → den Park: um den Park herum.', uk: 'um стоїть перед іменником, а herum після нього. Um вимагає Akkusativ, тому der Park → den Park: um den Park herum.'}
   - id: mc-kein-wechselkasus
     outcomes: [wohnung-beschreiben]
     type: mc
@@ -37,4 +37,4 @@ items:
     prompt: "Welche Form ist richtig?"
     options: ["Wir fahren außerhalb des Zentrums.", "Wir fahren außerhalb den Zentrum.", "Wir fahren außerhalb dem Zentrum."]
     correct: 0
-    explain: {en: "außerhalb governs the genitive even though the sentence contains movement. Its relation fixes the case independently of Wo/Wohin.", ru: "außerhalb требует Genitiv, хотя в предложении есть движение. Падеж задаёт сама конструкция, независимо от Wo/Wohin.", uk: "außerhalb потребує Genitiv, хоча в реченні є рух. Відмінок задає сама конструкція, незалежно від Wo/Wohin."}
+    explain: {en: 'außerhalb is always followed by the genitive here: außerhalb des Zentrums. It is not a two-way preposition, so the question Wo? or Wohin? does not matter, even though the sentence has fahren.', ru: 'После außerhalb нужен Genitiv: außerhalb des Zentrums. Это не предлог двойного управления, поэтому вопросы Wo? и Wohin? ничего не меняют, хотя в предложении есть глагол движения fahren.', uk: 'Після außerhalb потрібен Genitiv: außerhalb des Zentrums. Це не прийменник подвійного керування, тому питання Wo? і Wohin? нічого не змінюють, хоча в реченні є дієслово руху fahren.'}

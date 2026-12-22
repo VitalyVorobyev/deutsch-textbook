@@ -11,6 +11,7 @@ arming:
   - a2/adjektive-deklination-derselbe-transfer::translate-projekt
 items:
   - id: variant-a
+    revision: 2
     outcomes: [identitaet-derselbe-ausdruecken]
     type: translate
     focus: derselbe-identitaet
@@ -19,8 +20,10 @@ items:
     prompt_ru: "На обоих письмах один и тот же адрес."
     prompt_uk: "На обох листах та сама адреса."
     answer: "Auf beiden Briefen steht dieselbe Adresse."
+    accept:
+      - "Beide Briefe haben dieselbe Adresse."
     key_tokens: ["beiden", "Briefen", "dieselbe", "Adresse"]
-    explain: {en: "One identical feminine address is the nominative subject after steht: dieselbe Adresse.", ru: "Один и тот же адрес женского рода — подлежащее при steht: dieselbe Adresse.", uk: "Та сама адреса жіночого роду — підмет при steht: dieselbe Adresse."}
+    explain: {en: 'Both letters show one and the same address, so you need derselbe. Adresse is feminine and the subject of steht: dieselbe Adresse.', ru: 'На письмах один и тот же адрес, поэтому derselbe. Adresse женского рода и здесь подлежащее при steht: dieselbe Adresse.', uk: 'На листах та сама адреса, тому derselbe. Adresse жіночого роду і тут підмет при steht: dieselbe Adresse.'}
   - id: variant-b
     outcomes: [identitaet-derselbe-ausdruecken]
     type: translate
@@ -36,7 +39,7 @@ items:
       - "Jeden Morgen nehmen wir denselben Bus."
     key_tokens: ["mit", "demselben", "denselben", "Bus"]
     revision: 2
-    explain: {en: "mit governs the dative and Bus is masculine: demselben Bus. With nehmen the bus is the accusative object: denselben Bus. The sentence means the identical service or vehicle in context.", ru: "mit требует Dativ, Bus мужского рода: demselben Bus. С nehmen автобус — прямое дополнение в Akkusativ: denselben Bus. В контексте имеется в виду один и тот же рейс или автобус.", uk: "mit потребує Dativ, Bus чоловічого роду: demselben Bus. З nehmen автобус — прямий додаток в Akkusativ: denselben Bus. У контексті мається на увазі той самий рейс або автобус."}
+    explain: {en: 'After mit the dative always follows, and Bus is masculine: mit demselben Bus. With nehmen you need the accusative: denselben Bus.', ru: 'После mit всегда стоит Dativ, а Bus мужского рода: mit demselben Bus. При nehmen нужен Akkusativ: denselben Bus.', uk: 'Після mit завжди стоїть Dativ, а Bus чоловічого роду: mit demselben Bus. При nehmen потрібен Akkusativ: denselben Bus.'}
   - id: variant-c
     outcomes: [identitaet-derselbe-ausdruecken]
     type: translate
@@ -52,4 +55,4 @@ items:
       - "Die Nachbarn haben die gleichen Tische."
     key_tokens: ["Nachbarn", "gleiche", "gleichen", "Tische"]
     revision: 2
-    explain: {en: "Separate objects can be gleich, but not derselbe. The plural Tische makes the two-object reading explicit.", ru: "Разные предметы могут быть gleich, но не derselbe. Plural Tische явно показывает два объекта.", uk: "Різні предмети можуть бути gleich, але не derselbe. Plural Tische явно показує два об'єкти."}
+    explain: {en: 'Each neighbour has a table of their own, and the tables only look the same: gleiche Tische. Dieselben Tische would mean that they share the tables.', ru: 'У каждого соседа свой стол, просто столы одинаковые: gleiche Tische. Dieselben Tische означало бы, что столы у них общие.', uk: 'У кожного сусіда свій стіл, просто столи однакові: gleiche Tische. Dieselben Tische означало б, що столи в них спільні.'}

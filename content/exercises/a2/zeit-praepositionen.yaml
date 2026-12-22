@@ -4,9 +4,9 @@ stage: geruest
 activity: core
 title_de: "Grundübung — Zeit: um, am, im, seit, ab, bis"
 title:
-  en: "Practice — which preposition does the time expression take?"
-  ru: "Практика — какой предлог берёт выражение времени?"
-  uk: "Практика — який прийменник бере вираз часу?"
+  en: "Practice — which preposition goes with the time expression?"
+  ru: "Практика — какой предлог нужен в выражении времени?"
+  uk: "Практика — який прийменник потрібен у виразі часу?"
 
 # The topic's primary practice set, so its item list is frozen once this ships.
 #
@@ -67,9 +67,9 @@ items:
         cells:
           - { answer: "in zwei Wochen" }
     explain:
-      en: "Read the rows as four questions rather than six words. A clock time takes um. A day or a part of the day takes an, contracted to am — and the weekend counts as a day. A month takes in, contracted to im. The last row is the same in doing a second job: with an amount of time it measures the distance forward from today, so in zwei Wochen is 'two weeks from now' and names no month at all. in der Nacht is the one part of the day that goes with in instead of an, and it keeps its article because die Nacht is feminine."
-      ru: "Читайте строки не как шесть слов, а как четыре вопроса. Время по часам берёт um. День и часть суток берут an, слитно am, — и выходные считаются днём. Месяц берёт in, слитно im. Последняя строка — тот же in во второй работе: с отрезком времени он отмеряет расстояние вперёд от сегодняшнего дня, поэтому in zwei Wochen значит «через две недели» и никакого месяца не называет. Русское «через» здесь не переводится отдельным словом вовсе. Исключение одно: in der Nacht — единственная часть суток с in, и артикль остаётся, потому что die Nacht женского рода."
-      uk: "Читайте рядки не як шість слів, а як чотири питання. Час за годинником бере um. День і частина доби беруть an, злито am, — і вихідні рахуються днем. Місяць бере in, злито im. Останній рядок — той самий in у другій роботі: з відрізком часу він відміряє відстань уперед від сьогодні, тож in zwei Wochen — це «через два тижні», і жодного місяця тут немає. Виняток один: in der Nacht — єдина частина доби з in, і артикль лишається, бо die Nacht жіночого роду."
+      en: 'The preposition depends on the kind of time. Clock times go with um. Days, parts of the day and the weekend go with am; the exception is in der Nacht. Months go with im. With a length of time, in counts forward from today: in zwei Wochen means "two weeks from now".'
+      ru: 'Предлог зависит от того, какое время названо. Время на часах — um. Дни, части суток и выходные — am, кроме in der Nacht. Месяцы — im. А если после in стоит отрезок времени, счёт идёт от сегодняшнего дня вперёд: in zwei Wochen значит «через две недели».'
+      uk: 'Прийменник залежить від того, який час названо. Час на годиннику — um. Дні, частини доби й вихідні — am, крім in der Nacht. Місяці — im. А якщо після in стоїть відрізок часу, лік іде від сьогодні вперед: in zwei Wochen означає «через два тижні».'
 
   - id: cloze-um-am-im
     outcomes: [zeitpunkt-nennen]
@@ -85,9 +85,9 @@ items:
       ru: "Концерт начинается в восемь часов. В пятницу у меня выходной, а в августе я еду в Кёльн."
       uk: "Концерт починається о восьмій годині. У п'ятницю в мене вихідний, а в серпні я їду до Кельна."
     explain:
-      en: "Three gaps, three types of time, and the sentence tells you which is which: a clock time (um), a weekday (am), a month (im). English is a fair guide here — at eight, on Friday, in August line up one to one with um, am, im — so the trap is not the choice itself but the habit of translating the English word instead of asking what kind of time is being named."
-      ru: "Три пропуска, три типа времени, и подсказывает сам текст: время по часам (um), день недели (am), месяц (im). Русское «в» стоит во всех трёх случаях — «в восемь», «в пятницу», «в августе», — поэтому по-русски выбирать нечего, а по-немецки выбирать приходится каждый раз заново. Спрашивайте не «как это по-немецки», а «какого типа это время»."
-      uk: "Три пропуски, три типи часу, і підказує сам текст: час за годинником (um), день тижня (am), місяць (im). Українська допомагає лише наполовину: «о восьмій» має свій прийменник, а «у п'ятницю» і «у серпні» користуються одним «у» — і саме на цій парі виникають помилки. Питайте не «як це німецькою», а «якого типу цей час»."
+      en: 'The sentence names three kinds of time: a clock time (um acht Uhr), a day of the week (am Freitag) and a month (im August). English works in the same way here: at eight, on Friday, in August.'
+      ru: 'В предложении три вида времени: время на часах (um acht Uhr), день недели (am Freitag) и месяц (im August). По-русски везде стоит «в»: «в восемь», «в пятницу», «в августе». Поэтому сначала решите, что названо: час, день или месяц.'
+      uk: 'У реченні три види часу: час на годиннику (um acht Uhr), день тижня (am Freitag) і місяць (im August). Українською і день, і місяць мають прийменник «у»: «у п''ятницю», «у серпні». Тому спочатку вирішіть, що названо: година, день чи місяць.'
 
   - id: cloze-in-abstand
     outcomes: [zeitpunkt-nennen]
@@ -103,9 +103,9 @@ items:
       ru: "Моя практика начинается в июле, то есть через четыре недели."
       uk: "Моя практика починається в липні, тобто через чотири тижні."
     explain:
-      en: "One preposition, two jobs, and only what follows it tells them apart. With a month, in names the month itself and merges with the article: im Juli. With an amount of time, the same in counts forward from today: in vier Wochen. Nothing merges there, because vier Wochen has no article to merge with."
-      ru: "Один предлог, две работы, и различает их только то, что стоит после него. С месяцем in называет сам месяц и сливается с артиклем: im Juli. С отрезком времени тот же in отсчитывает вперёд от сегодняшнего дня: in vier Wochen. Здесь сливаться не с чем — артикля нет. Русское «через» немецким предлогом не переводится: место «через» занимает in."
-      uk: "Один прийменник, дві роботи, і розрізняє їх лише те, що стоїть після нього. З місяцем in називає сам місяць і зливається з артиклем: im Juli. З відрізком часу той самий in відлічує вперед від сьогодні: in vier Wochen. Тут зливатися немає з чим — артикля немає. Українське «через» окремим прийменником не перекладається: його місце займає in."
+      en: 'Before a month you need im, that is in dem: im Juli. Before a length of time, in means "from now": in vier Wochen is "four weeks from now". There is no article here, so in stays as it is.'
+      ru: 'Перед названием месяца стоит im, то есть in dem: im Juli. Перед отрезком времени in значит «через»: in vier Wochen, «через четыре недели». Артикля здесь нет, поэтому и слитной формы нет.'
+      uk: 'Перед назвою місяця стоїть im, тобто in dem: im Juli. Перед відрізком часу in означає «через»: in vier Wochen, «через чотири тижні». Артикля тут немає, тому немає й злитої форми.'
 
   - id: mc-seit-praesens
     outcomes: [dauer-nennen]
@@ -126,9 +126,9 @@ items:
       ru: "Она живёт в Кёльне уже год."
       uk: "Вона живе в Кельні вже рік."
     explain:
-      en: "Two decisions in one short sentence. seit is the preposition for something that started back then and is still running, so vor — which means 'ago' and closes the matter — is out. And a seit phrase goes with the German present tense: the living is going on now. English pushes the other way with 'has been living', which is why the perfect version looks so plausible; German would take it to mean the living has stopped."
-      ru: "В одном коротком предложении два решения. seit — предлог для того, что началось тогда и продолжается сейчас, поэтому vor («назад», дело закрыто) отпадает. Вторая половина — время глагола: при seit немецкий держит настоящее, ведь человек живёт там и сегодня. Русское «живёт уже год» устроено так же, а вот «жила год» — это уже другой смысл, и именно его передал бы вариант с Perfekt."
-      uk: "В одному короткому реченні два рішення. seit — прийменник для того, що почалося тоді й триває зараз, тому vor («тому», справу закрито) відпадає. Друга половина — час дієслова: при seit німецька тримає теперішній, адже людина живе там і сьогодні. Українське «живе вже рік» влаштоване так само, а от «жила рік» — це вже інший зміст, і саме його передав би варіант із Perfekt."
+      en: 'She moved to Cologne a year ago and still lives there. That is what seit with the present tense says: sie wohnt seit einem Jahr. English says "has been living", so the Perfekt looks tempting, but it does not fit something that is still going on. Vor einem Jahr means "a year ago".'
+      ru: 'Она переехала в Кёльн год назад и живёт там до сих пор. Это и выражает seit с настоящим временем: sie wohnt seit einem Jahr, «живёт уже год». Perfekt здесь не подходит, потому что она там живёт и сейчас. Vor einem Jahr значит «год назад».'
+      uk: 'Вона переїхала до Кельна рік тому і живе там досі. Саме це виражає seit із теперішнім часом: sie wohnt seit einem Jahr, «живе вже рік». Perfekt тут не підходить, бо вона живе там і зараз. Vor einem Jahr означає «рік тому».'
 
   - id: cloze-seit-vor
     outcomes: [dauer-nennen]
@@ -144,9 +144,9 @@ items:
       ru: "Моя соседка работает в музее уже два года. Два года назад она там начала."
       uk: "Моя сусідка працює в музеї вже два роки. Два роки тому вона там почала."
     explain:
-      en: "The same two years twice, and the same Dativ twice — zwei Jahren either way — so the case decides nothing. What decides is whether the sentence looks at something still running or at a point that is over. The working continues, so it is seit plus a present tense; the starting happened once and is finished, so it is vor plus a past tense. The verb forms in the two halves are the visible proof of the choice."
-      ru: "Те же два года дважды и тот же Dativ дважды — zwei Jahren в обоих случаях, — так что падеж не решает ничего. Решает рамка: продолжается дело или уже закрыто. Работа идёт до сих пор — значит seit и настоящее время; начало произошло однажды и позади — значит vor и прошедшее. Проверка по-русски короткая: «уже два года» — seit, «два года назад» — vor."
-      uk: "Ті самі два роки двічі й той самий Dativ двічі — zwei Jahren в обох випадках, — тож відмінок не вирішує нічого. Вирішує рамка: справа триває чи вже закрита. Робота йде досі — отже seit і теперішній час; початок стався одного разу й позаду — отже vor і минулий. Перевірка українською коротка: «вже два роки» — seit, «два роки тому» — vor."
+      en: 'She still works at the museum, so the first sentence needs seit and the present tense: arbeitet. She started once, in the past, so the second needs vor ("ago") and the Perfekt: hat angefangen. Both prepositions are followed by the dative: zwei Jahren.'
+      ru: 'Соседка работает в музее до сих пор, поэтому в первом предложении seit и настоящее время: arbeitet. Начала она один раз, в прошлом, поэтому во втором vor и Perfekt: hat angefangen. «Уже два года» — seit, «два года назад» — vor. Падеж в обоих случаях Dativ: zwei Jahren.'
+      uk: 'Сусідка працює в музеї досі, тому в першому реченні seit і теперішній час: arbeitet. Почала вона один раз, у минулому, тому в другому vor і Perfekt: hat angefangen. «Вже два роки» — seit, «два роки тому» — vor. Відмінок в обох випадках Dativ: zwei Jahren.'
 
   - id: mc-ab-seit
     outcomes: [zeitraum-nennen]
@@ -167,9 +167,9 @@ items:
       ru: "С понедельника я работаю в городе."
       uk: "З понеділка я працюю в місті."
     explain:
-      en: "ab draws a start line and looks forward from it, which is exactly the situation here: the job has not begun yet. seit would look back from today and claim the work is already going on, and bis would name the end of a stretch instead of its beginning — 'until Monday' is the opposite announcement. English keeps 'from' for both ab and seit, so nothing in the translation separates them; the question to ask is whether the line has already been crossed."
-      ru: "ab проводит черту начала и смотрит с неё вперёд — ровно наш случай: работа ещё не началась. seit смотрел бы из сегодняшнего дня назад и утверждал бы, что работа уже идёт, а bis назвал бы конец отрезка, а не его начало. Русское «с понедельника» покрывает и ab, и seit одним словом, поэтому переводом здесь ничего не решить: спрашивайте, перейдена ли уже черта."
-      uk: "ab проводить межу початку й дивиться з неї вперед — саме наш випадок: робота ще не почалася. seit дивився б із сьогоднішнього дня назад і стверджував би, що робота вже триває, а bis назвав би кінець відрізка, а не його початок. Українське «з понеділка» покриває і ab, і seit одним словом, тому перекладом тут нічого не вирішити: питайте, чи вже перетнуто межу."
+      en: 'Today is Saturday and the job starts on Monday, so you need ab, "from then on". Seit Montag would mean that you are already working there. Bis Montag means "until Monday", the end and not the beginning.'
+      ru: 'Сегодня суббота, а работа начнётся в понедельник, поэтому нужен ab. Seit Montag значило бы, что вы там уже работаете. По-русски в обоих случаях «с понедельника», поэтому смотрите, началось ли действие. Bis Montag — это «до понедельника», то есть конец, а не начало.'
+      uk: 'Сьогодні субота, а робота почнеться в понеділок, тому потрібен ab. Seit Montag означало б, що ви там уже працюєте. Українською в обох випадках «з понеділка», тому дивіться, чи дія вже почалася. Bis Montag — це «до понеділка», тобто кінець, а не початок.'
 
   - id: cloze-bis-pause
     outcomes: [zeitraum-nennen]
@@ -185,9 +185,9 @@ items:
       ru: "До субботы я занимаюсь каждый вечер. В понедельник я работаю в офисе до перерыва."
       uk: "До суботи я вчуся щовечора. У понеділок я працюю в офісі до перерви."
     explain:
-      en: "bis needs nothing at all before a bare name or an adverb: bis Samstag, bis morgen. The moment the phrase needs an article, bis alone is no longer German and the phrase becomes bis zu plus the Dativ — die Pause is feminine, so bis zu der contracts to bis zur. The test is not the meaning, which is the same in both halves, but whether an article has to appear."
-      ru: "Перед голым названием или наречием bis не требует ничего: bis Samstag, bis morgen. Но как только выражению нужен артикль, одного bis мало и получается bis zu плюс Dativ — die Pause женского рода, поэтому bis zu der сливается в bis zur. Проверять надо не смысл (он в обеих половинах один), а нужен ли артикль."
-      uk: "Перед голою назвою або прислівником bis не потребує нічого: bis Samstag, bis morgen. Але щойно виразові потрібен артикль, самого bis замало і виходить bis zu плюс Dativ — die Pause жіночого роду, тому bis zu der зливається в bis zur. Перевіряти треба не зміст (він в обох половинах один), а чи потрібен артикль."
+      en: 'Before a day, a clock time or a word like morgen, bis stands alone: bis Samstag. If the noun needs an article, you add zu with the dative: bis zu der Pause, usually shortened to bis zur Pause.'
+      ru: 'Перед днём недели, временем на часах и словами вроде morgen достаточно одного bis: bis Samstag. Если существительному нужен артикль, добавляется zu с Dativ: bis zu der Pause, обычно в слитной форме bis zur Pause.'
+      uk: 'Перед днем тижня, часом на годиннику і словами на зразок morgen достатньо самого bis: bis Samstag. Якщо іменнику потрібен артикль, додається zu з Dativ: bis zu der Pause, зазвичай у злитій формі bis zur Pause.'
 
   - id: uebersetzen-von-bis
     outcomes: [zeitraum-nennen]
@@ -206,9 +206,9 @@ items:
       - "Von Dienstag bis Sonntag ist die Bäckerei geöffnet."
     key_tokens: ["von", "bis"]
     explain:
-      en: "von … bis names both ends of the stretch in one move, and with bare weekday names neither end takes an article: von Dienstag bis Sonntag. Note that bis is doing here exactly what it did on its own — closing the stretch — while von opens it; ab would open it too, but ab announces a start with no end in sight, and this shop closes again on Monday."
-      ru: "von … bis называет оба конца отрезка сразу, и с голыми названиями дней недели артикль не нужен ни там, ни там: von Dienstag bis Sonntag. Обратите внимание: bis делает здесь ровно то же, что и в одиночку, — закрывает отрезок, — а von его открывает. ab тоже открыл бы, но ab объявляет начало без видимого конца, а магазин в понедельник снова закрыт."
-      uk: "von … bis називає обидва кінці відрізка одразу, і з голими назвами днів тижня артикль не потрібен ні там, ні там: von Dienstag bis Sonntag. Зверніть увагу: bis робить тут те саме, що й наодинці, — закриває відрізок, — а von його відкриває. ab теж відкрив би, але ab оголошує початок без видимого кінця, а крамниця в понеділок знову зачинена."
+      en: 'Von … bis names the first and the last day: von Dienstag bis Sonntag. The names of the days need no article here. Ab Dienstag would give only the beginning.'
+      ru: 'Von … bis называет первый и последний день: von Dienstag bis Sonntag. Артикль перед днями недели здесь не нужен. Ab Dienstag назвало бы только начало.'
+      uk: 'Von … bis називає перший і останній день: von Dienstag bis Sonntag. Артикль перед днями тижня тут не потрібен. Ab Dienstag назвало б лише початок.'
 
   - id: uebersetzen-seit-regen
     outcomes: [dauer-nennen]
@@ -229,9 +229,9 @@ items:
       - "Es regnet schon seit drei Tagen."
     key_tokens: ["seit"]
     explain:
-      en: "English offers 'for' here and 'since' in Seit Montag regnet es, and German answers both with seit — so the English word is no guide at all. What decides is that the rain is still falling: something running gets seit and, with it, the present tense. Three days that were over would be vor drei Tagen and a past tense."
-      ru: "Русское «уже три дня» — самая надёжная подсказка: там, где перед отрезком времени стоит «уже», по-немецки стоит seit. И глагол остаётся в настоящем времени, потому что дождь идёт до сих пор: es regnet, а не *es hat geregnet*. Три дня, которые уже позади, дали бы vor drei Tagen и прошедшее время."
-      uk: "Українське «вже три дні» — найнадійніша підказка: там, де перед відрізком часу стоїть «вже», німецькою стоїть seit. І дієслово лишається в теперішньому часі, бо дощ іде досі: es regnet, а не *es hat geregnet*. Три дні, які вже позаду, дали б vor drei Tagen і минулий час."
+      en: 'It started raining three days ago and is still raining, so German uses seit with the present tense: es regnet seit drei Tagen. English has "for" here and "since" in "since Monday", but in German both are seit. Vor drei Tagen means "three days ago".'
+      ru: 'Дождь начался три дня назад и ещё идёт, поэтому нужен seit с настоящим временем: es regnet seit drei Tagen. Русское «уже три дня» — хорошая подсказка для seit. «Три дня назад» было бы vor drei Tagen, с глаголом в прошедшем времени.'
+      uk: 'Дощ почався три дні тому і ще йде, тому потрібен seit із теперішнім часом: es regnet seit drei Tagen. Українське «вже три дні» — добра підказка для seit. «Три дні тому» було б vor drei Tagen, з дієсловом у минулому часі.'
 
   - id: uebersetzen-vor-nach-pruefung
     outcomes: [zeitpunkt-nennen]
@@ -250,9 +250,9 @@ items:
       - "Vor der Prüfung schlafe ich schlecht. Nach der Prüfung schlafe ich gut."
     key_tokens: ["Vor", "nach"]
     explain:
-      en: "This is the second job of vor, and the sentence shows how German keeps the two apart: after vor stands an event with an article — der Prüfung — not an amount of time, so it means 'before' and not 'ago'. Its partner nach has no such double life and always means 'later than'. Both take the Dativ, which is why die Prüfung appears as der Prüfung twice."
-      ru: "Это вторая работа vor, и предложение показывает, как немецкий разводит две его роли: после vor стоит событие с артиклем — der Prüfung, — а не отрезок времени, поэтому значение здесь «перед», а не «назад». У напарника nach такой двойной жизни нет: он всегда значит «позже». Оба требуют Dativ, поэтому die Prüfung дважды выходит как der Prüfung."
-      uk: "Це друга робота vor, і речення показує, як німецька розводить дві його ролі: після vor стоїть подія з артиклем — der Prüfung, — а не відрізок часу, тому значення тут «перед», а не «тому». У напарника nach такого подвійного життя немає: він завжди означає «пізніше». Обидва вимагають Dativ, тому die Prüfung двічі виходить як der Prüfung."
+      en: 'Before an event, vor means "before": vor der Prüfung. Only with a length of time does it mean "ago": vor drei Tagen. Vor and nach are both followed by the dative here, so die Prüfung becomes der Prüfung.'
+      ru: 'Если после vor названо событие, это значит «перед»: vor der Prüfung. А с отрезком времени vor значит «назад»: vor drei Tagen, «три дня назад». После vor и nach здесь стоит Dativ, поэтому die Prüfung превращается в der Prüfung.'
+      uk: 'Якщо після vor названо подію, це означає «перед»: vor der Prüfung. А з відрізком часу vor означає «тому»: vor drei Tagen, «три дні тому». Після vor і nach тут стоїть Dativ, тому die Prüfung перетворюється на der Prüfung.'
 
   - id: uebersetzen-ohne-praeposition
     outcomes: [zeitpunkt-nennen]
@@ -272,9 +272,9 @@ items:
       - "Ich habe nächste Woche keine Zeit, aber ich lerne jeden Tag Deutsch."
     key_tokens: ["Nächste", "jeden"]
     explain:
-      en: "Both time phrases stand in the Akkusativ with no preposition in front of them, and on jeden Tag the case is visible in the ending. English does the same — 'next week', 'every day' — so what has to be resisted is the general reflex of reaching for a preposition whenever a phrase names a time. The longer am nächsten Montag and in der nächsten Woche are correct German too; they are simply heavier, and the bare form is the everyday default."
-      ru: "Оба выражения времени стоят в Akkusativ и обходятся без предлога, а в jeden Tag падеж виден по окончанию. Русский подталкивает к ошибке: «на следующей неделе» — предлог есть, и рука ставит его и по-немецки. Формы подлиннее — am nächsten Montag, in der nächsten Woche — тоже правильны, просто тяжеловеснее; обычный нейтральный вариант голый. А вот *auf der nächsten Woche* не существует вовсе."
-      uk: "Обидва вирази часу стоять в Akkusativ і обходяться без прийменника, а в jeden Tag відмінок видно із закінчення. Тут українська на вашому боці: «наступного тижня» і «щодня» теж не мають прийменника. Довші форми — am nächsten Montag, in der nächsten Woche — теж правильні, просто важчі; звичайний нейтральний варіант голий. А от *auf der nächsten Woche* не існує взагалі."
+      en: 'Nächste Woche and jeden Tag stand in the accusative without a preposition, much as in English "next week", "every day". In der nächsten Woche is also correct, but in everyday speech the short form is more usual.'
+      ru: 'Nächste Woche и jeden Tag стоят в Akkusativ без предлога. По-русски мы говорим «на следующей неделе», и предлог легко добавить по привычке, но auf der nächsten Woche — ошибка. In der nächsten Woche сказать можно, но в обычной речи чаще звучит короткая форма.'
+      uk: 'Nächste Woche і jeden Tag стоять в Akkusativ без прийменника. В українській так само: «наступного тижня», «щодня». In der nächsten Woche сказати можна, але в звичайному мовленні частіше вживають коротку форму.'
 
   - id: diktat-ab-bis
     outcomes: [zeitraum-nennen]
@@ -290,6 +290,6 @@ items:
       ru: "Со среды я работаю до шести часов."
       uk: "Із середи я працюю до шостої години."
     explain:
-      en: "One stretch, both ends named, and neither preposition takes an article: ab Mittwoch opens it and bis sechs Uhr closes it. Listen for the two short words rather than for the days and hours — ab and bis are unstressed and easy to lose, and the sentence says something quite different without them."
-      ru: "Один отрезок, названы оба конца, и артикля не требует ни один предлог: ab Mittwoch открывает, bis sechs Uhr закрывает. Слушайте именно два коротких слова, а не дни и часы: ab и bis безударны, их легко потерять, а без них предложение говорит совсем другое."
-      uk: "Один відрізок, названо обидва кінці, і артикля не потребує жоден прийменник: ab Mittwoch відкриває, bis sechs Uhr закриває. Слухайте саме два короткі слова, а не дні й години: ab і bis ненаголошені, їх легко загубити, а без них речення каже зовсім інше."
+      en: 'Ab Mittwoch says when it begins, bis sechs Uhr says when the working day ends. Neither preposition needs an article here. Both words are short and unstressed, so listen for them with care.'
+      ru: 'Ab Mittwoch говорит, с какого дня, а bis sechs Uhr — до которого часа. Артикль здесь не нужен ни после ab, ни после bis. Оба слова короткие и безударные, поэтому прислушивайтесь к ним особенно внимательно.'
+      uk: 'Ab Mittwoch каже, з якого дня, а bis sechs Uhr — до котрої години. Артикль тут не потрібен ні після ab, ні після bis. Обидва слова короткі й ненаголошені, тому прислухайтеся до них особливо уважно.'

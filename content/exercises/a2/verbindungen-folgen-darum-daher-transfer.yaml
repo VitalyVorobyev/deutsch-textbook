@@ -15,7 +15,7 @@ items:
     prompt_uk: "У мене рано-вранці зустріч. Тому я зараз іду додому."
     answer: "Ich habe früh einen Termin. Darum gehe ich jetzt nach Hause."
     key_tokens: ["Termin", "Darum", "gehe", "jetzt", "Hause"]
-    explain: {en: "The appointment is the cause; darum opens the consequence and pushes gehe before the subject ich.", ru: "Встреча — причина; darum открывает следствие и ставит gehe перед подлежащим ich.", uk: "Зустріч — причина; darum відкриває наслідок і ставить gehe перед підметом ich."}
+    explain: {en: 'The appointment is the reason, and darum introduces the result. The verb follows darum directly, and ich comes after the verb: Darum gehe ich …', ru: 'Встреча — причина, а darum вводит следствие. Глагол идёт сразу после darum, а ich после глагола: Darum gehe ich …', uk: 'Зустріч — причина, а darum вводить наслідок. Дієслово йде одразу після darum, а ich після дієслова: Darum gehe ich …'}
   - id: translate-mitteilung
     outcomes: [folge-mit-register-ausdruecken]
     type: translate
@@ -26,7 +26,7 @@ items:
     prompt_uk: "Ліфт проходить технічне обслуговування. Тому сьогодні він недоступний."
     answer: "Der Aufzug wird gewartet. Daher ist er heute nicht verfügbar."
     key_tokens: ["Aufzug", "gewartet", "Daher", "ist", "nicht", "verfügbar"]
-    explain: {en: "daher fits the explanatory notice; as position 1 it is followed by ist, then the subject er.", ru: "daher подходит объяснительному объявлению; после него на позиции 2 стоит ist, затем подлежащее er.", uk: "daher пасує пояснювальному оголошенню; після нього на позиції 2 стоїть ist, далі підмет er."}
+    explain: {en: 'In a written notice daher sounds natural. The verb comes directly after it, and the subject follows the verb: Daher ist er … The lift is der Aufzug, so the pronoun is er.', ru: 'В письменном объявлении daher звучит естественно. Сразу после него идёт глагол, а подлежащее за глаголом: Daher ist er … «Лифт» — der Aufzug, поэтому местоимение er.', uk: 'У письмовому оголошенні daher звучить природно. Одразу після нього йде дієслово, а підмет за дієсловом: Daher ist er … «Ліфт» — der Aufzug, тому займенник er.'}
   - id: translate-akku
     outcomes: [folge-mit-register-ausdruecken]
     type: translate
@@ -38,7 +38,7 @@ items:
     answer: "Mein Akku ist leer. Darum lade ich mein Handy jetzt auf."
     accept: ["Mein Akku ist leer. Darum lade ich jetzt mein Handy auf."]
     key_tokens: ["Akku", "leer", "Darum", "lade", "Handy", "auf"]
-    explain: {en: "darum is natural in the personal message. It occupies position 1, so the finite verb lade comes before ich; the prefix auf closes the clause.", ru: "darum естественно в личном сообщении. Оно занимает позицию 1, поэтому спрягаемое lade стоит перед ich; приставка auf закрывает предложение.", uk: "darum природно звучить в особистому повідомленні. Воно займає позицію 1, тому відмінюване lade стоїть перед ich; префікс auf завершує речення."}
+    explain: {en: 'After darum the verb comes directly and ich after it: Darum lade ich … The verb is aufladen, and its prefix auf stands at the end.', ru: 'Сразу после darum идёт глагол, за ним ich: Darum lade ich … Глагол здесь aufladen, его приставка auf стоит в конце.', uk: 'Одразу після darum іде дієслово, за ним ich: Darum lade ich … Дієслово тут aufladen, його префікс auf стоїть у кінці.'}
   - id: translate-unterlagen
     outcomes: [folge-mit-register-ausdruecken]
     type: translate
@@ -49,7 +49,7 @@ items:
     prompt_uk: "Документів бракує. Тому ми поки не можемо опрацювати заяву."
     answer: "Die Unterlagen fehlen. Daher können wir den Antrag noch nicht bearbeiten."
     key_tokens: ["Unterlagen", "fehlen", "Daher", "können", "Antrag", "nicht", "bearbeiten"]
-    explain: {en: "daher suits the administrative explanation. After the connector, the finite modal können is in position 2 and bearbeiten closes the verbal bracket.", ru: "daher подходит административному объяснению. После коннектора спрягаемый модальный können стоит на позиции 2, а bearbeiten закрывает глагольную рамку.", uk: "daher пасує адміністративному поясненню. Після конектора відмінюване модальне können стоїть на позиції 2, а bearbeiten закриває дієслівну рамку."}
+    explain: {en: 'Daher fits a letter from an office. After it comes the modal verb können, then wir, and the infinitive bearbeiten stands at the end: Daher können wir den Antrag noch nicht bearbeiten.', ru: 'Daher уместно в письме из учреждения. После него идёт модальный глагол können, потом wir, а инфинитив bearbeiten стоит в конце: Daher können wir den Antrag noch nicht bearbeiten.', uk: 'Daher доречне в листі з установи. Після нього йде модальне дієслово können, потім wir, а інфінітив bearbeiten стоїть у кінці: Daher können wir den Antrag noch nicht bearbeiten.'}
   - id: write-zwei-register
     outcomes: [folge-mit-register-ausdruecken]
     type: write
@@ -62,4 +62,4 @@ items:
     min_words: 22
     model_answer: "Ich bin heute leider krank. Darum komme ich nicht mit. Die Kursleiterin ist ebenfalls krank. Daher fällt der Unterricht heute am Vormittag aus."
     model_translation: {en: "I am ill. That's why I am not coming along today. The teacher is ill. Therefore today's lesson is cancelled.", ru: "Я болен, поэтому сегодня не пойду с вами. Преподавательница больна, поэтому занятие сегодня отменяется.", uk: "Я хворий, тому сьогодні не піду з вами. Викладачка хвора, тому заняття сьогодні скасовується."}
-    explain: {en: "Both result clauses preserve adverb + finite verb + subject. The lexical choice signals the intended register without making the alternative ungrammatical.", ru: "Оба предложения-следствия сохраняют порядок наречие + спрягаемый глагол + подлежащее. Выбор слова показывает регистр, не объявляя альтернативу неграмматичной.", uk: "Обидва речення-наслідки зберігають порядок прислівник + відмінюване дієслово + підмет. Вибір слова показує регістр, не оголошуючи альтернативу неграматичною."}
+    explain: {en: 'Check that the verb comes directly after darum and after daher. Darum is common in conversation and daher in written texts, but neither word is wrong in the other place.', ru: 'Проверьте, что глагол стоит сразу после darum и сразу после daher. Darum чаще говорят в разговоре, daher пишут в официальных текстах, но и наоборот ошибки не будет.', uk: 'Перевірте, що дієслово стоїть одразу після darum і одразу після daher. Darum частіше кажуть у розмові, daher пишуть в офіційних текстах, але й навпаки помилки не буде.'}

@@ -28,9 +28,9 @@ items:
       ru: "Что верно о квартире?"
       uk: "Що правильно про квартиру?"
     explain:
-      en: "The listing gives a warm rent of 880 euros and shows a balcony. The flat is on the third floor, and pets require prior agreement."
-      ru: "В объявлении указана тёплая аренда 880 евро и балкон. Квартира находится на третьем этаже, а животных нужно согласовать."
-      uk: "В оголошенні вказано теплу орендну плату 880 євро й балкон. Квартира на третьому поверсі, а тварин треба погодити."
+      en: 'The listing gives a Warmmiete of 880 euros, which is the rent with service charges, and it mentions a balcony. The 720 euros are the Kaltmiete, without these costs. The flat is on the third floor, and pets are only possible if you agree it first.'
+      ru: 'В объявлении указаны Warmmiete 880 евро (аренда вместе с коммунальными расходами) и балкон. 720 евро — это Kaltmiete, без этих расходов. «3. Etage» по-немецки считают без первого этажа, то есть по-нашему это четвёртый. О животных нужно договариваться отдельно.'
+      uk: 'В оголошенні вказано Warmmiete 880 євро (оренда разом із комунальними витратами) і балкон. 720 євро — це Kaltmiete, без цих витрат. «3. Etage» у Німеччині рахують без першого поверху, тобто по-нашому це четвертий. Про тварин треба домовлятися окремо.'
 
   - id: dokument-wohnung-grundriss
     revision: 4
@@ -55,9 +55,9 @@ items:
       ru: "Гостиная находится рядом со спальней. Кухня находится между ванной и прихожей."
       uk: "Вітальня розташована поруч зі спальнею. Кухня розташована між ванною та передпокоєм."
     explain:
-      en: "The document fixes the spatial facts but not one sentence. Check whether a reader can reconstruct both relations and whether the static Wo? phrases carry dative: dem Schlafzimmer, dem Bad, dem Flur."
-      ru: "Документ задаёт пространственные факты, но не одну готовую фразу. Проверьте, сможет ли читатель восстановить обе связи и стоит ли Dativ в статических группах Wo?: dem Schlafzimmer, dem Bad, dem Flur."
-      uk: "Документ задає просторові факти, але не одну готову фразу. Перевірте, чи зможе читач відновити обидві зв'язки й чи стоїть Dativ у статичних групах Wo?: dem Schlafzimmer, dem Bad, dem Flur."
+      en: 'Read your text and check whether somebody without the plan could find both rooms. Neben and zwischen answer Wo? here, so the nouns after them are in the dative: neben dem Schlafzimmer, zwischen dem Bad und dem Flur.'
+      ru: 'Перечитайте текст: сможет ли человек без плана понять, где обе комнаты? Neben и zwischen отвечают здесь на вопрос Wo?, поэтому после них стоит Dativ: neben dem Schlafzimmer, zwischen dem Bad und dem Flur.'
+      uk: 'Перечитайте текст: чи зможе людина без плану зрозуміти, де обидві кімнати? Neben і zwischen відповідають тут на питання Wo?, тому після них стоїть Dativ: neben dem Schlafzimmer, zwischen dem Bad und dem Flur.'
 
   - id: dokument-wohnung-anfrage
     outcomes: [wohnungsanzeige-lesen, nachbarn-bitte]
@@ -81,15 +81,15 @@ items:
         ru: "Задайте два полезных вопроса, например о залоге и встроенной кухне."
         uk: "Поставте два корисні запитання, наприклад про заставу та вбудовану кухню."
     min_words: 35
-    model_answer: "Guten Tag, ich interessiere mich für die Zweizimmerwohnung in Plagwitz, weil die Lage und der Balkon gut zu mir passen. Wie hoch ist die Kaution? Bleibt die Einbauküche in der Wohnung? Vielen Dank für Ihre Antwort. Mit freundlichen Grüßen, Alex Weber"
+    model_answer: "Guten Tag, ich interessiere mich für die Zweizimmerwohnung in Plagwitz, weil die Lage und der Balkon gut zu mir passen. Wie hoch ist die Kaution? Bleibt die Einbauküche in der Wohnung? Vielen Dank für Ihre Antwort. Mit freundlichen Grüßen Alex Weber"
     model_translation:
       en: "Hello, I am interested in the two-room flat in Plagwitz because the location and balcony suit me well. How much is the deposit? Does the fitted kitchen remain in the flat? Thank you for your reply. Kind regards, Alex Weber"
       ru: "Здравствуйте, меня интересует двухкомнатная квартира в Плагвице, потому что район и балкон мне подходят. Каков размер залога? Встроенная кухня остаётся в квартире? Спасибо за ответ. С уважением, Алекс Вебер"
       uk: "Добрий день, мене цікавить двокімнатна квартира у Плагвіці, тому що район і балкон мені підходять. Який розмір застави? Вбудована кухня залишається у квартирі? Дякую за відповідь. З повагою, Алекс Вебер"
     explain:
-      en: "A useful enquiry reuses only the relevant facts, then fills information gaps. Questions already answered by the listing do not move the decision forward."
-      ru: "Полезный запрос использует только нужные факты, а затем восполняет пробелы. Вопросы, ответы на которые уже есть в объявлении, не помогают принять решение."
-      uk: "Корисний запит використовує лише потрібні факти, а потім заповнює прогалини. Запитання, відповіді на які вже є в оголошенні, не допомагають ухвалити рішення."
+      en: 'In a good enquiry you say which flat you mean and ask only about things the listing does not tell you, for example the deposit. The rent and the date of the viewing are already there, so you do not need to ask about them.'
+      ru: 'В хорошем запросе понятно, о какой квартире речь, а вопросы касаются того, чего нет в объявлении, например залога. Размер аренды и дата просмотра там уже указаны, спрашивать о них не нужно.'
+      uk: 'У доброму запиті зрозуміло, про яку квартиру йдеться, а питання стосуються того, чого немає в оголошенні, наприклад застави. Розмір оренди й дата перегляду там уже вказані, питати про них не треба.'
 
   - id: dokument-wohnung-besichtigung
     outcomes: [wohnungsanzeige-lesen, wohnung-beschreiben]
@@ -119,6 +119,6 @@ items:
       ru: "Здравствуйте, я звоню по поводу двухкомнатной квартиры в Плагвице. Я хотел(а) бы прийти на просмотр в четверг в 18:00. Можно ли держать в квартире кошку?"
       uk: "Добрий день, я телефоную щодо двокімнатної квартири у Плагвіці. Я хотів (хотіла) би прийти на перегляд у четвер о 18:00. Чи можна тримати у квартирі кота?"
     explain:
-      en: "The call converts document information into an appointment and asks about the one conditional point: pets are possible only after agreement."
-      ru: "Звонок превращает информацию из документа в договорённость и уточняет условный пункт: животные возможны только после согласования."
-      uk: "Дзвінок перетворює інформацію з документа на домовленість і уточнює умовний пункт: тварини можливі лише після погодження."
+      en: 'Say which flat you mean and confirm the day and time of the viewing. The listing says „Haustiere nach Absprache“: pets are possible only if you agree it first. That is why you have to ask about the cat.'
+      ru: 'Назовите квартиру и подтвердите день и время просмотра. В объявлении написано „Haustiere nach Absprache“: животных можно держать только по договорённости. Поэтому о кошке нужно спросить.'
+      uk: 'Назвіть квартиру й підтвердьте день і час перегляду. В оголошенні написано „Haustiere nach Absprache“: тварин можна тримати лише за домовленістю. Тому про кішку треба запитати.'

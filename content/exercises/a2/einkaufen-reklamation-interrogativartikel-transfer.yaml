@@ -17,7 +17,7 @@ items:
     accept: ["Mit welchem Bus fahren wir?"]
     key_tokens: ["Welchen", "welchem", "Bus"]
     revision: 2
-    explain: {en: "nehmen takes der Bus as an accusative object, so the masculine ending is -en: welchen Bus. With mit the same question needs the dative: Mit welchem Bus fahren wir?", ru: "nehmen требует der Bus как дополнение в Akkusativ, поэтому окончание мужского рода — -en: welchen Bus. С mit тот же вопрос требует Dativ: Mit welchem Bus fahren wir?", uk: "nehmen потребує der Bus як додаток в Akkusativ, тому закінчення чоловічого роду — -en: welchen Bus. Із mit те саме запитання потребує Dativ: Mit welchem Bus fahren wir?"}
+    explain: {en: 'Nehmen needs the accusative, so der Bus becomes welchen Bus. You can also use mit, which needs the dative: Mit welchem Bus fahren wir?', ru: 'После nehmen стоит Akkusativ, поэтому der Bus → welchen Bus. Можно спросить и с mit, тогда нужен Dativ: Mit welchem Bus fahren wir?', uk: 'Після nehmen стоїть Akkusativ, тому der Bus → welchen Bus. Можна запитати й із mit, тоді потрібен Dativ: Mit welchem Bus fahren wir?'}
   - id: translate-mit-welchem-zug
     outcomes: [produkt-mit-welch-bestimmen]
     type: translate
@@ -30,7 +30,7 @@ items:
     accept: ["Welchen Zug nehmen Sie?"]
     key_tokens: ["welchem", "Welchen", "Zug"]
     revision: 2
-    explain: {en: "mit governs the dative; masculine der Zug therefore takes welchem. The case comes from mit, not from the English or Russian question form. With nehmen the train is an accusative object: Welchen Zug nehmen Sie?", ru: "mit требует Dativ; мужской der Zug поэтому получает welchem. Падеж задаёт mit, а не форма вопроса в переводе. С nehmen поезд — дополнение в Akkusativ: Welchen Zug nehmen Sie?", uk: "mit потребує Dativ; чоловічий der Zug тому має welchem. Відмінок задає mit, а не форма запитання в перекладі. Із nehmen потяг — додаток в Akkusativ: Welchen Zug nehmen Sie?"}
+    explain: {en: 'Mit requires the dative, so der Zug becomes mit welchem Zug. With nehmen you need the accusative: Welchen Zug nehmen Sie?', ru: 'Mit требует Dativ, поэтому der Zug → mit welchem Zug. С глаголом nehmen нужен Akkusativ: Welchen Zug nehmen Sie?', uk: 'Mit вимагає Dativ, тому der Zug → mit welchem Zug. З дієсловом nehmen потрібен Akkusativ: Welchen Zug nehmen Sie?'}
   - id: write-auswahl
     outcomes: [produkt-mit-welch-bestimmen]
     type: write
@@ -43,4 +43,4 @@ items:
     min_words: 9
     model_answer: "Welche Jacke gefällt dir besser? Welchen Pullover möchtest du anprobieren?"
     model_translation: {en: "Which jacket do you like better? Which jumper would you like to try on?", ru: "Какая куртка тебе нравится больше? Какой свитер ты хотел бы примерить?", uk: "Яка куртка тобі подобається більше? Який светр ти хотів би приміряти?"}
-    explain: {en: "welch- is useful only when the options form a known set. The ending must agree with the noun and its case in your own sentence.", ru: "welch- уместно, когда варианты образуют известный набор. Окончание должно соответствовать роду и падежу существительного в вашем предложении.", uk: "welch- доречне, коли варіанти утворюють відомий набір. Закінчення має відповідати роду й відмінку іменника у вашому реченні."}
+    explain: {en: 'You ask with welch- when someone chooses from a known group. The ending is the same as in der, die, das. Look at the case: Welche Jacke gefällt dir? is nominative, but Welchen Pullover möchtest du? is accusative.', ru: 'С welch- спрашивают, когда выбирают из известных вариантов. Окончания такие же, как у der, die, das. Проверьте падеж: Welche Jacke gefällt dir? — Nominativ, а Welchen Pullover möchtest du? — Akkusativ.', uk: 'Із welch- запитують, коли вибирають із відомих варіантів. Закінчення такі самі, як у der, die, das. Перевірте відмінок: Welche Jacke gefällt dir? — Nominativ, а Welchen Pullover möchtest du? — Akkusativ.'}

@@ -13,33 +13,36 @@ items:
     outcomes: [beziehungen-reziprok-beschreiben]
     type: translate
     focus: reziprokpronomen
-    instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
+    instruction: {en: "Translate into German. Use uns or sich.", ru: "Переведите на немецкий. Используйте uns или sich.", uk: "Перекладіть німецькою. Використайте uns або sich."}
     prompt_en: "We see each other at the station."
     prompt_ru: "Мы увидимся на вокзале."
     prompt_uk: "Ми побачимося на вокзалі."
     answer: "Wir sehen uns am Bahnhof."
     key_tokens: ["sehen", "uns"]
-    explain: {en: "wir selects uns; the meeting of two people makes it reciprocal.", ru: "wir требует uns; встреча двух людей задаёт взаимный смысл.", uk: "wir потребує uns; зустріч двох людей задає взаємний зміст."}
+    revision: 2
+    explain: {en: '"Each other" is the reflexive pronoun in German. For wir it is uns: Wir sehen uns.', ru: '«Увидимся» по-немецки буквально «мы увидим друг друга». Для wir это местоимение uns: Wir sehen uns.', uk: '«Побачимося» німецькою буквально «ми побачимо одне одного». Для wir це займенник uns: Wir sehen uns.'}
   - id: variant-b
     outcomes: [beziehungen-reziprok-beschreiben]
     type: translate
     focus: reziprokpronomen
-    instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
+    instruction: {en: "Translate into German. Use uns or sich.", ru: "Переведите на немецкий. Используйте uns или sich.", uk: "Перекладіть німецькою. Використайте uns або sich."}
     prompt_en: "The children understand each other."
     prompt_ru: "Дети понимают друг друга."
     prompt_uk: "Діти розуміють одне одного."
     answer: "Die Kinder verstehen sich."
     key_tokens: ["Kinder", "verstehen", "sich"]
-    explain: {en: "A third-person plural subject takes sich; the children are separate participants.", ru: "Подлежащее в третьем лице множественного числа требует sich; дети — разные участники.", uk: "Підмет у третій особі множини потребує sich; діти — різні учасники."}
+    revision: 2
+    explain: {en: '"Each other" is the reflexive pronoun in German. The subject die Kinder means "they", so the pronoun is sich.', ru: '«Друг друга» по-немецки передаёт возвратное местоимение. Подлежащее die Kinder — это «они», поэтому sich.', uk: '«Одне одного» німецькою передає зворотний займенник. Підмет die Kinder — це «вони», тому sich.'}
   - id: variant-c
     outcomes: [beziehungen-reziprok-beschreiben]
     type: translate
     focus: reziprokpronomen
-    instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
+    instruction: {en: "Translate into German. Use uns or sich.", ru: "Переведите на немецкий. Используйте uns или sich.", uk: "Перекладіть німецькою. Використайте uns або sich."}
     prompt_en: "After the course, we write to each other."
     prompt_ru: "После курса мы пишем друг другу."
     prompt_uk: "Після курсу ми пишемо одне одному."
     answer: "Nach dem Kurs schreiben wir uns."
     accept: ["Wir schreiben uns nach dem Kurs."]
     key_tokens: ["schreiben", "uns"]
-    explain: {en: "schreiben uses a dative recipient; for wir the reciprocal dative form is uns.", ru: "Получатель при schreiben стоит в Dativ; для wir взаимная форма — uns.", uk: "Отримувач при schreiben стоїть у Dativ; для wir взаємна форма — uns."}
+    revision: 2
+    explain: {en: '"To each other" with wir is uns. Schreiben needs the dative for the person, and for wir the dative is also uns. If you begin with Nach dem Kurs, the verb comes next.', ru: '«Друг другу» при wir — это uns. При schreiben адресат стоит в Dativ, и у wir он тоже звучит uns. Если начать с Nach dem Kurs, дальше идёт глагол.', uk: '«Одне одному» при wir — це uns. При schreiben адресат стоїть у Dativ, і у wir він теж звучить uns. Якщо почати з Nach dem Kurs, далі йде дієслово.'}

@@ -17,7 +17,7 @@ items:
       - {label: "die Jacke", cells: [{answer: "welche Jacke"}]}
       - {label: "das Hemd", cells: [{answer: "welches Hemd"}]}
       - {label: "die Schuhe", cells: [{answer: "welche Schuhe"}]}
-    explain: {en: "welch- occupies the article position and copies the visible definite-article ending: der/-er, die/-e, das/-es, plural die/-e.", ru: "welch- занимает позицию артикля и повторяет видимое окончание определённого артикля: der/-er, die/-e, das/-es, множественное die/-e.", uk: "welch- займає позицію артикля й повторює видиме закінчення означеного артикля: der/-er, die/-e, das/-es, множина die/-e."}
+    explain: {en: 'Welch- stands in the place of the article and has the same endings: der → welcher, die → welche, das → welches. In the plural it is welche again.', ru: 'Welch- стоит на месте артикля и имеет те же окончания: der → welcher, die → welche, das → welches. Во множественном числе снова welche.', uk: 'Welch- стоїть на місці артикля і має ті самі закінчення: der → welcher, die → welche, das → welches. У множині знову welche.'}
   - id: mc-welchen-film
     outcomes: [produkt-mit-welch-bestimmen]
     type: mc
@@ -25,14 +25,14 @@ items:
     prompt: "___ Film meinst du?"
     options: ["Welcher", "Welchen", "Welchem"]
     correct: 1
-    explain: {en: "meinen takes the film as its accusative object. Masculine der Film therefore gives welchen Film, not nominative welcher.", ru: "Film — прямое дополнение при meinen и стоит в Akkusativ. Мужской der Film поэтому даёт welchen Film, а не Nominativ welcher.", uk: "Film — прямий додаток при meinen і стоїть в Akkusativ. Чоловічий der Film тому дає welchen Film, а не Nominativ welcher."}
+    explain: {en: 'Du is the subject, and der Film is the accusative object of meinen. Den Film becomes welchen Film. Welcher would be the nominative and welchem the dative.', ru: 'Подлежащее здесь du, а der Film — дополнение в Akkusativ: den Film → welchen Film. Welcher — это Nominativ, а welchem — Dativ.', uk: 'Підмет тут du, а der Film — додаток в Akkusativ: den Film → welchen Film. Welcher — це Nominativ, а welchem — Dativ.'}
   - id: cloze-mit-welcher
     outcomes: [produkt-mit-welch-bestimmen]
     type: cloze
     focus: interrogativartikel
     instruction: {en: "Complete the question.", ru: "Дополните вопрос.", uk: "Доповніть запитання."}
     text: "Mit {{welcher}} Karte möchten Sie bezahlen?"
-    explain: {en: "mit always governs the dative; feminine die Karte becomes mit welcher Karte. The preposition decides the case before the ending is chosen.", ru: "mit всегда требует Dativ; женское die Karte превращается в mit welcher Karte. Сначала предлог определяет падеж, затем выбирается окончание.", uk: "mit завжди потребує Dativ; жіноче die Karte перетворюється на mit welcher Karte. Спочатку прийменник визначає відмінок, потім обирається закінчення."}
+    explain: {en: 'Mit always requires the dative. In the dative die Karte becomes der Karte, so the question is mit welcher Karte.', ru: 'Mit всегда требует Dativ. В Dativ die Karte превращается в der Karte, поэтому вопрос звучит так: mit welcher Karte.', uk: 'Mit завжди вимагає Dativ. У Dativ die Karte перетворюється на der Karte, тому питання звучить так: mit welcher Karte.'}
   - id: mc-alle-kunden
     outcomes: [produkt-mit-welch-bestimmen]
     type: mc
@@ -40,7 +40,7 @@ items:
     prompt: "Heute bekommen ___ Kunden zehn Prozent Rabatt."
     options: ["alle", "alles", "allen"]
     correct: 0
-    explain: {en: "Kunden is the plural subject, so alle carries the plural nominative -e. alles stands alone and is neuter singular; allen would be dative plural.", ru: "Kunden — подлежащее во множественном числе, поэтому alle получает окончание Nominativ Plural -e. alles употребляется самостоятельно и является средним родом единственного числа; allen — Dativ Plural.", uk: "Kunden — підмет у множині, тому alle має закінчення Nominativ Plural -e. alles уживається самостійно й має середній рід однини; allen — Dativ Plural."}
+    explain: {en: 'Kunden is the plural subject, so you need the nominative plural: alle Kunden. Allen is the dative plural. Alles means "everything" and usually stands without a noun.', ru: 'Kunden — подлежащее во множественном числе, поэтому нужен Nominativ: alle Kunden. Allen — это Dativ множественного числа. Alles значит «всё» и обычно стоит без существительного.', uk: 'Kunden — підмет у множині, тому потрібен Nominativ: alle Kunden. Allen — це Dativ множини. Alles означає «все» і зазвичай стоїть без іменника.'}
   - id: translate-welche-groesse
     outcomes: [produkt-mit-welch-bestimmen]
     type: translate
@@ -51,4 +51,4 @@ items:
     prompt_uk: "Який розмір Вам потрібен?"
     answer: "Welche Größe brauchen Sie?"
     key_tokens: ["Welche", "Größe", "brauchen"]
-    explain: {en: "die Größe is the accusative object, but feminine accusative looks like nominative: welche Größe. The noun must stay after the article word.", ru: "die Größe — дополнение в Akkusativ, но форма женского Akkusativ совпадает с Nominativ: welche Größe. Существительное обязательно остаётся после артикля.", uk: "die Größe — додаток в Akkusativ, але форма жіночого Akkusativ збігається з Nominativ: welche Größe. Іменник обов'язково лишається після артикля."}
+    explain: {en: 'Brauchen needs the accusative. For feminine nouns the accusative looks like the nominative: die Größe → welche Größe.', ru: 'После brauchen стоит Akkusativ. В женском роде он совпадает с Nominativ: die Größe → welche Größe. По-русски иначе: «какой размер вам нужен», размер там подлежащее.', uk: 'Після brauchen стоїть Akkusativ. У жіночому роді він збігається з Nominativ: die Größe → welche Größe. Українською інакше: «який розмір вам потрібен», розмір там підмет.'}

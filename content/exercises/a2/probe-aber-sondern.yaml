@@ -16,7 +16,7 @@ items:
     prompt_uk: "Ми зустрічаємося не в кафе, а на вокзалі."
     answer: "Wir treffen uns nicht im Café, sondern am Bahnhof."
     key_tokens: ["nicht", "sondern", "Bahnhof"]
-    explain: {en: "The station replaces the explicitly negated café, so sondern is required.", ru: "Вокзал заменяет явно отрицаемое кафе, поэтому требуется sondern.", uk: "Вокзал замінює явно заперечене кафе, тому потрібне sondern."}
+    explain: {en: 'You deny the café and name the right place instead: nicht im Café, sondern am Bahnhof. For such a correction after nicht German uses sondern, not aber.', ru: 'Кафе отрицается, и вместо него называется другое место: nicht im Café, sondern am Bahnhof. Русскому «не …, а …» соответствует sondern, а не aber.', uk: 'Кафе заперечується, і замість нього називається інше місце: nicht im Café, sondern am Bahnhof. Українському «не …, а …» відповідає sondern, а не aber.'}
   - id: variant-b
     outcomes: [einladen-zusagen-absagen]
     type: translate
@@ -27,7 +27,7 @@ items:
     prompt_uk: "Ніна прийде пізніше, але принесе торт."
     answer: "Nina kommt später, aber sie bringt einen Kuchen mit."
     key_tokens: ["aber", "Kuchen", "mit"]
-    explain: {en: "Both facts are true and nothing is corrected; aber links the contrast. sondern needs a negated alternative.", ru: "Оба факта верны и ничего не исправляется; контраст связывает aber. Для sondern нужна отрицаемая альтернатива.", uk: "Обидва факти правдиві й нічого не виправляється; контраст поєднує aber. Для sondern потрібна заперечена альтернатива."}
+    explain: {en: 'Both things are true: Nina is coming later, and she is bringing a cake. Nothing is denied and corrected, so you need aber. Sondern is only possible after a negation.', ru: 'Верно и то и другое: Нина придёт позже и принесёт торт. Здесь ничего не отрицается и не исправляется, поэтому aber. Sondern возможно только после отрицания.', uk: 'Правда і те, і те: Ніна прийде пізніше і принесе торт. Тут нічого не заперечується і не виправляється, тому aber. Sondern можливе лише після заперечення.'}
   - id: variant-c
     outcomes: [einladen-zusagen-absagen]
     type: translate
@@ -38,4 +38,4 @@ items:
     prompt_uk: "Я принесу не напої, а салат."
     answer: "Ich bringe keine Getränke mit, sondern einen Salat."
     key_tokens: ["keine", "sondern", "Salat"]
-    explain: {en: "keine Getränke is rejected and einen Salat replaces it, the exact nicht/kein … sondern frame.", ru: "keine Getränke отвергается и заменяется на einen Salat — точная рамка nicht/kein … sondern.", uk: "keine Getränke відкидається й замінюється на einen Salat — точна рамка nicht/kein … sondern."}
+    explain: {en: 'The salad replaces the drinks: keine Getränke, sondern einen Salat. After kein, as after nicht, a correction is introduced by sondern. Einen Salat is accusative.', ru: 'Салат называется вместо напитков: keine Getränke, sondern einen Salat. После kein, как и после nicht, исправление вводит sondern. Einen Salat стоит в Akkusativ.', uk: 'Салат називається замість напоїв: keine Getränke, sondern einen Salat. Після kein, як і після nicht, виправлення вводить sondern. Einen Salat стоїть в Akkusativ.'}

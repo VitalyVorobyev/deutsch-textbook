@@ -17,11 +17,13 @@ items:
     focus: wenig-ein-paar
     instruction: {en: "The speaker regrets the low number. Translate precisely.", ru: "Говорящий сожалеет о малом числе. Переведите точно.", uk: "Мовець шкодує про малу кількість. Перекладіть точно."}
     prompt_en: "Unfortunately, only a few guests are coming."
-    prompt_ru: "К сожалению, придёт лишь мало гостей."
-    prompt_uk: "На жаль, прийде лише мало гостей."
+    prompt_ru: "К сожалению, гостей придёт мало."
+    prompt_uk: "На жаль, гостей прийде мало."
     answer: "Leider kommen nur wenige Gäste."
-    key_tokens: ["Leider", "nur", "wenige", "Gäste"]
-    explain: {en: "Gäste are countable plural and leider plus nur evaluates the number as low: wenige Gäste.", ru: "Gäste — счётное Plural, а leider и nur оценивают число как недостаточное: wenige Gäste.", uk: "Gäste — злічуваний Plural, а leider та nur оцінюють кількість як недостатню: wenige Gäste."}
+    accept: ["Leider kommen wenige Gäste.", "Leider kommen nur ein paar Gäste."]
+    key_tokens: ["Leider", "nur", "wenige", "ein", "paar", "Gäste"]
+    revision: 2
+    explain: {en: 'Leider and nur show that the speaker would like more guests, so you need wenige. You can count guests, so the plural ending -e is necessary: wenige Gäste. Nur ein paar Gäste is also correct; without nur it would not say that the number is too small.', ru: 'Leider и nur показывают, что гостей хотелось бы больше, поэтому wenige. Гостей можно посчитать, поэтому нужно окончание множественного числа -e: wenige Gäste. Можно и nur ein paar Gäste, но без nur сожаления о малом числе не будет слышно.', uk: 'Leider і nur показують, що гостей хотілося б більше, тому wenige. Гостей можна порахувати, тому потрібне закінчення множини -e: wenige Gäste. Можна й nur ein paar Gäste, але без nur не буде зрозуміло, що їх замало.'}
   - id: variant-b
     outcomes: [produkte-vergleichen]
     type: translate
@@ -32,7 +34,7 @@ items:
     prompt_uk: "Нам потрібно кілька тарілок для балкона."
     answer: "Wir brauchen ein paar Teller für den Balkon."
     key_tokens: ["brauchen", "ein", "paar", "Teller", "Balkon"]
-    explain: {en: "Teller are countable plural and the number is neutral, so ein paar is appropriate.", ru: "Teller — счётное Plural, число нейтрально, поэтому подходит ein paar.", uk: "Teller — злічуваний Plural, кількість нейтральна, тому пасує ein paar."}
+    explain: {en: '"A few" is neutral here: some plates, not too few. That is ein paar, written with a small p. Ein Paar with a capital P would be a pair.', ru: '«Несколько» здесь нейтрально, никто не говорит, что тарелок мало. Это ein paar, со строчной буквы. Ein Paar с заглавной — это пара.', uk: '«Кілька» тут нейтральне, ніхто не каже, що тарілок мало. Це ein paar, з малої літери. Ein Paar з великої — це пара.'}
   - id: variant-c
     outcomes: [produkte-vergleichen]
     type: translate
@@ -54,4 +56,4 @@ items:
       - "Für die Reparatur haben wir nur noch wenig Geld."
     key_tokens: ["Reparatur", "nur", "wenig", "Geld"]
     revision: 2
-    explain: {en: "Geld is measured as an amount and remains singular, so wenig has no plural ending.", ru: "Geld измеряется как количество и остаётся в Singular, поэтому wenig не получает окончания множественного числа.", uk: "Geld вимірюється як величина й лишається в Singular, тому wenig не отримує закінчення множини."}
+    explain: {en: 'You do not count Geld, so the noun is singular and wenig has no ending: wenig Geld. Wenige is for plural nouns.', ru: 'Geld не считают, поэтому слово стоит в единственном числе, а wenig — без окончания: wenig Geld. Wenige нужно при множественном числе.', uk: 'Geld не рахують, тому слово стоїть в однині, а wenig — без закінчення: wenig Geld. Wenige потрібне при множині.'}

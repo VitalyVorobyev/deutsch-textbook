@@ -6,6 +6,7 @@ title_de: "Transfer — Lebensphasen und Lieferfenster"
 title: {en: "Transfer — life stages and delivery windows", ru: "Перенос — этапы жизни и интервалы доставки", uk: "Перенесення — етапи життя та інтервали доставки"}
 items:
   - id: translate-fuehrerschein
+    revision: 2
     outcomes: [zeitraum-nennen]
     type: translate
     focus: zeitgrenzen-mit-zwischen
@@ -14,9 +15,12 @@ items:
     prompt_ru: "Она получила водительские права в восемнадцать лет."
     prompt_uk: "Вона отримала водійські права у вісімнадцять років."
     answer: "Mit 18 hat sie den Führerschein gemacht."
-    accept: ["Sie hat mit 18 den Führerschein gemacht."]
-    key_tokens: ["mit", "18", "Führerschein", "gemacht"]
-    explain: {en: "The age is a life threshold, not a clock time, so mit 18. The Perfekt frame remains hat … gemacht.", ru: "Возраст — жизненный порог, а не время на часах, поэтому mit 18. Рамка Perfekt сохраняется: hat … gemacht.", uk: "Вік — життєвий поріг, а не час на годиннику, тому mit 18. Рамка Perfekt зберігається: hat … gemacht."}
+    accept:
+      - "Sie hat mit 18 den Führerschein gemacht."
+      - "Mit 18 hat sie den Führerschein bekommen."
+      - "Sie hat mit 18 den Führerschein bekommen."
+    key_tokens: ["mit", "18", "Führerschein", "gemacht", "bekommen"]
+    explain: {en: 'The age at which something happens goes with mit: mit 18. Um 18 would mean six in the evening. In German you usually "make" a driving licence: den Führerschein machen, in the Perfekt hat … gemacht.', ru: 'Возраст, в котором что-то произошло, называют с предлогом mit: mit 18. А um 18 — это шесть часов вечера. «Получить права» по-немецки обычно den Führerschein machen, в Perfekt hat … gemacht.', uk: 'Вік, у якому щось сталося, називають із прийменником mit: mit 18. А um 18 — це шоста вечора. «Отримати права» німецькою зазвичай den Führerschein machen, у Perfekt hat … gemacht.'}
   - id: translate-lieferung
     outcomes: [zeitraum-nennen]
     type: translate
@@ -27,7 +31,7 @@ items:
     prompt_uk: "Доставка прибуде між дев'ятою та одинадцятою годинами."
     answer: "Die Lieferung kommt zwischen neun und elf Uhr."
     key_tokens: ["Lieferung", "zwischen", "neun", "und", "elf", "Uhr"]
-    explain: {en: "zwischen … und binds both clock-time endpoints into one window. No second preposition is inserted.", ru: "zwischen … und связывает обе временные границы в одно окно. Второй предлог не добавляется.", uk: "zwischen … und поєднує обидві часові межі в одне вікно. Другий прийменник не додається."}
+    explain: {en: 'One pair, zwischen … und, names both clock times. You do not add um or bis: zwischen neun und elf Uhr. With von the pair is different: von neun bis elf Uhr means the whole stretch from nine to eleven.', ru: 'Оба времени называет одна пара слов: zwischen … und. Предлоги um и bis здесь не нужны: zwischen neun und elf Uhr. Не путайте с von neun bis elf Uhr: это «с девяти до одиннадцати», то есть всё это время.', uk: 'Обидва часи називає одна пара слів: zwischen … und. Прийменники um і bis тут не потрібні: zwischen neun und elf Uhr. Не плутайте з von neun bis elf Uhr: це «з дев''ятої до одинадцятої», тобто весь цей час.'}
   - id: translate-feiertage
     outcomes: [zeitraum-nennen]
     type: translate
@@ -38,7 +42,7 @@ items:
     prompt_uk: "Офіс зачинений між Різдвом і Новим роком."
     answer: "Das Büro ist zwischen Weihnachten und Neujahr geschlossen."
     key_tokens: ["Büro", "zwischen", "Weihnachten", "und", "Neujahr", "geschlossen"]
-    explain: {en: "zwischen … und binds the two holidays as the endpoints of one closure interval.", ru: "zwischen … und связывает два праздника как границы одного периода закрытия.", uk: "zwischen … und поєднує два свята як межі одного періоду зачинення."}
+    explain: {en: '"Between … and …" is zwischen … und. Weihnachten and Neujahr stand here without an article, so you do not see the dative.', ru: '«Между … и …» по-немецки zwischen … und. Названия праздников Weihnachten и Neujahr стоят здесь без артикля, поэтому Dativ никак не заметен.', uk: '«Між … і …» німецькою zwischen … und. Назви свят Weihnachten і Neujahr стоять тут без артикля, тому Dativ ніяк не помітний.'}
   - id: write-zwei-grenzen
     outcomes: [zeitraum-nennen]
     type: write
@@ -51,4 +55,4 @@ items:
     min_words: 15
     model_answer: "Mit dem neuen Job fahre ich früher los. Der Einführungstermin liegt zwischen neun und zehn Uhr."
     model_translation: {en: "With the new job I leave earlier. The introductory appointment is between nine and ten.", ru: "С новой работой я выезжаю раньше. Вводная встреча назначена между девятью и десятью.", uk: "Із новою роботою я виїжджаю раніше. Вступну зустріч призначено між дев'ятою та десятою."}
-    explain: {en: "mit dem neuen Job marks the change threshold; zwischen neun und zehn names a bounded appointment window.", ru: "mit dem neuen Job отмечает порог изменения; zwischen neun und zehn называет ограниченный интервал встречи.", uk: "mit dem neuen Job позначає поріг зміни; zwischen neun und zehn називає обмежений інтервал зустрічі."}
+    explain: {en: 'In the model, mit dem neuen Job names the event with which the change began. Zwischen neun und zehn Uhr says that the appointment falls somewhere between these two times.', ru: 'В образце mit dem neuen Job называет событие, с которого началась перемена. Zwischen neun und zehn Uhr говорит, что встреча назначена на какое-то время между девятью и десятью.', uk: 'У зразку mit dem neuen Job називає подію, з якої почалася зміна. Zwischen neun und zehn Uhr каже, що зустріч призначено на якийсь час між дев''ятою та десятою.'}
