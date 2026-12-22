@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { emphasize } from '@da/renderers/emphasis';
 import type { Bilingual } from '@da/schema';
 import type { CriterionAssessment, PracticePayload } from '../../lib/store';
 import { pick, type ExplainLang } from '../../lib/prefs';
@@ -274,7 +275,7 @@ export function Feedback({
       )}
       {!correct && explain && (
         <p className={showAnswer || note || showAlternatives ? 'mt-2' : undefined}>
-          {pick(lang, explain)}
+          {emphasize(pick(lang, explain))}
         </p>
       )}
       {correct && explain && (
@@ -282,7 +283,7 @@ export function Feedback({
           <summary className="cursor-pointer text-xs font-medium opacity-70 hover:opacity-100">
             {t('verdict.why', uiLang)}
           </summary>
-          <p className="mt-1">{pick(lang, explain)}</p>
+          <p className="mt-1">{emphasize(pick(lang, explain))}</p>
         </details>
       )}
     </div>

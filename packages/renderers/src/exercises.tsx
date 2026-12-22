@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ContentLanguage } from '@da/content/preview';
+import { emphasize } from './emphasis';
 
 type Row = Record<string, unknown>;
 
@@ -86,7 +87,7 @@ export function ExerciseSetPreview({ value, language }: { value: Row; language: 
               ) : null}
               {item.explain ? (
                 <p className="atlas-exercise-preview__explain">
-                  <strong>Erklärung:</strong> {local(item.explain, language)}
+                  <strong>Erklärung:</strong> {emphasize(local(item.explain, language))}
                 </p>
               ) : null}
               <div className="atlas-exercise-preview__tags">
