@@ -1,0 +1,68 @@
+topic: man-und-besitz
+role: probe
+title:
+  en: "Delayed check — an answer without the noun"
+  ru: "Отложенная проверка — ответ без существительного"
+  uk: "Відкладена перевірка — відповідь без іменника"
+arming:
+  - a2/man-und-besitz-pronomen::table-ohne-nomen
+  - a2/man-und-besitz-pronomen::cloze-meiner-meins
+  - a2/man-und-besitz-pronomen::cloze-keins-eins
+  - a2/man-und-besitz-pronomen::uebersetzen-koffer
+  - a2/man-und-besitz-produktion::uebersetzen-fahrrad-meins
+  - a2/man-und-besitz-produktion::uebersetzen-computer-einen
+items:
+  - id: probe-mantel
+    outcomes: [ohne-nomen-antworten]
+    type: translate
+    focus: einer-keiner-welche
+    instruction:
+      en: "At a party somebody asks: „Ist das dein Mantel?“ Answer in German. Do not repeat the noun."
+      ru: "На вечеринке вас спрашивают: „Ist das dein Mantel?“ Ответьте по-немецки, не повторяя существительное."
+      uk: "На вечірці вас питають: „Ist das dein Mantel?“ Дайте відповідь німецькою, не повторюючи іменник."
+    prompt_en: "No, mine is longer."
+    prompt_ru: "Нет, моё длиннее."
+    prompt_uk: "Ні, моє довше."
+    answer: "Nein, meiner ist länger."
+    key_tokens: ["meiner"]
+    explain:
+      en: "der Mantel is not repeated, so its gender shows in the ending: meiner."
+      ru: "der Mantel не повторяется, поэтому род виден по окончанию: meiner."
+      uk: "der Mantel не повторюється, тому рід видно із закінчення: meiner."
+
+  - id: probe-zimmer
+    outcomes: [ohne-nomen-antworten]
+    type: translate
+    focus: einer-keiner-welche
+    instruction:
+      en: "In a shared flat somebody asks: „Ist das dein Zimmer?“ Answer in German. Do not repeat the noun."
+      ru: "В общей квартире вас спрашивают: „Ist das dein Zimmer?“ Ответьте по-немецки, не повторяя существительное."
+      uk: "У спільній квартирі вас питають: „Ist das dein Zimmer?“ Дайте відповідь німецькою, не повторюючи іменник."
+    prompt_en: "No, mine is very small."
+    prompt_ru: "Нет, моя очень маленькая."
+    prompt_uk: "Ні, моя дуже маленька."
+    answer: "Nein, meins ist sehr klein."
+    accept: ["Nein, meines ist sehr klein."]
+    key_tokens: ["meins", "meines"]
+    explain:
+      en: "das Zimmer is not repeated, and a neuter noun gives -s: meins."
+      ru: "das Zimmer не повторяется, а средний род даёт окончание -s: meins."
+      uk: "das Zimmer не повторюється, а середній рід дає закінчення -s: meins."
+
+  - id: probe-fernseher
+    outcomes: [ohne-nomen-antworten]
+    type: translate
+    focus: einer-keiner-welche
+    instruction:
+      en: "A neighbour asks: „Haben Sie einen Fernseher?“ Answer in German with haben. Do not repeat the noun."
+      ru: "Сосед спрашивает: „Haben Sie einen Fernseher?“ Ответьте по-немецки с haben, не повторяя существительное."
+      uk: "Сусід питає: „Haben Sie einen Fernseher?“ Дайте відповідь німецькою з haben, не повторюючи іменник."
+    prompt_en: "No, I don't have one."
+    prompt_ru: "Нет, у меня его нет."
+    prompt_uk: "Ні, у мене його немає."
+    answer: "Nein, ich habe keinen."
+    key_tokens: ["keinen"]
+    explain:
+      en: "der Fernseher is the object of haben and is not repeated: keinen, with the accusative ending."
+      ru: "der Fernseher — дополнение при haben, и его не повторяют: keinen, с окончанием Akkusativ."
+      uk: "der Fernseher — додаток при haben, і його не повторюють: keinen, із закінченням Akkusativ."

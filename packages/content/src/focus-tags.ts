@@ -23,6 +23,7 @@ export const focusIntroducedBy: Record<string, string> = {
   'kopula-sein': 'praesens-wortstellung',
   'nicht-position': 'praesens-wortstellung',
   'koordination-position-null': 'praesens-wortstellung',
+  'antwort-doch': 'praesens-wortstellung',
   genus: 'artikel-genus',
   'plural-artikel': 'artikel-genus',
   'artikel-pflicht': 'artikel-genus',
@@ -57,6 +58,7 @@ export const focusIntroducedBy: Record<string, string> = {
   'von-bis-in-zeit': 'alltag-zeit',
   'du-sie': 'stadt-wege',
   // --- A2 units ---
+  'datum-ordinalzahl': 'termine-vereinbaren',
   'wo-wohin': 'wohnen-umzug',
   'stellen-stehen': 'wohnen-umzug',
   'richtungsadverb-her-hin': 'wohnen-umzug',
@@ -92,6 +94,7 @@ export const focusIntroducedBy: Record<string, string> = {
   'futur-werden': 'infinitiv-mit-zu',
   'reflexiv-dativ': 'gesundheit-arzttermin',
   indefinitpronomen: 'man-und-besitz',
+  'einer-keiner-welche': 'man-und-besitz',
   'genitiv-eigenname': 'man-und-besitz',
   'passiv-rezeptiv': 'man-und-besitz',
   interrogativartikel: 'einkaufen-reklamation',

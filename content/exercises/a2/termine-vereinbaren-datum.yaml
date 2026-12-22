@@ -1,0 +1,134 @@
+topic: termine-vereinbaren
+role: practice
+stage: ausblenden
+activity: extension
+title_de: "Das Datum sagen und schreiben"
+title:
+  en: "Practice — saying and writing a date"
+  ru: "Практика — называем и пишем дату"
+  uk: "Практика — називаємо й пишемо дату"
+items:
+  - id: table-ordinalzahlen
+    outcomes: [termine-datum-nennen]
+    type: table
+    focus: datum-ordinalzahl
+    title: "Heute ist der … Mai."
+    instruction:
+      en: "Write the ordinal number as a word, as it is said after der."
+      ru: "Напишите порядковое числительное словом, как его говорят после der."
+      uk: "Напишіть порядковий числівник словом, як його кажуть після der."
+    columns: ["der …"]
+    rows:
+      - label: "2."
+        cells: [{ answer: "zweite", given: true }]
+      - label: "1."
+        cells: [{ answer: "erste" }]
+      - label: "3."
+        cells: [{ answer: "dritte" }]
+      - label: "7."
+        cells: [{ answer: "siebte", accept: ["siebente"] }]
+      - label: "12."
+        cells: [{ answer: "zwölfte" }]
+      - label: "20."
+        cells: [{ answer: "zwanzigste" }]
+      - label: "31."
+        cells: [{ answer: "einunddreißigste" }]
+    explain:
+      en: "Up to 19 the number has -te: zwölfte. From 20 on it has -ste: zwanzigste, einunddreißigste. Erste, dritte and siebte are special forms."
+      ru: "До 19 к числу добавляют -te: zwölfte. Начиная с 20 — -ste: zwanzigste, einunddreißigste. Erste, dritte и siebte — особые формы."
+      uk: "До 19 до числа додають -te: zwölfte. Від 20 — -ste: zwanzigste, einunddreißigste. Erste, dritte і siebte — особливі форми."
+
+  - id: cloze-heute-geburtstag
+    outcomes: [termine-datum-nennen]
+    type: cloze
+    focus: datum-ordinalzahl
+    instruction:
+      en: "The brackets show the day in figures. Write it in words, with der or am."
+      ru: "В скобках число дано цифрами. Напишите его словами, с der или am."
+      uk: "У дужках число подано цифрами. Напишіть його словами, з der або am."
+    text: "— Welches Datum haben wir heute? — Heute ist {{der dritte}} Mai. (3.) — Und wann hast du Geburtstag? — Ich habe {{am zwölften}} Mai Geburtstag. (12.)"
+    explain:
+      en: "Heute ist names the day itself: der dritte. Wann? asks when something is: am zwölften, with -n."
+      ru: "Heute ist называет сам день: der dritte. Вопрос wann? — о времени события: am zwölften, с -n."
+      uk: "Heute ist називає сам день: der dritte. Запитання wann? — про час події: am zwölften, з -n."
+
+  - id: cloze-praxis-geschlossen
+    outcomes: [termine-datum-nennen]
+    type: cloze
+    focus: datum-ordinalzahl
+    instruction:
+      en: "The brackets show the days in figures. Write each gap in two words, with vom or zum."
+      ru: "В скобках числа даны цифрами. В каждый пропуск впишите два слова, с vom или zum."
+      uk: "У дужках числа подано цифрами. У кожен пропуск впишіть два слова, з vom або zum."
+    text: "Die Praxis ist {{vom ersten}} bis {{zum fünften}} August geschlossen. (1. – 5.)"
+    explain:
+      en: "A stretch of time has a beginning and an end: vom ersten bis zum fünften. After vom and zum the ordinal has -n, as after am."
+      ru: "У отрезка времени есть начало и конец: vom ersten bis zum fünften. После vom и zum у числительного -n, как и после am."
+      uk: "Відрізок часу має початок і кінець: vom ersten bis zum fünften. Після vom і zum числівник має -n, як і після am."
+
+  - id: mc-datum-schreiben
+    outcomes: [termine-datum-nennen]
+    type: mc
+    focus: datum-ordinalzahl
+    instruction:
+      en: "You write an email. Which spelling is right?"
+      ru: "Вы пишете письмо. Как правильно?"
+      uk: "Ви пишете листа. Як правильно?"
+    prompt: "Mein Termin ist ___."
+    options:
+      - "am 4. März"
+      - "am 4 März"
+      - "am 4te März"
+      - "am März 4."
+    correct: 0
+    translation:
+      en: "My appointment is on the 4th of March."
+      ru: "Мой приём четвёртого марта."
+      uk: "Мій прийом четвертого березня."
+    explain:
+      en: "The full stop after the figure shows that you read vierten. No letters are added to the figure, and the month comes after the day."
+      ru: "Точка после цифры показывает, что читать нужно vierten. Буквы к цифре не приписывают, а месяц стоит после числа."
+      uk: "Крапка після цифри показує, що читати треба vierten. Літер до цифри не додають, а місяць стоїть після числа."
+
+  - id: uebersetzen-siebte-maerz
+    outcomes: [termine-datum-nennen]
+    type: translate
+    focus: datum-ordinalzahl
+    instruction:
+      en: "Translate into German. Write the date in words."
+      ru: "Переведите на немецкий. Дату напишите словами."
+      uk: "Перекладіть німецькою. Дату напишіть словами."
+    prompt_en: "Today is the seventh of March."
+    prompt_ru: "Сегодня седьмое марта."
+    prompt_uk: "Сьогодні сьоме березня."
+    answer: "Heute ist der siebte März."
+    accept:
+      - "Heute ist der siebente März."
+      - "Heute haben wir den siebten März."
+      - "Heute haben wir den siebenten März."
+    key_tokens: ["der", "siebte", "siebente", "den", "siebten", "siebenten"]
+    explain:
+      en: "The sentence names the day itself: der siebte März. German has no word for of, and the 7th loses the -en of sieben."
+      ru: "Предложение называет сам день: der siebte März. Перед siebte стоит артикль der, а от sieben остаётся sieb-."
+      uk: "Речення називає сам день: der siebte März. Перед siebte стоїть артикль der, а від sieben лишається sieb-."
+
+  - id: uebersetzen-termin-juni
+    outcomes: [termine-datum-nennen]
+    type: translate
+    focus: datum-ordinalzahl
+    instruction:
+      en: "Translate into German with einen Termin haben. Write the date in words."
+      ru: "Переведите на немецкий с einen Termin haben. Дату напишите словами."
+      uk: "Перекладіть німецькою з einen Termin haben. Дату напишіть словами."
+    prompt_en: "I have an appointment on the twentieth of June."
+    prompt_ru: "Двадцатого июня у меня приём."
+    prompt_uk: "Двадцятого червня в мене прийом."
+    answer: "Ich habe am zwanzigsten Juni einen Termin."
+    accept:
+      - "Am zwanzigsten Juni habe ich einen Termin."
+      - "Ich habe einen Termin am zwanzigsten Juni."
+    key_tokens: ["am", "zwanzigsten"]
+    explain:
+      en: "The date says when, so it needs am and the ordinal with -n. From 20 on the ordinal has -ste: am zwanzigsten Juni."
+      ru: "Дата отвечает на вопрос «когда?», поэтому нужны am и -n. Начиная с 20 добавляют -ste: am zwanzigsten Juni."
+      uk: "Дата відповідає на запитання «коли?», тому потрібні am і -n. Від 20 додають -ste: am zwanzigsten Juni."

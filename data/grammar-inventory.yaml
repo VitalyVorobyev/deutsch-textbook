@@ -16,7 +16,7 @@
 # not count: they test rather than teach.
 #
 # `reference_only: true` is for points that are real knowledge but name no
-# confusion — the clock, ordinal numbers. They are paid for with `taught_in`,
+# confusion — the clock, cardinal numbers. They are paid for with `taught_in`,
 # a topic or reference page that must exist. Use it sparingly: if a point can
 # fail in a way worth drilling, it wants a tag, not this escape hatch.
 #
@@ -547,15 +547,34 @@ points:
     strand: zeit
     track: zeit
     level: {reception: A1, production: A1}
-    de: "Zahlen, Uhrzeit und Datum"
-    en: "Numbers, clock time and dates"
+    de: "Zahlen, Uhrzeit, Wochentage und Monate"
+    en: "Numbers, clock time, days and months"
     reference_only: true
     taught_in: [alltag-zeit]
     claims:
       - goethe-a1-sd1:adj-zahlwoerter
-      - goethe-dtz:ordinalzahlen
+
+  - id: antwort-doch
+    strand: negation
+    track: negation
+    level: {reception: A1, production: A1}
+    de: "Antworten auf Fragen und Sätze mit Negation: doch, nein (Kommst du nicht? – Doch.)"
+    en: "Answering a negative question or statement: doch, nein"
+    focus: [antwort-doch]
+    note: "Beyond every source list: they name the yes/no question and the negation, not the answer to the two combined."
 
   # ---------------------------------------------------------------- A2
+  - id: datum-ordinalzahlen
+    strand: zeit
+    track: zeit
+    level: {reception: A1, production: A2}
+    de: "Datum mit Ordinalzahl: der dritte Mai, am dritten Mai, vom ersten bis zum fünften Mai; der 3. Mai"
+    en: "Dates with ordinal numbers: der dritte Mai, am dritten Mai, vom ersten bis zum fünften Mai; der 3. Mai"
+    focus: [datum-ordinalzahl]
+    deepens: [zahlen-uhrzeit]
+    claims:
+      - goethe-dtz:ordinalzahlen
+
   - id: praeteritum
     strand: verbformen
     track: verbformen
@@ -1204,7 +1223,7 @@ points:
       - goethe-dtz:jeder-alle
       - goethe-start-deutsch-2:artikel-alle
       - goethe-start-deutsch-2:artikel-interrogativ
-    note: "Both A2 sources list it and no row covered it. The trap is the case: *welch-* takes the case of the noun's role, so the accusative *Welchen Film…?* is where a nominative *Welcher* slips in — EN `which` and RU «какой»/«который» decline for neither, or decline differently. Distinct from `indefinitpronomen`, which owns the free-standing *welch-* pronoun (`Hast du welche?`) rather than the determiner in front of a noun."
+    note: "Both A2 sources list it and no row covered it. The trap is the case: *welch-* takes the case of the noun's role, so the accusative *Welchen Film…?* is where a nominative *Welcher* slips in — EN `which` and RU «какой»/«который» decline for neither, or decline differently. Distinct from `artikelwoerter-ohne-nomen`, which owns the free-standing *welch-* pronoun (`Hast du welche?`) rather than the determiner in front of a noun."
 
   - id: indefinitpronomen
     strand: nominalgruppe
@@ -1219,7 +1238,6 @@ points:
       - goethe-a1-sd1:pron-indefinit-man
       - goethe-a1-sd1:pron-indefinit-mehr
       - goethe-a1-sd1:pron-indefinit-nichts
-      - goethe-a1-sd1:pron-indefinit-welch
       - goethe-a2-fit2:pron-indefinit-alles
       - goethe-a2-fit2:pron-indefinit-etwas
       - goethe-a2-fit2:pron-indefinit-jemand
@@ -1234,6 +1252,18 @@ points:
       - goethe-dtz:indefinitpronomen-niemand
       - goethe-start-deutsch-2:pron-indefinit-jemand
       - goethe-start-deutsch-2:pron-indefinit-niemand
+
+  - id: artikelwoerter-ohne-nomen
+    strand: nominalgruppe
+    track: nominalgruppe
+    level: {reception: A1, production: A2}
+    de: "Artikelwörter ohne Nomen: einer, meiner, keiner, welche (Nominativ und Akkusativ)"
+    en: "Determiners standing without their noun: einer, meiner, keiner, welche (nominative and accusative)"
+    focus: [einer-keiner-welche]
+    deepens: [genus-artikel]
+    claims:
+      - goethe-a1-sd1:pron-indefinit-welch
+    note: "The dative (mit meinem) and the genitive are outside the row. The invariant pronouns are indefinitpronomen's and the determiner welch- in front of a noun is interrogativartikel's."
 
   - id: genitiv-eigenname
     strand: kasus

@@ -110,3 +110,42 @@ items:
       en: "Read your draft back looking only at the verbs that follow man: every one should be the er-form — muss, darf, kann, bringt, stellt — never the du-form, however much an English you suggests otherwise. Then check the two ways of saying whose something is: von Familie Weber has an article in front of the name, so it takes von, while Herrn Bergers Platz is a bare name and takes the -s. Both appear in the model on purpose."
       ru: "Перечитайте свой текст, глядя только на глаголы после man: все они должны стоять в форме er — muss, darf, kann, bringt, stellt, — и никогда в форме du, как бы ни подсказывало английское you. Затем проверьте два способа сказать, чьё это: в von Familie Weber перед фамилией стоит артикль, поэтому нужен von, а Herrn Bergers Platz — голое имя, и оно берёт -s. Оба случая в образце стоят намеренно."
       uk: "Перечитайте свій текст, дивлячись лише на дієслова після man: усі вони мають стояти у формі er — muss, darf, kann, bringt, stellt, — і ніколи у формі du, хоч би як підказувало англійське you. Потім перевірте два способи сказати, чиє це: у von Familie Weber перед прізвищем стоїть артикль, тому потрібен von, а Herrn Bergers Platz — голе ім'я, і воно бере -s. Обидва випадки у зразку стоять навмисно."
+
+  - id: uebersetzen-fahrrad-meins
+    outcomes: [ohne-nomen-antworten]
+    type: translate
+    focus: einer-keiner-welche
+    instruction:
+      en: "Translate both sentences into German. Do not repeat the noun in the second one."
+      ru: "Переведите оба предложения на немецкий. Во втором не повторяйте существительное."
+      uk: "Перекладіть обидва речення німецькою. У другому не повторюйте іменник."
+    prompt_en: "That is not my bike. Mine is at home."
+    prompt_ru: "Это не мой велосипед. Мой дома."
+    prompt_uk: "Це не мій велосипед. Мій удома."
+    answer: "Das ist nicht mein Fahrrad. Meins ist zu Hause."
+    accept:
+      - "Das ist nicht mein Fahrrad. Meines ist zu Hause."
+      - "Das ist nicht mein Fahrrad. Meins steht zu Hause."
+    key_tokens: ["Meins", "Meines"]
+    explain:
+      en: "Mein stands in front of Fahrrad, so it has no ending. In the second sentence the noun is missing and das Fahrrad gives -s: Meins ist zu Hause."
+      ru: "Перед Fahrrad стоит mein без окончания. Во втором предложении существительного нет, и das Fahrrad даёт окончание -s: Meins ist zu Hause."
+      uk: "Перед Fahrrad стоїть mein без закінчення. У другому реченні іменника немає, і das Fahrrad дає закінчення -s: Meins ist zu Hause."
+
+  - id: uebersetzen-computer-einen
+    outcomes: [ohne-nomen-antworten]
+    type: translate
+    focus: einer-keiner-welche
+    instruction:
+      en: "Somebody asks: „Haben Sie einen Computer?“ Answer in German with haben. Do not repeat the noun."
+      ru: "Вас спрашивают: „Haben Sie einen Computer?“ Ответьте по-немецки с haben, не повторяя существительное."
+      uk: "Вас питають: „Haben Sie einen Computer?“ Дайте відповідь німецькою з haben, не повторюючи іменник."
+    prompt_en: "No, but my sister has one."
+    prompt_ru: "Нет, но у моей сестры есть."
+    prompt_uk: "Ні, але в моєї сестри є."
+    answer: "Nein, aber meine Schwester hat einen."
+    key_tokens: ["einen"]
+    explain:
+      en: "haben needs an object. The computer is not repeated, so einen stands for it: der Computer, accusative."
+      ru: "При haben нужно дополнение. Слово Computer не повторяется, его заменяет einen: der Computer, Akkusativ."
+      uk: "При haben потрібен додаток. Слово Computer не повторюється, його замінює einen: der Computer, Akkusativ."
