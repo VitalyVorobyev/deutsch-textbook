@@ -1047,6 +1047,24 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "Frau Kerns Küche, leises Raumgeräusch"
+  # Three speakers with short turns, 354 words in nineteen turns: the window allows for the
+  # pauses between them.
+  - unit: reisen-mobilitaet
+    level: B2
+    artifacts:
+      - id: ls-reisen-mobilitaet-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Lena, Mira und Timo wollen Mitte Mai Lenas Vater und seine Werkstatt in Polen besuchen und sind sich über den Weg nicht einig. Timo will mit dem Transporter seines Chefs fahren, denn er möchte unabhängig sein und dem Vater zwei alte Rennräder mitbringen. Lena nimmt sonst immer den Nachtbus. Mira ist für die Bahn, weil sie wegen ihres Knies aufstehen und herumlaufen muss. Lena erzählt vom Zug nach Berlin, der letztes Jahr zu Ostern ausgefallen ist, und von ihrer Beschwerde: Der halbe Fahrpreis kam zurück. Am Ende sind alle für die Bahn, Lena aber nur, sofern in Berlin eine Stunde zum Umsteigen bleibt"
+        outcomes: [positionen-diskussion-verstehen]
+        required_vocabulary: [Mitte Mai, Kurs, Transporter, unabhängig, anhalten, Führerschein, Knie, Nachtbus, direkt, aufstehen, Bahn, ausgefallen, Anschluss, beschwert, Gutschein, bestanden, Fahrpreis, Stau, Rennräder, umsteigen, Ausfall, Beschwerde]
+        grammar_target: "Bedingungen (Es sei denn, du hast an dem Samstag Kurs · Sofern wir in Berlin mindestens eine Stunde zum Umsteigen haben, bin ich dabei · Andernfalls nehme ich den Bus · bei einem Ausfall); wo(r)- und da(r)- (Worauf soll man sich da noch verlassen? · Ich habe darauf bestanden, dass … · Sie weiß ja, worauf es ankommt)"
+        duration_seconds: { min: 120, max: 185 }
+        speakers: { min: 3, max: 3 }
+        register: "informell, Bekannte, du"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "kleiner Vereinsraum am Abend, leises Raumgeräusch"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2745,3 +2763,50 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "kleine Büroküche, leises Raumgeräusch"
+  # Two speakers each; the three scripts have 79, 82 and 84 words, so the window stays that of
+  # the B2.10 family.
+  - collection: probe-reisen-mobilitaet-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-reisen-mobilitaet-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Ein Paar plant die Fahrt in den Urlaub. Der Mann will am Freitagabend losfahren, die Frau lieber am Samstag um fünf Uhr früh. Er hat Angst, am Steuer einzuschlafen; sie bietet an, selbst zu fahren. Am Ende ist auch er für den Samstag"
+        outcomes: [positionen-diskussion-verstehen]
+        required_vocabulary: [Freitagabend, Autobahn, leer, Samstag, um fünf, Steuer, schlafe, Kinder, einverstanden]
+        grammar_target: "Bedingung (Falls du wirklich fährst, …)"
+        duration_seconds: { min: 25, max: 50 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, Paar, du"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Wohnzimmer am Abend, leise tickende Uhr"
+      - id: ls-probe-reisen-mobilitaet-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Kollegen müssen zu einem Termin nach Wien. Der Kollege will fliegen, die Frau nimmt den Nachtzug. Er gibt zu, dass man beim Fliegen viel Zeit am Flughafen verliert, bleibt aber beim Flugzeug, weil er im Zug nicht schlafen kann"
+        outcomes: [positionen-diskussion-verstehen]
+        required_vocabulary: [Wien, Flugzeug, Nachtzug, schläfst, wach, Flughafen, Stadt, trotzdem]
+        grammar_target: "Bedingung (Es sei denn, du kannst mir versprechen, dass ich schlafe); bei + Nomen (beim Fliegen)"
+        duration_seconds: { min: 25, max: 50 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, Kollegen, du"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhige Büroküche, leises Raumgeräusch"
+      - id: ls-probe-reisen-mobilitaet-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Im Treppenhaus reden ein Nachbar und eine Mieterin über einen geplanten Radweg vor dem Haus. Zwölf Parkplätze fallen dafür weg. Der Nachbar hat selbst ein Auto, ist aber wegen seiner Enkelin für den Radweg. Die Mieterin versteht seine Sorge, will aber ihren Parkplatz behalten"
+        outcomes: [positionen-diskussion-verstehen]
+        required_vocabulary: [Radweg, Parkplätze, Auto, Enkelin, Schule, Angst, sicherer, Schritte, Haustür]
+        grammar_target: "wo(r)- und da(r)- (Dafür fallen zwölf Parkplätze weg · Woran denken Sie zuerst?)"
+        duration_seconds: { min: 25, max: 50 }
+        speakers: { min: 2, max: 2 }
+        register: "neutral, Nachbarn, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Treppenhaus, leicht hallend"

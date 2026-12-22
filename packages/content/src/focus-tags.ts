@@ -176,6 +176,9 @@ export const focusIntroducedBy: Record<string, string> = {
   'konjunktiv2-vergangenheit': 'gefuehle-wahrnehmung',
   'konjunktiv2-modal-vergangenheit': 'gefuehle-wahrnehmung',
   'adversativ-gegensatz': 'gefuehle-wahrnehmung',
+  'konditional-formen': 'reisen-mobilitaet',
+  'konditional-bei': 'reisen-mobilitaet',
+  'wo-da-satz': 'reisen-mobilitaet',
 };
 
 /**
