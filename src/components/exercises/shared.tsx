@@ -198,7 +198,10 @@ export function ActionRow({
           {nextLabel}
         </button>
       )}
-      {checked && <VerdictChip correct={correct} />}
+      {/* Mounted before there is a verdict: a live region that arrives together with its text is
+          not announced. It holds the verdict alone; the answer and the explanation follow this
+          row in reading order, so they are read once, when the learner goes on. */}
+      <span role="status">{checked && <VerdictChip correct={correct} />}</span>
     </div>
   );
 }
@@ -207,7 +210,8 @@ export function ActionRow({
  * The teaching half of a checked answer: correct solution + explanation, rendered
  * *below* the ActionRow so it can grow to any height without displacing the button.
  * The Richtig/Falsch verdict itself lives in the row (VerdictChip), which is why a
- * correct answer with nothing left to say renders nothing at all.
+ * correct answer with nothing left to say renders nothing at all. The row is also what a
+ * screen reader announces; this box is not a live region.
  */
 export function Feedback({
   correct,

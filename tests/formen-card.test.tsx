@@ -44,6 +44,15 @@ describe('FormenCard', () => {
     expect(container.textContent).not.toContain('gefahren');
   });
 
+  test('the verdict and the forms arrive in a live region that was already there', () => {
+    render(<FormenCard card={fahren} onGrade={() => {}} />);
+    const region = screen.getByRole('status');
+    expect(region.textContent).toBe('');
+    answer(['fährt', 'fahrte', 'ist gefahren']);
+    expect(region.isConnected).toBe(true);
+    expect(region.textContent).toBe('✗ Falsch fährt · fuhr · ist gefahren');
+  });
+
   test('one wrong part is marked alone, and Again goes back with the summary verdict', () => {
     const onGrade = mock(() => {});
     const { container } = render(<FormenCard card={fahren} onGrade={onGrade} />);

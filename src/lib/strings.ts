@@ -38,6 +38,14 @@ export const STRINGS = {
   // tabs (/install, /konto); the trigger otherwise shows the active tab.
   'nav.menu': { de: 'Navigation', en: 'Navigation', ru: 'Навигация', uk: 'Навігація' },
 
+  // First stop of the Tab key on every page (Base.astro).
+  'nav.skip': {
+    de: 'Zum Inhalt springen',
+    en: 'Skip to content',
+    ru: 'Перейти к содержанию',
+    uk: 'Перейти до вмісту',
+  },
+
   // Shared action buttons (exercise runners, session flow).
   'action.check': { de: 'Prüfen', en: 'Check', ru: 'Проверить', uk: 'Перевірити' },
   'action.next': { de: 'Weiter →', en: 'Next →', ru: 'Дальше →', uk: 'Далі →' },

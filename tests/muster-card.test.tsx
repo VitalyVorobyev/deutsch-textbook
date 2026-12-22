@@ -62,6 +62,15 @@ describe('MusterCard', () => {
     expect(screen.getAllByRole('textbox')).toHaveLength(1);
   });
 
+  test('the verdict and the whole sentence arrive in a live region that was already there', () => {
+    render(<MusterCard card={wartenAuf} frameIndex={0} onGrade={() => {}} />);
+    const region = screen.getByRole('status');
+    expect(region.textContent).toBe('');
+    answer('auf dem');
+    expect(region.isConnected).toBe(true);
+    expect(region.textContent).toBe('✗ Falsch Ich warte auf den Bus.');
+  });
+
   test('wrong: the sentence with the authored filling, the input, the citation and Again suggested', () => {
     const onGrade = mock(() => {});
     const { container } = render(<MusterCard card={wartenAuf} frameIndex={0} onGrade={onGrade} />);

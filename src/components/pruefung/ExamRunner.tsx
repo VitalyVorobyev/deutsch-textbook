@@ -123,13 +123,16 @@ function OptionRow({
           );
         })}
       </div>
-      {settled && (
-        <span
-          className={`text-xs font-medium ${chosen === item.key ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}
-        >
-          {chosen === item.key ? '✓' : `✗ Lösung: ${answerLabel(item, item.key)}`}
-        </span>
-      )}
+      <span role="status">
+        {settled && (
+          <span
+            className={`text-xs font-medium ${chosen === item.key ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}
+          >
+            <span className="sr-only">{chosen === item.key ? 'Richtig.' : 'Falsch.'} </span>
+            {chosen === item.key ? '✓' : `✗ Lösung: ${answerLabel(item, item.key)}`}
+          </span>
+        )}
+      </span>
     </div>
   );
 }
@@ -181,13 +184,16 @@ function TextRow({
           </button>
         )}
       </div>
-      {settled && (
-        <p
-          className={`mt-1 pl-8 text-xs font-medium ${correct ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}
-        >
-          {correct ? '✓' : `✗ Lösung: ${item.answer}`}
-        </p>
-      )}
+      <div role="status">
+        {settled && (
+          <p
+            className={`mt-1 pl-8 text-xs font-medium ${correct ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}
+          >
+            <span className="sr-only">{correct ? 'Richtig.' : 'Falsch.'} </span>
+            {correct ? '✓' : `✗ Lösung: ${item.answer}`}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

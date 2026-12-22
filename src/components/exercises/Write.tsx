@@ -222,6 +222,11 @@ export function Write({
         ))}
       </ul>
 
+      {/* The model answer opens above the text, away from the button that was pressed. */}
+      <p role="status" className="sr-only">
+        {stage === 'compare' && pick(lang, UI.modelHeading)}
+      </p>
+
       {stage !== 'draft' && (
         <div className="mt-4 whitespace-pre-line rounded-md border border-sky-200 bg-sky-50 px-4 py-3 dark:border-sky-800 dark:bg-sky-950/40">
           <p className="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">
@@ -277,11 +282,9 @@ export function Write({
         )}
         {stage === 'done' && <ActionButton onClick={onNext}>{nextLabel}</ActionButton>}
       </div>
-      {stage === 'done' && (
-        <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">
-          {pick(lang, UI.savedNote)}
-        </p>
-      )}
+      <p role="status" className="mt-3 text-xs text-stone-500 dark:text-stone-400">
+        {stage === 'done' && pick(lang, UI.savedNote)}
+      </p>
     </div>
   );
 }

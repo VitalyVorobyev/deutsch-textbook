@@ -121,6 +121,30 @@ describe('grade() with a never-resolving store write', () => {
   });
 });
 
+describe('what a screen reader hears', () => {
+  test('a typed card: the verdict and the answer, in a live region that was already there', async () => {
+    render(<FlashcardSession cards={[CARD_A]} queue={[CARD_A]} />);
+    fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'laufen' } });
+    const region = screen.getByRole('status');
+    expect(region.textContent).toBe('');
+    fireEvent.click(screen.getByRole('button', { name: 'Prüfen' }));
+    expect(region.isConnected).toBe(true);
+    expect(region.textContent).toContain('✗ Falsch');
+    expect(region.textContent).toContain('gehen');
+  });
+
+  test('a read card: its meaning, once revealed', async () => {
+    const read = { ...CARD_A, id: 'deck::gehen::de-x', dir: 'de-x' as const };
+    render(<FlashcardSession cards={[read]} queue={[read]} />);
+    const reveal = await screen.findByRole('button', { name: 'Reveal' });
+    const region = screen.getByRole('status');
+    expect(region.textContent).toBe('');
+    fireEvent.click(reveal);
+    expect(region.isConnected).toBe(true);
+    expect(region.textContent).toContain('to go');
+  });
+});
+
 // The input-mode switch is gone: its stored choice is removed on mount and never read, so a learner
 // who had chosen "reveal" or "listen" lands on the one presentation every card has now
 // (src/lib/card-presentation.ts) — a production card typed, whatever the key said.
