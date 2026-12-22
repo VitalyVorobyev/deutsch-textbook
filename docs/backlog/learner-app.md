@@ -9,46 +9,62 @@ Surfaces the learner uses, and the triaged learner feedback. The format and the 
 - **P24-5 · Cross-links and Referenz IA, what remains.** In-page anchor navigation for the long
   reference pages, and finer per-section edges where the data supports them
   ([ADR 0001](../adrs/0001-repository-is-the-content-database.md): add the datum, never a link).
-- **P26-14 · The topic → reference-page route table is hand-written** (`REFERENZ_ROUTES`,
-  `src/pages/topics/[...slug].astro`), so a new reference page links from nowhere. Fix with a
-  `route:`/`title:` pair on each reference-data file. First: is `praepositionen.yaml`'s absence a
-  gap or a fold into `/referenz/kasus-praepositionen`?
-- **P26-15 · Topic `tags:` has no consumer.** Give it a job (a Redaktion facet) or delete the field
-  from `topicManifestSchema` and every manifest in one change.
+- **P26-14 · The topic → reference-page route tables are hand-written** (`REFERENZ_ROUTES` and
+  `MUSTER_ROUTES`, `src/pages/topics/[...slug].astro`), so a new reference page links from nowhere
+  until someone adds it. Fix with a `route:`/`title:` pair on each reference-data file.
+- **P26-15 · Topic `tags:` does nothing but print.** Redaktion lists them on a topic
+  (`apps/redaktion/src/views/Thema.tsx`) and nothing filters or links by them. Give the field a job
+  (a Redaktion facet) or delete it from `topicManifestSchema` and every manifest in one change.
 - **P21-1 · Written forms are taught but never practised as forms** (Bewerbung, Beschwerde, formal
   e-mail; `content/reference-data/briefe.yaml`). An item grading structure, never wording, is the
   open design question.
 - **P21-2 · The written-forms material has no index.** An Entdecken piece; small.
-- **P20-1 · `/pruefung/a1` has one entry point**, and its sets declare `topic: freizeit-koennen`
-  while their items span six topics — a navigation call and a schema question.
-- **APP-4 · 88 of 841 `translate` items come back unchanged after a miss** (26 of the 419 ever
-  failed): `scaffoldFor` (`src/lib/training.ts`) derives no lighter form for them — 73 form items
-  whose `key_tokens` are absent, cover over half the sentence or differ jointly in an `accept`
-  rendering, 12 word-order items over twelve words, 3 with no focus. Counted by running
-  `scaffoldFor` over every exercise YAML parsed with the `yaml` package, failures from the
-  learner's latest snapshot. First step: read the twelve long word-order items — an `order` of the
-  clause the tag is about may be the lighter form.
-- **APP-2 · Readings have no surface of their own.** All 85 readings, the 17 extensive readers
-  included, are reachable only from their topic page (`src/pages/topics/[...slug].astro`; no other
-  route renders `ReadingText`). An extensive reader is meant to be read straight through, so it
-  wants a list a learner can browse by level. First step: decide whether it is a Lesen section in
-  Entdecken (Üben's fourth tab) or a route of its own — not a new top-level tab.
+- **P20-1 · `/pruefung/a1` has one entry point** — a navigation call.
+- **APP-4 · Some `translate` items come back unchanged after a miss**: `scaffoldFor`
+  (`src/lib/training.ts`) derives no lighter form for them — form items whose `key_tokens` are
+  absent, cover over half the sentence or differ jointly in an `accept` rendering, word-order items
+  over twelve words, and items with no focus. Count them by running `scaffoldFor` over every
+  exercise YAML parsed with the `yaml` package. First step: read the long word-order items — an
+  `order` of the clause the tag is about may be the lighter form.
+- **APP-2 · Readings have no surface or system of their own.** They are reachable only from
+  their topic page (`src/pages/topics/[...slug].astro`; no other route renders `ReadingText`), with
+  no index, no stated role and an undecided boundary with Entdecken and Üben. An extensive reader is
+  meant to be read straight through, so it wants a list a learner can browse by level. First step:
+  inventory what each reading is for, `kind: intensive` against `extensive`, then decide whether it
+  is a Lesen section in Entdecken (Üben's fourth tab) or a route of its own — not a new top-level
+  tab.
 - **APP-1 · Schreiben helper.** A learner-facing Goethe A1 Schreiben scoring and strategy note lived in the
   dev docs (`git show 6979c33:docs/a1-goethe-schreiben-helper.md`). If it is wanted, it becomes an
   in-app page.
+- **APP-5 · Referenz does not cover what the learner looks up most.** No page gives the
+  Zustandspassiv or word order (`bun run progress:audit --profile <slug>` names the weak
+  competences). In order of value:
+  1. *Passiv* — what `zeitformen.yaml` lacks beyond present, past and modal passive: the modal
+     passive in a subordinate clause, Zustandspassiv and the substitute forms.
+  2. *Wortstellung* — the field table (Vorfeld, verb, Mittelfeld, right bracket) over the clause
+     types, Mittelfeld order, the place of *nicht*.
+  3. *Artikel & Pronomen* — `kasus-praepositionen` narrowed to forms (possessive, reflexive,
+     relative, interrogative, n-Deklination), with everything prepositional on Präpositionen.
+  4. *Genus & Plural* — suffix and plural-type shares computed from the noun decks.
+  Then the connector relations Satzverbindungen lacks (time, purpose, further paired connectors).
+  The example sentences in `praepositionen.yaml` `contractions[]` and `cases.yaml`
+  `prepositions.*[]` are plain strings with no translation; giving them one is a schema change.
 
+- **APP-6 · A replaced recording keeps playing its old bytes.** `/audio/<id>.mp3` has a fixed URL and
+  the service worker serves `/audio/**` cache-first from an unversioned cache
+  (`src/integrations/service-worker.js`), so an installed copy plays the old take against the new
+  transcript and cues. First step: put the published file's hash in the URL, as the data files do.
 ## Learner feedback
 
 Triaged from `feedback.md`, which holds only raw capture.
 
 - **F-1 · In-text references are not links** ("Präteritum from B1.1",
-  `content/topics/b1/kultur-freizeit.mdx:291`); `SeeAlso.astro` is a footer, not in-prose links.
+  `grep -n 'from B1.1' content/topics/b1/kultur-freizeit.mdx`); `SeeAlso.astro` is a footer, not
+  in-prose links.
   First step: authored markup or derived from the unit id it names — and a way back.
-- **F-2 · There is no search** (`find src -iname "*search*"` is empty), and no `⌘F` on a phone.
-  First step: scope — in-page find is a component, cross-page search a build-time index.
-- **F-3 · Readings have no system** — no index, no stated role, an undecided boundary with
-  Entdecken and Üben. First step: inventory what each reading is for, against `kind: intensive`
-  versus `extensive`.
+- **F-2 · There is no search** across the site or in a page: the one search field filters the
+  Muster reference pages (`grep -rn 'type="search"' src`), and a phone has no `⌘F`. First step:
+  scope — in-page find is a component, cross-page search a build-time index.
 - **F-4 · The mastery checklist and Siehe auch belong in a desktop side panel**
   (`src/pages/topics/[...slug].astro`). First step: two columns, or a checklist popover.
 - **F-6 · `-ch` versus `-g` endings.** Ambiguous: `-ig`/`-ich` pronunciation or the `-lich`/`-ig`
@@ -98,10 +114,10 @@ Triaged from `feedback.md`, which holds only raw capture.
   without `focus`, `packages/grading/src/production.ts`), and the learner reads both as "wrong".
   First step: show a miss without `focus` as *the structure is right, one word differs*, and
   check on the logged attempts how often that wording would have been true.
-- **F-24 · `/about` says nothing of B2** (`src/pages/about.astro`, the level list). A B2 unit is
-  live, and the page still reads as a course that ends at B1. ADR 0024 allows Themen and unit
-  counts there and no structural percentage. First step: a B2 card with units authored and
-  Themen claimed.
+- **F-24 · `/about` has no B2 level** (`src/pages/about.astro`, the level list). It names B2
+  only as the long-term aim, so with B2 units live the page still reads as a course that ends at
+  B1. ADR 0024 allows Themen and unit counts there and no structural percentage. First step: a B2
+  card with units authored and Themen claimed.
 
 ### Ruled, no change
 
@@ -129,16 +145,3 @@ Recorded so they are not re-triaged.
 - *herunter, herauf, herein, heraus, herüber* are not a curriculum gap: `a2/wohnen-umzug` teaches
   the hin-/her- pairs (article table, the `wohnen-umzug-richtungsadverbien` sets and
   `probe-richtungsadverbien`), and *herunter*, the one form on the Goethe lists (B1), is a B1 card.
-- **APP-5 · Referenz does not cover what the learner looks up most.** No page gives the passive
-  beyond the present or word order (`bun run progress:audit --profile <slug>` names the weak
-  competences). In order of value, one page each:
-  1. *Passiv* — Perfekt with *worden*, the modal passive in a subordinate clause, Zustandspassiv
-     and the substitute forms, in the schema `zeitformen.yaml` already has.
-  2. *Wortstellung* — the field table (Vorfeld, verb, Mittelfeld, right bracket) over the clause
-     types, Mittelfeld order, the place of *nicht*.
-  3. *Artikel & Pronomen* — `kasus-praepositionen` narrowed to forms (possessive, reflexive,
-     relative, interrogative, n-Deklination), with everything prepositional on Präpositionen.
-  4. *Genus & Plural* — suffix and plural-type shares computed from the noun decks.
-  Then the connector relations Satzverbindungen lacks (time, purpose, result, paired connectors).
-  The example sentences in `praepositionen.yaml` `contractions[]` and `cases.yaml`
-  `prepositions.*[]` are plain strings with no translation; giving them one is a schema change.

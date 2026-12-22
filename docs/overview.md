@@ -61,7 +61,7 @@ The principal sources are:
 - `content/exercises/`: pretests, practice, drills, checkpoints, delayed probes, level
   placement tests and non-trainable exam-practice sets;
 - `content/reading/` and `content/documents/`: comprehensible input and reusable stimuli;
-- `content/listening/`: reviewed committed audio stimuli with exact transcripts and provenance;
+- `content/listening/`: committed audio stimuli with exact transcripts and provenance;
 - `content/atlas.yaml`: graph relationships, outcomes and ordered curriculum spine;
 - `content/wortfelder/`: topical lexical overlays;
 - `content/wortnetze/`: cross-topic word families and meaning contrasts;
@@ -170,7 +170,7 @@ Opening a reading, reference page, Wortfeld or Wortnetz creates neither mastery 
 Opening or replaying a listening artifact likewise creates no evidence; only its independently
 identified exercise question can write a verified attempt. The published MP3 lives beside its record
 in `content/listening/`, never under `public/` — the WAV master stays in the studio, because it is
-what QA ran on and what the editor approved, not what a learner downloads.
+what QA ran on, not what a learner downloads.
 **Every build copies the MP3s in** — `bun run build` for the site and for the desktop app alike —
 unless `PUBLIC_ATLAS_AUDIO_BUNDLE=0` asks for a lean build with no binaries. The default is the
 shipping build because an opt-in flag set outside the repository can vanish without any gate
@@ -192,21 +192,26 @@ model again, and a warm render is a cache walk. Every render is keyed by the sce
 is therefore true of exactly one revision; saving an edit creates a new revision and returns the
 project to `draft`.
 
-**The line the whole subsystem is built on is between what a machine measured and what a person
-vouched for.** QA is automatic: transcription against the script, speaker-embedding drift, pause and
-bed loudness. Approval is not. An approval is a named person, a checklist the engine refuses to
-accept incomplete, and the sha256 of the master they listened to — so a re-render invalidates it
-rather than inheriting it, which is what `stale` names. Automatic scores are warnings whose bounds
-can only be derived from an already-reviewed corpus; transcription and embedding similarity are
-never proof of natural pronunciation or of human approval.
+**A scene publishes on its automatic QA; a person's approval is optional**
+([ADR 0013](adrs/0013-designed-voices-and-automatic-publishing.md)). The report on a render fails on
+a transcript that does not match the script, line by line or across the whole recording, or on a
+background missing from the mix. Speaker similarity and the other measurements are reported and
+decide nothing. Transcription is no proof of natural pronunciation, so what QA lets through is
+corrected from use: a revision, a re-render and a republish. An approval is a named person, the full
+checklist and the sha256 of the master they listened to; one that no longer matches the scene, the
+variant or the master refuses the publish.
 
-A committed listening artifact has a published MP3, a canonical `content/listening/` record, an
-exercise set referenced by its topic, and a `data/audio-provenance/` manifest pinning both the
-approved master and the published derivative. Publishing refuses unapproved revisions, approvals
-that vouch for no bytes, existing targets, and topics with nowhere to reference the set from.
-Guarded republishing checks the existing slug and hash, retains the previous bundle, stages the full
-replacement and rolls back a partial failure. Model licences and training-data provenance remain
-separate claims from any of this.
+Publishing a dialogue (`scene publish`, `scene publish-checked`) takes a `dialogue` scene that is not
+archived, at `automatically_checked` or `human_approved`; a current `natural` render with a passing
+QA report; no decline on the current revision; a brief and a level; one to four voices that are
+known, not revoked and cleared for publication; the originals of its imported sounds in the
+repository; and no exercise item whose transcript the scene would contradict. A render by a test
+engine needs a person's approval. `scene/publish.py` names every gate. The publisher writes the
+record in `content/listening/`, its MP3, the provenance manifest under `data/audio-provenance/`,
+which pins the master and the published file, and the generation brief when one is retained; it
+writes no exercise set. A replacement is backed up under app data, and a failed write is rolled
+back. `bun run validate` then holds the record to its entry in `data/listening-plan.yaml`, its MP3
+and its provenance. Model licences and training-data provenance are separate claims from all of this.
 
 A character owns one versioned voice profile — voice, fixed seed and baseline style — and a line's
 cache identity includes that resolved profile, so a new variant for one character invalidates all
@@ -214,12 +219,11 @@ and only that character's lines. Sound is a second registry beside speech, becau
 take different requests; a scene's sound is either a reference to bytes that exist, by digest, or a
 prompt and a seed for bytes that do not.
 
-High-quality reading narration is a second bounded corpus on the same model. The Lesetexte are
-narrated as scenes, assembly derives exact cue points, approved MP3s live in
-`content/reading-audio/` with provenance under `data/audio-provenance/readings/`, and the learner
-gets one full-text player with paragraph seek, with browser TTS only as a load or missing-artifact
-fallback. Changing one paragraph reuses every other paragraph's cache entry but invalidates the
-master and its approval.
+Reading narration is a second bounded corpus on the same model, and **no publisher writes it**:
+`scene publish` refuses a `narration` scene. The studio turns a Lesetext into a narration scene,
+renders it with paragraph cue points and runs the same QA. The learner side reads a published
+narration from `content/reading-audio/` as one full-text player with paragraph seek, with browser TTS
+as the fallback. Changing one paragraph reuses every other paragraph's cache entry.
 
 Vocabulary is deliberately a different boundary. Generating every headword, example, direction and
 speed variant would multiply review and invalidation cost past what the review can carry, so word
@@ -305,9 +309,9 @@ Four caches on four lifecycles. The **shell** is precached and versioned — con
 cache-first in an *unversioned* cache, so a deploy that leaves the cards unchanged does not
 download them again; activation drops the files a build no longer lists. **Documents** are
 network-first and versioned, because a page's content is built into it and stale HTML is stale
-course material. **Media** is cache-first and *unversioned*, because reviewed recordings are
-immutable and re-downloading the whole MP3 corpus on every deploy would be the most expensive thing
-the worker could do. Both budgeted caches evict oldest-first against a byte budget rather than an
+course material. **Media** is cache-first and *unversioned*, because re-downloading the whole MP3
+corpus on every deploy would be the most expensive thing the worker could do; a republished recording
+keeps its URL, so an installed copy holds the old bytes until they are evicted. Both budgeted caches evict oldest-first against a byte budget rather than an
 entry count, because page weight spans two orders of magnitude.
 
 Three behaviours carry the offline promise and are covered by `tests/service-worker.test.ts`,

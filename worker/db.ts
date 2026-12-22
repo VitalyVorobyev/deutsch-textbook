@@ -2,7 +2,7 @@
  * Every D1 statement the Worker issues, in one place.
  *
  * Routes never build SQL. That is partly hygiene and partly the only way the
- * tests can hand the routes an in-memory fake (`tests/support/fake-d1.ts`) and
+ * tests can hand the routes an in-memory fake (`tests/worker-fakes.ts`) and
  * still be testing the real query shapes.
  */
 import { randomId, sha256Hex } from './crypto';
