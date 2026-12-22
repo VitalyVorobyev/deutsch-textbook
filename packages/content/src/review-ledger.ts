@@ -17,7 +17,12 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
-import { reviewLedgerSchema, type ReviewLedger, type ReviewLedgerEntry } from '@da/schema';
+import {
+  LEDGER_DEFAULT_REVIEWER,
+  reviewLedgerSchema,
+  type ReviewLedger,
+  type ReviewLedgerEntry,
+} from '@da/schema';
 import type { ContentGraph } from './graph';
 import { topicReviews, type TopicReview } from './topic-review';
 
@@ -132,6 +137,11 @@ export function serializeReviewLedger(ledger: ReviewLedger): string {
     const anchor = `n${createHash('sha1').update(entry.note).digest('hex').slice(0, 8)}`;
     doc.setIn(path, doc.createAlias(source, anchor));
   });
+  // One row per line: a review then changes one line of the diff, and the file stays small.
+  for (const row of (doc.get('entries') as YAML.YAMLSeq<YAML.YAMLMap>).items) {
+    row.flow = true;
+    if (row.get('by') === LEDGER_DEFAULT_REVIEWER) row.delete('by');
+  }
   return (
     '# Who has read each material file, at which bytes (ADR 0014). Written by Redaktion and by\n' +
     '# `bun run review:claude`; a file with no row is a draft.\n' +
