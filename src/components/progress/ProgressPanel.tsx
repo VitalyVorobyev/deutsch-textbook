@@ -12,13 +12,13 @@ import { hasSeenData } from '../../lib/write-journal';
 import ProgressLoadError from '../ProgressLoadError';
 import { scoreTotal, verifiedOnly } from '../../lib/scoring';
 import { pick } from '../../lib/prefs';
-import type { StringKey } from '../../lib/strings';
 import { withBase } from '../../lib/url';
 import { useExplainLang } from '../hooks';
 import { Heatmap } from './Heatmap';
-import { deckCardRefs, type DeckWords } from '../../lib/vocab-mastery';
+import { deckCardRefs } from '../../lib/vocab-mastery';
+import { vocabGroupsOf, type GroupedDecks } from '../../lib/vocab-groups';
 import { cardIdFamily } from '../../lib/srs';
-import { VocabularyProgress, type VocabGroup } from '../vocab/VocabMastery';
+import { VocabularyProgress } from '../vocab/VocabMastery';
 import { ProbeResults } from './ProbeResults';
 import type { ProbeFamily } from '../../lib/probes';
 
@@ -51,11 +51,9 @@ const UI = {
 } as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 interface Props {
-  /** Every deck as headwords: the vocabulary bars need card identities, never card content.
-      The built cards inlined here made /progress a 12.2 MB page. */
-  decks: DeckWords[];
-  /** group titles are chrome-string keys, rendered by VocabularyProgress */
-  vocabularyGroups: Array<{ title: StringKey; items: VocabGroup[] }>;
+  /** Every deck as headwords, each once: the vocabulary bars need card identities, never card
+      content, and the island derives the groups and their card ids (src/lib/vocab-groups.ts). */
+  vocabulary: GroupedDecks;
   probeFamilies: ProbeFamily[];
   /** probe set id → the topic's German title, for the results list */
   probeLabels: Record<string, string>;
@@ -69,14 +67,14 @@ interface Props {
  * describe it.
  */
 export default function ProgressPanel({
-  decks,
-  vocabularyGroups,
+  vocabulary,
   probeFamilies,
   probeLabels,
   probeTopicPaths,
 }: Props) {
   const lang = useExplainLang();
-  const cardRefs = useMemo(() => decks.flatMap(deckCardRefs), [decks]);
+  const cardRefs = useMemo(() => vocabulary.decks.flatMap(deckCardRefs), [vocabulary]);
+  const groups = useMemo(() => vocabGroupsOf(vocabulary), [vocabulary]);
   const [data, setData] = useState<Data | null>(null);
   const [loadError, setLoadError] = useState(false);
 
@@ -182,9 +180,7 @@ export default function ProgressPanel({
           </section>
         )}
 
-        {data && (
-          <VocabularyProgress cards={cardRefs} groups={vocabularyGroups} states={data.cards} />
-        )}
+        {data && <VocabularyProgress cards={cardRefs} groups={groups} states={data.cards} />}
       </div>
 
       {data && !untouched && (

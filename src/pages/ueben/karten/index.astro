@@ -3,8 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Chrome from '../../../components/Chrome.astro';
 import UebenNav from '../../../components/UebenNav.astro';
-import KartenDue from '../../../components/srs/KartenDue';
-import { DeckMasterySummaries } from '../../../components/vocab/VocabMastery';
+import KartenIsland from '../../../components/srs/KartenIsland';
 import { getDeckLevels, getLevelDoors, getMusterCards, getTopicNodes } from '../../../lib/content';
 import { patternWordsOf } from '../../../lib/karten';
 import { hintAttrs } from '../../../lib/nav-hints';
@@ -58,7 +57,7 @@ const runs = [
         >
           <span>
             <span class="block text-lg font-semibold"><Chrome k={run.label} /></span>
-            {/* Filled by KartenDue; empty until the store read is back, never a guessed 0. */}
+            {/* Filled by KartenDue (in KartenIsland); empty until the store read is back, never a guessed 0. */}
             <span data-karten-due={run.id} lang="de" class="mt-0.5 block min-h-5 text-sm text-stone-500 dark:text-stone-400" />
           </span>
           <span aria-hidden="true" class="text-xl text-amber-700 group-hover:translate-x-0.5 dark:text-amber-400">→</span>
@@ -117,8 +116,7 @@ const runs = [
     </div>
   </details>
 
-  <KartenDue client:only="react" decks={wordDecks} patterns={patterns} gate={gate} />
-  <DeckMasterySummaries client:only="react" decks={wordDecks} />
+  <KartenIsland client:only="react" decks={wordDecks} patterns={patterns} gate={gate} />
 </Base>
 
 <script>
