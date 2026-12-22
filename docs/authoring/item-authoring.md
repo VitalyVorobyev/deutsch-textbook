@@ -168,7 +168,7 @@ siblings on its own.
 - **A B2 unit has one written and one spoken task at the length of the Goethe-Zertifikat B2**: in
   `-schreiben` a forum post (`min_words: 150`) or a semi-formal message (`min_words: 100`), each
   with four points in `requirements`; in `-sprechen`, as a second item after the short situation, a
-  talk in three parts or a discussion whose partner's three arguments stand in the prompt. The two
+  talk in three parts (its model has 370–400 words, the length of four minutes) or a discussion whose partner's three arguments stand in the prompt. The two
   written forms alternate along the spine, and so do the two spoken ones. The title of the
   `-sprechen` set names both situations.
 - The suffix names the task: `-hoeren`, `-diktat` and `-aufgabe` are `skill: hoeren`, `-dokument`
