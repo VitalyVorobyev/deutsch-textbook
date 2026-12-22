@@ -41,13 +41,13 @@ items:
       ru: "Используйте план. Опишите расположение гостиной и кухни так, чтобы человек без плана мог найти обе комнаты."
       uk: "Використайте план. Опишіть розташування вітальні й кухні так, щоб людина без плану могла знайти обидві кімнати."
     goal:
-      en: "Express two static spatial relations from the document in your own connected description."
-      ru: "Самостоятельно выразите две статические пространственные связи из документа в связном описании."
-      uk: "Самостійно висловіть два статичні просторові зв'язки з документа у зв'язному описі."
+      en: 'Say in your own words where two of the rooms on the plan are.'
+      ru: 'Скажите своими словами, где на плане находятся две комнаты.'
+      uk: 'Скажіть своїми словами, де на плані розташовані дві кімнати.'
     requirements:
-      - {en: "Place the living room next to the bedroom.", ru: "Расположите гостиную рядом со спальней.", uk: "Розташуйте вітальню поруч зі спальнею."}
-      - {en: "Place the kitchen between the bathroom and the hall.", ru: "Расположите кухню между ванной и прихожей.", uk: "Розташуйте кухню між ванною та передпокоєм."}
-      - {en: "Use dative forms after neben and zwischen because both relations answer Wo?.", ru: "Используйте Dativ после neben и zwischen, потому что обе связи отвечают на Wo?.", uk: "Використайте Dativ після neben і zwischen, бо обидві зв'язки відповідають на Wo?."}
+      - {en: 'Say that the living room is next to the bedroom.', ru: 'Скажите, что гостиная рядом со спальней.', uk: 'Скажіть, що вітальня поруч зі спальнею.'}
+      - {en: 'Say that the kitchen is between the bathroom and the hall.', ru: 'Скажите, что кухня между ванной и прихожей.', uk: 'Скажіть, що кухня між ванною і передпокоєм.'}
+      - {en: 'After neben and zwischen use the dative: the question here is Wo?', ru: 'После neben и zwischen нужен Dativ: вопрос здесь — Wo?', uk: 'Після neben і zwischen потрібен Dativ: запитання тут — Wo?'}
     min_words: 12
     model_answer: "Das Wohnzimmer liegt neben dem Schlafzimmer. Die Küche befindet sich zwischen dem Bad und dem Flur."
     model_translation:
@@ -63,17 +63,17 @@ items:
     outcomes: [wohnungsanzeige-lesen, nachbarn-bitte]
     type: write
     prompt:
-      en: "Write a short enquiry to the contact in the listing."
-      ru: "Напишите короткий запрос контактному лицу из объявления."
-      uk: "Напишіть короткий запит контактній особі з оголошення."
+      en: 'Write a short message to the person named in the listing.'
+      ru: 'Напишите короткое письмо человеку, указанному в объявлении.'
+      uk: 'Напишіть короткий лист людині, указаній в оголошенні.'
     goal:
-      en: "Introduce yourself, refer to the flat and ask two questions not answered by the listing."
-      ru: "Представьтесь, сошлитесь на квартиру и задайте два вопроса, на которые в объявлении нет ответа."
-      uk: "Представтеся, згадайте квартиру й поставте два запитання, на які в оголошенні немає відповіді."
+      en: 'Introduce yourself, say which flat you mean and ask two questions the listing does not answer.'
+      ru: 'Представьтесь, скажите, о какой квартире речь, и задайте два вопроса, на которые в объявлении нет ответа.'
+      uk: 'Представтеся, скажіть, про яку квартиру йдеться, і поставте два запитання, на які в оголошенні немає відповіді.'
     requirements:
-      - en: "Use a greeting and a polite closing."
-        ru: "Используйте приветствие и вежливое завершение."
-        uk: "Використайте привітання й ввічливе завершення."
+      - en: 'Say hello and end politely.'
+        ru: 'Поздоровайтесь и вежливо попрощайтесь.'
+        uk: 'Привітайтеся і ввічливо попрощайтеся.'
       - en: "Say why the flat interests you."
         ru: "Скажите, почему квартира вас интересует."
         uk: "Скажіть, чому квартира вас цікавить."
@@ -100,9 +100,9 @@ items:
       ru: "Позвоните контактному лицу. Уточните, о какой квартире речь, подтвердите просмотр и спросите, можно ли с кошкой."
       uk: "Зателефонуйте контактній особі. Уточніть, про яку квартиру йдеться, підтвердьте перегляд і запитайте, чи можна з котом."
     goal:
-      en: "Use the listing to arrange one concrete next step."
-      ru: "Используйте объявление, чтобы договориться о конкретном следующем шаге."
-      uk: "Використайте оголошення, щоб домовитися про конкретний наступний крок."
+      en: 'Arrange one next step about the flat in the listing.'
+      ru: 'Договоритесь по объявлению о следующем шаге.'
+      uk: 'Домовтеся за оголошенням про наступний крок.'
     checklist:
       - en: "I identified the two-room flat in Plagwitz."
         ru: "Я назвал(а) двухкомнатную квартиру в Плагвице."

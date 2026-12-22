@@ -13,20 +13,20 @@ stage: transfer
 activity: application
 title_de: "Rund um die Bewerbung: Sätze für den Brief und den Arbeitsplatz"
 title:
-  en: "Around the application: sentences for the letter and the workplace"
-  ru: "Вокруг отклика на вакансию: фразы для письма и для работы"
-  uk: "Навколо відгуку на вакансію: фрази для листа й для роботи"
+  en: 'Applying for a job: sentences for the letter and the workplace'
+  ru: 'Отклик на вакансию: фразы для письма и для работы'
+  uk: 'Відгук на вакансію: фрази для листа й для роботи'
   de: "Rund um die Bewerbung: Sätze für den Brief und den Arbeitsplatz"
 items:
   - id: uebersetzen-transfer-kollegen
     outcomes: [bewerbung-schreiben]
     type: translate
     focus: n-deklination
-    revision: 3
+    revision: 4
     instruction:
-      en: "Translate — put the time phrase first, and use Kollege (a male colleague)."
-      ru: "Переведите — вынесите обстоятельство времени вперёд и используйте Kollege (коллега-мужчина)."
-      uk: "Перекладіть — винесіть обставину часу вперед і використайте Kollege (колега-чоловік)."
+      en: 'Translate into German. Begin with the time phrase and use Kollege (a male colleague).'
+      ru: 'Переведите на немецкий. Начните с обстоятельства времени и используйте Kollege (коллега-мужчина).'
+      uk: 'Перекладіть німецькою. Почніть з обставини часу і використайте Kollege (колега-чоловік).'
       de: "Übersetze — stell die Zeitangabe nach vorn und verwende Kollege (ein männlicher Kollege)."
     prompt_en: "Yesterday I spoke with a colleague about the new position."
     prompt_ru: "Вчера я говорил с коллегой о новой должности."
@@ -46,6 +46,12 @@ items:
       - "Gestern habe ich mit meinem Kollegen über die neue Arbeitsstelle gesprochen."
       - "Gestern sprach ich mit meinem Kollegen über die neue Stelle."
       - "Gestern sprach ich mit meinem Kollegen über die neue Arbeitsstelle."
+      - "Gestern habe ich mit einem Kollegen über die neue Position gesprochen."
+      - "Gestern sprach ich mit einem Kollegen über die neue Position."
+      - "Gestern habe ich mit dem Kollegen über die neue Position gesprochen."
+      - "Gestern sprach ich mit dem Kollegen über die neue Position."
+      - "Gestern habe ich mit meinem Kollegen über die neue Position gesprochen."
+      - "Gestern sprach ich mit meinem Kollegen über die neue Position."
     key_tokens: ["Kollegen"]
     explain:
       en: 'Mit requires the dative, and Kollege has the ending -n in every form except the nominative singular: mit einem Kollegen. So the case shows twice, in the article and in the noun. The feminine Kollegin does not change: mit einer Kollegin.'
@@ -59,9 +65,9 @@ items:
     focus: hoeflich-konjunktiv
     revision: 2
     instruction:
-      en: "Translate the closing line of an application letter with sich freuen über — in Konjunktiv II (würde + infinitive), which is what makes it a request rather than an announcement."
-      ru: "Переведите заключительную строку письма-заявления, используя sich freuen über — в Konjunktiv II (würde + инфинитив): именно он превращает фразу в просьбу, а не в утверждение."
-      uk: "Перекладіть заключний рядок листа-заяви, використавши sich freuen über — у Konjunktiv II (würde + інфінітив): саме він перетворює фразу на прохання, а не на твердження."
+      en: 'Translate into German the last line of an application letter. Use sich freuen über in the Konjunktiv II (würde + infinitive): it makes the sentence a polite request.'
+      ru: 'Переведите на немецкий последнюю строку сопроводительного письма. Используйте sich freuen über в Konjunktiv II (würde + инфинитив): так фраза звучит как вежливая просьба.'
+      uk: 'Перекладіть німецькою останній рядок супровідного листа. Використайте sich freuen über у Konjunktiv II (würde + інфінітив): так фраза звучить як ввічливе прохання.'
       de: "Übersetze den Schlusssatz eines Bewerbungsschreibens mit sich freuen über — im Konjunktiv II (würde + Infinitiv), der daraus eine Bitte statt einer Feststellung macht."
     prompt_en: "I would be glad to receive an invitation to an interview."
     prompt_ru: "Я был бы рад приглашению на собеседование."
@@ -88,9 +94,9 @@ items:
     type: cloze
     focus: n-deklination
     instruction:
-      en: "Put Praktikant, Kollegin and Käse into the form each slot needs. Some of these nouns take an ending here and some do not — deciding which is the whole task."
-      ru: "Поставьте Praktikant, Kollegin и Käse в нужную форму. Одни из этих слов здесь получают окончание, другие нет, — решить, какие именно, и есть задание."
-      uk: "Поставте Praktikant, Kollegin і Käse в потрібну форму. Одні з цих слів тут отримують закінчення, інші ні, — вирішити, які саме, і є завданням."
+      en: 'Put Praktikant, Kollegin and Käse into the right form. Decide for each noun whether it needs an ending here.'
+      ru: 'Поставьте Praktikant, Kollegin и Käse в нужную форму. Решите для каждого слова, нужно ли ему здесь окончание.'
+      uk: 'Поставте Praktikant, Kollegin і Käse в потрібну форму. Вирішіть для кожного слова, чи потрібне йому тут закінчення.'
       de: "Setze Praktikant, Kollegin und Käse in die Form, die der Satz verlangt. Manche dieser Nomen bekommen hier eine Endung und manche nicht — genau das zu entscheiden ist die Aufgabe."
     text: "Sag bitte dem {{Praktikanten}} und der {{Kollegin}} Bescheid: Die Feier beginnt um vier. Ich bringe den {{Käse}} mit, Herr Weber bringt den Salat."
     translation:
@@ -109,9 +115,9 @@ items:
     type: translate
     focus: nomen-verb-verbindung
     instruction:
-      en: "Start with the reason, introduced by weil, and use zur Verfügung stehen."
-      ru: "Начните с причины, введённой союзом weil, и используйте zur Verfügung stehen."
-      uk: "Почніть із причини, введеної сполучником weil, і використайте zur Verfügung stehen."
+      en: 'Begin with the reason, use weil, and then zur Verfügung stehen.'
+      ru: 'Начните с причины с союзом weil и используйте zur Verfügung stehen.'
+      uk: 'Почніть із причини зі сполучником weil і використайте zur Verfügung stehen.'
       de: "Beginne mit dem Grund, eingeleitet mit weil, und verwende zur Verfügung stehen."
     prompt_en: "Because my course ends in March, I am at your disposal from April."
     prompt_ru: "Так как мой курс заканчивается в марте, с апреля я в Вашем распоряжении."
@@ -145,19 +151,19 @@ items:
     outcomes: [bewerbung-schreiben]
     type: write
     instruction:
-      en: "Write the e-mail yourself — the list shows what to check it against."
-      ru: "Напишите письмо сами — список подскажет, что в нём проверить."
-      uk: "Напишіть листа самі — список підкаже, що в ньому перевірити."
+      en: 'Write the e-mail yourself. The list shows what to check.'
+      ru: 'Напишите письмо сами. Список подскажет, что проверить.'
+      uk: 'Напишіть листа самі. Список підкаже, що перевірити.'
       de: "Schreib die E-Mail selbst — die Liste zeigt, woran du sie prüfen kannst."
     prompt:
       en: "Herr Weber has invited you to a job interview on Tuesday at ten. You want the job, but on Tuesday you are still working at your old job. Answer his e-mail."
-      ru: "Herr Weber пригласил вас на собеседование во вторник в десять. Работа вам нужна, но во вторник вы ещё работаете на старом месте. Ответьте на его письмо."
-      uk: "Herr Weber запросив вас на співбесіду у вівторок о десятій. Робота вам потрібна, але у вівторок ви ще працюєте на старому місці. Дайте відповідь на його листа."
+      ru: 'Господин Вебер пригласил вас на собеседование во вторник в десять. Работа вам нужна, но во вторник вы ещё работаете на старом месте. Ответьте на его письмо.'
+      uk: 'Пан Вебер запросив вас на співбесіду у вівторок о десятій. Робота вам потрібна, але у вівторок ви ще працюєте на старому місці. Дайте відповідь на його лист.'
       de: "Herr Weber hat dich für Dienstag um zehn zu einem Vorstellungsgespräch eingeladen. Du möchtest die Stelle, aber am Dienstag arbeitest du noch an deiner alten Stelle. Beantworte seine E-Mail."
     goal:
-      en: "A short formal e-mail that keeps the invitation alive: thanks, a reason, a new suggestion and one question."
-      ru: "Короткое официальное письмо, которое не даёт приглашению пропасть: благодарность, причина, новое предложение и один вопрос."
-      uk: "Короткий офіційний лист, який не дає запрошенню пропасти: подяка, причина, нова пропозиція й одне питання."
+      en: 'A short formal e-mail that shows you still want the interview: thanks, a reason, a new suggestion and one question.'
+      ru: 'Короткое официальное письмо, из которого видно, что собеседование вам нужно: благодарность, причина, новое предложение и один вопрос.'
+      uk: 'Короткий офіційний лист, з якого видно, що співбесіда вам потрібна: подяка, причина, нова пропозиція й одне запитання.'
       de: "Eine kurze formelle E-Mail, die die Einladung nicht verloren gehen lässt: Dank, ein Grund, ein neuer Vorschlag und eine Frage."
     requirements:
       - en: "Open and close formally (Sehr geehrter Herr Weber, … Mit freundlichen Grüßen) and thank him for the invitation."
@@ -165,12 +171,12 @@ items:
         uk: "Почніть і закінчіть офіційно (Sehr geehrter Herr Weber, … Mit freundlichen Grüßen) і подякуйте за запрошення."
         de: "Beginne und schließe formell (Sehr geehrter Herr Weber, … Mit freundlichen Grüßen) und bedanke dich für die Einladung."
       - en: "Give the reason with weil and suggest another day politely (Könnten wir …?)."
-        ru: "Назовите причину через weil и вежливо предложите другой день (Könnten wir …?)."
-        uk: "Назвіть причину через weil і ввічливо запропонуйте інший день (Könnten wir …?)."
+        ru: 'Назовите причину с weil и вежливо предложите другой день (Könnten wir …?).'
+        uk: 'Назвіть причину з weil і ввічливо запропонуйте інший день (Könnten wir …?).'
         de: "Nenne den Grund mit weil und schlag höflich einen anderen Tag vor (Könnten wir …?)."
       - en: "Ask one question and use at least one fixed noun–verb pair (eine Frage stellen, Bescheid geben)."
-        ru: "Задайте один вопрос и используйте хотя бы одно устойчивое сочетание «существительное + глагол» (eine Frage stellen, Bescheid geben)."
-        uk: "Поставте одне питання й використайте хоча б одне стале сполучення «іменник + дієслово» (eine Frage stellen, Bescheid geben)."
+        ru: 'Задайте один вопрос и используйте хотя бы одно устойчивое сочетание существительного с глаголом (eine Frage stellen, Bescheid geben).'
+        uk: 'Поставте одне запитання й використайте хоча б одне стале сполучення іменника з дієсловом (eine Frage stellen, Bescheid geben).'
         de: "Stell eine Frage und verwende mindestens eine feste Nomen-Verb-Verbindung (eine Frage stellen, Bescheid geben)."
     min_words: 50
     model_answer: "Sehr geehrter Herr Weber, vielen Dank für Ihre Einladung zum Vorstellungsgespräch. Ich komme sehr gern. Leider kann ich am Dienstag um zehn Uhr nicht kommen, weil ich an diesem Tag noch im Supermarkt arbeite. Könnten wir das Gespräch vielleicht auf Donnerstag verschieben? Ich möchte Ihnen außerdem eine Frage stellen: Soll ich mein Zeugnis mitbringen? Bitte geben Sie mir kurz Bescheid. Mit freundlichen Grüßen"

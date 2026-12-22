@@ -47,9 +47,9 @@ items:
     type: translate
     focus: hoeflich-konjunktiv
     instruction:
-      en: "Translate the polite question — begin with Könnten wir."
-      ru: "Переведите вежливый вопрос — начните с Könnten wir."
-      uk: "Перекладіть ввічливе питання — почніть із Könnten wir."
+      en: 'Translate the polite question: begin with Könnten wir.'
+      ru: 'Переведите вежливый вопрос: начните с Könnten wir.'
+      uk: 'Перекладіть ввічливе питання: почніть із Könnten wir.'
       de: "Übersetze die höfliche Frage — beginn mit Könnten wir."
     prompt_en: "Could we find a solution together?"
     prompt_ru: "Мы могли бы вместе найти решение?"
@@ -70,36 +70,36 @@ items:
     outcomes: [folgen-benennen]
     type: write
     instruction:
-      en: "Write the message yourself — the list shows what to check it against."
-      ru: "Напишите сообщение сами — список подскажет, что в нём проверить."
-      uk: "Напишіть повідомлення самі — список підкаже, що в ньому перевірити."
+      en: 'Write the message yourself. The list shows what to check.'
+      ru: 'Напишите сообщение сами. Список подскажет, что проверить.'
+      uk: 'Напишіть повідомлення самі. Список підкаже, що перевірити.'
       de: "Schreib die Nachricht selbst — die Liste zeigt, woran du sie prüfen kannst."
     prompt:
       en: "A notice says the bicycle cellar will be converted for four weeks and may not be used during that time. Write a short message to the building management: restate the rule, name what follows from it for you (with sodass), and propose a practical solution."
-      ru: "В объявлении сказано: велосипедный подвал четыре недели будут перестраивать, и пользоваться им в это время нельзя. Напишите короткое сообщение в управляющую компанию: перескажите правило, назовите, что из него следует для вас (через sodass), и предложите практичное решение."
-      uk: "В оголошенні сказано: велосипедний підвал чотири тижні перебудовуватимуть, і користуватися ним у цей час не можна. Напишіть коротке повідомлення в керуючу компанію: перекажіть правило, назвіть, що з нього випливає для вас (через sodass), і запропонуйте практичне рішення."
+      ru: 'В объявлении сказано: подвал для велосипедов будут перестраивать четыре недели, и пользоваться им в это время нельзя. Напишите короткое сообщение в управляющую компанию: перескажите правило, скажите, что из него следует для вас (с sodass), и предложите практичное решение.'
+      uk: 'В оголошенні сказано: підвал для велосипедів перебудовуватимуть чотири тижні, і користуватися ним у цей час не можна. Напишіть коротке повідомлення до управлінської компанії: перекажіть правило, скажіть, що з нього випливає для вас (із sodass), і запропонуйте практичне рішення.'
       de: "Ein Aushang sagt: Der Fahrradkeller wird vier Wochen umgebaut und darf in dieser Zeit nicht benutzt werden. Schreib eine kurze Nachricht an die Hausverwaltung: Gib die Regel wieder, nenn, was daraus für dich folgt (mit sodass), und schlag eine praktische Lösung vor."
     goal:
-      en: "A message that moves from rule to consequence to proposal — the written half of a negotiation."
-      ru: "Сообщение, которое идёт от правила к следствию и к предложению, — письменная половина переговоров."
-      uk: "Повідомлення, яке йде від правила до наслідку й до пропозиції, — письмова половина перемовин."
-      de: "Eine Nachricht, die von der Regel über die Folge zum Vorschlag geht — die schriftliche Hälfte einer Verhandlung."
+      en: 'A message in three steps: the rule, what it means for you, your proposal.'
+      ru: 'Сообщение в три шага: правило, что из него следует для вас, ваше предложение.'
+      uk: 'Повідомлення у три кроки: правило, що з нього випливає для вас, ваша пропозиція.'
+      de: 'Eine Nachricht, die erst die Regel nennt, dann die Folge und am Ende einen Vorschlag.'
     requirements:
-      - en: "Restate the rule in the modal passive: Der Keller darf vier Wochen nicht benutzt werden. The modal is conjugated in position 2; the clause ends with Partizip II + werden, in that order."
-        ru: "Перескажите правило модальным пассивом: Der Keller darf vier Wochen nicht benutzt werden. Модальный глагол спрягается на втором месте; предложение заканчивается на Partizip II + werden, именно в этом порядке."
-        uk: "Перекажіть правило модальним пасивом: Der Keller darf vier Wochen nicht benutzt werden. Модальне дієслово відмінюється на другому місці; речення закінчується на Partizip II + werden, саме в цьому порядку."
+      - en: 'Restate the rule in the passive with a modal verb: Der Keller darf vier Wochen nicht benutzt werden. The modal verb is conjugated and comes second; at the end stand the Partizip II and werden, in that order.'
+        ru: 'Перескажите правило в пассиве с модальным глаголом: Der Keller darf vier Wochen nicht benutzt werden. Модальный глагол спрягается и стоит на втором месте; в конце — Partizip II и werden, именно в этом порядке.'
+        uk: 'Перекажіть правило в пасиві з модальним дієсловом: Der Keller darf vier Wochen nicht benutzt werden. Модальне дієслово відмінюється і стоїть на другому місці; у кінці — Partizip II і werden, саме в цьому порядку.'
         de: "Gib die Regel im Modalpassiv wieder: Der Keller darf vier Wochen nicht benutzt werden. Das Modalverb ist konjugiert auf Position 2; der Satz endet mit Partizip II + werden, in dieser Reihenfolge."
-      - en: "At least two sodass sentences naming consequences — and in a sodass clause the finite verb goes to the end: …, sodass ich mein Fahrrad nirgends abstellen kann."
-        ru: "Не меньше двух предложений с sodass, называющих следствия, — и в придаточном с sodass спрягаемый глагол уходит в конец: …, sodass ich mein Fahrrad nirgends abstellen kann."
-        uk: "Щонайменше два речення з sodass, що називають наслідки, — і в підрядному з sodass відмінюване дієслово йде в кінець: …, sodass ich mein Fahrrad nirgends abstellen kann."
+      - en: 'Name the consequences in at least two sentences with sodass. The conjugated verb goes to the end: …, sodass ich mein Fahrrad nirgends abstellen kann.'
+        ru: 'Назовите следствия: не меньше двух предложений с sodass. Спрягаемый глагол стоит в конце: …, sodass ich mein Fahrrad nirgends abstellen kann.'
+        uk: 'Назвіть наслідки: щонайменше два речення з sodass. Відмінюване дієслово стоїть у кінці: …, sodass ich mein Fahrrad nirgends abstellen kann.'
         de: "Mindestens zwei sodass-Sätze, die Folgen benennen — und im sodass-Satz geht das finite Verb ans Ende: …, sodass ich mein Fahrrad nirgends abstellen kann."
-      - en: "Check every modal against its meaning: darf nicht for what the notice forbids, muss nicht for what it merely does not require — the pair the reader on the other side will take literally."
-        ru: "Сверьте каждый модальный глагол со смыслом: darf nicht — для того, что объявление запрещает, muss nicht — для того, чего оно просто не требует; читатель на той стороне поймёт эту пару буквально."
-        uk: "Звірте кожне модальне дієслово зі змістом: darf nicht — для того, що оголошення забороняє, muss nicht — для того, чого воно просто не вимагає; читач на тому боці зрозуміє цю пару буквально."
-        de: "Prüfe jedes Modalverb gegen seine Bedeutung: darf nicht für das, was der Aushang verbietet, muss nicht für das, was er nur nicht verlangt — der Leser auf der anderen Seite nimmt dieses Paar wörtlich."
-      - en: "End with a proposal the management can answer with yes or no: Könnten Sie …? or Kann eine Ausnahme gemacht werden? — a polite question, not a demand."
-        ru: "Закончите предложением, на которое компания может ответить «да» или «нет»: Könnten Sie …? или Kann eine Ausnahme gemacht werden? — вежливый вопрос, а не требование."
-        uk: "Закінчіть пропозицією, на яку компанія може відповісти «так» або «ні»: Könnten Sie …? або Kann eine Ausnahme gemacht werden? — ввічливе питання, а не вимога."
+      - en: 'Check every modal verb: darf nicht for what the notice forbids, muss nicht for what it does not require. The reader will take the difference literally.'
+        ru: 'Проверьте каждый модальный глагол: darf nicht — то, что объявление запрещает, muss nicht — то, чего оно не требует. Читатель поймёт вас буквально.'
+        uk: 'Перевірте кожне модальне дієслово: darf nicht — те, що оголошення забороняє, muss nicht — те, чого воно не вимагає. Читач зрозуміє вас буквально.'
+        de: 'Prüfe jedes Modalverb: darf nicht für das, was der Aushang verbietet, muss nicht für das, was er nur nicht verlangt.'
+      - en: 'End with a proposal the management can answer with yes or no: Könnten Sie …? or Kann eine Ausnahme gemacht werden? Ask politely; do not demand.'
+        ru: 'Закончите предложением, на которое компания может ответить «да» или «нет»: Könnten Sie …? или Kann eine Ausnahme gemacht werden? Вежливо спросите, а не требуйте.'
+        uk: 'Закінчіть пропозицією, на яку компанія може відповісти «так» або «ні»: Könnten Sie …? або Kann eine Ausnahme gemacht werden? Ввічливо запитайте, а не вимагайте.'
         de: "Schließe mit einem Vorschlag, auf den die Verwaltung mit Ja oder Nein antworten kann: Könnten Sie …? oder Kann eine Ausnahme gemacht werden? — eine höfliche Frage, keine Forderung."
     min_words: 60
     model_answer: "Sehr geehrte Hausverwaltung, ich habe den Aushang zum Fahrradkeller gelesen. Der Keller darf vier Wochen nicht benutzt werden, sodass ich mein Fahrrad nirgends abstellen kann. Ich fahre jeden Tag mit dem Rad zur Arbeit, sodass ich dringend einen Platz brauche. Im Hof neben den Tonnen ist etwas Platz. Könnten dort für die Zeit des Umbaus Fahrräder abgestellt werden? Die Räder müssen ja nicht im Keller stehen — sie brauchen nur einen trockenen Platz. Können wir uns auf diese Lösung einigen? Mit freundlichen Grüßen L. Hermann"
@@ -118,9 +118,9 @@ items:
     type: translate
     focus: passiv-modal
     instruction:
-      en: "Translate with the werden-passive after a modal. For 'sign' take unterschreiben."
-      ru: "Переведите пассивом с werden после модального глагола. Для «подписать» возьмите unterschreiben."
-      uk: "Перекладіть пасивом із werden після модального дієслова. Для «підписати» візьміть unterschreiben."
+      en: 'Translate into German. Use the passive with a modal verb. For ''sign'' use unterschreiben.'
+      ru: 'Переведите на немецкий. Используйте пассив с модальным глаголом. «Подписать» — unterschreiben.'
+      uk: 'Перекладіть німецькою. Використайте пасив із модальним дієсловом. «Підписати» — unterschreiben.'
       de: "Übersetze mit dem werden-Passiv nach einem Modalverb. Nimm das Verb unterschreiben."
     prompt_en: "The form has to be signed by Friday."
     prompt_ru: "Бланк нужно подписать до пятницы."
@@ -143,9 +143,9 @@ items:
     type: translate
     focus: sodass-folge
     instruction:
-      en: "Attach the consequence with sodass. For 'print' take drucken."
-      ru: "Присоедините следствие союзом sodass. Для «распечатать» возьмите drucken."
-      uk: "Приєднайте наслідок сполучником sodass. Для «роздрукувати» візьміть drucken."
+      en: 'Use sodass. For ''print'' use drucken.'
+      ru: 'Используйте sodass. «Распечатать» — drucken.'
+      uk: 'Використайте sodass. «Роздрукувати» — drucken.'
       de: "Schließ die Folge mit sodass an. Nimm das Verb drucken."
     prompt_en: "The printer was broken, so nobody could print the documents."
     prompt_ru: "Принтер был сломан, так что никто не мог распечатать документы."

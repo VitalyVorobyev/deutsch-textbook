@@ -11,11 +11,9 @@
 # weakness signal. The translate items are tagged: each grades one nameable
 # confusion in a fresh frame (the second-subject damit, the ohne-clause with zu inside a
 # separable verb, statt … zu with a course).
-# Outcome discipline continues the primary set's arming channels (probe families arm
-# by outcome, src/lib/probes.ts): purpose-clause work on ziele-begruenden, the
-# falls-condition work on plan-formulieren, the zu-family on beratung-verstehen.
-# Outcome-keyed arming cannot look inside an item, so the 2/7/21 clock may start from a
-# comprehension attempt or an open task rather than a graded production.
+# Outcome discipline continues the primary set's (probe families arm by item key, not by
+# outcome: src/lib/probes.ts): purpose-clause work on ziele-begruenden, the falls-condition
+# work on plan-formulieren, the zu-family on beratung-verstehen.
 topic: lernen-zukunft
 role: practice
 stage: transfer
@@ -50,9 +48,9 @@ items:
     type: translate
     focus: damit-um-zu
     instruction:
-      en: "Translate — the clause answers wozu?: count the subjects before you choose its form. For 'hang' take hängen, for 'see' sehen."
-      ru: "Переведите — придаточное отвечает на wozu?: сосчитайте подлежащие, прежде чем выбрать его форму. Для «повесить» возьмите hängen, для «видеть» — sehen."
-      uk: "Перекладіть — підрядне відповідає на wozu?: порахуйте підмети, перш ніж вибрати його форму. Для «повісити» візьміть hängen, для «бачити» — sehen."
+      en: 'Translate into German. The second part says what for (wozu?). First check whether one person does both things or different people. For ''hang'' use hängen, for ''see'' sehen.'
+      ru: 'Переведите на немецкий. Вторая часть отвечает на вопрос wozu? Сначала посмотрите, один человек делает оба действия или разные. «Повесить» — hängen, «видеть» — sehen.'
+      uk: 'Перекладіть німецькою. Друга частина відповідає на питання wozu? Спершу подивіться, одна людина виконує обидві дії чи різні. «Повісити» — hängen, «бачити» — sehen.'
       de: "Übersetze — der Nebensatz antwortet auf wozu?. Prüfe zuerst, ob beide Teile dasselbe Subjekt haben, und wähle dann die Form. Für das Aufhängen nimm hängen, für das Sehen sehen."
     prompt_en: "I am hanging the plan on the wall so that the whole family sees it."
     prompt_ru: "Я вешаю план на стену, чтобы вся семья его видела."
@@ -77,9 +75,9 @@ items:
     type: translate
     focus: ohne-statt-zu
     instruction:
-      en: "Translate — fold the 'without …' part into an ohne … zu clause. For 'think (something over)' take nachdenken."
-      ru: "Переведите — сверните часть «не …» в оборот с ohne … zu. Для «раздумывать» возьмите nachdenken."
-      uk: "Перекладіть — згорніть частину «не …» у зворот з ohne … zu. Для «роздумувати» візьміть nachdenken."
+      en: 'Translate into German. Say the ''without …'' part with ohne … zu. For ''think (something over)'' use nachdenken.'
+      ru: 'Переведите на немецкий. Вторую часть скажите с ohne … zu. «Раздумывать» — nachdenken.'
+      uk: 'Перекладіть німецькою. Другу частину скажіть з ohne … zu. «Роздумувати» — nachdenken.'
       de: "Übersetze den Teil mit „ohne“ als Infinitivsatz mit ohne … zu. Für das Nachdenken nimm nachdenken."
     prompt_en: "Marta answers the questions without thinking for long."
     prompt_ru: "Marta отвечает на вопросы, долго не раздумывая."
@@ -107,37 +105,37 @@ items:
     outcomes: [plan-formulieren]
     type: write
     instruction:
-      en: "Write the plan yourself — the list shows what to check it against."
-      ru: "Напишите план сами — список подскажет, что в нём проверить."
-      uk: "Напишіть план самі — список підкаже, що в ньому перевірити."
+      en: 'Write the plan yourself. The list shows what to check.'
+      ru: 'Напишите план сами. Список подскажет, что проверить.'
+      uk: 'Напишіть план самі. Список підкаже, що перевірити.'
       de: "Schreib den Plan selbst — die Liste zeigt, woran du ihn prüfen kannst."
     prompt:
       en: "The counselling session is over: the adviser has recommended the evening course from September. Write your learning plan for the autumn: name your goal and what you are learning for, say what you will do every week, and plan for at least one case that may go differently — a full course, a cancelled lesson."
-      ru: "Консультация позади: консультантка порекомендовала вечерний курс с сентября. Напишите свой учебный план на осень: назовите цель и то, ради чего вы учитесь, скажите, что вы будете делать каждую неделю, и заложите в план хотя бы один случай, который может пойти иначе, — заполненный курс, отменённое занятие."
-      uk: "Консультація позаду: консультантка порекомендувала вечірній курс із вересня. Напишіть свій навчальний план на осінь: назвіть мету і те, заради чого ви вчитеся, скажіть, що ви робитимете щотижня, і закладіть у план хоча б один випадок, який може піти інакше, — заповнений курс, скасоване заняття."
+      ru: 'Консультация закончилась: вам посоветовали вечерний курс с сентября. Напишите свой учебный план на осень: назовите цель и скажите, для чего вы учитесь и что будете делать каждую неделю. Подумайте хотя бы об одном случае, когда всё пойдёт иначе: на курсе нет мест, занятие отменили.'
+      uk: 'Консультація закінчилася: вам порадили вечірній курс із вересня. Напишіть свій навчальний план на осінь: назвіть мету і скажіть, для чого ви вчитеся і що робитимете щотижня. Подумайте принаймні про один випадок, коли все піде інакше: на курсі немає місць, заняття скасували.'
       de: "Die Beratung ist vorbei: Die Beraterin hat den Abendkurs ab September empfohlen. Schreib deinen Lernplan für den Herbst: Nenn dein Ziel und wozu du lernst, sag, was du jede Woche tun wirst, und plane mindestens einen Fall ein, der anders kommen kann — einen vollen Kurs, eine ausgefallene Stunde."
     goal:
-      en: "A plan that justifies its goal, commits to concrete steps, and survives its eventualities — the writing this unit asks of you."
-      ru: "План, который обосновывает цель, обещает конкретные шаги и переживает свои эвентуальности, — то самое письмо, которого ждёт эта глава."
-      uk: "План, який обґрунтовує мету, обіцяє конкретні кроки і переживає свої можливості, — те саме письмо, якого чекає цей розділ."
-      de: "Ein Plan, der sein Ziel begründet, konkrete Schritte zusagt und seine Eventualitäten übersteht — das Schreiben dieser Einheit."
+      en: 'A plan with a goal and a reason for it, concrete steps, and an answer to what happens if something goes differently.'
+      ru: 'План: цель и её обоснование, конкретные шаги и что вы сделаете, если всё пойдёт иначе.'
+      uk: 'План: мета та її обґрунтування, конкретні кроки і що ви зробите, якщо все піде інакше.'
+      de: 'Ein Plan, der sein Ziel begründet, konkrete Schritte nennt und sagt, was du tust, wenn etwas dazwischenkommt.'
     requirements:
-      - en: "Justify the goal with a purpose clause and run the subject test: um … zu where you do both things yourself (um im Beruf sicherer zu sprechen), damit the moment a second subject appears (damit die Empfehlung zu meinem Alltag passt)."
-        ru: "Обоснуйте цель придаточным цели и прогоните тест подлежащих: um … zu там, где вы делаете и то и другое сами (um im Beruf sicherer zu sprechen), damit — как только появляется второе подлежащее (damit die Empfehlung zu meinem Alltag passt)."
-        uk: "Обґрунтуйте мету підрядним мети і проженіть тест підметів: um … zu там, де ви робите і те й інше самі (um im Beruf sicherer zu sprechen), damit — щойно з'являється другий підмет (damit die Empfehlung zu meinem Alltag passt)."
-        de: "Begründe das Ziel mit einem Finalsatz und mach den Subjekttest: um … zu, wo du beides selbst tust (um im Beruf sicherer zu sprechen), damit, sobald ein zweites Subjekt auftaucht (damit die Empfehlung zu meinem Alltag passt)."
-      - en: "Keep the commitments in the plain present or in A2's werden + infinitive: Ab Montag werde ich … wiederholen — a plan needs no new tense."
-        ru: "Держите обещания в простом презенсе или в werden + инфинитив из A2: Ab Montag werde ich … wiederholen — новому времени в плане делать нечего."
-        uk: "Тримайте обіцянки в простому презенсі або в werden + інфінітив з A2: Ab Montag werde ich … wiederholen — новому часові в плані нема чого робити."
-        de: "Lass die Zusagen im Präsens oder im werden + Infinitiv aus A2: Ab Montag werde ich … wiederholen — ein Plan braucht keine neue Zeitform."
-      - en: "Sort the conditions by expectancy: wenn for what the calendar already holds (Wenn der Kurs beginnt, …), falls for the mere eventuality the plan must survive (Falls der Kurs voll ist, …) — and after a fronted condition the main clause starts with its verb."
-        ru: "Рассортируйте условия по ожиданию: wenn — для того, что уже стоит в календаре (Wenn der Kurs beginnt, …), falls — для голой эвентуальности, которую план должен пережить (Falls der Kurs voll ist, …), — и после вынесенного вперёд условия главное предложение начинается с глагола."
-        uk: "Розсортуйте умови за очікуванням: wenn — для того, що вже стоїть у календарі (Wenn der Kurs beginnt, …), falls — для голої можливості, яку план мусить пережити (Falls der Kurs voll ist, …), — і після винесеної наперед умови головне речення починається з дієслова."
-        de: "Sortiere die Bedingungen nach der Erwartung: wenn für das, was schon im Kalender steht (Wenn der Kurs beginnt, …), falls für die bloße Eventualität, die der Plan überstehen muss (Falls der Kurs voll ist, …) — und nach einer vorangestellten Bedingung beginnt der Hauptsatz mit dem Verb."
-      - en: "Name at least one discipline move with the zu-family: statt … zu for the alternative you skip, ohne … zu for what you refuse to do blindly — zu + infinitive at the clause end, same subject on both sides."
-        ru: "Назовите хотя бы один дисциплинирующий ход оборотом семьи с zu: statt … zu — для альтернативы, которую вы пропускаете, ohne … zu — для того, чего вы не делаете вслепую; zu + инфинитив в конце оборота, подлежащее общее."
-        uk: "Назвіть хоча б один дисциплінарний хід зворотом родини з zu: statt … zu — для альтернативи, яку ви пропускаєте, ohne … zu — для того, чого ви не робите наосліп; zu + інфінітив у кінці звороту, підмет спільний."
-        de: "Nenn mindestens einen Disziplin-Zug mit der zu-Familie: statt … zu für die Alternative, die ausbleibt, ohne … zu für das, was du nicht blind tust — zu + Infinitiv am Satzende, dasselbe Subjekt auf beiden Seiten."
+      - en: 'Say what the goal is for: um … zu when you do both things yourself (um im Beruf sicherer zu sprechen), damit when the second part has a different subject (damit die Empfehlung zu meinem Alltag passt).'
+        ru: 'Объясните, для чего вам эта цель: um … zu, если вы делаете и то и другое сами (um im Beruf sicherer zu sprechen), damit, если во второй части другое подлежащее (damit die Empfehlung zu meinem Alltag passt).'
+        uk: 'Поясніть, для чого вам ця мета: um … zu, якщо ви робите і те, й інше самі (um im Beruf sicherer zu sprechen), damit, якщо в другій частині інший підмет (damit die Empfehlung zu meinem Alltag passt).'
+        de: 'Begründe das Ziel mit einem Finalsatz: um … zu, wo du beides selbst tust (um im Beruf sicherer zu sprechen), damit, sobald es ein zweites Subjekt gibt (damit die Empfehlung zu meinem Alltag passt).'
+      - en: 'Say what you are going to do in the present tense or with werden + infinitive: Ab Montag werde ich … wiederholen.'
+        ru: 'О том, что вы будете делать, пишите в Präsens или с werden + инфинитив: Ab Montag werde ich … wiederholen.'
+        uk: 'Про те, що ви робитимете, пишіть у Präsens або з werden + інфінітив: Ab Montag werde ich … wiederholen.'
+        de: 'Schreib, was du tun wirst, im Präsens oder mit werden + Infinitiv: Ab Montag werde ich … wiederholen.'
+      - en: 'Use wenn for what will certainly happen (Wenn der Kurs beginnt, …) and falls for what may happen (Falls der Kurs voll ist, …). When the condition comes first, the main clause begins with its verb.'
+        ru: 'Wenn — о том, что точно наступит (Wenn der Kurs beginnt, …), falls — о том, что лишь возможно (Falls der Kurs voll ist, …). Если условие стоит в начале, главное предложение начинается с глагола.'
+        uk: 'Wenn — про те, що точно настане (Wenn der Kurs beginnt, …), falls — про те, що лише можливе (Falls der Kurs voll ist, …). Якщо умова стоїть на початку, головне речення починається з дієслова.'
+        de: 'Nimm wenn für das, was sicher ist (Wenn der Kurs beginnt, …), und falls für das, was nur möglich ist (Falls der Kurs voll ist, …). Steht die Bedingung vorn, beginnt der Hauptsatz mit dem Verb.'
+      - en: 'Use statt … zu (what you will not do) or ohne … zu (what you will not leave out) at least once. The infinitive with zu stands at the end, and the subject is the same as in the main clause.'
+        ru: 'Хотя бы раз используйте statt … zu (чего вы делать не будете) или ohne … zu (без чего не обойдётся). Инфинитив с zu стоит в конце, а действует тот же человек, что и в главном предложении.'
+        uk: 'Принаймні раз використайте statt … zu (чого ви робити не будете) або ohne … zu (без чого не обійдеться). Інфінітив із zu стоїть у кінці, а діє та сама людина, що й у головному реченні.'
+        de: 'Benutze mindestens einmal statt … zu für das, was du nicht tust, oder ohne … zu für das, was dabei nicht passiert. zu + Infinitiv steht am Satzende, und das Subjekt ist in beiden Teilen dasselbe.'
     min_words: 60
     model_answer: "Mein Plan für den Herbst: Ich mache ab September den Abendkurs, um im Beruf sicherer zu sprechen. In der ersten Stunde erzähle ich der Kursleiterin von meiner Arbeit, damit der Unterricht zu meinem Alltag passt. Ab Montag werde ich jeden Abend zwanzig Minuten Grammatik wiederholen, statt nur Videos zu schauen. Wenn der Kurs im September beginnt, habe ich noch sechs Wochen für die Vorbereitung. Falls im Abendkurs kein Platz mehr frei ist, nehme ich den Kurs am Samstag. Und ich melde mich nicht an, ohne vorher die Termine zu überprüfen."
     model_translation:
@@ -156,9 +154,9 @@ items:
     type: translate
     focus: ohne-statt-zu
     instruction:
-      en: "Translate with statt … zu."
-      ru: "Переведите со statt … zu."
-      uk: "Перекладіть зі statt … zu."
+      en: 'Translate into German with statt … zu.'
+      ru: 'Переведите на немецкий. Используйте statt … zu.'
+      uk: 'Перекладіть німецькою. Використайте statt … zu.'
       de: "Übersetze mit statt … zu."
     prompt_en: "Instead of studying alone, I'm doing a course in the autumn."
     prompt_ru: "Вместо того чтобы учиться одному, осенью я пройду курс."

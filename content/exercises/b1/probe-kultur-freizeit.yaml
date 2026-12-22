@@ -59,10 +59,10 @@
 topic: kultur-freizeit
 role: probe
 title:
-  en: "Delayed check — the report line in the written past"
-  ru: "Отложенная проверка — строка отзыва в письменном прошедшем"
-  uk: "Відкладена перевірка — рядок відгуку в письмовому минулому"
-  de: "Kontrolle mit Abstand — die Berichtszeile im geschriebenen Präteritum"
+  en: 'Delayed check — a review in the Präteritum'
+  ru: 'Отложенная проверка — отзыв в Präteritum'
+  uk: 'Відкладена перевірка — відгук у Präteritum'
+  de: 'Kontrolle mit Abstand — ein Bericht im Präteritum'
 arming:
   - b1/kultur-freizeit::cloze-bericht-praeteritum
   - b1/kultur-freizeit::uebersetzen-stueck-begann
@@ -70,14 +70,14 @@ arming:
   - b1/kultur-freizeit-produktion::uebersetzen-bericht-plaetze
 items:
   - id: variant-a
-    revision: 2
+    revision: 3
     outcomes: [erlebnis-bewerten]
     type: translate
     focus: praeteritum-vollverben
     instruction:
-      en: "A written report, so the Präteritum. For 'wait' take warten, for 'sit' sitzen, for 'right at the back' ganz hinten."
-      ru: "Письменный отзыв — значит Präteritum. Для «ждать» возьмите warten, для «сидеть» — sitzen, для «в самом конце» — ganz hinten."
-      uk: "Письмовий відгук — отже Präteritum. Для «чекати» візьміть warten, для «сидіти» — sitzen, для «у самому кінці» — ganz hinten."
+      en: 'This is a written report, so use the Präteritum. For ''wait'' use warten, for ''sit'' sitzen, for ''right at the back'' ganz hinten.'
+      ru: 'Это письменный отзыв, поэтому используйте Präteritum. «Ждать» — warten, «сидеть» — sitzen, «в самом конце» — ganz hinten.'
+      uk: 'Це письмовий відгук, тому використайте Präteritum. «Чекати» — warten, «сидіти» — sitzen, «у самому кінці» — ganz hinten.'
       de: "Ein schriftlicher Bericht, also Präteritum. Für das Warten nimm warten, für das Sitzen sitzen, für den hinteren Platz ganz hinten."
     prompt_en: "We waited outside the hall for a long time and then sat right at the back."
     prompt_ru: "Мы долго ждали перед залом, а потом сидели в самом конце."
@@ -99,6 +99,10 @@ items:
       - "Vor dem Saal warteten wir lange und saßen danach ganz hinten."
       - "Vor dem Saal warteten wir lange, und dann saßen wir ganz hinten."
       - "Vor dem Saal warteten wir lange, und danach saßen wir ganz hinten."
+      - "Wir warteten vor dem Saal lange und saßen dann ganz hinten."
+      - "Wir warteten vor dem Saal lange und saßen danach ganz hinten."
+      - "Wir warteten vor dem Saal lange, und dann saßen wir ganz hinten."
+      - "Wir warteten vor dem Saal lange, und danach saßen wir ganz hinten."
     key_tokens: ["warteten", "saßen"]
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})wartete(?:n)?(?!\\p{L}))", "^(?!.*(?<!\\p{L})saß(?:en)?(?!\\p{L}))"]
@@ -115,9 +119,9 @@ items:
     type: translate
     focus: praeteritum-vollverben
     instruction:
-      en: "A written report, so the Präteritum. For 'drink' take trinken, for 'laugh' lachen."
-      ru: "Письменный отзыв — значит Präteritum. Для «пить» возьмите trinken, для «смеяться» — lachen."
-      uk: "Письмовий відгук — отже Präteritum. Для «пити» візьміть trinken, для «сміятися» — lachen."
+      en: 'This is a written report, so use the Präteritum. For ''drink'' use trinken, for ''laugh'' lachen.'
+      ru: 'Это письменный отзыв, поэтому используйте Präteritum. «Пить» — trinken, «смеяться» — lachen.'
+      uk: 'Це письмовий відгук, тому використайте Präteritum. «Пити» — trinken, «сміятися» — lachen.'
       de: "Ein schriftlicher Bericht, also Präteritum. Für das Trinken nimm trinken, für das Lachen lachen."
     prompt_en: "After the performance we drank a coffee and laughed a lot."
     prompt_ru: "После спектакля мы выпили кофе и много смеялись."
@@ -157,14 +161,14 @@ items:
       de: "„Trinken“ ist stark: Der Vokal ändert sich, und es gibt kein „-te“. Es heißt also „tranken“, nicht „trinkten“. „Lachen“ ist schwach, und der Stamm bleibt gleich: „lachten“. Am Infinitiv siehst du den Unterschied nicht. Lerne deshalb bei starken Verben das Präteritum mit."
 
   - id: variant-c
-    revision: 2
+    revision: 3
     outcomes: [erlebnis-bewerten]
     type: translate
     focus: praeteritum-vollverben
     instruction:
-      en: "A written report, so the Präteritum. For 'buy' take kaufen, for 'get' bekommen, and for 'not until' erst — nur would say something else."
-      ru: "Письменный отзыв — значит Präteritum. Для «купить» возьмите kaufen, для «получить» — bekommen, а для «только (не раньше чем)» — erst: nur сказало бы другое."
-      uk: "Письмовий відгук — отже Präteritum. Для «купити» візьміть kaufen, для «дістати» — bekommen, а для «лише (не раніше ніж)» — erst: nur сказало б інше."
+      en: 'This is a written report, so use the Präteritum. For ''buy'' use kaufen, for ''get'' bekommen, and for ''not until'' erst, not nur.'
+      ru: 'Это письменный отзыв, поэтому используйте Präteritum. «Купить» — kaufen, «получить» — bekommen, «только (не раньше чем)» — erst, а не nur.'
+      uk: 'Це письмовий відгук, тому використайте Präteritum. «Купити» — kaufen, «дістати» — bekommen, «лише (не раніше ніж)» — erst, а не nur.'
       de: "Ein schriftlicher Bericht, also Präteritum. Für das Kaufen nimm kaufen, für das Erhalten bekommen, und für den späten Zeitpunkt erst — nur hieße etwas anderes."
     prompt_en: "We only bought the tickets in the evening and still got good seats."
     prompt_ru: "Билеты мы купили только вечером и всё равно получили хорошие места."
@@ -201,6 +205,8 @@ items:
       - "Wir kauften Tickets erst am Abend und bekamen trotzdem gute Plätze."
       - "Wir kauften Tickets erst am Abend, und trotzdem bekamen wir gute Plätze."
       - "Wir kauften Tickets erst am Abend, und wir bekamen trotzdem gute Plätze."
+      - "Wir kauften die Eintrittskarten erst am Abend und bekamen trotzdem gute Plätze."
+      - "Wir kauften die Karten erst am Abend und bekamen trotzdem gute Sitzplätze."
     key_tokens: ["kauften", "bekamen"]
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})kaufte(?:n)?(?!\\p{L}))", "^(?!.*(?<!\\p{L})bekam(?:en)?(?!\\p{L}))"]

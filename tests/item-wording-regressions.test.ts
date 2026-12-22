@@ -23,9 +23,9 @@ describe('item wording regressions', () => {
     );
     expect(item.model_answer).not.toContain('Balkon');
     expect(item.requirements.map((requirement) => requirement.en)).toEqual([
-      'Place the living room next to the bedroom.',
-      'Place the kitchen between the bathroom and the hall.',
-      'Use dative forms after neben and zwischen because both relations answer Wo?.',
+      'Say that the living room is next to the bedroom.',
+      'Say that the kitchen is between the bathroom and the hall.',
+      'After neben and zwischen use the dative: the question here is Wo?',
     ]);
   });
 
@@ -58,7 +58,7 @@ describe('item wording regressions', () => {
     expect(item.requirements.map((requirement) => requirement.en)).toEqual([
       'Compare both weight and price with comparative + als.',
       'State the ten-hour battery advantage.',
-      'Use the product names so every comparison has an unambiguous referent.',
+      'Name the products, so that it is always clear which one you mean.',
     ]);
   });
 });

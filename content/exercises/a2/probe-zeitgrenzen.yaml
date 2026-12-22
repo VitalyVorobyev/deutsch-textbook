@@ -1,6 +1,6 @@
 topic: zeit-praepositionen
 role: probe
-title: {en: "Probe — temporal thresholds and intervals", ru: "Проверка — временные пороги и интервалы", uk: "Перевірка — часові пороги та інтервали"}
+title: {en: 'Check — mit and zwischen with time', ru: 'Проверка — mit и zwischen в указаниях времени', uk: 'Перевірка — mit і zwischen у вказівках часу'}
 arming:
   - a2/zeit-praepositionen-grenzen::mc-mit-18
   - a2/zeit-praepositionen-grenzen::cloze-kursbeginn
@@ -27,21 +27,31 @@ items:
     key_tokens: ["mit", "16", "Ausbildung", "angefangen", "begonnen"]
     explain: {en: 'To say at what age something happened, German uses mit and the number: mit 16. Um 16 would be a clock time, four in the afternoon.', ru: 'Чтобы сказать, в каком возрасте что-то произошло, по-немецки употребляют mit и число: mit 16. А um 16 означало бы время на часах, то есть четыре часа дня.', uk: 'Щоб сказати, у якому віці щось сталося, німецькою вживають mit і число: mit 16. А um 16 означало б час на годиннику, тобто четверту годину дня.'}
   - id: variant-b
+    revision: 2
     outcomes: [zeitraum-nennen]
     type: translate
     focus: zeitgrenzen-mit-zwischen
-    instruction: {en: "Translate both ends of the interval into German.", ru: "Переведите обе границы интервала на немецкий.", uk: "Перекладіть обидві межі інтервалу німецькою."}
+    instruction: {en: 'Translate into German. Write both dates in words.', ru: 'Переведите на немецкий. Обе даты напишите словами.', uk: 'Перекладіть німецькою. Обидві дати напишіть словами.'}
     prompt_en: "The exam takes place between the second and fourth of June."
     prompt_ru: "Экзамен состоится между вторым и четвёртым июня."
     prompt_uk: "Іспит відбудеться між другим і четвертим червня."
     answer: "Die Prüfung findet zwischen dem zweiten und dem vierten Juni statt."
+    accept:
+      # The second dem may be left out; the time phrase may come first; ist for findet … statt.
+      - "Die Prüfung findet zwischen dem zweiten und vierten Juni statt."
+      - "Zwischen dem zweiten und dem vierten Juni findet die Prüfung statt."
+      - "Zwischen dem zweiten und vierten Juni findet die Prüfung statt."
+      - "Die Prüfung ist zwischen dem zweiten und dem vierten Juni."
+      - "Die Prüfung ist zwischen dem zweiten und vierten Juni."
+      - "Zwischen dem zweiten und dem vierten Juni ist die Prüfung."
+      - "Zwischen dem zweiten und vierten Juni ist die Prüfung."
     key_tokens: ["Prüfung", "zwischen", "zweiten", "und", "vierten", "Juni"]
     explain: {en: '"Between … and …" is zwischen … und. In a time expression zwischen is followed by the dative, and this applies to both dates: dem zweiten und dem vierten Juni.', ru: '«Между … и …» по-немецки zwischen … und. Когда речь о времени, после zwischen стоит Dativ, и это касается обеих дат: dem zweiten und dem vierten Juni.', uk: '«Між … і …» німецькою zwischen … und. Коли йдеться про час, після zwischen стоїть Dativ, і це стосується обох дат: dem zweiten und dem vierten Juni.'}
   - id: variant-c
     outcomes: [zeitraum-nennen]
     type: translate
     focus: zeitgrenzen-mit-zwischen
-    instruction: {en: "Translate the event threshold into German.", ru: "Переведите событийный порог на немецкий.", uk: "Перекладіть подієвий поріг німецькою."}
+    instruction: {en: 'Translate into German. The move is the moment when everything changed.', ru: 'Переведите на немецкий. Переезд — это момент, когда всё изменилось.', uk: 'Перекладіть німецькою. Переїзд — це момент, коли все змінилося.'}
     prompt_en: "Everything changed with the move."
     prompt_ru: "С переездом всё изменилось."
     prompt_uk: "Із переїздом усе змінилося."

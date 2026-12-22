@@ -3,13 +3,13 @@ role: practice
 stage: transfer
 activity: application
 title_de: "Transfer — Entlastung in Kurs und Amt"
-title: {en: "Transfer — removing obligations in courses and offices", ru: "Перенос — снятие обязанностей на курсе и в учреждении", uk: "Перенесення — зняття обов'язків на курсі та в установі"}
+title: {en: 'Apply — what is not necessary on a course and in an office', ru: 'Применение — что не обязательно на курсе и в учреждении', uk: 'Застосування — що не обов''язково на курсі та в установі'}
 items:
   - id: translate-pass
     outcomes: [pflicht-aufheben]
     type: translate
     focus: nicht-brauchen-zu
-    instruction: {en: "Translate into German. Use brauchen.", ru: "Переведите на немецкий. Используйте brauchen.", uk: "Перекладіть німецькою. Вживайте brauchen."}
+    instruction: {en: "Translate into German. Use brauchen.", ru: "Переведите на немецкий. Используйте brauchen.", uk: 'Перекладіть німецькою. Використайте brauchen.'}
     prompt_en: "You do not need to bring your passport tomorrow."
     prompt_ru: "Завтра Вам не нужно приносить паспорт."
     prompt_uk: "Завтра Вам не потрібно приносити паспорт."
@@ -27,7 +27,7 @@ items:
     outcomes: [pflicht-aufheben]
     type: translate
     focus: nicht-brauchen-zu
-    instruction: {en: "Translate into German. Use brauchen.", ru: "Переведите на немецкий. Используйте brauchen.", uk: "Перекладіть німецькою. Вживайте brauchen."}
+    instruction: {en: "Translate into German. Use brauchen.", ru: "Переведите на немецкий. Используйте brauchen.", uk: 'Перекладіть німецькою. Використайте brauchen.'}
     prompt_en: "We don't need to fill out the application online."
     prompt_ru: "Нам не нужно заполнять заявление онлайн."
     prompt_uk: "Нам не потрібно заповнювати заяву онлайн."
@@ -40,7 +40,7 @@ items:
     outcomes: [pflicht-aufheben]
     type: translate
     focus: nicht-brauchen-zu
-    instruction: {en: "Translate the optional action into German. Use brauchen.", ru: "Переведите необязательное действие на немецкий. Используйте brauchen.", uk: "Перекладіть необов'язкову дію німецькою. Вживайте brauchen."}
+    instruction: {en: 'Translate into German. This is not necessary. Use brauchen.', ru: 'Переведите на немецкий. Делать это не обязательно. Используйте brauchen.', uk: 'Перекладіть німецькою. Робити це не обов''язково. Використайте brauchen.'}
     prompt_en: "You do not need to print the ticket."
     prompt_ru: "Вам не нужно распечатывать билет."
     prompt_uk: "Вам не потрібно роздруковувати квиток."
@@ -51,11 +51,11 @@ items:
     outcomes: [pflicht-aufheben]
     type: write
     focus: nicht-brauchen-zu
-    prompt: {en: "Write a short message that removes two obligations but explicitly keeps one prohibition.", ru: "Напишите короткое сообщение, которое снимает две обязанности, но явно сохраняет один запрет.", uk: "Напишіть коротке повідомлення, яке знімає два обов'язки, але явно зберігає одну заборону."}
-    goal: {en: "Make necessity and permission separate so the reader cannot confuse optional with forbidden.", ru: "Разделите необходимость и разрешение так, чтобы читатель не спутал необязательное с запрещённым.", uk: "Розділіть необхідність і дозвіл так, щоб читач не сплутав необов'язкове із забороненим."}
+    prompt: {en: 'Write a short message: two things are not necessary, one is forbidden.', ru: 'Напишите короткое сообщение: две вещи делать не обязательно, а одну — нельзя.', uk: 'Напишіть коротке повідомлення: дві речі робити не обов''язково, а одну — не можна.'}
+    goal: {en: 'Make it clear what is not necessary and what is forbidden, so that the reader does not mix them up.', ru: 'Напишите так, чтобы было ясно, что делать не обязательно, а что запрещено.', uk: 'Напишіть так, щоб було зрозуміло, чого робити не обов''язково, а що заборонено.'}
     requirements:
-      - {en: "Use nicht brauchen zu for an optional action.", ru: "Используйте nicht brauchen zu для необязательного действия.", uk: "Використайте nicht brauchen zu для необов'язкової дії."}
-      - {en: "Use nicht dürfen for a prohibited action.", ru: "Используйте nicht dürfen для запрещённого действия.", uk: "Використайте nicht dürfen для забороненої дії."}
+      - {en: 'Use nicht brauchen zu for something that is not necessary.', ru: 'О том, что не обязательно, напишите с nicht brauchen zu.', uk: 'Про те, що не обов''язково, напишіть з nicht brauchen zu.'}
+      - {en: 'Use nicht dürfen for something that is forbidden.', ru: 'О том, что запрещено, напишите с nicht dürfen.', uk: 'Про те, що заборонено, напишіть з nicht dürfen.'}
     min_words: 18
     model_answer: "Ihr braucht morgen kein Buch mitzubringen und nicht früher zu kommen. Im Prüfungsraum dürft ihr aber nicht telefonieren."
     model_translation: {en: "You do not need to bring a book tomorrow or arrive earlier. But you are not allowed to make calls in the exam room.", ru: "Завтра вам не нужно приносить книгу или приходить раньше. Но в экзаменационной аудитории нельзя звонить.", uk: "Завтра вам не потрібно приносити книжку чи приходити раніше. Але в екзаменаційній аудиторії не можна телефонувати."}

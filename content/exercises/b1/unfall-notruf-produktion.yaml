@@ -63,7 +63,7 @@ items:
     # Präteritum — the tense a written report is in, and no prompt asks for another — was
     # rejected. focus_evidence reads the order counted from the finite verb, so a fronted
     # cause or place (charged today with the order behind the verb intact) is not charged.
-    revision: 2
+    revision: 3
     outcomes: [unfallhergang-schildern]
     type: translate
     focus: angaben-reihenfolge
@@ -72,10 +72,10 @@ items:
       failed: ["(?<!\\p{L})(?:ist|stürzte)(?!\\p{L}).*(?<!\\p{L})(?:wegen|kreuz\\p{L}*)(?!\\p{L}).*(?<!\\p{L})heute(?!\\p{L})", "(?<!\\p{L})(?:ist|stürzte)(?!\\p{L}).*(?<!\\p{L})kreuz\\p{L}*(?!\\p{L}).*(?<!\\p{L})wegen(?!\\p{L})"]
       retained: ["(?<!\\p{L})heute(?!\\p{L}).*(?<!\\p{L})wegen(?!\\p{L}).*(?<!\\p{L})kreuz\\p{L}*(?!\\p{L})"]
     instruction:
-      en: "Three details, all behind the verb. For 'the cyclist' take der Radfahrer, for 'fell' stürzen."
-      ru: "Три обстоятельства, все после глагола. Для «велосипедист» возьмите der Radfahrer, для «упал» — stürzen."
-      uk: "Три обставини, усі після дієслова. Для «велосипедист» візьміть der Radfahrer, для «упав» — stürzen."
-      de: "Drei Angaben, alle hinter dem Verb. Nimm das Wort der Radfahrer und das Verb stürzen."
+      en: 'Put the three details in the usual order; the time may also open the sentence. For ''the cyclist'' use der Radfahrer, for ''fell'' stürzen.'
+      ru: 'Поставьте три обстоятельства в обычном порядке; время может стоять и в начале предложения. «Велосипедист» — der Radfahrer, «упал» — stürzen.'
+      uk: 'Поставте три обставини у звичайному порядку; час може стояти й на початку речення. «Велосипедист» — der Radfahrer, «упав» — stürzen.'
+      de: "Stell die drei Angaben in die übliche Reihenfolge; die Zeit darf auch am Satzanfang stehen. Nimm das Wort der Radfahrer und das Verb stürzen."
     prompt_en: "The cyclist fell at the crossroads this morning because of the rain."
     prompt_ru: "Сегодня утром из-за дождя велосипедист упал на перекрёстке."
     prompt_uk: "Сьогодні вранці через дощ велосипедист упав на перехресті."
@@ -84,6 +84,10 @@ items:
       - "Heute Morgen ist der Radfahrer wegen des Regens an der Kreuzung gestürzt."
       - "Der Radfahrer stürzte heute Morgen wegen des Regens an der Kreuzung."
       - "Heute Morgen stürzte der Radfahrer wegen des Regens an der Kreuzung."
+      - "Der Radfahrer ist heute früh wegen des Regens an der Kreuzung gestürzt."
+      - "Heute früh ist der Radfahrer wegen des Regens an der Kreuzung gestürzt."
+      - "Der Radfahrer stürzte heute früh wegen des Regens an der Kreuzung."
+      - "Heute früh stürzte der Radfahrer wegen des Regens an der Kreuzung."
     explain:
       en: 'The neutral order after the verb is time, reason, place: heute Morgen, wegen des Regens, an der Kreuzung. In written German wegen is followed by the genitive: wegen des Regens. In conversation you also hear the dative.'
       ru: 'Нейтральный порядок после глагола такой: время, причина, место: heute Morgen, wegen des Regens, an der Kreuzung. В письменной речи после wegen стоит родительный падеж: wegen des Regens. В разговоре встречается и дательный.'
@@ -95,13 +99,13 @@ items:
     type: write
     prompt:
       en: "Your insurer asks for a short written account of a cycling accident: you were riding to work, it was raining, a car turned in front of you at the crossroads, and you fell and hurt your shoulder. Write five or six sentences."
-      ru: "Страховая просит короткое письменное изложение велосипедной аварии: вы ехали на работу, шёл дождь, на перекрёстке перед вами повернула машина, вы упали и повредили плечо. Напишите пять-шесть предложений."
-      uk: "Страхова просить короткий письмовий виклад велосипедної аварії: ви їхали на роботу, ішов дощ, на перехресті перед вами повернула машина, ви впали і пошкодили плече. Напишіть п'ять-шість речень."
+      ru: 'Страховая просит коротко описать аварию на велосипеде: вы ехали на работу, шёл дождь, на перекрёстке перед вами повернула машина, вы упали и повредили плечо. Напишите пять-шесть предложений.'
+      uk: 'Страхова просить коротко описати аварію на велосипеді: ви їхали на роботу, ішов дощ, на перехресті перед вами повернула машина, ви впали і пошкодили плече. Напишіть п''ять-шість речень.'
       de: "Deine Versicherung möchte einen kurzen schriftlichen Bericht über einen Fahrradunfall: Du bist zur Arbeit gefahren, es hat geregnet, an der Kreuzung ist ein Auto vor dir abgebogen, und du bist gestürzt und hast dir die Schulter verletzt. Schreib fünf oder sechs Sätze."
     goal:
-      en: "Make the sequence and the cause readable by someone who was not there."
-      ru: "Сделать последовательность и причину понятными тому, кого там не было."
-      uk: "Зробити послідовність і причину зрозумілими тому, кого там не було."
+      en: 'Make the order of events and the cause clear to somebody who was not there.'
+      ru: 'Напишите так, чтобы порядок событий и причина были понятны тому, кого там не было.'
+      uk: 'Напишіть так, щоб порядок подій і причина були зрозумілі тому, кого там не було.'
       de: "Mach die Reihenfolge und den Grund für jemanden verständlich, der nicht dabei war."
     requirements:
       - en: "Use nachdem at least once, with the earlier event in the Plusquamperfekt (Nachdem das Auto abgebogen war, …)."
@@ -113,8 +117,8 @@ items:
         uk: "Напишіть одне речення щонайменше з трьома обставинами після дієслова, у порядку час — причина — місце."
         de: "Schreib einen Satz mit mindestens drei Angaben hinter dem Verb, in der Reihenfolge Zeit – Grund – Ort."
       - en: "Name the injury with a body part (Ich habe mir die Schulter verletzt)."
-        ru: "Назовите травму через часть тела (Ich habe mir die Schulter verletzt)."
-        uk: "Назвіть травму через частину тіла (Ich habe mir die Schulter verletzt)."
+        ru: 'Скажите, какая часть тела пострадала (Ich habe mir die Schulter verletzt).'
+        uk: 'Скажіть, яка частина тіла постраждала (Ich habe mir die Schulter verletzt).'
         de: "Nenne die Verletzung mit einem Körperteil (Ich habe mir die Schulter verletzt)."
     min_words: 50
     model_answer: "Der Unfall ist am Dienstag um acht Uhr passiert. Ich bin an diesem Morgen wegen des Regens langsam zur Arbeit gefahren. An der Kreuzung Hauptstraße ist ein Auto plötzlich nach rechts abgebogen. Nachdem das Auto abgebogen war, konnte ich nicht mehr bremsen und bin gestürzt. Ich habe mir die Schulter verletzt und bin in die Notaufnahme gefahren. Der Arzt hat die Verletzung untersucht und einen Verband angelegt."
@@ -136,8 +140,8 @@ items:
     focus: reflexiv-dativ
     instruction:
       en: "Name the body part with an article, as German usually does."
-      ru: "Назовите часть тела с артиклем, как обычно делает немецкий."
-      uk: "Назвіть частину тіла з артиклем, як зазвичай робить німецька."
+      ru: 'Назовите часть тела с артиклем, как обычно говорят по-немецки.'
+      uk: 'Назвіть частину тіла з артиклем, як зазвичай кажуть німецькою.'
       de: "Nenn den Körperteil mit Artikel, wie es im Deutschen üblich ist."
     prompt_en: "My son hurt his foot playing football."
     prompt_ru: "Мой сын повредил ногу, когда играл в футбол."
@@ -172,9 +176,9 @@ items:
     type: translate
     focus: plusquamperfekt-nachdem
     instruction:
-      en: "Translate with nachdem. For 'call the ambulance' take den Krankenwagen rufen."
-      ru: "Переведите с nachdem. Для «вызвать скорую» возьмите den Krankenwagen rufen."
-      uk: "Перекладіть із nachdem. Для «викликати швидку» візьміть den Krankenwagen rufen."
+      en: 'Translate into German with nachdem. For ''call the ambulance'' use den Krankenwagen rufen.'
+      ru: 'Переведите на немецкий с nachdem. «Вызвать скорую» — den Krankenwagen rufen.'
+      uk: 'Перекладіть німецькою з nachdem. «Викликати швидку» — den Krankenwagen rufen.'
       de: "Übersetze mit nachdem. Nimm die Wendung den Krankenwagen rufen."
     prompt_en: "After I had called the ambulance, I stayed with the injured man."
     prompt_ru: "После того как я вызвал скорую, я остался с пострадавшим."

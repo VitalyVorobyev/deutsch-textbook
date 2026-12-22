@@ -14,7 +14,7 @@ items:
     text: "Zu einer Freundin: Kannst {{du}} mir helfen? Zu einem fremden Mann: Können {{Sie}} mir helfen?"
     explain: { en: 'You say du to a friend and Sie to an adult you do not know. The verb changes too: kannst du, können Sie.', ru: 'Подруге говорят du, незнакомому взрослому — Sie. Глагол тоже меняется: kannst du, können Sie.', uk: 'Подрузі кажуть du, незнайомому дорослому — Sie. Дієслово теж змінюється: kannst du, können Sie.' }
   - id: imperativ-sie-gehen
-    revision: 3
+    revision: 4
     type: translate
     outcomes: [stadt-wegbeschreibung-geben]
     target_mode: spoken-interaction
@@ -30,6 +30,8 @@ items:
     key_tokens: ["Gehen", "Sie"]
     accept:
       - "Gehen Sie geradeaus und dann nach links."
+      - "Gehen Sie geradeaus und danach links."
+      - "Gehen Sie geradeaus und danach nach links."
     explain: { en: 'A polite instruction begins with the verb, and Sie comes straight after it: Gehen Sie geradeaus!', ru: 'Вежливая просьба или указание начинается с глагола, сразу за ним стоит Sie: Gehen Sie geradeaus! Слово Sie пропускать нельзя.', uk: 'Ввічливе прохання чи вказівка починається з дієслова, одразу за ним стоїть Sie: Gehen Sie geradeaus! Слово Sie пропускати не можна.' }
   # Revision 2: the key read `Geh!` / `Geht!` / `Gehen Sie!`, and nothing said whether
   # to write a bare form or a command. The grader strips the `!` but keeps case, so `geh / geht`
@@ -46,9 +48,9 @@ items:
     focus: imperativ-form
     title: "Imperativ: gehen"
     instruction:
-      en: "Write the imperative of gehen for each person — only the verb form, with Sie where it belongs."
-      ru: "Напишите императив глагола gehen для каждого лица — только глагольную форму, с Sie там, где оно нужно."
-      uk: "Напишіть імператив дієслова gehen для кожної особи — лише дієслівну форму, із Sie там, де воно потрібне."
+      en: 'Write the imperative of gehen for each person: only the verb form, with Sie where it is needed.'
+      ru: 'Напишите императив глагола gehen для каждого лица: только форму глагола, с Sie там, где оно нужно.'
+      uk: 'Напишіть імператив дієслова gehen для кожної особи: лише форму дієслова, із Sie там, де воно потрібне.'
     columns: ["Imperativ"]
     rows:
       - label: "du"
@@ -70,7 +72,7 @@ items:
       # so it is one pattern per claim, never one per rendering.
       retained: ["\\b(dürfen|darf|darfst|dürft)\\b", "\\bnicht parken$"]
       failed: ["\\b(müssen|muss|musst|müsst)\\b"]
-    instruction: { en: 'Translate into German. Use dürfen with Sie or man.', ru: 'Переведите на немецкий. Используйте dürfen с Sie или man.', uk: 'Перекладіть німецькою. Вживайте dürfen із Sie або man.' }
+    instruction: { en: 'Translate into German. Use dürfen with Sie or man.', ru: 'Переведите на немецкий. Используйте dürfen с Sie или man.', uk: 'Перекладіть німецькою. Використайте dürfen із Sie або man.' }
     prompt_en: "You may not park here."
     prompt_ru: "Здесь нельзя парковаться."
     prompt_uk: "Тут не можна паркуватися."

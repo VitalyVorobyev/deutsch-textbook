@@ -27,24 +27,16 @@
 # the taught headword is the verb reservieren), Flug + geschlafen (Fluges/Flugs
 # occur nowhere) — checked by grepping each noun and verb across content/, not by
 # re-reading this list.
-# `outcomes: [panne-berichten]` is deliberate and it is what arms this family: the
-# can-do is "eine Reisepanne zusammenhängend berichten", and these three phrases are
-# the frame a connected report hangs its causes on. The practice items that produce
-# them (cloze-wegen-streik, mc-trotz-trotzdem, uebersetzen-waehrend-nacht,
-# uebersetzen-wegen-verspaetung) declare this outcome — but so do the topic's other
-# panne-berichten items (uebersetzen-anschluss-perfekt, lesen-aushang,
-# hoeren-durchsage, sprechen-panne), and outcome-keyed arming cannot tell them
-# apart: the clock can start from a Perfekt carrier or a comprehension attempt
-# before any genitive was produced. That is why every family arms from its own literal list.
-# Each of the two other families declares a different outcome, because two families
-# sharing one would arm identically and fire a probe at material never practised.
+# `outcomes: [panne-berichten]` is deliberate: the can-do is "eine Reisepanne zusammenhängend
+# berichten", and these three phrases are the frame a connected report hangs its causes on.
+# Arming is by item key (arming: below), never by outcome.
 topic: reisen-probleme
 role: probe
 title:
-  en: "Delayed check — the travel report's genitive"
-  ru: "Отложенная проверка — родительный падеж дорожного отчёта"
-  uk: "Відкладена перевірка — родовий відмінок дорожнього звіту"
-  de: "Kontrolle mit Abstand — der Genitiv des Reiseberichts"
+  en: 'Delayed check — prepositions with the genitive: telling about a journey'
+  ru: 'Отложенная проверка — предлоги с Genitiv: рассказ о поездке'
+  uk: 'Відкладена перевірка — прийменники з Genitiv: розповідь про поїздку'
+  de: 'Kontrolle mit Abstand — Präpositionen mit Genitiv im Reisebericht'
 arming:
   - b1/reisen-probleme::cloze-wegen-streik
   - b1/reisen-probleme::mc-trotz-trotzdem
@@ -60,9 +52,9 @@ items:
     type: translate
     focus: praeposition-genitiv
     instruction:
-      en: "Translate — attach the cause with wegen; for 'accident' take der Unfall."
-      ru: "Переведите — присоедините причину предлогом wegen; для «аварии» возьмите der Unfall."
-      uk: "Перекладіть — приєднайте причину прийменником wegen; для «аварії» візьміть der Unfall."
+      en: 'Translate into German. Use wegen; for ''accident'' use der Unfall.'
+      ru: 'Переведите на немецкий. Используйте wegen. «Авария» — der Unfall.'
+      uk: 'Перекладіть німецькою. Використайте wegen. «Аварія» — der Unfall.'
       de: "Übersetze — häng den Grund mit wegen an; für das Nomen nimm der Unfall."
     prompt_en: "Because of an accident we did not arrive until midnight."
     prompt_ru: "Из-за аварии мы приехали только в полночь."
@@ -91,9 +83,9 @@ items:
     type: translate
     focus: praeposition-genitiv
     instruction:
-      en: "Translate — attach the obstacle with trotz; for 'seat reservation' take die Reservierung."
-      ru: "Переведите — присоедините препятствие предлогом trotz; для «резервации места» возьмите die Reservierung."
-      uk: "Перекладіть — приєднайте перешкоду прийменником trotz; для «резервації місця» візьміть die Reservierung."
+      en: 'Translate into German. Use trotz; for ''seat reservation'' use die Reservierung.'
+      ru: 'Переведите на немецкий. Используйте trotz. «Резервация места» — die Reservierung.'
+      uk: 'Перекладіть німецькою. Використайте trotz. «Резервація місця» — die Reservierung.'
       de: "Übersetze — häng das Hindernis mit trotz an; für das Nomen nimm die Reservierung."
     prompt_en: "Despite the seat reservation we had to stand until Hannover."
     prompt_ru: "Несмотря на резервацию места, нам пришлось стоять до Ганновера."
@@ -118,9 +110,9 @@ items:
     type: translate
     focus: praeposition-genitiv
     instruction:
-      en: "Translate — attach the timespan with während; for 'flight' take der Flug."
-      ru: "Переведите — присоедините отрезок времени предлогом während; для «полёта» возьмите der Flug."
-      uk: "Перекладіть — приєднайте відрізок часу прийменником während; для «польоту» візьміть der Flug."
+      en: 'Translate into German. Use während; for ''flight'' use der Flug.'
+      ru: 'Переведите на немецкий. Используйте während. «Полёт» — der Flug.'
+      uk: 'Перекладіть німецькою. Використайте während. «Політ» — der Flug.'
       de: "Übersetze — häng den Zeitraum mit während an; für das Nomen nimm der Flug."
     prompt_en: "During the flight I slept a little."
     prompt_ru: "Во время полёта я немного поспал."

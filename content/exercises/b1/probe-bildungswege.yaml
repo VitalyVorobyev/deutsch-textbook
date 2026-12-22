@@ -28,24 +28,24 @@ arming:
   - b1/bildungswege::mc-damit-subjekt
   - b1/bildungswege-produktion::uebersetzen-damit-studium
 title:
-  en: "Delayed check — a purpose with a second doer"
-  ru: "Отложенная проверка — цель со вторым деятелем"
-  uk: "Відкладена перевірка — мета з другим діячем"
-  de: "Kontrolle mit Abstand — ein Zweck mit einer zweiten handelnden Person"
+  en: 'Delayed check — a purpose when somebody else acts'
+  ru: 'Отложенная проверка — цель: делает другой человек'
+  uk: 'Відкладена перевірка — мета: робить інша людина'
+  de: 'Kontrolle mit Abstand — der Zweck, wenn eine andere Person handelt'
 items:
   - id: variant-a
     # revision 2: das for «это» / «це», and noch einmal before alles, were rejected. focus_evidence
     # fails only the tag's errors — um … zu, or the verb pulled in front of its object after damit —
     # so a wrong verb ending (versteht) is no longer read as a failed purpose clause.
     # revision 3: alles for «это» / «це» — the same everything, said twice — was rejected.
-    revision: 3
+    revision: 4
     outcomes: [lernziel-begruenden]
     type: translate
     focus: damit-um-zu
     key_tokens: ["damit", "verstehen"]
     focus_evidence:
-      failed: ["(?<!\\p{L})um (?:\\p{L}+ )*?zu \\p{L}+", "(?<!\\p{L})damit (?:\\p{L}+ ){0,2}?verstehen (?:es|das|alles)(?!\\p{L})"]
-      retained: ["(?<!\\p{L})damit(?!\\p{L})", "(?<!\\p{L})verstehen$"]
+      failed: ["(?<!\\p{L})um (?:\\p{L}+ )*?zu \\p{L}+", "(?<!\\p{L})damit (?:\\p{L}+ ){0,2}?verstehen (?:es|das|alles)(?!\\p{L})", "(?<!\\p{L})zu verstehen(?!\\p{L})"]
+      retained: ["(?<!\\p{L})damit(?!\\p{L})", "(?<!\\p{L})verstehen(?: können)?$"]
     prompt_en: "I am explaining everything once more so that the children understand it."
     prompt_ru: "Я объясняю всё ещё раз, чтобы дети это поняли."
     prompt_uk: "Я пояснюю все ще раз, щоб діти це зрозуміли."
@@ -60,6 +60,20 @@ items:
       - "Ich erkläre noch einmal alles, damit die Kinder das verstehen."
       - "Ich erkläre alles noch einmal, damit die Kinder alles verstehen."
       - "Ich erkläre noch einmal alles, damit die Kinder alles verstehen."
+      - "Ich erkläre alles noch mal, damit die Kinder es verstehen."
+      - "Ich erkläre alles noch mal, damit die Kinder das verstehen."
+      - "Ich erkläre alles noch einmal, damit die Kinder es verstehen können."
+      - "Ich erkläre alles noch einmal, damit die Kinder das verstehen können."
+      - "Ich erkläre alles noch einmal, damit die Kinder alles verstehen können."
+      - "Ich erkläre alles noch einmal, damit es die Kinder verstehen können."
+      - "Ich erkläre noch einmal alles, damit die Kinder es verstehen können."
+      - "Ich erkläre noch einmal alles, damit die Kinder das verstehen können."
+      - "Ich erkläre noch einmal alles, damit die Kinder alles verstehen können."
+      - "Ich erkläre noch einmal alles, damit es die Kinder verstehen können."
+      - "Ich erkläre alles noch mal, damit die Kinder es verstehen können."
+      - "Ich erkläre alles noch mal, damit die Kinder das verstehen können."
+      - "Ich erkläre alles noch mal, damit die Kinder alles verstehen können."
+      - "Ich erkläre alles noch mal, damit es die Kinder verstehen können."
     explain:
       en: 'I explain, but the children understand. The subjects are different, so you need damit; um … zu has no subject of its own. The verb verstehen stands at the end of the clause.'
       ru: 'Объясняю я, а понимают дети. Подлежащие разные, поэтому нужен союз damit: в обороте с um … zu своего подлежащего нет. Глагол verstehen стоит в конце придаточного.'
@@ -70,7 +84,7 @@ items:
     # revision 2: «не опоздал на автобус» / «не спізнився на автобус» leaves the verb open (nicht
     # zu spät zum Bus kommt was charged to damit-um-zu), so the instruction names verpassen.
     # focus_evidence fails only um … zu and the verb pulled forward after damit.
-    revision: 2
+    revision: 3
     outcomes: [lernziel-begruenden]
     type: translate
     focus: damit-um-zu
@@ -79,14 +93,16 @@ items:
       failed: ["(?<!\\p{L})um (?:\\p{L}+ )*?zu \\p{L}+", "(?<!\\p{L})damit (?:\\p{L}+ ){0,3}?verpasst (?:den|nicht|ihn)(?!\\p{L})"]
       retained: ["(?<!\\p{L})damit(?!\\p{L})", "(?<!\\p{L})verpasst$"]
     instruction:
-      en: "For 'miss' take verpassen."
-      ru: "Для «опоздать на автобус» возьмите den Bus verpassen."
-      uk: "Для «спізнитися на автобус» візьміть den Bus verpassen."
+      en: 'For ''miss'' use verpassen.'
+      ru: '«Опоздать на автобус» — den Bus verpassen.'
+      uk: '«Спізнитися на автобус» — den Bus verpassen.'
       de: "Nimm das Verb verpassen."
     prompt_en: "I get up earlier so that my son does not miss the bus."
     prompt_ru: "Я встаю раньше, чтобы сын не опоздал на автобус."
     prompt_uk: "Я встаю раніше, щоб син не спізнився на автобус."
     answer: "Ich stehe früher auf, damit mein Sohn den Bus nicht verpasst."
+    accept:
+      - "Ich stehe früher auf, damit mein Sohn nicht den Bus verpasst."
     explain:
       en: 'I get up, but my son is the one who might miss the bus. With two subjects you need damit. The verb verpasst stands at the end of the clause, and nicht comes directly before it.'
       ru: 'Встаю я, а опоздать на автобус может сын. Подлежащие разные, поэтому нужен союз damit. Глагол verpasst стоит в конце придаточного, а nicht прямо перед ним.'

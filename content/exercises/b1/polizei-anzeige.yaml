@@ -61,7 +61,7 @@ items:
     outcomes: [aussage-wiedergeben]
     type: translate
     focus: indirekte-rede
-    key_tokens: ["dass", "hat", "hörte"]
+    key_tokens: ["dass", "hat", "hörte", "habe"]
     prompt_en: "My neighbour says that she heard a noise."
     prompt_ru: "Соседка говорит, что слышала шум."
     prompt_uk: "Сусідка каже, що чула шум."
@@ -83,10 +83,16 @@ items:
       - "Die Nachbarin sagt, dass sie den Lärm hörte."
       - "Meine Nachbarin sagt, dass sie ein Geräusch hörte."
       - "Die Nachbarin sagt, dass sie ein Geräusch hörte."
-    revision: 3
+      - "Meine Nachbarin sagt, dass sie Lärm gehört habe."
+      - "Die Nachbarin sagt, dass sie Lärm gehört habe."
+      - "Meine Nachbarin sagt, dass sie den Lärm gehört habe."
+      - "Die Nachbarin sagt, dass sie den Lärm gehört habe."
+      - "Meine Nachbarin sagt, dass sie ein Geräusch gehört habe."
+      - "Die Nachbarin sagt, dass sie ein Geräusch gehört habe."
+    revision: 4
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})dass(?!\\p{L}))", "(?<!\\p{L})(?:ob|wenn)(?!\\p{L})", "(?<!\\p{L})dass(?!\\p{L}).*(?<!\\p{L})(?:hatte|hört)(?!\\p{L})"]
-      retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})(?:hat|hörte)$"]
+      retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})(?:hat|habe|hörte)$"]
     explain:
       en: 'After dass the conjugated verb goes to the end: gehört hat, or hörte in the Präteritum. The tense does not depend on the main verb. After sagte it would also be dass sie Lärm gehört hat.'
       ru: 'После dass спрягаемый глагол стоит в конце: gehört hat, а в Präteritum — hörte. Время не зависит от главного предложения. После sagte тоже было бы dass sie Lärm gehört hat.'
@@ -104,14 +110,14 @@ items:
     type: table
     focus: indirekte-rede
     focus_evidence:
-      failed: ["^(dass|wenn|falls|wo|was)(?!\\p{L})", "^\\S+ sie(?!\\p{L})", "^ob ich (habe|hätte)(?!\\p{L})", "^(?:[^/]*/ ){1}(dass|ob|wenn)(?!\\p{L})", "^(?:[^/]*/ ){1}\\S+ sie(?!\\p{L})", "^(?:[^/]*/ ){1}wo ich (habe|hätte)(?!\\p{L})", "^(?:[^/]*/ ){1}wo \\S+ das fahrrad (gekauft )?hat(?!\\p{L})", "^(?:[^/]*/ ){2}(ob|wenn|falls)(?!\\p{L})", "^(?:[^/]*/ ){2}\\S+ sie(?!\\p{L})", "^(?:[^/]*/ ){2}dass ich soll(?!\\p{L})", "^(?:[^/]*/ ){2}dass ich mitkomme(?!\\p{L})", "^(?:[^/]*/ ){2}dass ich mit ?kommen (muss|kann|darf|will|sollte)(?!\\p{L})"]
-      retained: ["^ob ich den täter erkannt habe /", "/ wo ich das fahrrad gekauft habe /", "/ dass ich mitkommen soll$"]
-    revision: 2
+      failed: ["^(dass|wenn|falls|wo|was)(?!\\p{L})", "^\\S+ sie(?!\\p{L})", "^ob ich (habe|hätte)(?!\\p{L})", "^(?:[^/]*/ ){1}(dass|ob|wenn)(?!\\p{L})", "^(?:[^/]*/ ){1}\\S+ sie(?!\\p{L})", "^(?:[^/]*/ ){1}wo ich (habe|hätte)(?!\\p{L})", "^(?:[^/]*/ ){1}wo \\S+ das fahrrad (gekauft )?hat(?!\\p{L})", "^(?:[^/]*/ ){2}(ob|wenn|falls)(?!\\p{L})", "^(?:[^/]*/ ){2}\\S+ sie(?!\\p{L})", "^(?:[^/]*/ ){2}dass ich soll(?!\\p{L})", "^(?:[^/]*/ ){2}dass ich mitkomme(?!\\p{L})", "^(?:[^/]*/ ){2}dass ich mit ?kommen (muss|kann|darf|will)(?!\\p{L})"]
+      retained: ["^ob ich den täter erkannt habe /", "/ wo ich das fahrrad gekauft habe /", "/ dass ich mitkommen soll(?:e|te)?$"]
+    revision: 3
     title: "Direkt → indirekt"
     instruction:
       en: "Rewrite each sentence as reported speech."
-      ru: "Перепишите каждое предложение как косвенную речь."
-      uk: "Перепишіть кожне речення як непряму мову."
+      ru: 'Перепишите каждое предложение косвенной речью.'
+      uk: 'Перепишіть кожне речення непрямою мовою.'
       de: "Schreib jeden Satz als indirekte Rede."
     columns: ["indirekt"]
     rows:
@@ -126,7 +132,7 @@ items:
           - { answer: "wo ich das Fahrrad gekauft habe" }
       - label: "„Kommen Sie bitte mit.“ — Sie sagt, …"
         cells:
-          - { answer: "dass ich mitkommen soll" }
+          - { answer: "dass ich mitkommen soll", accept: ["dass ich mitkommen solle", "dass ich mitkommen sollte"] }
     explain:
       en: 'You were asked, so Sie in the direct question becomes ich in your report. A yes/no question begins with ob; a question with wo keeps wo. An instruction is reported with sollen: Kommen Sie bitte mit becomes dass ich mitkommen soll.'
       ru: 'Спрашивали вас, поэтому Sie из прямой речи превращается в ich. Вопрос с ответом «да» или «нет» вводится словом ob, а в вопросе с wo это слово остаётся. Просьбу или указание передают с sollen: Kommen Sie bitte mit — dass ich mitkommen soll.'
@@ -145,7 +151,7 @@ items:
     outcomes: [aussage-wiedergeben]
     type: translate
     focus: indirekte-rede
-    key_tokens: ["ob", "war", "ist"]
+    key_tokens: ["ob", "war", "ist", "sei"]
     prompt_en: "The policeman asks whether the door was open."
     prompt_ru: "Полицейский спрашивает, была ли дверь открыта."
     prompt_uk: "Поліцейський питає, чи були двері відчинені."
@@ -156,10 +162,13 @@ items:
       # naturally as offen war; ob and the verb at the end are what indirekte-rede grades.
       - "Der Polizist fragt, ob die Tür geöffnet war."
       - "Der Polizist fragt, ob die Tür geöffnet gewesen ist."
-    revision: 3
+      - "Der Polizist fragt, ob die Tür auf war."
+      - "Der Polizist fragt, ob die Tür auf gewesen ist."
+      - "Der Polizist fragt, ob die Tür offen gewesen sei."
+    revision: 4
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})ob(?!\\p{L}))", "(?<!\\p{L})(?:wenn|dass|falls)(?!\\p{L})", "^(?!.*(?<!\\p{L})gewesen(?!\\p{L})).*(?<!\\p{L})ob(?!\\p{L}).*(?<!\\p{L})ist(?!\\p{L})", "(?<!\\p{L})gewesen\\s+war(?!\\p{L})"]
-      retained: ["(?<!\\p{L})ob(?!\\p{L})", "(?<!\\p{L})(?:war|ist)$"]
+      retained: ["(?<!\\p{L})ob(?!\\p{L})", "(?<!\\p{L})(?:war|ist|sei)$"]
     explain:
       en: 'The question can be answered with yes or no, so it begins with ob. After ob comes the subject, and the verb stands at the end: ob die Tür offen war. English can say "if" here, but German wenn is not possible.'
       ru: 'На такой вопрос отвечают «да» или «нет», поэтому он вводится словом ob. Русское «ли» стоит после глагола, а ob — в самом начале придаточного. За ним идёт подлежащее, а глагол стоит в конце: ob die Tür offen war.'
@@ -172,8 +181,8 @@ items:
     focus: indirekte-rede
     instruction:
       en: "Build the reported question."
-      ru: "Составьте переданный вопрос."
-      uk: "Складіть передане питання."
+      ru: 'Составьте косвенный вопрос.'
+      uk: 'Складіть непряме питання.'
       de: "Bau die indirekte Frage."
     words: ["Sie", "fragt,", "ob", "ich", "eine", "Anzeige", "schreiben", "will."]
     translation:
@@ -191,9 +200,9 @@ items:
     type: cloze
     focus: partizip-adjektiv
     instruction:
-      en: "Fill in the participle with the ending its position requires: stehlen, festnehmen."
-      ru: "Вставьте причастие с окончанием, которого требует позиция: stehlen, festnehmen."
-      uk: "Вставте дієприкметник із закінченням, якого вимагає позиція: stehlen, festnehmen."
+      en: 'Fill in the participles of stehlen and festnehmen with the right ending.'
+      ru: 'Вставьте причастия от stehlen и festnehmen с нужным окончанием.'
+      uk: 'Вставте дієприкметники від stehlen і festnehmen з потрібним закінченням.'
       de: "Ergänze das Partizip mit der Endung, die seine Stellung verlangt: stehlen, festnehmen."
     text: "Das {{gestohlene}} Fahrrad stand im Hof. Der {{festgenommene}} Mann sagt nichts."
     translation:
@@ -223,8 +232,8 @@ items:
     revision: 2
     instruction:
       en: "Use the participle of aufbrechen in front of the noun, not a relative clause."
-      ru: "Используйте причастие от aufbrechen перед существительным, а не придаточное определительное."
-      uk: "Використайте дієприкметник від aufbrechen перед іменником, а не означальне підрядне."
+      ru: 'Используйте причастие от aufbrechen перед существительным, а не относительное придаточное.'
+      uk: 'Використайте дієприкметник від aufbrechen перед іменником, а не відносне підрядне.'
       de: "Nimm das Partizip von aufbrechen vor dem Nomen, keinen Relativsatz."
     prompt_en: "The police photographed the broken-open door."
     prompt_ru: "Полиция сфотографировала взломанную дверь."
@@ -244,9 +253,9 @@ items:
     focus: partizip-adjektiv
     title: "Vom Ereignis zur Beschreibung"
     instruction:
-      en: "Turn each event into a participle in front of its noun."
-      ru: "Превратите каждое событие в причастие перед существительным."
-      uk: "Перетворіть кожну подію на дієприкметник перед іменником."
+      en: 'Replace each sentence with a participle before the noun.'
+      ru: 'Замените каждое предложение причастием перед существительным.'
+      uk: 'Замініть кожне речення дієприкметником перед іменником.'
       de: "Mach aus jedem Ereignis ein Partizip vor seinem Nomen."
     columns: ["mit Partizip"]
     rows:
@@ -284,6 +293,7 @@ items:
       de: "Bei „einbrechen“ nennst du den Ort, hier mit „in“ + Akkusativ: „in den Keller“. Das Perfekt bildest du mit „sein“. Bei „stehlen“ nennst du die Sache, die weg ist, und das Perfekt bildest du mit „haben“. „Den Keller eingebrochen“ ohne „in“ ist falsch."
 
   - id: cloze-anzeige
+    revision: 2
     outcomes: [anzeige-schreiben]
     type: cloze
     instruction:
@@ -291,7 +301,7 @@ items:
       ru: "Вставьте пропущенное слово: Anzeige, Zeugin, Verdacht, Beweis."
       uk: "Вставте пропущене слово: Anzeige, Zeugin, Verdacht, Beweis."
       de: "Ergänze das fehlende Wort: Anzeige, Zeugin, Verdacht, Beweis."
-    text: "Ich habe bei der Polizei eine {{Anzeige}} geschrieben. Eine {{Zeugin}} hat in der Nacht etwas gehört. Ich habe einen {{Verdacht}}, aber keinen {{Beweis}}."
+    text: "Ich habe bei der Polizei eine {{Anzeige}} gemacht. Eine {{Zeugin}} hat in der Nacht etwas gehört. Ich habe einen {{Verdacht}}, aber keinen {{Beweis}}."
     translation:
       en: "I filed a report with the police. A witness heard something during the night. I have a suspicion but no proof."
       ru: "Я подал заявление в полицию. Свидетельница ночью что-то слышала. У меня есть подозрение, но нет доказательства."
@@ -307,7 +317,7 @@ items:
     type: match
     instruction:
       en: "Match each word with its meaning."
-      ru: "Соотнесите каждое слово с его значением."
+      ru: 'Соедините каждое слово с его значением.'
       uk: "Зіставте кожне слово з його значенням."
       de: "Ordne jedem Wort seine Bedeutung zu."
     pairs:

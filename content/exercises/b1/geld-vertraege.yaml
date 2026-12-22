@@ -45,9 +45,9 @@ items:
     outcomes: [rechnung-pruefen]
     type: match
     instruction:
-      en: "A bill answers five questions. Which line answers which?"
-      ru: "Счёт отвечает на пять вопросов. Какая строка на какой?"
-      uk: "Рахунок відповідає на п'ять питань. Який рядок на яке?"
+      en: 'A bill answers five questions. Which line answers which question?'
+      ru: 'Счёт отвечает на пять вопросов. Какая строка на какой вопрос отвечает?'
+      uk: 'Рахунок відповідає на п''ять питань. Який рядок на яке питання відповідає?'
       de: "Eine Rechnung beantwortet fünf Fragen. Welche Zeile beantwortet welche?"
     pairs:
       - left: "Wer schickt die Rechnung?"
@@ -71,9 +71,9 @@ items:
     type: cloze
     focus: genitiv-form
     instruction:
-      en: "Two lines of one bill. Put das Material and die Anfahrt into the genitive — the article word, and the noun where it changes."
-      ru: "Две строки одного счёта. Поставьте das Material и die Anfahrt в генитив — артикль и существительное там, где оно меняется."
-      uk: "Два рядки одного рахунку. Поставте das Material і die Anfahrt у родовий відмінок — артикль та іменник там, де він змінюється."
+      en: 'Two lines of one bill. Put das Material and die Anfahrt into the genitive: the article, and the noun where it changes.'
+      ru: 'Две строки одного счёта. Поставьте das Material и die Anfahrt в Genitiv: артикль и существительное там, где оно меняется.'
+      uk: 'Два рядки одного рахунку. Поставте das Material і die Anfahrt у Genitiv: артикль та іменник там, де він змінюється.'
       de: "Zwei Zeilen einer Rechnung. Setz das Material und die Anfahrt in den Genitiv — das Artikelwort und das Nomen dort, wo es sich ändert."
     text: "In Zeile zwei steht der Preis {{des}} {{Materials}}, in Zeile drei der Betrag {{der}} Anfahrt."
     translation:
@@ -96,9 +96,9 @@ items:
     type: translate
     focus: genitiv-form
     instruction:
-      en: "Write it the way a bill writes it: the second noun in the genitive — not with von, and not as one compound word. For 'the payment' take die Zahlung."
-      ru: "Напишите так, как пишет счёт: второе существительное в генитиве — не через von и не одним сложным словом. Для «платёж» возьмите die Zahlung."
-      uk: "Напишіть так, як пише рахунок: другий іменник у родовому відмінку — не через von і не одним складним словом. Для «платіж» візьміть die Zahlung."
+      en: 'Write it the way a bill does: the second noun in the genitive, not with von and not as one compound word. For ''the payment'' use die Zahlung.'
+      ru: 'Напишите так, как пишут в счёте: второе существительное в Genitiv, не через von и не одним сложным словом. «Платёж» — die Zahlung.'
+      uk: 'Напишіть так, як пишуть у рахунку: другий іменник у Genitiv, не через von і не одним складним словом. «Платіж» — die Zahlung.'
       de: "Schreib es, wie eine Rechnung es schreibt: das zweite Nomen im Genitiv — nicht mit von und nicht als ein zusammengesetztes Wort. Für die Bezahlung nimm die Zahlung."
     prompt_en: "The date of the payment is missing on this bill."
     prompt_ru: "Дата платежа на этом счёте отсутствует."
@@ -188,9 +188,9 @@ items:
     type: translate
     focus: passiv-modal
     instruction:
-      en: "State the condition the way the contract states it — use the passive with müssen. For 'pay' take bezahlen."
-      ru: "Сформулируйте условие так, как его формулирует договор, — используйте пассив с müssen. Для «оплатить» возьмите bezahlen."
-      uk: "Сформулюйте умову так, як її формулює договір, — використайте пасив із müssen. Для «оплатити» візьміть bezahlen."
+      en: 'Write it the way a contract does: the passive with müssen. For ''pay'' use bezahlen.'
+      ru: 'Напишите так, как пишут в договоре: пассив с müssen. «Оплатить» — bezahlen.'
+      uk: 'Напишіть так, як пишуть у договорі: пасив із müssen. «Оплатити» — bezahlen.'
       de: "Formulier die Bedingung so, wie der Vertrag sie formuliert — benutze das Passiv mit müssen. Für das Zahlen nimm bezahlen."
     prompt_en: "The bill has to be paid by Friday."
     prompt_ru: "Счёт нужно оплатить до пятницы."
@@ -222,9 +222,9 @@ items:
     type: translate
     focus: indirekte-frage
     instruction:
-      en: "Ask at the counter, and ask indirectly — open with Können Sie mir sagen. For 'valid' take gültig."
-      ru: "Спросите у стойки, и спросите косвенно — начните с Können Sie mir sagen. Для «действительна» возьмите gültig."
-      uk: "Спитайте біля стійки, і спитайте непрямо — почніть із Können Sie mir sagen. Для «дійсна» візьміть gültig."
+      en: 'You are at the counter. Ask indirectly. Begin with Können Sie mir sagen. For ''valid'' use gültig.'
+      ru: 'Вы у стойки. Спросите косвенно, начните с Können Sie mir sagen. «Действительна» — gültig.'
+      uk: 'Ви біля стійки. Запитайте непрямо, почніть із Können Sie mir sagen. «Дійсна» — gültig.'
       de: "Frag am Schalter, und frag indirekt — beginn mit Können Sie mir sagen. Für die Geltung nimm gültig."
     prompt_en: "Can you tell me how long the price is valid?"
     prompt_ru: "Вы можете сказать мне, как долго цена действительна?"
@@ -249,11 +249,14 @@ items:
     outcomes: [kosten-vergleichen]
     type: cloze
     focus: n-deklination
+    focus_evidence:
+      failed: ["(?<!\\p{L})Kunde(?!\\p{L})"]
+      retained: ["(?<!\\p{L})Kunden(?!\\p{L}).*(?<!\\p{L})Kunden(?!\\p{L})"]
     revision: 2
     instruction:
-      en: "Two sentences about the same two people. Put der Kunde into every gap — the article word and the noun. The preposition and the verb decide the case; you decide the ending."
-      ru: "Два предложения об одних и тех же двоих. Поставьте der Kunde в каждый пропуск — артикль и существительное. Падеж задают предлог и глагол; за вами окончание."
-      uk: "Два речення про тих самих двох. Поставте der Kunde в кожен пропуск — артикль та іменник. Відмінок задають прийменник і дієслово; за вами закінчення."
+      en: 'Two sentences about the same two people. Put der Kunde into every gap: the article and the noun. The case depends on the preposition and on the verb.'
+      ru: 'Два предложения об одних и тех же двух людях. Впишите der Kunde в каждый пропуск: артикль и существительное. Падеж зависит от предлога и от глагола.'
+      uk: 'Два речення про тих самих двох людей. Впишіть der Kunde в кожен пропуск: артикль та іменник. Відмінок залежить від прийменника і від дієслова.'
       de: "Zwei Sätze über dieselben zwei Personen. Setz der Kunde in jede Lücke — Artikelwort und Nomen. Den Kasus bestimmen Präposition und Verb; die Endung bestimmst du."
     text: "Für {{den}} {{Kunden}} ist der zweite Tarif billiger. Der Anbieter schickt {{dem}} {{Kunden}} nur eine Rechnung im Jahr."
     translation:
@@ -273,14 +276,14 @@ items:
     # retained, so a case slip on the article (den Kunden — dativ-artikel's error) or an order
     # that moves the pair is no longer logged as n-deklination. A misspelt stem with the -en
     # in place (Kinden) is not the tag's error either and goes unattributed.
-    revision: 2
+    revision: 3
     outcomes: [kosten-vergleichen]
     type: translate
     focus: n-deklination
     instruction:
-      en: "One sentence, two people. For 'the provider' take der Anbieter, for 'the customer' der Kunde, for 'plan' der Tarif."
-      ru: "Одно предложение, двое участников. Для «оператор» возьмите der Anbieter, для «клиент» — der Kunde, для «тариф» — der Tarif."
-      uk: "Одне речення, двоє учасників. Для «оператор» візьміть der Anbieter, для «клієнт» — der Kunde, для «тариф» — der Tarif."
+      en: 'One sentence, two people. For ''the provider'' use der Anbieter, for ''the customer'' der Kunde, for ''plan'' der Tarif.'
+      ru: 'Одно предложение, два человека. «Оператор» — der Anbieter, «клиент» — der Kunde, «тариф» — der Tarif.'
+      uk: 'Одне речення, дві людини. «Оператор» — der Anbieter, «клієнт» — der Kunde, «тариф» — der Tarif.'
       de: "Ein Satz, zwei Personen. Für den Verkäufer nimm der Anbieter, für die Kundschaft der Kunde, für das Angebot der Tarif."
     prompt_en: "The provider explains the second plan to the customer."
     prompt_ru: "Оператор объясняет клиенту второй тариф."
@@ -288,6 +291,7 @@ items:
     answer: "Der Anbieter erklärt dem Kunden den zweiten Tarif."
     accept:
       - "Der Anbieter erklärt den zweiten Tarif dem Kunden."
+      - "Dem Kunden erklärt der Anbieter den zweiten Tarif."
     key_tokens: ["dem", "Kunden"]
     focus_evidence:
       failed: ["(?<!\\p{L})Kunde(?!\\p{L})"]
@@ -313,9 +317,9 @@ items:
     type: translate
     focus: komparativ-als
     instruction:
-      en: "Compare the two plans over a whole year — write 'over the year' as im Jahr. For 'cheap' take günstig or billig, for 'plan' der Tarif."
-      ru: "Сравните два тарифа за целый год — «за год» передайте как im Jahr. Для «дешёвый» возьмите günstig или billig, для «тариф» — der Tarif."
-      uk: "Порівняйте два тарифи за цілий рік — «за рік» передайте як im Jahr. Для «дешевий» візьміть günstig або billig, для «тариф» — der Tarif."
+      en: 'Compare the two plans over a whole year; for ''over the year'' write im Jahr. For ''cheap'' use günstig or billig, for ''plan'' der Tarif.'
+      ru: 'Сравните два тарифа за целый год. «За год» — im Jahr, «дешёвый» — günstig или billig, «тариф» — der Tarif.'
+      uk: 'Порівняйте два тарифи за цілий рік. «За рік» — im Jahr, «дешевий» — günstig або billig, «тариф» — der Tarif.'
       de: "Vergleich die beiden Angebote übers ganze Jahr — schreib dafür im Jahr. Für preiswert nimm günstig oder billig, für das Angebot der Tarif."
     prompt_en: "Over the year the second plan is cheaper than the first."
     prompt_ru: "За год второй тариф дешевле первого."

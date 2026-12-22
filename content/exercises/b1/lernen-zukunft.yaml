@@ -8,13 +8,12 @@
 # Marta prepares her Beratung questions with the A2 machine; uebersetzen-vorfeld-falls
 # (nebensatz-vorfeld) carries the edge to nebensaetze-plaene — the fronted
 # falls-clause fills position 1, so the main clause opens with its verb.
-# Outcome discipline, because probe families arm by outcome (src/lib/probes.ts):
+# Outcome discipline (probe families arm by item key, not by outcome: src/lib/probes.ts):
 # every item on `ziele-begruenden` builds or weighs a purpose clause (damit or
 # um … zu), every item on `plan-formulieren` builds a plan condition (falls/wenn and
 # its word order), every item on `beratung-verstehen` works the what-instead/
 # what-without structures the adviser's key points travel in, plus the indirect
-# question that prepares them. Nothing arms a family whose competence it does not
-# touch.
+# question that prepares them.
 # Format ladder per B1.8: each new point runs cloze → mc → translate. order is
 # saturated per the standing backlog ruling (99% over 78 attempts), so the practice
 # union ships zero order items. Contract exclusions hold: no Futur II anywhere —
@@ -26,9 +25,9 @@ role: practice
 stage: geruest
 activity: core
 title:
-  en: "Practice — damit or um … zu, wenn or falls, the zu-family"
-  ru: "Практика — damit или um … zu, wenn или falls, семья с zu"
-  uk: "Практика — damit чи um … zu, wenn чи falls, родина з zu"
+  en: 'Practice — damit or um … zu, wenn or falls, ohne … zu and statt … zu'
+  ru: 'Практика — damit или um … zu, wenn или falls, ohne … zu и statt … zu'
+  uk: 'Практика — damit чи um … zu, wenn чи falls, ohne … zu і statt … zu'
   de: "Übung — damit oder um … zu, wenn oder falls, die zu-Familie"
 items:
   - id: cloze-damit-passt
@@ -36,9 +35,9 @@ items:
     type: cloze
     focus: damit-um-zu
     instruction:
-      en: "The purpose clause answers wozu? — and it has its own, second subject. Fill in the connector and the verb passen in the form the clause needs."
-      ru: "Придаточное цели отвечает на wozu? — и у него своё, второе подлежащее. Впишите союз и глагол passen в нужной форме."
-      uk: "Підрядне мети відповідає на wozu? — і має свій, другий підмет. Впишіть сполучник і дієслово passen у потрібній формі."
+      en: 'The clause answers the question wozu? and has a subject of its own. Fill in the conjunction and the verb passen in the right form.'
+      ru: 'Придаточное отвечает на вопрос wozu?, и у него своё подлежащее. Впишите союз и глагол passen в нужной форме.'
+      uk: 'Підрядне відповідає на питання wozu? і має свій підмет. Впишіть сполучник і дієслово passen у потрібній формі.'
       de: "Der Finalsatz antwortet auf wozu? — und er hat ein eigenes, zweites Subjekt. Ergänze die Konjunktion und das Verb passen in der passenden Form."
     text: "Ich erzähle kurz von meinem Beruf, {{damit}} die Empfehlung zu meinem Alltag {{passt}}."
     translation:
@@ -80,9 +79,9 @@ items:
     type: translate
     focus: damit-um-zu
     instruction:
-      en: "Translate — count the subjects before you choose the connector. Use zur Beratung gehen; for 'recommend' take empfehlen."
-      ru: "Переведите — сосчитайте подлежащие, прежде чем выбрать союз. Используйте zur Beratung gehen; для «порекомендовать» возьмите empfehlen."
-      uk: "Перекладіть — порахуйте підмети, перш ніж вибрати сполучник. Використайте zur Beratung gehen; для «порекомендувати» візьміть empfehlen."
+      en: 'Translate into German. First check whether one person does both things or two different people. Use zur Beratung gehen. For ''recommend'' use empfehlen.'
+      ru: 'Переведите на немецкий. Сначала посмотрите, один человек делает оба действия или разные. Используйте zur Beratung gehen. «Порекомендовать» — empfehlen.'
+      uk: 'Перекладіть німецькою. Спершу подивіться, одна людина виконує обидві дії чи різні. Використайте zur Beratung gehen. «Порекомендувати» — empfehlen.'
       de: "Übersetze. Prüfe zuerst, ob beide Teile dasselbe Subjekt haben, und wähle dann die Konjunktion. Nimm zur Beratung gehen; für die Empfehlung empfehlen."
     prompt_en: "I am going to the counselling session on Thursday so that Frau Weber recommends me a course."
     prompt_ru: "В четверг я иду на консультацию, чтобы Frau Weber порекомендовала мне курс."
@@ -114,9 +113,9 @@ items:
     type: translate
     focus: um-zu-zweck
     instruction:
-      en: "One shared subject — use the um … zu frame. For 'revise' take wiederholen, for 'pass' bestehen."
-      ru: "Общее подлежащее — используйте рамку um … zu. Для «повторять» возьмите wiederholen, для «сдать» — bestehen."
-      uk: "Спільний підмет — використайте рамку um … zu. Для «повторювати» візьміть wiederholen, для «скласти» — bestehen."
+      en: 'One person does both things: use um … zu. For ''revise'' use wiederholen, for ''pass'' bestehen.'
+      ru: 'И то и другое делает один человек: используйте um … zu. «Повторять» — wiederholen, «сдать» — bestehen.'
+      uk: 'Обидві дії виконує одна людина: використайте um … zu. «Повторювати» — wiederholen, «скласти» — bestehen.'
       de: "Beide Teile haben dasselbe Subjekt — nimm um … zu. Für das Wiederholen wiederholen, für das Bestehen bestehen."
     prompt_en: "I revise grammar every evening in order to pass the exam."
     prompt_ru: "Я повторяю грамматику каждый вечер, чтобы сдать экзамен."
@@ -141,9 +140,9 @@ items:
     type: cloze
     focus: falls-wenn
     instruction:
-      en: "wenn or falls? The first event is certain — it is on the timetable; the second is a mere possibility. One of the two gaps allows both words."
-      ru: "wenn или falls? Первое событие наверняка случится — оно стоит в расписании; второе лишь возможно. Одна из двух лакун допускает оба слова."
-      uk: "wenn чи falls? Перша подія напевно станеться — вона стоїть у розкладі; друга лише можлива. Одна з двох лакун допускає обидва слова."
+      en: 'wenn or falls? The first thing is certain, because it is on the timetable; the second is only possible. One of the two gaps allows both words.'
+      ru: 'wenn или falls? Первое произойдёт точно, оно стоит в расписании; второе только возможно. В один из двух пропусков подходят оба слова.'
+      uk: 'wenn чи falls? Перше станеться точно, воно є в розкладі; друге лише можливе. В один із двох пропусків підходять обидва слова.'
       de: "wenn oder falls? Das erste Ereignis ist sicher — es steht im Stundenplan; das zweite ist bloß möglich. Eine der zwei Lücken erlaubt beide Wörter."
     text: "{{Wenn}} der Unterricht am Abend endet, ist es draußen schon dunkel. {{Falls|Wenn}} die Schule früher zumacht, schicke ich dir eine Nachricht."
     translation:
@@ -190,9 +189,9 @@ items:
       failed: ["(?<!\\p{L})(?:falls|wenn) die schule antwortet(?!\\p{L})", "(?<!\\p{L})antwortet (?:dann )?ich (?:rufe|werde)(?!\\p{L})"]
       retained: ["(?<!\\p{L})falls(?!\\p{L})", "(?<!\\p{L})nicht antwortet(?!\\p{L})"]
     instruction:
-      en: "A mere eventuality — attach the condition with falls. For 'call' take anrufen."
-      ru: "Голая эвентуальность — присоедините условие союзом falls. Для «позвонить» возьмите anrufen."
-      uk: "Гола можливість — приєднайте умову сполучником falls. Для «зателефонувати» візьміть anrufen."
+      en: 'This is only a possibility. Use falls. For ''call'' use anrufen.'
+      ru: 'Это только возможно, поэтому используйте falls. «Позвонить» — anrufen.'
+      uk: 'Це лише можливо, тому використайте falls. «Зателефонувати» — anrufen.'
       de: "Etwas ist möglich, aber nicht sicher — nenne die Bedingung mit falls. Für den Anruf nimm anrufen."
     prompt_en: "In case the school does not answer, I will call on Monday."
     prompt_ru: "Если школа вдруг не ответит, я позвоню в понедельник."
@@ -226,9 +225,9 @@ items:
     type: translate
     focus: nebensatz-vorfeld
     instruction:
-      en: "Begin with the falls-clause — and watch what comes right after the comma. For 'take' use nehmen."
-      ru: "Начните с придаточного с falls — и проследите, что стоит сразу после запятой. Для «взять» используйте nehmen."
-      uk: "Почніть з підрядного з falls — і простежте, що стоїть одразу після коми. Для «взяти» використайте nehmen."
+      en: 'Begin with the falls-clause and mind the word order after the comma. For ''take'' use nehmen.'
+      ru: 'Начните с придаточного с falls и следите за порядком слов после запятой. «Взять» — nehmen.'
+      uk: 'Почніть з підрядного з falls і стежте за порядком слів після коми. «Взяти» — nehmen.'
       de: "Beginn mit dem falls-Satz — und achte darauf, was direkt nach dem Komma kommt. Für das Nehmen nimm nehmen."
     prompt_en: "If the evening course is full, I will take the Saturday course."
     prompt_ru: "Если вечерний курс будет полон, я возьму субботний курс."
@@ -257,9 +256,9 @@ items:
     type: translate
     focus: indirekte-frage
     instruction:
-      en: "Prepare a question for the Beratung as one sentence — start with Ich möchte wissen. For 'start' take beginnen."
-      ru: "Подготовьте вопрос к консультации одним предложением — начните с Ich möchte wissen. Для «начинаться» возьмите beginnen."
-      uk: "Підготуйте запитання до консультації одним реченням — почніть з Ich möchte wissen. Для «починатися» візьміть beginnen."
+      en: 'Prepare a question for the counselling session, as one sentence. Begin with Ich möchte wissen. For ''start'' use beginnen.'
+      ru: 'Подготовьте вопрос к консультации, одним предложением. Начните с Ich möchte wissen. «Начинаться» — beginnen.'
+      uk: 'Підготуйте запитання до консультації, одним реченням. Почніть з Ich möchte wissen. «Починатися» — beginnen.'
       de: "Bereite eine Frage für die Beratung als einen Satz vor — beginn mit Ich möchte wissen. Für den Kursbeginn nimm beginnen."
     prompt_en: "I would like to know whether the evening course starts in September."
     prompt_ru: "Я хочу узнать, начинается ли вечерний курс в сентябре."
@@ -283,9 +282,9 @@ items:
     type: cloze
     focus: ohne-statt-zu
     instruction:
-      en: "The ohne-clause — put the verb benutzen into the form the clause ends with."
-      ru: "Оборот с ohne — поставьте глагол benutzen в ту форму, которой оборот заканчивается."
-      uk: "Зворот з ohne — поставте дієслово benutzen у ту форму, якою зворот закінчується."
+      en: 'Put the verb benutzen in the form needed after ohne.'
+      ru: 'Поставьте глагол benutzen в ту форму, которая нужна в обороте с ohne.'
+      uk: 'Поставте дієслово benutzen у ту форму, яка потрібна у звороті з ohne.'
       de: "Der ohne-Satz — setz das Verb benutzen in die Form, mit der der Satz endet."
     text: "Ich lese meinen Text am nächsten Tag noch einmal, ohne das Wörterbuch {{zu benutzen}}."
     translation:
@@ -324,9 +323,9 @@ items:
     type: translate
     focus: ohne-statt-zu
     instruction:
-      en: "Use statt … zu. For 'watch' take schauen, for 'revise' wiederholen."
-      ru: "Используйте statt … zu. Для «смотреть» возьмите schauen, для «повторять» — wiederholen."
-      uk: "Використайте statt … zu. Для «дивитися» візьміть schauen, для «повторювати» — wiederholen."
+      en: 'Use statt … zu. For ''watch'' use schauen, for ''revise'' wiederholen.'
+      ru: 'Используйте statt … zu. «Смотреть» — schauen, «повторять» — wiederholen.'
+      uk: 'Використайте statt … zu. «Дивитися» — schauen, «повторювати» — wiederholen.'
       de: "Nimm statt … zu. Für das Schauen schauen, für das Wiederholen wiederholen."
     prompt_en: "Instead of just watching videos, I revise grammar every evening."
     prompt_ru: "Вместо того чтобы просто смотреть видео, я каждый вечер повторяю грамматику."

@@ -32,7 +32,7 @@ title:
 # Every noun is a headword of `verwaltung-behoerden-b1`, the deck this topic adopts, or of an
 # A1/A2/B1 deck — checked with the YAML parser against every deck rather than by eye: Behörde,
 # Beamte, Bürger, Versicherung, Versichertenkarte, Steuer, Unterstützung, Wohnsitz, Herkunft,
-# Geschlecht, Personalien, Personenstand, Daten, Original, Rufnummer, Vorwahl, genehmigen,
+# Geschlecht, Personalien, Familienstand, Daten, Original, Rufnummer, Vorwahl, genehmigen,
 # Antrag, Frist, Mahnung, Unterlagen, Einkommen, Formular, Termin, Woche, Monat, Zahl, Krankheit.
 # Nachweis is the exception: it is on no Goethe list and in no deck, so it is printed, glossed
 # or named wherever it appears and never left to be recalled.
@@ -49,9 +49,9 @@ items:
       failed: ["^wegen (dem|den|der|die|das)(?!\\p{L})", "^wegen \\S+ termin(e|en)?(?!\\p{L})", "(?<!\\p{L})trotz (dem|den|die|das|des)(?!\\p{L})"]
       retained: ["^wegen des termine?s(?!\\p{L})", "(?<!\\p{L})trotz der mahnung(?!\\p{L})"]
     instruction:
-      en: "Fill in the article and the noun der Termin in the written register."
-      ru: "Вставьте артикль и существительное der Termin в письменном регистре."
-      uk: "Вставте артикль та іменник der Termin у писемному регістрі."
+      en: 'Fill in the article and the noun der Termin as in a formal letter.'
+      ru: 'Вставьте артикль и существительное der Termin так, как пишут в официальном письме.'
+      uk: 'Вставте артикль та іменник der Termin так, як пишуть в офіційному листі.'
       de: "Ergänze den Artikel und das Nomen der Termin in der Schriftsprache."
     text: "Wegen {{des}} {{Termins|Termines}} kann ich nicht kommen. Trotz {{der}} Mahnung ist nichts passiert."
     translation:
@@ -65,14 +65,15 @@ items:
       de: "In geschriebenen Texten steht nach „wegen“ und „trotz“ der Genitiv. „Termin“ ist maskulin: Der Artikel heißt „des“, und das Nomen bekommt „-s“ oder „-es“. „Mahnung“ ist feminin: Nur der Artikel ändert sich, „der Mahnung“."
 
   - id: uebersetzen-innerhalb
+    revision: 2
     outcomes: [frist-nennen]
     type: translate
     focus: praeposition-genitiv
     key_tokens: ["innerhalb", "der"]
     instruction:
-      en: "Write it as an authority would."
-      ru: "Напишите так, как написало бы учреждение."
-      uk: "Напишіть так, як написала б установа."
+      en: 'Write it as in a letter from an office.'
+      ru: 'Напишите так, как пишут в письме из ведомства.'
+      uk: 'Напишіть так, як пишуть у листі з установи.'
       de: "Schreib es so, wie eine Behörde es schreiben würde."
     prompt_en: "Please reply within the deadline."
     prompt_ru: "Пожалуйста, ответьте в течение установленного срока."
@@ -80,13 +81,16 @@ items:
     answer: "Bitte antworten Sie innerhalb der Frist."
     accept:
       - "Antworten Sie bitte innerhalb der Frist."
+      - "Bitte antworten Sie innerhalb der gesetzten Frist."
+      - "Bitte antworten Sie innerhalb der angegebenen Frist."
+      - "Bitte antworten Sie innerhalb der festgelegten Frist."
     # The pins graded position, so the fronted Innerhalb der Frist antworten Sie bitte — the
     # genitive intact, the order not what a letter writes — was charged to the tag. The
     # predicates read the case behind innerhalb and the feminine noun's form, wherever they
     # stand.
     focus_evidence:
       failed: ["(?<!\\p{L})innerhalb\\s+(?:dem|den|die|des|das|von|vom)(?!\\p{L})", "(?<!\\p{L})Frists(?!\\p{L})"]
-      retained: ["(?<!\\p{L})innerhalb\\s+der\\s+Frist(?!\\p{L})"]
+      retained: ["(?<!\\p{L})innerhalb\\s+der\\s+(?:(?:gesetzten|angegebenen|festgelegten)\\s+)?Frist(?!\\p{L})"]
     explain:
       en: 'Innerhalb is followed by the genitive. Frist is feminine, so the article becomes der and the noun does not change. Bitte can stand at the beginning, Bitte antworten Sie, or after Sie.'
       ru: 'После innerhalb стоит родительный падеж. Frist женского рода, поэтому артикль превращается в der, а само слово не меняется. Bitte может стоять в начале, Bitte antworten Sie, или после Sie.'
@@ -102,9 +106,9 @@ items:
       retained: ["(?<!\\p{L})trotz der(?!\\p{L})", "(?<!\\p{L})während des(?!\\p{L})", "(?<!\\p{L})innerhalb der(?!\\p{L})", "(?<!\\p{L})wegen der(?!\\p{L})"]
     title: "Genitiv nach wegen, trotz, während, innerhalb"
     instruction:
-      en: "Complete each phrase with the article and, where German requires it, the noun ending."
-      ru: "Дополните каждое сочетание артиклем и, где немецкий этого требует, окончанием существительного."
-      uk: "Доповніть кожне сполучення артиклем і, де німецька цього вимагає, закінченням іменника."
+      en: 'Complete each phrase with the article and, where it is needed, the ending of the noun.'
+      ru: 'Дополните каждое сочетание артиклем и, где нужно, окончанием существительного.'
+      uk: 'Доповніть кожне сполучення артиклем і, де потрібно, закінченням іменника.'
       de: "Ergänze jeden Ausdruck mit dem Artikel und, wo das Deutsche es verlangt, mit der Endung des Nomens."
     columns: ["mit Genitiv"]
     rows:
@@ -142,9 +146,9 @@ items:
       failed: ["^trotz der \\S+ (?!ist(?!\\p{L}))"]
       retained: ["^trotz der \\S+ ist(?!\\p{L})"]
     instruction:
-      en: "Build the sentence with the genitive phrase in front."
-      ru: "Составьте предложение с генитивным сочетанием впереди."
-      uk: "Складіть речення з родовим сполученням попереду."
+      en: 'Build the sentence. Begin with the genitive phrase.'
+      ru: 'Составьте предложение. Начните со словосочетания в Genitiv.'
+      uk: 'Складіть речення. Почніть зі словосполучення в Genitiv.'
       de: "Bilde den Satz mit dem Genitiv-Ausdruck vorn."
     words: ["Trotz", "der", "Mahnung", "ist", "die", "Zahlung", "nicht", "angekommen."]
     translation:
@@ -171,9 +175,9 @@ items:
       failed: ["(?<!\\p{L})brauchen aktuell(en|er|es|em)?(?!\\p{L})", "(?<!\\p{L})mit alt(e|er|es|em)?(?!\\p{L})"]
       retained: ["(?<!\\p{L})aktuelle nachweise(?!\\p{L})", "(?<!\\p{L})mit alten zahlen(?!\\p{L})"]
     instruction:
-      en: "Fill in aktuell and alt with their endings — no article stands in front of either."
-      ru: "Впишите aktuell и alt с окончаниями — артикля нет ни перед тем, ни перед другим."
-      uk: "Впишіть aktuell і alt із закінченнями — артикля немає ні перед тим, ні перед іншим."
+      en: 'Fill in aktuell and alt with their endings. There is no article before either of them.'
+      ru: 'Впишите aktuell и alt с окончаниями. Артикля нет ни перед одним из них.'
+      uk: 'Впишіть aktuell і alt із закінченнями. Артикля немає перед жодним із них.'
       de: "Ergänze aktuell und alt mit ihren Endungen — vor keinem der beiden steht ein Artikel."
     text: "Wir brauchen {{aktuelle}} Nachweise über Ihr Einkommen. Mit {{alten}} Zahlen können wir leider nicht arbeiten."
     translation:
@@ -227,14 +231,14 @@ items:
     # while the EN instruction printed Kraków — a learner who copied it, or wrote the city
     # from «Краков», was marked wrong on a row that is about reading the label. The
     # instruction now gives the German name.
-    revision: 2
+    revision: 3
     outcomes: [personalien-angeben]
     type: table
     title: "Angaben zur Person"
     instruction:
       en: "Fill in the form for Anna Petrova, born in Kraków (German: Krakau) on 12 March 1990, Polish, married, living at Hauptstraße 14 in Bremen."
-      ru: "Заполните бланк на Анну Петрову, родившуюся в Кракове (по-немецки Krakau) 12 марта 1990 года, гражданку Польши, замужем, проживающую по адресу Hauptstraße 14 в Бремене."
-      uk: "Заповніть бланк на Анну Петрову, яка народилася в Кракові (німецькою Krakau) 12 березня 1990 року, громадянку Польщі, одружену, що мешкає за адресою Hauptstraße 14 у Бремені."
+      ru: 'Заполните бланк за Анну Петрову. Она родилась в Кракове (по-немецки Krakau) 12 марта 1990 года, полька, замужем, живёт в Бремене по адресу Hauptstraße 14.'
+      uk: 'Заповніть бланк за Анну Петрову. Вона народилася в Кракові (німецькою Krakau) 12 березня 1990 року, полька, заміжня, живе в Бремені за адресою Hauptstraße 14.'
       de: "Füll das Formular für Anna Petrova aus: Sie ist am 12. März 1990 in Kraków (auf Deutsch: Krakau) geboren, sie ist Polin, sie hat geheiratet, und sie wohnt in der Hauptstraße 14 in Bremen."
     columns: ["Eintrag"]
     rows:
@@ -247,7 +251,7 @@ items:
       - label: "Geschlecht"
         cells:
           - { answer: "weiblich" }
-      - label: "Personenstand"
+      - label: "Familienstand"
         cells:
           - { answer: "verheiratet" }
       - label: "Staatsangehörigkeit"
@@ -285,9 +289,9 @@ items:
     outcomes: [versicherung-klaeren]
     type: cloze
     instruction:
-      en: "Fill in the preposition each part needs."
-      ru: "Вставьте предлог, нужный каждой части."
-      uk: "Вставте прийменник, потрібний кожній частині."
+      en: 'Fill in the right preposition in each gap.'
+      ru: 'Вставьте в каждый пропуск нужный предлог.'
+      uk: 'Вставте в кожен пропуск потрібний прийменник.'
       de: "Ergänze die Präposition, die jeder Teil braucht."
     text: "Ich bin {{bei}} der AOK versichert, {{gegen}} Krankheit, und der Schutz gilt {{ab|seit}} dem ersten Januar."
     translation:
@@ -323,7 +327,7 @@ items:
     type: match
     instruction:
       en: "Match each word with its meaning."
-      ru: "Соотнесите каждое слово с его значением."
+      ru: 'Соедините каждое слово с его значением.'
       uk: "Зіставте кожне слово з його значенням."
       de: "Ordne jedem Wort seine Bedeutung zu."
     pairs:

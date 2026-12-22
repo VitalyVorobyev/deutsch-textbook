@@ -45,11 +45,11 @@ items:
     outcomes: [aussage-wiedergeben]
     type: translate
     focus: indirekte-rede
-    key_tokens: ["dass", "hat", "fand"]
+    key_tokens: ["dass", "hat", "fand", "habe"]
     instruction:
-      en: "For 'wallet' take die Geldbörse."
-      ru: "Для «кошелёк» возьмите die Geldbörse."
-      uk: "Для «гаманець» візьміть die Geldbörse."
+      en: 'For ''wallet'' use die Geldbörse.'
+      ru: '«Кошелёк» — die Geldbörse.'
+      uk: '«Гаманець» — die Geldbörse.'
       de: "Nimm das Wort die Geldbörse."
     prompt_en: "My colleague says that she found the wallet."
     prompt_ru: "Коллега говорит, что нашла кошелёк."
@@ -68,10 +68,16 @@ items:
       - "Die Kollegin sagt, dass sie das Portemonnaie gefunden hat."
       - "Meine Kollegin sagt, dass sie den Geldbeutel gefunden hat."
       - "Die Kollegin sagt, dass sie den Geldbeutel gefunden hat."
-    revision: 3
+      - "Meine Kollegin sagt, dass sie die Geldbörse gefunden habe."
+      - "Die Kollegin sagt, dass sie die Geldbörse gefunden habe."
+      - "Meine Kollegin sagt, dass sie das Portemonnaie gefunden habe."
+      - "Die Kollegin sagt, dass sie das Portemonnaie gefunden habe."
+      - "Meine Kollegin sagt, dass sie den Geldbeutel gefunden habe."
+      - "Die Kollegin sagt, dass sie den Geldbeutel gefunden habe."
+    revision: 4
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})dass(?!\\p{L}))", "(?<!\\p{L})(?:ob|wenn)(?!\\p{L})", "(?<!\\p{L})dass(?!\\p{L}).*(?<!\\p{L})(?:hatte|findet)(?!\\p{L})"]
-      retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})(?:hat|fand)$"]
+      retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})(?:hat|habe|fand)$"]
     explain:
       en: 'You report a statement with dass, and the conjugated verb goes to the end: dass sie die Geldbörse gefunden hat. The tense does not depend on the main verb: after sagte it would also be gefunden hat.'
       ru: 'Утверждение передают с dass, и спрягаемый глагол стоит в конце: dass sie die Geldbörse gefunden hat. Время не зависит от главного предложения: после sagte тоже было бы gefunden hat.'
@@ -85,7 +91,7 @@ items:
     outcomes: [aussage-wiedergeben]
     type: translate
     focus: indirekte-rede
-    key_tokens: ["ob", "war", "ist"]
+    key_tokens: ["ob", "war", "ist", "sei"]
     prompt_en: "He asks whether my neighbour was at home."
     prompt_ru: "Он спрашивает, был ли мой сосед дома."
     prompt_uk: "Він питає, чи був мій сусід удома."
@@ -96,10 +102,14 @@ items:
       - "Er fragt, ob mein Nachbar zu Hause gewesen ist."
       - "Er fragt, ob meine Nachbarin zu Hause war."
       - "Er fragt, ob meine Nachbarin zu Hause gewesen ist."
-    revision: 3
+      - "Er fragt, ob mein Nachbar zu Hause gewesen sei."
+      - "Er fragt, ob mein Nachbar zuhause gewesen sei."
+      - "Er fragt, ob meine Nachbarin zu Hause gewesen sei."
+      - "Er fragt, ob meine Nachbarin zuhause gewesen sei."
+    revision: 4
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})ob(?!\\p{L}))", "(?<!\\p{L})(?:wenn|dass|falls)(?!\\p{L})", "^(?!.*(?<!\\p{L})gewesen(?!\\p{L})).*(?<!\\p{L})ob(?!\\p{L}).*(?<!\\p{L})ist(?!\\p{L})", "(?<!\\p{L})gewesen\\s+war(?!\\p{L})"]
-      retained: ["(?<!\\p{L})ob(?!\\p{L})", "(?<!\\p{L})(?:war|ist)$"]
+      retained: ["(?<!\\p{L})ob(?!\\p{L})", "(?<!\\p{L})(?:war|ist|sei)$"]
     explain:
       en: 'The question has no question word and can be answered with yes or no, so you report it with ob. After ob the subject comes first and the verb last: ob mein Nachbar zu Hause war.'
       ru: 'Вопросительного слова здесь нет, на вопрос отвечают «да» или «нет», поэтому его передают с ob. После ob сначала идёт подлежащее, а глагол стоит последним: ob mein Nachbar zu Hause war.'
@@ -115,7 +125,7 @@ items:
     outcomes: [aussage-wiedergeben]
     type: translate
     focus: indirekte-rede
-    key_tokens: ["dass", "soll", "sollte"]
+    key_tokens: ["dass", "soll", "sollte", "solle"]
     prompt_en: "She says that I should fill in the form first."
     prompt_ru: "Она говорит, что мне сначала следует заполнить формуляр."
     prompt_uk: "Вона каже, що мені спершу слід заповнити формуляр."
@@ -128,10 +138,14 @@ items:
       - "Sie sagt, dass ich das Formular zuerst ausfüllen sollte."
       - "Sie sagt, dass ich zuerst ein Formular ausfüllen sollte."
       - "Sie sagt, dass ich ein Formular zuerst ausfüllen sollte."
-    revision: 2
+      - "Sie sagt, dass ich zuerst das Formular ausfüllen solle."
+      - "Sie sagt, dass ich das Formular zuerst ausfüllen solle."
+      - "Sie sagt, dass ich zuerst ein Formular ausfüllen solle."
+      - "Sie sagt, dass ich ein Formular zuerst ausfüllen solle."
+    revision: 3
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})dass(?!\\p{L}))", "(?<!\\p{L})(?:ob|wenn)(?!\\p{L})", "^(?!.*(?<!\\p{L})soll(?:e|te)?(?!\\p{L}))"]
-      retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})soll(?:te)?$"]
+      retained: ["(?<!\\p{L})dass(?!\\p{L})", "(?<!\\p{L})soll(?:e|te)?$"]
     explain:
       en: 'You report an instruction with sollen. The modal verb is conjugated and stands last, after the infinitive: ausfüllen soll. Sollte is possible too and sounds softer. Zuerst can stand before or after das Formular.'
       ru: 'Указание передают с глаголом sollen. Он спрягается и стоит последним, после инфинитива: ausfüllen soll. Возможно и sollte, оно звучит мягче. Zuerst может стоять до или после das Formular.'

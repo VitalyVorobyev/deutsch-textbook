@@ -27,6 +27,7 @@ items:
       uk: 'Їсти там заборонено, тому darfst nicht. Купувати рушник ніхто не забороняє, просто це не обов''язково, тому musst kein. Du darfst kein Handtuch kaufen означало б, що купувати рушник заборонено.'
 
   - id: uebersetzen-muss-nicht-kommen
+    revision: 2
     outcomes: [modal-erlaubnis-notwendigkeit, modal-satzklammer]
     type: translate
     focus: duerfen-muessen
@@ -38,7 +39,9 @@ items:
     prompt_ru: "Тебе не обязательно приходить каждый день."
     prompt_uk: "Тобі не обов'язково приходити щодня."
     answer: "Du musst nicht jeden Tag kommen."
-    key_tokens: ["musst"]
+    accept:
+      - "Du brauchst nicht jeden Tag zu kommen."
+    key_tokens: ["musst", "brauchst"]
     explain:
       en: '"You don''t have to" is du musst nicht. Du darfst nicht jeden Tag kommen would mean that Ben is not allowed to come every day. The infinitive kommen stands at the end.'
       ru: '«Не обязательно» — это du musst nicht. Du darfst nicht jeden Tag kommen значило бы, что приходить каждый день Бену нельзя. Инфинитив kommen стоит в конце.'
@@ -92,15 +95,15 @@ items:
       ru: "Объясните три правила в четырёх-пяти коротких предложениях и позовите Бена."
       uk: "Поясніть три правила в чотирьох-п'яти коротких реченнях і запросіть Бена."
     requirements:
-      - en: "Name one thing Ben has to do — müssen in position 2, the infinitive at the very end."
-        ru: "Назовите одно обязательное правило — müssen на втором месте, инфинитив в самом конце."
-        uk: "Назвіть одне обов'язкове правило — müssen на другому місці, інфінітив у самому кінці."
-      - en: "Name one thing that is forbidden — with darf nicht, not muss nicht."
-        ru: "Назовите один запрет — через darf nicht, а не muss nicht."
-        uk: "Назвіть одну заборону — через darf nicht, а не muss nicht."
-      - en: "Name one thing that is not necessary — with muss nicht or muss kein."
-        ru: "Назовите одно необязательное правило — через muss nicht или muss kein."
-        uk: "Назвіть одне необов'язкове правило — через muss nicht або muss kein."
+      - en: 'Name one thing Ben has to do: müssen in second position, the infinitive at the very end.'
+        ru: 'Назовите одно обязательное правило: müssen на втором месте, инфинитив в самом конце.'
+        uk: 'Назвіть одне обов''язкове правило: müssen на другому місці, інфінітив у самому кінці.'
+      - en: 'Name one thing that is forbidden: darf nicht, not muss nicht.'
+        ru: 'Назовите один запрет: darf nicht, а не muss nicht.'
+        uk: 'Назвіть одну заборону: darf nicht, а не muss nicht.'
+      - en: 'Name one thing that is not necessary: muss nicht or muss kein.'
+        ru: 'Назовите что-нибудь, что не обязательно: muss nicht или muss kein.'
+        uk: 'Назвіть щось, що не обов''язково: muss nicht або muss kein.'
       - en: "Invite Ben with möchte and name a day."
         ru: "Позовите Бена с помощью möchte и назовите день."
         uk: "Запросіть Бена за допомогою möchte і назвіть день."
@@ -205,8 +208,8 @@ items:
     focus: will-moechte
     instruction:
       en: Translate into German. Be polite.
-      ru: Переведите на немецкий. Вежливо.
-      uk: Перекладіть німецькою. Ввічливо.
+      ru: 'Переведите на немецкий. Будьте вежливы.'
+      uk: 'Перекладіть німецькою. Будьте ввічливі.'
     prompt_en: "I would like to order a coffee."
     prompt_ru: "Я хотел бы заказать кофе."
     prompt_uk: "Я хотів би замовити каву."

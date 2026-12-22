@@ -55,9 +55,9 @@ items:
       failed: ["(?<!\\p{L})aus(?:ge)?f\\p{L}*(?!\\p{L})(?!\\s+hatte(?!\\p{L}))", "(?<!\\p{L})hatte\\s+hatte(?!\\p{L})"]
       retained: ["(?<!\\p{L})nachdem(?!\\p{L}).*(?<!\\p{L})aus(?:ge)?f\\p{L}*\\s+hatte(?!\\p{L})"]
     instruction:
-      en: "Begin with the earlier event. For 'the clerk' take der Beamte, for 'asked for' nach … fragen, for 'passport' der Pass."
-      ru: "Начните с более раннего события. Для «служащий» возьмите der Beamte, для «попросил» — nach … fragen, для «паспорт» — der Pass."
-      uk: "Почніть із ранішої події. Для «службовець» візьміть der Beamte, для «попросив» — nach … fragen, для «паспорт» — der Pass."
+      en: 'Begin with the earlier event. For ''the clerk'' use der Beamte, for ''asked for'' nach … fragen, for ''passport'' der Pass.'
+      ru: 'Начните с более раннего события. «Служащий» — der Beamte, «попросил» — nach … fragen, «паспорт» — der Pass.'
+      uk: 'Почніть із ранішої події. «Службовець» — der Beamte, «попросив» — nach … fragen, «паспорт» — der Pass.'
       de: "Beginn mit dem früheren Ereignis. Nimm das Wort der Beamte, den Ausdruck nach … fragen und das Wort der Pass."
     prompt_en: "After I had filled in the form, the clerk asked for my passport."
     prompt_ru: "После того как я заполнил формуляр, служащий попросил мой паспорт."
@@ -86,9 +86,9 @@ items:
       failed: ["(?<!\\p{L})passier\\p{L}*(?!\\p{L})(?!\\s+war(?!\\p{L}))", "(?<!\\p{L})nachbar\\s+hatte(?!\\p{L})"]
       retained: ["(?<!\\p{L})nachdem(?!\\p{L}).*(?<!\\p{L})passiert\\s+war(?!\\p{L})"]
     instruction:
-      en: "Begin with the main clause. For 'happened' take passieren."
-      ru: "Начните с главного предложения. Для «случилась» возьмите passieren."
-      uk: "Почніть із головного речення. Для «сталася» візьміть passieren."
+      en: 'Begin with the main clause. For ''happened'' use passieren.'
+      ru: 'Начните с главного предложения. «Случилась» — passieren.'
+      uk: 'Почніть із головного речення. «Сталася» — passieren.'
       de: "Beginn mit dem Hauptsatz. Nimm das Verb passieren."
     prompt_en: "My neighbour called me after the accident had happened."
     prompt_ru: "Мой сосед позвонил мне после того, как случилась авария."
@@ -122,9 +122,9 @@ items:
       failed: ["(?<!\\p{L})(?:ab|zu)(?:ge)?schl\\p{L}*(?!\\p{L})(?!\\s+hatte(?!\\p{L}))", "(?<!\\p{L})hatte\\s+war(?!\\p{L})"]
       retained: ["(?<!\\p{L})nachdem(?!\\p{L}).*(?<!\\p{L})(?:ab|zu)geschlossen\\s+hatte(?!\\p{L})"]
     instruction:
-      en: "Begin with the earlier event. For 'locked' take abschließen; the workshop is die Werkstatt."
-      ru: "Начните с более раннего события. Для «заперла» возьмите abschließen; мастерская — die Werkstatt."
-      uk: "Почніть із ранішої події. Для «замкнула» візьміть abschließen; майстерня — die Werkstatt."
+      en: 'Begin with the earlier event. For ''locked'' use abschließen; the workshop is die Werkstatt.'
+      ru: 'Начните с более раннего события. «Заперла» — abschließen; мастерская — die Werkstatt.'
+      uk: 'Почніть із ранішої події. «Замкнула» — abschließen; майстерня — die Werkstatt.'
       de: "Beginn mit dem früheren Ereignis. Nimm das Verb abschließen und das Wort die Werkstatt."
     prompt_en: "After she had locked the workshop, she went home."
     prompt_ru: "После того как она заперла мастерскую, она пошла домой."

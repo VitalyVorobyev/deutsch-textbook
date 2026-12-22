@@ -4,9 +4,9 @@ stage: geruest
 activity: core
 title_de: "Grundübung — Lernen & Verstehen"
 title:
-  en: "Practice — the wrapped question: the verb goes to the end"
-  ru: "Практика — вопрос в рамке: глагол уходит в конец"
-  uk: "Практика — питання в рамці: дієслово йде в кінець"
+  en: 'Practice — the indirect question: the verb goes to the end'
+  ru: 'Практика — косвенный вопрос: глагол в конце'
+  uk: 'Практика — непряме запитання: дієслово в кінці'
 items:
   - id: table-direkt-zu-indirekt
     outcomes: [nachfragen-klaeren]
@@ -14,9 +14,9 @@ items:
     focus: indirekte-frage
     title: "Aus der direkten Frage wird eine indirekte Frage"
     instruction:
-      en: "Wrap each direct question politely. Write only the clause after the comma — no comma, no question mark."
-      ru: "Оберните каждый прямой вопрос вежливой рамкой. Пишите только часть после запятой — без запятой и без вопросительного знака."
-      uk: "Обгорніть кожне пряме питання ввічливою рамкою. Пишіть лише частину після коми — без коми і без питального знака."
+      en: 'Turn each direct question into a polite indirect one. Write only the part after the comma, without the comma and without a question mark.'
+      ru: 'Превратите каждый прямой вопрос в вежливый косвенный. Пишите только часть после запятой, без самой запятой и без вопросительного знака.'
+      uk: 'Перетворіть кожне пряме питання на ввічливе непряме. Пишіть лише частину після коми, без самої коми і без питального знака.'
     columns: ["Direkte Frage", "Können Sie mir sagen, …"]
     rows:
       - label: "Präsens"
@@ -46,9 +46,9 @@ items:
     type: cloze
     focus: indirekte-frage
     instruction:
-      en: "Both questions are already wrapped. Put the verb where the wrapped clause needs it."
-      ru: "Оба вопроса уже в рамке. Поставьте глагол туда, где его требует придаточное."
-      uk: "Обидва питання вже в рамці. Поставте дієслово туди, де його вимагає підрядне."
+      en: 'Both questions are indirect. Put the verb in the right place.'
+      ru: 'Оба вопроса косвенные. Поставьте глагол на нужное место.'
+      uk: 'Обидва питання непрямі. Поставте дієслово на потрібне місце.'
     # The tag grades the wall, not the lexeme: anfängt renders "starts" and heißt renders
     # "means" exactly as well, and the translations do not choose. Rejecting either would
     # write a false indirekte-frage error for a word choice (the determinacy rule).
@@ -68,9 +68,9 @@ items:
     type: cloze
     focus: indirekte-frage
     instruction:
-      en: "Two yes/no questions, wrapped. Fill in the word that opens the clause — and the verb that closes it."
-      ru: "Два вопроса «да/нет» в рамке. Вставьте слово, которое открывает придаточное, и глагол, который его закрывает."
-      uk: "Два питання «так/ні» в рамці. Вставте слово, яке відкриває підрядне, і дієслово, яке його закриває."
+      en: 'Two indirect yes/no questions. Fill in the first word of the clause and the verb at the end.'
+      ru: 'Два косвенных вопроса, на которые отвечают «да» или «нет». Вставьте первое слово придаточного и глагол в конце.'
+      uk: 'Два непрямі питання, на які відповідають «так» або «ні». Вставте перше слово підрядного і дієслово в кінці.'
     # haben was rejected live and it is correct German the RU translation
     # actively suggests: «будет ли у нас экзамен» is eine Prüfung haben as directly as
     # "writing an exam" is eine Prüfung schreiben. The tag grades ob and the wall, not
@@ -122,9 +122,9 @@ items:
     type: mc
     focus: verbzweit
     instruction:
-      en: "No wrapper this time — you ask straight out. Which question is correct?"
-      ru: "На этот раз без рамки — вы спрашиваете напрямую. Какой вопрос правильный?"
-      uk: "Цього разу без рамки — ви запитуєте прямо. Яке питання правильне?"
+      en: 'This time you ask directly. Which question is correct?'
+      ru: 'На этот раз вы спрашиваете прямо. Какой вопрос правильный?'
+      uk: 'Цього разу ви запитуєте прямо. Яке питання правильне?'
     prompt: "Sie fragen direkt: ___"
     options:
       - "Wann schreiben wir den Test?"
@@ -145,14 +145,15 @@ items:
   # This is also the only tag this topic shares with `termine-vereinbaren`, so it is what
   # keeps the `deepens: [termine-vereinbaren]` edge alive.
   - id: cloze-du-oder-sie-fragen
+    revision: 2
     outcomes: [nachfragen-klaeren]
     type: cloze
     focus: du-sie
     instruction:
-      en: "The same question, two people. Open each wrapper with the right form of address — pronoun and verb together."
-      ru: "Один и тот же вопрос, два собеседника. Откройте каждую рамку правильным обращением — местоимение вместе с глаголом."
-      uk: "Одне й те саме питання, двоє співрозмовників. Відкрийте кожну рамку правильним звертанням — займенник разом із дієсловом."
-    text: "Sie fragen die Kursleiterin: „Entschuldigung, {{können Sie}} mir sagen, wann die Prüfung ist?“ Sie fragen Yusuf, Ihren Nachbarn im Kurs: „Hallo Yusuf, {{kannst du}} mir sagen, wann die Prüfung ist?“"
+      en: 'The same question to two people. Begin each one with the right form of address: verb and pronoun together.'
+      ru: 'Один и тот же вопрос двум людям. Обратитесь к каждому правильно: впишите глагол вместе с местоимением.'
+      uk: 'Одне й те саме питання двом людям. Зверніться до кожного правильно: впишіть дієслово разом із займенником.'
+    text: "Sie fragen die Kursleiterin: „Entschuldigung, {{können Sie|könnten Sie}} mir sagen, wann die Prüfung ist?“ Sie fragen Yusuf, Ihren Nachbarn im Kurs: „Hallo Yusuf, {{kannst du|könntest du}} mir sagen, wann die Prüfung ist?“"
     translation:
       en: "You ask the course teacher: 'Excuse me, can you tell me when the exam is?' You ask Yusuf, the person sitting next to you: 'Hi Yusuf, can you tell me when the exam is?'"
       ru: "Вы спрашиваете преподавательницу: «Извините, вы не подскажете, когда экзамен?» Вы спрашиваете Юсуфа, вашего соседа по курсу: «Привет, Юсуф, не скажешь, когда экзамен?»"
@@ -270,8 +271,8 @@ items:
     focus: indirekte-frage
     instruction:
       en: "Listen and type the sentence exactly."
-      ru: "Прослушайте и запишите предложение точно."
-      uk: "Прослухайте і запишіть речення точно."
+      ru: 'Прослушайте и напишите предложение слово в слово.'
+      uk: 'Прослухайте й напишіть речення слово в слово.'
     text: "Ich weiß nicht, was dieses Wort bedeutet."
     translation:
       en: "I do not know what this word means."

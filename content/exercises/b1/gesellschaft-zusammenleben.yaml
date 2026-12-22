@@ -7,7 +7,7 @@
 # finite verb straight behind it; uebersetzen-nicht-sondern (aber-sondern) carries
 # the edge to freunde-feste — the shape an objection travels in once you deny one
 # thing and put another in its place.
-# Outcome discipline, because probe families arm by outcome (src/lib/probes.ts):
+# Outcome discipline (probe families arm by item key, not by outcome: src/lib/probes.ts):
 # every item on `einwand-ausdruecken` builds or weighs an objection (the concession
 # half in obwohl/trotzdem, the correction in nicht …, sondern …, the Redemittel that
 # carry them); every item on `diskussion-folgen` turns on the words that count the
@@ -26,19 +26,19 @@ role: practice
 stage: geruest
 activity: core
 title:
-  en: "Practice — obwohl or trotzdem, the words that count the room, was and wo"
-  ru: "Практика — obwohl или trotzdem, слова, которыми считают собрание, was и wo"
-  uk: "Практика — obwohl чи trotzdem, слова, якими рахують збори, was і wo"
-  de: "Übung — obwohl oder trotzdem, die Wörter, die den Raum zählen, was und wo"
+  en: 'Practice — obwohl or trotzdem, jeder and viele, was and wo'
+  ru: 'Практика — obwohl или trotzdem, jeder и viele, was и wo'
+  uk: 'Практика — obwohl чи trotzdem, jeder і viele, was і wo'
+  de: 'Übung — obwohl oder trotzdem, jeder und viele, was und wo'
 items:
   - id: cloze-obwohl-nebensatz
     outcomes: [einwand-ausdruecken]
     type: cloze
     focus: obwohl-trotzdem
     instruction:
-      en: "obwohl or trotzdem? Only one of the two can open a Nebensatz. Fill in that word, and put sein into the form the clause requires."
-      ru: "obwohl или trotzdem? Открыть Nebensatz может только одно из двух. Впишите это слово и поставьте sein в форму, которой требует придаточное."
-      uk: "obwohl чи trotzdem? Відкрити Nebensatz може лише одне з двох. Впишіть це слово і поставте sein у форму, якої вимагає підрядне."
+      en: 'obwohl or trotzdem? Only one of the two can begin a subordinate clause. Fill in that word, and sein in the right form.'
+      ru: 'obwohl или trotzdem? С одного из этих слов начинается придаточное. Впишите это слово и глагол sein в нужной форме.'
+      uk: 'obwohl чи trotzdem? З одного з цих слів починається підрядне речення. Впишіть це слово і дієслово sein у потрібній формі.'
       de: "obwohl oder trotzdem? Nur eines von beiden kann einen Nebensatz eröffnen. Ergänze dieses Wort und setz sein in die Form, die der Nebensatz verlangt."
     text: "{{Obwohl}} viele Nachbarn dagegen {{sind}}, kommt der Spielplatz in den Hof."
     translation:
@@ -76,9 +76,9 @@ items:
     type: translate
     focus: obwohl-trotzdem
     instruction:
-      en: "Pack the concession into one sentence with obwohl. For 'be in favour' take dafür sein."
-      ru: "Уместите уступку в одно предложение с obwohl. Для «быть за» возьмите dafür sein."
-      uk: "Умістіть поступку в одне речення з obwohl. Для «бути за» візьміть dafür sein."
+      en: 'Make one sentence with obwohl. For ''be in favour'' use dafür sein.'
+      ru: 'Скажите это одним предложением с obwohl. «Быть за» — dafür sein.'
+      uk: 'Скажіть це одним реченням з obwohl. «Бути за» — dafür sein.'
       de: "Pack das Zugeständnis mit obwohl in einen Satz. Für die Zustimmung nimm dafür sein."
     prompt_en: "Although the garden costs money, I am in favour of it."
     prompt_ru: "Хотя сад стоит денег, я за."
@@ -109,9 +109,9 @@ items:
     type: translate
     focus: konjunktionaladverb-inversion
     instruction:
-      en: "Join the two halves with trotzdem at the head of the second one. For 'vote for' take stimmen für."
-      ru: "Соедините две части словом trotzdem в начале второй. Для «голосовать за» возьмите stimmen für."
-      uk: "З'єднайте дві частини словом trotzdem на початку другої. Для «голосувати за» візьміть stimmen für."
+      en: 'Begin the second half with trotzdem. For ''vote for'' use stimmen für.'
+      ru: 'Начните вторую часть с trotzdem. «Голосовать за» — stimmen für.'
+      uk: 'Почніть другу частину з trotzdem. «Голосувати за» — stimmen für.'
       de: "Verbinde die beiden Hälften mit trotzdem am Anfang der zweiten. Für das Abstimmen nimm stimmen für."
     prompt_en: "The parking spaces are important. Nevertheless the majority votes for the playground."
     prompt_ru: "Парковочные места важны. И всё же большинство голосует за детскую площадку."
@@ -147,9 +147,9 @@ items:
     type: translate
     focus: aber-sondern
     instruction:
-      en: "Deny the one year and put the other in its place. For 'come' take kommen in the present."
-      ru: "Отвергните один год и подставьте на его место другой. Для «появиться» возьмите kommen в презенсе."
-      uk: "Відкиньте один рік і підставте на його місце інший. Для «з'явитися» візьміть kommen у презенсі."
+      en: 'Say that it is not one year but the other. For ''come'' use kommen in the present tense.'
+      ru: 'Скажите, что это будет не в одном году, а в другом. «Появиться» — kommen в настоящем времени.'
+      uk: 'Скажіть, що це буде не в одному році, а в іншому. «З''явитися» — kommen у теперішньому часі.'
       de: "Verneine das eine Jahr und setz das andere an seine Stelle. Für das Kommen nimm kommen im Präsens."
     prompt_en: "The garden is not coming this year, but next year."
     prompt_ru: "Сад появится не в этом году, а в следующем."
@@ -174,9 +174,9 @@ items:
     outcomes: [einwand-ausdruecken]
     type: match
     instruction:
-      en: "Which move does each sentence make in the Hausversammlung?"
-      ru: "Какой ход делает каждая фраза на собрании жильцов?"
-      uk: "Який хід робить кожна фраза на зборах мешканців?"
+      en: 'What does the speaker do with each sentence at the Hausversammlung?'
+      ru: 'Для чего нужна каждая фраза на собрании жильцов?'
+      uk: 'Для чого потрібна кожна фраза на зборах мешканців?'
       de: "Was macht man mit jedem Satz in der Hausversammlung?"
     pairs:
       - left: "einen Vorschlag machen"
@@ -200,9 +200,9 @@ items:
     type: cloze
     focus: indefinitpronomen-erweitert
     instruction:
-      en: "Fill in einig- after mit, jed- as the subject, and haben in the form jed- requires."
-      ru: "Впишите einig- после mit, jed- в роли подлежащего и haben в форме, которой требует jed-."
-      uk: "Впишіть einig- після mit, jed- у ролі підмета і haben у формі, якої вимагає jed-."
+      en: 'Fill in einig- after mit, jed- as the subject, and haben in the form that goes with jed-.'
+      ru: 'Впишите einig- после mit, jed- как подлежащее и haben в форме, которая подходит к jed-.'
+      uk: 'Впишіть einig- після mit, jed- як підмет і haben у формі, яка підходить до jed-.'
       de: "Ergänze einig- nach mit, jed- als Subjekt und haben in der Form, die jed- verlangt."
     text: "Ich habe mit {{einigen}} Bewohnern gesprochen. {{Jeder}} {{hat}} eine andere Idee für den Hof."
     translation:
@@ -245,9 +245,9 @@ items:
     type: translate
     focus: indefinitpronomen-erweitert
     instruction:
-      en: "For 'be here' take hier sein or da sein; for 'resident' take Bewohner."
-      ru: "Для «быть здесь» возьмите hier sein или da sein; для «жилец» — Bewohner."
-      uk: "Для «бути тут» візьміть hier sein або da sein; для «мешканець» — Bewohner."
+      en: 'For ''be here'' use hier sein or da sein; for ''resident'' use Bewohner.'
+      ru: '«Быть здесь» — hier sein или da sein, «жилец» — Bewohner.'
+      uk: '«Бути тут» — hier sein або da sein, «мешканець» — Bewohner.'
       de: "Für „hier sein“ nimm hier sein oder da sein; für die Person im Haus das Wort Bewohner."
     prompt_en: "Not all are here, but every resident has a vote."
     prompt_ru: "Здесь не все, но у каждого жильца есть голос."
@@ -272,9 +272,9 @@ items:
     type: cloze
     focus: relativ-was-wo
     instruction:
-      en: "Two relative words with no gender, one word each: one after a superlative used as a noun, one after a place."
-      ru: "Два относительных слова без рода, по одному слову в каждой лакуне: одно после превосходной степени в роли существительного, другое после обозначения места."
-      uk: "Два відносні слова без роду, по одному слову в кожній лакуні: одне після найвищого ступеня в ролі іменника, друге після позначення місця."
+      en: 'Fill in one relative word in each gap. One comes after a superlative used as a noun, the other after a place.'
+      ru: 'Впишите по одному относительному слову в каждый пропуск. Одно стоит после превосходной степени в роли существительного, другое — после названия места.'
+      uk: 'Впишіть по одному відносному слову в кожен пропуск. Одне стоїть після найвищого ступеня в ролі іменника, друге — після назви місця.'
       de: "Zwei Relativwörter ohne Genus, je ein Wort: eines nach einem Superlativ als Nomen, eines nach einem Ort."
     text: "Das Beste, {{was}} wir heute erreichen können, ist ein Garten auf der Wiese, {{wo}} jetzt alte Fahrräder liegen."
     translation:
@@ -312,9 +312,9 @@ items:
     type: translate
     focus: relativ-was-wo
     instruction:
-      en: "For 'decide' take entscheiden; for 'cost' kosten."
-      ru: "Для «решать» возьмите entscheiden; для «стоить» — kosten."
-      uk: "Для «вирішувати» візьміть entscheiden; для «коштувати» — kosten."
+      en: 'For ''decide'' use entscheiden; for ''cost'' kosten.'
+      ru: '«Решать» — entscheiden, «стоить» — kosten.'
+      uk: '«Вирішувати» — entscheiden, «коштувати» — kosten.'
       de: "Für das Entscheiden nimm entscheiden; für das Kosten kosten."
     prompt_en: "Everything that we decide today costs money."
     prompt_ru: "Всё, что мы решаем сегодня, стоит денег."

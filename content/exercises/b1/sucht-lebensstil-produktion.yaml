@@ -34,9 +34,9 @@ items:
       failed: ["^(?!(?:.*?(?<!\\p{L})(?:würden?|hätten?|rauchten|stänke)(?!\\p{L})){2})", "(?<!\\p{L})geraucht würden?(?!\\p{L})", "(?<!\\p{L})würden?(?!\\p{L})(?:(?!(?<!\\p{L})hätten?(?!\\p{L})).)*(?<!\\p{L})gestunken$"]
       retained: ["(?:.*?(?<!\\p{L})(?:würden?|hätten?|rauchten|stänke)(?!\\p{L})){2}"]
     instruction:
-      en: "Translate — for 'smell of' take nach etwas stinken, and put rauchen into würde + infinitive."
-      ru: "Переведите — для «пахнуть чем-либо» возьмите nach etwas stinken, а rauchen поставьте в würde + инфинитив."
-      uk: "Перекладіть — для «пахнути чимось» візьміть nach etwas stinken, а rauchen поставте у würde + інфінітив."
+      en: 'Translate into German. For ''smell of'' use nach etwas stinken; use rauchen with würde + infinitive.'
+      ru: 'Переведите на немецкий. «Пахнуть чем-либо» — nach etwas stinken, глагол rauchen поставьте в форму würde + инфинитив.'
+      uk: 'Перекладіть німецькою. «Пахнути чимось» — nach etwas stinken, дієслово rauchen поставте у форму würde + інфінітив.'
       de: "Übersetze — nimm den Ausdruck nach etwas stinken und setz rauchen in würde + Infinitiv."
     prompt_en: "If we did not smoke, the flat would not stink of cigarettes."
     prompt_ru: "Если бы мы не курили, квартира не воняла бы сигаретами."
@@ -74,9 +74,9 @@ items:
       failed: ["(?<!\\p{L})l(?:ä|a)sst(?!\\p{L}).*(?<!\\p{L})(?:zu rauchen|geraucht)(?!\\p{L})", "^(?=.*(?<!\\p{L})l(?:ä|a)sst(?!\\p{L}))(?!.*(?<!\\p{L})rauchen$)"]
       retained: ["(?<!\\p{L})lässt(?!\\p{L})", "(?<!\\p{L})rauchen$"]
     instruction:
-      en: "Translate with lassen — for 'the landlord' take der Vermieter."
-      ru: "Переведите через lassen — для «арендодателя» возьмите der Vermieter."
-      uk: "Перекладіть через lassen — для «орендодавця» візьміть der Vermieter."
+      en: 'Translate into German with lassen. For ''the landlord'' use der Vermieter.'
+      ru: 'Переведите на немецкий с lassen. «Арендодатель» — der Vermieter.'
+      uk: 'Перекладіть німецькою з lassen. «Орендодавець» — der Vermieter.'
       de: "Übersetze mit lassen — nimm das Wort der Vermieter."
     prompt_en: "The landlord does not let us smoke on the balcony."
     prompt_ru: "Арендодатель не разрешает нам курить на балконе."
@@ -105,22 +105,22 @@ items:
       uk: "Напишіть коротке повідомлення другові про своє рішення: від чого ви відмовляєтеся, що ви вже організували і що було б інакше через рік. Шість-сім речень."
       de: "Schreib einer Freundin oder einem Freund eine kurze Nachricht über eine Entscheidung: was du aufgibst, was du schon organisiert hast und was in einem Jahr anders wäre. Sechs oder sieben Sätze."
     goal:
-      en: "Make the decision concrete: a step already taken, and a named gain that is not yet real."
-      ru: "Сделать решение конкретным: уже сделанный шаг и названный выигрыш, которого пока нет."
-      uk: "Зробити рішення конкретним: уже зроблений крок і названий виграш, якого поки немає."
+      en: 'Be concrete about your decision: name a step you have already taken and something you would gain but do not have yet.'
+      ru: 'Расскажите о решении конкретно: какой шаг вы уже сделали и что выиграли бы, но пока не получили.'
+      uk: 'Розкажіть про рішення конкретно: який крок ви вже зробили і що виграли б, але поки не отримали.'
       de: "Mach die Entscheidung konkret: ein Schritt, den du schon gemacht hast, und ein genannter Gewinn, der noch nicht wirklich ist."
     requirements:
-      - en: "Use lassen twice, in two different jobs — one thing you have arranged and one thing you are giving up."
-        ru: "Употребите lassen дважды, в двух разных работах: одно дело, которое вы организовали, и одно, от которого отказываетесь."
-        uk: "Уживіть lassen двічі, у двох різних роботах: одна справа, яку ви організували, і одна, від якої відмовляєтеся."
+      - en: 'Use lassen twice, in two different meanings: one thing you have arranged and one thing you are giving up.'
+        ru: 'Используйте lassen дважды, в разных значениях: что вы организовали и от чего отказываетесь.'
+        uk: 'Використайте lassen двічі, у різних значеннях: що ви організували і від чого відмовляєтеся.'
         de: "Benutze lassen zweimal, in zwei verschiedenen Aufgaben — eine Sache, die du organisiert hast, und eine Sache, die du aufgibst."
-      - en: "Write one full unreal condition and mark both halves (Wenn ich …, hätte/wäre/würde ich …)."
-        ru: "Напишите одно полное нереальное условие и пометьте обе половины (Wenn ich …, hätte/wäre/würde ich …)."
-        uk: "Напишіть одну повну нереальну умову і позначте обидві половини (Wenn ich …, hätte/wäre/würde ich …)."
+      - en: 'Write one full unreal condition with the Konjunktiv II in both halves (Wenn ich …, hätte/wäre/würde ich …).'
+        ru: 'Напишите одно полное нереальное условие с Konjunktiv II в обеих частях (Wenn ich …, hätte/wäre/würde ich …).'
+        uk: 'Напишіть одну повну нереальну умову з Konjunktiv II в обох частинах (Wenn ich …, hätte/wäre/würde ich …).'
         de: "Schreib eine vollständige irreale Bedingung und markiere beide Hälften (Wenn ich …, hätte/wäre/würde ich …)."
-      - en: "Name at least three words from the field: Gewohnheit, Sucht, süchtig, Nichtraucher, Zigarette, Alkohol, Vitamin."
-        ru: "Назовите не меньше трёх слов из поля: Gewohnheit, Sucht, süchtig, Nichtraucher, Zigarette, Alkohol, Vitamin."
-        uk: "Назвіть не менше трьох слів із поля: Gewohnheit, Sucht, süchtig, Nichtraucher, Zigarette, Alkohol, Vitamin."
+      - en: 'Use at least three words on the topic: Gewohnheit, Sucht, süchtig, Nichtraucher, Zigarette, Alkohol, Vitamin.'
+        ru: 'Используйте не меньше трёх слов по теме: Gewohnheit, Sucht, süchtig, Nichtraucher, Zigarette, Alkohol, Vitamin.'
+        uk: 'Використайте щонайменше три слова за темою: Gewohnheit, Sucht, süchtig, Nichtraucher, Zigarette, Alkohol, Vitamin.'
         de: "Benutze mindestens drei Wörter aus dem Wortfeld: Gewohnheit, Sucht, süchtig, Nichtraucher, Zigarette, Alkohol, Vitamin."
     min_words: 55
     model_answer: "Liebe Sonja, ich habe mich endlich entschieden. Ab Montag lasse ich das Rauchen sein. Zwölf Jahre lang war es nur eine Gewohnheit, aber inzwischen bin ich süchtig nach Zigaretten. Vor einer Woche habe ich mich in der Apotheke beraten lassen, und ich gehe jetzt jeden Abend eine halbe Stunde laufen. Wenn ich in einem Jahr Nichtraucherin wäre, hätte ich mehr Luft und über tausend Euro mehr. Ich esse auch mehr Obst, weil ich mehr Vitamine brauche. Wünsch mir Glück! Deine Anna"
@@ -173,9 +173,9 @@ items:
     type: translate
     focus: irreale-bedingung
     instruction:
-      en: "Translate. For 'have to' take müssen."
-      ru: "Переведите. Для «надо» возьмите müssen."
-      uk: "Перекладіть. Для «треба» візьміть müssen."
+      en: 'Translate into German. For ''have to'' use müssen.'
+      ru: 'Переведите на немецкий. «Надо» — müssen.'
+      uk: 'Перекладіть німецькою. «Треба» — müssen.'
       de: "Übersetze. Nimm das Verb müssen."
     prompt_en: "If I didn't have to work so much, I would do sport more often."
     prompt_ru: "Если бы мне не надо было так много работать, я бы чаще занимался спортом."

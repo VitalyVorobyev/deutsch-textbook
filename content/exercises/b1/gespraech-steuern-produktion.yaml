@@ -16,6 +16,7 @@ title:
 # uebersetzen-themenwechsel and `konjunktiv2-form` in uebersetzen-koennten.
 items:
   - id: uebersetzen-themenwechsel
+    revision: 2
     outcomes: [inhalt-steuern]
     type: translate
     focus: konjunktionaladverb-inversion
@@ -34,6 +35,8 @@ items:
     prompt_ru: "Кстати, завтра мы встречаемся в столовой."
     prompt_uk: "До речі, завтра ми зустрічаємося в їдальні."
     answer: "Übrigens treffen wir uns morgen in der Kantine."
+    accept:
+      - "Übrigens treffen wir uns morgen in der Mensa."
     explain:
       en: 'Übrigens fills the first position, so the verb comes next, then the subject and then the reflexive pronoun: Übrigens treffen wir uns morgen. After Also with a comma the order would be different, because Also stands outside the sentence: Also, wir treffen uns morgen.'
       ru: 'Übrigens занимает первое место, поэтому дальше идёт глагол, затем подлежащее и возвратное местоимение: Übrigens treffen wir uns morgen. После Also с запятой порядок был бы другим, потому что Also стоит вне предложения: Also, wir treffen uns morgen.'
@@ -45,7 +48,7 @@ items:
     # charged to the tag — the instruction now asks for it; the RU/UK prompts have no bitte, and
     # a rendering without bitte, with bitte at the end or with mir was rejected. focus_evidence
     # fails the indicative, the bare Präteritum and the infinitive pulled forward.
-    revision: 2
+    revision: 3
     outcomes: [wort-nehmen-geben]
     type: translate
     focus: konjunktiv2-form
@@ -76,6 +79,10 @@ items:
       - "Würden Sie mir das noch einmal erklären, bitte?"
       - "Könnten Sie bitte das noch einmal erklären?"
       - "Würden Sie bitte das noch einmal erklären?"
+      - "Könnten Sie das bitte noch mal erklären?"
+      - "Könnten Sie es bitte noch einmal erklären?"
+      - "Würden Sie das bitte noch mal erklären?"
+      - "Würden Sie es bitte noch einmal erklären?"
     explain:
       en: 'Könnten is the Präteritum konnten with an umlaut; without the umlaut the question would be about the past. Würden Sie … erklären? is also polite and correct. The infinitive erklären stands at the end, and only bitte can follow it.'
       ru: 'Könnten — это Präteritum konnten с умлаутом; без умлаута вопрос был бы о прошлом. Würden Sie … erklären? тоже вежливо и правильно. Инфинитив erklären стоит в конце, после него может идти только bitte.'
@@ -86,27 +93,27 @@ items:
     outcomes: [inhalt-steuern, beitrag-rahmen]
     type: write
     prompt:
-      en: "In the forum of your German course, other participants are complaining that the morning break is too short. Write a short contribution: open your turn, give one example, say what matters most to you, move on to one other point, and close."
-      ru: "На форуме вашего курса немецкого другие участники жалуются, что утренний перерыв слишком короткий. Напишите короткое сообщение: начните своё высказывание, приведите один пример, скажите, что для вас важнее всего, перейдите к ещё одному пункту и закончите."
-      uk: "На форумі вашого курсу німецької інші учасники скаржаться, що ранкова перерва надто коротка. Напишіть коротке повідомлення: почніть свій виступ, наведіть один приклад, скажіть, що для вас найважливіше, перейдіть до ще одного пункту й завершіть."
+      en: 'In the forum of your German course, other participants are complaining that the morning break is too short. Write a short contribution: begin, give one example, say what matters most to you, move on to one other point, and close.'
+      ru: 'На форуме вашего курса немецкого другие участники жалуются, что утренний перерыв слишком короткий. Напишите короткое сообщение: начните, приведите один пример, скажите, что для вас важнее всего, перейдите к ещё одному пункту и закончите.'
+      uk: 'На форумі вашого курсу німецької інші учасники скаржаться, що ранкова перерва надто коротка. Напишіть коротке повідомлення: почніть, наведіть один приклад, скажіть, що для вас найважливіше, перейдіть до ще одного пункту й завершіть.'
       de: "Im Forum deines Deutschkurses beschweren sich andere Teilnehmer, dass die Pause am Vormittag zu kurz ist. Schreib einen kurzen Beitrag: Eröffne deinen Beitrag, nenne ein Beispiel, sag, was dir am wichtigsten ist, wechsle zu einem anderen Punkt und schließe ab."
     goal:
-      en: "Write something a reader can follow without scrolling back — the markers, not the content, are what make that possible."
-      ru: "Написать так, чтобы читатель не возвращался к началу, — возможным это делают маркеры, а не содержание."
-      uk: "Написати так, щоб читач не повертався до початку, — можливим це роблять маркери, а не зміст."
-      de: "Schreib etwas, dem man folgen kann, ohne zurückzuscrollen — das schaffen die Signale, nicht der Inhalt."
+      en: 'Write so that the reader can follow without scrolling back. The linking phrases make this possible.'
+      ru: 'Напишите так, чтобы читателю не приходилось возвращаться к началу: в этом помогают связующие слова.'
+      uk: 'Напишіть так, щоб читачеві не доводилося повертатися до початку: у цьому допомагають слова-зв''язки.'
+      de: 'Schreib einen Beitrag, dem man beim ersten Lesen folgen kann.'
     requirements:
-      - en: "Open and close the contribution with a phrase that carries no content — for example Also, ich sehe das so: … and Das wäre alles von mir."
-        ru: "Откройте и закройте сообщение оборотом, который сам ничего не сообщает, — например Also, ich sehe das so: … и Das wäre alles von mir."
-        uk: "Відкрийте й закрийте повідомлення зворотом, який сам нічого не повідомляє, — наприклад Also, ich sehe das so: … і Das wäre alles von mir."
-        de: "Eröffne und schließe den Beitrag mit einem Ausdruck ohne Inhalt — zum Beispiel Also, ich sehe das so: … und Das wäre alles von mir."
+      - en: 'Open and close the post with a set phrase, for example Also, ich sehe das so: … and Das wäre alles von mir.'
+        ru: 'Начните и закончите сообщение готовой фразой, например Also, ich sehe das so: … и Das wäre alles von mir.'
+        uk: 'Почніть і закінчіть повідомлення готовою фразою, наприклад Also, ich sehe das so: … і Das wäre alles von mir.'
+        de: 'Beginne und beende den Beitrag mit einer festen Wendung, zum Beispiel Also, ich sehe das so: … und Das wäre alles von mir.'
       - en: "Give one example with zum Beispiel and mark what matters most with vor allem."
-        ru: "Приведите один пример через zum Beispiel и выделите самое важное через vor allem."
-        uk: "Наведіть один приклад через zum Beispiel і виділіть найважливіше через vor allem."
+        ru: 'Приведите один пример с zum Beispiel и выделите самое важное с vor allem.'
+        uk: 'Наведіть один приклад з zum Beispiel і виділіть найважливіше з vor allem.'
         de: "Nenne ein Beispiel mit zum Beispiel und markiere das Wichtigste mit vor allem."
-      - en: "Change the subject once with übrigens, and remember that the finite verb comes straight after it."
-        ru: "Один раз смените тему через übrigens и помните, что спрягаемый глагол идёт сразу за ним."
-        uk: "Один раз змініть тему через übrigens і пам'ятайте, що відмінюване дієслово йде одразу за ним."
+      - en: 'Change the subject once with übrigens; the conjugated verb comes straight after it.'
+        ru: 'Один раз смените тему с übrigens: спрягаемый глагол идёт сразу за ним.'
+        uk: 'Один раз змініть тему з übrigens: відмінюване дієслово йде одразу за ним.'
         de: "Wechsle einmal mit übrigens das Thema, und denk daran, dass das konjugierte Verb direkt danach kommt."
     min_words: 60
     model_answer: "Also, ich sehe das so: Die Pause am Vormittag ist wirklich zu kurz. Zum Beispiel brauche ich allein zehn Minuten für den Weg in die Kantine und zurück. Vor allem für die Teilnehmer aus der Abteilung ist das ein Problem, weil sie später anfangen. Ich würde deshalb gern eine Pause von zwanzig Minuten vorschlagen. Übrigens fehlt uns immer noch eine Antwort vom Kursleiter zum Termin im Mai. Das wäre alles von mir. Wie sehen Sie das?"
@@ -127,9 +134,9 @@ items:
     type: translate
     focus: konjunktionaladverb-inversion
     instruction:
-      en: "Start with außerdem. For 'clarify' take klären."
-      ru: "Начните с außerdem. Для «выяснить» возьмите klären."
-      uk: "Почніть з außerdem. Для «з'ясувати» візьміть klären."
+      en: 'Start with außerdem. For ''clarify'' use klären.'
+      ru: 'Начните с außerdem. «Выяснить» — klären.'
+      uk: 'Почніть з außerdem. «З''ясувати» — klären.'
       de: "Fang mit außerdem an. Nimm das Verb klären."
     prompt_en: "Also, we still have to clarify who is taking the minutes."
     prompt_ru: "Кроме того, нам ещё нужно выяснить, кто ведёт протокол."
@@ -155,9 +162,9 @@ items:
     type: translate
     focus: konjunktiv2-form
     instruction:
-      en: "Keep the frame 'would it be possible'. For 'move' take verschieben."
-      ru: "Сохраните рамку «было бы возможно». Для «перенести» возьмите verschieben."
-      uk: "Збережіть рамку «чи було б можливо». Для «перенести» візьміть verschieben."
+      en: 'Begin with ''would it be possible'' in German. For ''move'' use verschieben.'
+      ru: 'Начните с немецкого «было бы возможно». «Перенести» — verschieben.'
+      uk: 'Почніть із німецького «чи було б можливо». «Перенести» — verschieben.'
       de: "Übersetze mit „wäre es möglich“. Nimm das Verb verschieben."
     prompt_en: "Would it be possible to move the meeting to Thursday?"
     prompt_ru: "Было бы возможно перенести совещание на четверг?"

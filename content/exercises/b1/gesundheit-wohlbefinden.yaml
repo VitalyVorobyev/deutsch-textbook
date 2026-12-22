@@ -10,19 +10,19 @@ role: practice
 stage: geruest
 activity: core
 title:
-  en: "Practice — the frame fixes the case, würde gives the advice"
-  ru: "Практика — рамка фиксирует падеж, würde даёт совет"
-  uk: "Практика — рамка фіксує відмінок, würde дає пораду"
-  de: "Übung — der Rahmen legt den Kasus fest, würde gibt den Rat"
+  en: 'Practice — verbs with prepositions, and advice with würde'
+  ru: 'Практика — глаголы с предлогами и советы с würde'
+  uk: 'Практика — дієслова з прийменниками і поради з würde'
+  de: 'Übung — Verben mit Präposition und Ratschläge mit würde'
 items:
   - id: cloze-freuen-kuemmern
     outcomes: [gewohnheiten-beschreiben]
     type: cloze
     focus: reflexiv-praeposition
     instruction:
-      en: "Fill in the articles — the verb's frame decides the case."
-      ru: "Впишите артикли — падеж диктует рамка глагола."
-      uk: "Впишіть артиклі — відмінок диктує рамка дієслова."
+      en: 'Fill in the articles. Their case depends on the verb and its preposition.'
+      ru: 'Впишите артикли. Их падеж зависит от глагола с предлогом.'
+      uk: 'Впишіть артиклі. Їхній відмінок залежить від дієслова з прийменником.'
       de: "Ergänze die Artikel. Der Kasus hängt vom Verb und seiner Präposition ab."
     text: "Ich freue mich schon auf {{den}} Sommer, denn dann kümmere ich mich wieder mehr um {{den}} Garten."
     translation:
@@ -44,9 +44,9 @@ items:
     # frame, so the instruction now gives both genders and the gaps grade case alone.
     revision: 2
     instruction:
-      en: "Fill in the articles — one frame is always dative, one is two-way (die Arbeit, das Aufstehen)."
-      ru: "Впишите артикли — одна рамка всегда дативная, другая двусторонняя (die Arbeit, das Aufstehen)."
-      uk: "Впишіть артиклі — одна рамка завжди давальна, інша двостороння (die Arbeit, das Aufstehen)."
+      en: 'Fill in the articles (die Arbeit, das Aufstehen). One preposition always has the dative after it, the other has either the dative or the accusative.'
+      ru: 'Впишите артикли (die Arbeit, das Aufstehen). После одного предлога всегда Dativ, после другого — Dativ или Akkusativ.'
+      uk: 'Впишіть артиклі (die Arbeit, das Aufstehen). Після одного прийменника завжди Dativ, після іншого — Dativ або Akkusativ.'
       de: "Ergänze die Artikel. Nach der ersten Präposition steht immer der Dativ, die zweite ist eine Wechselpräposition (die Arbeit, das Aufstehen)."
     text: "Nach einer anstrengenden Woche erhole ich mich am besten von {{der}} Arbeit, aber an {{das}} frühe Aufstehen gewöhne ich mich nie."
     translation:
@@ -80,13 +80,14 @@ items:
       de: "Nach „sich gewöhnen an“ steht immer der Akkusativ: „an das Leben“. „An dem“ wäre richtig, wenn man nach einem Ort fragt („Wo?“), aber hier geht es nicht um einen Ort. Die Präposition „auf“ gehört zu anderen Verben, zum Beispiel zu „sich freuen auf“."
 
   - id: uebersetzen-freuen-wochenende
+    revision: 2
     outcomes: [gewohnheiten-beschreiben]
     type: translate
     focus: reflexiv-praeposition
     instruction:
-      en: "Translate. Use sich freuen auf."
-      ru: "Переведите. Используйте sich freuen auf."
-      uk: "Перекладіть. Використайте sich freuen auf."
+      en: 'Translate into German. Use sich freuen auf.'
+      ru: 'Переведите на немецкий. Используйте sich freuen auf.'
+      uk: 'Перекладіть німецькою. Використайте sich freuen auf.'
       de: "Übersetze. Verwende sich freuen auf."
     prompt_en: "I am already looking forward to the weekend."
     prompt_ru: "Я уже жду выходных."
@@ -95,6 +96,8 @@ items:
     accept:
       - "Ich freue mich schon aufs Wochenende."
       - "Ich freue mich schon sehr auf das Wochenende."
+      - "Ich freue mich bereits auf das Wochenende."
+      - "Ich freue mich bereits aufs Wochenende."
     key_tokens: ["auf", "das", "aufs"]
     explain:
       en: 'Sich freuen auf means to look forward to something, and it is followed by the Akkusativ: auf das Wochenende, or aufs for short. Auf dem would be wrong. Nothing moves here, but the case depends on the verb, not on movement or place.'
@@ -109,9 +112,9 @@ items:
     revision: 2
     # rev 2: the instruction printed würde, so the first gap measured copying.
     instruction:
-      en: "Advice to a colleague: the first gap is werden, the second sollen — both in the Konjunktiv II."
-      ru: "Совет коллеге: в первом пропуске — werden, во втором — sollen, оба в Konjunktiv II."
-      uk: "Порада колезі: у першому пропуску — werden, у другому — sollen, обидва в Konjunktiv II."
+      en: 'Advice to a colleague: werden in the first gap, sollen in the second, both in the Konjunktiv II.'
+      ru: 'Совет коллеге: в первом пропуске werden, во втором sollen, оба глагола в Konjunktiv II.'
+      uk: 'Порада колезі: у першому пропуску werden, у другому sollen, обидва дієслова в Konjunktiv II.'
       de: "Ein Rat an eine Kollegin: In die erste Lücke kommt werden, in die zweite sollen — beide im Konjunktiv II."
     text: "An Ihrer Stelle {{würde}} ich mehr Wasser trinken, und Sie {{sollten}} öfter eine kurze Pause machen."
     translation:
@@ -149,9 +152,9 @@ items:
     type: translate
     focus: konjunktiv2-ratschlag
     instruction:
-      en: "Translate — advice to a friend (du). Use the An deiner Stelle frame with würde."
-      ru: "Переведите — совет другу (du). Используйте рамку An deiner Stelle с würde."
-      uk: "Перекладіть — порада другові (du). Використайте рамку An deiner Stelle з würde."
+      en: 'Translate into German. This is advice to a friend (du). Use An deiner Stelle and würde.'
+      ru: 'Переведите на немецкий. Это совет другу (du). Используйте An deiner Stelle и würde.'
+      uk: 'Перекладіть німецькою. Це порада другові (du). Використайте An deiner Stelle і würde.'
       de: "Übersetze — ein Rat an einen Freund (du). Verwende An deiner Stelle mit würde."
     prompt_en: "If I were you, I would eat more fruit."
     prompt_ru: "Я бы на твоём месте ел больше фруктов."
@@ -212,9 +215,9 @@ items:
     focus: lassen-verwendung
     revision: 2
     instruction:
-      en: "Translate — a suggestion to one friend (du), with lassen and eine Pause machen."
-      ru: "Переведите — предложение одному другу (du), через lassen и eine Pause machen."
-      uk: "Перекладіть — пропозиція одному другові (du), через lassen і eine Pause machen."
+      en: 'Translate into German. You suggest it to a friend (du). Use lassen and eine Pause machen.'
+      ru: 'Переведите на немецкий. Вы предлагаете это другу (du). Используйте lassen и eine Pause machen.'
+      uk: 'Перекладіть німецькою. Ви пропонуєте це другові (du). Використайте lassen і eine Pause machen.'
       de: "Übersetze — ein Vorschlag an einen Freund (du), mit lassen und eine Pause machen."
     prompt_en: "Let's take a short break!"
     prompt_ru: "Давай сделаем короткую паузу!"
@@ -235,9 +238,9 @@ items:
     type: cloze
     focus: adjektiv-nullartikel
     instruction:
-      en: "Fill in frisch and stark with their endings — no article stands in front."
-      ru: "Впишите frisch и stark с окончаниями — артикля впереди нет."
-      uk: "Впишіть frisch і stark із закінченнями — артикля попереду немає."
+      en: 'Fill in frisch and stark with their endings. There is no article before them.'
+      ru: 'Впишите frisch и stark с окончаниями. Артикля перед ними нет.'
+      uk: 'Впишіть frisch і stark із закінченнями. Артикля перед ними немає.'
       de: "Ergänze frisch und stark mit ihren Endungen — davor steht kein Artikel."
     text: "Zum Frühstück esse ich {{frisches}} Obst, und danach trinke ich {{starken}} Kaffee."
     translation:
@@ -255,9 +258,9 @@ items:
     type: cloze
     focus: adjektiv-nullartikel
     instruction:
-      en: "Fill in stark and frisch — the dative, with no article."
-      ru: "Впишите stark и frisch — датив без артикля."
-      uk: "Впишіть stark і frisch — давальний без артикля."
+      en: 'Fill in stark and frisch in the dative. There is no article before them.'
+      ru: 'Впишите stark и frisch в Dativ. Артикля перед ними нет.'
+      uk: 'Впишіть stark і frisch у Dativ. Артикля перед ними немає.'
       de: "Ergänze stark und frisch — Dativ, ohne Artikel."
     text: "Bei {{starken}} Kopfschmerzen hilft mir oft ein kurzer Spaziergang an {{frischer}} Luft."
     translation:
@@ -295,9 +298,9 @@ items:
     type: cloze
     focus: reflexiv-akkusativ
     instruction:
-      en: "The A2 rule still decides: fill in the reflexive pronoun."
-      ru: "Правило A2 по-прежнему решает: впишите возвратное местоимение."
-      uk: "Правило A2 так само вирішує: впишіть зворотний займенник."
+      en: 'You know this rule from A2: fill in the reflexive pronoun.'
+      ru: 'Это правило вы знаете с уровня A2: впишите возвратное местоимение.'
+      uk: 'Це правило ви знаєте з рівня A2: впишіть зворотний займенник.'
       de: "Die A2-Regel entscheidet weiter: Ergänze das Reflexivpronomen."
     text: "Mein Kollege hat {{sich}} letzte Woche erkältet, und jetzt fühle ich {{mich}} auch nicht gut."
     translation:
@@ -315,9 +318,9 @@ items:
     type: cloze
     focus: reflexiv-dativ
     instruction:
-      en: "The A2 rule still decides: the affected person is dative — fill in the pronoun."
-      ru: "Правило A2 по-прежнему решает: тот, кого это касается, — в дативе. Впишите местоимение."
-      uk: "Правило A2 так само вирішує: той, кого це стосується, — у давальному. Впишіть займенник."
+      en: 'You know this rule from A2: fill in the pronoun in the dative.'
+      ru: 'Это правило вы знаете с уровня A2: впишите местоимение в Dativ.'
+      uk: 'Це правило ви знаєте з рівня A2: впишіть займенник у Dativ.'
       de: "Die A2-Regel entscheidet weiter: Die betroffene Person steht im Dativ — ergänze das Pronomen."
     text: "Nach dem Schwimmen wasche ich {{mir}} immer sofort die Haare."
     translation:

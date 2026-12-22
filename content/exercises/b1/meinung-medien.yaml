@@ -5,10 +5,10 @@
 # (nebensatz-verbende) of the edge to verbindungen-folgen, and cloze-ob-kernaussage
 # (indirekte-frage) of the edge to lernen-verstehen — an edge is inert unless this topic
 # carries a tag the base topic's own practice drills, and those three are it.
-# Outcome discipline, because probe families arm by outcome (src/lib/probes.ts): every item
+# Outcome discipline (probe families arm by item key, not by outcome: src/lib/probes.ts): every item
 # on `bericht-verstehen` involves a verb+preposition frame, every item on
 # `meinung-begruenden` is a causal clause, every item on `argumente-verbinden` is a
-# two-part connector. Nothing arms a family whose competence it does not touch.
+# two-part connector.
 # Learner signal respected: translate accuracy is 43% and cloze 85%, so each point is
 # scaffolded by case-graded cloze frames before its free translate; order is saturated at
 # 98%, so the practice union ships zero order items. This set is the primaryPractice — its
@@ -18,19 +18,19 @@ role: practice
 stage: geruest
 activity: core
 title:
-  en: "Practice — the preposition brings the case, the reason picks its conjunction"
-  ru: "Практика — предлог приносит падеж, причина выбирает себе союз"
-  uk: "Практика — прийменник приносить відмінок, причина обирає собі сполучник"
-  de: "Übung — die Präposition bringt den Kasus mit, der Grund wählt seine Konjunktion"
+  en: 'Practice — the case after the preposition, and conjunctions for reasons'
+  ru: 'Практика — падеж после предлога и союзы причины'
+  uk: 'Практика — відмінок після прийменника і сполучники причини'
+  de: 'Übung — der Kasus nach der Präposition, da und weil'
 items:
   - id: cloze-es-geht-um
     outcomes: [bericht-verstehen]
     type: cloze
     focus: verb-praeposition-b1
     instruction:
-      en: "Fill in the two words the frame needs — the subject that never leaves, and the preposition that belongs to it."
-      ru: "Впишите два слова, которых требует оборот, — подлежащее, которое никогда не уходит, и закреплённый за ним предлог."
-      uk: "Впишіть два слова, яких вимагає зворот, — підмет, який ніколи не зникає, і закріплений за ним прийменник."
+      en: 'Fill in the two missing words: the subject and the preposition that belong to this expression.'
+      ru: 'Впишите два пропущенных слова этого выражения: подлежащее и предлог.'
+      uk: 'Впишіть два пропущені слова цього вислову: підмет і прийменник.'
       de: "Ergänze das Subjekt und die Präposition, die zu dieser Wendung gehören."
     text: "In dem kurzen Beitrag von Montag geht {{es}} {{um}} den Einfluss der Werbung."
     translation:
@@ -48,9 +48,9 @@ items:
     type: cloze
     focus: verb-praeposition-b1
     instruction:
-      en: "Fill in the preposition each verb brings with it. The case is already printed — let it tell you which preposition fits."
-      ru: "Впишите предлог, который приносит с собой каждый глагол. Падеж уже проставлен — пусть он и подскажет, какой предлог подходит."
-      uk: "Впишіть прийменник, який приносить із собою кожне дієслово. Відмінок уже проставлено — хай він і підкаже, який прийменник пасує."
+      en: 'Fill in the preposition that goes with each verb. Look at the case after it: it shows which preposition fits.'
+      ru: 'Впишите предлог, с которым употребляется каждый глагол. Посмотрите на падеж после пропуска: он подскажет предлог.'
+      uk: 'Впишіть прийменник, з яким уживається кожне дієслово. Подивіться на відмінок після пропуску: він підкаже прийменник.'
       de: "Ergänze die Präposition, die zu jedem Verb gehört. Der Kasus steht schon da und hilft dir bei der Wahl."
     text: "Die Redaktion äußert sich {{zu}} diesem Punkt nicht. Der Erfolg der Sendung hängt {{von}} den jungen Zuschauern ab."
     translation:
@@ -88,9 +88,9 @@ items:
     type: translate
     focus: verb-praeposition-b1
     instruction:
-      en: "Translate — use sich äußern zu."
-      ru: "Переведите — используйте sich äußern zu."
-      uk: "Перекладіть — використайте sich äußern zu."
+      en: 'Translate into German. Use sich äußern zu.'
+      ru: 'Переведите на немецкий. Используйте sich äußern zu.'
+      uk: 'Перекладіть німецькою. Використайте sich äußern zu.'
       de: "Übersetze — verwende sich äußern zu."
     prompt_en: "The presenter does not want to comment on this criticism."
     prompt_ru: "Ведущий не хочет высказываться по поводу этой критики."
@@ -120,9 +120,9 @@ items:
     type: cloze
     focus: verb-praeposition
     instruction:
-      en: "Two frames you already own from A2 — fill in the preposition each verb brings with it."
-      ru: "Две рамки, знакомые вам с A2, — впишите предлог, который приносит с собой каждый глагол."
-      uk: "Дві рамки, знайомі вам з A2, — впишіть прийменник, який приносить із собою кожне дієслово."
+      en: 'You know both verbs from A2. Fill in the preposition that goes with each of them.'
+      ru: 'Оба глагола вы знаете с уровня A2. Впишите предлог, с которым употребляется каждый из них.'
+      uk: 'Обидва дієслова ви знаєте з рівня A2. Впишіть прийменник, з яким уживається кожне з них.'
       de: "Zwei Verbindungen, die du seit A2 kennst — ergänze die Präposition, die zu jedem Verb gehört."
     text: "Viele Leser warten schon {{auf}} den nächsten Beitrag und sprechen im Kurs oft {{über}} das Thema."
     translation:
@@ -140,9 +140,9 @@ items:
     type: cloze
     focus: indirekte-frage
     instruction:
-      en: "Complete the indirect question with sein — and remember where an indirect question puts its verb."
-      ru: "Завершите косвенный вопрос глаголом sein — и вспомните, куда косвенный вопрос ставит глагол."
-      uk: "Завершіть непряме питання дієсловом sein — і згадайте, куди непряме питання ставить дієслово."
+      en: 'Complete the indirect question with sein, and remember where the verb stands in it.'
+      ru: 'Дополните косвенный вопрос глаголом sein и вспомните, где в нём стоит глагол.'
+      uk: 'Доповніть непряме питання дієсловом sein і згадайте, де в ньому стоїть дієслово.'
       de: "Vervollständige die indirekte Frage mit sein — und denk daran, wo in einer indirekten Frage das Verb steht."
     text: "In dem Beitrag geht es darum, ob eine kurze Meldung für die meisten Leser genug {{ist}}."
     translation:
@@ -180,9 +180,9 @@ items:
     type: cloze
     focus: da-weil
     instruction:
-      en: "Fill in the causal conjunction. The first gap is a stand-alone answer to a bare warum? — only one of the two can do that. At the second gap both are grammatical: write the one that marks a reason both speakers already have."
-      ru: "Впишите причинный союз. Первый пропуск — самостоятельный ответ на голое warum?, и справиться с этим может только один из двух. Во втором пропуске грамматически возможны оба: напишите тот, который маркирует причину, уже известную обоим собеседникам."
-      uk: "Впишіть причиновий сполучник. Перший пропуск — самостійна відповідь на голе warum?, і впоратися з цим може лише один із двох. У другому пропуску граматично можливі обидва: напишіть той, який маркує причину, уже відому обом співрозмовникам."
+      en: 'Fill in weil or da. The first gap is a complete answer to warum?, and only one of the two is possible there. In the second gap both are correct: choose the one that shows a reason both speakers already know.'
+      ru: 'Вставьте weil или da. Первый пропуск — самостоятельный ответ на вопрос warum?, и там возможен только один из двух. Во втором правильны оба: выберите тот, который показывает, что причина уже известна обоим собеседникам.'
+      uk: 'Вставте weil або da. Перший пропуск — самостійна відповідь на питання warum?, і там можливий лише один із двох. У другому правильні обидва: виберіть той, який показує, що причина вже відома обом співрозмовникам.'
       de: "Ergänze die kausale Konjunktion. Die erste Lücke ist eine selbstständige Antwort auf die Frage warum? — dafür passt nur eine der beiden. In der zweiten Lücke sind beide grammatisch möglich: Schreib die, die besonders gut passt, wenn beide den Grund schon kennen."
     text: "— Warum liest du morgens nur die Schlagzeilen? — {{Weil}} ich nur zehn Minuten Zeit habe. — Das kenne ich gut. {{Da|Weil}} fast alle Leser wenig Zeit haben, sind kurze Beiträge heute so beliebt."
     translation:
@@ -201,9 +201,9 @@ items:
     type: translate
     focus: nebensatz-verbende
     instruction:
-      en: "Translate with weil, main clause first — and watch where the conjugated verb of the weil-clause lands."
-      ru: "Переведите, используя weil и начав с главного предложения, — и следите, куда встанет спрягаемый глагол придаточного."
-      uk: "Перекладіть, використавши weil і почавши з головного речення, — і стежте, куди стане відмінюване дієслово підрядного."
+      en: 'Translate into German. Begin with the main clause, use weil and mind the place of the verb after it.'
+      ru: 'Переведите на немецкий. Начните с главного предложения, используйте weil и следите за местом глагола после него.'
+      uk: 'Перекладіть німецькою. Почніть з головного речення, використайте weil і стежте за місцем дієслова після нього.'
       de: "Übersetze mit weil, Hauptsatz zuerst — und achte darauf, wo im weil-Satz das Verb steht."
     prompt_en: "I only watch the news in the evening, because I have no time in the morning."
     prompt_ru: "Я смотрю новости только вечером, потому что утром у меня нет времени."
@@ -244,9 +244,9 @@ items:
     type: cloze
     focus: zweiteilige-konnektoren
     instruction:
-      en: "Each sentence uses a two-part connector, and its second half is already there — fill in the first half."
-      ru: "В каждом предложении работает двойной союз, вторая половина уже стоит — впишите первую."
-      uk: "У кожному реченні працює подвійний сполучник, друга половина вже стоїть — впишіть першу."
+      en: 'Each sentence has a two-part conjunction. The second part is already there: fill in the first.'
+      ru: 'В каждом предложении двойной союз. Вторая часть уже есть, впишите первую.'
+      uk: 'У кожному реченні парний сполучник. Друга частина вже є, впишіть першу.'
       de: "In jedem Satz gibt es einen zweiteiligen Konnektor. Die zweite Hälfte steht schon da — ergänze die erste."
     text: "Ich höre die Nachrichten {{entweder}} morgens im Radio oder abends im Internet. Der Sender bringt {{zwar}} viel Musik, aber auch gute Nachrichten."
     translation:
@@ -264,9 +264,9 @@ items:
     type: cloze
     focus: zweiteilige-konnektoren
     instruction:
-      en: "Fill in the second half of each two-part connector — the two first halves do not take the same partner."
-      ru: "Впишите вторую половину каждого двойного союза — у двух первых половин пары разные."
-      uk: "Впишіть другу половину кожного подвійного сполучника — у двох перших половин пари різні."
+      en: 'Fill in the second part of each two-part conjunction. The two are different.'
+      ru: 'Впишите вторую часть каждого двойного союза. Союзы разные.'
+      uk: 'Впишіть другу частину кожного парного сполучника. Сполучники різні.'
       de: "Ergänze die zweite Hälfte jedes zweiteiligen Konnektors — die beiden ersten Hälften haben nicht denselben Partner."
     text: "Meine Nachbarin liest nicht nur die Tageszeitung, {{sondern}} auch Beiträge im Internet. Der Wetterbericht war zwar sehr kurz, {{aber}} er hat gestimmt."
     translation:
@@ -285,9 +285,9 @@ items:
     type: translate
     focus: zweiteilige-konnektoren
     instruction:
-      en: "Translate with zwar … aber — and remember that aber is coordinating, so its clause keeps the finite verb in second position. For 'programme' take die Sendung."
-      ru: "Переведите через zwar … aber — и помните, что aber сочинительный, поэтому в его предложении спрягаемый глагол остаётся на втором месте. Для «передача» возьмите die Sendung."
-      uk: "Перекладіть через zwar … aber — і пам'ятайте, що aber сурядний, тому в його реченні відмінюване дієслово лишається на другому місці. Для «передача» візьміть die Sendung."
+      en: 'Translate into German with zwar … aber. After aber the verb stays in second position. For ''programme'' use die Sendung.'
+      ru: 'Переведите на немецкий с zwar … aber. После aber глагол остаётся на втором месте. «Передача» — die Sendung.'
+      uk: 'Перекладіть німецькою з zwar … aber. Після aber дієслово лишається на другому місці. «Передача» — die Sendung.'
       de: "Übersetze mit zwar … aber — und denk daran, dass aber nebenordnend ist, das finite Verb also auf Position 2 bleibt. Gemeint ist die Sendung, nicht die Meldung."
     prompt_en: "The programme is short, admittedly, but it explains everything well."
     prompt_ru: "Передача, правда, короткая, но она всё хорошо объясняет."

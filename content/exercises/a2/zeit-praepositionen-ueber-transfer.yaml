@@ -3,14 +3,14 @@ role: practice
 stage: transfer
 activity: application
 title_de: "Transfer — Dauer im Termin- und Arbeitskontext"
-title: {en: "Transfer — durations in appointments and work", ru: "Перенос — длительность встреч и работы", uk: "Перенесення — тривалість зустрічей і роботи"}
+title: {en: 'Apply — how long appointments and work take', ru: 'Применение — сколько длятся встречи и работа', uk: 'Застосування — скільки тривають зустрічі й робота'}
 items:
   - id: translate-besprechung
     revision: 2
     outcomes: [dauer-schwelle-nennen]
     type: translate
     focus: ueber-dauer
-    instruction: {en: "Translate into German. Use über.", ru: "Переведите на немецкий. Используйте über.", uk: "Перекладіть німецькою. Вживайте über."}
+    instruction: {en: "Translate into German. Use über.", ru: "Переведите на немецкий. Используйте über.", uk: 'Перекладіть німецькою. Використайте über.'}
     prompt_en: "The meeting lasted for over two hours."
     prompt_ru: "Совещание длилось больше двух часов."
     prompt_uk: "Нарада тривала понад дві години."
@@ -32,11 +32,11 @@ items:
     outcomes: [dauer-schwelle-nennen]
     type: write
     focus: ueber-dauer
-    prompt: {en: "Write a short delay report about a journey, appointment or repair that took longer than expected.", ru: "Напишите короткое сообщение о задержке поездки, встречи или ремонта, которые длились дольше ожидаемого.", uk: "Напишіть коротке повідомлення про затримку поїздки, зустрічі або ремонту, що тривали довше за очікуване."}
-    goal: {en: "State a concrete exceeded duration with über and make clear what event is finished.", ru: "Назовите конкретную превышенную длительность с über и ясно укажите завершённое событие.", uk: "Назвіть конкретну перевищену тривалість з über і чітко вкажіть завершену подію."}
+    prompt: {en: 'Write a short message about a journey, appointment or repair that took longer than you expected.', ru: 'Напишите короткое сообщение о поездке, встрече или ремонте, которые длились дольше, чем вы ожидали.', uk: 'Напишіть коротке повідомлення про поїздку, зустріч або ремонт, які тривали довше, ніж ви очікували.'}
+    goal: {en: 'Say with über how long it took, and say what is over now.', ru: 'Скажите с über, сколько это длилось, и скажите, что уже закончилось.', uk: 'Скажіть з über, скільки це тривало, і скажіть, що вже закінчилося.'}
     requirements:
       - {en: "Use über plus a duration in the accusative.", ru: "Используйте über с длительностью в Akkusativ.", uk: "Використайте über із тривалістю в Akkusativ."}
-      - {en: "Say what caused or experienced the delay.", ru: "Назовите событие или объект задержки.", uk: "Назвіть подію або об'єкт затримки."}
+      - {en: 'Say what was late or what caused the delay.', ru: 'Скажите, что задержалось или из-за чего.', uk: 'Скажіть, що затрималося або через що.'}
     min_words: 12
     model_answer: "Der Zug hatte über eine Stunde Verspätung, deshalb bin ich zu spät zum Termin gekommen."
     model_translation: {en: "The train was delayed by over an hour, so I arrived late for the appointment.", ru: "Поезд опоздал больше чем на час, поэтому я поздно пришёл на встречу.", uk: "Потяг запізнився більш ніж на годину, тому я пізно прийшов на зустріч."}

@@ -40,12 +40,12 @@ items:
       ru: "Паспорт у вас есть, но указанного в списке подтверждения от арендодателя нет. Напишите сотруднику один вежливый вопрос о том, что можно сделать."
       uk: "Паспорт у вас є, але зазначеного в переліку підтвердження від орендодавця немає. Напишіть працівникові одне ввічливе запитання про те, що можна зробити."
     goal:
-      en: "Refer to the exact missing document and ask whether it may be submitted later."
-      ru: "Назовите точный недостающий документ и спросите, можно ли донести его позже."
-      uk: "Назвіть точний відсутній документ і запитайте, чи можна донести його пізніше."
+      en: 'Name the missing document and ask whether you may hand it in later.'
+      ru: 'Назовите документ, которого не хватает, и спросите, можно ли донести его позже.'
+      uk: 'Назвіть документ, якого бракує, і запитайте, чи можна донести його пізніше.'
     requirements:
       - {en: "Address the clerk with Sie.", ru: "Обращайтесь к сотруднику на Sie.", uk: "Звертайтеся до працівника на Sie."}
-      - {en: "Use an indirect yes/no question with ob and the finite verb at the end.", ru: "Используйте косвенный общий вопрос с ob и спрягаемым глаголом в конце.", uk: "Використайте непряме загальне запитання з ob і відмінюваним дієсловом у кінці."}
+      - {en: 'Ask an indirect question with ob, the conjugated verb at the end.', ru: 'Задайте косвенный вопрос с ob, спрягаемый глагол в конце.', uk: 'Поставте непряме запитання з ob, відмінюване дієслово в кінці.'}
       - {en: "Name the Wohnungsgeberbestätigung; do not replace it with an unspecified document.", ru: "Назовите Wohnungsgeberbestätigung, а не неопределённый «документ».", uk: "Назвіть Wohnungsgeberbestätigung, а не невизначений «документ»."}
     min_words: 9
     model_answer: "Könnten Sie mir bitte sagen, ob ich die Wohnungsgeberbestätigung später nachreichen kann?"
@@ -70,9 +70,9 @@ items:
       ru: "Назовите время приёма, объясните, чего не хватает, и спросите, что делать."
       uk: "Назвіть час прийому, поясніть, чого бракує, і запитайте, що робити."
     requirements:
-      - en: "Use a formal greeting and closing."
-        ru: "Используйте официальное обращение и завершение."
-        uk: "Використайте офіційне звертання й завершення."
+      - en: 'Begin and end the message formally.'
+        ru: 'Начните и закончите сообщение официально.'
+        uk: 'Почніть і закінчіть повідомлення офіційно.'
       - en: "Name the appointment date and time."
         ru: "Укажите дату и время приёма."
         uk: "Укажіть дату й час прийому."
@@ -109,9 +109,9 @@ items:
       - en: "I referred to the incomplete form."
         ru: "Я сослался (сослалась) на незаполненный бланк."
         uk: "Я послався (послалася) на незаповнений бланк."
-      - en: "I asked about the nationality or previous-address field."
-        ru: "Я спросил(а) о поле гражданства или прежнего адреса."
-        uk: "Я запитав (запитала) про поле громадянства або попередньої адреси."
+      - en: 'I asked what to write in the field for nationality or previous address.'
+        ru: 'Я спросил(а), что писать в поле о гражданстве или прежнем адресе.'
+        uk: 'Я запитав (запитала), що писати в полі про громадянство або попередню адресу.'
     model_answer: "Guten Tag, ich möchte meine neue Adresse anmelden. Das Formular ist noch nicht vollständig. Muss ich zuerst meine Staatsangehörigkeit oder meine bisherige Anschrift eintragen?"
     model_translation:
       en: "Hello, I would like to register my new address. The form is not yet complete. Do I have to enter my nationality or my previous address first?"

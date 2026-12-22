@@ -45,37 +45,37 @@ items:
     outcomes: [beschwerde-schreiben]
     type: write
     instruction:
-      en: "Write the letter yourself — the list shows what to check it against."
-      ru: "Напишите письмо сами — список подскажет, что в нём проверить."
-      uk: "Напишіть листа самі — список підкаже, що в ньому перевірити."
+      en: 'Write the letter yourself. The list shows what to check.'
+      ru: 'Напишите письмо сами. Список подскажет, что проверить.'
+      uk: 'Напишіть листа самі. Список підкаже, що перевірити.'
       de: "Schreib den Brief selbst — die Liste zeigt, woran du ihn prüfen kannst."
     prompt:
-      en: "On the return journey from Hamburg your train was cancelled because of a strike. The replacement bus was overcrowded, your seat reservation was useless, and you arrived in München four hours late. Write a short complaint to the railway: name why you are writing, report what happened, and ask politely for part of the ticket price back."
-      ru: "На обратном пути из Гамбурга ваш поезд отменили из-за забастовки. Автобус-замена был переполнен, ваша резервация места оказалась бесполезной, и вы приехали в Мюнхен с опозданием на четыре часа. Напишите короткую жалобу в железнодорожную компанию: назовите, почему вы пишете, изложите, что произошло, и вежливо попросите вернуть часть стоимости билета."
-      uk: "На зворотному шляху з Гамбурга ваш поїзд скасували через страйк. Автобус-заміна був переповнений, ваша резервація місця виявилася марною, і ви приїхали до Мюнхена із запізненням на чотири години. Напишіть коротку скаргу в залізничну компанію: назвіть, чому ви пишете, викладіть, що сталося, і ввічливо попросіть повернути частину вартості квитка."
+      en: 'On the return journey from Hamburg your train was cancelled because of a strike. The replacement bus was overcrowded, your seat reservation was useless, and you arrived in München four hours late. Write a short complaint to the railway: say why you are writing, report what happened, and ask politely for part of the ticket price back.'
+      ru: 'На обратном пути из Гамбурга ваш поезд отменили из-за забастовки. Автобус, который пустили вместо него, был переполнен, забронированное место не пригодилось, и вы приехали в Мюнхен с опозданием на четыре часа. Напишите короткую жалобу в железнодорожную компанию: объясните, почему вы пишете, расскажите, что произошло, и вежливо попросите вернуть часть стоимости билета.'
+      uk: 'На зворотному шляху з Гамбурга ваш поїзд скасували через страйк. Автобус, який пустили замість нього, був переповнений, заброньоване місце не придалося, і ви приїхали до Мюнхена із запізненням на чотири години. Напишіть коротку скаргу до залізничної компанії: поясніть, чому ви пишете, розкажіть, що сталося, і ввічливо попросіть повернути частину вартості квитка.'
       de: "Auf der Rückfahrt aus Hamburg ist dein Zug wegen eines Streiks ausgefallen. Der Ersatzbus war überfüllt, deine Reservierung war nutzlos, und du bist vier Stunden zu spät in München angekommen. Schreib eine kurze Beschwerde an die Bahn: Nenn den Anlass, berichte, was passiert ist, und bitte höflich um einen Teil des Fahrpreises zurück."
     goal:
-      en: "A letter that reports, compares booked with delivered, and then asks — the three moves of the article's Beschwerde skeleton."
-      ru: "Письмо, которое сообщает, сравнивает забронированное с полученным и затем просит — три хода скелета жалобы из статьи."
-      uk: "Лист, який повідомляє, порівнює заброньоване з отриманим і потім просить — три ходи скелета скарги зі статті."
-      de: "Ein Brief, der berichtet, Gebuchtes mit Geliefertem vergleicht und dann bittet — die drei Züge des Beschwerde-Gerüsts aus dem Artikel."
+      en: 'A letter in three steps: say what happened, compare what you booked with what you got, and ask for something.'
+      ru: 'Письмо в три шага: что произошло, чем полученное отличается от забронированного и о чём вы просите.'
+      uk: 'Лист у три кроки: що сталося, чим отримане відрізняється від заброньованого і про що ви просите.'
+      de: 'Ein Brief, der berichtet, Gebuchtes mit Geliefertem vergleicht und dann um etwas bittet.'
     requirements:
-      - en: "Open with the trigger compressed into a wegen-phrase: Ich schreibe Ihnen wegen meiner Rückfahrt vom … — one noun phrase in the genitive, not a whole weil-clause."
-        ru: "Начните с повода, сжатого в группу с wegen: Ich schreibe Ihnen wegen meiner Rückfahrt vom … — одна именная группа в родительном, а не целое придаточное с weil."
-        uk: "Почніть із приводу, стисненого в групу з wegen: Ich schreibe Ihnen wegen meiner Rückfahrt vom … — одна іменна група в родовому, а не ціле підрядне з weil."
+      - en: 'Begin with the reason for writing and wegen: Ich schreibe Ihnen wegen meiner Rückfahrt vom … Use a noun in the genitive, not a whole weil-clause.'
+        ru: 'Начните с повода и предлога wegen: Ich schreibe Ihnen wegen meiner Rückfahrt vom … Нужно существительное в Genitiv, а не целое придаточное с weil.'
+        uk: 'Почніть із приводу та прийменника wegen: Ich schreibe Ihnen wegen meiner Rückfahrt vom … Потрібен іменник у Genitiv, а не ціле підрядне з weil.'
         de: "Beginn mit dem Anlass in einer wegen-Gruppe: Ich schreibe Ihnen wegen meiner Rückfahrt vom … — eine Nominalgruppe im Genitiv, kein ganzer weil-Satz."
-      - en: "Report the events in the Perfekt and structure them with wegen, trotz and während + Genitiv: Wegen des Streiks …, trotz der Reservierung …, während der Fahrt … — the written genitive is what makes the letter sound serious."
-        ru: "Изложите события в Perfekt и выстройте их предлогами wegen, trotz и während + Genitiv: Wegen des Streiks …, trotz der Reservierung …, während der Fahrt … — письменный родительный и делает письмо серьёзным."
-        uk: "Викладіть події в Perfekt і вибудуйте їх прийменниками wegen, trotz і während + Genitiv: Wegen des Streiks …, trotz der Reservierung …, während der Fahrt … — письмовий родовий і робить лист серйозним."
-        de: "Berichte die Ereignisse im Perfekt und ordne sie mit wegen, trotz und während + Genitiv: Wegen des Streiks …, trotz der Reservierung …, während der Fahrt … — der schriftliche Genitiv macht den Brief ernst."
-      - en: "Soften the request with Konjunktiv II — Könnten Sie mir …? or Ich würde mich freuen, wenn Sie … könnten — and remember both halves of a wenn-sentence carry it."
-        ru: "Смягчите просьбу с помощью Konjunktiv II — Könnten Sie mir …? или Ich würde mich freuen, wenn Sie … könnten — и помните: в предложении с wenn его несут обе половины."
-        uk: "Пом'якшіть прохання за допомогою Konjunktiv II — Könnten Sie mir …? або Ich würde mich freuen, wenn Sie … könnten — і пам'ятайте: у реченні з wenn його несуть обидві половини."
-        de: "Mach die Bitte mit Konjunktiv II weich — Könnten Sie mir …? oder Ich würde mich freuen, wenn Sie … könnten — und denk daran: Beide Hälften eines wenn-Satzes tragen ihn."
-      - en: "Close with one plain Indikativ sentence that sets a deadline: Ich erwarte Ihre Antwort bis … — the wish is soft, the deadline is not."
-        ru: "Закончите одним простым предложением в Indikativ, задающим срок: Ich erwarte Ihre Antwort bis … — пожелание мягкое, срок — нет."
-        uk: "Закінчіть одним простим реченням в Indikativ, що задає термін: Ich erwarte Ihre Antwort bis … — побажання м'яке, термін — ні."
-        de: "Schließe mit einem einzigen Indikativ-Satz, der eine Frist setzt: Ich erwarte Ihre Antwort bis … — der Wunsch ist weich, die Frist ist es nicht."
+      - en: 'Report the events in the Perfekt and use wegen, trotz and während with the genitive: Wegen des Streiks …, trotz der Reservierung …, während der Fahrt … The genitive makes the letter sound formal.'
+        ru: 'Расскажите о событиях в Perfekt и используйте wegen, trotz и während с Genitiv: Wegen des Streiks …, trotz der Reservierung …, während der Fahrt … С Genitiv письмо звучит официально.'
+        uk: 'Розкажіть про події в Perfekt і використайте wegen, trotz і während з Genitiv: Wegen des Streiks …, trotz der Reservierung …, während der Fahrt … З Genitiv лист звучить офіційно.'
+        de: 'Berichte die Ereignisse im Perfekt und ordne sie mit wegen, trotz und während + Genitiv: Wegen des Streiks …, trotz der Reservierung …, während der Fahrt …'
+      - en: 'Make the request polite with the Konjunktiv II: Könnten Sie mir …? or Ich würde mich freuen, wenn Sie … könnten. In a sentence with wenn, both halves need the Konjunktiv II.'
+        ru: 'Попросите вежливо, в Konjunktiv II: Könnten Sie mir …? или Ich würde mich freuen, wenn Sie … könnten. В предложении с wenn Konjunktiv II стоит в обеих частях.'
+        uk: 'Попросіть увічливо, у Konjunktiv II: Könnten Sie mir …? або Ich würde mich freuen, wenn Sie … könnten. У реченні з wenn Konjunktiv II стоїть в обох частинах.'
+        de: 'Bitte höflich mit Konjunktiv II: Könnten Sie mir …? oder Ich würde mich freuen, wenn Sie … könnten. In einem wenn-Satz brauchen beide Teile den Konjunktiv II.'
+      - en: 'Close with one plain sentence in the indicative that sets a deadline: Ich erwarte Ihre Antwort bis …'
+        ru: 'Закончите простым предложением в Indikativ и назовите срок: Ich erwarte Ihre Antwort bis …'
+        uk: 'Закінчіть простим реченням в Indikativ і назвіть термін: Ich erwarte Ihre Antwort bis …'
+        de: 'Schließe mit einem Satz im Indikativ, der eine Frist setzt: Ich erwarte Ihre Antwort bis …'
     min_words: 60
     model_answer: "Sehr geehrte Damen und Herren, ich schreibe Ihnen wegen meiner Rückfahrt von Hamburg nach München am 15. Juli. Wegen eines Streiks ist mein Zug ausgefallen. Als Ersatz gab es nur einen überfüllten Bus, und trotz meiner Reservierung hatte ich keinen Sitzplatz. Während der Fahrt gab es keine Informationen, und ich bin erst vier Stunden später in München angekommen. Ich bitte Sie, mir einen Teil des Fahrpreises zu ersetzen. Ich würde mich freuen, wenn Sie schnell antworten könnten. Ich erwarte Ihre Antwort bis Ende des Monats. Mit freundlichen Grüßen M. Weber"
     model_translation:
@@ -132,8 +132,8 @@ items:
     focus: praeposition-genitiv
     instruction:
       en: "A sentence for a written complaint: use trotz with the genitive."
-      ru: "Фраза для письменной жалобы: используйте trotz с генитивом."
-      uk: "Фраза для письмової скарги: використайте trotz із генітивом."
+      ru: 'Фраза для письменной жалобы: используйте trotz с Genitiv.'
+      uk: 'Фраза для письмової скарги: використайте trotz із Genitiv.'
       de: "Ein Satz für eine schriftliche Beschwerde: Verwende trotz mit dem Genitiv."
     prompt_en: "Despite the high price the hotel was dirty."
     prompt_ru: "Несмотря на высокую цену, отель был грязным."

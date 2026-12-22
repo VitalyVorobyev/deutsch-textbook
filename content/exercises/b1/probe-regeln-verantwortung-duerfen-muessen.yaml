@@ -21,15 +21,11 @@
 # appear in no content sentence — checked by grepping ausgedruckt (nowhere in content/),
 # benutzt (pairs Waschmaschine, Hof, Aufzug, Container, Computer — never Handys) and
 # geparkt/parken (no noun object anywhere), not by re-reading this list.
-# `outcomes: [loesung-aushandeln]` is deliberate and it is what arms this family: the
-# can-do is "bei einem Problem eine praktische Lösung aushandeln", and telling what a
-# rule forbids from what it merely does not require is the ground a negotiation stands
-# on — the article's negotiation table opens with exactly these moves (Regel wiedergeben,
-# Pflicht nennen). The practice items that produce this choice (mc-strom-abmelden,
-# uebersetzen-miete, uebersetzen-rauchen) declare this outcome too, so the 2/7/21 clock
-# arms from producing the probed choice, never from comprehension alone. Each of the two
-# other families declares a different outcome, because two families sharing one would
-# arm identically and fire a probe at material never practised.
+# `outcomes: [loesung-aushandeln]` is deliberate: the can-do is "bei einem Problem eine
+# praktische Lösung aushandeln", and telling what a rule forbids from what it merely does not
+# require is the ground a negotiation stands on — the article's negotiation table opens with
+# exactly these moves (Regel wiedergeben, Pflicht nennen). Arming is by item key (arming:
+# below), never by outcome.
 topic: regeln-verantwortung
 role: probe
 title:
@@ -44,13 +40,14 @@ arming:
   - b1/regeln-verantwortung::uebersetzen-rauchen
 items:
   - id: variant-a
+    revision: 2
     outcomes: [loesung-aushandeln]
     type: translate
     focus: duerfen-muessen
     instruction:
-      en: "Translate — use the passive of ausdrucken; for 'certificate' take die Bescheinigung."
-      ru: "Переведите — используйте пассив глагола ausdrucken; для «справки» возьмите die Bescheinigung."
-      uk: "Перекладіть — використайте пасив дієслова ausdrucken; для «довідки» візьміть die Bescheinigung."
+      en: 'Translate into German. Use the passive of ausdrucken; for ''certificate'' use die Bescheinigung.'
+      ru: 'Переведите на немецкий. Используйте пассив глагола ausdrucken. «Справка» — die Bescheinigung.'
+      uk: 'Перекладіть німецькою. Використайте пасив дієслова ausdrucken. «Довідка» — die Bescheinigung.'
       de: "Übersetze — benutze das Passiv von ausdrucken; für das Nomen nimm die Bescheinigung."
     prompt_en: "The certificate does not have to be printed out."
     prompt_ru: "Справку не обязательно распечатывать."
@@ -60,7 +57,9 @@ items:
     # guidance, so the generic eine is an equally faithful rendering.
     accept:
       - "Eine Bescheinigung muss nicht ausgedruckt werden."
-    key_tokens: ["muss"]
+      - "Die Bescheinigung braucht nicht ausgedruckt zu werden."
+      - "Eine Bescheinigung braucht nicht ausgedruckt zu werden."
+    key_tokens: ["muss", "braucht"]
     focus_evidence:
       failed: ["\\b(darf|dürfen|darfst|dürft)\\b"]
       retained: ["\\b(muss|müssen|musst|müsst|brauch\\w*)\\b", "\\bnicht\\b"]
@@ -76,9 +75,9 @@ items:
     type: translate
     focus: duerfen-muessen
     instruction:
-      en: "Translate — use the passive of benutzen."
-      ru: "Переведите — используйте пассив глагола benutzen."
-      uk: "Перекладіть — використайте пасив дієслова benutzen."
+      en: 'Translate into German. Use the passive of benutzen.'
+      ru: 'Переведите на немецкий. Используйте пассив глагола benutzen.'
+      uk: 'Перекладіть німецькою. Використайте пасив дієслова benutzen.'
       de: "Übersetze — benutze das Passiv von benutzen."
     prompt_en: "Mobile phones may not be used during the exam."
     prompt_ru: "Телефонами во время экзамена пользоваться нельзя."
@@ -102,13 +101,14 @@ items:
       de: "Das ist ein Verbot, und dafür brauchst du „dürfen nicht“, im Plural, weil „Handys“ das Subjekt ist. „Müssen nicht“ würde nur heißen, dass niemand ein Handy benutzen muss."
 
   - id: variant-c
+    revision: 2
     outcomes: [loesung-aushandeln]
     type: translate
     focus: duerfen-muessen
     instruction:
-      en: "Translate — use the passive of parken."
-      ru: "Переведите — используйте пассив глагола parken."
-      uk: "Перекладіть — використайте пасив дієслова parken."
+      en: 'Translate into German. Use the passive of parken.'
+      ru: 'Переведите на немецкий. Используйте пассив глагола parken.'
+      uk: 'Перекладіть німецькою. Використайте пасив дієслова parken.'
       de: "Übersetze — benutze das Passiv von parken."
     prompt_en: "The car does not have to be parked in the garage."
     prompt_ru: "Машину не обязательно парковать в гараже."
@@ -116,7 +116,9 @@ items:
     answer: "Das Auto muss nicht in der Garage geparkt werden."
     accept:
       - "In der Garage muss das Auto nicht geparkt werden."
-    key_tokens: ["muss"]
+      - "Das Auto braucht nicht in der Garage geparkt zu werden."
+      - "In der Garage braucht das Auto nicht geparkt zu werden."
+    key_tokens: ["muss", "braucht"]
     focus_evidence:
       failed: ["\\b(darf|dürfen|darfst|dürft)\\b"]
       retained: ["\\b(muss|müssen|musst|müsst|brauch\\w*)\\b", "\\bnicht\\b"]

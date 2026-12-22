@@ -50,9 +50,9 @@ items:
     type: translate
     focus: plusquamperfekt-nachdem
     instruction:
-      en: "Translate as written narrative — put the earlier event into a nachdem-clause. For 'leave' take gehen, for 'tidy up' aufräumen."
-      ru: "Переведите как письменный рассказ — более раннее событие оформите придаточным с nachdem. Для «уйти» возьмите gehen, для «убрать» — aufräumen."
-      uk: "Перекладіть як письмову розповідь — ранішу подію оформіть підрядним з nachdem. Для «піти» візьміть gehen, для «прибрати» — aufräumen."
+      en: 'Translate into German as a written story. Put the earlier event in a clause with nachdem. For ''leave'' use gehen, for ''tidy up'' aufräumen.'
+      ru: 'Переведите на немецкий как письменный рассказ. О более раннем событии скажите в придаточном с nachdem. «Уйти» — gehen, «убрать» — aufräumen.'
+      uk: 'Перекладіть німецькою як письмову розповідь. Про ранішу подію скажіть у підрядному з nachdem. «Піти» — gehen, «прибрати» — aufräumen.'
       de: "Übersetze als geschriebene Erzählung — nenne das frühere Ereignis in einem Satz mit nachdem. Für das Weggehen nimm gehen, für das Saubermachen aufräumen."
     prompt_en: "After the guests had left, we tidied up the kitchen."
     prompt_ru: "После того как гости ушли, мы убрали кухню."
@@ -69,13 +69,14 @@ items:
       de: "Die Gäste sind zuerst gegangen, deshalb steht nach „nachdem“ das Plusquamperfekt. „Gehen“ bildet es mit „sein“, und das konjugierte Verb steht am Ende: „gegangen waren“. Die Reihenfolge „waren gegangen“ ist im Nebensatz falsch. Der Hauptsatz steht im Präteritum: „räumten wir … auf“."
 
   - id: variant-b
+    revision: 2
     outcomes: [vorzeitigkeit-ausdruecken]
     type: translate
     focus: plusquamperfekt-nachdem
     instruction:
-      en: "Translate as written narrative — put the earlier event into a nachdem-clause. For 'sign' take unterschreiben, for 'contract' der Vertrag."
-      ru: "Переведите как письменный рассказ — более раннее событие оформите придаточным с nachdem. Для «подписать» возьмите unterschreiben, для «договор» — der Vertrag."
-      uk: "Перекладіть як письмову розповідь — ранішу подію оформіть підрядним з nachdem. Для «підписати» візьміть unterschreiben, для «договір» — der Vertrag."
+      en: 'Translate into German as a written story. Put the earlier event in a clause with nachdem. For ''sign'' use unterschreiben, for ''contract'' der Vertrag.'
+      ru: 'Переведите на немецкий как письменный рассказ. О более раннем событии скажите в придаточном с nachdem. «Подписать» — unterschreiben, «договор» — der Vertrag.'
+      uk: 'Перекладіть німецькою як письмову розповідь. Про ранішу подію скажіть у підрядному з nachdem. «Підписати» — unterschreiben, «договір» — der Vertrag.'
       de: "Übersetze als geschriebene Erzählung — nenne das frühere Ereignis in einem Satz mit nachdem. Für das Unterzeichnen nimm unterschreiben, für das Papier der Vertrag."
     prompt_en: "After I had signed the contract, everything went very fast."
     prompt_ru: "После того как я подписал договор, всё пошло очень быстро."
@@ -84,6 +85,8 @@ items:
     accept:
       # The main clause first; the nachdem-clause keeps its shape either way.
       - "Alles ging sehr schnell, nachdem ich den Vertrag unterschrieben hatte."
+      - "Nachdem ich den Vertrag unterschrieben hatte, ging alles ganz schnell."
+      - "Alles ging ganz schnell, nachdem ich den Vertrag unterschrieben hatte."
     key_tokens: ["Nachdem", "nachdem", "unterschrieben", "hatte"]
     explain:
       en: 'The contract was signed first, so that event is in the Plusquamperfekt: unterschrieben hatte. The prefix unter- is inseparable here, so the participle has no ge-. Hatte stands at the end of the clause, and the main clause begins with ging.'
@@ -97,9 +100,9 @@ items:
     focus: plusquamperfekt-nachdem
     revision: 2
     instruction:
-      en: "Translate as written narrative — put the earlier event into a nachdem-clause. For 'answer' take beantworten, for 'leave' verlassen."
-      ru: "Переведите как письменный рассказ — более раннее событие оформите придаточным с nachdem. Для «ответить» возьмите beantworten, для «покинуть» — verlassen."
-      uk: "Перекладіть як письмову розповідь — ранішу подію оформіть підрядним з nachdem. Для «відповісти» візьміть beantworten, для «покинути» — verlassen."
+      en: 'Translate into German as a written story. Put the earlier event in a clause with nachdem. For ''answer'' use beantworten, for ''leave'' verlassen.'
+      ru: 'Переведите на немецкий как письменный рассказ. О более раннем событии скажите в придаточном с nachdem. «Ответить» — beantworten, «покинуть» — verlassen.'
+      uk: 'Перекладіть німецькою як письмову розповідь. Про ранішу подію скажіть у підрядному з nachdem. «Відповісти» — beantworten, «покинути» — verlassen.'
       de: "Übersetze als geschriebene Erzählung — nenne das frühere Ereignis in einem Satz mit nachdem. Für das Antworten nimm beantworten, für das Hinausgehen verlassen."
     prompt_en: "After she had answered all the questions, she left the room."
     prompt_ru: "После того как она ответила на все вопросы, она покинула комнату."

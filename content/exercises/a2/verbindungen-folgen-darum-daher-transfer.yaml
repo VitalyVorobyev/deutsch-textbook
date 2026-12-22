@@ -3,13 +3,13 @@ role: practice
 stage: transfer
 activity: application
 title_de: "Transfer — Gespräch und schriftliche Begründung"
-title: {en: "Transfer — conversation and written explanation", ru: "Перенос — разговор и письменное обоснование", uk: "Перенесення — розмова й письмове обґрунтування"}
+title: {en: 'Apply — in conversation and in writing', ru: 'Применение — в разговоре и на письме', uk: 'Застосування — у розмові й на письмі'}
 items:
   - id: translate-gespraech
     outcomes: [folge-mit-register-ausdruecken]
     type: translate
     focus: darum-daher
-    instruction: {en: "Translate the conversational reply with darum.", ru: "Переведите разговорный ответ с darum.", uk: "Перекладіть розмовну відповідь із darum."}
+    instruction: {en: 'Translate into German. This is a reply in a conversation. Use darum.', ru: 'Переведите на немецкий. Это ответ в разговоре. Используйте darum.', uk: 'Перекладіть німецькою. Це відповідь у розмові. Використайте darum.'}
     prompt_en: "I have an early appointment. That's why I'm going home now."
     prompt_ru: "У меня рано утром встреча. Поэтому я сейчас иду домой."
     prompt_uk: "У мене рано-вранці зустріч. Тому я зараз іду додому."
@@ -20,7 +20,7 @@ items:
     outcomes: [folge-mit-register-ausdruecken]
     type: translate
     focus: darum-daher
-    instruction: {en: "Translate the written notice with daher.", ru: "Переведите письменное объявление с daher.", uk: "Перекладіть письмове оголошення з daher."}
+    instruction: {en: 'Translate into German. This is a written notice. Use daher.', ru: 'Переведите на немецкий. Это письменное объявление. Используйте daher.', uk: 'Перекладіть німецькою. Це письмове оголошення. Використайте daher.'}
     prompt_en: "The lift is being serviced. It is therefore unavailable today."
     prompt_ru: "Лифт проходит техническое обслуживание. Поэтому сегодня он недоступен."
     prompt_uk: "Ліфт проходить технічне обслуговування. Тому сьогодні він недоступний."
@@ -31,7 +31,7 @@ items:
     outcomes: [folge-mit-register-ausdruecken]
     type: translate
     focus: darum-daher
-    instruction: {en: "Translate the conversational consequence with darum.", ru: "Переведите разговорное следствие с darum.", uk: "Перекладіть розмовний наслідок із darum."}
+    instruction: {en: 'Translate into German. Somebody says this in a conversation. Use darum.', ru: 'Переведите на немецкий. Так говорят в разговоре. Используйте darum.', uk: 'Перекладіть німецькою. Так кажуть у розмові. Використайте darum.'}
     prompt_en: "My battery is empty. That's why I'm charging my phone now."
     prompt_ru: "У меня разрядился аккумулятор. Поэтому я сейчас заряжаю телефон."
     prompt_uk: "У мене розрядився акумулятор. Тому я зараз заряджаю телефон."
@@ -43,7 +43,7 @@ items:
     outcomes: [folge-mit-register-ausdruecken]
     type: translate
     focus: darum-daher
-    instruction: {en: "Translate the written consequence with daher.", ru: "Переведите письменное следствие с daher.", uk: "Перекладіть письмовий наслідок із daher."}
+    instruction: {en: 'Translate into German. This is a written text. Use daher.', ru: 'Переведите на немецкий. Это письменный текст. Используйте daher.', uk: 'Перекладіть німецькою. Це письмовий текст. Використайте daher.'}
     prompt_en: "The documents are missing. Therefore we cannot process the application yet."
     prompt_ru: "Документов не хватает. Поэтому мы пока не можем обработать заявление."
     prompt_uk: "Документів бракує. Тому ми поки не можемо опрацювати заяву."
@@ -54,11 +54,11 @@ items:
     outcomes: [folge-mit-register-ausdruecken]
     type: write
     focus: darum-daher
-    prompt: {en: "Express one cause and result twice: first as a message to a friend, then as a short public notice.", ru: "Выразите одну причину и следствие дважды: сначала в сообщении другу, затем в кратком официальном объявлении.", uk: "Висловіть одну причину й наслідок двічі: спершу в повідомленні другові, потім у короткому публічному оголошенні."}
-    goal: {en: "Keep the logic and V2 constant while changing only the register cue.", ru: "Сохраните логику и Verbzweit, меняя только регистровую подсказку.", uk: "Збережіть логіку й Verbzweit, змінюючи лише регістрову підказку."}
+    prompt: {en: 'Write about one cause and its result twice: first in a message to a friend, then in a short public notice.', ru: 'Напишите об одной причине и её следствии дважды: сначала в сообщении другу, потом в коротком официальном объявлении.', uk: 'Напишіть про одну причину та її наслідок двічі: спершу в повідомленні другові, потім у короткому офіційному оголошенні.'}
+    goal: {en: 'Say the same thing twice; only the style changes.', ru: 'Скажите одно и то же дважды: меняется только стиль.', uk: 'Скажіть те саме двічі: змінюється лише стиль.'}
     requirements:
-      - {en: "Use Darum + finite verb in the message.", ru: "Используйте Darum + спрягаемый глагол в сообщении.", uk: "Використайте Darum + відмінюване дієслово в повідомленні."}
-      - {en: "Use Daher + finite verb in the notice.", ru: "Используйте Daher + спрягаемый глагол в объявлении.", uk: "Використайте Daher + відмінюване дієслово в оголошенні."}
+      - {en: 'In the message, use Darum with the conjugated verb straight after it.', ru: 'В сообщении используйте Darum и сразу после него спрягаемый глагол.', uk: 'У повідомленні використайте Darum і одразу після нього відмінюване дієслово.'}
+      - {en: 'In the notice, use Daher with the conjugated verb straight after it.', ru: 'В объявлении используйте Daher и сразу после него спрягаемый глагол.', uk: 'В оголошенні використайте Daher і одразу після нього відмінюване дієслово.'}
     min_words: 22
     model_answer: "Ich bin heute leider krank. Darum komme ich nicht mit. Die Kursleiterin ist ebenfalls krank. Daher fällt der Unterricht heute am Vormittag aus."
     model_translation: {en: "I am ill. That's why I am not coming along today. The teacher is ill. Therefore today's lesson is cancelled.", ru: "Я болен, поэтому сегодня не пойду с вами. Преподавательница больна, поэтому занятие сегодня отменяется.", uk: "Я хворий, тому сьогодні не піду з вами. Викладачка хвора, тому заняття сьогодні скасовується."}

@@ -38,7 +38,7 @@ items:
     prompt_ru: "Здесь нельзя курить. Но сегодня тебе не нужно работать дольше."
     prompt_uk: "Тут не можна курити. Але сьогодні тобі не треба працювати довше."
     answer: "Hier darfst du nicht rauchen. Aber heute musst du nicht länger arbeiten."
-    key_tokens: ["darfst", "musst", "darf"]
+    key_tokens: ["darfst", "musst", "darf", "brauchst"]
     accept:
       - "Hier darfst du nicht rauchen. Aber du musst heute nicht länger arbeiten."
       # Subject-first is as good V2 as the fronted Hier, and the modal — the only thing this
@@ -51,7 +51,15 @@ items:
       - "Man darf hier nicht rauchen. Aber heute musst du nicht länger arbeiten."
       - "Hier darf man nicht rauchen. Aber du musst heute nicht länger arbeiten."
       - "Hier darf man nicht rauchen. Aber heute musst du nicht länger arbeiten."
-    revision: 3
+      - "Hier darfst du nicht rauchen. Aber heute brauchst du nicht länger zu arbeiten."
+      - "Hier darfst du nicht rauchen. Aber du brauchst heute nicht länger zu arbeiten."
+      - "Du darfst hier nicht rauchen. Aber heute brauchst du nicht länger zu arbeiten."
+      - "Du darfst hier nicht rauchen. Aber du brauchst heute nicht länger zu arbeiten."
+      - "Man darf hier nicht rauchen. Aber heute brauchst du nicht länger zu arbeiten."
+      - "Man darf hier nicht rauchen. Aber du brauchst heute nicht länger zu arbeiten."
+      - "Hier darf man nicht rauchen. Aber heute brauchst du nicht länger zu arbeiten."
+      - "Hier darf man nicht rauchen. Aber du brauchst heute nicht länger zu arbeiten."
+    revision: 4
     explain:
       en: 'Smoking is forbidden, so the first sentence needs darfst nicht. Working longer is allowed but not necessary, so the second needs musst nicht. Do not confuse musst nicht with English "must not": in German it means "don''t have to".'
       ru: 'Курить запрещено, поэтому в первом предложении darfst nicht. Работать дольше можно, но не обязательно, поэтому во втором musst nicht. Если поменять глаголы местами, получится, что курить не обязательно, а работать дольше запрещено.'
@@ -69,15 +77,15 @@ items:
       ru: "Назовите проблему и её причину, предложите решение и сформулируйте просьбу так, как обращаются к начальнице."
       uk: "Назвіть проблему та її причину, запропонуйте рішення і сформулюйте прохання так, як звертаються до начальниці."
     requirements:
-      - en: "Address her formally and stay with Sie for the whole message (Sehr geehrte Frau Kaufmann …)."
-        ru: "Обратитесь официально и выдержите Sie до конца сообщения (Sehr geehrte Frau Kaufmann …)."
-        uk: "Зверніться офіційно і витримайте Sie до кінця повідомлення (Sehr geehrte Frau Kaufmann …)."
-      - en: "Give the reason with denn — and keep the verb in position 2 after it (…, denn ich habe einen Termin)."
-        ru: "Назовите причину с помощью denn — и не забудьте, что глагол после него остаётся на втором месте (…, denn ich habe einen Termin)."
-        uk: "Назвіть причину за допомогою denn — і не забудьте, що дієслово після нього залишається на другому місці (…, denn ich habe einen Termin)."
-      - en: "Use one modal bracket for the problem: the modal second, the infinitive at the end (Ich kann am Donnerstag nicht um sechs Uhr anfangen)."
-        ru: "Постройте одну рамку с модальным глаголом: сам модальный — вторым, инфинитив — в конце (Ich kann am Donnerstag nicht um sechs Uhr anfangen)."
-        uk: "Побудуйте одну рамку з модальним дієсловом: сам модальний — другим, інфінітив — у кінці (Ich kann am Donnerstag nicht um sechs Uhr anfangen)."
+      - en: 'Address her formally and use Sie to the end of the message (Sehr geehrte Frau Kaufmann …).'
+        ru: 'Обратитесь официально и до конца сообщения пишите на Sie (Sehr geehrte Frau Kaufmann …).'
+        uk: 'Зверніться офіційно і до кінця повідомлення пишіть на Sie (Sehr geehrte Frau Kaufmann …).'
+      - en: 'Give the reason with denn. The verb stays in second position after it (…, denn ich habe einen Termin).'
+        ru: 'Назовите причину с помощью denn: глагол после него остаётся на втором месте (…, denn ich habe einen Termin).'
+        uk: 'Назвіть причину за допомогою denn: дієслово після нього залишається на другому місці (…, denn ich habe einen Termin).'
+      - en: 'Name the problem with a modal verb: the modal second, the infinitive at the end (Ich kann am Donnerstag nicht um sechs Uhr anfangen).'
+        ru: 'Назовите проблему с модальным глаголом: он стоит вторым, инфинитив — в конце (Ich kann am Donnerstag nicht um sechs Uhr anfangen).'
+        uk: 'Назвіть проблему з модальним дієсловом: воно стоїть другим, інфінітив — у кінці (Ich kann am Donnerstag nicht um sechs Uhr anfangen).'
       - en: "Make the request with the polite form: Könnten Sie …? — or ask whether Jonas may take over (Darf Jonas die Schicht übernehmen?)."
         ru: "Сформулируйте просьбу вежливо: Könnten Sie …? — или спросите, может ли смену взять Йонас (Darf Jonas die Schicht übernehmen?)."
         uk: "Сформулюйте прохання ввічливо: Könnten Sie …? — або запитайте, чи може зміну взяти Йонас (Darf Jonas die Schicht übernehmen?)."

@@ -5,25 +5,19 @@ title:
   uk: "Тест на рівень B1 — що ви вже знаєте"
   de: "Einstufungstest B1 — was du schon kannst"
 
-# The B1 entry test: 32 tasks over 14 topics, two or three each. Same contract as the A1 and
+# The B1 entry test: two or three tasks for every B1 topic. Same contract as the A1 and
 # A2 tests — a topic is placed only when every one of its tasks is answered and the parts-
 # weighted ratio reaches 0.8, so at two items both have to be right.
 #
-# Anchored to `informationen-vermitteln`, the last B1 topic in the spine, so every focus tag
-# introduced anywhere in B1 passes the curriculum-order check. No item carries `preview`:
-# every tag used here is introduced at or before the anchor.
+# No item carries `preview`.
 #
-# Mix: 18 translate, 5 cloze, 5 mc, 4 audio-comprehension. 23 of the 32 tasks (72%) are free
-# or gap production against 5 (16%) the learner picks from what is on screen. Against the
-# written-item denominator the two caps read 5 of 28 mc (18%, cap 25%) and 5 of 28 selection
-# (18%, cap 40%) — both stricter than a practice set's, because a guessed answer here costs
-# the learner a lesson rather than a point. `audio-comprehension` is on neither side of those
-# ratios, exactly as in the practice item mix.
+# Mostly free or gap production: a guessed answer costs the learner a lesson, so mc stays well
+# under a practice set's cap. `audio-comprehension` is on neither side of those ratios.
 #
 # Every item's outcomes belong to exactly ONE topic: the item's score decides that topic's
 # verdict, and an item counted toward two would blur both.
 #
-# Four listening tasks, one more than the single item the rule demands. A test that can be
+# More listening tasks than the single one the rule demands. A test that can be
 # read end to end certifies reading and would then place the learner out of the listening
 # topics on written evidence — the worst false positive this design can produce.
 #
@@ -54,9 +48,9 @@ items:
     type: cloze
     focus: praeteritum-vollverben
     instruction:
-      en: "A written account. Fill in the Präteritum of the verb in brackets."
-      ru: "Письменный рассказ. Вставьте Präteritum глагола, указанного в скобках."
-      uk: "Письмова розповідь. Вставте Präteritum дієслова, вказаного в дужках."
+      en: 'A written story. Fill in the Präteritum of the verb in brackets.'
+      ru: 'Письменный рассказ. Вставьте Präteritum глагола из скобок.'
+      uk: 'Письмова розповідь. Вставте Präteritum дієслова з дужок.'
       de: "Ein schriftlicher Bericht. Ergänze das Präteritum des Verbs in Klammern."
     text: "Im Sommer {{fuhr}} (fahren) ich nach Wien. Ich {{blieb}} (bleiben) drei Tage und {{schrieb}} (schreiben) jeden Abend eine Karte."
     translation: { en: "In the summer I went to Vienna. I stayed three days and wrote a postcard every evening.", ru: "Летом я ездил в Вену. Я пробыл там три дня и каждый вечер писал открытку.", uk: "Улітку я їздив до Відня. Я пробув там три дні й щовечора писав листівку." }
@@ -104,9 +98,9 @@ items:
     type: translate
     focus: komparativ-attributiv
     instruction:
-      en: "Translate into German. Put the compared adjective in front of the noun."
-      ru: "Переведите на немецкий. Поставьте сравнение перед существительным."
-      uk: "Перекладіть німецькою. Поставте порівняння перед іменником."
+      en: 'Translate into German. Put the comparative before the noun.'
+      ru: 'Переведите на немецкий. Поставьте сравнительную степень перед существительным.'
+      uk: 'Перекладіть німецькою. Поставте вищий ступінь перед іменником.'
       de: "Übersetze ins Deutsche. Stell das verglichene Adjektiv vor das Nomen."
     prompt_en: "We now live in a smaller flat."
     prompt_ru: "Теперь мы живём в квартире поменьше."
@@ -123,8 +117,8 @@ items:
     focus: genitiv-form
     instruction:
       en: "Translate into German. Join the two nouns with the genitive, not with von."
-      ru: "Переведите на немецкий. Соедините два существительных генитивом, а не через von."
-      uk: "Перекладіть німецькою. З'єднайте два іменники родовим відмінком, а не через von."
+      ru: 'Переведите на немецкий. Соедините два существительных с помощью Genitiv, а не через von.'
+      uk: 'Перекладіть німецькою. З''єднайте два іменники за допомогою Genitiv, а не через von.'
       de: "Übersetze ins Deutsche. Verbinde die beiden Nomen mit dem Genitiv, nicht mit von."
     prompt_en: "The location of the new flat is better."
     prompt_ru: "Расположение новой квартиры лучше."
@@ -141,7 +135,7 @@ items:
     instruction:
       en: "Translate into German. Use sich ärgern."
       ru: "Переведите на немецкий. Используйте sich ärgern."
-      uk: "Перекладіть німецькою. Вживайте sich ärgern."
+      uk: 'Перекладіть німецькою. Використайте sich ärgern.'
       de: "Übersetze ins Deutsche. Benutze sich ärgern."
     prompt_en: "I rarely get annoyed about small things."
     prompt_ru: "Я редко раздражаюсь из-за мелочей."
@@ -213,8 +207,8 @@ items:
     focus: nomen-verb-verbindung
     instruction:
       en: "This is the closing line of an application letter. Use zur Verfügung stehen."
-      ru: "Это заключительная строка письма-заявления. Используйте zur Verfügung stehen."
-      uk: "Це заключний рядок листа-заяви. Використайте zur Verfügung stehen."
+      ru: 'Это последняя строка сопроводительного письма. Используйте zur Verfügung stehen.'
+      uk: 'Це останній рядок супровідного листа. Використайте zur Verfügung stehen.'
       de: "Das ist die Schlusszeile eines Bewerbungsschreibens. Benutze zur Verfügung stehen."
     prompt_en: "If you have any questions, I am at your disposal."
     prompt_ru: "Если у Вас возникнут вопросы, я в Вашем распоряжении."
@@ -268,9 +262,9 @@ items:
     type: translate
     focus: da-weil
     instruction:
-      en: "Translate into German. Open with da — the reason is already known to both of you."
-      ru: "Переведите на немецкий. Начните с da — причина уже известна обоим."
-      uk: "Перекладіть німецькою. Почніть з da — причина вже відома обом."
+      en: 'Translate into German. Begin with da: you both already know the reason.'
+      ru: 'Переведите на немецкий. Начните с da: причина уже известна вам обоим.'
+      uk: 'Перекладіть німецькою. Почніть з da: причина вже відома вам обом.'
       de: "Übersetze ins Deutsche. Beginn mit da — der Grund ist beiden schon bekannt."
     prompt_en: "Since the topic is well known, I will explain it only briefly."
     prompt_ru: "Поскольку тема известна, я объясню её только коротко."
@@ -285,9 +279,9 @@ items:
     type: translate
     focus: passiv-bildung
     instruction:
-      en: "Translate into German. Use the passive — who does it does not matter here."
-      ru: "Переведите на немецкий. Используйте пассив — кто это делает, здесь неважно."
-      uk: "Перекладіть німецькою. Використайте пасив — хто це робить, тут неважливо."
+      en: 'Translate into German. Use the passive: it does not matter here who does it.'
+      ru: 'Переведите на немецкий. Используйте пассив: кто это делает, здесь неважно.'
+      uk: 'Перекладіть німецькою. Використайте пасив: хто це робить, тут неважливо.'
       de: "Übersetze ins Deutsche. Benutze das Passiv — wer es tut, spielt hier keine Rolle."
     prompt_en: "The bottles are collected and reused."
     prompt_ru: "Бутылки собирают и используют снова."
@@ -301,9 +295,9 @@ items:
     type: cloze
     focus: je-desto
     instruction:
-      en: "je or desto? Fill in the two halves of each frame."
-      ru: "je или desto? Вставьте обе половины каждой конструкции."
-      uk: "je чи desto? Вставте обидві половини кожної конструкції."
+      en: 'je or desto? Fill in both words in each sentence.'
+      ru: 'je или desto? Вставьте оба слова в каждое предложение.'
+      uk: 'je чи desto? Вставте обидва слова в кожне речення.'
       de: "je oder desto? Ergänze in jedem Satz beide Wörter."
     text: "{{Je}} älter das Handy ist, {{desto}} langsamer wird es. {{Je}} mehr wir reparieren, {{desto}} weniger müssen wir kaufen."
     translation: { en: "The older the phone is, the slower it gets. The more we repair, the less we have to buy.", ru: "Чем старше телефон, тем медленнее он работает. Чем больше мы чиним, тем меньше приходится покупать.", uk: "Що старший телефон, то повільніше він працює. Що більше ми лагодимо, то менше доводиться купувати." }
@@ -316,7 +310,7 @@ items:
     type: translate
     focus: passiv-modal
     instruction:
-      en: "Write it the way a house rule writes it: the passive with müssen."
+      en: 'Write it the way house rules do: the passive with müssen.'
       ru: "Напишите так, как это пишут в правилах дома: пассив с müssen."
       uk: "Напишіть так, як це пишуть у правилах будинку: пасив із müssen."
       de: "Schreib es, wie eine Hausordnung es schreibt: das Passiv mit müssen."
@@ -345,9 +339,9 @@ items:
     type: translate
     focus: sodass-folge
     instruction:
-      en: "Name the consequence with sodass."
-      ru: "Назовите следствие с помощью sodass."
-      uk: "Назвіть наслідок за допомогою sodass."
+      en: 'Say what the result is. Use sodass.'
+      ru: 'Скажите, к чему это привело. Используйте sodass.'
+      uk: 'Скажіть, до чого це призвело. Використайте sodass.'
       de: "Nenn die Folge mit sodass."
     prompt_en: "The shop closes at six, so we have to hurry."
     prompt_ru: "Магазин закрывается в шесть, так что нам надо поторопиться."
@@ -373,9 +367,9 @@ items:
     type: translate
     focus: irreale-bedingung
     instruction:
-      en: "An unreal condition — it is not the case. Use wenn and the Konjunktiv II of sein."
-      ru: "Нереальное условие — на самом деле это не так. Используйте wenn и Konjunktiv II от sein."
-      uk: "Нереальна умова — насправді це не так. Використайте wenn і Konjunktiv II від sein."
+      en: 'An unreal condition: it is not true. Use wenn and the Konjunktiv II of sein.'
+      ru: 'Нереальное условие: на самом деле это не так. Используйте wenn и Konjunktiv II глагола sein.'
+      uk: 'Нереальна умова: насправді це не так. Використайте wenn і Konjunktiv II дієслова sein.'
       de: "Eine irreale Bedingung — so ist es gerade nicht. Benutze wenn und den Konjunktiv II von sein."
     prompt_en: "If the train were on time, we would already be there."
     prompt_ru: "Если бы поезд шёл по расписанию, мы были бы уже на месте."
@@ -389,9 +383,9 @@ items:
     type: cloze
     focus: praeposition-genitiv
     instruction:
-      en: "Fill in the article. wegen, trotz and während all govern the genitive."
-      ru: "Вставьте артикль. wegen, trotz и während управляют генитивом."
-      uk: "Вставте артикль. wegen, trotz і während керують родовим відмінком."
+      en: 'Fill in the article. The genitive follows wegen, trotz and während.'
+      ru: 'Вставьте артикль. После wegen, trotz и während нужен Genitiv.'
+      uk: 'Вставте артикль. Після wegen, trotz і während потрібен Genitiv.'
       de: "Ergänze das Artikelwort. wegen, trotz und während regieren den Genitiv."
     text: "Wegen {{des}} Gewitters blieb das Flugzeug am Boden. Trotz {{der}} Verspätung war die Stimmung gut. Während {{des}} Fluges habe ich geschlafen."
     translation: { en: "Because of the thunderstorm the plane stayed on the ground. Despite the delay the mood was good. During the flight I slept.", ru: "Из-за грозы самолёт остался на земле. Несмотря на задержку, настроение было хорошее. Во время полёта я спал.", uk: "Через грозу літак залишився на землі. Попри затримку настрій був добрий. Під час польоту я спав." }
@@ -424,9 +418,9 @@ items:
     type: translate
     focus: damit-um-zu
     instruction:
-      en: "Two different subjects — you explain, the others understand. Use damit."
-      ru: "Подлежащие разные: объясняете вы, а понимают другие. Используйте damit."
-      uk: "Підмети різні: пояснюєте ви, а розуміють інші. Використайте damit."
+      en: 'You explain and the others understand, so there are two different subjects. Use damit.'
+      ru: 'Объясняете вы, а понимают другие, поэтому подлежащие разные. Используйте damit.'
+      uk: 'Пояснюєте ви, а розуміють інші, тому підмети різні. Використайте damit.'
       de: "Zwei verschiedene Subjekte — du erklärst, die anderen verstehen. Benutze damit."
     prompt_en: "I am explaining it again so that everyone understands it."
     prompt_ru: "Я объясняю это ещё раз, чтобы все поняли."
@@ -603,9 +597,9 @@ items:
     type: translate
     focus: indirekte-rede
     instruction:
-      en: "Pass it on. Open the reported clause with dass and keep the tense of the original."
-      ru: "Передайте сообщение. Придаточное откройте через dass и сохраните время оригинала."
-      uk: "Перекажіть повідомлення. Підрядне відкрийте через dass і збережіть час оригіналу."
+      en: 'Pass on what was said. Use dass and keep the tense.'
+      ru: 'Передайте, что было сказано. Используйте dass и не меняйте время.'
+      uk: 'Перекажіть, що було сказано. Використайте dass і не змінюйте час.'
       de: "Gib es weiter. Beginne den Nebensatz mit dass und behalte die Zeitform des Originals."
     prompt_en: "The caretaker says that the lift will be repaired on Monday."
     prompt_ru: "Комендант говорит, что лифт починят в понедельник."
@@ -633,9 +627,9 @@ items:
     type: translate
     focus: angaben-reihenfolge
     instruction:
-      en: "Keep the German order of the adverbials: time, then cause, then manner, then place. For 'travel' take fahren, for 'appointment' der Termin, for 'train' der Zug."
-      ru: "Соблюдайте немецкий порядок обстоятельств: время, затем причина, затем образ действия, затем место. Для «поехать» возьмите fahren, для «встреча» — der Termin, для «поезд» — der Zug."
-      uk: "Дотримуйтеся німецького порядку обставин: час, потім причина, потім спосіб дії, потім місце. Для «поїхати» візьміть fahren, для «зустріч» — der Termin, для «потяг» — der Zug."
+      en: 'Keep the German order of the adverbials: time, then cause, then manner, then place. For ''travel'' use fahren, for ''appointment'' der Termin, for ''train'' der Zug.'
+      ru: 'Соблюдайте немецкий порядок обстоятельств: время, затем причина, затем образ действия, затем место. «Поехать» — fahren, «встреча» — der Termin, «поезд» — der Zug.'
+      uk: 'Дотримуйтеся німецького порядку обставин: час, потім причина, потім спосіб дії, потім місце. «Поїхати» — fahren, «зустріч» — der Termin, «потяг» — der Zug.'
       de: "Halt die deutsche Reihenfolge der Angaben ein: temporal, kausal, modal, lokal. Für die Reise nimm fahren, für die Verabredung der Termin, für die Bahn der Zug."
     prompt_en: "Tomorrow I am travelling to Cologne by train because of an appointment."
     prompt_ru: "Завтра я поеду в Кёльн на поезде из-за встречи."
@@ -709,7 +703,7 @@ items:
     outcomes: [diebstahl-melden]
     type: cloze
     focus: partizip-adjektiv
-    instruction: { en: "Fill in the participle with the ending its position requires: stehlen.", ru: "Вставьте причастие с окончанием, которого требует позиция: stehlen.", uk: "Вставте дієприкметник із закінченням, якого вимагає позиція: stehlen.", de: "Ergänze das Partizip mit der Endung, die seine Position verlangt: stehlen." }
+    instruction: { en: 'Fill in the participle of stehlen with the right ending.', ru: 'Вставьте причастие от stehlen с нужным окончанием.', uk: 'Вставте дієприкметник від stehlen з потрібним закінченням.', de: "Ergänze das Partizip mit der Endung, die seine Position verlangt: stehlen." }
     text: "Die Polizei hat das {{gestohlene}} Fahrrad gefunden."
     translation: { en: "The police found the stolen bicycle.", ru: "Полиция нашла украденный велосипед.", uk: "Поліція знайшла украдений велосипед." }
     explain: { en: 'Stehlen has the participle gestohlen. Before a noun it is used like an adjective and needs an ending. After das the ending here is -e: das gestohlene Fahrrad. As part of the verb it has no ending: Das Fahrrad wurde gestohlen.', ru: 'Partizip II от stehlen — gestohlen. Перед существительным оно ведёт себя как прилагательное и получает окончание, здесь после das это -e: das gestohlene Fahrrad. В составе сказуемого окончания нет: Das Fahrrad wurde gestohlen.', uk: 'Partizip II від stehlen — gestohlen. Перед іменником він поводиться як прикметник і отримує закінчення, тут після das це -e: das gestohlene Fahrrad. У складі присудка закінчення немає: Das Fahrrad wurde gestohlen.', de: "Das Partizip von „stehlen“ heißt „gestohlen“. Vor einem Nomen ist es wie ein Adjektiv und braucht eine Endung, nach „das“ ist sie hier „-e“: „das gestohlene Fahrrad“. Gehört das Partizip zum Verb, hat es keine Endung: „Das Fahrrad wurde gestohlen.“" }
@@ -725,7 +719,7 @@ items:
     outcomes: [frist-nennen]
     type: translate
     focus: praeposition-genitiv
-    instruction: { en: "Write it in the register of a letter, and use um eine längere Frist bitten.", ru: "Напишите в регистре письма и используйте um eine längere Frist bitten.", uk: "Напишіть у регістрі листа й використайте um eine längere Frist bitten.", de: "Schreibe den Satz wie in einem Brief und verwende um eine längere Frist bitten." }
+    instruction: { en: 'Write it as in a letter, and use um eine längere Frist bitten.', ru: 'Напишите так, как пишут в письме, и используйте um eine längere Frist bitten.', uk: 'Напишіть так, як пишуть у листі, і використайте um eine längere Frist bitten.', de: "Schreibe den Satz wie in einem Brief und verwende um eine längere Frist bitten." }
     prompt_en: "Because of the move I am asking for a longer deadline."
     prompt_ru: "В связи с переездом я прошу продлить срок."
     prompt_uk: "У зв'язку з переїздом я прошу продовжити строк."
@@ -760,7 +754,7 @@ items:
     focus_evidence:
       failed: ["(?<!\\p{L})sie genau(en|er|es|em)?(?!\\p{L})", "(?<!\\p{L})auch aktuell(en|er|es|em)?(?!\\p{L})"]
       retained: ["(?<!\\p{L})genaue angaben(?!\\p{L})", "(?<!\\p{L})aktuelle fotos(?!\\p{L})"]
-    instruction: { en: "Fill in genau and aktuell with their endings — no article stands in front of either.", ru: "Впишите genau и aktuell с окончаниями — артикля нет ни перед тем, ни перед другим.", uk: "Впишіть genau і aktuell із закінченнями — артикля немає ні перед тим, ні перед іншим.", de: "Ergänze genau und aktuell mit ihren Endungen — vor keinem der beiden steht ein Artikel." }
+    instruction: { en: 'Fill in genau and aktuell with their endings. There is no article before either of them.', ru: 'Впишите genau и aktuell с окончаниями. Артикля нет ни перед одним из них.', uk: 'Впишіть genau і aktuell із закінченнями. Артикля немає перед жодним із них.', de: "Ergänze genau und aktuell mit ihren Endungen — vor keinem der beiden steht ein Artikel." }
     text: "Bitte machen Sie {{genaue}} Angaben zu Ihrer Person. Wir brauchen auch {{aktuelle}} Fotos."
     translation: { en: "Please give exact details about yourself. We also need recent photos.", ru: "Пожалуйста, укажите точные данные о себе. Нам также нужны свежие фотографии.", uk: "Будь ласка, вкажіть точні дані про себе. Нам також потрібні свіжі фотографії." }
     explain: { en: 'There is no article, so the adjective has the ending that the article die would show: genaue Angaben, aktuelle Fotos. With the article the ending would be -en: die genauen Angaben.', ru: 'Артикля нет, поэтому прилагательное получает то окончание, которое было бы у артикля die: genaue Angaben, aktuelle Fotos. С артиклем окончание было бы другим, -en: die genauen Angaben.', uk: 'Артикля немає, тому прикметник отримує те закінчення, яке було б в артикля die: genaue Angaben, aktuelle Fotos. З артиклем закінчення було б інше, -en: die genauen Angaben.', de: "Hier steht kein Artikel. Deshalb hat das Adjektiv die Endung, die auch der Artikel „die“ hat: „genaue Angaben“, „aktuelle Fotos“. Mit Artikel wäre die Endung „-en“: „die genauen Angaben“." }
@@ -842,7 +836,7 @@ items:
     focus_evidence:
       failed: ["(?<!\\p{L})um (?:\\p{L}+ )*?zu \\p{L}+", "(?<!\\p{L})damit er (?:lernt|kann)(?!\\p{L})"]
       retained: ["(?<!\\p{L})damit(?!\\p{L})", "(?<!\\p{L})deutsch lernt(?!\\p{L})"]
-    instruction: { en: "Two people, so watch which connector the purpose needs.", ru: "Действующих лиц двое — следите, какой союз нужен цели.", uk: "Дійових осіб двоє — стежте, який сполучник потрібен меті.", de: "Zwei Personen — achte darauf, welchen Konnektor der Zweck braucht." }
+    instruction: { en: 'There are two different people, so choose the right conjunction of purpose.', ru: 'Здесь действуют двое: выберите подходящий союз цели.', uk: 'Тут діють двоє: виберіть відповідний сполучник мети.', de: "Zwei Personen — achte darauf, welchen Konnektor der Zweck braucht." }
     prompt_en: "I am registering my son so that he learns German earlier."
     prompt_ru: "Я записываю сына, чтобы он раньше выучил немецкий."
     prompt_uk: "Я записую сина, щоб він раніше вивчив німецьку."

@@ -3,7 +3,7 @@ role: practice
 stage: transfer
 activity: application
 title_de: "Transfer — Lebensphasen und Lieferfenster"
-title: {en: "Transfer — life stages and delivery windows", ru: "Перенос — этапы жизни и интервалы доставки", uk: "Перенесення — етапи життя та інтервали доставки"}
+title: {en: 'Apply — stages of life and delivery times', ru: 'Применение — этапы жизни и время доставки', uk: 'Застосування — етапи життя й час доставки'}
 items:
   - id: translate-fuehrerschein
     revision: 2
@@ -25,7 +25,7 @@ items:
     outcomes: [zeitraum-nennen]
     type: translate
     focus: zeitgrenzen-mit-zwischen
-    instruction: {en: "Translate the delivery window.", ru: "Переведите интервал доставки.", uk: "Перекладіть інтервал доставки."}
+    instruction: {en: 'Translate into German. The sentence says when the delivery arrives.', ru: 'Переведите на немецкий. В предложении сказано, когда привезут доставку.', uk: 'Перекладіть німецькою. У реченні сказано, коли привезуть доставку.'}
     prompt_en: "The delivery arrives between nine and eleven o'clock."
     prompt_ru: "Доставка прибудет между девятью и одиннадцатью часами."
     prompt_uk: "Доставка прибуде між дев'ятою та одинадцятою годинами."
@@ -36,7 +36,7 @@ items:
     outcomes: [zeitraum-nennen]
     type: translate
     focus: zeitgrenzen-mit-zwischen
-    instruction: {en: "Translate the bounded holiday interval into German.", ru: "Переведите ограниченный праздничный интервал на немецкий.", uk: "Перекладіть обмежений святковий інтервал німецькою."}
+    instruction: {en: 'Translate into German. The sentence says when the office is closed.', ru: 'Переведите на немецкий. В предложении сказано, когда закрыт офис.', uk: 'Перекладіть німецькою. У реченні сказано, коли зачинений офіс.'}
     prompt_en: "The office is closed between Christmas and New Year."
     prompt_ru: "Офис закрыт между Рождеством и Новым годом."
     prompt_uk: "Офіс зачинений між Різдвом і Новим роком."
@@ -47,11 +47,11 @@ items:
     outcomes: [zeitraum-nennen]
     type: write
     focus: zeitgrenzen-mit-zwischen
-    prompt: {en: "Write two facts: one change that began at an age or event threshold, and one appointment window.", ru: "Напишите два факта: одно изменение с возрастного или событийного порога и один интервал встречи.", uk: "Напишіть два факти: одну зміну з вікового чи подієвого порога та один інтервал зустрічі."}
-    goal: {en: "Use the two boundary constructions for different communicative jobs.", ru: "Используйте две конструкции границы для разных коммуникативных задач.", uk: "Використайте дві конструкції межі для різних комунікативних завдань."}
+    prompt: {en: 'Write two facts: one change that began at a certain age or with a certain event, and the time span for one appointment.', ru: 'Напишите два факта: что изменилось с определённого возраста или события и в какой промежуток времени будет встреча.', uk: 'Напишіть два факти: що змінилося з певного віку чи події та в який проміжок часу буде зустріч.'}
+    goal: {en: 'Use both time expressions, each where it fits.', ru: 'Используйте оба указания времени, каждое к месту.', uk: 'Використайте обидва вирази часу, кожен до речі.'}
     requirements:
-      - {en: "Use mit for the threshold.", ru: "Используйте mit для порога.", uk: "Використайте mit для порога."}
-      - {en: "Use the complete zwischen … und frame.", ru: "Используйте полную рамку zwischen … und.", uk: "Використайте повну рамку zwischen … und."}
+      - {en: 'Use mit for the age or the event from which something changed.', ru: 'С mit назовите возраст или событие, с которого что-то изменилось.', uk: 'З mit назвіть вік або подію, відколи щось змінилося.'}
+      - {en: 'Use zwischen … und in full.', ru: 'Используйте zwischen … und целиком.', uk: 'Використайте zwischen … und повністю.'}
     min_words: 15
     model_answer: "Mit dem neuen Job fahre ich früher los. Der Einführungstermin liegt zwischen neun und zehn Uhr."
     model_translation: {en: "With the new job I leave earlier. The introductory appointment is between nine and ten.", ru: "С новой работой я выезжаю раньше. Вводная встреча назначена между девятью и десятью.", uk: "Із новою роботою я виїжджаю раніше. Вступну зустріч призначено між дев'ятою та десятою."}

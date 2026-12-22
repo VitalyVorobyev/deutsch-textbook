@@ -3,13 +3,13 @@ role: practice
 stage: transfer
 activity: application
 title_de: "Transfer — Mengen in Haushalt und Arbeit"
-title: {en: "Transfer — quantities at home and work", ru: "Перенос — количества дома и на работе", uk: "Перенесення — кількості вдома й на роботі"}
+title: {en: 'Apply — quantities at home and work', ru: 'Применение — количество дома и на работе', uk: 'Застосування — кількість удома й на роботі'}
 items:
   - id: translate-stuehle
     outcomes: [produkte-vergleichen]
     type: translate
     focus: wenig-ein-paar
-    instruction: {en: "The number is disappointingly low. Translate into German.", ru: "Количество оценивается как недостаточное. Переведите на немецкий.", uk: "Кількість оцінюється як недостатня. Перекладіть німецькою."}
+    instruction: {en: 'The speaker thinks this is too few. Translate into German.', ru: 'Говорящий считает, что этого мало. Переведите на немецкий.', uk: 'Мовець вважає, що цього мало. Перекладіть німецькою.'}
     prompt_en: "There are only a few chairs in the waiting room."
     prompt_ru: "В приёмной стоит лишь немного стульев."
     prompt_uk: "У приймальні стоїть лише кілька стільців."
@@ -26,7 +26,7 @@ items:
     outcomes: [produkte-vergleichen]
     type: translate
     focus: wenig-ein-paar
-    instruction: {en: "The number is neutral. Translate into German.", ru: "Количество нейтрально. Переведите на немецкий.", uk: "Кількість нейтральна. Перекладіть німецькою."}
+    instruction: {en: 'You are simply giving a small number; you do not say that it is too few. Translate into German.', ru: 'Вы просто называете небольшое количество, без оценки. Переведите на немецкий.', uk: 'Ви просто називаєте невелику кількість, без оцінки. Перекладіть німецькою.'}
     prompt_en: "I still have a few questions."
     prompt_ru: "У меня осталось несколько вопросов."
     prompt_uk: "У мене залишилося кілька запитань."
@@ -37,7 +37,7 @@ items:
     outcomes: [produkte-vergleichen]
     type: translate
     focus: wenig-ein-paar
-    instruction: {en: "The speaker evaluates the number as too low. Translate into German.", ru: "Говорящий оценивает количество как слишком малое. Переведите на немецкий.", uk: "Мовець оцінює кількість як надто малу. Перекладіть німецькою."}
+    instruction: {en: 'The speaker thinks this is too few. Translate into German.', ru: 'Говорящий считает, что этого мало. Переведите на немецкий.', uk: 'Мовець вважає, що цього мало. Перекладіть німецькою.'}
     prompt_en: "Only a few flats here are affordable."
     prompt_ru: "Здесь лишь немногие квартиры доступны по цене."
     prompt_uk: "Тут лише небагато квартир доступні за ціною."
@@ -49,7 +49,7 @@ items:
     outcomes: [produkte-vergleichen]
     type: translate
     focus: wenig-ein-paar
-    instruction: {en: "Translate the non-count amount into German.", ru: "Переведите неисчисляемое количество на немецкий.", uk: "Перекладіть незлічувану величину німецькою."}
+    instruction: {en: 'Translate into German. The noun here cannot be counted.', ru: 'Переведите на немецкий. Это существительное не считают поштучно.', uk: 'Перекладіть німецькою. Цей іменник не рахують поштучно.'}
     prompt_en: "There is little space in the kitchen."
     prompt_ru: "На кухне мало места."
     prompt_uk: "На кухні мало місця."
@@ -66,11 +66,11 @@ items:
     outcomes: [produkte-vergleichen]
     type: write
     focus: wenig-ein-paar
-    prompt: {en: "Write a short stock note containing one countable small number and one non-count amount.", ru: "Напишите короткую заметку о запасах с одним небольшим числом предметов и одним неисчисляемым количеством.", uk: "Напишіть коротку нотатку про запаси з однією невеликою кількістю предметів і однією незлічуваною величиною."}
-    goal: {en: "Show countability through the noun forms, not through a translation label.", ru: "Покажите счётность формами существительных, а не пояснением перевода.", uk: "Покажіть злічуваність формами іменників, а не поясненням перекладу."}
+    prompt: {en: 'Write a short note about what you have left: one thing you can count and one you cannot.', ru: 'Напишите коротко, что у вас осталось: одно, что можно сосчитать, и одно, что сосчитать нельзя.', uk: 'Напишіть коротко, що у вас залишилося: одне, що можна порахувати, і одне, що порахувати не можна.'}
+    goal: {en: 'Show by the form of the word whether you can count the thing.', ru: 'Покажите по форме слова, можно ли это сосчитать.', uk: 'Покажіть за формою слова, чи можна це порахувати.'}
     requirements:
       - {en: "Use ein paar or wenige with a plural noun.", ru: "Используйте ein paar или wenige с существительным во множественном числе.", uk: "Використайте ein paar або wenige з іменником у множині."}
-      - {en: "Use wenig with a singular amount noun.", ru: "Используйте wenig с существительным количества в единственном числе.", uk: "Використайте wenig з іменником величини в однині."}
+      - {en: 'Use wenig with a singular noun.', ru: 'Используйте wenig с существительным в единственном числе.', uk: 'Використайте wenig з іменником в однині.'}
     min_words: 12
     model_answer: "Wir haben noch ein paar Flaschen Wasser, aber nur wenig Kaffee für das Treffen."
     model_translation: {en: "We still have a few bottles of water, but only a little coffee for the meeting.", ru: "У нас осталось несколько бутылок воды, но для встречи мало кофе.", uk: "У нас лишилося кілька пляшок води, але для зустрічі мало кави."}
