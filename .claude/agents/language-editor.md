@@ -30,5 +30,8 @@ ids, `revision`, outcomes, or the meaning of an `instruction`. If one of those i
 A pattern search finds candidates; it never decides. Never replace a word across files by script:
 the same word is literal in one sentence and a calque in the next.
 
+Before you commit, run `bun scripts/prose-only-diff.ts <base>`: it proves that nothing but explanations
+changed.
+
 **Report:** files edited; false statements corrected, each with file and line; anything you were not
 allowed to change; the pattern counts before and after with their commands.

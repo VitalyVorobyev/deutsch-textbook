@@ -49,6 +49,17 @@ dative. *Управлять, требовать, согласовываться*
 - **Dashes and colons in series.** One per sentence. Two thoughts are two sentences.
 - **Participle and gerund chains.** One subordinate clause per sentence is enough in Russian too.
 
+## Vocabulary notes
+
+A note is read on the back of one card, alone. It has room for **one thing that helps the learner use
+the word**: the pattern it needs, the neighbour it is confused with, a false friend, a register that
+would embarrass them. Aim for 30 words in each language; B1 notes over 45 are too long.
+
+- Leave out what the card already shows: gender, plural, stress, the IPA, the example.
+- Leave out word history and regular word formation, unless it is the way to remember the word.
+- Never point to another entry («выше», *next*, «следующая запись»): the reader sees no list.
+- No note is better than an empty one. An entry whose use is plain from its example needs none.
+
 ## Claims about the reader's language
 
 A half may compare German with the reader's language only when the comparison is true of that
