@@ -106,6 +106,32 @@ describe('statuses', () => {
   });
 });
 
+describe('the ledger as text', () => {
+  test('a note shared by many rows is stored once and reads back on every row', () => {
+    const shared = 'Explanations rewritten; read by an independent reader.';
+    const files = Array.from(
+      { length: 150 },
+      (_, n) => `content/${String(n).padStart(3, '0')}.yaml`,
+    );
+    const root = checkout(Object.fromEntries(files.map((file) => [file, file])));
+    for (const file of files)
+      recordReview(root, { file, state: 'claude-reviewed', by: 'Claude Code', note: shared });
+    recordReview(root, {
+      file: files[7]!,
+      state: 'claude-reviewed',
+      by: 'Claude Code',
+      note: 'Its own note.',
+    });
+
+    const text = readFileSync(join(root, REVIEW_LEDGER_FILE), 'utf8');
+    expect(text.split(shared)).toHaveLength(2);
+    // More references than the parser's default allows (100).
+    const notes = loadReviewLedger(root).entries.map((entry) => entry.note);
+    expect(notes.filter((note) => note === shared)).toHaveLength(149);
+    expect(notes[7]).toBe('Its own note.');
+  });
+});
+
 describe('ledger problems', () => {
   test('a row for a missing file, and two rows for one file', () => {
     const rev = blobRevision('a: 1\n');

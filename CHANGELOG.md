@@ -46,10 +46,14 @@ GitHub Release notes.
 
 ### Changed
 
-- **B1 explanations you can follow.** The explanation after an answer is rewritten in all 204 B1
-  exercise sets, in English, Russian and Ukrainian: first why the answer is right, then the likely
-  mistake, in ordinary grammar terms. Some thirty explanations stated something false and are
-  corrected.
+- **Translation exercises say which form they want.** Where German has two correct ways and the
+  exercise practises one — *uns* or *einander*, *brauchen nicht zu* or *müssen nicht*, *Futur I* or
+  the present — the instruction now names it.
+
+- **A2 and B1 explanations you can follow.** The explanation after an answer is rewritten in all A2
+  and B1 exercise sets, in English, Russian and Ukrainian: first why the answer is right, then the likely
+  mistake, in ordinary grammar terms. About seventy explanations stated something false and
+  are corrected.
 
 - **B1 word notes say one useful thing.** The note on the back of a B1 card used to be a paragraph of
   word history and pointers to other entries. In 48 decks it is now two or three plain sentences:
@@ -73,7 +77,7 @@ GitHub Release notes.
 
 ### Fixed
 
-- **Correct answers no longer marked wrong.** Ten B1 sentences now accept more correct German, such
+- **Correct answers no longer marked wrong.** About forty A2 and B1 sentences now accept more correct German, such
   as *Entweder wir lesen den Bericht …*, *Bei Fragen stehe ich Ihnen zur Verfügung* and *… gingen wir
   spazieren*.
 
