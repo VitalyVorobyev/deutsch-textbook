@@ -1,7 +1,7 @@
 # B2.10 application set: the same three competences in whole sentences and short texts, and
 # the unit's reading outcome in one item. No sentence repeats the core set.
 # The first translation grades trotz with a genitive inside a genitive (der Proteste vieler
-# Einwohner), the second the verb after dennoch, the third a passive after solange, the
+# Einwohner), the second, under the tag B1 gave it, the verb after dennoch, the third the choice between solange and bis, with a passive, the
 # fourth the present after seitdem, the fifth the Plusquamperfekt after nachdem under the
 # tag B1 gave it, which is the channel of the deepens edge to erfahrungen-erzaehlen.
 # Every translation names its connector, because obwohl, auch wenn, während and wenn would
@@ -33,17 +33,17 @@ items:
       - "Trotz der Proteste von vielen Einwohnern wurde das Hotel abgerissen."
       - "Trotz der Proteste vieler Einwohner ist das Hotel abgerissen worden."
       - "Trotz der Proteste vieler Einwohner wurde das alte Hotel abgerissen."
-    key_tokens: ["Trotz", "der", "vieler"]
+    key_tokens: ["Trotz", "der", "Proteste", "vieler", "Einwohner"]
     explain:
       en: "Two genitives follow each other: der Proteste after trotz, and vieler Einwohner for the people who protested. The verb comes straight after the whole group."
-      ru: "Здесь подряд два генитива: der Proteste после trotz и vieler Einwohner — чьи это были протесты. По-русски второй падеж такой же («многих жителей»), а первый другой: после «несмотря на» стоит винительный. Сразу за всей группой идёт глагол."
-      uk: "Тут поспіль два генітиви: der Proteste після trotz і vieler Einwohner — чиї це були протести. Українською другий відмінок такий самий («багатьох мешканців»), а перший інший: після «попри» стоїть знахідний. Одразу за всією групою йде дієслово."
+      ru: "Здесь подряд два генитива: der Proteste после trotz и vieler Einwohner — чьи это были протесты. «Многих жителей» и по-русски стоит в родительном, а вот «протесты» после «несмотря на» — в винительном. Сразу за всей группой идёт глагол."
+      uk: "Тут поспіль два генітиви: der Proteste після trotz і vieler Einwohner — чиї це були протести. «Багатьох мешканців» і українською стоїть у родовому, а от «протести» після «попри» — у знахідному. Одразу за всією групою йде дієслово."
       de: "Hier stehen zwei Genitive hintereinander: der Proteste nach trotz und vieler Einwohner für die Leute, die protestiert haben. Direkt nach der ganzen Gruppe kommt das Verb."
 
   - id: uebersetzen-dennoch-gelangweilt
     outcomes: [meinung-einraeumen]
     type: translate
-    focus: konzessiv-formen
+    focus: obwohl-trotzdem
     instruction:
       en: "Two sentences from a theatre review. Begin the second with dennoch; take das Stück, dauern and sich langweilen in the Perfekt."
       ru: "Два предложения из театральной рецензии. Второе начните с dennoch; возьмите das Stück, dauern и sich langweilen в перфекте."
@@ -108,8 +108,8 @@ items:
     correct: 1
     translation:
       en: "“Admittedly, the story is not new, and after the interval the evening gets a bit long. Nevertheless: I have never seen this play acted so well.” What does the critic think?"
-      ru: "«Конечно, история не новая, и после антракта вечер немного затягивается. И всё же: так хорошо сыгранной я эту пьесу ещё не видела». Что думает критик?"
-      uk: "«Звісно, історія не нова, і після антракту вечір трохи затягується. І все ж: так добре зіграною я цю п'єсу ще не бачила». Що думає критикиня?"
+      ru: "«Конечно, история не новая, и после антракта вечер немного затягивается. И всё же: такой хорошей игры в этой пьесе я ещё не видела». Что думает критик?"
+      uk: "«Звісно, історія не нова, і після антракту вечір трохи затягується. І все ж: такої доброї гри в цій п'єсі я ще не бачила». Що думає критикиня?"
     explain:
       en: "Zugegeben introduces what speaks against the evening. The verdict stands after dennoch, and it is praise. If it were the other way round, the text would first praise the acting and then object with allerdings."
       ru: "После Zugegeben названо то, что говорит против спектакля. Вывод стоит после dennoch, и это похвала. Будь всё наоборот, сначала похвалили бы актёров, а потом возразили бы: allerdings …"
@@ -121,10 +121,10 @@ items:
     type: translate
     focus: temporal-konjunktion
     instruction:
-      en: "A notice at the museum: begin with solange and use the passive. Take umbauen, die Bilder and hängen."
-      ru: "Объявление в музее: начните с solange и используйте пассив. Возьмите umbauen, die Bilder и hängen."
-      uk: "Оголошення в музеї: почніть із solange і вживайте пасив. Візьміть umbauen, die Bilder і hängen."
-      de: "Ein Hinweis im Museum: Beginn mit solange und nimm das Passiv. Dazu umbauen, die Bilder und hängen."
+      en: "A notice at the museum: begin with the conjunction, solange or bis, and use the passive. Take umbauen, die Bilder and hängen."
+      ru: "Объявление в музее: начните с союза (solange или bis?) и используйте пассив. Возьмите umbauen, die Bilder и hängen."
+      uk: "Оголошення в музеї: почніть зі сполучника (solange чи bis?) і вживайте пасив. Візьміть umbauen, die Bilder і hängen."
+      de: "Ein Hinweis im Museum: Beginn mit der Konjunktion (solange oder bis?) und nimm das Passiv. Dazu umbauen, die Bilder und hängen."
     prompt_en: "As long as the museum is being rebuilt, the pictures are hanging in the town hall."
     prompt_ru: "Пока музей перестраивают, картины висят в ратуше."
     prompt_uk: "Поки музей перебудовують, картини висять у ратуші."
@@ -134,10 +134,10 @@ items:
       - "Solange das Museum umgebaut wird, sind die Bilder im Rathaus."
     key_tokens: ["Solange", "umgebaut", "wird"]
     explain:
-      en: "The rebuilding and the hanging last equally long, so solange. In the passive clause wird comes last, and ge- stands between um and baut: umgebaut wird."
+      en: "The rebuilding and the hanging last equally long, so solange; bis would name the moment when the rebuilding starts. In the passive clause wird comes last, and ge- stands between um and baut: umgebaut wird."
       ru: "Перестройка идёт, и всё это время картины висят в другом месте, поэтому solange, а не bis. В придаточном с пассивом последним стоит wird: umgebaut wird."
       uk: "Перебудова триває, і весь цей час картини висять в іншому місці, тому solange, а не bis. У підрядному з пасивом останнім стоїть wird: umgebaut wird."
-      de: "Der Umbau dauert genauso lange wie das Hängen im Rathaus, deshalb solange. Im Nebensatz mit Passiv steht wird ganz am Ende: umgebaut wird."
+      de: "Der Umbau dauert genauso lange wie das Hängen im Rathaus, deshalb solange und nicht bis. Im Nebensatz mit Passiv steht wird ganz am Ende: umgebaut wird."
 
   - id: uebersetzen-seitdem-kino-offen
     outcomes: [ort-werk-vorstellen]
@@ -158,6 +158,7 @@ items:
       - "Seitdem das alte Kino wieder geöffnet ist, gehen wir jede Woche dorthin."
       - "Seitdem das alte Kino wieder geöffnet ist, gehen wir jede Woche dahin."
       - "Seit das alte Kino wieder geöffnet ist, gehen wir jede Woche dorthin."
+      - "Seit das alte Kino wieder geöffnet hat, gehen wir jede Woche hin."
       - "Seitdem das alte Kino wieder geöffnet ist, gehen wir dort jede Woche hin."
       - "Seitdem das alte Kino wieder geöffnet ist, gehen wir da jede Woche hin."
       - "Seitdem das alte Kino wieder geöffnet ist, gehen wir wöchentlich hin."
