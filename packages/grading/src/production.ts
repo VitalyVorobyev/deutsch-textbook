@@ -11,6 +11,7 @@
  *  1. A one-token near-miss outside the graded tokens is a spelling slip: the learner
  *     sees the correction, the attempt scores correct, and no focus error is logged.
  *     `Ich kann gut schimmen` is a typo, not a broken Satzklammer.
+ *     A figure is never a typo: `8` for `9` is another number.
  *  2. A real error is attributed to the item's `focus` tag only when a token that tag
  *     actually grades is one of the tokens that diverged. Otherwise the attempt is
  *     logged wrong but *unattributed*: an honest gap beats a false signal.
@@ -437,6 +438,7 @@ export function gradeTranslation(given: string, spec: TranslationSpec): Translat
     isGradedAt(graded, tokens, heads, i);
 
   // Rule 1 — a single slipped token, in any of the accepted renderings.
+  let wrongFigure = false;
   for (const candidate of candidates) {
     const want = tokenize(candidate);
     const givenTokens = tokenize(respellLike(given, candidate));
@@ -452,11 +454,19 @@ export function gradeTranslation(given: string, spec: TranslationSpec): Translat
     const expected = want[at]!;
     const typed = givenTokens[at]!;
     if (isGraded(want, sentenceInitialIndices(candidate), at)) continue; // a token this item grades is never forgiven
+    if (/\d/.test(typed + expected)) {
+      // `8` for `9` is one character off and another number: a figure is never a typo.
+      wrongFigure = true;
+      continue;
+    }
     if (isFunctionWordSwap(typed, expected)) continue; // den for dem is a choice, not a slip
     if (!isOneEdit(typed, expected)) continue;
 
     return { kind: 'spelling', correction: { given: typed, expected } };
   }
+
+  // The number is all that is wrong, and the item does not grade it: nothing for a tag to own.
+  if (wrongFigure) return { kind: 'wrong' };
 
   // Rule 2 — a real error. Blame the item's tag only if a token that tag grades is
   // among the ones that actually diverged.

@@ -5,7 +5,7 @@
  */
 import { describe, expect, test } from 'bun:test';
 import { answerMatches } from '@da/grading/cloze';
-import { gradeTranslation, spelledLikeItem } from '@da/grading/production';
+import { gradeTranslation, isOneEdit, spelledLikeItem } from '@da/grading/production';
 
 const kind = (given: string, answer: string) => gradeTranslation(given, { answer }).kind;
 
@@ -37,6 +37,61 @@ describe('a cardinal in figures or in words', () => {
   test('another number fails', () => {
     expect(kind('Ich stehe um 8 Uhr auf.', 'Ich stehe um neun Uhr auf.')).toBe('wrong');
     expect(kind('Von 6 bis 8.', 'Von acht bis sechs.')).toBe('wrong');
+  });
+
+  test('a wrong figure is never a typo, and no tag is charged for it', () => {
+    const wrong = { kind: 'wrong' as const };
+    const appointment = {
+      answer: 'Der Termin ist am Freitag um 9 Uhr.',
+      accept: ['Am Freitag um neun Uhr ist der Termin.'],
+      focus: 'um-am-zeit',
+      keyTokens: ['am', 'um'],
+    };
+    expect(gradeTranslation('Der Termin ist am Freitag um 8 Uhr.', appointment)).toEqual(wrong);
+    expect(gradeTranslation('Der Termin ist am Freitag um 19 Uhr.', appointment)).toEqual(wrong);
+    // Nothing pinned would otherwise charge every miss to the tag.
+    expect(
+      gradeTranslation('Der Termin ist am Freitag um 8 Uhr.', {
+        ...appointment,
+        keyTokens: undefined,
+      }),
+    ).toEqual(wrong);
+    // The preposition is still the tag's, and a slip in a word is still a slip.
+    expect(gradeTranslation('Der Termin ist am Freitag im 9 Uhr.', appointment)).toEqual({
+      kind: 'wrong',
+      focus: 'um-am-zeit',
+    });
+    expect(gradeTranslation('Der Termn ist am Freitag um neun Uhr.', appointment).kind).toBe(
+      'spelling',
+    );
+  });
+
+  test('a wrong figure the item pins is charged, because the item says so', () => {
+    const spec = {
+      answer: 'Mit 18 hat sie den Führerschein gemacht.',
+      focus: 'zeitgrenzen-mit-zwischen',
+      keyTokens: ['Mit', '18'],
+    };
+    expect(gradeTranslation('Mit 17 hat sie den Führerschein gemacht.', spec)).toEqual({
+      kind: 'wrong',
+      focus: 'zeitgrenzen-mit-zwischen',
+    });
+  });
+
+  test('no number word is one edit from another, so a wrong one is never forgiven', () => {
+    const units = 'ein zwei drei vier fünf sechs sieben acht neun'.split(' ');
+    const teens = 'zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn';
+    const tens = 'zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split(' ');
+    const words = [
+      'null',
+      ...units,
+      ...teens.split(' '),
+      ...tens.flatMap((ten) => [ten, ...units.map((unit) => `${unit}und${ten}`)]),
+      'hundert',
+    ];
+    expect(words.length).toBe(101);
+    const close = words.flatMap((a, i) => words.slice(i + 1).filter((b) => isOneEdit(a, b)));
+    expect(close).toEqual([]);
   });
 
   test('an article is not the figure 1', () => {
