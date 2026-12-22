@@ -1,0 +1,302 @@
+# B2.12 core set: a condition as clause, exception or noun group; the wo- and da-words that
+# open or announce a clause; verbs whose preposition changes the meaning.
+# falls against wenn is B1's and is not graded here. Where two connectors would both be
+# correct, the instruction gives a word list and says which sentence is the requirement and
+# which the mere possibility.
+topic: reisen-mobilitaet
+role: practice
+stage: geruest
+activity: core
+title:
+  en: "Practice — sofern, es sei denn, andernfalls, bei, and the words with wo- and da-"
+  ru: "Практика — sofern, es sei denn, andernfalls, bei и слова с wo- и da-"
+  uk: "Практика — sofern, es sei denn, andernfalls, bei та слова з wo- і da-"
+  de: "Übung — sofern, es sei denn, andernfalls, bei und die Wörter mit wo- und da-"
+items:
+  - id: mc-es-sei-denn-bedeutung
+    outcomes: [reiseplan-bedingungen]
+    type: mc
+    focus: konditional-formen
+    instruction:
+      en: "Which sentence means the same?"
+      ru: "Какое предложение значит то же самое?"
+      uk: "Яке речення означає те саме?"
+      de: "Welcher Satz bedeutet dasselbe?"
+    prompt: "Wir grillen am Samstag auf dem Balkon, es sei denn, die Nachbarn sind dagegen."
+    options:
+      - "Wir grillen am Samstag auf dem Balkon, wenn die Nachbarn nicht dagegen sind."
+      - "Wir grillen am Samstag auf dem Balkon, auch wenn die Nachbarn dagegen sind."
+      - "Wir grillen am Samstag nur auf dem Balkon, wenn die Nachbarn dagegen sind."
+    correct: 0
+    explain:
+      en: "es sei denn names the one case in which the plan is off, just like \"unless\". So the same thought with wenn needs a nicht: wenn die Nachbarn nicht dagegen sind. auch wenn would mean that the neighbours' opinion makes no difference."
+      ru: "es sei denn называет единственный случай, когда план отменяется. То же самое с wenn требует отрицания: wenn die Nachbarn nicht dagegen sind. auch wenn значило бы, что мнение соседей ничего не меняет."
+      uk: "es sei denn називає єдиний випадок, коли план скасовується. Те саме з wenn потребує заперечення: wenn die Nachbarn nicht dagegen sind. auch wenn означало б, що думка сусідів нічого не змінює."
+      de: "es sei denn nennt den einen Fall, in dem der Plan nicht gilt. Mit wenn braucht derselbe Gedanke ein nicht: wenn die Nachbarn nicht dagegen sind. auch wenn würde heißen, dass die Meinung der Nachbarn nichts ändert."
+
+  - id: match-ausdruck-bedeutung
+    outcomes: [reiseplan-bedingungen]
+    type: match
+    focus: konditional-formen
+    instruction:
+      en: "Match each expression with the meaning."
+      ru: "Соедините выражение со значением."
+      uk: "З'єднайте вислів зі значенням."
+      de: "Ordne jedem Ausdruck die Bedeutung zu."
+    pairs:
+      - { left: "sofern", right: "nur wenn" }
+      - { left: "es sei denn", right: "außer wenn" }
+      - { left: "andernfalls", right: "sonst" }
+      - { left: "falls", right: "für den Fall, dass" }
+    explain:
+      en: "sofern and es sei denn are opposites. sofern names what must be there, es sei denn what must not happen. andernfalls refers to the sentence before it: if that does not happen, then …"
+      ru: "sofern и es sei denn противоположны: первое называет то, что должно быть, второе — то, чего быть не должно. andernfalls относится к предыдущему предложению: если этого не произойдёт, то…"
+      uk: "sofern і es sei denn протилежні: перше називає те, що має бути, друге — те, чого бути не повинно. andernfalls стосується попереднього речення: якщо цього не станеться, то…"
+      de: "sofern und es sei denn sind Gegensätze: sofern nennt, was da sein muss, es sei denn, was nicht passieren darf. andernfalls bezieht sich auf den Satz davor: Wenn das nicht passiert, dann …"
+
+  - id: cloze-mietwagen-regeln
+    outcomes: [reiseplan-bedingungen]
+    type: cloze
+    focus: konditional-formen
+    instruction:
+      en: "Rules of a car hire firm. Use andernfalls, es sei denn, falls and sofern, each once. The first sentence names a requirement, the third only something that might happen."
+      ru: "Правила проката автомобилей. Используйте andernfalls, es sei denn, falls и sofern, каждое один раз. В первом предложении названо обязательное условие, в третьем — то, что лишь может случиться."
+      uk: "Правила прокату автомобілів. Ужийте andernfalls, es sei denn, falls і sofern, кожне один раз. У першому реченні названо обов'язкову умову, у третьому — те, що лише може статися."
+      de: "Regeln einer Autovermietung. Nimm andernfalls, es sei denn, falls und sofern, jeden Ausdruck einmal. Der erste Satz nennt eine Voraussetzung, der dritte nur etwas, was vielleicht passiert."
+    text: "Wir vermieten Ihnen den Wagen, {{sofern}} Sie seit mindestens einem Jahr den Führerschein haben. Sie können ihn jeden Tag bis 18 Uhr zurückbringen, {{es sei denn}}, es ist Feiertag. Rufen Sie uns bitte an, {{falls}} Sie sich verspäten. {{Andernfalls}} müssen wir einen ganzen Tag mehr berechnen."
+    translation:
+      en: "We will hire the car out to you provided you have had your driving licence for at least a year. You can return it every day until 6 p.m. unless it is a public holiday. Please call us in case you are going to be late. Otherwise we will have to charge you a whole extra day."
+      ru: "Мы сдадим вам машину при условии, что права у вас не меньше года. Вернуть её можно в любой день до 18 часов, если это не праздник. Позвоните нам, если вдруг будете опаздывать. Иначе нам придётся взять плату ещё за целый день."
+      uk: "Ми здамо вам машину за умови, що права у вас щонайменше рік. Повернути її можна будь-якого дня до 18-ї години, хіба що це свято. Зателефонуйте нам, якщо раптом запізнюватиметеся. Інакше нам доведеться взяти плату ще за цілий день."
+    explain:
+      en: "No licence, no car: that is sofern. The holiday is the exception to \"every day\", so es sei denn, and the comma after the gap shows it as well. Being late may or may not happen: falls. Before the verb müssen only andernfalls fits, because it is an adverb and fills position 1."
+      ru: "Без прав машину не дадут — это sofern. Праздник — исключение из «каждый день», значит es sei denn; на это указывает и запятая после пропуска. Опоздание лишь возможно: falls. А перед глаголом müssen подходит только наречие andernfalls, оно занимает первую позицию."
+      uk: "Без прав машину не дадуть — це sofern. Свято — виняток із «кожен день», отже es sei denn; на це вказує і кома після пропуску. Запізнення лише можливе: falls. А перед дієсловом müssen підходить тільки прислівник andernfalls, він займає першу позицію."
+      de: "Ohne Führerschein kein Wagen: sofern. Der Feiertag ist die Ausnahme von „jeden Tag“, also es sei denn; das zeigt auch das Komma nach der Lücke. Die Verspätung ist nur möglich: falls. Vor dem Verb müssen passt nur andernfalls, denn es ist ein Adverb und steht auf Position 1."
+
+  - id: cloze-satz-einsetzen
+    outcomes: [reiseplan-bedingungen]
+    type: cloze
+    focus: konditional-formen
+    instruction:
+      en: "Put the sentence in brackets after the word that is given. Does the word order change?"
+      ru: "Поставьте предложение из скобок после данного слова. Меняется ли порядок слов?"
+      uk: "Поставте речення з дужок після поданого слова. Чи змінюється порядок слів?"
+      de: "Setz den Satz aus der Klammer hinter das Wort, das schon dasteht. Ändert sich die Wortstellung?"
+    text: "Wir schaffen die Strecke an einem Tag, sofern {{wir früh losfahren}}. (Wir fahren früh los.) Mira sitzt gern hinten, es sei denn, {{die Straße ist kurvig}}. (Die Straße ist kurvig.) Wir müssen vor acht da sein. Andernfalls {{ist die Rezeption geschlossen}}. (Die Rezeption ist geschlossen.)"
+    translation:
+      en: "We can do the distance in one day provided we set off early. Mira likes sitting in the back unless the road is winding. We have to be there before eight. Otherwise reception will be closed."
+      ru: "Мы проедем этот путь за день, если рано выедем. Мира любит сидеть сзади, если только дорога не петляет. Нам нужно быть там до восьми. Иначе стойка регистрации закроется."
+      uk: "Ми здолаємо цей шлях за день, якщо рано виїдемо. Міра любить сидіти ззаду, хіба що дорога звивиста. Нам треба бути там до восьмої. Інакше стійка реєстрації зачиниться."
+    explain:
+      en: "Three words, three orders. sofern sends the verb to the end: losfahren in one word. After es sei denn nothing changes, a main clause follows. andernfalls fills position 1, so ist comes before the subject."
+      ru: "Три слова — три порядка. После sofern глагол уходит в конец, losfahren пишется слитно. После es sei denn ничего не меняется: идёт главное предложение. andernfalls занимает первую позицию, поэтому ist стоит перед подлежащим."
+      uk: "Три слова — три порядки. Після sofern дієслово йде в кінець, losfahren пишеться разом. Після es sei denn нічого не змінюється: іде головне речення. andernfalls займає першу позицію, тому ist стоїть перед підметом."
+      de: "Drei Wörter, drei Stellungen. Nach sofern steht das Verb am Ende, losfahren in einem Wort. Nach es sei denn ändert sich nichts, es folgt ein Hauptsatz. andernfalls steht auf Position 1, deshalb kommt ist vor dem Subjekt."
+
+  - id: uebersetzen-zu-fuss-es-sei-denn
+    outcomes: [reiseplan-bedingungen]
+    type: translate
+    focus: konditional-formen
+    instruction:
+      en: "You are talking to a friend (du). Use es sei denn; take zu Fuß gehen and müde sein."
+      ru: "Вы говорите с подругой (du). Используйте es sei denn; возьмите zu Fuß gehen и müde sein."
+      uk: "Ви говорите з подругою (du). Ужийте es sei denn; візьміть zu Fuß gehen і müde sein."
+      de: "Du sprichst mit einer Freundin (du). Nimm es sei denn, dazu zu Fuß gehen und müde sein."
+    prompt_en: "We'll go on foot unless you're tired."
+    prompt_ru: "Мы пойдём пешком, если только ты не устала."
+    prompt_uk: "Ми підемо пішки, хіба що ти втомилася."
+    answer: "Wir gehen zu Fuß, es sei denn, du bist müde."
+    accept:
+      - "Wir gehen zu Fuß, es sei denn, dass du müde bist."
+      - "Wir werden zu Fuß gehen, es sei denn, du bist müde."
+      - "Wir werden zu Fuß gehen, es sei denn, dass du müde bist."
+    key_tokens: ["sei", "denn", "bist", "müde"]
+    explain:
+      en: "Being tired is the exception, and it is stated without nicht: \"unless\" has the negative inside it, and so does es sei denn. The verb stays in second position: du bist müde. With es sei denn, dass it would go to the end."
+      ru: "Усталость — это исключение, и называют её без отрицания: du bist müde. Русское «не» из «если только ты не устала» уже заключено в es sei denn. С nicht получилось бы наоборот: пешком пойдём всегда, кроме случая, когда ты бодра."
+      uk: "Втома — це виняток, і називають її без заперечення: du bist müde. «Хіба що» і es sei denn будують речення однаково. З nicht вийшло б навпаки: пішки підемо завжди, крім випадку, коли ти бадьора."
+      de: "Müde sein ist hier die Ausnahme, und sie steht ohne nicht: du bist müde. Das Verb bleibt auf Position 2. Nur nach es sei denn, dass steht es am Ende."
+
+  - id: table-wenn-wird-bei
+    outcomes: [reiseplan-bedingungen]
+    type: table
+    focus: konditional-bei
+    title: "Dieselbe Bedingung, kürzer gesagt"
+    instruction:
+      en: "Turn the clause into a group with bei. The words for it are in brackets."
+      ru: "Превратите придаточное в группу с bei. Слова для неё даны в скобках."
+      uk: "Перетворіть підрядне на групу з bei. Слова для неї подано в дужках."
+      de: "Mach aus dem Nebensatz eine Gruppe mit bei. Die Wörter dafür stehen in Klammern."
+    columns: ["mit bei"]
+    rows:
+      - label: "wenn der Zug Verspätung hat (Verspätung)"
+        cells: [{ answer: "bei Verspätung", given: true }]
+      - label: "wenn der Verkehr dicht ist (dicht, der Verkehr)"
+        cells: [{ answer: "bei dichtem Verkehr" }]
+      - label: "wenn die Straße glatt ist (glatt, die Straße)"
+        cells: [{ answer: "bei glatter Straße" }]
+      - label: "wenn es einen Streik gibt (ein, der Streik)"
+        cells: [{ answer: "bei einem Streik" }]
+      - label: "wenn man einsteigt (das Einsteigen)"
+        cells: [{ answer: "beim Einsteigen", accept: ["bei dem Einsteigen"] }]
+      - label: "wenn die Bremsen kaputt sind (kaputt, Bremsen)"
+        cells: [{ answer: "bei kaputten Bremsen" }]
+    explain:
+      en: "bei always has the dative. Without an article the adjective shows it: -em for der Verkehr, -er for die Straße, -en in the plural. The verb einsteigen becomes a noun with a capital letter, and bei dem shrinks to beim."
+      ru: "После bei всегда дательный падеж. Артикля нет, поэтому его показывает прилагательное: -em у der Verkehr, -er у die Straße, -en во множественном числе. Глагол einsteigen становится существительным с большой буквы, а bei dem сливается в beim."
+      uk: "Після bei завжди давальний відмінок. Артикля немає, тому його показує прикметник: -em у der Verkehr, -er у die Straße, -en у множині. Дієслово einsteigen стає іменником з великої літери, а bei dem зливається в beim."
+      de: "Nach bei steht immer der Dativ. Ohne Artikel zeigt ihn das Adjektiv: -em bei der Verkehr, -er bei die Straße, -en im Plural. Aus einsteigen wird ein Nomen mit großem Anfangsbuchstaben, und bei dem wird zu beim."
+
+  - id: uebersetzen-bei-dichtem-nebel
+    outcomes: [reiseplan-bedingungen]
+    type: translate
+    focus: konditional-bei
+    instruction:
+      en: "Say it briefly, without wenn. Take dichter Nebel, der Flughafen and geschlossen bleiben."
+      ru: "Скажите коротко, без wenn. Возьмите dichter Nebel, der Flughafen и geschlossen bleiben."
+      uk: "Скажіть коротко, без wenn. Візьміть dichter Nebel, der Flughafen і geschlossen bleiben."
+      de: "Sag es kurz, ohne wenn. Nimm dichter Nebel, der Flughafen und geschlossen bleiben."
+    prompt_en: "The airport stays closed in thick fog."
+    prompt_ru: "В густой туман аэропорт остаётся закрытым."
+    prompt_uk: "У густий туман аеропорт залишається зачиненим."
+    answer: "Bei dichtem Nebel bleibt der Flughafen geschlossen."
+    accept:
+      - "Der Flughafen bleibt bei dichtem Nebel geschlossen."
+    key_tokens: ["dichtem", "Nebel"]
+    explain:
+      en: "English says \"in thick fog\", German bei dichtem Nebel: the fog is the condition, not a place. There is no article, so the adjective shows the dative with -em."
+      ru: "«В густой туман» — условие, а не место, поэтому не in, а bei. Артикля нет, и дательный падеж виден по прилагательному: dichtem."
+      uk: "«У густий туман» — умова, а не місце, тому не in, а bei. Артикля немає, і давальний відмінок видно з прикметника: dichtem."
+      de: "Der Nebel ist hier eine Bedingung und kein Ort, deshalb bei und nicht in. Ein Artikel fehlt, also zeigt das Adjektiv den Dativ: dichtem."
+
+  - id: mc-worueber-beschwert
+    outcomes: [foermliche-beschwerde-schreiben]
+    type: mc
+    focus: wo-da-satz
+    instruction:
+      en: "The manager wants to know the reason for the complaints."
+      ru: "Начальник хочет узнать причину жалоб."
+      uk: "Начальник хоче дізнатися причину скарг."
+      de: "Der Chef möchte den Grund für die Beschwerden wissen."
+    prompt: "Schreiben Sie mir bitte, … sich die Fahrgäste beschwert haben."
+    options: ["darüber", "was", "worüber"]
+    correct: 2
+    translation:
+      en: "Please write to me what the passengers complained about."
+      ru: "Напишите мне, пожалуйста, на что жаловались пассажиры."
+      uk: "Напишіть мені, будь ласка, на що скаржилися пасажири."
+    explain:
+      en: "The clause is a question inside another sentence: Worüber haben sie sich beschwert? sich beschweren needs its preposition über, and it joins the question word at the front. darüber answers instead of asking: Sie haben sich darüber beschwert."
+      ru: "Это вопрос внутри другого предложения: Worüber haben sie sich beschwert? Предлог über здесь обязателен и сливается с вопросительным словом. darüber не спрашивает, а отвечает: Sie haben sich darüber beschwert. Просто was без предлога не хватает."
+      uk: "Це запитання всередині іншого речення: Worüber haben sie sich beschwert? Прийменник über тут обов'язковий і зливається з питальним словом. darüber не питає, а відповідає: Sie haben sich darüber beschwert. Самого was без прийменника замало."
+      de: "Hier steckt eine Frage in einem anderen Satz: Worüber haben sie sich beschwert? sich beschweren braucht die Präposition über, und sie steht vorn im Fragewort. darüber fragt nicht, sondern antwortet: Sie haben sich darüber beschwert."
+
+  - id: cloze-da-woerter-ankuendigen
+    outcomes: [reiseplan-bedingungen]
+    type: cloze
+    focus: wo-da-satz
+    instruction:
+      en: "Which da-word announces the clause? The verb in brackets decides."
+      ru: "Какое слово с da- вводит придаточное? Это решает глагол в скобках."
+      uk: "Яке слово з da- вводить підрядне? Це вирішує дієслово в дужках."
+      de: "Welches da-Wort kündigt den Satz an? Das Verb in der Klammer entscheidet."
+    text: "Wie viele Zelte wir brauchen, hängt {{davon}} ab, wer alles mitkommt. (abhängen) Mir kommt es vor allem {{darauf}} an, dass wir niemanden vergessen. (ankommen) Denkt bitte {{daran}}, wie schwer so ein Rucksack nach drei Stunden wird. (denken) Und wir müssen {{damit}} rechnen, dass es nachts kalt wird. (rechnen)"
+    translation:
+      en: "How many tents we need depends on who is coming. What matters most to me is that we don't forget anyone. Please think of how heavy a rucksack like that gets after three hours. And we have to expect it to get cold at night."
+      ru: "Сколько палаток нам нужно, зависит от того, кто поедет. Для меня самое главное, чтобы мы никого не забыли. Подумайте о том, каким тяжёлым становится такой рюкзак через три часа. И нужно быть готовыми к тому, что ночью похолодает."
+      uk: "Скільки наметів нам потрібно, залежить від того, хто поїде. Для мене найголовніше, щоб ми нікого не забули. Подумайте про те, яким важким стає такий рюкзак за три години. І треба бути готовими до того, що вночі похолодає."
+    explain:
+      en: "Take the verb's own preposition and put da- in front: abhängen von, ankommen auf, denken an, rechnen mit. Before a vowel an r slips in: da-r-auf, da-r-an. None of these four verbs can do without the word when a clause follows."
+      ru: "Возьмите предлог самого глагола и поставьте перед ним da-: abhängen von, ankommen auf, denken an, rechnen mit. Перед гласной вставляется r: darauf, daran. Русские предлоги тут не помогут: «думать о», но denken an, «рассчитывать на», но rechnen mit."
+      uk: "Візьміть прийменник самого дієслова й поставте перед ним da-: abhängen von, ankommen auf, denken an, rechnen mit. Перед голосною вставляється r: darauf, daran. Українські прийменники тут не допоможуть: «думати про», але denken an, «розраховувати на», але rechnen mit."
+      de: "Nimm die Präposition des Verbs und setz da- davor: abhängen von, ankommen auf, denken an, rechnen mit. Vor einem Vokal kommt ein r dazu: darauf, daran. Bei diesen vier Verben muss das da-Wort stehen, wenn ein Satz folgt."
+
+  - id: cloze-sache-oder-person-indirekt
+    outcomes: [reiseplan-bedingungen]
+    type: cloze
+    focus: wo-da-satz
+    instruction:
+      en: "Complete the indirect questions. Thing or person? The verbs are in brackets."
+      ru: "Дополните косвенные вопросы. О вещи речь или о человеке? Глаголы даны в скобках."
+      uk: "Доповніть непрямі запитання. Ідеться про річ чи про людину? Дієслова подано в дужках."
+      de: "Ergänze die indirekten Fragen. Sache oder Person? Die Verben stehen in Klammern."
+    text: "Alle sitzen schon im Bus. Ich frage mich, {{auf wen}} wir noch warten. Fehlt denn jemand? (warten) – Die Durchsage war zu leise. Hast du verstanden, {{worum}} es ging? (es geht um) – Erzählt mir bitte, {{woran}} ihr euch heute noch erinnert. War es das Essen oder die Landschaft? (sich erinnern)"
+    translation:
+      en: "Everyone is already on the bus. I wonder who we are still waiting for. Is anyone missing? – The announcement was too quiet. Did you understand what it was about? – Please tell me what you still remember today. Was it the food or the scenery?"
+      ru: "Все уже сидят в автобусе. Интересно, кого мы ещё ждём. Разве кого-то нет? – Объявление было слишком тихим. Ты понял, о чём шла речь? – Расскажите мне, что вам запомнилось до сих пор. Еда или пейзажи?"
+      uk: "Усі вже сидять в автобусі. Цікаво, на кого ми ще чекаємо. Хіба когось немає? – Оголошення було надто тихе. Ти зрозумів, про що йшлося? – Розкажіть мені, що вам запам'яталося досі. Їжа чи краєвиди?"
+    explain:
+      en: "Fehlt denn jemand? asks for a person, so two words: auf wen. The announcement and the memories are things, so one word: um becomes worum, an becomes woran."
+      ru: "Fehlt denn jemand? — речь о человеке, поэтому два слова: auf wen. Объявление и воспоминания — о вещах, поэтому одно слово: um даёт worum, an даёт woran."
+      uk: "Fehlt denn jemand? — ідеться про людину, тому два слова: auf wen. Оголошення і спогади — про речі, тому одне слово: um дає worum, an дає woran."
+      de: "Fehlt denn jemand? fragt nach einer Person, also zwei Wörter: auf wen. Die Durchsage und die Erinnerungen sind Sachen, also ein Wort: aus um wird worum, aus an wird woran."
+
+  - id: uebersetzen-davon-ob
+    outcomes: [reiseplan-bedingungen]
+    type: translate
+    focus: wo-da-satz
+    instruction:
+      en: "Begin with Das. Take abhängen, das Wetter, gut and bleiben."
+      ru: "Начните с Das. Возьмите abhängen, das Wetter, gut и bleiben."
+      uk: "Почніть із Das. Візьміть abhängen, das Wetter, gut і bleiben."
+      de: "Beginn mit Das. Nimm abhängen, das Wetter, gut und bleiben."
+    prompt_en: "That depends on whether the weather stays good."
+    prompt_ru: "Это зависит от того, останется ли погода хорошей."
+    prompt_uk: "Це залежить від того, чи погода залишиться гарною."
+    answer: "Das hängt davon ab, ob das Wetter gut bleibt."
+    accept:
+      - "Das hängt davon ab, ob das Wetter gut bleiben wird."
+      - "Das hängt davon ab, ob das Wetter weiter gut bleibt."
+      - "Das hängt davon ab, ob das Wetter weiterhin gut bleibt."
+    key_tokens: ["davon", "ob", "bleibt"]
+    explain:
+      en: "\"On whether\" becomes davon … ob: davon stays in the first clause before ab, then comes the comma. wenn would be wrong, because the question behind it is yes or no: does the weather stay good?"
+      ru: "«От того» — это davon, оно стоит перед ab, а после запятой идёт ob: русское «ли». wenn здесь неправильно, ведь за этим вопрос с ответом «да» или «нет»."
+      uk: "«Від того» — це davon, воно стоїть перед ab, а після коми йде ob: українське «чи». wenn тут неправильне, адже за цим запитання з відповіддю «так» або «ні»."
+      de: "davon steht im Hauptsatz vor ab und kündigt den Satz an. Die Frage dahinter heißt: Bleibt das Wetter gut, ja oder nein? Deshalb folgt ob und nicht wenn."
+
+  - id: cloze-bestehen-freuen
+    outcomes: [reiseerfahrung-vortragen]
+    type: cloze
+    focus: verb-praeposition-b1
+    instruction:
+      en: "Which preposition fits the meaning? Use auf, aus or über."
+      ru: "Какой предлог подходит по смыслу? Используйте auf, aus или über."
+      uk: "Який прийменник підходить за змістом? Ужийте auf, aus або über."
+      de: "Welche Präposition passt zur Bedeutung? Nimm auf, aus oder über."
+    text: "Unsere Gruppe besteht {{aus}} zwölf Personen, und wir kommen aus fünf Ländern. Die Reiseleiterin besteht {{auf}} Pünktlichkeit und wartet auf niemanden. Übermorgen fahren wir nach Krakau, und alle freuen sich schon {{auf}} die Altstadt. Heute kam deine Nachricht. Ich habe mich sehr {{über}} deine lieben Worte gefreut."
+    translation:
+      en: "Our group consists of twelve people, and we come from five countries. The tour guide insists on punctuality and waits for nobody. The day after tomorrow we're going to Kraków, and everyone is already looking forward to the old town. Your message came today. I was very happy about your kind words."
+      ru: "Наша группа состоит из двенадцати человек, и приехали мы из пяти стран. Экскурсовод требует пунктуальности и никого не ждёт. Послезавтра мы едем в Краков, и все уже предвкушают прогулку по старому городу. Сегодня пришло твоё сообщение. Я очень обрадовался твоим тёплым словам."
+      uk: "Наша група складається з дванадцяти осіб, і приїхали ми з п'яти країн. Екскурсоводка вимагає пунктуальності й ні на кого не чекає. Післязавтра ми їдемо до Кракова, і всі вже з радістю чекають на прогулянку старим містом. Сьогодні прийшло твоє повідомлення. Я дуже зрадів твоїм теплим словам."
+    explain:
+      en: "bestehen aus lists the parts, bestehen auf insists. The old town is still to come, so sich freuen auf; the message has arrived, so sich freuen über."
+      ru: "bestehen aus — состоять из, bestehen auf — настаивать на. Старый город ещё впереди: sich freuen auf. Сообщение уже пришло: sich freuen über."
+      uk: "bestehen aus — складатися з, bestehen auf — наполягати на. Старе місто ще попереду: sich freuen auf. Повідомлення вже прийшло: sich freuen über."
+      de: "bestehen aus nennt die Teile, bestehen auf eine Forderung. Die Altstadt kommt erst noch: sich freuen auf. Die Nachricht ist schon da: sich freuen über."
+
+  - id: mc-beschweren-bei-ueber
+    outcomes: [foermliche-beschwerde-schreiben]
+    type: mc
+    focus: verb-praeposition-b1
+    instruction:
+      en: "Who hears the complaint, and what is it about? Choose the correct continuation."
+      ru: "Кто выслушивает жалобу и на что жалуются? Выберите правильное продолжение."
+      uk: "Хто вислуховує скаргу і на що скаржаться? Виберіть правильне продовження."
+      de: "Wer hört die Beschwerde, und worum geht es? Wähl die richtige Fortsetzung."
+    prompt: "Eine Frau in der ersten Reihe hat sich …"
+    options:
+      - "dem Busfahrer auf die laute Musik beschwert."
+      - "beim Busfahrer über die laute Musik beschwert."
+      - "beim Busfahrer für die laute Musik beschwert."
+    correct: 1
+    translation:
+      en: "A woman in the front row complained to the bus driver about the loud music."
+      ru: "Женщина в первом ряду пожаловалась водителю автобуса на громкую музыку."
+      uk: "Жінка в першому ряду поскаржилася водієві автобуса на гучну музику."
+    explain:
+      en: "sich beschweren has two prepositions: bei + dative for the person who hears it, über + accusative for the reason. für belongs to sich entschuldigen: the driver may apologise for the music."
+      ru: "У sich beschweren два предлога: bei + дательный — кому, über + винительный — на что. Русские «кому» и «на» здесь не годятся. für стоит при sich entschuldigen: водитель может извиниться за музыку."
+      uk: "У sich beschweren два прийменники: bei + давальний — кому, über + знахідний — на що. Українські «кому» і «на» тут не годяться. für стоїть при sich entschuldigen: водій може вибачитися за музику."
+      de: "sich beschweren hat zwei Präpositionen: bei + Dativ für die Person, die es hört, über + Akkusativ für den Grund. für passt zu sich entschuldigen: Der Fahrer kann sich für die Musik entschuldigen."

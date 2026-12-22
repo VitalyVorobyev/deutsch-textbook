@@ -1,0 +1,132 @@
+# Delayed probe family 4 of 4, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, who holds which opinion at the end of a discussion. Three
+# parallel audio-comprehension variants, each on its own recording, served in authoring order
+# across the 2/7/21 delays.
+#
+# Each variant is a dialogue of two walk-on voices, never the cast, and asks who is for one
+# thing. The four options are the same kind every time: one of the two, the other, both,
+# neither. In every scene one person admits something to the other, so the question turns on
+# whether the admission changes the position: in the first it does, in the other two it does
+# not.
+#
+# Untagged, like the listening items of the task set: following a discussion by ear is
+# comprehension, and no registered tag names a mishearing.
+#
+# Content fresh against the task set and the practice union: a holiday by car, a meeting in
+# Vienna, a cycle path in front of the house.
+#
+# arming: the detail item and the two who items of the task set. The gist item is left out:
+# saying what a conversation is about is not telling the positions apart.
+topic: reisen-mobilitaet
+role: probe
+title:
+  en: "Delayed check — who holds which opinion?"
+  ru: "Отложенная проверка — кто какого мнения?"
+  uk: "Відкладена перевірка — хто якої думки?"
+  de: "Späte Kontrolle — wer hat welche Meinung?"
+arming:
+  - b2/reisen-mobilitaet-aufgabe::aufgabe-was-bekam-lena
+  - b2/reisen-mobilitaet-aufgabe::aufgabe-wer-verteidigt-die-bahn
+  - b2/reisen-mobilitaet-aufgabe::aufgabe-wer-stellt-bedingung
+items:
+  - id: variant-a
+    outcomes: [positionen-diskussion-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A couple is planning the drive to the sea. Listen for what each of them wants in the end, then choose the answer."
+      ru: "Пара обсуждает поездку на море. Послушайте, чего каждый из них хочет в конце, и выберите ответ."
+      uk: "Пара обговорює поїздку на море. Послухайте, чого кожен із них хоче наприкінці, і виберіть відповідь."
+      de: "Ein Paar plant die Fahrt ans Meer. Hör darauf, was am Ende jeder von beiden will, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Lass uns am Freitagabend losfahren. Dann ist die Autobahn leer, und wir haben einen Tag mehr am Meer." }
+        - { speaker: "Frau", text: "Meinst du, die ist leer? Am Freitag wollen doch alle weg. Ich würde lieber am Samstag um fünf Uhr aufstehen." }
+        - { speaker: "Mann", text: "Um fünf! Da schlafe ich ja am Steuer ein." }
+        - { speaker: "Frau", text: "Dann fahre eben ich, und du schläfst neben mir weiter. Die Kinder merken das gar nicht." }
+        - { speaker: "Mann", text: "Falls du wirklich die ganze Strecke fährst, bin ich einverstanden. Aber dann packen wir schon am Freitag alles ins Auto." }
+    recording: ls-probe-reisen-mobilitaet-hoeren-01
+    question: "Wer ist am Ende dafür, am Samstag loszufahren?"
+    options:
+      - "nur die Frau"
+      - "nur der Mann"
+      - "beide"
+      - "keiner von beiden"
+    correct: 2
+    translation:
+      en: "Who is in favour of leaving on Saturday in the end?"
+      ru: "Кто в итоге за то, чтобы выехать в субботу?"
+      uk: "Хто врешті за те, щоб виїхати в суботу?"
+    explain:
+      en: "The man first wants to leave on Friday evening, and at five in the morning he would fall asleep at the wheel. But if she drives, he agrees: „Falls du wirklich die ganze Strecke fährst, bin ich einverstanden.“ On Friday they only pack the car."
+      ru: "Сначала мужчина хочет выехать в пятницу вечером, а в пять утра он заснул бы за рулём. Но если поведёт она, он согласен: „Falls du wirklich die ganze Strecke fährst, bin ich einverstanden.“ В пятницу они только сложат вещи в машину."
+      uk: "Спершу чоловік хоче виїхати в п'ятницю ввечері, а о п'ятій ранку він заснув би за кермом. Але якщо поведе вона, він згоден: „Falls du wirklich die ganze Strecke fährst, bin ich einverstanden.“ У п'ятницю вони лише складуть речі в машину."
+      de: "Der Mann will zuerst am Freitagabend los, und um fünf Uhr früh würde er am Steuer einschlafen. Wenn sie aber fährt, stimmt er zu: „Falls du wirklich die ganze Strecke fährst, bin ich einverstanden.“ Am Freitag packen sie nur das Auto."
+
+  - id: variant-b
+    outcomes: [positionen-diskussion-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "Two colleagues have to go to a meeting in Vienna. Listen for who travels how, then choose the answer."
+      ru: "Двум коллегам нужно на встречу в Вену. Послушайте, кто как поедет, и выберите ответ."
+      uk: "Двом колегам треба на зустріч до Відня. Послухайте, хто як поїде, і виберіть відповідь."
+      de: "Zwei Kollegen müssen zu einem Termin nach Wien. Hör darauf, wer wie reist, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kollege", text: "Nach Wien nehme ich das Flugzeug. Mit der Bahn ist man ja den ganzen Tag unterwegs." }
+        - { speaker: "Frau", text: "Mit dem Nachtzug nicht. Du steigst abends ein, schläfst, und zum Frühstück bist du mitten in der Stadt." }
+        - { speaker: "Kollege", text: "Das hört sich gut an, und beim Fliegen verliert man am Flughafen auch viel Zeit, da hast du recht. Aber im Zug liege ich die ganze Nacht wach." }
+        - { speaker: "Frau", text: "Schade. Zu zweit wäre es lustiger." }
+        - { speaker: "Kollege", text: "Es bleibt trotzdem dabei. Es sei denn, du kannst mir versprechen, dass ich schlafe." }
+    recording: ls-probe-reisen-mobilitaet-hoeren-02
+    question: "Wer möchte mit dem Nachtzug fahren?"
+    options:
+      - "beide"
+      - "nur die Frau"
+      - "nur der Kollege"
+      - "keiner von beiden"
+    correct: 1
+    translation:
+      en: "Who wants to take the night train?"
+      ru: "Кто хочет ехать ночным поездом?"
+      uk: "Хто хоче їхати нічним потягом?"
+    explain:
+      en: "The colleague says that it sounds good and that flying wastes time as well, but he stays with the plane, because on a train he lies awake all night: „Es bleibt trotzdem dabei.“ The woman recommends the night train and would like company."
+      ru: "Коллега признаёт, что это звучит хорошо и что на самолёте тоже теряешь время, но остаётся при своём: в поезде он всю ночь не спит. „Es bleibt trotzdem dabei.“ Женщина советует ночной поезд и была бы рада компании."
+      uk: "Колега визнає, що це звучить добре і що з літаком теж втрачаєш час, але лишається при своєму: у потязі він усю ніч не спить. „Es bleibt trotzdem dabei.“ Жінка радить нічний потяг і була б рада компанії."
+      de: "Der Kollege gibt zu, dass sich das gut anhört und dass man auch beim Fliegen Zeit verliert. Er bleibt aber beim Flugzeug, denn im Zug liegt er die ganze Nacht wach: „Es bleibt trotzdem dabei.“ Die Frau empfiehlt den Nachtzug und hätte gern Gesellschaft."
+
+  - id: variant-c
+    outcomes: [positionen-diskussion-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A neighbour and a tenant are talking on the stairs about a plan of the city. Listen for who is for it, then choose the answer."
+      ru: "Сосед и жительница дома говорят на лестнице о планах города. Послушайте, кто за них, и выберите ответ."
+      uk: "Сусід і мешканка будинку говорять на сходах про плани міста. Послухайте, хто за них, і виберіть відповідь."
+      de: "Ein Nachbar und eine Mieterin reden im Treppenhaus über einen Plan der Stadt. Hör darauf, wer dafür ist, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Nachbar", text: "Haben Sie gelesen? Vor unserem Haus soll ein Radweg gebaut werden. Dafür fallen zwölf Parkplätze weg." }
+        - { speaker: "Mieterin", text: "Zwölf! Und wo soll ich abends mein Auto hinstellen?" }
+        - { speaker: "Nachbar", text: "Ich habe ja auch eins. Aber meine Enkelin fährt jeden Morgen mit dem Rad zur Schule, und jeden Morgen habe ich Angst um sie." }
+        - { speaker: "Mieterin", text: "Das verstehe ich gut. Sicherer muss es werden, da haben Sie recht. Aber doch nicht so!" }
+        - { speaker: "Nachbar", text: "Ein paar Schritte vom Auto bis zur Haustür, die schaffen wir beide. Bei Regen nehmen wir eben einen Schirm." }
+    recording: ls-probe-reisen-mobilitaet-hoeren-03
+    question: "Wer ist dafür, dass der Radweg so gebaut wird?"
+    options:
+      - "nur der Nachbar"
+      - "nur die Mieterin"
+      - "keiner von beiden"
+      - "beide"
+    correct: 0
+    translation:
+      en: "Who is in favour of building the cycle path this way?"
+      ru: "Кто за то, чтобы велодорожку построили именно так?"
+      uk: "Хто за те, щоб велодоріжку збудували саме так?"
+    explain:
+      en: "The neighbour has a car himself, but he is thinking of his granddaughter, and he can put up with a few steps and an umbrella. The tenant agrees that it has to become safer, „aber doch nicht so!“: she wants to keep her parking space."
+      ru: "У соседа тоже есть машина, но он думает о внучке, а пройти несколько шагов под зонтом для него не беда. Жительница согласна, что должно стать безопаснее, „aber doch nicht so!“: место для машины она терять не хочет."
+      uk: "У сусіда теж є машина, але він думає про онуку, а пройти кілька кроків під парасолею для нього не біда. Мешканка згодна, що має стати безпечніше, „aber doch nicht so!“: місце для машини вона втрачати не хоче."
+      de: "Der Nachbar hat selbst ein Auto, aber er denkt an seine Enkelin, und ein paar Schritte mit dem Schirm stören ihn nicht. Die Mieterin findet auch, dass es sicherer werden muss, „aber doch nicht so!“: Ihren Parkplatz will sie behalten."

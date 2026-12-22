@@ -1,0 +1,84 @@
+# Delayed probe family 1 of 4, for konditional-formen — ONE competence: naming the exception
+# after es sei denn (a main clause, without an extra negation) and telling a requirement (sofern) from
+# the consequence of its absence (andernfalls). Three parallel cloze variants, two gaps each,
+# in changing order. The translation shows the meaning; in RU it often contains a «не» that
+# German does not have.
+#
+# Content fresh against the practice union: a lift, a visit, snow; no hire car, no walk, no
+# early train.
+#
+# arming: the practice items in which the learner writes one of the expressions or the
+# clause after it.
+topic: reisen-mobilitaet
+role: probe
+title:
+  en: "Delayed check — sofern, es sei denn, andernfalls"
+  ru: "Отложенная проверка — sofern, es sei denn, andernfalls"
+  uk: "Відкладена перевірка — sofern, es sei denn, andernfalls"
+  de: "Späte Kontrolle — sofern, es sei denn, andernfalls"
+arming:
+  - b2/reisen-mobilitaet::cloze-mietwagen-regeln
+  - b2/reisen-mobilitaet::cloze-satz-einsetzen
+  - b2/reisen-mobilitaet::uebersetzen-zu-fuss-es-sei-denn
+  - b2/reisen-mobilitaet-produktion::uebersetzen-sofern-preis
+  - b2/reisen-mobilitaet-produktion::uebersetzen-andernfalls-stornieren
+items:
+  - id: variant-a
+    outcomes: [reiseplan-bedingungen]
+    type: cloze
+    focus: konditional-formen
+    instruction:
+      en: "First gap: a short clause from the words in brackets. Second gap: sofern or andernfalls?"
+      ru: "Первый пропуск: короткое предложение из слов в скобках. Второй: sofern или andernfalls?"
+      uk: "Перший пропуск: коротке речення зі слів у дужках. Другий: sofern чи andernfalls?"
+      de: "Erste Lücke: ein kurzer Satz aus den Wörtern in Klammern. Zweite Lücke: sofern oder andernfalls?"
+    text: "Wir feiern im Garten, es sei denn, {{es schneit}}. (es, schneien) Sag mir bitte bis Montag, ob du kommst. {{Andernfalls}} lade ich jemand anders ein."
+    translation:
+      en: "We'll celebrate in the garden unless it snows. Please tell me by Monday whether you're coming. Otherwise I'll invite somebody else."
+      ru: "Праздновать будем в саду, если только не пойдёт снег. Скажи мне до понедельника, придёшь ли ты. Иначе я приглашу кого-нибудь другого."
+      uk: "Святкуватимемо в саду, хіба що піде сніг. Скажи мені до понеділка, чи ти прийдеш. Інакше я запрошу когось іншого."
+    explain:
+      en: "The snow is the exception, so it stands without nicht. The verb lade comes straight after the second gap: that is the place of an adverb, andernfalls."
+      ru: "Снег — исключение, поэтому nicht не нужно. После второго пропуска сразу стоит глагол lade: это место наречия andernfalls."
+      uk: "Сніг — виняток, тому nicht не потрібне. Після другого пропуску одразу стоїть дієслово lade: це місце прислівника andernfalls."
+      de: "Der Schnee ist die Ausnahme und steht ohne nicht. Nach der zweiten Lücke kommt sofort das Verb lade: Dort steht ein Adverb, also andernfalls."
+
+  - id: variant-b
+    outcomes: [reiseplan-bedingungen]
+    type: cloze
+    focus: konditional-formen
+    instruction:
+      en: "First gap: sofern or andernfalls? Second gap: a short clause from the words in brackets."
+      ru: "Первый пропуск: sofern или andernfalls? Второй: короткое предложение из слов в скобках."
+      uk: "Перший пропуск: sofern чи andernfalls? Другий: коротке речення зі слів у дужках."
+      de: "Erste Lücke: sofern oder andernfalls? Zweite Lücke: ein kurzer Satz aus den Wörtern in Klammern."
+    text: "Sie bekommen Ihr Geld zurück, {{sofern}} Sie den Kassenzettel noch haben. Bringen Sie die Kisten in den dritten Stock, es sei denn, {{der Aufzug ist kaputt}}. (der Aufzug, kaputt sein)"
+    translation:
+      en: "You'll get your money back provided you still have the receipt. Take the boxes up to the third floor unless the lift is broken."
+      ru: "Вам вернут деньги, если у вас сохранился чек. Отнесите коробки на четвёртый этаж, если только лифт не сломан."
+      uk: "Вам повернуть гроші, якщо у вас зберігся чек. Віднесіть коробки на четвертий поверх, хіба що ліфт зламаний."
+    explain:
+      en: "haben stands at the end, so the gap needs a conjunction: sofern. After es sei denn a main clause follows, with ist in second position and without nicht."
+      ru: "haben стоит в конце, значит нужен союз: sofern. После es sei denn идёт главное предложение: ist на втором месте, и без nicht, хотя по-русски «не» есть."
+      uk: "haben стоїть у кінці, отже потрібен сполучник: sofern. Після es sei denn іде головне речення: ist на другому місці, і без nicht."
+      de: "haben steht am Ende, also braucht die Lücke eine Konjunktion: sofern. Nach es sei denn folgt ein Hauptsatz mit ist auf Position 2 und ohne nicht."
+
+  - id: variant-c
+    outcomes: [reiseplan-bedingungen]
+    type: cloze
+    focus: konditional-formen
+    instruction:
+      en: "First gap: a short clause from the words in brackets. Second gap: sofern or andernfalls?"
+      ru: "Первый пропуск: короткое предложение из слов в скобках. Второй: sofern или andernfalls?"
+      uk: "Перший пропуск: коротке речення зі слів у дужках. Другий: sofern чи andernfalls?"
+      de: "Erste Lücke: ein kurzer Satz aus den Wörtern in Klammern. Zweite Lücke: sofern oder andernfalls?"
+    text: "Ich komme heute Abend kurz vorbei, es sei denn, {{du hast Besuch}}. (du, Besuch haben) Das Geschäft muss leider schon um vier schließen, denn die Verkäuferin ist krank. Bitte holen Sie Ihr Paket vorher ab. {{Andernfalls}} bekommen Sie es erst am Montag."
+    translation:
+      en: "I'll drop in for a moment this evening unless you have visitors. Unfortunately the shop has to close at four because the assistant is ill. Please collect your parcel before that. Otherwise you won't get it until Monday."
+      ru: "Я загляну к тебе вечером ненадолго, если только у тебя не будет гостей. Магазину сегодня, к сожалению, придётся закрыться уже в четыре: продавщица заболела. Заберите, пожалуйста, посылку раньше. Иначе вы получите её только в понедельник."
+      uk: "Я загляну до тебе ввечері ненадовго, хіба що в тебе будуть гості. Крамниці сьогодні, на жаль, доведеться зачинитися вже о четвертій: продавчиня захворіла. Заберіть, будь ласка, посилку раніше. Інакше ви отримаєте її лише в понеділок."
+    explain:
+      en: "The visitors are the exception: du hast Besuch, a normal main clause without nicht. The second gap refers to the request and names what happens if it is not met."
+      ru: "Гости — исключение: du hast Besuch, обычное главное предложение без nicht. Второй пропуск связан с просьбой и говорит, что будет, если её не выполнить."
+      uk: "Гості — виняток: du hast Besuch, звичайне головне речення без nicht. Другий пропуск пов'язаний із проханням і каже, що буде, якщо його не виконати."
+      de: "Der Besuch ist die Ausnahme: du hast Besuch, ein normaler Hauptsatz ohne nicht. Die zweite Lücke bezieht sich auf die Bitte und nennt die Folge, wenn man sie nicht erfüllt."

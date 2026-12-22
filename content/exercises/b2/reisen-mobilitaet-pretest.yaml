@@ -1,0 +1,64 @@
+# B2.12 pretest: three guesses before the article, one per new competence of the unit — the
+# exception after es sei denn, bei for a condition, and the da-word before a clause with ob.
+# Diagnostic generation only: untagged, never weakness evidence.
+topic: reisen-mobilitaet
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — dreimal raten"
+items:
+  - id: pre-mc-es-sei-denn
+    outcomes: [reiseplan-bedingungen]
+    type: mc
+    prompt: "Timo schreibt: „Ich bin um acht da, es sei denn, ich stehe im Stau.“ Wann kommt er später?"
+    options:
+      - "wenn die Straßen frei sind"
+      - "wenn er im Stau steht"
+      - "auf jeden Fall"
+    correct: 1
+    translation:
+      en: 'Timo writes: „Ich bin um acht da, es sei denn, ich stehe im Stau.“ When will he be later?'
+      ru: 'Тимо пишет: „Ich bin um acht da, es sei denn, ich stehe im Stau.“ Когда он придёт позже?'
+      uk: 'Тімо пише: „Ich bin um acht da, es sei denn, ich stehe im Stau.“ Коли він прийде пізніше?'
+    explain:
+      en: "es sei denn means \"unless\". What stands after it is the case in which the plan does not hold."
+      ru: "es sei denn значит «разве что»: после него назван тот случай, когда план не сработает. Какой порядок слов стоит дальше, вы узнаете из главы."
+      uk: "es sei denn означає «хіба що»: після нього названо той випадок, коли план не спрацює. Який порядок слів стоїть далі, ви дізнаєтеся з розділу."
+      de: "Nach es sei denn steht der Fall, in dem der Plan nicht gilt. Welche Wortstellung danach folgt, zeigt das Kapitel."
+
+  - id: pre-mc-bei-glatteis
+    outcomes: [reiseplan-bedingungen]
+    type: mc
+    prompt: "… Schnee und Eis fahren die Busse nur bis zum Bahnhof."
+    options: ["In", "Bei", "An"]
+    correct: 1
+    translation:
+      en: "In snow and ice the buses only go as far as the station."
+      ru: "В снег и гололёд автобусы ходят только до вокзала."
+      uk: "У сніг та ожеледицю автобуси ходять лише до вокзалу."
+    explain:
+      en: "Snow and ice are the condition here, not the place, so German uses bei."
+      ru: "Снег и лёд здесь условие, а не место, поэтому bei."
+      uk: "Сніг і лід тут умова, а не місце, тому bei."
+      de: "Schnee und Eis sind hier eine Bedingung und kein Ort, deshalb bei."
+
+  - id: pre-cloze-davon-ob
+    outcomes: [reiseplan-bedingungen]
+    type: cloze
+    instruction:
+      en: "Which word is missing? It is made from da and the preposition of the verb: abhängen von."
+      ru: "Какого слова не хватает? Оно состоит из da и предлога глагола: abhängen von."
+      uk: "Якого слова бракує? Воно складається з da і прийменника дієслова: abhängen von."
+      de: "Welches Wort fehlt? Es besteht aus da und der Präposition des Verbs: abhängen von."
+    text: "„Fährst du mit?“ – „Das hängt {{davon}} ab, ob ich freibekomme.“"
+    translation:
+      en: "“Are you coming along?” – “That depends on whether I can get time off.”"
+      ru: "«Ты поедешь с нами?» – «Это зависит от того, дадут ли мне выходной»."
+      uk: "«Ти поїдеш із нами?» – «Це залежить від того, чи дадуть мені вихідний»."
+    explain:
+      en: "von cannot stand directly before a clause, so davon takes its place and announces what follows."
+      ru: "Прямо перед придаточным von стоять не может. Его заменяет davon, «от того». Какие придаточные вводят такие слова, показано в главе."
+      uk: "Просто перед підрядним von стояти не може. Його замінює davon, «від того». Які підрядні вводять такі слова, показано в розділі."
+      de: "von kann nicht direkt vor einem Satz stehen. Dafür gibt es davon, und es kündigt an, was folgt. Welche Sätze solche Wörter ankündigen, zeigt das Kapitel."
