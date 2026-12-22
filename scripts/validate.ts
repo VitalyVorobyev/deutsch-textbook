@@ -1427,11 +1427,10 @@ for (const [setId, { file, data }] of exerciseSets) {
         file,
         `a role: ${data.role} set belongs to its level, not a topic — "${lister}" must not list it in its elements`,
       );
-    continue;
   }
   const owner = data.topic ? topics.get(data.topic) : undefined;
-  if (data.retired) {
-    // listed nowhere by construction
+  if (data.retired || isLevelOwnedRole(data.role)) {
+    // listed nowhere by construction; the item checks below hold for both all the same
   } else if (!owner) {
     fail(file, `topic backref "${data.topic}" does not resolve`);
   } else if (data.role === 'probe') {
@@ -1514,7 +1513,7 @@ for (const [setId, { file, data }] of exerciseSets) {
   if (data.stimulus) {
     const document = documents.get(data.stimulus);
     if (!document) fail(file, `stimulus "${data.stimulus}" does not resolve to content/documents`);
-    else if (document.data.topic !== data.topic)
+    else if (!isLevelOwnedRole(data.role) && document.data.topic !== data.topic)
       fail(file, `stimulus topic "${document.data.topic}" ≠ exercise topic "${data.topic}"`);
   }
   for (const item of data.items) {
@@ -1525,7 +1524,7 @@ for (const [setId, { file, data }] of exerciseSets) {
         `${file} → item "${item.id}"`,
         `stimulus "${item.stimulus}" does not resolve to content/documents`,
       );
-    else if (data.role !== 'exam-practice' && document.data.topic !== data.topic)
+    else if (!isLevelOwnedRole(data.role) && document.data.topic !== data.topic)
       fail(
         `${file} → item "${item.id}"`,
         `stimulus topic "${document.data.topic}" ≠ exercise topic "${data.topic}"`,
