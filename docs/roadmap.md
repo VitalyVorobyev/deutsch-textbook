@@ -20,10 +20,10 @@ boundaries hold throughout:
 ## Where it stands
 
 A1, A2 and B1 are authored and their denominators closed. The current figures are the commands
-listed in [`CLAUDE.md`](../CLAUDE.md) (`coverage.ts`, `grammar-coverage.ts`, `structures.ts`,
+listed in [`data/CLAUDE.md`](../data/CLAUDE.md) and [`content/CLAUDE.md`](../content/CLAUDE.md) (`coverage.ts`, `grammar-coverage.ts`, `structures.ts`,
 `themen.ts`, `handlungen.ts`). Every B1 topic has had its topic-quality pass, and every B1 article
-reads German-first with an English translation; Russian and Ukrainian halves are not authored for
-B1 articles. Shipping the catalogue was never a claim that a competence was retained.
+reads German-first with an English translation of the German text and its explanations in English,
+Russian and Ukrainian; the German text itself is not translated into Russian or Ukrainian. Shipping the catalogue was never a claim that a competence was retained.
 
 **B2 is open by the owner's ruling, not by the retention gate.** When it was opened, `translate`
 stood at 47% and the readable competences at ≥80% retention at 8 of 24 in A1, 14 of 46 in A2 and
@@ -32,46 +32,58 @@ still read, and a miss still opens revision work.
 
 ## Horizons
 
-### Now: B2, authored once and in its final shape
+The work is done by the team in [`team.md`](team.md). Each step below is one pull request or a short
+row of them, and each leaves `main` complete. A finished step is deleted here; `git log` keeps it.
 
-The B2 contract is [`curriculum/b1-b2.md`](curriculum/b1-b2.md): its anchors, its rules and its
-units. B2 has no purchased inventory behind it; its denominators are compiled from free formal
-sources, which that file and [`data/strukturenlisten/README.md`](../data/strukturenlisten/README.md)
-name ([ADR 0024](adrs/0024-b2-denominators-are-compiled-from-free-sources.md)). Each unit is
-authored in the task shape of [ADR 0016](adrs/0016-lessons-are-tasks-and-a-cast-carries-them.md)
-from B2.1, with the `ship-topic` skill, one unit per PR. The queue is
-[`backlog/content.md`](backlog/content.md).
+### Now: repair, then complete
 
-The owner's entry point to all of it is the `atlas` skill: Claude opens the queue, the audit and
-the tools, and files what he says.
+1. **Plain language.** The explanations grew a private jargon that no Russian or Ukrainian reader
+   would use, and the English drafts are its source. It goes, surface by surface, from the German:
+   false statements first, then B1 explanations, A2, B1 articles, B1 vocabulary notes
+   ([`authoring/explanation-style.md`](authoring/explanation-style.md), C6-1, P25-10). The open
+   findings on a file are settled when its wave reaches it (`bun run queue --all`).
+2. **What the denominators do not see.** The inventories read complete and still miss points a
+   learner needs every day: choosing between *ein*, *der* and no article; *meiner, keiner, welche*
+   without a noun; *doch* as an answer; producing a date; pronunciation.
+3. **Production.** Selection and recognition hold; building a German sentence around a taught
+   structure does not (`bun run progress:audit --profile vitaly`, the `translate` score and the
+   *readable competences at ≥80%* lines). Cards for adjective endings and word order (CON-17), and
+   sessions that lean toward production where selection is already safe.
+4. **B2 at the exam's length.** The shipped units ask for short texts and short turns; the exam asks
+   for about 150 written words, a structured talk and a discussion. The template grows first, then
+   the shipped units, then the units still open.
+5. **The rest of the B2 path**, one unit per pull request
+   ([`curriculum/b1-b2.md`](curriculum/b1-b2.md), CON-11), with a monologue and a discussion of
+   three among their recordings.
+6. **Exam practice** at B1 and B2 with original sets (CON-5).
+7. **Finding things.** Search, a list of the readings, and reference pages for the passive and word
+   order (F-2, APP-2, APP-5).
 
-### Beside it: three streams that B2 does not wait for
+### Next
 
-1. **The learning loop: production.** Selection and recognition hold; building a German sentence
-   around a taught structure does not, and several B1 points do not survive three weeks (the
-   *readable competences at ≥80%* lines, the `translate` score and the card lapses by direction in
-   `bun run progress:audit --profile vitaly --pull`). A failed `translate` comes back once in the
-   same run as a lighter form of the same sentence. About half of the failed translations miss
-   the taught structure itself, the rest one word beside it (counted by re-grading every logged
-   `translate` attempt with `gradeTranslation` and comparing a miss against its closest accepted
-   rendering). Open: sessions that lean toward production where selection is already safe, the
-   drills the audit names (P26-11), and confirming that the families whose sets were never served
-   now arm (INS-10).
-2. **The task shape and the cast in A1–B1**
-   ([ADR 0016](adrs/0016-lessons-are-tasks-and-a-cast-carries-them.md)). A lesson is tasks built
-   on one stimulus each, and a character is content while a voice stays casting. The four serial
-   characters, Lena, Mira, Timo and Frau Kern
-   ([ADR 0017](adrs/0017-the-first-four-are-the-lena-serials-cast.md)), have records, voices
-   ([ADR 0018](adrs/0018-the-twelve-roster-voices-are-the-whole-pool.md)) and faces. Two topics
-   are converted; the rollout over the rest (CON-10) clears each topic's recasts (TON-6) and
-   continuity places (CON-9) as it goes, in batches, as recording time allows.
-3. **The tools.** Redaktion gets a weekly job: a desk over the learner's snapshot and the grading
-   rulings, where the owner rules a rendering, opens the item's source or files a finding
-   ([`backlog/redaktion.md`](backlog/redaktion.md)). Tonwerk: the owner's Hörprobe of the
-   published dialogues, then the narration plan and the recast, so that each recording is
-   synthesised once ([`backlog/tonwerk.md`](backlog/tonwerk.md)). Both are on lab-ui
-   ([ADR 0011](adrs/0011-shared-ui-from-vitavision-packages.md)); the learner app follows once its
-   visual language is written down ([proposal](proposals/ui-on-lab-ui.md)).
+- **The task shape in A1–B1** ([ADR 0016](adrs/0016-lessons-are-tasks-and-a-cast-carries-them.md),
+  CON-10), in batches of three topics. Each conversion clears its topic's recasts (TON-6) and
+  continuity places (CON-9). It starts with the audit read of the converted topics.
+- **Narration and the recast** (TON-5), so that each recording is synthesised once more and no more.
+- **The unread half of the corpus.** Many material files are drafts the owner was never handed
+  (`data/review-ledger.yaml`; a file with no row). They go to Redaktion's inbox in small batches,
+  the most-used topics first, so that the inbox is never a wall.
+- **One rule, one module** in the validator (WS-1), because every content rule lands in one file.
+- **The evidence desk** in Redaktion (RED-4).
+
+### Later, and only on evidence
+
+A trainer for the learner's own errors ([proposal](proposals/language-workout.md)), the learner app
+on lab-ui ([proposal](proposals/ui-on-lab-ui.md)), and the items under *Deferred* in the
+[backlog](backlog/README.md#deferred). Each needs a measured need first.
+
+### Rhythm
+
+- **Every session** opens with the `atlas` skill: the queue, the audit, the disk, the next step.
+- **Every wave of material** is read by `course-reviewer` before it ships.
+- **After every batch of merges** the `steward` checks that the documents still tell the truth.
+- **Every release** follows a batch, when the owner asks for it.
+- **Every three weeks of study** the retention tables are read again before a new mechanism is built.
 
 ## Tools at full power
 

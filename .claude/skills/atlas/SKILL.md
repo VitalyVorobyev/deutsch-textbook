@@ -27,6 +27,8 @@ Run these, then show the result as a short status, at most eight lines:
    how many; ruling them is yours to do (`progress-review` skill), not his.
 3. `git status --short | head` and `gh pr list` — unfinished work from an earlier session.
 4. The *Now* horizon of `docs/roadmap.md` — the step that is next.
+5. `df -h /System/Volumes/Data` — under 40 GB free, say so and start the `disk-keeper` agent; it
+   reports first and clears only what is rebuildable.
 
 ## 2. Offer what he can do now
 
@@ -34,7 +36,7 @@ Ask one question with `AskUserQuestion`, the recommended option first. The stand
 
 | He picks | You do |
 | --- | --- |
-| **Weiter im Plan** | Take the next step of the roadmap's *Now* horizon and work it through the `pr-cycle` skill. Implementation goes to one Opus subagent at a time; German, Russian and Ukrainian content stays with you. |
+| **Weiter im Plan** | Take the next step of the roadmap's *Now* horizon and work it through the `pr-cycle` skill. The work goes to the agents of `docs/team.md`; every decision, every ruling on German and the final read stay with you. |
 | **Redaktion** | Section 3. |
 | **Tonwerk** | Section 4. |
 | **Lernstand** | Walk him through the audit in plain words: what improved, what does not stick, what the next study sessions should be. No tables unless he asks. |

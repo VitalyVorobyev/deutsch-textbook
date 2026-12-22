@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from listening_studio.graph.assets import AssetStore, sha256_file
+from listening_studio.graph.assets import AssetStore, place_copy, sha256_file
 from listening_studio.sources import import_source
 from test_sources import make_wav, metadata
 
@@ -93,3 +93,33 @@ def test_an_unknown_digest_is_a_none_and_require_says_what_to_do(tmp_path: Path)
     assert store.get("0" * 64) is None
     with pytest.raises(ValueError, match="import the sound before rendering"):
         store.require("0" * 64)
+
+
+def test_a_placed_copy_is_independent_of_its_source(tmp_path: Path) -> None:
+    """A render tree shares blocks with the store, never a file: neither can change the other."""
+
+    source = tmp_path / "asset.wav"
+    source.write_bytes(b"original")
+    target = tmp_path / "master.wav"
+    target.write_bytes(b"an older render")
+
+    place_copy(source, target)
+    assert target.read_bytes() == b"original"
+    assert target.stat().st_ino != source.stat().st_ino
+
+    with target.open("r+b") as handle:
+        handle.write(b"REWRITTEN")
+    assert source.read_bytes() == b"original"
+    source.write_bytes(b"moved on")
+    assert target.read_bytes() == b"REWRITTEN"
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["asset.wav", "master.wav"]
+
+
+def test_a_copy_that_cannot_be_cloned_is_still_made(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("listening_studio.graph.assets._clone", lambda source, target: False)
+    source = tmp_path / "asset.wav"
+    source.write_bytes(b"original")
+    place_copy(source, tmp_path / "master.wav")
+    assert (tmp_path / "master.wav").read_bytes() == b"original"

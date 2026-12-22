@@ -24,10 +24,12 @@ exclusively where they came from.
 
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import json
 import os
 import shutil
+import sys
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -42,6 +44,30 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def place_copy(source: Path, target: Path) -> None:
+    """Put a copy of `source` at `target`, sharing its blocks where the file system can.
+
+    A render tree repeats what the store already holds, so on APFS the copy is a clone: it costs no
+    space and stays an independent file. It is never a hard link, because a later write to the tree
+    would then go through into the store. Anywhere a clone is impossible this is a plain copy.
+    """
+
+    staging = target.with_name(f"{target.name}.{os.getpid()}.partial")
+    staging.unlink(missing_ok=True)
+    if not _clone(source, staging):
+        shutil.copyfile(source, staging)
+    staging.replace(target)
+
+
+def _clone(source: Path, target: Path) -> bool:
+    if sys.platform != "darwin":
+        return False
+    clonefile = ctypes.CDLL(None, use_errno=True).clonefile
+    clonefile.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32]
+    clonefile.restype = ctypes.c_int
+    return bool(clonefile(os.fsencode(source), os.fsencode(target), 0) == 0)
 
 
 class AssetStore:
