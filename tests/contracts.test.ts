@@ -470,10 +470,10 @@ describe('scoring and curriculum contracts', () => {
     const zumachen = separable.entries.find((entry) => entry.de === 'zumachen')!;
     expect(zumachen.en_compact).toBe('to close, to shut');
     expect(`${zumachen.en_compact} · ${zumachen.ru}`).toBe(
-      'to close, to shut · закрывать (окно, дверь, магазин — разговорный отделяемый глагол, не schließen)',
+      'to close, to shut · закрывать (разговорное слово)',
     );
-    expect(zumachen.note?.ru).toStartWith('schließen — нейтральный');
-    expect(zumachen.note?.ru).not.toContain('zumachen — разговорный');
+    expect(zumachen.note?.ru).toContain('schließen');
+    expect(zumachen.note?.ru).not.toContain('разговорн');
   });
 
   // The usage note is the reason a gloss ever carried a construction hint: it
@@ -486,7 +486,7 @@ describe('scoring and curriculum contracts', () => {
     )!;
     const cards = buildDeck(deck.id, deck.entries);
     const production = cards.find((c) => c.de === 'gern' && c.dir === 'x-de')!;
-    expect(production.note?.en).toContain('after the conjugated verb');
+    expect(production.note?.en).toContain('put gern after the verb');
     // The prompt side of that same card must not contain the answer.
     expect(production.en).not.toMatch(/\bgern\b/i);
     expect(production.ru).not.toMatch(/\bgern\b/i);
