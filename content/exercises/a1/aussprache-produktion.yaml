@@ -1,0 +1,192 @@
+topic: aussprache
+role: practice
+stage: transfer
+activity: application
+title_de: "Anwenden — Vom Laut zur Schrift"
+title: { en: "Apply — from sound to spelling", ru: "Применение — от звука к букве", uk: "Застосування — від звука до літери" }
+items:
+  - id: uebersetzen-schon-schoen
+    outcomes: [aussprache-schreiben]
+    type: translate
+    focus: aussprache-vokale
+    instruction:
+      en: "Translate into German. Two of the words differ only by two dots."
+      ru: "Переведите на немецкий. Два слова в ответе отличаются только двумя точками."
+      uk: "Перекладіть німецькою. Два слова у відповіді різняться лише двома крапками."
+    prompt_en: "The weather is already beautiful."
+    prompt_ru: "Погода уже прекрасная."
+    prompt_uk: "Погода вже чудова."
+    answer: "Das Wetter ist schon schön."
+    key_tokens: ["schon", "schön"]
+    explain:
+      en: "Schon means already, schön means beautiful. Without the dots you write a different word."
+      ru: "Schon — «уже», schön — «красивый, прекрасный». Без точек получается другое слово."
+      uk: "Schon — «вже», schön — «гарний, чудовий». Без крапок виходить інше слово."
+
+  - id: tabelle-einfach-doppelt
+    outcomes: [aussprache-schreiben]
+    type: table
+    focus: aussprache-vokale
+    title: "Ein Konsonant oder zwei?"
+    instruction:
+      en: "What is missing: m or mm, t or tt? Say each word. Is the vowel before the gap long or short?"
+      ru: "Чего не хватает: m или mm, t или tt? Произнесите слово. Гласный перед пропуском долгий или краткий?"
+      uk: "Чого бракує: m чи mm, t чи tt? Вимовте слово. Голосний перед пропуском довгий чи короткий?"
+    columns: [Es fehlt …]
+    rows:
+      - label: "meine Mu__er"
+        cells: [{ answer: tt }]
+      - label: "mein Va__er"
+        cells: [{ answer: t }]
+      - label: "Sie ko__t aus Polen."
+        cells: [{ answer: mm }]
+      - label: "der Na__e"
+        cells: [{ answer: m }]
+      - label: "das Zi__er"
+        cells: [{ answer: mm }]
+    explain:
+      en: "The vowel is short in Mutter, kommt and Zimmer, so the consonant is written twice. It is long in Name and Vater, so there is only one."
+      ru: "В Mutter, kommt и Zimmer гласный краткий, поэтому согласный пишется дважды. В Name и Vater он долгий, и согласный один."
+      uk: "У Mutter, kommt і Zimmer голосний короткий, тому приголосний пишемо двічі. У Name та Vater він довгий, і приголосний один."
+
+  - id: uebersetzen-toechter
+    outcomes: [aussprache-schreiben]
+    type: translate
+    focus: aussprache-vokale
+    instruction:
+      en: "Translate into German. You are talking to a friend (du)."
+      ru: "Переведите на немецкий. Вы говорите с подругой (du)."
+      uk: "Перекладіть німецькою. Ви говорите з подругою (du)."
+    prompt_en: "Do you know my daughters?"
+    prompt_ru: "Ты знаешь моих дочерей?"
+    prompt_uk: "Ти знаєш моїх дочок?"
+    answer: "Kennst du meine Töchter?"
+    key_tokens: ["Kennst", "Töchter"]
+    explain:
+      en: "One daughter is die Tochter, two are die Töchter. Only the vowel shows the plural. Kennst has e, because kennen is to know and können is can."
+      ru: "Одна дочь — die Tochter, две — die Töchter. Множественное число видно только по гласному. В Kennst пишется e: kennen — «знать», а können — «мочь»."
+      uk: "Одна дочка — die Tochter, дві — die Töchter. Множину видно лише з голосного. У Kennst пишемо e: kennen — «знати», а können — «могти»."
+
+  - id: tabelle-endbuchstabe
+    outcomes: [aussprache-schreiben]
+    type: table
+    focus: aussprache-konsonanten
+    title: "Welcher Buchstabe fehlt?"
+    instruction:
+      en: "Write the last letter: d or t, g or k. The longer form of the word helps you: for example, say friends, dogs and days in German."
+      ru: "Напишите последнюю букву: d или t, g или k. Поможет длинная форма слова: например, скажите по-немецки «друзья», «собаки», «дни»."
+      uk: "Напишіть останню літеру: d або t, g або k. Допоможе довша форма слова: наприклад, скажіть німецькою «друзі», «собаки», «дні»."
+    columns: [Es fehlt …]
+    rows:
+      - label: "mein Freun__"
+        cells: [{ answer: d }]
+      - label: "ein Hun__"
+        cells: [{ answer: d }]
+      - label: "am Nachmitta__"
+        cells: [{ answer: g }]
+      - label: "der Schran__"
+        cells: [{ answer: k }]
+      - label: "das Bro__"
+        cells: [{ answer: t }]
+    explain:
+      en: "At the end of a word d sounds like t, and g sounds like k. The longer form shows the letter: you hear d and g in Freunde, Hunde, Tage. In Schränke and Brote you hear k and t."
+      ru: "На конце слова d звучит как t, а g — как k. Букву показывает длинная форма: в Freunde, Hunde, Tage слышны d и g. В Schränke и Brote слышны k и t."
+      uk: "Наприкінці слова d звучить як t, а g — як k. Літеру показує довша форма: у Freunde, Hunde, Tage чути d і g. У Schränke та Brote чути k і t."
+
+  - id: uebersetzen-tuer-offen
+    outcomes: [aussprache-schreiben]
+    type: translate
+    focus: aussprache-vokale
+    instruction: { en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою." }
+    prompt_en: "Is the door open?"
+    prompt_ru: "Дверь открыта?"
+    prompt_uk: "Двері відчинені?"
+    answer: "Ist die Tür offen?"
+    accept: ["Ist die Tür auf?", "Ist die Tür geöffnet?", "Steht die Tür offen?"]
+    key_tokens: ["Tür", "offen"]
+    explain:
+      en: "Tür has a long ü: rounded lips, tongue at the front. The o in offen is short, and the double f shows it. With one f you would write Ofen, the oven."
+      ru: "В Tür долгое ü: губы округлены, язык впереди. В offen звук o краткий, это показывает двойное f. С одним f получится Ofen — «печь»."
+      uk: "У Tür довге ü: губи округлені, язик спереду. В offen звук o короткий, це показує подвоєне f. З одним f вийде Ofen — «піч»."
+
+  - id: tabelle-formular-silben
+    outcomes: [aussprache-betonung]
+    type: table
+    focus: wortbetonung
+    title: "Wörter im Formular"
+    instruction:
+      en: "You are filling in a form at an office and have to say these words aloud. Write the number of the stressed syllable."
+      ru: "Вы заполняете анкету в учреждении, и эти слова надо произнести вслух. Напишите номер ударного слога."
+      uk: "Ви заповнюєте анкету в установі, і ці слова треба вимовити вголос. Напишіть номер наголошеного складу."
+    columns: [Silbe Nr.]
+    rows:
+      - label: Vor·na·me
+        cells: [{ answer: "1" }]
+      - label: Ge·burts·da·tum
+        cells: [{ answer: "2" }]
+      - label: Ad·res·se
+        cells: [{ answer: "2" }]
+      - label: Be·ruf
+        cells: [{ answer: "2" }]
+      - label: aus·fül·len
+        cells: [{ answer: "1" }]
+    explain:
+      en: "Vorname is a compound and begins strongly. Ge- and be- are never stressed: Geburtsdatum, Beruf. Aus- is a separable prefix: Ich fülle das Formular aus. Adresse is an international word with the stress on the second syllable."
+      ru: "Vorname — сложное слово, ударение в начале. Ge- и be- не бывают ударными: Geburtsdatum, Beruf. Aus- отделяется: Ich fülle das Formular aus. Adresse — международное слово, ударный второй слог."
+      uk: "Vorname — складне слово, наголос на початку. Ge- і be- не бувають наголошені: Geburtsdatum, Beruf. Aus- відокремлюється: Ich fülle das Formular aus. Adresse — міжнародне слово, наголошений другий склад."
+
+  - id: uebersetzen-vater-zu-hause
+    outcomes: [aussprache-schreiben]
+    type: translate
+    focus: aussprache-konsonanten
+    instruction: { en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою." }
+    prompt_en: "My father is at home."
+    prompt_ru: "Мой отец дома."
+    prompt_uk: "Мій батько вдома."
+    answer: "Mein Vater ist zu Hause."
+    accept: ["Mein Vater ist zuhause.", "Mein Vater ist daheim."]
+    key_tokens: ["Vater"]
+    explain:
+      en: "You hear f at the beginning of Vater, but you write v. The z in zu sounds like ts, and Hause begins with a light breath."
+      ru: "В начале Vater слышно «ф», а пишется v. Z в zu читается как «ц», а Hause начинается с лёгкого выдоха."
+      uk: "На початку Vater чути «ф», а пишеться v. Z у zu читається як «ц», а Hause починається з легкого видиху."
+
+  - id: uebersetzen-zug-wien
+    outcomes: [aussprache-schreiben]
+    type: translate
+    focus: aussprache-vokale
+    instruction: { en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою." }
+    prompt_en: "The train is going to Vienna."
+    prompt_ru: "Поезд едет в Вену."
+    prompt_uk: "Потяг їде до Відня."
+    answer: "Der Zug fährt nach Wien."
+    accept: ["Der Zug geht nach Wien."]
+    key_tokens: ["Wien"]
+    explain:
+      en: "Wien has a long ee sound, written ie. Wein with ei is wine. The h in fährt is silent and shows a long vowel."
+      ru: "В Wien долгое «и», на письме ie. Wein с ei — «вино». H в fährt не читается и показывает долготу."
+      uk: "У Wien довге «і», на письмі ie. Wein з ei — «вино». H у fährt не читається й показує довготу."
+
+  - id: schreiben-einladung
+    outcomes: [aussprache-schreiben]
+    type: write
+    prompt:
+      en: "Write a short message to a friend: invite them to your birthday. Say when it is and who else is coming. Use at least three words with ö or ü."
+      ru: "Напишите подруге короткое сообщение: пригласите её на день рождения. Скажите, когда он и кто ещё придёт. Используйте не меньше трёх слов с ö или ü."
+      uk: "Напишіть подрузі коротке повідомлення: запросіть її на день народження. Скажіть, коли він і хто ще прийде. Використайте щонайменше три слова з ö або ü."
+    goal:
+      en: "A clear invitation with ö and ü in the right places."
+      ru: "Понятное приглашение, в котором ö и ü стоят на своих местах."
+      uk: "Зрозуміле запрошення, у якому ö та ü стоять на своїх місцях."
+    requirements:
+      - { en: "Read the message aloud and check every o and u: does it need two dots?", ru: "Прочитайте сообщение вслух и проверьте каждое o и u: нужны ли там точки?", uk: "Прочитайте повідомлення вголос і перевірте кожне o та u: чи потрібні там крапки?" }
+    min_words: 15
+    model_answer: "Hallo Nina, am Freitag habe ich Geburtstag. Möchtest du kommen? Wir essen um fünf Uhr. Meine Brüder kommen auch. Tschüs, Olga"
+    model_translation:
+      en: "Hi Nina, it's my birthday on Friday. Would you like to come? We are eating at five. My brothers are coming too. Bye, Olga"
+      ru: "Привет, Нина! В пятницу у меня день рождения. Придёшь? Мы садимся есть в пять часов. Мои братья тоже придут. Пока, Ольга"
+      uk: "Привіт, Ніно! У п'ятницю в мене день народження. Прийдеш? Ми сідаємо їсти о п'ятій годині. Мої брати теж прийдуть. Бувай, Ольга"
+    explain:
+      en: "Möchtest, fünf, Brüder and Tschüs all have dots. Geburtstag has a plain u, and its last letter is g, though you hear k."
+      ru: "В словах möchtest, fünf, Brüder и Tschüs есть точки. В Geburtstag обычное u, а на конце пишется g, хотя слышно «к»."
+      uk: "У словах möchtest, fünf, Brüder і Tschüs є крапки. У Geburtstag звичайне u, а наприкінці пишеться g, хоча чути «к»."

@@ -1,0 +1,91 @@
+topic: aussprache
+role: practice
+stage: transfer
+activity: task
+skill: hoeren
+title_de: "Hörübung — Ein Telefongespräch mit Missverständnissen"
+title: { en: "Listening — a phone call with misunderstandings", ru: "Аудирование — телефонный разговор с недоразумениями", uk: "Аудіювання — телефонна розмова з непорозуміннями" }
+items:
+  - id: was-ist-das-problem
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    instruction: { en: "Read the question, then listen to the phone call.", ru: "Прочитайте вопрос и прослушайте телефонный разговор.", uk: "Прочитайте запитання й прослухайте телефонну розмову." }
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Hallo! Was machst du am Samstag?" }
+        - { speaker: "Frau", text: "Am Samstag kommen meine Töchter." }
+        - { speaker: "Mann", text: "Ach, deine Tochter kommt? Schön!" }
+        - { speaker: "Frau", text: "Nein, meine Töchter! Alle beide." }
+        - { speaker: "Mann", text: "Ach so! Und was macht ihr?" }
+        - { speaker: "Frau", text: "Wir fahren nach Wien." }
+        - { speaker: "Mann", text: "Wein? Du trinkst doch keinen Wein!" }
+        - { speaker: "Frau", text: "Nein, Wien! Mit ie. Die Stadt!" }
+        - { speaker: "Mann", text: "Ach, Wien! Und am Sonntag? Spielen wir da Tennis?" }
+        - { speaker: "Frau", text: "Nein, am Sonntag bin ich noch in Wien. Am Montag habe ich Zeit." }
+    recording: ls-aussprache-01
+    question: "Was ist das Problem im Gespräch?"
+    options: ["Der Mann hört zwei Wörter falsch.", "Die Frau hat am Samstag keine Zeit für ihre Töchter.", "Der Mann trinkt keinen Wein.", "Die Frau findet Wien nicht schön."]
+    correct: 0
+    translation: { en: "What is the problem in the conversation?", ru: "Какая проблема возникает в разговоре?", uk: "Яка проблема виникає в розмові?" }
+    max_replays: 6
+    explain:
+      en: "He hears Tochter for Töchter and Wein for Wien. She has to say both words again."
+      ru: "Он слышит Tochter вместо Töchter и Wein вместо Wien. Ей приходится повторить оба слова."
+      uk: "Він чує Tochter замість Töchter і Wein замість Wien. Їй доводиться повторити обидва слова."
+
+  - id: wer-kommt-samstag
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    instruction: { en: "Read the question, then listen to the phone call.", ru: "Прочитайте вопрос и прослушайте телефонный разговор.", uk: "Прочитайте запитання й прослухайте телефонну розмову." }
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Hallo! Was machst du am Samstag?" }
+        - { speaker: "Frau", text: "Am Samstag kommen meine Töchter." }
+        - { speaker: "Mann", text: "Ach, deine Tochter kommt? Schön!" }
+        - { speaker: "Frau", text: "Nein, meine Töchter! Alle beide." }
+        - { speaker: "Mann", text: "Ach so! Und was macht ihr?" }
+        - { speaker: "Frau", text: "Wir fahren nach Wien." }
+        - { speaker: "Mann", text: "Wein? Du trinkst doch keinen Wein!" }
+        - { speaker: "Frau", text: "Nein, Wien! Mit ie. Die Stadt!" }
+        - { speaker: "Mann", text: "Ach, Wien! Und am Sonntag? Spielen wir da Tennis?" }
+        - { speaker: "Frau", text: "Nein, am Sonntag bin ich noch in Wien. Am Montag habe ich Zeit." }
+    recording: ls-aussprache-01
+    question: "Wer kommt am Samstag zu der Frau?"
+    options: ["eine Tochter", "der Mann", "zwei Töchter", "niemand"]
+    correct: 2
+    translation: { en: "Who is coming to see the woman on Saturday?", ru: "Кто приедет к женщине в субботу?", uk: "Хто приїде до жінки в суботу?" }
+    max_replays: 6
+    explain:
+      en: "The man asks about one daughter, but she corrects him: Töchter, alle beide. Beide means two."
+      ru: "Мужчина спрашивает об одной дочери, но женщина поправляет его: Töchter, alle beide. Beide — это «обе», значит, их две."
+      uk: "Чоловік питає про одну дочку, але жінка виправляє його: Töchter, alle beide. Beide — це «обидві», отже, їх дві."
+
+  - id: wann-tennis
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    instruction: { en: "Read the question, then listen to the phone call.", ru: "Прочитайте вопрос и прослушайте телефонный разговор.", uk: "Прочитайте запитання й прослухайте телефонну розмову." }
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Hallo! Was machst du am Samstag?" }
+        - { speaker: "Frau", text: "Am Samstag kommen meine Töchter." }
+        - { speaker: "Mann", text: "Ach, deine Tochter kommt? Schön!" }
+        - { speaker: "Frau", text: "Nein, meine Töchter! Alle beide." }
+        - { speaker: "Mann", text: "Ach so! Und was macht ihr?" }
+        - { speaker: "Frau", text: "Wir fahren nach Wien." }
+        - { speaker: "Mann", text: "Wein? Du trinkst doch keinen Wein!" }
+        - { speaker: "Frau", text: "Nein, Wien! Mit ie. Die Stadt!" }
+        - { speaker: "Mann", text: "Ach, Wien! Und am Sonntag? Spielen wir da Tennis?" }
+        - { speaker: "Frau", text: "Nein, am Sonntag bin ich noch in Wien. Am Montag habe ich Zeit." }
+    recording: ls-aussprache-01
+    question: "Wann kann die Frau Tennis spielen?"
+    options: ["am Samstag", "am Montag", "am Sonntag", "gar nicht"]
+    correct: 1
+    translation: { en: "When can the woman play tennis?", ru: "Когда женщина может поиграть в теннис?", uk: "Коли жінка може пограти в теніс?" }
+    max_replays: 6
+    explain:
+      en: "The man suggests Sunday, but then she is still in Vienna. She has time on Monday."
+      ru: "Мужчина предлагает воскресенье, но в этот день она ещё в Вене. Время у неё есть в понедельник."
+      uk: "Чоловік пропонує неділю, але цього дня вона ще у Відні. Час у неї є в понеділок."

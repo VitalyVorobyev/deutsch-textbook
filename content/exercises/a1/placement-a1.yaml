@@ -11,9 +11,9 @@ title: { en: "Placement test A1 — what you already know", ru: "Тест на �
 # `dativ`, which carries `preview: true` here exactly as it does in the stadt-wege lesson
 # that teaches zum/zur as a fixed chunk.
 #
-# Item mix, deliberately production-heavy: 11 translate, 10 cloze, 4 audio-comprehension,
-# 4 mc, 1 match. That is 70% free or gap production against 17% selection — the caps are
-# 25% mc and 40% selection, tighter than a practice set's, because a guessed answer here
+# Item mix, deliberately production-heavy: 12 translate, 7 cloze, 1 listen, 1 table,
+# 4 audio-comprehension, 4 mc, 1 match. That is 70% free or gap production against 17% selection
+# — the caps are 25% mc and 40% selection, tighter than a practice set's, because a guessed answer here
 # costs the learner teaching rather than a point.
 #
 # Every item's outcomes belong to exactly ONE topic: the item's score decides that topic's
@@ -49,6 +49,36 @@ items:
     key_tokens: ["komme", "spreche"]
     accept: ["Ich komme aus Polen und ich spreche Polnisch und Deutsch.", "Ich bin aus Polen und ich spreche Polnisch und Deutsch.", "Ich bin aus Polen und spreche Polnisch und Deutsch."]
     explain: { en: 'For your country you say aus: Ich komme aus Polen. With ich both verbs end in -e. Polnisch and Deutsch have a capital letter.', ru: 'О стране говорят с aus: Ich komme aus Polen. С ich оба глагола оканчиваются на -e. Polnisch и Deutsch пишутся с заглавной буквы.', uk: 'Про країну кажуть з aus: Ich komme aus Polen. З ich обидва дієслова закінчуються на -e. Polnisch і Deutsch пишуться з великої літери.' }
+
+  # --- aussprache ---
+  - id: aussprache-diktat-bett
+    outcomes: [aussprache-schreiben]
+    type: listen
+    focus: aussprache-vokale
+    instruction: { en: "Listen and type what you hear.", ru: "Прослушайте и напишите, что вы слышите.", uk: "Прослухайте й напишіть, що ви чуєте." }
+    focus_evidence:
+      retained: ["\\bbett\\b.*\\bschön\\b"]
+      failed: ["\\bbeet\\b", "\\bbet\\b", "\\bschon\\b"]
+    text: "Das Bett ist schön, aber zu klein."
+    translation: { en: "The bed is beautiful but too small.", ru: "Кровать красивая, но слишком маленькая.", uk: "Ліжко гарне, але замале." }
+    explain: { en: "The e in Bett is short, so you write two t. Schön has ö; schon without the dots means already.", ru: "В Bett звук e краткий, поэтому пишутся две t. В schön — ö; schon без точек значит «уже».", uk: "У Bett звук e короткий, тому пишемо дві t. У schön — ö; schon без крапок означає «вже»." }
+
+  - id: aussprache-betonte-silbe
+    outcomes: [aussprache-betonung]
+    type: table
+    focus: wortbetonung
+    instruction: { en: "Say each word. Write the number of its stressed syllable: 1, 2 or 3.", ru: "Произнесите каждое слово. Напишите номер ударного слога: 1, 2 или 3.", uk: "Вимовте кожне слово. Напишіть номер наголошеного складу: 1, 2 або 3." }
+    columns: [Silbe Nr.]
+    rows:
+      - label: ab·ho·len
+        cells: [{ answer: "1" }]
+      - label: be·stel·len
+        cells: [{ answer: "2" }]
+      - label: Re·gen·schirm
+        cells: [{ answer: "1" }]
+      - label: Stu·dent
+        cells: [{ answer: "2" }]
+    explain: { en: "Ab- is a separable prefix and is stressed, be- is never stressed. In the compound Regenschirm the first word is the strong one. Student is an international word with the stress at the end.", ru: "Приставка ab- отделяется и всегда ударная, be- ударной не бывает. В сложном слове Regenschirm главное ударение на первом слове. Student — международное слово с ударением в конце.", uk: "Префікс ab- відокремлюється й завжди наголошений, be- наголошеним не буває. У складному слові Regenschirm головний наголос на першому слові. Student — міжнародне слово з наголосом наприкінці." }
 
   # --- praesens-wortstellung ---
   - id: praesens-endungen-arbeiten

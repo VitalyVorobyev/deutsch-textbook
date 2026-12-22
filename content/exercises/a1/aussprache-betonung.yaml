@@ -1,0 +1,194 @@
+topic: aussprache
+role: practice
+stage: geruest
+activity: extension
+title_de: "Vertiefung — Die betonte Silbe"
+title: { en: "Extension — the stressed syllable", ru: "Углубление — ударный слог", uk: "Поглиблення — наголошений склад" }
+items:
+  - id: hoeren-kaffee-cafe
+    outcomes: [aussprache-betonung]
+    type: audio-comprehension
+    focus: wortbetonung
+    instruction:
+      en: "You hear the sentence twice. der Kaffee is coffee, das Café is the place. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Der Kaffee — кофе, das Café — кафе. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Der Kaffee — кава, das Café — кав'ярня. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Unser Kaffee ist sehr gut." }
+        - { speaker: "Frau", text: "Unser Café ist sehr gut." }
+    recording: ls-aussprache-betonung-01
+    question: "„Unser … ist sehr gut.“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal Kaffee", "Kaffee – Café", "zweimal Café", "Café – Kaffee"]
+    correct: 1
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "First Kaffee, then Café. In Kaffee the first syllable is stressed here. In Café the second syllable is stressed and long. In Austria, and sometimes in Germany, Kaffee is stressed at the end."
+      ru: "Сначала Kaffee, потом Café. В Kaffee здесь ударный первый слог, в Café — второй, и он долгий. В Австрии, а иногда и в Германии, Kaffee произносят с ударением на конце."
+      uk: "Спочатку Kaffee, потім Café. У Kaffee тут наголошений перший склад, у Café — другий, і він довгий. В Австрії, а іноді й у Німеччині, Kaffee вимовляють із наголосом наприкінці."
+
+  - id: hoeren-wiederholen
+    outcomes: [aussprache-betonung]
+    type: audio-comprehension
+    focus: wortbetonung
+    instruction:
+      en: "Listen for the word wiederholen (to repeat). It comes twice. Which syllable is the strongest?"
+      ru: "Найдите на слух слово wiederholen («повторять»). Оно звучит дважды. Какой слог ударный?"
+      uk: "Знайдіть на слух слово wiederholen («повторювати»). Воно звучить двічі. Який склад наголошений?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Können Sie das bitte wiederholen?" }
+        - { speaker: "Frau", text: "Natürlich! Was soll ich wiederholen?" }
+    recording: ls-aussprache-betonung-02
+    question: "Welche Silbe ist betont?"
+    options: ["WIE-der-ho-len", "wie-DER-ho-len", "wie-der-HO-len", "wie-der-ho-LEN"]
+    correct: 2
+    translation: { en: "Which syllable is stressed?", ru: "Какой слог ударный?", uk: "Який склад наголошений?" }
+    max_replays: 5
+    explain:
+      en: "Wiederholen means to repeat, and its stress is on ho. Wieder is not separated here: Ich wiederhole die Frage."
+      ru: "Wiederholen значит «повторять», ударение на ho. Wieder здесь не отделяется: Ich wiederhole die Frage."
+      uk: "Wiederholen означає «повторювати», наголос на ho. Wieder тут не відокремлюється: Ich wiederhole die Frage."
+
+  - id: tabelle-verben-vorsilbe
+    outcomes: [aussprache-betonung]
+    type: table
+    focus: wortbetonung
+    title: "Verben mit Vorsilbe"
+    instruction:
+      en: "Say each verb. Write the number of its stressed syllable: 1, 2 or 3."
+      ru: "Произнесите каждый глагол. Напишите номер ударного слога: 1, 2 или 3."
+      uk: "Вимовте кожне дієслово. Напишіть номер наголошеного складу: 1, 2 або 3."
+    columns: [Silbe Nr.]
+    rows:
+      - label: auf·räu·men
+        cells: [{ answer: "1" }]
+      - label: be·su·chen
+        cells: [{ answer: "2" }]
+      - label: ein·kau·fen
+        cells: [{ answer: "1" }]
+      - label: er·klä·ren
+        cells: [{ answer: "2" }]
+      - label: ver·ste·hen
+        cells: [{ answer: "2" }]
+      - label: an·fan·gen
+        cells: [{ answer: "1" }]
+    explain:
+      en: "Auf-, ein- and an- are separable, and separable prefixes are stressed: Ich räume auf. Be-, er- and ver- always stay with the verb and are never stressed."
+      ru: "Auf-, ein- и an- отделяются, а отделяемые приставки всегда ударные: Ich räume auf. Be-, er- и ver- не отделяются и никогда не бывают ударными."
+      uk: "Auf-, ein- та an- відокремлюються, а відокремлювані префікси завжди наголошені: Ich räume auf. Be-, er- та ver- не відокремлюються й ніколи не бувають наголошені."
+
+  - id: hoeren-telefonnummer
+    outcomes: [aussprache-betonung]
+    type: audio-comprehension
+    focus: wortbetonung
+    instruction:
+      en: "Listen for the word Telefonnummer. Which syllable is the strongest?"
+      ru: "Найдите на слух слово Telefonnummer. Какой слог ударный?"
+      uk: "Знайдіть на слух слово Telefonnummer. Який склад наголошений?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Wie ist Ihre Telefonnummer, bitte?" }
+        - { speaker: "Mann", text: "Meine Telefonnummer? Einen Moment, bitte." }
+    recording: ls-aussprache-betonung-03
+    question: "Welche Silbe ist betont?"
+    options: ["TE-le-fon-num-mer", "te-le-FON-num-mer", "te-le-fon-NUM-mer", "te-le-fon-num-MER"]
+    correct: 1
+    translation: { en: "Which syllable is stressed?", ru: "Какой слог ударный?", uk: "Який склад наголошений?" }
+    max_replays: 5
+    explain:
+      en: "The main stress is in the first part, Telefon, here on fon. Nummer is weaker."
+      ru: "Главное ударение в первой части, Telefon, и здесь оно на fon. Nummer звучит слабее."
+      uk: "Головний наголос у першій частині, Telefon, і тут він на fon. Nummer звучить слабше."
+
+  - id: tabelle-zusammengesetzte-woerter
+    outcomes: [aussprache-betonung]
+    type: table
+    focus: wortbetonung
+    title: "Zusammengesetzte Wörter"
+    instruction:
+      en: "Write the number of the syllable with the main stress. First find the two words in each compound."
+      ru: "Напишите номер слога с главным ударением. Сначала найдите в каждом слове два слова."
+      uk: "Напишіть номер складу з головним наголосом. Спочатку знайдіть у кожному слові два слова."
+    columns: [Silbe Nr.]
+    rows:
+      - label: Bahn·hof
+        cells: [{ answer: "1" }]
+      - label: Kran·ken·haus
+        cells: [{ answer: "1" }]
+      - label: Com·pu·ter·kurs
+        cells: [{ answer: "2" }]
+      - label: Ge·burts·tag
+        cells: [{ answer: "2" }]
+      - label: Wohn·zim·mer
+        cells: [{ answer: "1" }]
+    explain:
+      en: "The first word keeps its own stress and is stronger than the second. Bahn, Kranken and Wohn begin strongly. In Computer the second syllable is strong, and in Geburt too, because ge- is never stressed."
+      ru: "Первое слово сохраняет своё ударение и звучит сильнее второго. В Bahn, Kranken и Wohn ударный первый слог. В Computer ударный второй слог, в Geburt тоже, потому что ge- не бывает ударным."
+      uk: "Перше слово зберігає свій наголос і звучить сильніше за друге. У Bahn, Kranken та Wohn наголошений перший склад. У Computer наголошений другий склад, у Geburt теж, бо ge- не буває наголошеним."
+
+  - id: tabelle-internationale-woerter
+    outcomes: [aussprache-betonung]
+    type: table
+    focus: wortbetonung
+    title: "Internationale Wörter"
+    instruction:
+      en: "You know these words from other languages. Write the number of the syllable that is stressed in German."
+      ru: "Эти слова вы знаете из других языков. Напишите номер слога, ударного в немецком."
+      uk: "Ці слова ви знаєте з інших мов. Напишіть номер складу, наголошеного в німецькій."
+    columns: [Silbe Nr.]
+    rows:
+      - label: Pro·blem
+        cells: [{ answer: "2" }]
+      - label: Au·to
+        cells: [{ answer: "1" }]
+      - label: Mu·sik
+        cells: [{ answer: "2" }]
+      - label: Kol·le·ge
+        cells: [{ answer: "2" }]
+      - label: Do·ku·ment
+        cells: [{ answer: "3" }]
+    explain:
+      en: "International words are often stressed near the end: Problem, Musik, Kollege, Dokument. Auto is an exception. No single rule covers all these words, so learn the stress with the word."
+      ru: "В международных словах ударение часто ближе к концу: Problem, Musik, Kollege, Dokument. Auto — исключение. Единого правила нет, поэтому учите слово сразу с ударением."
+      uk: "У міжнародних словах наголос часто ближче до кінця: Problem, Musik, Kollege, Dokument. Auto — виняток. Єдиного правила немає, тому вчіть слово одразу з наголосом."
+
+  - id: mc-erste-silbe
+    outcomes: [aussprache-betonung]
+    type: mc
+    focus: wortbetonung
+    prompt: "Welches Wort ist auf der ersten Silbe betont?"
+    options: ["Hotel", "Radio", "Student", "Büro"]
+    correct: 1
+    translation: { en: "Which word is stressed on the first syllable?", ru: "В каком слове ударение на первом слоге?", uk: "У якому слові наголос на першому складі?" }
+    explain:
+      en: "Radio is stressed at the beginning, like Auto and Kino. Hotel, Student and Büro have the stress on the second syllable."
+      ru: "В Radio ударение в начале, как в Auto и Kino. В Hotel, Student и Büro ударный второй слог."
+      uk: "У Radio наголос на початку, як в Auto і Kino. У Hotel, Student та Büro наголошений другий склад."
+
+  - id: hoeren-satzakzent
+    outcomes: [aussprache-betonung]
+    type: audio-comprehension
+    instruction:
+      en: "A woman and then a man say the same sentence. Listen for the stressed word each time, then answer the question."
+      ru: "Сначала женщина, потом мужчина говорят одно и то же предложение. Послушайте, какое слово выделяет каждый, и ответьте на вопрос."
+      uk: "Спочатку жінка, потім чоловік кажуть те саме речення. Послухайте, яке слово виділяє кожен, і дайте відповідь на запитання."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Paul kommt am Montag." }
+        - { speaker: "Mann", text: "Paul kommt am Montag." }
+    recording: ls-aussprache-betonung-04
+    question: "Wer antwortet auf die Frage: Wann kommt Paul?"
+    options: ["beide", "die Frau", "niemand", "der Mann"]
+    correct: 3
+    translation: { en: "Who answers the question: When is Paul coming?", ru: "Кто отвечает на вопрос: когда приедет Пауль?", uk: "Хто відповідає на запитання: коли приїде Пауль?" }
+    max_replays: 5
+    explain:
+      en: "The man stresses Montag, so the day is new: he answers wann. The woman stresses Paul. Her sentence answers the question Wer kommt am Montag?"
+      ru: "Мужчина выделяет Montag, значит, новое здесь — день: это ответ на wann. Женщина выделяет Paul. Её предложение отвечает на вопрос Wer kommt am Montag?"
+      uk: "Чоловік виділяє Montag, отже, нове тут — день: це відповідь на wann. Жінка виділяє Paul. Її речення відповідає на запитання Wer kommt am Montag?"

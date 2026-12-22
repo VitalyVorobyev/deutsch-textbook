@@ -18,6 +18,9 @@
  * worse than no tag.
  */
 export const focusIntroducedBy: Record<string, string> = {
+  'aussprache-vokale': 'aussprache',
+  'aussprache-konsonanten': 'aussprache',
+  wortbetonung: 'aussprache',
   verbzweit: 'praesens-wortstellung',
   'verb-endungen': 'praesens-wortstellung',
   'kopula-sein': 'praesens-wortstellung',

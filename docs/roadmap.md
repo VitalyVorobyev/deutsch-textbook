@@ -37,9 +37,7 @@ row of them, and each leaves `main` complete. A finished step is deleted here; `
 
 ### Now: repair, then complete
 
-1. **Pronunciation.** The inventories read complete, and none of them has a row for it: vowel
-   length, *ü* and *ö*, *ich* and *ach*, the hard ending of *Tag*, word stress.
-2. **Production.** Selection and recognition hold; building a German sentence around a taught
+1. **Production.** Selection and recognition hold; building a German sentence around a taught
    structure does not (`bun run progress:audit --profile vitaly`, the `translate` score and the
    *readable competences at ≥80%* lines). Next: sessions that
    lean toward production where selection is already safe.

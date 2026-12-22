@@ -64,6 +64,11 @@ Course content: articles, items, probes, vocabulary, readings and their language
   1 January to 31 March 2027 and alone from 1 April (`sd_1_uebungssatz01.pdf` on goethe.de, read as
   a search summary only; the site refuses automated requests). First step: open the PDF in a
   browser and compare it with the speaking part of `content/exercises/a1/pruefung-*`.
+- **CON-21 · Pronunciation, what `a1/aussprache` leaves out:** the puff of air after *p, t, k*
+  (*Tee*), the short stop before a vowel at the start of a word (*am Abend*), the German *l*
+  (*Milch*), long *ä*, and sentence melody. Also a gap in the tool: `listen` and `speak` items cannot
+  name a recording, so the dictation uses the browser's voice. First step: let both item types take a
+  recording ([schema](../../packages/schema/src/index.ts)).
 - **CON-10 · Roll the task shape out** ([ADR 0016](../adrs/0016-lessons-are-tasks-and-a-cast-carries-them.md)).
   Every B2 unit is written as tasks; below B2 two topics are converted. `a2/freunde-feste-aufgabe`
   is a bakery scene with Lena and Mira.

@@ -1,0 +1,83 @@
+topic: aussprache
+role: probe
+title: { en: "Probe — predicting the stressed syllable", ru: "Проверка — где будет ударение", uk: "Перевірка — де буде наголос" }
+
+# Measures one half of the outcome: predicting the stress from the form of a written word. It is no
+# evidence that the learner hears the stress. Three parallel tables, each with a separable verb, an inseparable verb, an international word and
+# a compound. None of the words is in the practice sets.
+arming:
+  - a1/aussprache-betonung::tabelle-verben-vorsilbe
+  - a1/aussprache-betonung::tabelle-internationale-woerter
+  - a1/aussprache-betonung::tabelle-zusammengesetzte-woerter
+items:
+  - id: variant-a
+    outcomes: [aussprache-betonung]
+    type: table
+    target_mode: reading
+    focus: wortbetonung
+    instruction:
+      en: "Say each word. Write the number of its stressed syllable: 1, 2 or 3."
+      ru: "Произнесите каждое слово. Напишите номер ударного слога: 1, 2 или 3."
+      uk: "Вимовте кожне слово. Напишіть номер наголошеного складу: 1, 2 або 3."
+    columns: [Silbe Nr.]
+    rows:
+      - label: ein·la·den
+        cells: [{ answer: "1" }]
+      - label: ver·kau·fen
+        cells: [{ answer: "2" }]
+      - label: Tou·rist
+        cells: [{ answer: "2" }]
+      - label: Haus·num·mer
+        cells: [{ answer: "1" }]
+    explain:
+      en: "Ein- is separable and stressed, ver- never is. In the compound Hausnummer the first word is strong. Tourist has the stress at the end."
+      ru: "Ein- отделяется и ударная, ver- ударной не бывает. В сложном слове Hausnummer ударение на первом слове. В Tourist ударение в конце."
+      uk: "Ein- відокремлюється й наголошений, ver- наголошеним не буває. У складному слові Hausnummer наголос на першому слові. У Tourist наголос наприкінці."
+
+  - id: variant-b
+    outcomes: [aussprache-betonung]
+    type: table
+    target_mode: reading
+    focus: wortbetonung
+    instruction:
+      en: "Say each word. Write the number of its stressed syllable: 1, 2 or 3."
+      ru: "Произнесите каждое слово. Напишите номер ударного слога: 1, 2 или 3."
+      uk: "Вимовте кожне слово. Напишіть номер наголошеного складу: 1, 2 або 3."
+    columns: [Silbe Nr.]
+    rows:
+      - label: mit·kom·men
+        cells: [{ answer: "1" }]
+      - label: be·gin·nen
+        cells: [{ answer: "2" }]
+      - label: Po·li·zei
+        cells: [{ answer: "3" }]
+      - label: Kin·der·gar·ten
+        cells: [{ answer: "1" }]
+    explain:
+      en: "Mit- is separable and stressed, be- never is. In the compound Kindergarten the first word is strong. Polizei has the stress at the end."
+      ru: "Mit- отделяется и ударная, be- ударной не бывает. В сложном слове Kindergarten ударение на первом слове. В Polizei ударение в конце."
+      uk: "Mit- відокремлюється й наголошений, be- наголошеним не буває. У складному слові Kindergarten наголос на першому слові. У Polizei наголос наприкінці."
+
+  - id: variant-c
+    outcomes: [aussprache-betonung]
+    type: table
+    target_mode: reading
+    focus: wortbetonung
+    instruction:
+      en: "Say each word. Write the number of its stressed syllable: 1, 2 or 3."
+      ru: "Произнесите каждое слово. Напишите номер ударного слога: 1, 2 или 3."
+      uk: "Вимовте кожне слово. Напишіть номер наголошеного складу: 1, 2 або 3."
+    columns: [Silbe Nr.]
+    rows:
+      - label: zu·ma·chen
+        cells: [{ answer: "1" }]
+      - label: er·zäh·len
+        cells: [{ answer: "2" }]
+      - label: Res·tau·rant
+        cells: [{ answer: "3" }]
+      - label: Su·per·markt
+        cells: [{ answer: "1" }]
+    explain:
+      en: "Zu- is separable and stressed, er- never is. In the compound Supermarkt the first word is strong. Restaurant has the stress at the end."
+      ru: "Zu- отделяется и ударная, er- ударной не бывает. В сложном слове Supermarkt ударение на первом слове. В Restaurant ударение в конце."
+      uk: "Zu- відокремлюється й наголошений, er- наголошеним не буває. У складному слові Supermarkt наголос на першому слові. У Restaurant наголос наприкінці."
