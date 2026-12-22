@@ -37,6 +37,11 @@ GitHub Release notes.
 
 ### Changed
 
+- **B1 explanations you can follow.** The explanation after an answer is rewritten in 99 exercise
+  sets, about half of B1, in English, Russian and Ukrainian: first why the answer is right, then the
+  likely mistake, in ordinary grammar terms. Eighteen explanations stated something false and are
+  corrected.
+
 - **B1 word notes say one useful thing.** The note on the back of a B1 card used to be a paragraph of
   word history and pointers to other entries. In 19 decks it is now two or three plain sentences:
   the preposition or case the word needs, the word it is confused with, where it is said. Notes that
@@ -58,6 +63,10 @@ GitHub Release notes.
   *Neue Karten pro Tag*.
 
 ### Fixed
+
+- **Correct answers no longer marked wrong.** Five B1 sentences now accept more correct German, such
+  as *Entweder wir lesen den Bericht …*, *Bei Fragen stehe ich Ihnen zur Verfügung* and *… gingen wir
+  spazieren*.
 
 - **Wrong statements about Russian and Ukrainian corrected.** «Нельзя» is not always *darf nicht*
   (it is often *kann nicht*); Russian does tell *ob* and *wenn* apart, as «ли» and «если»; and a
