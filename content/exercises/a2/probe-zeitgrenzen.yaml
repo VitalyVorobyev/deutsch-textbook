@@ -36,6 +36,15 @@ items:
     prompt_ru: "Экзамен состоится между вторым и четвёртым июня."
     prompt_uk: "Іспит відбудеться між другим і четвертим червня."
     answer: "Die Prüfung findet zwischen dem zweiten und dem vierten Juni statt."
+    accept:
+      # The second dem may be left out; the time phrase may come first; ist for findet … statt.
+      - "Die Prüfung findet zwischen dem zweiten und vierten Juni statt."
+      - "Zwischen dem zweiten und dem vierten Juni findet die Prüfung statt."
+      - "Zwischen dem zweiten und vierten Juni findet die Prüfung statt."
+      - "Die Prüfung ist zwischen dem zweiten und dem vierten Juni."
+      - "Die Prüfung ist zwischen dem zweiten und vierten Juni."
+      - "Zwischen dem zweiten und dem vierten Juni ist die Prüfung."
+      - "Zwischen dem zweiten und vierten Juni ist die Prüfung."
     key_tokens: ["Prüfung", "zwischen", "zweiten", "und", "vierten", "Juni"]
     explain: {en: '"Between … and …" is zwischen … und. In a time expression zwischen is followed by the dative, and this applies to both dates: dem zweiten und dem vierten Juni.', ru: '«Между … и …» по-немецки zwischen … und. Когда речь о времени, после zwischen стоит Dativ, и это касается обеих дат: dem zweiten und dem vierten Juni.', uk: '«Між … і …» німецькою zwischen … und. Коли йдеться про час, після zwischen стоїть Dativ, і це стосується обох дат: dem zweiten und dem vierten Juni.'}
   - id: variant-c
