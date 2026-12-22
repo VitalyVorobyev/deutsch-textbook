@@ -81,12 +81,17 @@ items:
     outcomes: [beschwerden-beschreiben]
     type: translate
     focus: reflexiv-dativ
+    instruction:
+      en: "Translate into German. Use a reflexive pronoun."
+      ru: "Переведите на немецкий. Используйте возвратное местоимение."
+      uk: "Перекладіть німецькою. Використайте зворотний займенник."
     prompt_en: "I brush my teeth every morning."
     prompt_ru: "Я чищу зубы каждое утро."
     prompt_uk: "Я чищу зуби щоранку."
     answer: "Ich putze mir jeden Morgen die Zähne."
     accept: ["Jeden Morgen putze ich mir die Zähne."]
     key_tokens: ["mir"]
+    revision: 2
     explain:
       en: 'Die Zähne is the accusative object, so the pronoun is in the dative: mir. English says "my teeth", but German says mir … die Zähne, with the definite article.'
       ru: 'Die Zähne — дополнение в Akkusativ, поэтому возвратное местоимение стоит в Dativ: mir. По-русски мы говорим просто «чищу зубы», поэтому mir легко пропустить.'

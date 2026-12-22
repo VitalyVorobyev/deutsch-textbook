@@ -12,13 +12,14 @@ items:
     outcomes: [beschwerden-beschreiben]
     type: translate
     focus: reflexiv-dativ
-    instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
+    instruction: {en: "Translate into German. Use a reflexive pronoun.", ru: "Переведите на немецкий. Используйте возвратное местоимение.", uk: "Перекладіть німецькою. Використайте зворотний займенник."}
     prompt_en: "I wash my hands before eating."
     prompt_ru: "Я мою руки перед едой."
     prompt_uk: "Я мию руки перед їжею."
     answer: "Ich wasche mir vor dem Essen die Hände."
-    accept: ["Vor dem Essen wasche ich mir die Hände."]
+    accept: ["Vor dem Essen wasche ich mir die Hände.", "Ich wasche mir die Hände vor dem Essen."]
     key_tokens: ["wasche", "mir", "die", "Hände"]
+    revision: 2
     explain: {en: 'Die Hände is the accusative object, so the pronoun is in the dative: mir. The part of the body normally has the definite article, not mein.', ru: 'Die Hände — дополнение в Akkusativ, поэтому местоимение стоит в Dativ: mir. Перед частью тела обычно ставят определённый артикль, а не mein.', uk: 'Die Hände — додаток в Akkusativ, тому займенник стоїть у Dativ: mir. Перед частиною тіла зазвичай ставлять означений артикль, а не mein.'}
   - id: variant-b
     outcomes: [beschwerden-beschreiben]

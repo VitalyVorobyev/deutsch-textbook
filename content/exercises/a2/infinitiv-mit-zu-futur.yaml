@@ -108,12 +108,17 @@ items:
     outcomes: [zukunft-werden]
     type: translate
     focus: futur-werden
+    instruction:
+      en: "Translate into German. Use Futur I."
+      ru: "Переведите на немецкий. Используйте Futur I."
+      uk: "Перекладіть німецькою. Використайте Futur I."
     prompt_en: "It will probably rain tomorrow."
     prompt_ru: "Завтра, наверное, будет дождь."
     prompt_uk: "Завтра, мабуть, буде дощ."
     answer: "Morgen wird es wahrscheinlich regnen."
-    accept: ["Es wird morgen wahrscheinlich regnen."]
+    accept: ["Es wird morgen wahrscheinlich regnen.", "Wahrscheinlich wird es morgen regnen."]
     key_tokens: ["wird", "regnen"]
+    revision: 2
     explain:
       en: 'Futur I is often used for predictions, for example about the weather. With es the form is wird, and the infinitive regnen stands at the end. You can begin with Morgen or with Es.'
       ru: 'Futur I часто используют для прогнозов, например о погоде. С es нужна форма wird, а инфинитив regnen стоит в конце. Начать можно и с Morgen, и с Es.'

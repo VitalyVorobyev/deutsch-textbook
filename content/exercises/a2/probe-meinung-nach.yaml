@@ -15,12 +15,13 @@ items:
     outcomes: [meinung-kennzeichnen]
     type: translate
     focus: meinung-nachgestellt
-    instruction: {en: "Translate into German and begin with the opinion frame.", ru: "Переведите на немецкий и начните с рамки мнения.", uk: "Перекладіть німецькою й почніть із рамки думки."}
+    instruction: {en: "Translate into German. Begin with the words for 'in my opinion' and put nach after the noun.", ru: "Переведите на немецкий. Начните с «по-моему» и поставьте nach после существительного.", uk: "Перекладіть німецькою. Почніть із «на мою думку» й поставте nach після іменника."}
     prompt_en: "In my opinion, the text is understandable."
     prompt_ru: "По-моему, текст понятный."
     prompt_uk: "На мою думку, текст зрозумілий."
     answer: "Meiner Meinung nach ist der Text verständlich."
     key_tokens: ["Meiner", "Meinung", "nach", "ist", "Text", "verständlich"]
+    revision: 2
     explain: {en: 'Meiner Meinung nach takes up the first position, so the verb ist comes next and the subject der Text after it.', ru: 'Meiner Meinung nach занимает первое место в предложении, поэтому дальше идёт глагол ist, а за ним подлежащее der Text.', uk: 'Meiner Meinung nach займає перше місце в реченні, тому далі йде дієслово ist, а за ним підмет der Text.'}
   - id: variant-b
     outcomes: [meinung-kennzeichnen]
@@ -37,11 +38,12 @@ items:
     outcomes: [meinung-kennzeichnen]
     type: translate
     focus: meinung-nachgestellt
-    instruction: {en: "Translate with the opinion frame in position 1.", ru: "Переведите с рамкой мнения на позиции 1.", uk: "Перекладіть із рамкою думки на позиції 1."}
+    instruction: {en: "Translate into German. Begin with the words for 'in my opinion' and put nach after the noun.", ru: "Переведите на немецкий. Начните с «по-моему» и поставьте nach после существительного.", uk: "Перекладіть німецькою. Почніть із «на мою думку» й поставте nach після іменника."}
     prompt_en: "In my opinion, the appointment suits us well."
     prompt_ru: "По-моему, встреча нам хорошо подходит."
     prompt_uk: "На мою думку, зустріч нам добре підходить."
     answer: "Meiner Meinung nach passt der Termin uns gut."
     accept: ["Meiner Meinung nach passt uns der Termin gut."]
     key_tokens: ["Meiner", "Meinung", "nach", "passt", "Termin", "uns"]
-    explain: {en: 'After Meiner Meinung nach the verb passt comes straight away, before the subject. Passen requires the dative for the person: uns.', ru: 'После Meiner Meinung nach сразу стоит глагол passt, а подлежащее идёт за ним. Passen требует Dativ для лица: uns («нам»).', uk: 'Після Meiner Meinung nach одразу стоїть дієслово passt, а підмет іде за ним. Passen вимагає Dativ для особи: uns («нам»).'}
+    revision: 2
+    explain: {en: 'After Meiner Meinung nach the verb passt comes straight away, before the subject. Passen requires the dative for the person: uns.', ru: 'После Meiner Meinung nach сразу стоит глагол passt, а подлежащее идёт за ним. При passen человек стоит в Dativ: uns («нам»).', uk: 'Після Meiner Meinung nach одразу стоїть дієслово passt, а підмет іде за ним. При passen людина стоїть у Dativ: uns («нам»).'}
