@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **New B2 unit *Reisen & Mobilität*:** set conditions with *sofern*, *es sei denn* and *andernfalls*,
+  and say what matters with *Es hängt davon ab, ob …*. Lena, Mira and Timo discuss how to travel to
+  Poland, the first conversation of three at B2; with a formal complaint and a talk at exam length.
+
 - **New B2 unit *Gefühle & Wahrnehmung*:** say what something felt like (*als ob*, *als wäre …*), what
   you regret (*Ich hätte dich fragen sollen*), and set two views side by side with *während* and
   *dagegen*. Frau Kern tells Lena about her visit to Munich; with a message and a discussion at exam length.
