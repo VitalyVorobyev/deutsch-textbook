@@ -41,18 +41,18 @@ const CEILINGS: Record<string, number> = {
   'en-graded': 0,
   'en-deck': 0,
   'de-takes': 1,
-  'de-carries': 5,
-  'de-holds': 0,
-  'de-bare': 0,
-  'de-wall': 0,
+  'de-carries': 6,
+  'de-holds': 1,
+  'de-bare': 3,
+  'de-wall': 1,
   'de-chunk': 0,
   'de-hand': 0,
   'de-parks': 0,
   'de-graded': 2,
-  'de-frame': 3,
-  'de-move': 0,
+  'de-frame': 8,
+  'de-move': 3,
   'de-signal': 2,
-  'de-count': 0,
+  'de-count': 1,
   'de-chapter': 0,
 };
 
@@ -90,14 +90,18 @@ test('a German pattern needs a German line and a grammar word', () => {
     'de-holds': ['Das Passiv hält die Klammer.'],
     'de-bare': ['Danach steht der bloße Infinitiv.', 'nie ein nacktes statt ohne zu'],
     'de-wall': ['die Wand des Nebensatzes', 'Das Verb steht an der Satzwand.'],
-    'de-chunk': ['Lern das als Chunk.', 'Verb und Präposition sind verklebt.'],
+    'de-chunk': [
+      'Lern das als Chunk.',
+      'Verb und Präposition sind verklebt.',
+      'Lern die Wörter als Block.',
+    ],
     'de-hand': ['Die Hand schreibt gern den Dativ.'],
-    'de-parks': ['Das Verb wandert ans Ende.'],
+    'de-parks': ['Das Verb wandert ans Ende.', 'Danach wandert das Verb ans Ende.'],
     'de-graded': ['Bewertet wird die Endung.'],
     'de-frame': ['Der Rahmen legt den Kasus fest.'],
     'de-move': ['der gesprochene Zug, auf dem diese Einheit steht'],
-    'de-signal': ['Das -m ist ein Kasussignal.'],
-    'de-count': ['Zähl die Subjekte.'],
+    'de-signal': ['Das -m ist ein Kasussignal.', 'Das Signal steht am Artikel.'],
+    'de-count': ['Zähl die Subjekte.', 'Zählen Sie die Subjekte.'],
     'de-chapter': ['Das Kapitel zeigt beide Formen.'],
   };
   expect(Object.keys(jargon)).toEqual(
@@ -115,12 +119,19 @@ test('a German pattern needs a German line and a grammar word', () => {
     'Der Zug fährt ab, und das Kind springt auf.',
     'Das ist bloß eine Vermutung.',
     'Gib mir die Hand.',
+    'Auch ein fehlendes Signal ist ein Signal.',
     'Der Artikel zeigt den Kasus.',
   ];
   for (const line of ordinary) expect([line, ids(line)]).toEqual([line, []]);
 
   const article = 'Der Rahmen fehlt.\n<De>\nDer Rahmen fehlt.\n</De>\nDer Rahmen fehlt.';
   expect(styleHits(article, 'x.mdx').map((hit) => hit.line)).toEqual([3]);
+
+  // A B1 or B2 article explains in German outside its <En>, <Ru> and <Uk> halves.
+  const germanFirst = 'Der Rahmen fehlt.\n<En>\nDer Rahmen fehlt.\n</En>\nDer Rahmen fehlt.';
+  const lines = (file: string) => styleHits(germanFirst, file).map((hit) => hit.line);
+  expect(lines('content/topics/b2/x.mdx')).toEqual([1, 5]);
+  expect(lines('content/topics/a2/x.mdx')).toEqual([]);
 
   // The German an item teaches stands under other keys.
   expect(styleHits('    answer: "Bewertet wird nur der Text."', 'x.yaml')).toEqual([]);
