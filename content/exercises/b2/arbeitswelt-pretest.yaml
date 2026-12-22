@@ -1,0 +1,68 @@
+# B2.9 pretest: three guesses before the article, one per grammar row of the unit — how
+# something is done in a subordinate clause, the preposition of an adjective, and the
+# meaning of an official expression. Diagnostic generation only: untagged, never weakness
+# evidence.
+topic: arbeitswelt
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — dreimal raten"
+items:
+  - id: pre-mc-indem
+    outcomes: [arbeitsbedingungen-beschreiben]
+    type: mc
+    prompt: "„Wie habt ihr das so schnell geschafft?“ Welche Antwort ist richtig?"
+    options:
+      - "„Durch wir die Aufgaben verteilt haben.“"
+      - "„Indem wir die Aufgaben verteilt haben.“"
+      - "„Indem haben wir die Aufgaben verteilt.“"
+    correct: 1
+    translation:
+      en: "“How did you manage that so quickly?” Which answer is correct?"
+      ru: "«Как вы так быстро с этим справились?» Какой ответ правильный?"
+      uk: "«Як ви так швидко з цим упоралися?» Яка відповідь правильна?"
+    explain:
+      en: "indem opens a subordinate clause that says how somebody does something, so the verb stands at the end: … verteilt haben. durch is a preposition and needs a noun after it: durch eine gute Verteilung der Aufgaben. The chapter puts the two next to each other."
+      ru: "indem начинает придаточное, которое говорит, каким способом что-то делают, поэтому глагол стоит в конце: … verteilt haben. durch — предлог, после него нужно существительное: durch eine gute Verteilung der Aufgaben. В главе обе возможности показаны рядом."
+      uk: "indem починає підрядне, яке каже, у який спосіб щось роблять, тому дієслово стоїть у кінці: … verteilt haben. durch — прийменник, після нього потрібен іменник: durch eine gute Verteilung der Aufgaben. У розділі обидві можливості показано поруч."
+      de: "indem leitet einen Nebensatz ein, der sagt, wie jemand etwas macht, das Verb steht also am Ende: … verteilt haben. durch ist eine Präposition und braucht ein Nomen: durch eine gute Verteilung der Aufgaben. Das Kapitel stellt beides nebeneinander."
+
+  - id: pre-cloze-gewoehnt
+    outcomes: [arbeitsbedingungen-beschreiben]
+    type: cloze
+    instruction:
+      en: "One short word is missing before the noun. Write what you think it is."
+      ru: "Перед существительным не хватает одного короткого слова. Напишите его, как вам кажется."
+      uk: "Перед іменником бракує одного короткого слова. Напишіть його, як вам здається."
+      de: "Vor dem Nomen fehlt ein kurzes Wort. Schreib, was du vermutest."
+    text: "Nach drei Wochen war er {{an}} die neue Arbeit gewöhnt."
+    translation:
+      en: "After three weeks he was used to the new work."
+      ru: "Через три недели он привык к новой работе."
+      uk: "Через три тижні він звик до нової роботи."
+    explain:
+      en: "gewöhnt goes with an + accusative: an die neue Arbeit. Every adjective of this kind has its own preposition, and it is often a different one from English. The chapter gives you the most useful ones."
+      ru: "С gewöhnt употребляют an + аккузатив: an die neue Arbeit. У каждого такого прилагательного свой предлог, и часто он не совпадает с русским. Самые нужные из них вы найдёте в главе."
+      uk: "З gewöhnt вживають an + акузатив: an die neue Arbeit. У кожного такого прикметника свій прийменник, і часто він не збігається з українським. Найпотрібніші з них ви знайдете в розділі."
+      de: "Zu gewöhnt gehört an + Akkusativ: an die neue Arbeit. Jedes Adjektiv dieser Art hat seine eigene Präposition. Die nützlichsten findest du im Kapitel."
+
+  - id: pre-mc-in-kraft-treten
+    outcomes: [dienstliche-mitteilung-verstehen]
+    type: mc
+    prompt: "Am Eingang hängt ein Zettel: „Die neue Pausenregelung tritt am 1. Mai in Kraft.“ Was bedeutet das?"
+    options:
+      - "Bis zum 1. Mai kann man seine Meinung zu der Regelung sagen."
+      - "Am 1. Mai endet die Regelung."
+      - "Ab dem 1. Mai gilt die Regelung."
+    correct: 2
+    translation:
+      en: "There is a note at the entrance: “Die neue Pausenregelung tritt am 1. Mai in Kraft.” What does it mean?"
+      ru: "У входа висит объявление: „Die neue Pausenregelung tritt am 1. Mai in Kraft.“ Что это значит?"
+      uk: "Біля входу висить оголошення: „Die neue Pausenregelung tritt am 1. Mai in Kraft.“ Що це означає?"
+    explain:
+      en: "in Kraft treten is the official expression for beginning to apply. In conversation people say simply: Die Regelung gilt ab dem 1. Mai. Notices and letters at work are full of such fixed pairs of a noun and a verb, and this chapter collects the common ones."
+      ru: "in Kraft treten — официальное выражение: «вступать в силу». В разговоре скажут просто: Die Regelung gilt ab dem 1. Mai. В служебных письмах и объявлениях много таких устойчивых пар из существительного и глагола; самые частые собраны в этой главе."
+      uk: "in Kraft treten — офіційний вислів: «набирати чинності». У розмові скажуть просто: Die Regelung gilt ab dem 1. Mai. У службових листах та оголошеннях багато таких сталих пар з іменника й дієслова; найчастіші зібрано в цьому розділі."
+      de: "in Kraft treten ist der offizielle Ausdruck für: ab jetzt gelten. Im Gespräch sagt man einfach: Die Regelung gilt ab dem 1. Mai. In Briefen und Mitteilungen bei der Arbeit stehen viele solche festen Paare aus Nomen und Verb; das Kapitel sammelt die häufigen."

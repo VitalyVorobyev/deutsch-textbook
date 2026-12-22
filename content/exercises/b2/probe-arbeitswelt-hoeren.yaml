@@ -1,0 +1,139 @@
+# Delayed probe family 4 of 4, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, what somebody decides after the conditions of a job have
+# been weighed in a short exchange. Three parallel audio-comprehension variants, each on
+# its own recording, served in authoring order across the 2/7/21 delays.
+#
+# Each variant is a different workplace (a warehouse, an office, a job agency), spoken by
+# two walk-on voices, never the cast. Each dialogue names an advantage and a drawback of a
+# condition and ends in what the person decides, so the question has one target. The other
+# options are an offer that is not taken, a first wish that is given up and a detail that
+# belongs to something else.
+#
+# Untagged, like the listening items of the task set: following a comparison by ear is
+# comprehension, and no registered tag names a mishearing.
+#
+# Content fresh against the task set and the practice union: no letter, no bakery, no
+# bicycle workshop, and none of the three decisions is said anywhere else in the topic.
+#
+# arming: the three detail items of the task set, in which the learner tells what is wrong,
+# what somebody dislikes about a job and what the person does next. The gist item is left
+# out: saying what a conversation is about is not following it to its decision.
+topic: arbeitswelt
+role: probe
+title:
+  en: "Delayed check — what does the person decide?"
+  ru: "Отложенная проверка — что человек решает?"
+  uk: "Відкладена перевірка — що людина вирішує?"
+  de: "Späte Kontrolle — wofür entscheidet sich die Person?"
+arming:
+  - b2/arbeitswelt-aufgabe::aufgabe-was-am-brief-nicht-stimmt
+  - b2/arbeitswelt-aufgabe::aufgabe-was-in-der-werkstatt-stoert
+  - b2/arbeitswelt-aufgabe::aufgabe-wie-der-brief-ankommt
+items:
+  - id: variant-a
+    outcomes: [arbeitsvergleich-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A short conversation at work. The boss offers her employee a different job: listen for what he wants in the end, then choose the answer."
+      ru: "Короткий разговор на работе. Начальница предлагает сотруднику другое место: послушайте, чего он в итоге хочет, и выберите ответ."
+      uk: "Коротка розмова на роботі. Начальниця пропонує працівникові інше місце: послухайте, чого він урешті хоче, і виберіть відповідь."
+      de: "Ein kurzes Gespräch bei der Arbeit. Die Chefin bietet einem Mitarbeiter eine andere Stelle an: Hör darauf, was er am Ende möchte, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Chefin", text: "Im Büro wird eine Stelle frei. Keine Nachtschicht mehr, und am Wochenende haben Sie immer frei. Wäre das etwas für Sie?" }
+        - { speaker: "Mitarbeiter", text: "Freie Wochenenden, das klingt gut. Aber den ganzen Tag am Schreibtisch? Ich bin an die Arbeit im Lager gewöhnt." }
+        - { speaker: "Chefin", text: "Sie könnten es erst mal zwei Wochen ausprobieren." }
+        - { speaker: "Mitarbeiter", text: "Nein, danke. Ich weiß jetzt schon, dass mir die Bewegung fehlen würde." }
+        - { speaker: "Chefin", text: "Schade. Gibt es denn etwas, was Sie sich wünschen?" }
+        - { speaker: "Mitarbeiter", text: "Ja. Ich würde gern die neuen Kollegen einarbeiten. Das macht im Moment niemand richtig." }
+        - { speaker: "Chefin", text: "Das ist eine gute Idee. Dann fangen Sie am Montag damit an." }
+    recording: ls-probe-arbeitswelt-hoeren-01
+    question: "Was möchte der Mitarbeiter?"
+    options:
+      - "Er möchte im Büro arbeiten, weil er dann am Wochenende frei hat."
+      - "Er möchte im Lager bleiben und dort neue Kollegen einarbeiten."
+      - "Er möchte die Arbeit im Büro zwei Wochen lang ausprobieren."
+      - "Er möchte im Lager bleiben, aber keine Nachtschicht mehr machen."
+    correct: 1
+    translation:
+      en: "What does the employee want?"
+      ru: "Чего хочет сотрудник?"
+      uk: "Чого хоче працівник?"
+    explain:
+      en: "„Ich würde gern die neuen Kollegen einarbeiten.“ He likes the free weekends, but he does not want a desk job and turns down the two weeks' trial too: „Nein, danke.“ The night shift is mentioned only by his boss, as an argument for the office; he does not ask to be rid of it."
+      ru: "„Ich würde gern die neuen Kollegen einarbeiten.“ Свободные выходные ему нравятся, но сидеть за столом он не хочет и от двух недель на пробу тоже отказывается: „Nein, danke.“ О ночных сменах говорит только начальница, это её довод в пользу офиса; сам он не просит его от них освободить."
+      uk: "„Ich würde gern die neuen Kollegen einarbeiten.“ Вільні вихідні йому подобаються, але сидіти за столом він не хоче й від двох тижнів на пробу теж відмовляється: „Nein, danke.“ Про нічні зміни каже лише начальниця, це її аргумент на користь офісу; сам він не просить його від них звільнити."
+      de: "„Ich würde gern die neuen Kollegen einarbeiten.“ Freie Wochenenden gefallen ihm, aber am Schreibtisch will er nicht sitzen, auch nicht zwei Wochen zur Probe: „Nein, danke.“ Von der Nachtschicht spricht nur die Chefin, als Argument für das Büro; er selbst bittet nicht darum, sie loszuwerden."
+
+  - id: variant-b
+    outcomes: [arbeitsvergleich-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "Two colleagues talk about tomorrow. Listen for where she will be and when, then choose the answer."
+      ru: "Двое коллег говорят о завтрашнем дне. Послушайте, где и когда она будет, и выберите ответ."
+      uk: "Двоє колег говорять про завтрашній день. Послухайте, де й коли вона буде, і виберіть відповідь."
+      de: "Zwei Kollegen sprechen über morgen. Hör darauf, wo sie wann ist, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kollege", text: "Arbeitest du morgen wieder zu Hause?" }
+        - { speaker: "Mitarbeiterin", text: "Ja, den ganzen Tag. Da schaffe ich mehr, weil mich niemand stört." }
+        - { speaker: "Kollege", text: "Morgen um zehn kommt aber der neue Kollege. Die Chefin möchte, dass alle ihn kennenlernen." }
+        - { speaker: "Mitarbeiterin", text: "Ach, das habe ich vergessen. Kann ich nicht per Video dabei sein?" }
+        - { speaker: "Kollege", text: "Im großen Raum gibt es keine Kamera. Und danach gehen wir alle zusammen essen." }
+        - { speaker: "Mitarbeiterin", text: "Na gut, dann komme ich um zehn. Aber zum Essen bleibe ich nicht. Am Nachmittag brauche ich Ruhe für den Bericht, den schreibe ich zu Hause." }
+        - { speaker: "Kollege", text: "In Ordnung, ich sage den anderen Bescheid." }
+    recording: ls-probe-arbeitswelt-hoeren-02
+    question: "Was macht die Mitarbeiterin morgen?"
+    options:
+      - "Sie arbeitet den ganzen Tag zu Hause und ist per Video dabei."
+      - "Sie bleibt nach dem Treffen im Büro und geht mit den anderen essen."
+      - "Sie schreibt am Vormittag den Bericht und kommt am Nachmittag ins Büro."
+      - "Sie kommt um zehn ins Büro und arbeitet am Nachmittag zu Hause."
+    correct: 3
+    translation:
+      en: "What does the woman do tomorrow?"
+      ru: "Что сотрудница будет делать завтра?"
+      uk: "Що працівниця робитиме завтра?"
+    explain:
+      en: "„Na gut, dann komme ich um zehn.“ The whole day at home was her plan before she remembered the new colleague, and video is impossible because the room has no camera. She does not stay for the meal: in the afternoon she writes the report, „den schreibe ich zu Hause“."
+      ru: "„Na gut, dann komme ich um zehn.“ Весь день дома она собиралась провести, пока не вспомнила о новом коллеге, а по видео не получится: в комнате нет камеры. На обед она не остаётся: после обеда она пишет отчёт, „den schreibe ich zu Hause“."
+      uk: "„Na gut, dann komme ich um zehn.“ Увесь день удома вона збиралася провести, доки не згадала про нового колегу, а через відео не вийде: у кімнаті немає камери. На обід вона не лишається: по обіді вона пише звіт, „den schreibe ich zu Hause“."
+      de: "„Na gut, dann komme ich um zehn.“ Den ganzen Tag zu Hause war ihr Plan, bevor sie an den neuen Kollegen gedacht hat, und per Video geht es nicht, weil der Raum keine Kamera hat. Zum Essen bleibt sie nicht: Am Nachmittag schreibt sie den Bericht, „den schreibe ich zu Hause“."
+
+  - id: variant-c
+    outcomes: [arbeitsvergleich-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "At a job agency. The adviser has two jobs for a customer: listen for which one he chooses and what he does next, then choose the answer."
+      ru: "В агентстве по трудоустройству. У консультанта есть для клиента два места: послушайте, какое он выбирает и что сделает дальше, и выберите ответ."
+      uk: "В агенції з працевлаштування. Консультантка має для клієнта два місця: послухайте, яке він вибирає і що зробить далі, і виберіть відповідь."
+      de: "Bei einer Arbeitsvermittlung. Die Beraterin hat zwei Stellen für einen Kunden: Hör darauf, welche er nimmt und was er als Nächstes tut, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Beraterin", text: "Ich habe zwei Stellen als Koch für Sie, eine im Hotel und eine in einer Schule." }
+        - { speaker: "Kunde", text: "Und was ist der Unterschied?" }
+        - { speaker: "Beraterin", text: "Im Hotel ist die Stelle unbefristet, aber Sie arbeiten abends. In der Schule sind Sie um drei fertig, dafür ist der Vertrag auf ein Jahr befristet." }
+        - { speaker: "Kunde", text: "Abends sind meine Kinder zu Hause. Dann lieber die Schule, auch wenn es nur ein Jahr ist." }
+        - { speaker: "Beraterin", text: "Soll ich dort gleich anrufen?" }
+        - { speaker: "Kunde", text: "Nein, lassen Sie mal. Die Schule liegt auf meinem Weg. Ich gehe morgen früh vorbei und stelle mich selbst vor." }
+        - { speaker: "Beraterin", text: "Gut. Nehmen Sie Ihr Zeugnis mit." }
+    recording: ls-probe-arbeitswelt-hoeren-03
+    question: "Was macht der Kunde als Nächstes?"
+    options:
+      - "Er geht morgen früh zur Schule und stellt sich dort vor."
+      - "Er ruft heute noch in der Schule an."
+      - "Er stellt sich morgen früh im Hotel vor, weil die Stelle unbefristet ist."
+      - "Er wartet, bis die Beraterin mit der Schule gesprochen hat."
+    correct: 0
+    translation:
+      en: "What does the customer do next?"
+      ru: "Что клиент сделает дальше?"
+      uk: "Що клієнт зробить далі?"
+    explain:
+      en: "„Ich gehe morgen früh vorbei und stelle mich selbst vor.“ The permanent contract speaks for the hotel, but its evening hours do not suit him because of his children. The adviser offers to phone the school, and he declines: „Nein, lassen Sie mal.“ So nobody phones, and he does not wait."
+      ru: "„Ich gehe morgen früh vorbei und stelle mich selbst vor.“ За отель говорит бессрочный договор, но работать вечером он не хочет из-за детей. Консультант предлагает позвонить в школу, а он отказывается: „Nein, lassen Sie mal.“ Значит, никто не звонит и ждать он не будет."
+      uk: "„Ich gehe morgen früh vorbei und stelle mich selbst vor.“ За готель говорить безстроковий договір, але працювати ввечері він не хоче через дітей. Консультантка пропонує зателефонувати до школи, а він відмовляється: „Nein, lassen Sie mal.“ Отже, ніхто не телефонує, і чекати він не буде."
+      de: "„Ich gehe morgen früh vorbei und stelle mich selbst vor.“ Für das Hotel spricht der unbefristete Vertrag, aber abends will er wegen seiner Kinder nicht arbeiten. Die Beraterin bietet an, in der Schule anzurufen, und er lehnt ab: „Nein, lassen Sie mal.“ Also ruft niemand an, und er wartet auch nicht."
