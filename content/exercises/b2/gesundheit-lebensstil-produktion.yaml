@@ -30,10 +30,10 @@ items:
     type: translate
     focus: kausal-nominal
     instruction:
-      en: "The cause has a welcome result: name it as a noun group with dank, not as a clause."
-      ru: "У причины хороший результат: назовите её группой существительного с dank, а не придаточным."
-      uk: "Причина має добрий результат: назвіть її іменниковою групою з dank, а не підрядним."
-      de: "Der Grund hat ein gutes Ergebnis: Nenn ihn als Nomengruppe mit dank, nicht als Nebensatz."
+      en: 'The cause has led to something good. Name it with dank and a noun, not with a clause.'
+      ru: 'Причина привела к хорошему результату. Назовите её с dank и существительным, а не придаточным.'
+      uk: 'Причина привела до доброго результату. Назвіть її з dank та іменником, а не підрядним реченням.'
+      de: 'Der Grund hat zu etwas Gutem geführt. Nenn ihn mit dank und einem Nomen, nicht mit einem Nebensatz.'
     prompt_en: "Thanks to the training he sleeps better."
     prompt_ru: "Благодаря тренировкам он лучше спит."
     prompt_uk: "Завдяки тренуванням він краще спить."
@@ -45,9 +45,9 @@ items:
       - "Er schläft dank dem Training besser."
     key_tokens: ["Dank", "des", "dem"]
     explain:
-      en: "Graded are dank and the article word behind it. dank is the preposition for a cause you are glad about, and like every preposition it governs a noun: dank des Trainings or dank dem Training, both correct. A clause is impossible after it — Dank er trainiert is the same slip as Wegen sie schläft; a clause needs weil."
-      ru: "Оцениваются dank и артиклевое слово после него. dank — предлог для причины, которой вы рады, и, как всякий предлог, он управляет существительным: dank des Trainings или dank dem Training, оба варианта правильны. Предложение после него невозможно: Dank er trainiert — та же ошибка, что и Wegen sie schläft; придаточному нужен союз weil. Русское «благодаря» с дательным подсказывает dem, и здесь это допустимо."
-      uk: "Оцінюються dank і артиклеве слово після нього. dank — прийменник для причини, якій ви раді, і, як кожен прийменник, він керує іменником: dank des Trainings або dank dem Training, обидва варіанти правильні. Речення після нього неможливе: Dank er trainiert — та сама помилка, що й Wegen sie schläft; підрядному потрібен сполучник weil. Українське «завдяки» з давальним підказує dem, і тут це припустимо."
+      en: 'dank is a preposition for a cause with a good result. It is followed by a noun in the genitive or the dative, so dank des Trainings and dank dem Training are both correct. It cannot begin a clause. For that you need weil: weil er trainiert.'
+      ru: 'dank — предлог, как русское «благодаря»: причина приводит к хорошему результату. После него стоит существительное в генитиве или дативе, поэтому верно и dank des Trainings, и dank dem Training. Придаточное с dank начать нельзя, для него нужен weil: weil er trainiert.'
+      uk: 'dank — прийменник, як українське «завдяки»: причина веде до доброго результату. Після нього стоїть іменник у генітиві або дативі, тому правильно і dank des Trainings, і dank dem Training. Підрядне речення з dank почати не можна, для нього потрібен weil: weil er trainiert.'
       de: "„Dank“ ist eine Präposition und nennt einen Grund mit einem guten Ergebnis. Danach steht ein Nomen im Genitiv oder im Dativ: „dank des Trainings“ und „dank dem Training“ sind beide richtig. Ein Satz kann nach „dank“ nicht stehen. Für einen Nebensatz brauchst du „weil“: „weil er trainiert“."
 
   - id: cloze-aus-oder-vor
@@ -55,9 +55,9 @@ items:
     type: cloze
     focus: kausal-nominal
     instruction:
-      en: "aus or vor? Both take a bare noun. Decide each time whether the person acts on a motive or the body reacts by itself."
-      ru: "aus или vor? Оба стоят с существительным без артикля. Каждый раз решайте: человек действует по какому-то мотиву или тело реагирует само."
-      uk: "aus чи vor? Обидва стоять з іменником без артикля. Щоразу вирішуйте: людина діє з певного мотиву чи тіло реагує саме."
+      en: 'aus or vor? Both are used here with a noun without an article. Decide each time: does the person act for a reason, or does the body react by itself?'
+      ru: 'aus или vor? Оба предлога стоят здесь с существительным без артикля. Каждый раз решайте: человек действует по какой-то причине или тело реагирует само?'
+      uk: 'aus чи vor? Обидва прийменники стоять тут з іменником без артикля. Щоразу вирішуйте: людина діє з певної причини чи тіло реагує саме?'
       de: "aus oder vor? Beide stehen mit einem Nomen ohne Artikel. Entscheide jedes Mal: Handelt die Person aus einem Motiv, oder reagiert der Körper von selbst?"
     text: "Ich habe mich {{aus}} Interesse für den Rückenkurs angemeldet. Mein Kollege konnte gestern {{vor}} Schmerzen kaum sitzen. Trotzdem geht er {{aus}} Angst nicht zum Arzt."
     translation:
@@ -65,9 +65,9 @@ items:
       ru: "Я записался на курс для спины из интереса. Мой коллега вчера от боли едва мог сидеть. И всё же из страха он не идёт к врачу."
       uk: "Я записався на курс для спини з цікавості. Мій колега вчора від болю ледве міг сидіти. І все ж зі страху він не йде до лікаря."
     explain:
-      en: "Signing up and staying away from the doctor are decisions, and the feeling behind a decision takes aus: aus Interesse, aus Angst. Not being able to sit is no decision. The pain does it to him, and such a state takes vor: vor Schmerzen. English separates the two in the same way: out of interest, but for pain."
-      ru: "Записаться на курс и не пойти к врачу — это решения, а чувство, которое стоит за решением, вводится через aus: aus Interesse, aus Angst. Не мочь сидеть — не решение: это делает с человеком боль, и такое состояние вводится через vor: vor Schmerzen. В русском почти так же: «из интереса», «из страха», но «от боли»."
-      uk: "Записатися на курс і не піти до лікаря — це рішення, а почуття, що стоїть за рішенням, вводиться через aus: aus Interesse, aus Angst. Не могти сидіти — не рішення: це робить із людиною біль, і такий стан вводиться через vor: vor Schmerzen. В українській майже так само: «з цікавості», «зі страху», але «від болю»."
+      en: 'Signing up for a course and not going to the doctor are decisions. The feeling behind a decision is named with aus: aus Interesse, aus Angst. Being unable to sit is not a decision. The pain causes it, and for that German uses vor: vor Schmerzen.'
+      ru: 'Записаться на курс или не пойти к врачу — это решения. Чувство, которое к ним привело, называют с aus: aus Interesse, aus Angst. А то, что коллега почти не мог сидеть, от его воли не зависело: причина — боль. Для этого нужен vor: vor Schmerzen. По-русски похоже: «из интереса», «из страха», но «от боли».'
+      uk: 'Записатися на курс чи не піти до лікаря — це рішення. Почуття, яке до них привело, називають з aus: aus Interesse, aus Angst. А те, що колега майже не міг сидіти, від його волі не залежало: причина — біль. Для цього потрібен vor: vor Schmerzen.'
       de: "Sich anmelden und nicht zum Arzt gehen sind Entscheidungen, und das Gefühl hinter einer Entscheidung steht mit aus: aus Interesse, aus Angst. Nicht sitzen können ist keine Entscheidung. Das machen die Schmerzen mit ihm, und so ein Zustand steht mit vor: vor Schmerzen."
 
   - id: uebersetzen-je-mehr-zucker
@@ -87,9 +87,9 @@ items:
       - "Je mehr Zucker ich esse, umso weniger Energie habe ich."
     key_tokens: ["Zucker", "esse", "Energie", "habe"]
     explain:
-      en: "Graded are the two noun groups and the verbs behind them. mehr Zucker opens the je-half as one piece and esse closes it. weniger Energie fills position 1 of the main clause together with desto, so habe follows the whole group at once: desto weniger Energie habe ich. Neither desto ich habe weniger Energie nor desto weniger habe ich Energie keeps the group in its place."
-      ru: "Оцениваются две группы существительного и глаголы за ними. mehr Zucker целиком открывает половину с je, а esse её закрывает. weniger Energie вместе с desto занимает первое место главного предложения, поэтому habe идёт сразу после всей группы: desto weniger Energie habe ich. Ни desto ich habe weniger Energie, ни desto weniger habe ich Energie не оставляют группу на её месте. Русское «тем меньше у меня энергии» разрывает группу, а немецкое предложение — нет."
-      uk: "Оцінюються дві іменникові групи та дієслова за ними. mehr Zucker цілою відкриває половину з je, а esse її закриває. weniger Energie разом із desto займає перше місце головного речення, тому habe йде одразу після всієї групи: desto weniger Energie habe ich. Ні desto ich habe weniger Energie, ні desto weniger habe ich Energie не лишають групу на її місці. Українське «то менше в мене енергії» розриває групу, а німецьке речення — ні."
+      en: 'mehr Zucker and weniger Energie each stay together. The je part is a subordinate clause, so esse comes at the end. desto weniger Energie is in first position in the main clause, and the verb follows at once: desto weniger Energie habe ich.'
+      ru: 'mehr Zucker и weniger Energie нельзя разделять. Часть с je — придаточное, поэтому esse стоит в конце. desto weniger Energie занимает первое место в главном предложении, и сразу за ним идёт глагол: desto weniger Energie habe ich. По-русски можно сказать «тем меньше у меня энергии», но desto weniger habe ich Energie — ошибка.'
+      uk: 'mehr Zucker і weniger Energie не можна розділяти. Частина з je — підрядне речення, тому esse стоїть у кінці. desto weniger Energie посідає перше місце в головному реченні, і одразу за ним іде дієслово: desto weniger Energie habe ich. Українською можна сказати «то менше в мене енергії», але desto weniger habe ich Energie — помилка.'
       de: "„Mehr Zucker“ und „weniger Energie“ bleiben jeweils zusammen. Der Teil mit „je“ ist ein Nebensatz, deshalb steht „esse“ am Ende. „Desto weniger Energie“ steht auf Position 1 des Hauptsatzes, und danach kommt sofort das Verb: „desto weniger Energie habe ich“. Falsch sind „desto ich habe weniger Energie“ und „desto weniger habe ich Energie“."
 
   - id: cloze-desto-mehr-bewegung
@@ -107,9 +107,9 @@ items:
       ru: "Чем дольше мы сидим в офисе, тем больше движения нам нужно вечером."
       uk: "Що довше ми сидимо в офісі, то більше руху нам потрібно ввечері."
     explain:
-      en: "umso works exactly like desto. The comparative comes straight after it and brings its noun along: umso mehr Bewegung. That group is position 1, so the verb is next and the subject third: brauchen wir. The je-half may hold a plain comparative while the second half holds a noun group; each half is built on its own."
-      ru: "umso работает точно так же, как desto. Сравнительная степень идёт сразу за ним и приводит с собой существительное: umso mehr Bewegung. Эта группа занимает первое место, поэтому дальше стоит глагол, а подлежащее — третьим: brauchen wir. В половине с je может стоять простая сравнительная степень, а во второй — группа с существительным: каждая половина строится сама по себе."
-      uk: "umso працює так само, як desto. Вищий ступінь іде одразу за ним і приводить із собою іменник: umso mehr Bewegung. Ця група займає перше місце, тому далі стоїть дієслово, а підмет — третім: brauchen wir. У половині з je може стояти простий вищий ступінь, а в другій — група з іменником: кожна половина будується сама по собі."
+      en: 'umso means the same as desto here. It is followed by the comparative with its noun: umso mehr Bewegung. This group is in first position, so the verb comes next and then the subject: brauchen wir.'
+      ru: 'umso здесь значит то же, что desto. За ним стоит сравнительная степень вместе с существительным: umso mehr Bewegung. Они занимают первое место, поэтому дальше идёт глагол, а потом подлежащее: brauchen wir.'
+      uk: 'umso тут означає те саме, що desto. За ним стоїть вищий ступінь разом з іменником: umso mehr Bewegung. Вони посідають перше місце, тому далі йде дієслово, а потім підмет: brauchen wir.'
       de: "„Umso“ bedeutet hier dasselbe wie „desto“. Danach steht der Komparativ mit seinem Nomen: „umso mehr Bewegung“. Diese Gruppe steht auf Position 1, deshalb folgen das Verb und dann das Subjekt: „brauchen wir“. Im ersten Teil steht nur ein Komparativ („je länger“), im zweiten ein Komparativ mit Nomen. Das ist kein Problem."
 
   - id: uebersetzen-kaum-zeit
@@ -133,9 +133,9 @@ items:
     answer: "Der Kurs kostet kaum Zeit."
     key_tokens: ["kaum"]
     explain:
-      en: "Graded is that kaum stands alone. kaum Zeit is almost no time: a little is left, which is exactly the point of the argument. Since kaum already restricts, no kein joins it — kaum keine Zeit doubles the negation, and nicht kaum does the same."
-      ru: "Оценивается то, что kaum стоит одно. kaum Zeit — «почти нет времени»: немного всё-таки остаётся, и в этом суть довода. В русском при «почти» нужно «не» или «нет», а немецкое kaum ограничивает само, поэтому kein к нему не добавляют: kaum keine Zeit удваивает отрицание, и nicht kaum тоже."
-      uk: "Оцінюється те, що kaum стоїть саме. kaum Zeit — «майже немає часу»: трохи таки лишається, і в цьому суть аргументу. В українській при «майже» потрібне «не» або «немає», а німецьке kaum обмежує саме, тому kein до нього не додають: kaum keine Zeit подвоює заперечення, і nicht kaum теж."
+      en: 'kaum Zeit means "hardly any time". Like "hardly", kaum is already negative, so do not add kein or nicht: kaum keine Zeit is wrong.'
+      ru: 'kaum Zeit значит «почти нет времени». По-русски после «почти» нужно ещё «не» или «нет», а в kaum отрицание уже есть. Поэтому kein и nicht не добавляют: kaum keine Zeit — ошибка.'
+      uk: 'kaum Zeit означає «майже немає часу». Українською після «майже» потрібне ще «не» або «немає», а в kaum заперечення вже є. Тому kein і nicht не додають: kaum keine Zeit — помилка.'
       de: "„Kaum Zeit“ heißt: fast keine Zeit, nur sehr wenig. „Kaum“ ist schon eine Art Verneinung, deshalb steht kein „kein“ und kein „nicht“ dabei. „Kaum keine Zeit“ ist falsch."
 
   - id: uebersetzen-weder-teuer
@@ -164,9 +164,9 @@ items:
       - "Dieses Angebot ist weder teuer noch schwierig."
     key_tokens: ["weder", "noch"]
     explain:
-      en: "Graded are weder and noch, and that nothing else negates. The pair denies both adjectives by itself, exactly like neither … nor: weder teuer noch kompliziert. A nicht beside it — weder nicht teuer, or nicht weder teuer — would be a second negative. And the partner of weder is always noch, never oder."
-      ru: "Оцениваются weder и noch и то, что больше ничего не отрицает. Пара сама отрицает оба прилагательных: weder teuer noch kompliziert. По-русски при «ни … ни» обязательно стоит ещё и «не» («не пьёт ни кофе, ни чая»), а в немецком второе отрицание лишнее: weder nicht teuer и nicht weder teuer ошибочны. И пара у weder всегда noch, а не oder."
-      uk: "Оцінюються weder і noch і те, що більше ніщо не заперечує. Пара сама заперечує обидва прикметники: weder teuer noch kompliziert. Українською при «ні … ні» обов'язково стоїть іще й «не», а в німецькій друге заперечення зайве: weder nicht teuer і nicht weder teuer помилкові. І пара до weder завжди noch, а не oder."
+      en: 'weder … noch means "neither … nor" and negates both adjectives: weder teuer noch kompliziert. No nicht is needed. weder always goes with noch, not with oder.'
+      ru: 'weder … noch значит «ни … ни» и отрицает оба прилагательных: weder teuer noch kompliziert. По-русски при «ни … ни» часто нужно ещё и «не», а по-немецки второго отрицания нет. К weder всегда относится noch, а не oder.'
+      uk: 'weder … noch означає «ні … ні» і заперечує обидва прикметники: weder teuer noch kompliziert. Українською при «ні … ні» часто потрібне ще й «не», а німецькою другого заперечення немає. До weder завжди належить noch, а не oder.'
       de: "„Weder … noch“ verneint beide Adjektive: „weder teuer noch kompliziert“. Ein „nicht“ steht deshalb nicht mehr im Satz. Zu „weder“ gehört „noch“, nicht „oder“."
 
   - id: uebersetzen-liegt-nicht-am-essen
@@ -188,28 +188,28 @@ items:
       - "Das liegt nicht am Essen, sondern an dem Stress."
     key_tokens: ["sondern"]
     explain:
-      en: "Graded is sondern. nicht stands directly before the part that is denied — am Essen — and sondern brings what is true instead. After a negation that is replaced, German cannot say aber: aber adds a contrast and lets the first half stand, while sondern throws it out. This small frame moves the blame without raising the voice."
-      ru: "Оценивается sondern. nicht стоит прямо перед тем, что отрицается, — am Essen, — а sondern вводит то, что верно на самом деле. После отрицания, за которым следует замена, aber невозможно: aber добавляет противопоставление и оставляет первую половину в силе, а sondern её отменяет. Русское «а» покрывает оба случая, поэтому выбирать приходится сознательно."
-      uk: "Оцінюється sondern. nicht стоїть просто перед тим, що заперечується, — am Essen, — а sondern вводить те, що правильно насправді. Після заперечення, за яким іде заміна, aber неможливе: aber додає протиставлення й лишає першу половину чинною, а sondern її скасовує. Українське «а» покриває обидва випадки, тому вибирати доводиться свідомо."
+      en: 'nicht comes right before the part that is wrong: nicht am Essen. sondern then names what is right instead. English has "but" for both, but aber does not replace anything. It only adds a contrast, and both parts stay true.'
+      ru: 'nicht стоит прямо перед тем, что неверно: nicht am Essen. sondern называет то, что верно. Русскому «не …, а …» соответствует именно nicht …, sondern … С aber первая часть осталась бы в силе, а здесь её как раз отвергают.'
+      uk: 'nicht стоїть просто перед тим, що неправильно: nicht am Essen. sondern називає те, що правильно. Українському «не …, а …» відповідає саме nicht …, sondern … З aber перша частина лишилася б чинною, а тут її якраз відкидають.'
       de: "„Nicht“ steht direkt vor dem Teil, der verneint wird: „nicht am Essen“. „Sondern“ nennt dann, was stattdessen stimmt. „Aber“ passt hier nicht, denn es ersetzt nichts. Es fügt nur einen Gegensatz hinzu, und beide Teile bleiben gültig."
 
   - id: cloze-redemittel-stellungnahme
     outcomes: [gesundheitsangebot-bewerten]
     type: cloze
     instruction:
-      en: "The frame of a written position. Fill in bezweifle, dafür, dagegen and halte, each once."
-      ru: "Каркас письменного мнения. Вставьте bezweifle, dafür, dagegen и halte, каждое по одному разу."
-      uk: "Каркас письмової позиції. Вставте bezweifle, dafür, dagegen і halte, кожне по одному разу."
-      de: "So ist eine Stellungnahme aufgebaut. Setz bezweifle, dafür, dagegen und halte ein, jedes einmal."
+      en: 'Phrases for a written opinion. Fill in bezweifle, dafür, dagegen and halte, each once.'
+      ru: 'Выражения для письменного мнения. Вставьте bezweifle, dafür, dagegen и halte, каждое по одному разу.'
+      uk: 'Вислови для письмової думки. Вставте bezweifle, dafür, dagegen і halte, кожне по одному разу.'
+      de: 'Wendungen für eine Stellungnahme. Setz bezweifle, dafür, dagegen und halte ein, jedes einmal.'
     text: "Meine Krankenkasse bietet eine kostenlose Ernährungsberatung an. Ich {{halte}} das Angebot für sinnvoll. {{Dafür}} spricht, dass man mit einer Beraterin über die eigenen Gewohnheiten reden kann. {{Dagegen}} spricht, dass es nur einen einzigen Termin gibt. Ich {{bezweifle}}, dass ein Gespräch von einer halben Stunde viel ändert."
     translation:
       en: "My health insurer offers free nutrition counselling. I think the offer makes sense. In its favour, you can talk to an adviser about your own habits. Against it, there is only one single appointment. I doubt that a half-hour conversation changes much."
       ru: "Моя больничная касса предлагает бесплатную консультацию по питанию. Я считаю это предложение разумным. В его пользу говорит то, что можно обсудить свои привычки с консультантом. Против — то, что встреча всего одна. Сомневаюсь, что получасовой разговор многое изменит."
       uk: "Моя лікарняна каса пропонує безкоштовну консультацію з харчування. Я вважаю цю пропозицію слушною. На її користь свідчить те, що можна обговорити свої звички з консультанткою. Проти — те, що зустріч лише одна. Сумніваюся, що півгодинна розмова багато змінить."
     explain:
-      en: "A position has three steps: name the offer, judge it, give the reasons. Ich halte … für … is the judgement. Dafür spricht, dass … and Dagegen spricht, dass … weigh it up, and a position that names a point against itself convinces more than one that names none. Ich bezweifle, dass … states a doubt without calling anything wrong."
-      ru: "У письменного мнения три шага: назвать предложение, оценить его и обосновать оценку. Ich halte … für … — это оценка. Dafür spricht, dass … и Dagegen spricht, dass … взвешивают доводы, а мнение, в котором назван довод против, убеждает сильнее, чем мнение без него. Ich bezweifle, dass … выражает сомнение и при этом ничего не объявляет неверным."
-      uk: "Письмова позиція має три кроки: назвати пропозицію, оцінити її та обґрунтувати оцінку. Ich halte … für … — це оцінка. Dafür spricht, dass … і Dagegen spricht, dass … зважують аргументи, а позиція, у якій названо аргумент проти, переконує більше, ніж позиція без нього. Ich bezweifle, dass … висловлює сумнів і нічого не оголошує хибним."
+      en: 'The text first names the offer, then gives an opinion with Ich halte … für …, and then the reasons. Dafür spricht, dass … introduces an advantage, Dagegen spricht, dass … a disadvantage. Naming both usually makes a text more convincing. Ich bezweifle, dass … expresses doubt politely.'
+      ru: 'Сначала в тексте названо предложение, потом мнение, Ich halte … für …, а затем доводы. Dafür spricht, dass … вводит довод «за», Dagegen spricht, dass … — довод «против». Когда названы оба, текст обычно убедительнее. Ich bezweifle, dass … — вежливый способ выразить сомнение.'
+      uk: 'Спершу в тексті названо пропозицію, потім думку, Ich halte … für …, а далі доводи. Dafür spricht, dass … вводить довід «за», Dagegen spricht, dass … — довід «проти». Коли названо обидва, текст зазвичай переконливіший. Ich bezweifle, dass … — ввічливий спосіб висловити сумнів.'
       de: "Eine Stellungnahme nennt zuerst das Angebot, dann die Meinung und dann die Gründe. „Ich halte … für …“ ist die Meinung. „Dafür spricht, dass …“ und „Dagegen spricht, dass …“ nennen Vor- und Nachteile. Ein Text mit beiden Seiten überzeugt meistens mehr. „Ich bezweifle, dass …“ ist ein höflicher Zweifel: Du sagst nicht, dass etwas falsch ist."
 
   - id: cloze-redemittel-rat
@@ -226,29 +226,29 @@ items:
       ru: "Ты каждый вечер ужинаешь только в десять. На твоём месте я бы ел уже в семь. А что, если завтра мы приготовим ужин вместе? Вот только есть перед телевизором не советую."
       uk: "Ти щовечора вечеряєш аж о десятій. На твоєму місці я б їв уже о сьомій. А що, як завтра ми приготуємо вечерю разом? От тільки їсти перед телевізором не раджу."
     explain:
-      en: "Advice sounds tactful when it leaves the decision to the other person. An deiner Stelle würde ich … speaks about the adviser and gives no order. Wie wäre es, wenn …? is a question. abraten needs von: you advise somebody von etwas ab, here vom Essen vor dem Fernseher. An imperative comes only once the other person has agreed."
-      ru: "Совет звучит тактично, когда решение остаётся за собеседником. An deiner Stelle würde ich … говорит о самом советующем и ничего не приказывает. Wie wäre es, wenn …? — это вопрос. abraten требует von: отговаривают von etwas, здесь vom Essen vor dem Fernseher. Повелительное наклонение уместно только тогда, когда собеседник уже согласился."
-      uk: "Порада звучить тактовно, коли рішення лишається за співрозмовником. An deiner Stelle würde ich … говорить про самого порадника й нічого не наказує. Wie wäre es, wenn …? — це запитання. abraten вимагає von: відраджують von etwas, тут vom Essen vor dem Fernseher. Наказовий спосіб доречний лише тоді, коли співрозмовник уже погодився."
+      en: 'Advice sounds tactful when the other person can still decide. With An deiner Stelle würde ich … you say only what you would do yourself, and Wie wäre es, wenn …? is a question. abraten is used with von: jemandem von etwas abraten, here vom Essen vor dem Fernseher.'
+      ru: 'Совет звучит тактично, если человек решает сам. С An deiner Stelle würde ich … вы говорите лишь о том, что сделали бы на его месте, а Wie wäre es, wenn …? — это вопрос. abraten употребляется с von: jemandem von etwas abraten, здесь vom Essen vor dem Fernseher.'
+      uk: 'Порада звучить тактовно, якщо людина вирішує сама. З An deiner Stelle würde ich … ви кажете лише про те, що зробили б на її місці, а Wie wäre es, wenn …? — це запитання. abraten уживається з von: jemandem von etwas abraten, тут vom Essen vor dem Fernseher.'
       de: "Ein Rat klingt taktvoll, wenn er die Entscheidung dem anderen lässt. An deiner Stelle würde ich … spricht über den, der rät, und befiehlt nichts. Wie wäre es, wenn …? ist eine Frage. abraten braucht von: Man rät jemandem von etwas ab, hier vom Essen vor dem Fernseher. Ein Imperativ kommt erst, wenn der andere zugestimmt hat."
 
   - id: schreiben-stellungnahme-app
     outcomes: [gesundheitsangebot-bewerten]
     type: write
     instruction:
-      en: "Write the position yourself — the list shows what to check it against."
-      ru: "Напишите своё мнение сами — список подскажет, что в нём проверить."
-      uk: "Напишіть свою позицію самі — список підкаже, що в ній перевірити."
-      de: "Schreib die Stellungnahme selbst — die Liste zeigt, woran du sie prüfen kannst."
+      en: 'Write your opinion yourself, then check it against the list.'
+      ru: 'Напишите своё мнение сами, а потом проверьте текст по списку.'
+      uk: 'Напишіть свою думку самі, а потім перевірте текст за списком.'
+      de: 'Schreib die Stellungnahme selbst und prüf sie dann mit der Liste.'
     prompt:
       en: "Your health insurer offers an app that counts your steps: anyone who walks ten thousand steps a day gets fifty euros at the end of the year. In the insurer's online forum, members are asked what they think. Write your position: name the offer, judge it, and give reasons for and against."
       ru: "Ваша больничная касса предлагает приложение, которое считает шаги: кто проходит десять тысяч шагов в день, получает в конце года пятьдесят евро. На форуме кассы участников спрашивают, что они об этом думают. Напишите своё мнение: назовите предложение, оцените его и приведите доводы за и против."
       uk: "Ваша лікарняна каса пропонує застосунок, який рахує кроки: хто проходить десять тисяч кроків на день, дістає наприкінці року п'ятдесят євро. На форумі каси учасників питають, що вони про це думають. Напишіть свою позицію: назвіть пропозицію, оцініть її та наведіть аргументи за і проти."
       de: "Deine Krankenkasse bietet eine App an, die deine Schritte zählt: Wer jeden Tag zehntausend Schritte geht, bekommt am Jahresende fünfzig Euro. Im Forum der Kasse werden die Mitglieder nach ihrer Meinung gefragt. Schreib deine Stellungnahme: Nenn das Angebot, bewerte es und begründe, was dafür und was dagegen spricht."
     goal:
-      en: "A position in three steps — the offer, your judgement, your reasons — with at least one cause given as a noun group: the writing this unit asks of you."
-      ru: "Мнение в три шага — предложение, ваша оценка, ваши доводы — и хотя бы одна причина, названная группой существительного: то самое письмо, которого ждёт этот раздел."
-      uk: "Позиція в три кроки — пропозиція, ваша оцінка, ваші аргументи — і принаймні одна причина, названа іменниковою групою: те саме письмо, якого чекає цей розділ."
-      de: "Eine Stellungnahme in drei Schritten — das Angebot, deine Bewertung, deine Gründe — mit mindestens einem Grund als Nomengruppe: das Schreiben dieser Einheit."
+      en: 'Give your opinion in three steps: the offer, what you think of it, and your reasons. Name at least one cause with a preposition and a noun.'
+      ru: 'Выскажите мнение в три шага: предложение, ваша оценка, ваши доводы. Хотя бы одну причину назовите предлогом с существительным.'
+      uk: 'Висловте думку в три кроки: пропозиція, ваша оцінка, ваші аргументи. Принаймні одну причину назвіть прийменником з іменником.'
+      de: 'Nimm in drei Schritten Stellung: das Angebot, deine Bewertung, deine Gründe. Nenn mindestens einen Grund mit Präposition und Nomen.'
     requirements:
       - en: "Name the offer first, then judge it: Ich halte das Angebot für sinnvoll / unnötig."
         ru: "Сначала назовите предложение, затем оцените его: Ich halte das Angebot für sinnvoll / unnötig."
@@ -273,7 +273,7 @@ items:
       ru: "Моя больничная касса теперь предлагает приложение, которое считает шаги. Кто каждый день проходит десять тысяч шагов, получает в конце года пятьдесят евро. Я считаю это предложение разумным, но не для всех. В его пользу говорит то, что благодаря приложению люди больше двигаются: чем чаще смотришь на цифру, тем больше шагов делаешь. Против говорит то, что касса получает при этом много данных. К тому же приложение мало помогает тому, кто из-за работы вынужден весь день сидеть. Предложение вовсе не плохое, но оно не заменяет ни спорта, ни здорового питания."
       uk: "Моя лікарняна каса тепер пропонує застосунок, який рахує кроки. Хто щодня проходить десять тисяч кроків, дістає наприкінці року п'ятдесят євро. Я вважаю цю пропозицію слушною, але не для всіх. На її користь свідчить те, що завдяки застосунку люди більше рухаються: що частіше дивишся на цифру, то більше кроків робиш. Проти свідчить те, що каса дістає при цьому багато даних. До того ж застосунок мало допомагає тому, хто через роботу мусить увесь день сидіти. Пропозиція аж ніяк не погана, але вона не замінює ні спорту, ні здорового харчування."
     explain:
-      en: "Compare your draft with the model's moves, not its words. The offer is named before it is judged, and the judgement uses Ich halte … für …. One reason on each side follows, with Dafür spricht and Dagegen spricht. Two causes are noun groups: dank der App for the welcome effect, aufgrund seiner Arbeit for the neutral one. Je öfter …, desto mehr Schritte macht man keeps the noun with its comparative. And the three negation words each stand alone: kaum, keineswegs, weder … noch."
-      ru: "Сверяйте черновик с ходами образца, а не со словами. Предложение сначала названо, потом оценено, и оценка дана через Ich halte … für …. Затем по одному доводу с каждой стороны — с Dafür spricht и Dagegen spricht. Две причины названы группами существительного: dank der App — для желанного результата, aufgrund seiner Arbeit — для нейтральной причины. В Je öfter …, desto mehr Schritte macht man существительное остаётся при своей сравнительной степени. И все три отрицательных слова стоят без второго отрицания: kaum, keineswegs, weder … noch."
-      uk: "Звіряйте чернетку з ходами зразка, а не зі словами. Пропозицію спершу названо, потім оцінено, і оцінку подано через Ich halte … für …. Далі по одному аргументу з кожного боку — з Dafür spricht і Dagegen spricht. Дві причини названо іменниковими групами: dank der App — для бажаного результату, aufgrund seiner Arbeit — для нейтральної причини. У Je öfter …, desto mehr Schritte macht man іменник лишається при своєму вищому ступені. І всі три заперечні слова стоять без другого заперечення: kaum, keineswegs, weder … noch."
+      en: 'Compare the order of ideas, not every word. The model names the offer, judges it with Ich halte … für … and gives a reason for each side. dank der App names a cause with a good result, aufgrund seiner Arbeit a neutral one. In desto mehr Schritte the noun stays with mehr. After kaum, keineswegs and weder … noch no second negation is needed.'
+      ru: 'Сравните порядок мыслей, а не каждое слово. В образце сначала названо предложение, потом дана оценка с Ich halte … für … и по одному доводу с каждой стороны. dank der App называет причину с хорошим результатом, aufgrund seiner Arbeit — нейтральную. В desto mehr Schritte существительное стоит сразу после mehr. При kaum, keineswegs и weder … noch второго отрицания нет.'
+      uk: 'Порівняйте порядок думок, а не кожне слово. У зразку спершу названо пропозицію, потім дано оцінку з Ich halte … für … і по одному доводу з кожного боку. dank der App називає причину з добрим результатом, aufgrund seiner Arbeit — нейтральну. У desto mehr Schritte іменник стоїть одразу після mehr. При kaum, keineswegs і weder … noch другого заперечення немає.'
       de: "Vergleiche den Aufbau deiner Stellungnahme mit dem Muster, nicht jedes Wort. Zuerst nennt das Muster das Angebot, dann bewertet es: „Ich halte … für …“ Danach kommt ein Grund für jede Seite: „Dafür spricht …“, „Dagegen spricht …“ Zwei Gründe sind Nomengruppen: „dank der App“ für das gute Ergebnis und „aufgrund seiner Arbeit“ für einen neutralen Grund. In „Je öfter …, desto mehr Schritte macht man“ bleibt das Nomen bei „mehr“. Bei „kaum“, „keineswegs“ und „weder … noch“ steht kein weiteres „nicht“."
