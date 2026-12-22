@@ -90,15 +90,27 @@ export function newVerifier(): string {
   return randomToken(32);
 }
 
+/** Never contacted: a base to resolve against, so the parser rather than a prefix test decides. */
+const RETURN_BASE = 'https://return.invalid';
+
 /**
  * Where to send the learner after the callback.
  *
  * Only a same-origin absolute path is ever accepted. Echoing back an arbitrary
- * `returnTo` is how a sign-in endpoint becomes an open redirect, and `//evil.com`
- * is a path-looking string that a browser resolves as a host.
+ * `returnTo` is how a sign-in endpoint becomes an open redirect, and the spellings of
+ * `//evil.com` are too many to list: a URL parser reads `\\` as `/` and drops tabs and
+ * newlines. So the value is resolved the way a browser resolves it and only the normalised
+ * path, query and hash come back. That path is checked too, because `/.//evil.com` stays on
+ * this origin and normalises to `//evil.com`.
  */
 export function safeReturnTo(raw: string | null, fallback = '/konto'): string {
-  if (!raw) return fallback;
-  if (!raw.startsWith('/') || raw.startsWith('//')) return fallback;
-  return raw;
+  if (!raw?.startsWith('/')) return fallback;
+  let url: URL;
+  try {
+    url = new URL(raw, RETURN_BASE);
+  } catch {
+    return fallback;
+  }
+  if (url.origin !== RETURN_BASE || url.pathname.startsWith('//')) return fallback;
+  return `${url.pathname}${url.search}${url.hash}`;
 }

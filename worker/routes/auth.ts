@@ -155,8 +155,10 @@ async function deleteOwnAccount(
 }
 
 function failed(returnTo: string, code: string): Response {
-  const separator = returnTo.includes('?') ? '&' : '?';
-  return redirect(`${returnTo}${separator}auth=${encodeURIComponent(code)}`);
+  const [target = '', ...hash] = returnTo.split('#');
+  const separator = target.includes('?') ? '&' : '?';
+  const query = `${separator}auth=${encodeURIComponent(code)}`;
+  return redirect([`${target}${query}`, ...hash].join('#'));
 }
 
 async function startSignIn(

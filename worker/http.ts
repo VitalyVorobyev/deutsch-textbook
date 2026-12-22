@@ -86,7 +86,12 @@ export function parseCookies(header: string | null): Record<string, string> {
     const eq = part.indexOf('=');
     if (eq < 1) continue;
     const name = part.slice(0, eq).trim();
-    if (name) out[name] = decodeURIComponent(part.slice(eq + 1).trim());
+    if (!name) continue;
+    try {
+      out[name] = decodeURIComponent(part.slice(eq + 1).trim());
+    } catch {
+      // Not percent-encoding, so not a cookie this Worker set. The others still count.
+    }
   }
   return out;
 }

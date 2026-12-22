@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import worker from '../worker/index';
 import { pkceChallenge, timingSafeEqual } from '../worker/crypto';
 import { safeReturnTo, signState, verifyState } from '../worker/auth/state';
-import { cookieName, isSecureRequest, serializeCookie } from '../worker/http';
+import { cookieName, isSecureRequest, parseCookies, serializeCookie } from '../worker/http';
 import { cookieJar, makeEnv, makeRequest } from './worker-fakes';
 
 const SECRET = 'test-secret-not-a-real-one';
@@ -85,11 +85,46 @@ describe('safeReturnTo', () => {
   test('refuses an absolute URL', () => {
     expect(safeReturnTo('https://evil.com/x')).toBe('/konto');
   });
+
+  // A URL parser reads a backslash as a slash and drops tabs and newlines, so each of these is
+  // `//evil.com` to a browser. The dotted ones become it once their path is normalised.
+  test.each([
+    '/\\evil.com',
+    '/\\/evil.com',
+    '/\t/evil.com',
+    '/\n/evil.com',
+    '/\r\n/evil.com',
+    '/\t\\evil.com',
+    '\t//evil.com',
+    '/.//evil.com',
+    '/konto/..//evil.com',
+    '/%2e//evil.com',
+    '/.\\/evil.com',
+    '//',
+  ])('refuses %j, a spelling of //evil.com', (value) => {
+    expect(safeReturnTo(value)).toBe('/konto');
+  });
+
+  test('keeps the query and the hash, and percent-encodes what a header cannot carry', () => {
+    expect(safeReturnTo('/themen?level=a2#liste')).toBe('/themen?level=a2#liste');
+    expect(safeReturnTo('/übung')).toBe('/%C3%BCbung');
+  });
+
+  test('a still-encoded separator stays an ordinary path character', () => {
+    const value = safeReturnTo('/%5Cevil.com');
+    expect(new URL(value, ORIGIN).origin).toBe(ORIGIN);
+  });
 });
 
 // ---------------------------------------------------------------------------
 // Primitives
 // ---------------------------------------------------------------------------
+
+describe('parseCookies', () => {
+  test('a value that is not valid percent-encoding is dropped, and only that one', () => {
+    expect(parseCookies('a=%; b=eins%20zwei; c=%ZZ; b2=ok')).toEqual({ b: 'eins zwei', b2: 'ok' });
+  });
+});
 
 describe('crypto helpers', () => {
   // RFC 7636 Appendix B.
@@ -311,6 +346,33 @@ describe('sign-in', () => {
       env,
     );
     expect(response.headers.get('location')).toBe('/konto?auth=state');
+  });
+
+  test('a returnTo that names another host never reaches a Location header', async () => {
+    const env = makeEnv({ GOOGLE_CLIENT_ID: '' });
+    for (const encoded of ['%2F%5Cevil.com', '%2F%09%2Fevil.com', '%2F.%2F%2Fevil.com']) {
+      const response = await worker.fetch(
+        new Request(`${ORIGIN}/api/auth/google/start?returnTo=${encoded}`),
+        env,
+      );
+      expect(response.headers.get('location')).toBe('/konto?auth=provider-unavailable');
+    }
+  });
+
+  test('the failure code goes into the query, in front of a hash', async () => {
+    const env = makeEnv({ GOOGLE_CLIENT_ID: '' });
+    const response = await worker.fetch(
+      new Request(`${ORIGIN}/api/auth/google/start?returnTo=${encodeURIComponent('/a?b=1#c')}`),
+      env,
+    );
+    expect(response.headers.get('location')).toBe('/a?b=1&auth=provider-unavailable#c');
+  });
+
+  test('a malformed cookie beside the session does not sign the learner out', async () => {
+    const env = makeEnv();
+    stubGoogle({ sub: 'g-7', email: 'keks@example.com', email_verified: true });
+    const { cookies } = await signIn(env, 'google');
+    expect((await sessionOf(env, `a=%; ${cookies}; b=%E0%A4%A`)).signedIn).toBe(true);
   });
 
   test('logout drops the session and the cookie', async () => {
