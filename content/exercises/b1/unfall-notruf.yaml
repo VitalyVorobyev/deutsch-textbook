@@ -102,13 +102,14 @@ items:
       de: "Beide Nebensätze stehen im Plusquamperfekt, weil *nachdem* das frühere von zwei vergangenen Ereignissen nennt — aber sie wählen verschiedene Hilfsverben. *Bremsen* ist ein normales Handlungsverb und bildet das Perfekt mit *haben*, also *hatte gebremst*. *Ankommen* ist ein Ortswechsel und nimmt *sein*, also *war angekommen*. Das Plusquamperfekt übernimmt diese Wahl unverändert vom Perfekt; man muss nichts Neues lernen."
 
   - id: uebersetzen-nachdem
-    # revision 2: the two lexical verbs were the learner's to guess —
-    # «осмотрел» is untersuchen or sich ansehen, "put on a plaster" anlegen or aufkleben, and
-    # RU/UK «пластырь» leaves ein/das free — so the instruction names them. focus_evidence
+    # revision 3: the noun is Verband, the usual partner of anlegen (a Pflaster is mostly
+    # aufgeklebt). The two lexical verbs would be the learner's to guess — «осмотрел» is
+    # untersuchen or sich ansehen, "put on a bandage" anlegen or machen, and RU/UK «повязка»
+    # leaves ein/der free — so the instruction names them. focus_evidence
     # charges only the tag's own decision: the participle not closed by hatte (Perfekt,
     # Präteritum, war, a missing or fronted auxiliary) and a main clause stepped back as well.
     # An unfinished answer (logged: Nachdem der Arzt die Wunde gese) is no longer charged.
-    revision: 2
+    revision: 3
     outcomes: [unfallhergang-schildern]
     type: translate
     focus: plusquamperfekt-nachdem
@@ -117,16 +118,16 @@ items:
       failed: ["(?<!\\p{L})unters\\p{L}*(?!\\p{L})(?!\\s+hatte(?!\\p{L}))", "(?<!\\p{L})hatte\\s+hatte(?!\\p{L})"]
       retained: ["(?<!\\p{L})nachdem(?!\\p{L}).*(?<!\\p{L})unters\\p{L}*\\s+hatte(?!\\p{L})"]
     instruction:
-      en: "Begin with the earlier event. For 'examined' take untersuchen, for 'put on a plaster' ein Pflaster anlegen."
-      ru: "Начните с более раннего события. Для «осмотрел» возьмите untersuchen, для «наложил пластырь» — ein Pflaster anlegen."
-      uk: "Почніть із ранішої події. Для «оглянув» візьміть untersuchen, для «наклав пластир» — ein Pflaster anlegen."
-      de: "Beginn mit dem früheren Ereignis. Nimm das Verb untersuchen und den Ausdruck ein Pflaster anlegen."
-    prompt_en: "After the doctor had examined the wound, he put on a plaster."
-    prompt_ru: "После того как врач осмотрел рану, он наложил пластырь."
-    prompt_uk: "Після того як лікар оглянув рану, він наклав пластир."
-    answer: "Nachdem der Arzt die Wunde untersucht hatte, hat er ein Pflaster angelegt."
+      en: "Begin with the earlier event. For 'examined' take untersuchen, for 'put on a bandage' einen Verband anlegen."
+      ru: "Начните с более раннего события. Для «осмотрел» возьмите untersuchen, для «наложил повязку» — einen Verband anlegen."
+      uk: "Почніть із ранішої події. Для «оглянув» візьміть untersuchen, для «наклав пов'язку» — einen Verband anlegen."
+      de: "Beginn mit dem früheren Ereignis. Nimm das Verb untersuchen und den Ausdruck einen Verband anlegen."
+    prompt_en: "After the doctor had examined the wound, he put on a bandage."
+    prompt_ru: "После того как врач осмотрел рану, он наложил повязку."
+    prompt_uk: "Після того як лікар оглянув рану, він наклав пов'язку."
+    answer: "Nachdem der Arzt die Wunde untersucht hatte, hat er einen Verband angelegt."
     accept:
-      - "Nachdem der Arzt die Wunde untersucht hatte, legte er ein Pflaster an."
+      - "Nachdem der Arzt die Wunde untersucht hatte, legte er einen Verband an."
     explain:
       en: 'The examination came first, so it is in the Plusquamperfekt: untersucht hatte, with hatte at the end of the clause. The later event can be in the Perfekt or the Präteritum: hat … angelegt or legte … an.'
       ru: 'Сначала был осмотр, поэтому он стоит в Plusquamperfekt: untersucht hatte, и hatte занимает последнее место. По-русски в обеих частях одно и то же прошедшее время, и здесь легко ошибиться. Второе действие может стоять в Perfekt или Präteritum: hat … angelegt или legte … an.'

@@ -54,6 +54,13 @@ GitHub Release notes.
 
 ### Changed
 
+- **Fourteen B1 articles are rewritten in plain English, Russian and Ukrainian.** They no longer
+  follow the English sentence by sentence, and they use the usual grammar terms. About thirty
+  statements were false or too absolute and are corrected, for example that *etwas* must be
+  followed by *was* (*etwas, das …* is also correct), or that every ending in *-ent* or *-at*
+  marks a noun of the *Student* type (*der Moment* and *der Salat* are regular). Correct German no
+  longer stands behind a ❌ without a word on what was meant.
+
 - **The notes on the A1 and A2 word cards are rewritten**, in English, Russian and Ukrainian. A note
   now says one useful thing in about twenty words: what the word does not mean, which word people
   use instead, or the form that surprises. Notes that only repeated the example are gone. Some
