@@ -231,10 +231,12 @@ describe('musterFileSchema', () => {
     test('every frame needs from; no other kind may carry it', () => {
       const missing = umformung();
       delete missing.entries[0].frames[1].from;
-      expect(issues(missing).join('\n')).toContain('frame 2: an umformung frame needs');
+      expect(issues(missing).join('\n')).toContain('frame 2: a frame of kind umformung needs from');
       const rektion = valid();
       rektion.entries[0].frames[0].from = 'Ich warte.';
-      expect(issues(rektion).join('\n')).toContain('from belongs to kind umformung only');
+      expect(issues(rektion).join('\n')).toContain(
+        'from belongs to umformung and deklination only',
+      );
     });
 
     test('an entry names at least one focus tag; no other kind may', () => {
@@ -246,7 +248,9 @@ describe('musterFileSchema', () => {
       expect(issues(empty).length).toBeGreaterThan(0);
       const rektion = valid();
       rektion.entries[0].focus = ['verb-praeposition'];
-      expect(issues(rektion).join('\n')).toContain('focus belongs to kind umformung only');
+      expect(issues(rektion).join('\n')).toContain(
+        'focus belongs to umformung, deklination, praeposition only',
+      );
     });
 
     test('answer and every accept hold at least two words; other kinds keep one-word fillings', () => {
@@ -259,6 +263,48 @@ describe('musterFileSchema', () => {
       const kollokation = deck('muster-test', 'kollokation', ['A2']);
       kollokation.entries[0].frames[0].answer = 'treffen';
       expect(issues(kollokation)).toEqual([]);
+    });
+  });
+
+  describe('deklination and praeposition', () => {
+    /** A deck of a form kind; `from` is on the frames of deklination alone. */
+    const form = (kind: 'deklination' | 'praeposition'): MusterFile => {
+      const d = deck('muster-test', kind, ['B2']);
+      d.entries[0].focus = ['adjektiv-unbestimmt'];
+      if (kind === 'deklination') for (const f of d.entries[0].frames) f.from = 'ein guter Freund';
+      return d;
+    };
+
+    test('well-formed decks pass', () => {
+      expect(issues(form('deklination'))).toEqual([]);
+      expect(issues(form('praeposition'))).toEqual([]);
+    });
+
+    test('from is required on every deklination frame and refused on a praeposition frame', () => {
+      const missing = form('deklination');
+      delete missing.entries[0].frames[1].from;
+      expect(issues(missing).join('\n')).toContain(
+        'frame 2: a frame of kind deklination needs from',
+      );
+      const extra = form('praeposition');
+      extra.entries[0].frames[0].from = 'der Haken';
+      expect(issues(extra).join('\n')).toContain('only, not praeposition');
+    });
+
+    test('an entry of either kind names at least one focus tag', () => {
+      for (const kind of ['deklination', 'praeposition'] as const) {
+        const none = form(kind);
+        delete none.entries[0].focus;
+        expect(issues(none).join('\n')).toContain(
+          `an entry of kind ${kind} names at least one focus tag`,
+        );
+      }
+    });
+
+    test('a one-word filling is allowed: the two-word minimum is the clause’s alone', () => {
+      const d = form('praeposition');
+      d.entries[0].frames[0].answer = 'im';
+      expect(issues(d)).toEqual([]);
     });
   });
 
@@ -387,6 +433,21 @@ describe('checkMuster', () => {
     const det = frame('Das ist der Mann, ___.', 'mit dem', []);
     expect(checkMuster('mit einem', det, 'umformung').verdict.kind).toBe('wrong');
     expect(checkMuster('mit einem', det, 'rektion').verdict.kind).toBe('correct');
+  });
+
+  test('a deklination or praeposition gap forgives no ending and no other article', () => {
+    const phrase = frame('Ich fahre mit ___ in den Urlaub.', 'einem guten Freund');
+    expect(checkMuster('einem guten Freund', phrase, 'deklination').verdict.kind).toBe('correct');
+    for (const wrong of ['einem guter Freund', 'einen guten Freund', 'dem guten Freund'])
+      expect(checkMuster(wrong, phrase, 'deklination').verdict.kind).toBe('wrong');
+    const place = frame('Häng die Jacke bitte ___ Haken.', 'an den');
+    expect(checkMuster('an den', place, 'praeposition').verdict.kind).toBe('correct');
+    // the case, and the determiner a Rektion gap would forgive
+    for (const wrong of ['an dem', 'an einen'])
+      expect(checkMuster(wrong, place, 'praeposition').verdict.kind).toBe('wrong');
+    // a contraction and its full form are two authored fillings
+    const fused = frame('Wir treffen uns ___ Bahnhof.', 'am', ['an dem']);
+    expect(checkMuster('an dem', fused, 'praeposition').verdict.kind).toBe('correct');
   });
 
   test('an umlaut substitute is a near miss, never a pass', () => {

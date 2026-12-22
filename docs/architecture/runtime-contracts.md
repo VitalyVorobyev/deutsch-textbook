@@ -74,11 +74,13 @@ authoring rules.
   Muster). A fresh Formen card waits until its word's `x-de` card has been graded; a fresh Muster
   card waits until its entry's `level` is not above `reachedLevel` (the same gate as every fresh
   card). Fresh pattern cards are ordered by `orderPatternFresh` (`src/lib/pattern-pacing.ts`,
-  [ADR 0030](../adrs/0030-new-pattern-cards-follow-weak-focuses.md)) over six kinds — plural,
-  verb, Rektion, Kollokation, Redemittel, Umformung (`patternKind`). Each card's `shapes` are
+  [ADR 0030](../adrs/0030-new-pattern-cards-follow-weak-focuses.md)) over eight kinds — plural,
+  verb and the six `MUSTER_KINDS` (`patternKind`). Each card's `shapes` are
   derived at build time (`buildDeck`, `buildMusterDeck`, `rektionShapes`) and name its focus tags
-  through the one table `PATTERN_FOCUS`; an Umformung card instead carries the registered tags its
-  entry names (`CardRef.focus`, [ADR 0033](../adrs/0033-a-sentence-transformation-is-a-muster-kind.md)),
+  through the one table `PATTERN_FOCUS`; an Umformung, Deklination or Präposition card instead carries the
+  registered tags its entry names (`CardRef.focus`,
+  [ADR 0033](../adrs/0033-a-sentence-transformation-is-a-muster-kind.md),
+  [ADR 0034](../adrs/0034-endings-and-prepositions-are-muster-kinds.md)),
   and `patternFoci` reads both. The order is: one card from each kind idle `PATTERN_KIND_FLOOR_DAYS`
   days or more (longest idle first); then the cards whose tags are in `weakFocuses(ctx.attempts)`,
   their kinds taking turns, the worst focus first; then the rest by rotation, the fewest started

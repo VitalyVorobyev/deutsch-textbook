@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 /**
  * How far the pattern cards reach: Formen (generated from vocabulary), Rektion and Redemittel
- * (authored, measured against the vocabulary and the DTZ Handlungen list), Kollokation and Umformung
- * (counted, no denominator). Report-only; the exit status is always 0. There is no composite
+ * (authored, measured against the vocabulary and the DTZ Handlungen list), and the other Muster
+ * kinds (counted, no denominator). Report-only; the exit status is always 0. There is no composite
  * score: the rows answer different questions.
  *
  *   bun scripts/muster-coverage.ts [--json]
@@ -69,5 +69,5 @@ if (report.handlungenUnknown.length)
   list('Redemittel · handlung keys the DTZ list does not name', report.handlungenUnknown);
 console.log(`\nRedemittel entries naming no Handlung: ${report.redemittelWithoutHandlung}`);
 console.log(
-  'Kollokation and Umformung have no outside list to divide by: their rows are counts, not coverage.',
+  'The other Muster kinds have no outside list to divide by: their rows are counts, not coverage.',
 );

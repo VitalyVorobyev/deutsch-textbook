@@ -4,17 +4,19 @@
  *
  * The question side shows the kind, the frame with the gap as an inline input, and the frame's
  * meaning in the learner's languages — the frame, not a bare gloss, selects the answer. It never
- * shows the citation form or its gloss before the answer. An Umformung card shows its source German above the
- * frame, and its gap, a whole clause, is an input on a line of its own at the card's full width. The answer side shows the whole
- * sentence with the filling marked, the verdict, what was typed when it was wrong, the other
- * correct fillings, then the citation form with its gloss and the entry's note.
+ * shows the citation form or its gloss before the answer. An Umformung card shows its source German
+ * above the frame and a Deklination card its phrase in the nominative; the gap of both is several
+ * words long and is an input on a line of its own at the card's full width. Deklination and
+ * Präposition cards say in one line what to type. The answer side shows the whole sentence with the
+ * filling marked, the verdict, what was typed when it was wrong, the other correct fillings, then
+ * the citation form with its gloss and the entry's note.
  *
  * Like `FormenCard`, the component owns its input and verdict, never the schedule: it reports one
  * FSRS grade and its verdict through `onGrade`. Which frame it shows is the caller's
  * (`musterFrameIndex`, src/lib/srs.ts). Mount it with `key={card.id + showing}` so a card that
  * returns after "Again" starts empty.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { MUSTER_GAP, type MusterKind } from '@da/schema';
 import { Rating, type CardDef, type Grade } from '../../lib/srs';
 import {
@@ -25,7 +27,7 @@ import {
   type MusterVerdict,
 } from '../../lib/typing';
 import { cardMeaning, pick } from '../../lib/prefs';
-import { t } from '../../lib/strings';
+import { t, type StringKey } from '../../lib/strings';
 import { gapWidthCh } from '../exercises/Cloze';
 import ReportMistake from '../ReportMistake';
 import SpeakerButton from '../SpeakerButton';
@@ -37,6 +39,14 @@ const KIND_LABEL: Record<MusterKind, string> = {
   kollokation: 'Kollokation',
   redemittel: 'Redemittel',
   umformung: 'Umformung',
+  deklination: 'Deklination',
+  praeposition: 'Präposition',
+};
+
+/** What to type, for the kinds whose frame does not say it by itself. */
+const KIND_TASK: Partial<Record<MusterKind, StringKey>> = {
+  deklination: 'flashcards.taskDeklination',
+  praeposition: 'flashcards.taskPraeposition',
 };
 
 interface Props {
@@ -53,8 +63,13 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
   const muster = card.muster!;
   const frame = muster.frames[frameIndex] ?? muster.frames[0]!;
   const [before, after] = splitFrame(frame.de);
-  // A clause does not fit an inline gap on a phone: it gets the card's width, whatever is typed.
-  const clauseGap = muster.kind === 'umformung';
+  // A clause or a phrase, the gap of every frame with a `from`, does not fit inline on a phone: it
+  // gets the card's width, whatever is typed. Only the punctuation that closes the gap stays beside
+  // it; the rest of the sentence would squeeze the input, so it follows on the next line.
+  const wideGap = frame.from !== undefined;
+  const close = wideGap ? (/^\p{P}*/u.exec(after)?.[0] ?? '') : '';
+  const task = KIND_TASK[muster.kind];
+  const taskId = useId();
   const [typed, setTyped] = useState('');
   const [result, setResult] = useState<MusterVerdict | null>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -117,6 +132,7 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
       type="text"
       lang="de"
       aria-label={t('flashcards.musterGap', uiLang)}
+      aria-describedby={task && taskId}
       value={typed}
       onChange={(e) => setTyped(e.target.value)}
       onKeyDown={(e) => {
@@ -126,9 +142,9 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
         submitTs.current = e.timeStamp;
         check();
       }}
-      style={clauseGap ? undefined : { width: `${gapWidthCh(typed)}ch` }}
+      style={wideGap ? undefined : { width: `${gapWidthCh(typed)}ch` }}
       className={
-        clauseGap
+        wideGap
           ? 'min-h-11 min-w-0 flex-1 rounded border-b-2 border-stone-400 bg-transparent px-1 text-center outline-none focus:border-amber-500'
           : 'mx-1 min-h-11 max-w-full rounded border-b-2 border-stone-400 bg-transparent px-1 text-center outline-none focus:border-amber-500 sm:min-h-0'
       }
@@ -144,6 +160,11 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
       <p className="text-center text-xs uppercase tracking-wide text-stone-400">
         {t('flashcards.dirMuster', uiLang)} · <span lang="de">{KIND_LABEL[muster.kind]}</span>
       </p>
+      {task && (
+        <p id={taskId} className="mt-2 text-center text-sm text-stone-500 dark:text-stone-400">
+          {t(task, uiLang)}
+        </p>
+      )}
 
       {/* The frame, with the gap inline. After checking, the same line becomes the whole
           sentence with the filling marked: green when right, the missed letters when wrong. */}
@@ -159,11 +180,11 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
       <p lang="de" className="mt-3 text-center text-lg leading-loose sm:mt-4 sm:text-2xl">
         <span>{before}</span>
         {result === null ? (
-          clauseGap ? (
-            // The clause's line: the input takes the width, the frame's close stays beside it.
+          wideGap ? (
+            // The gap's own line: the input takes the width, the closing punctuation stays beside it.
             <span className="my-1 flex items-end gap-1">
               {gapInput}
-              <span>{after}</span>
+              <span>{close}</span>
             </span>
           ) : (
             gapInput
@@ -194,7 +215,7 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
             )}
           </span>
         )}
-        {!(clauseGap && result === null) && <span>{after}</span>}
+        <span>{result === null ? after.slice(close.length) : after}</span>
         {result && <SpeakerButton text={filled} className="ml-1 text-stone-400" />}
       </p>
       <p className="mt-1 text-center text-sm text-stone-500 dark:text-stone-400">{meaning}</p>

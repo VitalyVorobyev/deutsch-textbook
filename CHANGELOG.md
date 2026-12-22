@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **Two new kinds of card in *Formen & Muster*.** One gives a phrase to put into the right form
+  (*ein guter Freund* → *bei einem guten Freund*); the other asks for the preposition with its
+  article (*an den Tisch*, *seit einem Jahr*). 197 sentences from A1 to B1.
+
 - **Search the whole course.** The magnifier in the header, or the `/` key, finds topics, words,
   reading texts and reference pages, by German, English, Russian or Ukrainian. *glueck* finds
   *Glück*, and it works without a connection.

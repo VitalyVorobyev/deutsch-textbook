@@ -20,8 +20,8 @@ import { deckCardRefs, type DeckWords } from './vocab-mastery';
 export interface PatternWords {
   /** headwords with a Formen card, per vocabulary deck: nouns (a plural) and verbs apart */
   formen: Array<{ deckId: string; plurals: string[]; verbs: string[] }>;
-  /** every Muster card: its deck, entry id, rank (kind, level, file order), shapes and, for an
-      Umformung card, the focus tags its entry names */
+  /** every Muster card: its deck, entry id, rank (kind, level, file order), shapes and, where
+      its entry names them, its focus tags */
   muster: Array<
     {
       deckId: string;

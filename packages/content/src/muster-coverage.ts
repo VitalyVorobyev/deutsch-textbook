@@ -5,7 +5,7 @@
  * vocabulary entry, so its denominator is a property of the vocabulary: the verbs whose
  * Präteritum is authored and the nouns with a real plural. A Muster card is authored, so its
  * denominators sit outside the deck: the vocabulary entries that govern a preposition (Rektion)
- * and the Sprachhandlungen of the DTZ list (Redemittel). Kollokationen and Umformungen have no
+ * and the Sprachhandlungen of the DTZ list (Redemittel). The other kinds have no
  * outside list, so they are counted and never divided.
  *
  * The functions here are pure over plain inputs: a fixture states every field a figure depends
@@ -26,7 +26,12 @@ import {
 } from '@da/schema';
 
 /** The kinds with no outside list to divide by: their rows are counts, never coverage. */
-const NO_DENOMINATOR: ReadonlySet<MusterKind> = new Set(['kollokation', 'umformung']);
+const NO_DENOMINATOR: ReadonlySet<MusterKind> = new Set([
+  'kollokation',
+  'umformung',
+  'deklination',
+  'praeposition',
+]);
 import { loadAnchorSources } from './anchors';
 import { contentGraph } from './graph';
 import { repoRoot } from './repo-root';

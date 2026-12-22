@@ -156,20 +156,11 @@ Findings on single files, below the material bar, live in the shared queue (`bun
   3. `task-schreiben` (almost every topic from A2) and `task-sprechen` (A1 `akkusativ`,
      `artikel-genus`, `erste-schritte`, `wortbildung`).
 - **CON-17 · Formen & Muster programme.** The pattern family covers verb principal parts, plurals,
-  government, collocations, Redemittel and sentence transformations, but no card drills place and
-  time prepositions, adjective endings or confusable words, and Muster has no B2 entry and few at
-  A1. The learner's weakest retention sits exactly there (`bun run progress:audit --profile <slug>`:
-  `praeteritum-vollverben`, `partizip-adjektiv`, `passiv-modal`, `verb-kasus`, `wo-wohin`,
-  `adjektiv-unbestimmt`). In order, one PR each:
-  1. *Grow the decks* — `bun run muster:coverage` shows Rektion complete through B1 and
-     Redemittel on every DTZ Handlung. Open: the B2 valence entries (B2 must first be allowed in
-     `MUSTER_LEVELS`), A1 entries in the decks, Kollokation by topic field.
-  2. *New kinds*, each a schema and grader change under an ADR amending
-     [0029](../adrs/0029-pattern-cards-are-a-second-card-family.md): `praeposition` (wo/wohin,
-     two-way, *am/im/um*, *bis/zwischen*), `deklination` (adjective and participle endings),
-     `satzbau` (connector and verb position, passive with a modal), `kontrast` (*kennen/wissen*
-     pairs from the Wortnetze).
-  3. *Formen extensions* — Partizip II of separable and mixed verbs, Konjunktiv II forms, du/ihr
+  government, collocations, Redemittel, sentence transformations, endings and prepositions. Open,
+  one PR each:
+  1. *Grow the decks* — the B2 valence entries, A1 entries in the decks beside `praeposition`, and
+     Kollokation by topic field (`bun run muster:coverage` lists what is unmatched).
+  2. *Formen extensions* — Partizip II of separable and mixed verbs, Konjunktiv II forms, du/ihr
      stem changes.
   Word formation, number and date dictation and a trainer built from the learner's own errors each
   need a decision first; they are not part of this entry.

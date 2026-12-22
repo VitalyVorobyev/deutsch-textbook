@@ -22,8 +22,7 @@ export type VocabDirection = 'de-x' | 'x-de';
 /**
  * Every card direction. `formen` is the Formen card — a word's forms (a noun's plural; a
  * strong or mixed verb's Präsens, Präteritum and Perfekt) typed from its headword. `muster` is
- * the Muster card — an authored pattern (Rektion, Kollokation, Redemittel, Umformung) typed into the gap of
- * a sentence frame. Both are *pattern* cards, a second family beside vocabulary
+ * the Muster card — an authored pattern (`MUSTER_KINDS`) typed into the gap of a sentence frame. Both are *pattern* cards, a second family beside vocabulary
  * (docs/adrs/0029-pattern-cards-are-a-second-card-family.md).
  */
 export type Direction = VocabDirection | 'formen' | 'muster';
@@ -77,7 +76,8 @@ export interface MusterRank {
 
 /** One sentence frame of a Muster card: the German with its one `___`, and its meaning. */
 export interface MusterFrame {
-  /** Umformung only: the source German the learner rewrites, shown above the frame. */
+  /** Umformung: the source German the learner rewrites; Deklination: the phrase in the nominative.
+      Shown above the frame. */
   from?: string;
   de: string;
   answer: string;
@@ -150,8 +150,8 @@ export interface CardDef {
       weakness orders it among fresh cards (`PATTERN_FOCUS`, src/lib/pattern-pacing.ts). Derived
       from the content at build time, never stored. */
   shapes?: readonly PatternShape[];
-  /** Umformung cards only: the registered focus tags the entry names for itself, read beside
-      `shapes` by the fresh order (`patternFoci`). */
+  /** Umformung, Deklination and Präposition cards only: the registered focus tags the entry names
+      for itself, read beside `shapes` by the fresh order (`patternFoci`). */
   focus?: readonly string[];
 }
 

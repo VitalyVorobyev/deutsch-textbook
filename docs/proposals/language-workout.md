@@ -21,10 +21,10 @@ Counts are `bun run muster:coverage`.
 | --- | --- | --- |
 | Verb forms | shipped | Formen cards: 193 verbs, Präsens, Präteritum and Perfekt typed part by part |
 | Article and plural | shipped | word cards grade the article; Formen cards for 955 nouns |
-| Rektion | shipped to B1 | 129 Muster entries; every A1–B1 word that governs a preposition has one (113 of 135 with B2, which waits for the Muster levels to open) |
+| Rektion | shipped to B1 | 129 Muster entries; every A1–B1 word that governs a preposition has one (113 of 135 with B2, which has no entries yet) |
 | Redemittel | shipped | 55 entries, one or more for each of the 41 DTZ Handlungen |
 | Kollokationen | shipped | 113 entries; no outside list exists to divide by, so growth is authoring judgement |
-| Prepositions, declension, word order | shipped as exercises | items carry the confusion's focus tag, and mixed training serves the weak tags first (`src/lib/weakness.ts`) |
+| Prepositions, declension, word order | shipped as exercises; cards decided | items carry the confusion's focus tag, and mixed training serves the weak tags first (`src/lib/weakness.ts`); endings and prepositions are Muster kinds ([ADR 0034](../adrs/0034-endings-and-prepositions-are-muster-kinds.md)), and word order is trained by Umformung |
 | Sentence transformation | shipped | Umformung cards: 27 entries, the clause after the connector typed ([ADR 0033](../adrs/0033-a-sentence-transformation-is-a-muster-kind.md)) |
 | Similar words | partly | a pair is drilled only where it is a registered confusion (`wo-wohin` is; *kennen / wissen* is not: `docs/authoring/focus-tags.md`); there is no card for a pair |
 | Word formation | partly | taught where a unit owns it; not drilled apart |
@@ -57,9 +57,11 @@ Counts are `bun run muster:coverage`.
   entries, not a new mechanism. Items written by a model at run time are out: the course is
   authored and reviewed, and a generated sentence cannot be.
 - **Cards for confusable pairs** (*kennen / wissen*, *dort / dorthin*). They fit the Muster frame
-  unchanged: one gap, one member of the pair as the only filling. Open is which pairs: a pair
-  that is a registered focus tag already has items and a weakness signal, a pair that is not has
-  neither, so the first step is a list of the pairs the logged wrong answers actually show.
+  unchanged: one gap, one member of the pair as the only filling.
+  [ADR 0034](../adrs/0034-endings-and-prepositions-are-muster-kinds.md) adds no kind for them,
+  because the learner already makes the choice correctly in multiple choice. Open is whether any
+  pair is weak in production: the first step is a list of the pairs the logged wrong answers
+  actually show.
 - **Statistics per skill.** *Fortschritt* counts vocabulary cards and leaves pattern cards out
   (`src/pages/progress.astro`); only `progress:audit` reports them. Whether a line per pattern kind
   helps the learner decide anything is unproven.
