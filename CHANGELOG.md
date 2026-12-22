@@ -13,6 +13,15 @@ GitHub Release notes.
 
 ### Added
 
+- **When to say *ein*, *der* or nothing at all.** *Artikel & Genus* (A1) now teaches how to choose
+  the article: four questions in a fixed order, a check you can do in Russian or Ukrainian, twelve
+  exercises, and a short check that comes back days later.
+
+- **Three basics the course had skipped.** Answering *Doch!* to a question with *nicht* or *kein*
+  (A1), *meiner, keiner, welche* without a noun (A2), and saying and writing dates: *der dritte
+  Mai*, *am dritten Mai*, *vom ersten bis zum zehnten* (A2). Each has written practice and a check
+  that comes back later.
+
 - **70 new collocation cards.** *Formen & Muster* now practises 113 verb–noun pairs instead of 43:
   27 new ones at A2 (*den Zug verpassen*, *den Wecker stellen*, *eine Frage beantworten*) and 43 at
   B1 (*Verantwortung übernehmen*, *ein Problem lösen*, *eine Gelegenheit nutzen*, *in Kraft
