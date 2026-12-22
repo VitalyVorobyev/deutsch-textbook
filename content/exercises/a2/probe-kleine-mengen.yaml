@@ -20,10 +20,10 @@ items:
     prompt_ru: "К сожалению, гостей придёт мало."
     prompt_uk: "На жаль, гостей прийде мало."
     answer: "Leider kommen nur wenige Gäste."
-    accept: ["Leider kommen wenige Gäste."]
-    key_tokens: ["Leider", "nur", "wenige", "Gäste"]
+    accept: ["Leider kommen wenige Gäste.", "Leider kommen nur ein paar Gäste."]
+    key_tokens: ["Leider", "nur", "wenige", "ein", "paar", "Gäste"]
     revision: 2
-    explain: {en: 'Leider and nur show that the speaker would like more guests, so you need wenige. You can count guests, so the plural ending -e is necessary: wenige Gäste.', ru: 'Leider и nur показывают, что гостей хотелось бы больше, поэтому wenige. Гостей можно посчитать, поэтому нужно окончание множественного числа -e: wenige Gäste.', uk: 'Leider і nur показують, що гостей хотілося б більше, тому wenige. Гостей можна порахувати, тому потрібне закінчення множини -e: wenige Gäste.'}
+    explain: {en: 'Leider and nur show that the speaker would like more guests, so you need wenige. You can count guests, so the plural ending -e is necessary: wenige Gäste. Nur ein paar Gäste is also correct; without nur it would not say that the number is too small.', ru: 'Leider и nur показывают, что гостей хотелось бы больше, поэтому wenige. Гостей можно посчитать, поэтому нужно окончание множественного числа -e: wenige Gäste. Можно и nur ein paar Gäste, но без nur сожаления о малом числе не будет слышно.', uk: 'Leider і nur показують, що гостей хотілося б більше, тому wenige. Гостей можна порахувати, тому потрібне закінчення множини -e: wenige Gäste. Можна й nur ein paar Gäste, але без nur не буде зрозуміло, що їх замало.'}
   - id: variant-b
     outcomes: [produkte-vergleichen]
     type: translate
