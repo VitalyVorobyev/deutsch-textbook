@@ -26,10 +26,10 @@ items:
     type: mc
     focus: als-ob-irreal
     instruction:
-      en: "Look at the end of the sentence: is there a verb? And which auxiliary does rennen need?"
-      ru: "Посмотрите на конец предложения: есть ли там глагол? И с каким вспомогательным глаголом употребляется rennen?"
-      uk: "Подивіться на кінець речення: чи є там дієслово? І з яким допоміжним дієсловом уживається rennen?"
-      de: "Schau auf das Ende des Satzes: Steht dort ein Verb? Und welches Hilfsverb braucht rennen?"
+      en: "Is a conjugated verb missing at the end? And which auxiliary does rennen need?"
+      ru: "Не хватает ли в конце спрягаемого глагола? И с каким вспомогательным глаголом употребляется rennen?"
+      uk: "Чи бракує в кінці відмінюваного дієслова? І з яким допоміжним дієсловом уживається rennen?"
+      de: "Fehlt am Ende ein konjugiertes Verb? Und welches Hilfsverb braucht rennen?"
     prompt: "Mein Herz klopfte, … ich gerade drei Stockwerke hochgerannt."
     options:
       - "als ob"
@@ -89,9 +89,9 @@ items:
       ru: "Так кажется в этот же момент или это будто бы случилось раньше? Поставьте глагол из скобок в нужную форму конъюнктива II."
       uk: "Так здається тієї ж миті чи це нібито сталося раніше? Поставте дієслово з дужок у потрібну форму кон'юнктива II."
       de: "Ist es scheinbar im selben Moment so, oder ist es vorher passiert? Setz das Verb aus der Klammer in die passende Form des Konjunktivs II."
-    text: "Du zitterst ja, als ob dir kalt {{wäre}}. (sein) Mein Bruder isst, als ob er seit drei Tagen nichts {{bekommen hätte}}. (bekommen) Der Chef sah mich an, als ob ich Chinesisch {{sprechen würde|spräche}}. (sprechen) Sie spricht Deutsch, als ob sie hier {{aufgewachsen wäre}}. (aufwachsen)"
+    text: "Du zitterst ja, als ob dir kalt {{wäre}}. (sein) Mein Bruder isst, als ob er seit drei Tagen nichts zu essen {{bekommen hätte}}. (bekommen) Der Chef sah mich an, als ob ich Chinesisch {{sprechen würde|spräche}}. (sprechen) Sie spricht Deutsch, als ob sie hier {{aufgewachsen wäre}}. (aufwachsen)"
     translation:
-      en: "You're shivering as if you were cold. My brother is eating as if he hadn't been given anything for three days. The boss looked at me as if I were speaking Chinese. She speaks German as if she had grown up here."
+      en: "You're shivering as if you were cold. My brother is eating as if he hadn't been given anything to eat for three days. The boss looked at me as if I were speaking Chinese. She speaks German as if she had grown up here."
       ru: "Ты дрожишь, как будто тебе холодно. Брат ест так, словно его три дня не кормили. Начальник смотрел на меня так, будто я говорю по-китайски. Она говорит по-немецки так, как будто здесь выросла."
       uk: "Ти тремтиш, наче тобі холодно. Брат їсть так, ніби його три дні не годували. Начальник дивився на мене так, наче я говорю китайською. Вона говорить німецькою так, ніби тут виросла."
     explain:
@@ -118,6 +118,7 @@ items:
       - "Er tut so, als wenn er mich nicht gehört hätte."
       - "Er tut, als ob er mich nicht gehört hätte."
       - "Er tut, als hätte er mich nicht gehört."
+      - "Er tut, als wenn er mich nicht gehört hätte."
     key_tokens: ["gehört", "hätte"]
     explain:
       en: "The hearing would come before the pretending, so the past form: gehört hätte. so in the main clause announces the comparison. With als alone the verb moves forward: als hätte er mich nicht gehört."
@@ -204,43 +205,33 @@ items:
       uk: "nicht з'являється там, де його не було, і зникає там, де було. Дієприкметники не змінюються, hat перетворюється на hätte, а ist і war — на wäre. Підрядне з wenn стоїть на першому місці, тому головне починається з дієслова: wäre sie …"
       de: "nicht kommt dazu, wo es gefehlt hat, und fällt weg, wo es stand. Die Partizipien bleiben gleich; aus hat wird hätte, aus ist und war wird wäre. Der wenn-Satz steht auf Position 1, deshalb beginnt der Hauptsatz mit dem Verb: wäre sie …"
 
-  - id: uebersetzen-wunsch-nur-gewusst
+  - id: uebersetzen-wunsch-auf-sie-gehoert
     outcomes: [erlebnis-gefuehl-erzaehlen]
     type: translate
     focus: konjunktiv2-vergangenheit
     instruction:
-      en: "A wish that comes too late. Use wissen and the little word nur."
-      ru: "Желание, которое уже не исполнить. Используйте wissen и словечко nur."
-      uk: "Бажання, яке вже не здійснити. Використайте wissen і слівце nur."
-      de: "Ein Wunsch, der zu spät kommt. Nimm wissen und das kleine Wort nur."
-    prompt_en: "If only I had known that!"
-    prompt_ru: "Если бы я только это знала!"
-    prompt_uk: "Якби ж я тільки це знала!"
-    answer: "Wenn ich das nur gewusst hätte!"
+      en: "A wish that comes too late. Use hören auf and the little word nur."
+      ru: "Желание, которое уже не исполнить. Используйте hören auf и словечко nur."
+      uk: "Бажання, яке вже не здійснити. Використайте hören auf і слівце nur."
+      de: "Ein Wunsch, der zu spät kommt. Nimm hören auf und das kleine Wort nur."
+    prompt_en: "If only I had listened to her!"
+    prompt_ru: "Если бы я только её послушала!"
+    prompt_uk: "Якби ж я тільки її послухала!"
+    answer: "Wenn ich nur auf sie gehört hätte!"
     accept:
-      - "Hätte ich das nur gewusst!"
-      - "Wenn ich das doch nur gewusst hätte!"
-      - "Hätte ich das doch nur gewusst!"
-      - "Wenn ich es nur gewusst hätte!"
-      - "Hätte ich es nur gewusst!"
-      - "Wenn ich es doch nur gewusst hätte!"
-      - "Hätte ich es doch nur gewusst!"
-      - "Wenn ich nur das gewusst hätte!"
-      - "Wenn ich das bloß gewusst hätte!"
-      - "Hätte ich das bloß gewusst!"
-      - "Hätte ich nur das gewusst!"
-      - "Wenn ich doch nur das gewusst hätte!"
-      - "Hätte ich doch nur das gewusst!"
-      - "Wenn ich nur davon gewusst hätte!"
-      - "Wenn ich davon nur gewusst hätte!"
-      - "Hätte ich nur davon gewusst!"
-      - "Hätte ich davon nur gewusst!"
-    key_tokens: ["gewusst", "hätte"]
+      - "Hätte ich nur auf sie gehört!"
+      - "Wenn ich doch nur auf sie gehört hätte!"
+      - "Hätte ich doch nur auf sie gehört!"
+      - "Wenn ich bloß auf sie gehört hätte!"
+      - "Hätte ich bloß auf sie gehört!"
+      - "Wenn ich doch bloß auf sie gehört hätte!"
+      - "Hätte ich doch bloß auf sie gehört!"
+    key_tokens: ["gehört", "hätte"]
     explain:
-      en: "A wish about the past is a wenn-clause that nobody finishes: Wenn ich das nur gewusst hätte! Without wenn the verb comes first: Hätte ich das nur gewusst! nur or doch turns the condition into a wish."
-      ru: "Такое желание — это придаточное с wenn без продолжения: Wenn ich das nur gewusst hätte! Без wenn первым стоит глагол: Hätte ich das nur gewusst! Слово nur или doch показывает, что это не условие, а сожаление."
-      uk: "Таке бажання — це підрядне з wenn без продовження: Wenn ich das nur gewusst hätte! Без wenn першим стоїть дієслово: Hätte ich das nur gewusst! Слово nur або doch показує, що це не умова, а жаль."
-      de: "Ein Wunsch über die Vergangenheit ist ein wenn-Satz ohne Fortsetzung: Wenn ich das nur gewusst hätte! Ohne wenn steht das Verb am Anfang: Hätte ich das nur gewusst! nur oder doch macht aus der Bedingung einen Wunsch."
+      en: "She gave good advice, and you did not follow it. A wish about the past is a wenn-clause that nobody finishes, with hätte at the very end. Without wenn the verb comes first: Hätte ich nur auf sie gehört! hören auf is followed by the accusative."
+      ru: "Она дала хороший совет, а вы ему не последовали. Такое желание — придаточное с wenn без продолжения, и hätte стоит в самом конце. Без wenn глагол стоит первым: Hätte ich nur auf sie gehört! «Послушать кого-то» — hören auf с аккузативом."
+      uk: "Вона дала добру пораду, а ви її не послухали. Таке бажання — підрядне з wenn без продовження, і hätte стоїть у самому кінці. Без wenn дієслово стоїть першим: Hätte ich nur auf sie gehört! «Послухати когось» — hören auf з акузативом."
+      de: "Sie hat einen guten Rat gegeben, und du hast ihn nicht befolgt. So ein Wunsch ist ein wenn-Satz ohne Fortsetzung, hätte steht ganz am Ende. Ohne wenn steht das Verb am Anfang: Hätte ich nur auf sie gehört! hören auf steht mit dem Akkusativ."
 
   - id: table-rat-wird-reue
     outcomes: [erlebnis-gefuehl-erzaehlen]
@@ -292,8 +283,8 @@ items:
       uk: "Міг би мене й розбудити, я однаково не спала. Не можна було мені цього казати. Тепер вона ображена. Не варто було вам спеціально приїжджати, але як добре, що ви тут!"
     explain:
       en: "The modal verb always closes the sentence: wecken können, sagen dürfen, kommen müssen. nicht dürfen speaks of a mistake that was made, nicht müssen of an effort that was not necessary. English \"needn't have come\" is hättet nicht kommen müssen."
-      ru: "Модальный глагол всегда последний: wecken können, sagen dürfen, kommen müssen. С nicht dürfen говорят о сделанной ошибке («нельзя было»), с nicht müssen — о том, что было необязательно («не стоило», «могли бы и не»)."
-      uk: "Модальне дієслово завжди останнє: wecken können, sagen dürfen, kommen müssen. З nicht dürfen кажуть про зроблену помилку («не можна було»), з nicht müssen — про те, що було необов'язково («не варто було», «могли б і не»)."
+      ru: "Модальный глагол всегда последний: wecken können, sagen dürfen, kommen müssen. С nicht dürfen говорят о сделанной ошибке («нельзя было»), с nicht müssen — о том, что было необязательно («можно было и не …»)."
+      uk: "Модальне дієслово завжди останнє: wecken können, sagen dürfen, kommen müssen. З nicht dürfen кажуть про зроблену помилку («не можна було»), з nicht müssen — про те, що було необов'язково («можна було й не …»)."
       de: "Das Modalverb schließt den Satz: wecken können, sagen dürfen, kommen müssen. nicht dürfen spricht von einem Fehler, der passiert ist, nicht müssen von einer Mühe, die nicht nötig war."
 
   - id: uebersetzen-haette-dich-fragen-sollen
@@ -392,31 +383,29 @@ items:
       uk: "dagegen може стояти одразу після того, про кого мова, і разом вони займають першу позицію: Ich dagegen habe … Якщо dagegen стоїть на початку саме, за ним іде дієслово і лише потім підмет: Dagegen hat meine Mutter … während починає підрядне, тому hatte в кінці."
       de: "dagegen kann direkt nach der Person stehen, um die es geht; zusammen füllen sie Position 1: Ich dagegen habe … Steht dagegen allein am Anfang, folgt das Verb und dann erst das Subjekt: Dagegen hat meine Mutter … während beginnt einen Nebensatz, deshalb steht hatte am Ende."
 
-  - id: uebersetzen-sie-dagegen-ruhig
+  - id: uebersetzen-sie-dagegen-bleiben
     outcomes: [zwei-sichtweisen-vergleichen]
     type: translate
     focus: adversativ-gegensatz
     instruction:
-      en: "Use dagegen in the second part. Take Angst haben in the Präteritum and ganz ruhig."
-      ru: "Во второй части используйте dagegen. Возьмите Angst haben в претерите и ganz ruhig."
-      uk: "У другій частині використайте dagegen. Візьміть Angst haben у претериті та ganz ruhig."
-      de: "Nimm im zweiten Teil dagegen, dazu Angst haben im Präteritum und ganz ruhig."
-    prompt_en: "I was afraid; she, on the other hand, was quite calm."
-    prompt_ru: "Мне было страшно, а она была совершенно спокойна."
-    prompt_uk: "Мені було страшно, а вона була зовсім спокійна."
-    answer: "Ich hatte Angst, sie dagegen war ganz ruhig."
+      en: "Use dagegen in the second part. Take wollen in the Präteritum, gehen and bleiben."
+      ru: "Во второй части используйте dagegen. Возьмите wollen в претерите, gehen и bleiben."
+      uk: "У другій частині використайте dagegen. Візьміть wollen у претериті, gehen і bleiben."
+      de: "Nimm im zweiten Teil dagegen, dazu wollen im Präteritum, gehen und bleiben."
+    prompt_en: "I wanted to leave; she, on the other hand, wanted to stay."
+    prompt_ru: "Я хотела уйти, а она хотела остаться."
+    prompt_uk: "Я хотіла піти, а вона хотіла залишитися."
+    answer: "Ich wollte gehen, sie dagegen wollte bleiben."
     accept:
-      - "Ich hatte Angst. Sie dagegen war ganz ruhig."
-      - "Ich hatte Angst, sie war dagegen ganz ruhig."
-      - "Ich hatte Angst, dagegen war sie ganz ruhig."
-      - "Ich hatte Angst. Dagegen war sie ganz ruhig."
-      - "Ich hatte Angst, aber sie dagegen war ganz ruhig."
-      - "Ich hatte Angst, sie blieb dagegen ganz ruhig."
-      - "Ich hatte Angst, sie dagegen blieb ganz ruhig."
-      - "Ich hatte Angst, sie dagegen ganz ruhig."
-    key_tokens: ["dagegen", "war"]
+      - "Ich wollte gehen. Sie dagegen wollte bleiben."
+      - "Ich wollte gehen, sie wollte dagegen bleiben."
+      - "Ich wollte gehen. Sie wollte dagegen bleiben."
+      - "Ich wollte gehen, dagegen wollte sie bleiben."
+      - "Ich wollte gehen. Dagegen wollte sie bleiben."
+      - "Ich wollte gehen, sie dagegen bleiben."
+    key_tokens: ["dagegen", "bleiben"]
     explain:
-      en: "dagegen marks the second side of the comparison. It can stand after sie, after war or at the head of the sentence, and the sentence stays a main clause."
-      ru: "Русское «а» между двумя сторонами — это dagegen. Оно может стоять после sie, после war или в начале, но предложение остаётся главным, глагол в конец не уходит."
-      uk: "Українське «а» між двома сторонами — це dagegen. Воно може стояти після sie, після war або на початку, але речення лишається головним, дієслово в кінець не переходить."
-      de: "dagegen zeigt die zweite Seite des Vergleichs. Es kann nach sie, nach war oder am Anfang stehen, und der Satz bleibt ein Hauptsatz."
+      en: "dagegen marks the second side of the comparison. It can stand after sie, after wollte or at the head of the sentence, and the sentence stays a main clause: wollte is in position 2, bleiben at the end."
+      ru: "Русское «а» между двумя сторонами — это dagegen. Оно может стоять после sie, после wollte или в начале, но предложение остаётся главным: wollte на втором месте, bleiben в конце."
+      uk: "Українське «а» між двома сторонами — це dagegen. Воно може стояти після sie, після wollte або на початку, але речення лишається головним: wollte на другому місці, bleiben у кінці."
+      de: "dagegen zeigt die zweite Seite des Vergleichs. Es kann nach sie, nach wollte oder am Anfang stehen, und der Satz bleibt ein Hauptsatz: wollte auf Position 2, bleiben am Ende."
