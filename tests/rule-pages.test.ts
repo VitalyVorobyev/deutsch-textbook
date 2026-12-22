@@ -56,7 +56,8 @@ describe('word order the rules fix', () => {
       (r) => !r.de.startsWith('Wenn '),
     );
     expect(clauses.length).toBeGreaterThan(3);
-    for (const { de } of clauses) expect(de).toMatch(/, (?:weil|dass) [^*]+\*\*[^*]+\*\*\.$/);
+    for (const { de } of clauses)
+      expect(de).toMatch(/, (?:weil|dass|wann|der) [^*]+\*\*[^*]+\*\*[.?]$/);
   });
 
   test('a clause in position 1 is followed by the verb at once', () => {

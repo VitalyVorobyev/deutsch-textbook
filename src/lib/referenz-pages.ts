@@ -59,8 +59,8 @@ export const REFERENZ_GROUPS: ReferenzGroup[] = [
         href: '/referenz/passiv',
         title: 'Passiv',
         en: 'Every tense, process and state, von or durch, alternatives.',
-        ru: 'Все времена, процесс и состояние, von или durch, замены.',
-        uk: 'Усі часи, процес і стан, von чи durch, заміни.',
+        ru: 'Все времена, процесс и состояние, von или durch, чем заменить пассив.',
+        uk: 'Усі часи, процес і стан, von чи durch, чим замінити пасив.',
         de: 'Alle Zeiten, Vorgang und Zustand, von oder durch, Ersatzformen.',
       },
       {
