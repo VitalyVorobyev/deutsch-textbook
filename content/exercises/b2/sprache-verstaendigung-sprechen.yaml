@@ -3,16 +3,18 @@
 # learner makes the moves aloud, in the order the article teaches — source, correction,
 # meaning — and in a situation that is neither the football club nor the canteen.
 # Untagged: unverified production never feeds the weakness signal.
+# Then a discussion at the exam's length: the partner's three arguments are printed, and the
+# model holds the learner's own turns, one paragraph per turn.
 topic: sprache-verstaendigung
 role: practice
 stage: transfer
 activity: task
 skill: sprechen
 title:
-  en: "Speaking — a rumour about you, cleared up"
-  ru: "Говорение — слух о вас, который вы проясняете"
-  uk: "Говоріння — чутка про вас, яку ви з'ясовуєте"
-  de: "Sprechen — ein Gerücht über dich, geklärt"
+  en: "Speaking — a rumour about you, and a discussion about speaking only German at work"
+  ru: "Говорение — слух о вас и дискуссия: на работе только по-немецки?"
+  uk: "Говоріння — чутка про вас і дискусія: на роботі тільки німецькою?"
+  de: "Sprechen — ein Gerücht über dich und eine Diskussion: nur Deutsch in der Firma?"
 items:
   - id: sprechen-geruecht-klaeren
     outcomes: [missverstaendnis-klaeren, wissen-abgleichen]
@@ -56,3 +58,98 @@ items:
       ru: "Образец разбирает три версии по очереди. Та, что без источника, — soll … gesprochen haben — получает вопрос и прямое «нет». Затем пересказ соседки: Das stimmt so nicht признаёт, что фраза прозвучала, а So war das nicht gemeint переходит от слов к их смыслу. Выражение объяснено, никто не обвинён, а последняя реплика сообщает то, о чём все и гадали."
       uk: "Зразок розбирає три версії по черзі. Та, що без джерела, — soll … gesprochen haben — дістає запитання й пряме «ні». Далі переказ сусідки: Das stimmt so nicht визнає, що речення прозвучало, а So war das nicht gemeint переходить від слів до їхнього змісту. Вислів пояснено, нікого не звинувачено, а остання репліка повідомляє те, про що всі й гадали."
       de: "Das Muster nimmt die drei Versionen der Reihe nach. Die ohne Quelle — soll … gesprochen haben — bekommt eine Frage und ein klares Nein. Dann der Bericht der Nachbarin: Das stimmt so nicht räumt ein, dass der Satz gefallen ist, und So war das nicht gemeint geht von den Worten zu ihrer Bedeutung. Die Redewendung wird erklärt, niemand bekommt einen Vorwurf, und der letzte Satz nennt die Tatsache, nach der alle gefragt haben."
+
+  - id: sprechen-diskussion-nur-deutsch
+    outcomes: [wissen-abgleichen, missverstaendnis-klaeren]
+    type: speak
+    mode: spoken-interaction
+    instruction:
+      en: "Hold the discussion aloud: say where you stand, answer each argument and sum up at the end. Speak for two to three minutes in all."
+      ru: "Проведите дискуссию вслух: выскажите свою позицию, ответьте на каждый аргумент и в конце подведите итог. Всего говорите две-три минуты."
+      uk: "Проведіть дискусію вголос: висловте свою позицію, дайте відповідь на кожен аргумент і наприкінці підбийте підсумок. Загалом говоріть дві-три хвилини."
+      de: "Führ die Diskussion laut: Sag, wo du stehst, antworte auf jedes Argument und fass am Ende zusammen. Sprich insgesamt zwei bis drei Minuten."
+    prompt:
+      en: |-
+        People from many countries work in your company. The question is: „Sollen in der Firma alle nur noch Deutsch sprechen, auch in der Pause?“ A colleague is in favour. He says:
+        1. „Wer in der Pause seine eigene Sprache spricht, lernt nie Deutsch. Das hat eine Studie gezeigt.“
+        2. „Wenn zwei Leute Polnisch reden, versteht der Dritte nichts und fühlt sich ausgeschlossen.“
+        3. „In der Firma nebenan soll es diese Regel schon geben, und dort ist niemand dagegen.“
+      ru: |-
+        В вашей фирме работают люди из многих стран. Обсуждается вопрос: „Sollen in der Firma alle nur noch Deutsch sprechen, auch in der Pause?“ Коллега — за. Он говорит:
+        1. „Wer in der Pause seine eigene Sprache spricht, lernt nie Deutsch. Das hat eine Studie gezeigt.“
+        2. „Wenn zwei Leute Polnisch reden, versteht der Dritte nichts und fühlt sich ausgeschlossen.“
+        3. „In der Firma nebenan soll es diese Regel schon geben, und dort ist niemand dagegen.“
+      uk: |-
+        У вашій фірмі працюють люди з багатьох країн. Обговорюють питання: „Sollen in der Firma alle nur noch Deutsch sprechen, auch in der Pause?“ Колега — за. Він каже:
+        1. „Wer in der Pause seine eigene Sprache spricht, lernt nie Deutsch. Das hat eine Studie gezeigt.“
+        2. „Wenn zwei Leute Polnisch reden, versteht der Dritte nichts und fühlt sich ausgeschlossen.“
+        3. „In der Firma nebenan soll es diese Regel schon geben, und dort ist niemand dagegen.“
+      de: |-
+        In deiner Firma arbeiten Menschen aus vielen Ländern. Diskutiert wird die Frage: „Sollen in der Firma alle nur noch Deutsch sprechen, auch in der Pause?“ Ein Kollege ist dafür. Er sagt:
+        1. „Wer in der Pause seine eigene Sprache spricht, lernt nie Deutsch. Das hat eine Studie gezeigt.“
+        2. „Wenn zwei Leute Polnisch reden, versteht der Dritte nichts und fühlt sich ausgeschlossen.“
+        3. „In der Firma nebenan soll es diese Regel schon geben, und dort ist niemand dagegen.“
+    goal:
+      en: "Your colleague knows your position, and claims without a source have been questioned."
+      ru: "Коллега знает вашу позицию, а к утверждениям без источника заданы вопросы."
+      uk: "Колега знає вашу позицію, а щодо тверджень без джерела поставлено запитання."
+      de: "Dein Kollege kennt deine Position, und du hast bei Behauptungen ohne Quelle nachgefragt."
+    checklist:
+      - en: "You said at the start where you stand and why."
+        ru: "Вы сразу сказали, какова ваша позиция и почему."
+        uk: "Ви одразу сказали, яка ваша позиція і чому."
+        de: "Du hast am Anfang gesagt, wo du stehst und warum."
+      - en: "You answered each of the three arguments: you agreed with a part of it, or you said what speaks against it."
+        ru: "Вы ответили на каждый из трёх аргументов: в чём-то согласились или сказали, что говорит против."
+        uk: "Ви відповіли на кожен із трьох аргументів: у чомусь погодилися або сказали, що свідчить проти."
+        de: "Du hast auf jedes der drei Argumente geantwortet: Du hast einem Teil zugestimmt oder gesagt, was dagegen spricht."
+      - en: "You summed up your opinion at the end."
+        ru: "В конце вы подвели итог и назвали своё мнение."
+        uk: "Наприкінці ви підбили підсумок і назвали свою думку."
+        de: "Du hast am Ende deine Meinung zusammengefasst."
+    model_answer: |-
+      Ich bin dagegen, dass wir auch in der Pause nur Deutsch sprechen. Bei der Arbeit ist es notwendig, damit alle dasselbe verstehen. Aber die Pause gehört uns, und da soll jeder so reden, wie er möchte.
+
+      Was für eine Studie war das denn? Woher hast du das? Ich habe es anders gehört: Am besten lernt man, wenn man ohne Angst spricht. Bei der Arbeit rede ich den ganzen Tag Deutsch, und nach vier Stunden bin ich müde. Wenn ich dann kurz in meiner Sprache reden kann, geht es danach wieder besser. Das weiß ich aus eigener Erfahrung.
+
+      Da gebe ich dir recht. Es ist unangenehm, wenn zwei lachen und der Dritte nichts versteht. Vielleicht denkt er sogar, man rede über ihn. Meistens ist es aber nicht so gemeint. Und dafür brauchen wir keine Vorschrift: Wenn jemand dazukommt, wechselt man einfach ins Deutsche.
+
+      Das habe ich auch gehört, aber es stimmt so nicht. Eine Bekannte von mir arbeitet dort. Sie sagt, die Regel gelte nur für Besprechungen. Soweit ich weiß, spricht in der Pause jeder, wie er will.
+
+      Ich bleibe also dabei: Eine Vorschrift für die Pause hilft niemandem. In Besprechungen sprechen wir Deutsch, und in der Pause nehmen wir aufeinander Rücksicht. Alles in allem finde ich das besser als ein Verbot. Bist du damit einverstanden?
+    model_translation:
+      en: |-
+        I am against our speaking only German in the break too. At work it is necessary, so that everybody understands the same thing. But the break is ours, and then everybody should talk the way they like.
+
+        What study was that? Where did you get that from? I have heard something different: you learn best when you speak without fear. At work I talk German all day, and after four hours I am tired. If I can then talk in my own language for a little while, things go better again afterwards. I know that from my own experience.
+
+        I agree with you there. It is unpleasant when two people laugh and the third understands nothing. Perhaps he even thinks they are talking about him. But mostly it is not meant that way. And we do not need a rule for that: when somebody joins you, you simply switch to German.
+
+        I have heard that too, but it is not quite right. An acquaintance of mine works there. She says the rule applies only to meetings. As far as I know, in the break everybody speaks as they like.
+
+        So I still say: a rule for the break helps nobody. In meetings we speak German, and in the break we are considerate of one another. All in all I think that is better than a ban. Do you agree with that?
+      ru: |-
+        Я против того, чтобы мы и в перерыве говорили только по-немецки. Во время работы это необходимо, чтобы все понимали одно и то же. Но перерыв принадлежит нам, и тут каждый пусть говорит, как хочет.
+
+        А что это было за исследование? Откуда ты это взял? Я слышал другое: лучше всего учишься, когда говоришь без страха. На работе я весь день говорю по-немецки и через четыре часа устаю. Если потом немного поговорить на своём языке, дальше снова идёт легче. Я знаю это по собственному опыту.
+
+        Тут ты прав. Неприятно, когда двое смеются, а третий ничего не понимает. Может быть, он даже думает, что говорят о нём. Но обычно никто не имеет этого в виду. И предписание для этого не нужно: если кто-то подходит, просто переходишь на немецкий.
+
+        Я тоже это слышал, но это не совсем так. Там работает моя знакомая. Она говорит, что правило действует только на совещаниях. Насколько я знаю, в перерыве каждый говорит, как хочет.
+
+        Так что я остаюсь при своём: предписание для перерыва никому не поможет. На совещаниях мы говорим по-немецки, а в перерыве считаемся друг с другом. В целом, по-моему, это лучше, чем запрет. Ты согласен?
+      uk: |-
+        Я проти того, щоб ми й на перерві говорили тільки німецькою. Під час роботи це необхідно, щоб усі розуміли одне й те саме. Але перерва належить нам, і тут кожен нехай говорить, як хоче.
+
+        А що то було за дослідження? Звідки ти це взяв? Я чув інше: найкраще вчишся, коли говориш без страху. На роботі я цілий день говорю німецькою і за чотири години втомлююся. Якщо потім трохи поговорити своєю мовою, далі знову йде легше. Я знаю це з власного досвіду.
+
+        Тут ти маєш рацію. Неприємно, коли двоє сміються, а третій нічого не розуміє. Можливо, він навіть думає, що говорять про нього. Але зазвичай ніхто не має цього на увазі. І припис для цього не потрібен: якщо хтось підходить, просто переходиш на німецьку.
+
+        Я теж це чув, але це не зовсім так. Там працює моя знайома. Вона каже, що правило діє лише на нарадах. Наскільки я знаю, на перерві кожен говорить, як хоче.
+
+        Тож я лишаюся при своїй думці: припис для перерви нікому не допоможе. На нарадах ми говоримо німецькою, а на перерві зважаємо одне на одного. Загалом, як на мене, це краще за заборону. Ти згоден?
+    explain:
+      en: "The model has five turns: the position, one answer to each argument, and the summary. Two of the arguments have no clear source, and the answers show two ways to deal with that: ask for it (Woher hast du das?) or name your own source (Eine Bekannte von mir arbeitet dort. Sie sagt, die Regel gelte …). To the second argument the model first says Da gebe ich dir recht and only then what speaks against a rule. Soweit ich weiß makes clear that you are not certain."
+      ru: "В образце пять реплик: позиция, ответ на каждый аргумент и итог. У двух аргументов нет ясного источника, и ответы показывают, что с этим можно сделать: спросить о нём (Woher hast du das?) или назвать свой (Eine Bekannte von mir arbeitet dort. Sie sagt, die Regel gelte …). На второй аргумент сначала звучит Da gebe ich dir recht и только потом то, что говорит против правила. Слова Soweit ich weiß дают понять, что вы не совсем уверены."
+      uk: "У зразку п'ять реплік: позиція, відповідь на кожен аргумент і підсумок. Два аргументи не мають чіткого джерела, і відповіді показують, що з цим можна зробити: запитати про нього (Woher hast du das?) або назвати своє (Eine Bekannte von mir arbeitet dort. Sie sagt, die Regel gelte …). На другий аргумент спершу звучить Da gebe ich dir recht і лише потім те, що свідчить проти правила. Слова Soweit ich weiß дають зрозуміти, що ви не зовсім певні."
+      de: "Das Muster hat fünf Redebeiträge: die Position, je eine Antwort auf jedes Argument und die Zusammenfassung. Zwei Argumente haben keine klare Quelle, und die Antworten zeigen, was man dann tun kann: nach ihr fragen (Woher hast du das?) oder die eigene nennen (Eine Bekannte von mir arbeitet dort. Sie sagt, die Regel gelte …). Beim zweiten Argument steht zuerst Da gebe ich dir recht und erst danach, was gegen eine Regel spricht. Soweit ich weiß macht klar, dass du nicht ganz sicher bist."
