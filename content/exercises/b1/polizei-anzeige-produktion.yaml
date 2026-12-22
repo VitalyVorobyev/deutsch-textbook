@@ -155,6 +155,7 @@ items:
 
   # A reported W-question: the question word opens the clause and the Perfekt stays.
   - id: uebersetzen-wo-geparkt
+    revision: 2
     outcomes: [aussage-wiedergeben]
     type: translate
     focus: indirekte-rede
@@ -163,10 +164,20 @@ items:
     prompt_uk: "Поліцейська запитала мене, де я припаркував машину."
     answer: "Die Polizistin hat mich gefragt, wo ich das Auto geparkt habe."
     accept:
+      - "Die Polizistin hat mich gefragt, wo ich das Auto geparkt hatte."
+      - "Die Polizistin hat mich gefragt, wo ich den Wagen geparkt habe."
+      - "Die Polizistin hat mich gefragt, wo ich den Wagen geparkt hatte."
+      - "Die Polizistin hat mich gefragt, wo ich mein Auto geparkt habe."
+      - "Die Polizistin hat mich gefragt, wo ich mein Auto geparkt hatte."
+      - "Die Polizistin fragte mich, wo ich das Auto geparkt hatte."
+      - "Die Polizistin fragte mich, wo ich den Wagen geparkt habe."
+      - "Die Polizistin fragte mich, wo ich den Wagen geparkt hatte."
+      - "Die Polizistin fragte mich, wo ich mein Auto geparkt habe."
+      - "Die Polizistin fragte mich, wo ich mein Auto geparkt hatte."
       - "Die Polizistin fragte mich, wo ich das Auto geparkt habe."
-    key_tokens: ["wo", "habe"]
+    key_tokens: ["wo", "habe", "hatte"]
     explain:
-      en: 'A question with wo keeps this word when you report it, and the verb goes to the end: wo ich das Auto geparkt habe. English changes the tense to "had parked"; German keeps the Perfekt of the original question.'
-      ru: 'Когда передают вопрос с wo, это слово остаётся, а глагол стоит в конце: wo ich das Auto geparkt habe. Время такое же, как в исходном вопросе, Perfekt. Глагол hat gefragt в главном предложении на него не влияет.'
-      uk: 'Коли передають запитання з wo, це слово лишається, а дієслово стоїть у кінці: wo ich das Auto geparkt habe. Час такий самий, як у початковому запитанні, Perfekt. Дієслово hat gefragt у головному реченні на нього не впливає.'
-      de: "Bewertet werden *wo* und *habe*. Eine wiedergegebene W-Frage behält ihr Fragewort, und ihr Verb geht ans Ende. Die Zeit der ursprünglichen Frage bleibt: Sie hat gefragt *Wo haben Sie das Auto geparkt?*, also heißt es im Bericht *wo ich … geparkt habe*. Mit *geparkt hatte* läge das Parken vor einem anderen Ereignis in der Vergangenheit."
+      en: 'A question with wo keeps this word when you report it, and the verb goes to the end: wo ich das Auto geparkt habe. The Perfekt of the original question can stay: geparkt habe. Geparkt hatte is also correct, because the parking came before the question.'
+      ru: 'Когда передают вопрос с wo, это слово остаётся, а глагол стоит в конце: wo ich das Auto geparkt habe. Perfekt исходного вопроса можно сохранить: geparkt habe. Правильно и geparkt hatte: машину припарковали раньше, чем прозвучал вопрос.'
+      uk: 'Коли передають запитання з wo, це слово лишається, а дієслово стоїть у кінці: wo ich das Auto geparkt habe. Perfekt початкового запитання можна зберегти: geparkt habe. Правильно й geparkt hatte: машину припаркували раніше, ніж пролунало запитання.'
+      de: "Eine wiedergegebene W-Frage behält ihr Fragewort, und ihr Verb geht ans Ende. Die Zeit der ursprünglichen Frage bleibt: Sie hat gefragt *Wo haben Sie das Auto geparkt?*, also heißt es im Bericht *wo ich … geparkt habe*. Auch *geparkt hatte* ist richtig, denn das Parken liegt vor der Frage."

@@ -169,6 +169,7 @@ items:
 
   # The adjective with no article in front of it, inside A1's modal bracket with a separable verb.
   - id: uebersetzen-schwere-schaeden
+    revision: 2
     outcomes: [versicherung-klaeren]
     type: translate
     focus: adjektiv-nullartikel
@@ -182,6 +183,10 @@ items:
     prompt_uk: "У разі серйозних пошкоджень Ви маєте одразу нам зателефонувати."
     answer: "Bei schweren Schäden müssen Sie uns sofort anrufen."
     accept:
+      - "Sie müssen uns bei schweren Schäden sofort anrufen."
+      - "Sie müssen uns bei schwerem Schaden sofort anrufen."
+      - "Sie müssen uns bei großen Schäden sofort anrufen."
+      - "Sie müssen uns bei großem Schaden sofort anrufen."
       # The damage in the plural (the RU/UK reading) or as an uncountable singular (the English
       # one), schwer or groß, uns anrufen or bei uns anrufen, bei … in position 1 or after the
       # verb — 2 × 2 × 2 × 2. The nouns are pinned with the adjectives: the error this item

@@ -15,7 +15,7 @@
 # The instruction states the two triggers — an antecedent with no gender, and a place —
 # and never the words, which is the falls-wenn precedent exactly: name the situation the
 # rule keys on, grade the word the learner produces for it. Both gaps are forced on the
-# was side (after nichts, etwas and viel nothing else is grammatical), and the wo gap
+# was side (after nichts, alles and viel; etwas is not used, because etwas, das is correct too), and the wo gap
 # accepts its longer sibling as well (an der / auf dem / in dem), because wo and
 # preposition-plus-pronoun are both correct German and a probe with three lifetime stages
 # must never fail a learner for the more explicit one.
@@ -24,7 +24,7 @@
 # grepping each antecedent, noun and verb across content/. The taught antecedents are das
 # Beste (cloze-was-wo), a whole preceding clause (mc-was-satzbezug) and alles
 # (uebersetzen-alles-was, and the article's Das ist alles, was wir heute entscheiden
-# können); this family uses the three the taught surface never uses — nichts, etwas, viel.
+# können); this family adds nichts and viel, and uses alles in a new sentence.
 # The taught places are die Wiese, wo alte Fahrräder liegen and eine Ecke, wo die Kinder
 # spielen können (uebersetzen-wo-ecke), plus der Hof, wo die Autos stehen in the reading;
 # none of die Stelle, der Platz vor dem Haus or der Raum neben dem Eingang carries a
@@ -67,6 +67,7 @@ items:
       de: "nichts gehört zu der kleinen Gruppe ohne jedes Genus — alles, etwas, nichts, viel, wenig —, also hätte ein Relativpronomen nichts, wonach es sich richten könnte, und das Relativwort heißt was. das ist der Fehler, für den diese Kontrolle da ist: Die Ausgangssprachen decken beide deutschen Wörter mit einem einzigen ab, also greift die Hand zur vertrauten Form. Der zweite Satz zeigt auf einen Ort, und dort steht wo für eine ganze Verbindung aus Präposition und Pronomen: die Stelle, an der → die Stelle, wo. Beide bleiben Nebensätze, mit spricht und stehen am Ende."
 
   - id: variant-b
+    revision: 2
     outcomes: [kompromiss-vorschlagen]
     type: cloze
     focus: relativ-was-wo
@@ -75,16 +76,16 @@ items:
       ru: "Впишите два относительных слова. У первого опорного слова нет рода, с которым согласовалось бы относительное местоимение; второе — обозначение места: там хватит одного слова, но принимается и более длинная форма «предлог + местоимение»."
       uk: "Впишіть два відносні слова. У першого опорного слова немає роду, з яким узгоджувався б відносний займенник; друге — позначення місця: там вистачить одного слова, але приймається й довша форма «прийменник + займенник»."
       de: "Ergänze die zwei Relativwörter. Das erste Bezugswort hat kein Genus, nach dem sich ein Relativpronomen richten könnte; das zweite ist ein Ort — dort genügt ein Wort, und die längere Form aus Präposition und Pronomen wird ebenfalls akzeptiert."
-    text: "Am Schwarzen Brett hing etwas, {{was}} mich sehr gefreut hat: eine Einladung zum Sommerfest. Das Fest findet auf dem Platz vor dem Haus statt, {{wo|auf dem}} sonst die Autos parken."
+    text: "Am Schwarzen Brett stand alles, {{was}} ich über das Sommerfest wissen wollte. Das Fest findet auf dem Platz vor dem Haus statt, {{wo|auf dem}} sonst die Autos parken."
     translation:
-      en: "There was something on the notice board that really pleased me: an invitation to the summer party. The party is taking place on the square in front of the house, where the cars usually park."
-      ru: "На доске объявлений висело кое-что, что меня очень порадовало: приглашение на летний праздник. Праздник пройдёт на площадке перед домом, где обычно паркуются машины."
-      uk: "На дошці оголошень висіло дещо, що мене дуже втішило: запрошення на літнє свято. Свято відбудеться на майданчику перед будинком, де зазвичай паркуються автівки."
+      en: "The notice board said everything I wanted to know about the summer party. The party is taking place on the square in front of the house, where the cars usually park."
+      ru: "На доске объявлений было написано всё, что я хотел знать о летнем празднике. Праздник пройдёт на площадке перед домом, где обычно паркуются машины."
+      uk: "На дошці оголошень було написано все, що я хотів знати про літнє свято. Свято відбудеться на майданчику перед будинком, де зазвичай паркуються автівки."
     explain:
-      en: 'After etwas the relative word is usually was, as after alles and nichts. You may also meet etwas, das, but only was fits after all three words. After a place you can use wo, which replaces auf dem here. Both verbs, hat and parken, stand at the end.'
-      ru: 'После etwas обычно стоит was, как и после alles и nichts. Встречается и etwas, das, но только was подходит после всех трёх слов. После обозначения места можно поставить wo, здесь оно заменяет auf dem. Глаголы hat и parken стоят в конце.'
-      uk: 'Після etwas зазвичай стоїть was, як і після alles та nichts. Трапляється й etwas, das, але лише was підходить після всіх трьох слів. Після позначення місця можна поставити wo, тут воно замінює auf dem. Дієслова hat і parken стоять у кінці.'
-      de: 'Nach etwas steht meistens was, wie nach alles und nichts. Man findet auch etwas, das, aber nur was passt nach allen drei Wörtern. Nach einem Ort kann wo stehen, hier für auf dem. Die Verben hat und parken stehen am Ende.'
+      en: 'After alles the relative word is was, as after nichts. After a place you can use wo, which replaces auf dem here. Both verbs, wollte and parken, stand at the end.'
+      ru: 'После alles стоит was, как и после nichts. После обозначения места можно поставить wo, здесь оно заменяет auf dem. Глаголы wollte и parken стоят в конце.'
+      uk: 'Після alles стоїть was, як і після nichts. Після позначення місця можна поставити wo, тут воно замінює auf dem. Дієслова wollte і parken стоять у кінці.'
+      de: 'Nach alles steht was, wie nach nichts. Nach einem Ort kann wo stehen, hier für auf dem. Die Verben wollte und parken stehen am Ende.'
 
   - id: variant-c
     outcomes: [kompromiss-vorschlagen]

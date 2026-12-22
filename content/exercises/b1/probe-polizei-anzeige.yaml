@@ -91,10 +91,12 @@ items:
     prompt_uk: "Він питає, чи був мій сусід удома."
     answer: "Er fragt, ob mein Nachbar zu Hause war."
     accept:
+      - "Er fragt, ob mein Nachbar zuhause war."
+      - "Er fragt, ob mein Nachbar zuhause gewesen ist."
       - "Er fragt, ob mein Nachbar zu Hause gewesen ist."
       - "Er fragt, ob meine Nachbarin zu Hause war."
       - "Er fragt, ob meine Nachbarin zu Hause gewesen ist."
-    revision: 2
+    revision: 3
     focus_evidence:
       failed: ["^(?!.*(?<!\\p{L})ob(?!\\p{L}))", "(?<!\\p{L})(?:wenn|dass|falls)(?!\\p{L})", "^(?!.*(?<!\\p{L})gewesen(?!\\p{L})).*(?<!\\p{L})ob(?!\\p{L}).*(?<!\\p{L})ist(?!\\p{L})", "(?<!\\p{L})gewesen\\s+war(?!\\p{L})"]
       retained: ["(?<!\\p{L})ob(?!\\p{L})", "(?<!\\p{L})(?:war|ist)$"]
