@@ -22,8 +22,9 @@ A user-level agent, `disk-keeper`, watches the disk of the whole machine.
 
 ## Rules
 
-1. **At most three agents at once**, and only on work that does not touch the same files. One agent
-   is the default; a second needs independent work, not impatience.
+1. **As many agents as the work has independent parts**, and never two on the same files. What limits
+   the number is the machine (rule 7), the free disk space, and how much finished work the lead can
+   still read properly before it goes stale on its branch.
 2. **Each writing agent has its own worktree** (`isolation: "worktree"`) and runs `bun install` there
    first. The exceptions are `audio-producer`, which needs the main checkout, and an agent whose
    brief says it shares the tree; that one runs no git command.
