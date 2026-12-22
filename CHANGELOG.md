@@ -74,6 +74,9 @@ GitHub Release notes.
 
 ### Changed
 
+- **Easier to tap on a tablet.** Buttons, tabs and links are now as large on an iPad as on a phone,
+  at every window width. With a mouse nothing changes.
+
 - **German explanations of the B1 and B2 exercises are written in simple, direct German**, and
   a few rules that were too strict have been corrected; for example, after *etwas* both *was* and
   *das* are right.

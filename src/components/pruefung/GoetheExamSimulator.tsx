@@ -197,7 +197,14 @@ function SetCard({
   );
 }
 
-export default function GoetheExamSimulator({ level }: { level?: string } = {}) {
+export default function GoetheExamSimulator({
+  level,
+  materials = true,
+}: {
+  level?: string;
+  /** false when this build serves no exam materials, so nothing is asked for */
+  materials?: boolean;
+} = {}) {
   const [load, setLoad] = useState<Load>({ status: 'loading' });
   const { runs: kept, failed, retry, keep, show } = useExamRuns('pruefung');
   const history = kept ?? [];
@@ -211,9 +218,13 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
     const settle = (next: Load) => {
       if (live) setLoad(next);
     };
-    fetch(withBase(EXAM_MANIFEST_URL))
-      .then((response) => (response.ok ? response.json() : null))
-      .then((value: unknown) => {
+    const answer: Promise<unknown> = materials
+      ? fetch(withBase(EXAM_MANIFEST_URL)).then((response) =>
+          response.ok ? response.json() : null,
+        )
+      : Promise.resolve(null);
+    answer
+      .then((value) => {
         const manifest = parseExamManifest(value);
         // The history this device kept before runs were synced moves into the active profile
         // once, named with its set's level and title wherever the manifest still has the set.
@@ -248,7 +259,7 @@ export default function GoetheExamSimulator({ level }: { level?: string } = {}) 
     return () => {
       live = false;
     };
-  }, [level, show]);
+  }, [level, materials, show]);
 
   // A sitting owns the page: anything the page shows beside the simulator (the A1 practice
   // sets) hides while a module or the full run is on screen — `[data-exam-aside]` in the page.

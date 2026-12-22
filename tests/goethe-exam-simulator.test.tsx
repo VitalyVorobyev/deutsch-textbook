@@ -61,7 +61,7 @@ const logExamRunDurably = mock((run: ExamRun) => {
 mock.module('../src/lib/store', () => ({ ...store, getExamRuns, logExamRuns }));
 mock.module('../src/lib/write-journal', () => ({ ...journal, logExamRunDurably }));
 
-let GoetheExamSimulator: ComponentType<{ level?: string }>;
+let GoetheExamSimulator: ComponentType<{ level?: string; materials?: boolean }>;
 beforeAll(async () => {
   ({ default: GoetheExamSimulator } =
     await import('../src/components/pruefung/GoetheExamSimulator'));
@@ -223,6 +223,17 @@ describe('absence', () => {
     expect(await screen.findByText(/nicht vorhanden/)).toBeTruthy();
     expect(screen.getByText(/exam:ingest/)).toBeTruthy();
     expect(screen.getByText(/exam-trainer\.md/)).toBeTruthy();
+  });
+
+  test('a build that knows it has no materials does not ask for them', async () => {
+    let asked = 0;
+    globalThis.fetch = (async () => {
+      asked++;
+      return { ok: false, json: async () => null };
+    }) as unknown as typeof fetch;
+    render(<GoetheExamSimulator level="a1" materials={false} />);
+    expect(await screen.findByText(/nicht vorhanden/)).toBeTruthy();
+    expect(asked).toBe(0);
   });
 
   test('a served body that is not a manifest is absence too, never a half-built picker', async () => {

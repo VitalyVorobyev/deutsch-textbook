@@ -356,7 +356,7 @@ export function VocabWordTable({ cards }: { cards: CardDef[] }) {
           const def = defs.get(word.key)!;
           return (
             <details key={word.key} id={wordAnchor(shown(word))} className="group p-3">
-              <summary className="flex cursor-pointer list-none items-center gap-3">
+              <summary className="flex cursor-pointer list-none items-center gap-3 any-pointer-coarse:-my-3 any-pointer-coarse:py-3">
                 <span className={`h-2.5 w-2.5 rounded-full ${COLORS[word.status]}`} />
                 <span className="font-semibold">{shown(word)}</span>
                 <span className="text-sm text-stone-500">

@@ -139,7 +139,7 @@ export default function FirstSteps({ first, placement }: Props) {
       {first && (
         <a
           href={first.path}
-          className="mt-6 inline-flex rounded-md bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+          className="any-pointer-coarse:min-h-11 any-pointer-coarse:items-center mt-6 inline-flex rounded-md bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
         >
           {pick(lang, UI.startWith)}{' '}
           <span lang="de" className="ml-1">

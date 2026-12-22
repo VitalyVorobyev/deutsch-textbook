@@ -49,7 +49,7 @@ export default function DocumentStimulus({ document }: { document: VisualDocumen
         />
       </a>
       <details className="mt-3 text-sm">
-        <summary className="cursor-pointer font-medium text-amber-700 dark:text-amber-300">
+        <summary className="cursor-pointer font-medium any-pointer-coarse:py-3 text-amber-700 dark:text-amber-300">
           {pick(lang, UI.textVersion)}
         </summary>
         <div

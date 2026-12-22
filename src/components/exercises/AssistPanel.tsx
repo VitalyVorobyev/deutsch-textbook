@@ -245,7 +245,7 @@ export function AssistPanel({
           <details className="relative ml-auto">
             <summary
               aria-label={pick(lang, UI.settings)}
-              className="cursor-pointer list-none rounded px-1 text-stone-400 hover:text-stone-600 dark:hover:text-stone-300"
+              className="cursor-pointer list-none rounded px-1 any-pointer-coarse:-my-3 any-pointer-coarse:px-4 any-pointer-coarse:py-3 text-stone-400 hover:text-stone-600 dark:hover:text-stone-300"
             >
               ⚙
             </summary>

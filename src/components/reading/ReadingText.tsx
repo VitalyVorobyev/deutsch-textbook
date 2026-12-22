@@ -262,7 +262,7 @@ export default function ReadingText({ readingId, reading, narration, scene }: Pr
                 type="button"
                 onClick={() => replayParagraph(pi)}
                 aria-label={`Absatz ${pi + 1} anhören`}
-                className="float-right ml-2 inline-flex min-h-8 min-w-8 items-center justify-center rounded-md text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700"
+                className="float-right ml-2 inline-flex min-h-8 min-w-8 any-pointer-coarse:min-h-11 any-pointer-coarse:min-w-11 items-center justify-center rounded-md text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700"
               >
                 ▶
               </button>
