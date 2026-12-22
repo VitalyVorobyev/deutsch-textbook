@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **Two new reference pages.** *Passiv*: every tense, modal verbs, *wird* or *ist repariert*, *von* or
+  *durch*, and what can replace it. *Wortstellung*: where the verb, the objects, the time and *nicht*
+  stand. Each rule says how far it goes and links to the lesson that teaches it.
+
 - **New B2 unit *Arbeitswelt*:** say how something is done with *indem* and *dadurch, dass*, use
   adjectives with their prepositions, and write official messages that are clear and not stiff. It
   includes a message and a talk at exam length, and a scene in which Lena resigns from the bakery.

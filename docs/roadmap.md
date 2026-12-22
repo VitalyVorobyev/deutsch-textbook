@@ -52,7 +52,6 @@ row of them, and each leaves `main` complete. A finished step is deleted here; `
    ([`curriculum/b1-b2.md`](curriculum/b1-b2.md), CON-11), with a monologue and a discussion of
    three among their recordings.
 5. **Exam practice** at B1 and B2 with original sets (CON-5).
-6. **Finding things.** Reference pages for the passive and word order (APP-5).
 
 ### Next
 

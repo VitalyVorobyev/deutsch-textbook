@@ -2555,6 +2555,88 @@ export const adjektivendungenReferenceSchema = z
   });
 export type AdjektivendungenReference = z.infer<typeof adjektivendungenReferenceSchema>;
 
+/**
+ * A page of grammar rules (content/reference-data/<id>.yaml), e.g. the passive or word order.
+ *
+ * Each section states one rule, its `limit` — where the rule stops, or how firm it is — and the
+ * sentences that show it. The limit is required: a reference page is read without the article
+ * around it, and a tendency printed without its limit is learned as a law. German sentences mark
+ * the words the rule is about with `**…**`.
+ *
+ * `articles` names where the course teaches the rule, in the form of a `<Siehe>` target; the
+ * validator checks each heading, and the page prints the heading as the link.
+ */
+export const RULE_REFERENCE_IDS = ['passiv', 'wortstellung'] as const;
+
+const ruleRowSchema = fullExampleSchema.extend({
+  label: fourTitleSchema,
+  /** later than the section's own level where the course adds the case later */
+  level: levelSchema.optional(),
+  status: adjectiveStatusSchema.default('productive'),
+  note: fourLanguageSchema.optional(),
+});
+
+/** One sentence laid out by position; the cells, joined, are the sentence. */
+const ruleFieldRowSchema = z.object({
+  first: z.string().default(''),
+  verb: z.string().min(1),
+  middle: z.string().default(''),
+  end: z.string().default(''),
+  mark: z.enum(['.', '?', '!']).default('.'),
+  en: z.string().min(1),
+  ru: z.string().min(1),
+  uk: z.string().min(1),
+});
+
+export const ruleReferenceSchema = z
+  .object({
+    id: z.enum(RULE_REFERENCE_IDS),
+    /** the page heading, in German */
+    title: z.string().min(1),
+    /** Focus tags of the whole page — the derived Referenz→topic edge (ADR 0001). */
+    focus: z.array(slug).min(1),
+    intro: fourLanguageSchema,
+    sections: z
+      .array(
+        z.object({
+          id: slug,
+          title: fourTitleSchema,
+          level: levelSchema,
+          focus: z.array(slug).min(1),
+          explanation: fourLanguageSchema,
+          limit: fourLanguageSchema,
+          fields: z.array(ruleFieldRowSchema).default([]),
+          rows: z.array(ruleRowSchema).default([]),
+          mistake: fullExampleSchema.extend({
+            /** the sentence as a learner might write it; `de` is the correct one */
+            wrong: z.string().min(1),
+            why: fourLanguageSchema,
+          }),
+          articles: z.array(z.string().min(1)).min(1),
+        }),
+      )
+      .min(1),
+  })
+  .superRefine((data, ctx) => {
+    const seen = new Set<string>();
+    for (const [i, section] of data.sections.entries()) {
+      if (seen.has(section.id))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['sections', i, 'id'],
+          message: `duplicate id "${section.id}"`,
+        });
+      seen.add(section.id);
+      if (section.fields.length + section.rows.length === 0)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['sections', i],
+          message: 'a rule needs at least one example sentence',
+        });
+    }
+  });
+export type RuleReference = z.infer<typeof ruleReferenceSchema>;
+
 export const referenceDataSchema = z.discriminatedUnion('id', [
   caseReferenceSchema,
   pronominalAdverbReferenceSchema,
@@ -2565,6 +2647,7 @@ export const referenceDataSchema = z.discriminatedUnion('id', [
   zeitformenReferenceSchema,
   wordUsesReferenceSchema,
   adjektivendungenReferenceSchema,
+  ruleReferenceSchema,
 ]);
 export type ReferenceData = z.infer<typeof referenceDataSchema>;
 

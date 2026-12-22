@@ -1,0 +1,479 @@
+id: passiv
+
+# The passive on one page. Schema: ruleReferenceSchema (packages/schema/src/index.ts).
+#
+# `**…**` in a German sentence marks the words the rule is about. Every section states its limit.
+# `articles` are <Siehe> targets; the validator checks each heading. The page does not repeat what
+# /referenz/zeitformen says about the four uses of werden, or /referenz/lassen about lassen.
+
+title: Passiv
+focus:
+  - passiv-rezeptiv
+  - indefinitpronomen
+  - passiv-bildung
+  - passiv-vergangenheit
+  - passiv-modal
+  - passiv-von-durch
+  - passiv-subjektlos
+  - zustandspassiv
+  - passiv-modal-nebensatz
+  - passiversatz
+
+intro:
+  de: "Hier findest du, wie man das Passiv in jeder Zeit bildet, wie sich *wird repariert* und *ist repariert* unterscheiden, wann *von* und wann *durch* steht und welche Formen das Passiv ersetzen."
+  en: "How to form the passive in every tense, how *wird repariert* differs from *ist repariert*, when to use *von* and when *durch*, and which forms can replace the passive."
+  ru: "Как образовать пассив в каждом времени, чем *wird repariert* отличается от *ist repariert*, когда нужно *von*, а когда *durch*, и какими формами можно заменить пассив."
+  uk: "Як утворити пасив у кожному часі, чим *wird repariert* відрізняється від *ist repariert*, коли потрібне *von*, а коли *durch*, і якими формами можна замінити пасив."
+
+sections:
+  - id: zeiten
+    title:
+      de: "werden + Partizip II in allen Zeiten"
+      en: "werden + Partizip II in every tense"
+      ru: "werden + Partizip II во всех временах"
+      uk: "werden + Partizip II в усіх часах"
+    level: B1
+    focus: [passiv-rezeptiv, passiv-bildung, passiv-vergangenheit]
+    explanation:
+      de: "Im Passiv ist wichtig, was geschieht, und nicht, wer es tut. Das Akkusativobjekt des aktiven Satzes wird zum Subjekt: *Man repariert den Wagen. Der Wagen wird repariert.* Die Zeit erkennst du an *werden*, das Partizip II bleibt immer gleich."
+      en: "The passive says what happens, not who does it. The accusative object of the active sentence becomes the subject: *Man repariert den Wagen. Der Wagen wird repariert.* The tense shows in *werden*; the Partizip II never changes."
+      ru: "В пассиве важно, что происходит, а не кто это делает. Дополнение в Akkusativ становится подлежащим: *Man repariert den Wagen. Der Wagen wird repariert.* Время показывает глагол *werden*, а Partizip II не меняется."
+      uk: "У пасиві важливо, що відбувається, а не хто це робить. Додаток у Akkusativ стає підметом: *Man repariert den Wagen. Der Wagen wird repariert.* Час показує дієслово *werden*, а Partizip II не змінюється."
+    limit:
+      de: "In Berichten steht meist *wurde*, im Gespräch oft *ist … worden*. Das ist eine Tendenz, und beide Formen sind richtig. Für die Zukunft genügt meist das Präsens mit einer Zeitangabe. Verben wie *haben*, *bekommen* und *kosten* bilden kein Passiv."
+      en: "Reports usually have *wurde*, conversation often *ist … worden*. That is a tendency, and both are correct. For the future, the present tense with a time expression is usually enough. Verbs such as *haben*, *bekommen* and *kosten* have no passive."
+      ru: "В сообщениях и отчётах чаще пишут *wurde*, в разговоре часто говорят *ist … worden*. Это лишь тенденция, правильны обе формы. Для будущего обычно хватает Präsens с указанием времени. От глаголов *haben*, *bekommen*, *kosten* и подобных пассив не образуют."
+      uk: "У повідомленнях і звітах частіше пишуть *wurde*, у розмові часто кажуть *ist … worden*. Це лише тенденція, правильні обидві форми. Для майбутнього зазвичай досить Präsens із зазначенням часу. Від дієслів *haben*, *bekommen*, *kosten* і подібних пасив не утворюють."
+    rows:
+      - label: {de: "Präsens", en: "Present", ru: "Настоящее время", uk: "Теперішній час"}
+        de: "Das Rad **wird** gerade **repariert**."
+        en: "The bike is being repaired right now."
+        ru: "Велосипед сейчас ремонтируют."
+        uk: "Велосипед зараз ремонтують."
+      - label: {de: "Präteritum", en: "Präteritum", ru: "Präteritum", uk: "Präteritum"}
+        de: "Das Rad **wurde** gestern **repariert**."
+        en: "The bike was repaired yesterday."
+        ru: "Велосипед починили вчера."
+        uk: "Велосипед полагодили вчора."
+      - label: {de: "Perfekt", en: "Perfekt", ru: "Perfekt", uk: "Perfekt"}
+        de: "Das Rad **ist** gestern **repariert worden**."
+        en: "The bike was repaired yesterday."
+        ru: "Велосипед починили вчера."
+        uk: "Велосипед полагодили вчора."
+        note:
+          de: "Das Hilfsverb ist immer *sein*."
+          en: "The auxiliary is always *sein*."
+          ru: "Вспомогательный глагол всегда *sein*."
+          uk: "Допоміжне дієслово завжди *sein*."
+      - label: {de: "im Nebensatz", en: "in a subordinate clause", ru: "в придаточном", uk: "у підрядному"}
+        de: "Ich weiß nicht, wann das Rad **repariert worden ist**."
+        en: "I do not know when the bike was repaired."
+        ru: "Я не знаю, когда починили велосипед."
+        uk: "Я не знаю, коли полагодили велосипед."
+        note:
+          de: "Das konjugierte Verb steht zuletzt: *repariert wird, repariert wurde, repariert worden ist*."
+          en: "The conjugated verb comes last: *repariert wird, repariert wurde, repariert worden ist*."
+          ru: "Спрягаемый глагол стоит последним: *repariert wird, repariert wurde, repariert worden ist*."
+          uk: "Відмінюване дієслово стоїть останнім: *repariert wird, repariert wurde, repariert worden ist*."
+      - label: {de: "Plusquamperfekt", en: "Past perfect", ru: "Plusquamperfekt", uk: "Plusquamperfekt"}
+        level: B2
+        status: receptive
+        de: "Das Rad **war** schon **repariert worden**."
+        en: "The bike had already been repaired."
+        ru: "Велосипед к тому времени уже починили."
+        uk: "Велосипед на той час уже полагодили."
+      - label: {de: "Futur I", en: "Future", ru: "Futur I", uk: "Futur I"}
+        level: B2
+        status: receptive
+        de: "Die Räder **werden** bald **übergeben werden**."
+        en: "The bikes will be handed over soon."
+        ru: "Велосипеды скоро передадут."
+        uk: "Велосипеди скоро передадуть."
+        note:
+          de: "Üblich ist: *Die Räder werden bald übergeben.*"
+          en: "The usual sentence is *Die Räder werden bald übergeben.*"
+          ru: "Обычно говорят: *Die Räder werden bald übergeben.*"
+          uk: "Зазвичай кажуть: *Die Räder werden bald übergeben.*"
+    mistake:
+      wrong: "Das Paket ist gestern geliefert geworden."
+      de: "Das Paket ist gestern geliefert **worden**."
+      en: "The parcel was delivered yesterday."
+      ru: "Посылку доставили вчера."
+      uk: "Посилку доставили вчора."
+      why:
+        de: "Im Passiv steht *worden* ohne *ge-*. *geworden* gehört zum Vollverb *werden*: *Er ist Verkäufer geworden.*"
+        en: "The passive has *worden*, without *ge-*. *geworden* belongs to the full verb *werden*, “become”: *Er ist Verkäufer geworden.*"
+        ru: "В пассиве стоит *worden*, без *ge-*. Форма *geworden* нужна, когда *werden* значит «стать»: *Er ist Verkäufer geworden.*"
+        uk: "У пасиві стоїть *worden*, без *ge-*. Форма *geworden* потрібна, коли *werden* означає «стати»: *Er ist Verkäufer geworden.*"
+    articles:
+      - a2/man-und-besitz#ohne-täter-man-oder-passiv
+      - b1/konsum-umwelt#das-passiv-werden--partizip-ii
+      - b1/konsum-umwelt#die-vergangenheit-wurde--und-ist--worden
+      - b2/gesellschaft-engagement#das-passiv-in-allen-zeiten-ein-system
+      - referenz/zeitformen
+
+  - id: modalverb
+    title:
+      de: "Passiv mit Modalverb"
+      en: "The passive with a modal verb"
+      ru: "Пассив с модальным глаголом"
+      uk: "Пасив із модальним дієсловом"
+    level: B1
+    focus: [passiv-modal, passiv-modal-nebensatz]
+    explanation:
+      de: "Das Modalverb ist konjugiert und richtet sich nach dem neuen Subjekt. Am Ende stehen das Partizip II und der Infinitiv *werden*. In der Vergangenheit steht das Modalverb im Präteritum, auch im Gespräch."
+      en: "The modal verb is conjugated and agrees with the new subject. The Partizip II and the infinitive *werden* stand at the end. For the past, put the modal verb in the Präteritum, in conversation too."
+      ru: "Спрягается модальный глагол, и он согласуется с новым подлежащим. В конце стоят Partizip II и инфинитив *werden*. В прошедшем времени модальный глагол ставят в Präteritum, в том числе в разговоре."
+      uk: "Відмінюється модальне дієслово, і воно узгоджується з новим підметом. У кінці стоять Partizip II та інфінітив *werden*. У минулому часі модальне дієслово ставлять у Präteritum, зокрема й у розмові."
+    limit:
+      de: "*muss nicht* ist kein Verbot: *Die Tür muss nicht abgeschlossen werden* heißt, dass es nicht nötig ist. Ein Verbot drückst du mit *darf nicht* oder *darf kein* aus. Das Perfekt *hat ausgetauscht werden müssen* ist selten, du musst es nur verstehen."
+      en: "*muss nicht* is not a ban: *Die Tür muss nicht abgeschlossen werden* means that it is not necessary. For a ban, use *darf nicht* or *darf kein*. The Perfekt *hat ausgetauscht werden müssen* is rare, and you only need to understand it."
+      ru: "*muss nicht* — это не запрет: *Die Tür muss nicht abgeschlossen werden* значит, что запирать дверь не обязательно. Для запрета нужно *darf nicht* или *darf kein*. Perfekt *hat ausgetauscht werden müssen* встречается редко, его достаточно понимать."
+      uk: "*muss nicht* — це не заборона: *Die Tür muss nicht abgeschlossen werden* означає, що замикати двері не обов'язково. Для заборони потрібне *darf nicht* або *darf kein*. Perfekt *hat ausgetauscht werden müssen* трапляється рідко, його досить розуміти."
+    rows:
+      - label: {de: "nötig", en: "necessary", ru: "необходимо", uk: "необхідно"}
+        de: "Der Heizkörper **muss** sofort **repariert werden**."
+        en: "The radiator has to be repaired at once."
+        ru: "Батарею нужно срочно починить."
+        uk: "Батарею треба негайно полагодити."
+      - label: {de: "möglich", en: "possible", ru: "возможно", uk: "можливо"}
+        de: "Das Formular **kann** auch online **ausgefüllt werden**."
+        en: "The form can also be filled in online."
+        ru: "Бланк можно заполнить и онлайн."
+        uk: "Бланк можна заповнити й онлайн."
+      - label: {de: "verboten", en: "not allowed", ru: "запрещено", uk: "заборонено"}
+        de: "Hier **dürfen** keine Fahrräder **abgestellt werden**."
+        en: "Bicycles may not be left here."
+        ru: "Здесь нельзя оставлять велосипеды."
+        uk: "Тут не можна залишати велосипеди."
+      - label: {de: "geplant", en: "planned", ru: "запланировано", uk: "заплановано"}
+        de: "Die Fenster **sollen** im Frühjahr **ausgetauscht werden**."
+        en: "The windows are to be replaced in spring."
+        ru: "Окна собираются заменить весной."
+        uk: "Вікна планують замінити навесні."
+      - label: {de: "Vergangenheit", en: "past", ru: "прошедшее время", uk: "минулий час"}
+        de: "Der alte Herd **musste ausgetauscht werden**."
+        en: "The old cooker had to be replaced."
+        ru: "Старую плиту пришлось заменить."
+        uk: "Стару плиту довелося замінити."
+      - label: {de: "im Nebensatz", en: "in a subordinate clause", ru: "в придаточном", uk: "у підрядному"}
+        level: B2
+        de: "Ich schreibe, dass der Heizkörper **repariert werden muss**."
+        en: "I am writing that the radiator has to be repaired."
+        ru: "Я пишу, что батарею нужно починить."
+        uk: "Я пишу, що батарею треба полагодити."
+        note:
+          de: "Das konjugierte Modalverb steht ganz am Ende."
+          en: "The conjugated modal verb comes last."
+          ru: "Спрягаемый модальный глагол стоит на последнем месте."
+          uk: "Відмінюване модальне дієслово стоїть на останньому місці."
+    mistake:
+      wrong: "Die Heizung muss werden repariert."
+      de: "Die Heizung muss **repariert werden**."
+      en: "The heating has to be repaired."
+      ru: "Отопление нужно починить."
+      uk: "Опалення треба полагодити."
+      why:
+        de: "Am Ende steht zuerst das Partizip II und danach *werden*."
+        en: "At the end, the Partizip II comes first and *werden* follows it."
+        ru: "В конце сначала стоит Partizip II, а после него *werden*."
+        uk: "У кінці спочатку стоїть Partizip II, а після нього *werden*."
+    articles:
+      - b1/regeln-verantwortung#das-modalpassiv-modalverb--partizip-ii--werden
+      - b2/wohnen-stadt#muss-kann-darf-soll-das-passiv-mit-modalverb
+      - b2/wohnen-stadt#im-nebensatz-repariert-werden-muss
+
+  - id: ohne-subjekt
+    title:
+      de: "Passiv ohne Subjekt"
+      en: "The passive without a subject"
+      ru: "Пассив без подлежащего"
+      uk: "Пасив без підмета"
+    level: B2
+    focus: [passiv-subjektlos]
+    explanation:
+      de: "Nur ein Akkusativobjekt kann im Passiv zum Subjekt werden. Hat das Verb keins, gibt es kein Subjekt, und *werden* steht in der 3. Person Singular. Ein Dativ bleibt Dativ. Ist Position 1 leer, steht dort *es*."
+      en: "Only an accusative object can become the subject of a passive sentence. If the verb has none, there is no subject and *werden* is in the 3rd person singular. A dative stays dative. If position 1 is empty, *es* fills it."
+      ru: "Подлежащим в пассиве может стать только дополнение в Akkusativ. Если такого дополнения у глагола нет, предложение строится без подлежащего, а *werden* стоит в 3-м лице единственного числа. Dativ остаётся в Dativ. Если первое место свободно, туда ставят *es*."
+      uk: "Підметом у пасиві може стати лише додаток в Akkusativ. Якщо такого додатка в дієслова немає, речення будується без підмета, а *werden* стоїть у 3-й особі однини. Dativ залишається в Dativ. Якщо перше місце вільне, туди ставлять *es*."
+    limit:
+      de: "Diese Form gibt es nur bei Tätigkeiten von Menschen. *Es wird geregnet* ist falsch. Das *es* steht nur auf Position 1. Steht dort ein anderes Wort, fällt es weg: *Hier wird viel gearbeitet.*"
+      en: "This form exists only for things that people do. *Es wird geregnet* is wrong. This *es* stands only in position 1. With another word there it disappears: *Hier wird viel gearbeitet.*"
+      ru: "Так говорят только о том, что делают люди. *Es wird geregnet* сказать нельзя. Это *es* стоит только на первом месте. Если там другое слово, *es* не нужно: *Hier wird viel gearbeitet.*"
+      uk: "Так кажуть лише про те, що роблять люди. *Es wird geregnet* сказати не можна. Це *es* стоїть тільки на першому місці. Якщо там інше слово, *es* не потрібне: *Hier wird viel gearbeitet.*"
+    rows:
+      - label: {de: "eine Tätigkeit", en: "an activity", ru: "занятие", uk: "заняття"}
+        de: "Am Sonntag **wird** nicht **gearbeitet**."
+        en: "Nobody works on Sunday."
+        ru: "В воскресенье не работают."
+        uk: "У неділю не працюють."
+      - label: {de: "mit *es* auf Position 1", en: "with *es* in position 1", ru: "с *es* на первом месте", uk: "з *es* на першому місці"}
+        de: "**Es wird** viel **gearbeitet**."
+        en: "A lot of work is being done."
+        ru: "Работают много."
+        uk: "Працюють багато."
+      - label: {de: "mit Dativ", en: "with a dative", ru: "с дополнением в Dativ", uk: "з додатком у Dativ"}
+        de: "**Den Kindern wird** bei den Hausaufgaben **geholfen**."
+        en: "The children are helped with their homework."
+        ru: "Детям помогают с домашними заданиями."
+        uk: "Дітям допомагають із домашніми завданнями."
+    mistake:
+      wrong: "Die Kinder werden geholfen."
+      de: "**Den Kindern wird** geholfen."
+      en: "The children are being helped."
+      ru: "Детям помогают."
+      uk: "Дітям допомагають."
+      why:
+        de: "*helfen* steht mit Dativ. Dieser Dativ kann nicht zum Subjekt werden, also bleibt auch *wird* im Singular."
+        en: "*helfen* is used with the dative. That dative cannot become the subject, so *wird* stays singular."
+        ru: "*helfen* требует Dativ. Такое дополнение не может стать подлежащим, поэтому и *wird* остаётся в единственном числе."
+        uk: "*helfen* вимагає Dativ. Такий додаток не може стати підметом, тому й *wird* залишається в однині."
+    articles:
+      - b2/gesellschaft-engagement#passiv-ohne-subjekt-samstags-wird-hier-gearbeitet
+
+  - id: vorgang-zustand
+    title:
+      de: "Vorgang oder Zustand: wird repariert, ist repariert"
+      en: "Process or state: wird repariert, ist repariert"
+      ru: "Процесс или состояние: wird repariert, ist repariert"
+      uk: "Процес чи стан: wird repariert, ist repariert"
+    level: B2
+    focus: [zustandspassiv]
+    explanation:
+      de: "*werden* + Partizip II nennt den Vorgang: Jemand arbeitet an dem Rad. *sein* + Partizip II nennt den Zustand danach: Die Arbeit ist fertig, und das Rad fährt wieder."
+      en: "*werden* + Partizip II describes the process: somebody is working on the bike. *sein* + Partizip II describes the state afterwards: the work is finished and the bike can be ridden again."
+      ru: "*werden* + Partizip II описывает процесс: велосипед чинят. *sein* + Partizip II описывает состояние после него: работа закончена, на велосипеде снова можно ездить."
+      uk: "*werden* + Partizip II описує процес: велосипед лагодять. *sein* + Partizip II описує стан після нього: роботу закінчено, велосипедом знову можна їздити."
+    limit:
+      de: "Das Zustandspassiv passt nur, wenn die Handlung ein Ergebnis hinterlässt, etwa bei *öffnen, bestellen, bezahlen*, aber nicht bei *sehen, hören, loben*. Wer etwas getan hat, steht dabei normalerweise nicht. *schon* und *seit gestern* allein entscheiden nicht: *Das Rad wird seit gestern repariert* heißt, dass die Arbeit noch dauert."
+      en: "The form with *sein* fits only when the action leaves a result, as with *öffnen, bestellen, bezahlen*, but not with *sehen, hören, loben*. It does not normally name who did it. *schon* and *seit gestern* alone do not decide: *Das Rad wird seit gestern repariert* means that the work is still going on."
+      ru: "Форма с *sein* подходит, только если у действия есть результат, как у *öffnen, bestellen, bezahlen*, но не у *sehen, hören, loben*. Исполнителя при ней обычно не называют. Слова *schon* и *seit gestern* сами по себе ничего не решают: *Das Rad wird seit gestern repariert* значит, что ремонт ещё идёт."
+      uk: "Форма з *sein* підходить, лише якщо дія має результат, як у *öffnen, bestellen, bezahlen*, але не в *sehen, hören, loben*. Виконавця при ній зазвичай не називають. Слова *schon* і *seit gestern* самі по собі нічого не вирішують: *Das Rad wird seit gestern repariert* означає, що ремонт іще триває."
+    rows:
+      - label: {de: "Vorgang, jetzt", en: "process, now", ru: "процесс, сейчас", uk: "процес, зараз"}
+        de: "Das rote Rad **wird** gerade **repariert**."
+        en: "The red bike is being repaired right now."
+        ru: "Красный велосипед сейчас чинят."
+        uk: "Червоний велосипед зараз лагодять."
+      - label: {de: "Zustand, jetzt", en: "state, now", ru: "состояние, сейчас", uk: "стан, зараз"}
+        de: "Das blaue Rad **ist** schon **repariert**."
+        en: "The blue bike is already repaired."
+        ru: "Синий велосипед уже починен."
+        uk: "Синій велосипед уже полагоджено."
+      - label: {de: "Vorgang, vorbei", en: "process, over", ru: "процесс, в прошлом", uk: "процес, у минулому"}
+        de: "Das blaue Rad **ist** gestern **repariert worden**."
+        en: "The blue bike was repaired yesterday."
+        ru: "Синий велосипед починили вчера."
+        uk: "Синій велосипед полагодили вчора."
+      - label: {de: "Zustand, damals", en: "state, back then", ru: "состояние, в прошлом", uk: "стан, у минулому"}
+        de: "Am Samstag **war** das Rad schon **repariert**."
+        en: "On Saturday the bike was already repaired."
+        ru: "В субботу велосипед уже был починен."
+        uk: "У суботу велосипед уже був полагоджений."
+    mistake:
+      wrong: "Der Müll ist jeden Dienstag abgeholt."
+      de: "Der Müll **wird** jeden Dienstag abgeholt."
+      en: "The rubbish is collected every Tuesday."
+      ru: "Мусор вывозят каждый вторник."
+      uk: "Сміття вивозять щовівторка."
+      why:
+        de: "Was sich jeden Dienstag wiederholt, ist ein Vorgang und kein Zustand."
+        en: "Something that happens every Tuesday is a process, not a state."
+        ru: "То, что повторяется каждый вторник, — это процесс, а не состояние."
+        uk: "Те, що повторюється щовівторка, — це процес, а не стан."
+    articles:
+      - b2/gesellschaft-engagement#vorgang-oder-zustand-wird-repariert-ist-repariert
+
+  - id: von-durch
+    title:
+      de: "von oder durch"
+      en: "von or durch"
+      ru: "von или durch"
+      uk: "von чи durch"
+    level: B2
+    focus: [passiv-von-durch]
+    explanation:
+      de: "*von* + Dativ nennt, wer etwas tut: eine Person, eine Gruppe, ein Amt. *durch* + Akkusativ nennt das Mittel oder den Weg, auf dem etwas geschieht."
+      en: "*von* + dative names who does something: a person, a group, an office. *durch* + accusative names the means, or the way in which something comes about."
+      ru: "*von* + Dativ называет того, кто что-то делает: человека, группу, учреждение. *durch* + Akkusativ называет средство или способ, благодаря которому это происходит."
+      uk: "*von* + Dativ називає того, хто щось робить: людину, групу, установу. *durch* + Akkusativ називає засіб або спосіб, завдяки якому це відбувається."
+    limit:
+      de: "Die meisten Passivsätze nennen niemanden. Nimm *von* also nur, wenn die Information wichtig ist. Ein Werkzeug steht mit *mit*: *Die Tür wird mit einem Schlüssel geöffnet.* Auch ein Mensch kann mit *durch* stehen, wenn er nur vermittelt: *Ich wurde durch eine Nachbarin informiert.* Bei Naturkräften kommt beides vor: *vom Sturm zerstört*, *durch den Sturm zerstört*."
+      en: "Most passive sentences name nobody, so use *von* only when the information matters. A tool is named with *mit*: *Die Tür wird mit einem Schlüssel geöffnet.* A person can also be named with *durch* as a go-between: *Ich wurde durch eine Nachbarin informiert.* With forces of nature both occur: *vom Sturm zerstört*, *durch den Sturm zerstört*."
+      ru: "В большинстве пассивных предложений исполнитель не назван, поэтому *von* нужно, только если это важно. Инструмент называют с *mit*: *Die Tür wird mit einem Schlüssel geöffnet.* О человеке тоже можно сказать с *durch*, если он лишь посредник: *Ich wurde durch eine Nachbarin informiert.* О силах природы говорят и так, и так: *vom Sturm zerstört*, *durch den Sturm zerstört*."
+      uk: "У більшості пасивних речень виконавця не названо, тому *von* потрібне, лише якщо це важливо. Інструмент називають із *mit*: *Die Tür wird mit einem Schlüssel geöffnet.* Про людину теж можна сказати з *durch*, якщо вона тільки посередник: *Ich wurde durch eine Nachbarin informiert.* Про сили природи кажуть і так, і так: *vom Sturm zerstört*, *durch den Sturm zerstört*."
+    rows:
+      - label: {de: "eine Person", en: "a person", ru: "человек", uk: "людина"}
+        de: "Das Projekt wurde **von einem Nachbarn** gegründet."
+        en: "The project was founded by a neighbour."
+        ru: "Проект основал один из соседей."
+        uk: "Проєкт заснував один із сусідів."
+      - label: {de: "ein Amt, eine Firma", en: "an office, a company", ru: "учреждение, фирма", uk: "установа, фірма"}
+        de: "Die Säcke werden **von der Stadt** abgeholt."
+        en: "The bags are collected by the city."
+        ru: "Мешки вывозит городская служба."
+        uk: "Мішки вивозить міська служба."
+      - label: {de: "das Mittel", en: "the means", ru: "средство", uk: "засіб"}
+        de: "Das Projekt wird **durch Spenden** ermöglicht."
+        en: "The project is made possible by donations."
+        ru: "Проект существует благодаря пожертвованиям."
+        uk: "Проєкт існує завдяки пожертвам."
+      - label: {de: "der Weg", en: "the way it came about", ru: "способ", uk: "спосіб"}
+        de: "Die Helfer wurden **durch einen Aushang** gefunden."
+        en: "The helpers were found through a notice."
+        ru: "Помощников нашли по объявлению."
+        uk: "Помічників знайшли за оголошенням."
+    mistake:
+      wrong: "Die Säcke werden von die Stadt abgeholt."
+      de: "Die Säcke werden **von der Stadt** abgeholt."
+      en: "The bags are collected by the city."
+      ru: "Мешки вывозит городская служба."
+      uk: "Мішки вивозить міська служба."
+      why:
+        de: "Nach *von* steht immer der Dativ."
+        en: "*von* is always followed by the dative."
+        ru: "После *von* всегда стоит Dativ."
+        uk: "Після *von* завжди стоїть Dativ."
+    articles:
+      - b2/gesellschaft-engagement#von-wem-wodurch-der-täter-im-passiv
+
+  - id: ersatzformen
+    title:
+      de: "Formen, die das Passiv ersetzen"
+      en: "Forms that replace the passive"
+      ru: "Чем можно заменить пассив"
+      uk: "Чим можна замінити пасив"
+    level: A2
+    focus: [indefinitpronomen, passiversatz]
+    explanation:
+      de: "Mit *man* bleibt der Satz aktiv. *sich lassen* + Infinitiv und Adjektive auf *-bar* bedeuten *kann … werden*. *sein + zu* + Infinitiv bedeutet je nach Satz *muss … werden* oder *kann … werden*."
+      en: "With *man* the sentence stays active. *sich lassen* + infinitive and adjectives in *-bar* mean *kann … werden*. *sein + zu* + infinitive means *muss … werden* or *kann … werden*, depending on the sentence."
+      ru: "В предложении с *man* глагол остаётся в активном залоге. *sich lassen* + инфинитив и прилагательные на *-bar* означают *kann … werden*. *sein + zu* + инфинитив означает *muss … werden* или *kann … werden*, это видно из предложения."
+      uk: "У реченні з *man* дієслово залишається в активному стані. *sich lassen* + інфінітив і прикметники на *-bar* означають *kann … werden*. *sein + zu* + інфінітив означає *muss … werden* або *kann … werden*, це видно з речення."
+    limit:
+      de: "*man* meint Menschen allgemein und ist immer Subjekt. Für eine unbekannte Person steht *jemand*: *Jemand hat angerufen.* Nicht jedes Verb bildet ein Adjektiv auf *-bar*, und *wunderbar* oder *dankbar* bedeuten nicht, dass man etwas tun kann. Mit *nicht* heißt *sein + zu*: *kann nicht* oder *darf nicht*. *sein + zu* mit der Bedeutung *muss* klingt streng. Im Gespräch sagst du besser *muss … werden* oder *man muss*."
+      en: "*man* means people in general and is always the subject. For one unknown person use *jemand*: *Jemand hat angerufen.* Not every verb forms an adjective in *-bar*, and *wunderbar* or *dankbar* do not mean that something can be done. With *nicht*, *sein + zu* means *kann nicht* or *darf nicht*. *sein + zu* in the sense of *muss* sounds strict. In conversation, *muss … werden* or *man muss* is better."
+      ru: "*man* означает людей вообще и всегда бывает подлежащим. Об одном неизвестном человеке говорят *jemand*: *Jemand hat angerufen.* Прилагательное на *-bar* есть не у каждого глагола, а *wunderbar* и *dankbar* не значат, что что-то можно сделать. С *nicht* форма *sein + zu* значит *kann nicht* или *darf nicht*. *sein + zu* в значении *muss* звучит строго. В разговоре лучше сказать *muss … werden* или *man muss*."
+      uk: "*man* означає людей узагалі й завжди є підметом. Про одну невідому людину кажуть *jemand*: *Jemand hat angerufen.* Прикметник на *-bar* є не в кожного дієслова, а *wunderbar* і *dankbar* не означають, що щось можна зробити. З *nicht* форма *sein + zu* означає *kann nicht* або *darf nicht*. *sein + zu* у значенні *muss* звучить суворо. У розмові краще сказати *muss … werden* або *man muss*."
+    rows:
+      - label: {de: "man", en: "man", ru: "man", uk: "man"}
+        de: "**Man füllt** das Formular online **aus**."
+        en: "You fill in the form online."
+        ru: "Бланк заполняют онлайн."
+        uk: "Бланк заповнюють онлайн."
+      - label: {de: "sich lassen = kann", en: "sich lassen = can", ru: "sich lassen = можно", uk: "sich lassen = можна"}
+        level: B2
+        de: "Der Termin **lässt sich** nicht **verschieben**."
+        en: "The appointment cannot be moved."
+        ru: "Перенести встречу нельзя."
+        uk: "Перенести зустріч не можна."
+        note:
+          de: "= Der Termin kann nicht verschoben werden."
+          en: "= *Der Termin kann nicht verschoben werden.*"
+          ru: "= *Der Termin kann nicht verschoben werden.*"
+          uk: "= *Der Termin kann nicht verschoben werden.*"
+      - label: {de: "sein + zu = muss", en: "sein + zu = must", ru: "sein + zu = нужно", uk: "sein + zu = треба"}
+        level: B2
+        de: "Die Anmeldung **ist** bis zum 15. Januar **einzureichen**."
+        en: "The registration must be submitted by 15 January."
+        ru: "Заявление необходимо подать до 15 января."
+        uk: "Заяву необхідно подати до 15 січня."
+        note:
+          de: "Steht in Fristen und Vorschriften. Bei trennbaren Verben steht *zu* in der Mitte."
+          en: "Found in deadlines and regulations. With separable verbs, *zu* stands in the middle."
+          ru: "Так пишут в правилах и там, где указан срок. У отделяемых глаголов *zu* стоит в середине."
+          uk: "Так пишуть у правилах і там, де вказано термін. У відокремлюваних дієсловах *zu* стоїть усередині."
+      - label: {de: "sein + zu = kann", en: "sein + zu = can", ru: "sein + zu = можно", uk: "sein + zu = можна"}
+        level: B2
+        de: "Die Schule **ist** gut mit dem Bus **zu erreichen**."
+        en: "The school is easy to reach by bus."
+        ru: "До школы удобно добираться на автобусе."
+        uk: "До школи зручно діставатися автобусом."
+        note:
+          de: "Oft mit *gut, leicht, schwer* oder *kaum*."
+          en: "Often with *gut, leicht, schwer* or *kaum*."
+          ru: "Часто со словами *gut, leicht, schwer* или *kaum*."
+          uk: "Часто зі словами *gut, leicht, schwer* або *kaum*."
+      - label: {de: "Adjektiv auf -bar = kann", en: "adjective in -bar = can", ru: "прилагательное на -bar = можно", uk: "прикметник на -bar = можна"}
+        level: B2
+        de: "Die Gebühr **ist** kaum **bezahlbar**."
+        en: "The fee is hardly affordable."
+        ru: "Такой взнос почти никому не по карману."
+        uk: "Такий внесок майже нікому не по кишені."
+    mistake:
+      wrong: "Der Kurs lässt sich gut mit der Arbeit zu verbinden."
+      de: "Der Kurs **lässt sich** gut mit der Arbeit **verbinden**."
+      en: "The course is easy to combine with work."
+      ru: "Курс легко совмещать с работой."
+      uk: "Курс легко поєднувати з роботою."
+      why:
+        de: "Nach *sich lassen* steht der Infinitiv ohne *zu*, nach *sein* mit *zu*."
+        en: "After *sich lassen* the infinitive has no *zu*. After *sein* it has *zu*."
+        ru: "После *sich lassen* инфинитив стоит без *zu*, а после *sein* — с *zu*."
+        uk: "Після *sich lassen* інфінітив стоїть без *zu*, а після *sein* — із *zu*."
+    articles:
+      - a2/man-und-besitz#man-der-mensch-den-man-nicht-nennt
+      - b2/wissenschaft-bildung#kann--werden-muss--werden-drei-ersatzformen
+      - b2/wissenschaft-bildung#das-lässt-sich-verbinden-sich-lassen--infinitiv
+      - b2/wissenschaft-bildung#ist-einzureichen-ist-zu-schaffen-sein--zu--infinitiv
+      - referenz/lassen
+
+  - id: welche-form
+    title:
+      de: "Welche Form passt wann?"
+      en: "Which form fits where?"
+      ru: "Какая форма когда уместна?"
+      uk: "Яка форма коли доречна?"
+    level: B1
+    focus: [passiv-bildung, passiversatz]
+    explanation:
+      de: "Oft sind mehrere Formen möglich. Frag dich, worum es im Satz geht und wo er steht: im Gespräch, auf einem Aushang oder in einer Vorschrift."
+      en: "Often several forms are possible. Ask yourself what the sentence is about and where it is used: in conversation, on a notice or in a regulation."
+      ru: "Часто возможны несколько форм. Спросите себя, о чём предложение и где оно звучит: в разговоре, в объявлении или в правилах."
+      uk: "Часто можливі кілька форм. Запитайте себе, про що речення і де воно звучить: у розмові, в оголошенні чи в правилах."
+    limit:
+      de: "Das sind Gewohnheiten und keine Regeln. Auch im Gespräch ist das Passiv normal, wenn es um die Sache geht: *Mein Auto wird gerade repariert.*"
+      en: "These are habits, not rules. The passive is normal in conversation too when the thing itself is the topic: *Mein Auto wird gerade repariert.*"
+      ru: "Это привычки, а не правила. И в разговоре пассив обычен, если речь о самом предмете: *Mein Auto wird gerade repariert.*"
+      uk: "Це звички, а не правила. І в розмові пасив звичайний, якщо йдеться про саму річ: *Mein Auto wird gerade repariert.*"
+    rows:
+      - label: {de: "Wichtig ist, wer es tut: Aktiv", en: "The doer matters: active", ru: "Важно, кто это делает: актив", uk: "Важливо, хто це робить: актив"}
+        de: "**Ein Nachbar hat** mein Rad **repariert**."
+        en: "A neighbour repaired my bike."
+        ru: "Мой велосипед починил сосед."
+        uk: "Мій велосипед полагодив сусід."
+      - label: {de: "Im Gespräch, für alle: man", en: "In conversation, for everybody: man", ru: "В разговоре, обо всех: man", uk: "У розмові, про всіх: man"}
+        de: "Hier **darf man** nicht **rauchen**."
+        en: "You are not allowed to smoke here."
+        ru: "Здесь нельзя курить."
+        uk: "Тут не можна курити."
+      - label: {de: "Aushang, Anleitung, Bericht: Passiv", en: "Notice, instructions, report: passive", ru: "Объявление, инструкция, отчёт: пассив", uk: "Оголошення, інструкція, звіт: пасив"}
+        de: "Die Bibliothek **wird** im August **renoviert**."
+        en: "The library is being renovated in August."
+        ru: "В августе библиотеку ремонтируют."
+        uk: "У серпні бібліотеку ремонтують."
+      - label: {de: "Vorschrift: sein + zu", en: "Regulation: sein + zu", ru: "Предписание: sein + zu", uk: "Припис: sein + zu"}
+        level: B2
+        de: "Der Rasen **ist** nicht **zu betreten**."
+        en: "Keep off the grass."
+        ru: "По газону не ходить."
+        uk: "По газону не ходити."
+        note:
+          de: "Mit *nicht* bedeutet es hier *darf nicht betreten werden*."
+          en: "With *nicht*, it means *darf nicht betreten werden* here."
+          ru: "С *nicht* это значит здесь *darf nicht betreten werden*."
+          uk: "З *nicht* це означає тут *darf nicht betreten werden*."
+    mistake:
+      wrong: "Der Müll muss bis Freitag rausbringen."
+      de: "Der Müll muss bis Freitag **rausgebracht werden**."
+      en: "The rubbish has to be taken out by Friday."
+      ru: "Мусор нужно вынести до пятницы."
+      uk: "Сміття треба винести до п'ятниці."
+      why:
+        de: "Der Müll tut nichts. Entweder steht das Passiv, oder jemand ist Subjekt: *Man muss den Müll bis Freitag rausbringen.*"
+        en: "The rubbish does nothing itself. Use the passive, or name a subject: *Man muss den Müll bis Freitag rausbringen.*"
+        ru: "Мусор сам ничего не делает. Нужен либо пассив, либо другое подлежащее: *Man muss den Müll bis Freitag rausbringen.*"
+        uk: "Сміття саме нічого не робить. Потрібен або пасив, або інший підмет: *Man muss den Müll bis Freitag rausbringen.*"
+    articles:
+      - a2/man-und-besitz#ohne-täter-man-oder-passiv
+      - b2/wissenschaft-bildung#ist-einzureichen-ist-zu-schaffen-sein--zu--infinitiv

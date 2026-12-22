@@ -29,16 +29,11 @@ Surfaces the learner uses, and the triaged learner feedback. The format and the 
 - **APP-1 · Schreiben helper.** A learner-facing Goethe A1 Schreiben scoring and strategy note lived in the
   dev docs (`git show 6979c33:docs/a1-goethe-schreiben-helper.md`). If it is wanted, it becomes an
   in-app page.
-- **APP-5 · Referenz does not cover what the learner looks up most.** No page gives the
-  Zustandspassiv or word order (`bun run progress:audit --profile <slug>` names the weak
-  competences). In order of value:
-  1. *Passiv* — what `zeitformen.yaml` lacks beyond present, past and modal passive: the modal
-     passive in a subordinate clause, Zustandspassiv and the substitute forms.
-  2. *Wortstellung* — the field table (Vorfeld, verb, Mittelfeld, right bracket) over the clause
-     types, Mittelfeld order, the place of *nicht*.
-  3. *Artikel & Pronomen* — `kasus-praepositionen` narrowed to forms (possessive, reflexive,
+- **APP-5 · Referenz does not cover all that the learner looks up.** In order of value
+  (`bun run progress:audit --profile <slug>` names the weak competences):
+  1. *Artikel & Pronomen* — `kasus-praepositionen` narrowed to forms (possessive, reflexive,
      relative, interrogative, n-Deklination), with everything prepositional on Präpositionen.
-  4. *Genus & Plural* — suffix and plural-type shares computed from the noun decks.
+  2. *Genus & Plural* — suffix and plural-type shares computed from the noun decks.
   Then the connector relations Satzverbindungen lacks (time, purpose, further paired connectors).
   The example sentences in `praepositionen.yaml` `contractions[]` and `cases.yaml`
   `prepositions.*[]` are plain strings with no translation; giving them one is a schema change.
