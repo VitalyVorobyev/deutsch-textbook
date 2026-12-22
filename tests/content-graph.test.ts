@@ -26,21 +26,21 @@ describe('content graph', () => {
     // A note means a file did not match its schema. `bun run validate` is the gate; this asserts
     // the graph agrees with it, because the graph deliberately does not throw on a bad file.
     expect(graph.notes).toEqual([]);
-    expect(graph.topics.size).toBe(66);
-    expect(graph.sets.size).toBe(693);
-    expect(graph.readings.size).toBe(100);
-    expect(graph.vocab.size).toBe(138);
-    expect(graph.listening.size).toBe(184);
+    expect(graph.topics.size).toBe(67);
+    expect(graph.sets.size).toBe(687);
+    expect(graph.readings.size).toBe(101);
+    expect(graph.vocab.size).toBe(139);
+    expect(graph.listening.size).toBe(188);
     expect(graph.documents.size).toBe(17);
     expect(graph.discovery.size).toBe(16);
     expect(graph.wortfelder.size).toBe(2);
     expect(graph.wortnetze.size).toBe(10);
-    expect(graph.muster.size).toBe(6);
-    expect(graph.units.length).toBe(66);
-    expect(graph.outcomes.size).toBe(259);
+    expect(graph.muster.size).toBe(4);
+    expect(graph.units.length).toBe(67);
+    expect(graph.outcomes.size).toBe(261);
     // The source-led A2 slices that close the DTZ tail are inventory rows of their own, not
     // aliases on broader existing structures.
-    expect(graph.inventory.length).toBe(133);
+    expect(graph.inventory.length).toBe(131);
     expect(graph.grammarTracks).toHaveLength(10);
     expect(
       graph.inventory.every((point) =>
@@ -115,27 +115,27 @@ describe('content graph', () => {
     for (const element of graph.elements)
       counts.set(element.kind, (counts.get(element.kind) ?? 0) + 1);
     expect(Object.fromEntries([...counts].sort())).toEqual({
-      artikel: 66,
+      artikel: 67,
       checkpoint: 3,
       dokument: 17,
       drill: 31,
       einstufung: 3,
       entdecken: 26,
-      hoertext: 184,
+      hoertext: 188,
       'lesetext-extensiv': 23,
-      'lesetext-intensiv': 77,
+      'lesetext-intensiv': 78,
       'lid-lektion': 12,
-      muster: 6,
-      praxis: 377,
-      pretest: 66,
+      muster: 4,
+      praxis: 370,
+      pretest: 67,
       probe: 199,
       pruefungspraxis: 12,
       referenz: 11,
       wortfeld: 2,
       wortnetz: 10,
-      wortschatz: 138,
+      wortschatz: 139,
     });
-    expect(graph.elements.length).toBe(1263);
+    expect(graph.elements.length).toBe(1260);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
@@ -146,12 +146,12 @@ describe('content graph', () => {
       byStage.set(element.stage, (byStage.get(element.stage) ?? 0) + 1);
     for (const stage of byStage.keys()) expect(LESSON_STAGES).toContain(stage);
 
-    expect(byStage.get('transfer')).toBe(296);
-    expect(byStage.get('geruest')).toBe(86);
+    expect(byStage.get('transfer')).toBe(292);
+    expect(byStage.get('geruest')).toBe(87);
     expect(byStage.get('nachpruefung')).toBe(202);
 
     const teaching = graph.elements.filter((element) => element.activity);
-    expect(teaching).toHaveLength(408);
+    expect(teaching).toHaveLength(401);
     expect(
       Object.fromEntries(
         LEARNING_ACTIVITIES.map((activity) => [
@@ -159,7 +159,7 @@ describe('content graph', () => {
           teaching.filter((element) => element.activity === activity).length,
         ]),
       ),
-    ).toEqual({ core: 66, extension: 27, application: 79, task: 205, remediation: 31 });
+    ).toEqual({ core: 67, extension: 23, application: 80, task: 200, remediation: 31 });
     expect(
       [...graph.topics.keys()].filter(
         (topic) =>
@@ -187,7 +187,7 @@ describe('content graph', () => {
     // of words behind that topic (CLAUDE.md). The count is here so a stray `vocab:` entry shows up.
     const unowned = [...graph.vocab.keys()].filter((id) => !graph.deckOwners.has(id));
     expect(unowned.length).toBe(82);
-    expect(graph.deckOwners.size).toBe(56);
+    expect(graph.deckOwners.size).toBe(57);
   });
 
   test('memoisation returns the same object, and can be bypassed', () => {
