@@ -13,60 +13,39 @@ GitHub Release notes.
 
 ### Added
 
-- **New A1 topic *Aussprache*:** long and short vowels (*Hüte – Hütte*), *ü* and *ö*, *ich* and *ach*,
-  the hard end of *Tag*, and which syllable is stressed. Listen to pairs of words, write what you hear,
-  and speak; the A1 placement test now asks about sounds too.
+- **B2 is complete: six new units and a checkpoint.** All thirteen units are now published, each with
+  an article, exercises, a reading, a word deck, recordings, and one writing and one speaking task at
+  the length of the Goethe exam.
+  - *Wandel & Zukunft*: what a place was, is and will be (*aus der Fabrik wurde eine Schule*), and how
+    sure you are of a forecast. Frau Kern tells Timo what the street looked like forty years ago.
+  - *Reisen & Mobilität*: conditions with *sofern*, *es sei denn* and *andernfalls*, and *Es hängt
+    davon ab, ob …*. Lena, Mira and Timo discuss how to travel to Poland, the first B2 conversation
+    between three people.
+  - *Gefühle & Wahrnehmung*: what something felt like (*als ob*, *als wäre …*), what you regret (*Ich
+    hätte dich fragen sollen*), and two views side by side with *während* and *dagegen*. Frau Kern
+    tells Lena about her visit to Munich.
+  - *Kunst & Kultur*: present a place or a work of art, give an honest opinion with *obwohl*,
+    *trotzdem* and *trotz*, and say what happens when. With an audio guide through Bremen.
+  - *Arbeitswelt*: how something is done, with *indem* and *dadurch, dass*; adjectives with their
+    prepositions; official messages that are clear and not stiff. Lena resigns from the bakery.
+  - *Konsum & Gestaltung*: an infinitive clause or *dass*, the word *es* that stays or disappears, and
+    the purpose of a thing in three forms (*um … zu*, *damit*, *zum Tanzen*). Mira shows Lena a dress
+    she ordered for a wedding, and Lena has another idea.
+  - **The B2 checkpoint** has 33 tasks from all thirteen units, with listening, a reading text and a
+    letter. The *Über* page has a card for B2.
 
 - **Exam practice for the Goethe-Zertifikat B1 and B2.** One complete original set each: Lesen, Hören,
   Schreiben and Sprechen with the exam's parts, times and number of tasks, an explanation for every
   answer and model texts. *Prüfung* now has a page for B2: modules, times and points.
-
-- **New B2 unit *Wandel & Zukunft*:** say what a place was, is and will be (*aus der Fabrik wurde eine
-  Schule*), and how sure you are of a forecast. Frau Kern tells Timo what the street looked like forty
-  years ago; with a forum post and a talk at exam length. All thirteen B2 units are now published.
-
-- **A checkpoint for the whole of B2:** 33 tasks from all thirteen units, with listening, a reading
-  text and a letter.
-
-- **New B2 unit *Reisen & Mobilität*:** set conditions with *sofern*, *es sei denn* and *andernfalls*,
-  and say what matters with *Es hängt davon ab, ob …*. Lena, Mira and Timo discuss how to travel to
-  Poland, the first conversation of three at B2; with a formal complaint and a talk at exam length.
-
-- **New B2 unit *Gefühle & Wahrnehmung*:** say what something felt like (*als ob*, *als wäre …*), what
-  you regret (*Ich hätte dich fragen sollen*), and set two views side by side with *während* and
-  *dagegen*. Frau Kern tells Lena about her visit to Munich; with a message and a discussion at exam length.
-
-- **New B2 unit *Kunst & Kultur*:** present a place or a work of art, give an honest opinion with
-  *obwohl*, *trotzdem* and *trotz*, and say what happens when. With an audio guide through Bremen, a
-  forum post and a discussion at exam length.
-
-- **Two new reference pages.** *Passiv*: every tense, modal verbs, *wird* or *ist repariert*, *von* or
-  *durch*, and what can replace it. *Wortstellung*: where the verb, the objects, the time and *nicht*
-  stand. Each rule says how far it goes and links to the lesson that teaches it.
-
-- **New B2 unit *Arbeitswelt*:** say how something is done with *indem* and *dadurch, dass*, use
-  adjectives with their prepositions, and write official messages that are clear and not stiff. It
-  includes a message and a talk at exam length, and a scene in which Lena resigns from the bakery.
-
-- **Two new kinds of card in *Formen & Muster*.** One gives a phrase to put into the right form
-  (*ein guter Freund* → *bei einem guten Freund*); the other asks for the preposition with its
-  article (*an den Tisch*, *seit einem Jahr*). 197 sentences from A1 to B1.
-
-- **Search the whole course.** The magnifier in the header, or the `/` key, finds topics, words,
-  reading texts and reference pages, by German, English, Russian or Ukrainian. *glueck* finds
-  *Glück*, and it works without a connection.
-
-- **All reading texts in one list**, by level, under *Entdecken*.
-
-- **The *Über* page shows how far B2 is.**
 
 - **Writing and speaking at the length of the B2 exam.** Every B2 topic now has one long writing
   task (a forum post of 150 words or a formal message of 100) and one long speaking task (a talk of
   about four minutes or a discussion), with a full model answer. The writing box is larger for long
   texts, and model answers keep their paragraphs.
 
-- **24 B2 phrase cards** for discussions, talks and formal messages: *Das kommt darauf an, ob …*,
-  *Dagegen spricht, dass …*, *Leider musste ich feststellen, dass …*.
+- **New A1 topic *Aussprache*:** long and short vowels (*Hüte – Hütte*), *ü* and *ö*, *ich* and *ach*,
+  the hard sound at the end of *Tag*, and which syllable is stressed. Listen to pairs of words, write
+  what you hear, and speak; the A1 placement test now asks about sounds too.
 
 - **When to say *ein*, *der* or nothing at all.** *Artikel & Genus* (A1) now teaches how to choose
   the article: four questions in a fixed order, a check you can do in Russian or Ukrainian, twelve
@@ -77,16 +56,26 @@ GitHub Release notes.
   Mai*, *am dritten Mai*, *vom ersten bis zum zehnten* (A2). Each has written practice and a check
   that comes back later.
 
-- **70 new collocation cards.** *Formen & Muster* now practises 113 verb–noun pairs instead of 43:
-  27 new ones at A2 (*den Zug verpassen*, *den Wecker stellen*, *eine Frage beantworten*) and 43 at
-  B1 (*Verantwortung übernehmen*, *ein Problem lösen*, *eine Gelegenheit nutzen*, *in Kraft
-  treten*). They are also listed under *Referenz → Kollokationen*.
+- **Two new reference pages.** *Passiv*: every tense, modal verbs, *wird* or *ist repariert*, *von* or
+  *durch*, and what can replace it. *Wortstellung*: where the verb, the objects, the time and *nicht*
+  stand. Each rule says how far it goes and links to the lesson that teaches it.
 
-- **Umformung cards: say it again with another connector.** *Formen & Muster* has a new kind of
-  card. It shows one or two German sentences and opens the same thought with a connector —
-  *weil*, *deshalb*, *obwohl*, *damit*, *um … zu*, a relative clause and more — and you type the
-  rest of the clause, with the verb where that connector puts it. Word order is what is graded.
-  27 cards at A2 and B1, three sentences each on most.
+- **New cards in *Formen & Muster*:**
+  - *Endings and prepositions*, 197 sentences from A1 to B1: put a phrase into the right form (*ein
+    guter Freund* → *bei einem guten Freund*), or type the preposition with its article (*an den
+    Tisch*, *seit einem Jahr*).
+  - *Umformung*, 27 cards at A2 and B1: say the same thing again with another connector (*weil*,
+    *deshalb*, *obwohl*, *um … zu* and more). Word order is what is graded.
+  - *Collocations*, 70 new ones, 113 in all: *den Zug verpassen*, *eine Frage beantworten*,
+    *Verantwortung übernehmen*, *in Kraft treten*. They are also under *Referenz → Kollokationen*.
+  - *Phrases for B2*, 24 cards for discussions, talks and formal messages: *Das kommt darauf an, ob
+    …*, *Dagegen spricht, dass …*.
+
+- **Search the whole course.** The magnifier in the header, or the `/` key, finds topics, words,
+  reading texts and reference pages, by German, English, Russian or Ukrainian. *glueck* finds
+  *Glück*, and it works without a connection.
+
+- **All reading texts in one list**, by level, under *Entdecken*.
 
 - **Comment on any text.** Select words anywhere in a page — an explanation, an example, an
   exercise — and a small **Anmerken** button appears under them. It opens a short form that quotes
@@ -101,96 +90,70 @@ GitHub Release notes.
 
 ### Changed
 
-- **Easier to tap on a tablet.** Buttons, tabs and links are now as large on an iPad as on a phone,
-  at every window width. With a mouse nothing changes.
+- **Every explanation is rewritten in plain language, from A1 to B2**, in English, Russian and
+  Ukrainian: articles, the explanation after an answer (first why the answer is right, then the
+  likely mistake), titles and instructions, readings, reference pages and the notes on word cards.
+  The German explanations of the B1 and B2 exercises are simpler too. The texts no longer follow the
+  English sentence by sentence, and they use the grammar terms you know from school, for example
+  «дательный падеж» and «давальний відмінок».
+
+- **Many statements that were false or too absolute are corrected.** For example: *zu* is also right
+  for a building or a square (*zur Schule, zum Markt*); *etwas, das …* is as correct as *etwas, was
+  …*; *der Moment* and *der Salat* are not nouns of the *Student* type; «нельзя» is not always *darf
+  nicht* (it is often *kann nicht*).
+
+- **The note on a word card says one useful thing** in two or three short sentences: the preposition
+  or case the word needs, the word it is confused with, or where it is said. Some translations on the
+  front are shorter, so that two similar words can be told apart, and *der Nachname* and *der
+  Familienname* each accept the other. Your card history is unchanged.
 
 - **The translation under a question no longer gives the answer away.** In 40 reading, listening and
   multiple-choice tasks, including the B1 placement test and the B1 checkpoint, the English, Russian
   or Ukrainian line said what you were meant to understand from the German. It now translates only
   the question. Where that makes a task harder, earlier results no longer count.
 
-- **Reading texts, reference pages and phrase cards are explained in plain language** in English,
-  Russian and Ukrainian.
-
-- **Cases have one name everywhere:** «дательный падеж» in Russian and «давальний відмінок» in
-  Ukrainian, as at school, no longer sometimes «датив».
-
-- **Titles and instructions from A1 to B1 are in plain language**, and the same kind of task is
-  worded the same way everywhere.
-
-- **Another round of B1 answers that were wrongly refused is accepted**, for example *Die Beamtin sagt,
-  dass ich die Anzeige online machen solle*. Where a task changed, earlier results no longer count.
-
-- **Long texts in the exam practice are real text**, not pictures: they wrap on a phone and grow with
-  your font size. *Richtig/Falsch* and lettered answers stay in their printed order.
-
-- **German explanations of the B1 and B2 exercises are written in simple, direct German**, and
-  a few rules that were too strict have been corrected; for example, after *etwas* both *was* and
-  *das* are right.
-
-- **Easier with a screen reader or a keyboard.** The verdict on an answer is announced, the current
-  page is marked in the navigation, and the first Tab press offers to skip the header.
-
-- **German words in explanations are set in italics** instead of between asterisks.
-
-- **On phones, the light/dark switch is in the menu**, next to the pages.
-
-- **All 37 A1 and A2 articles are rewritten in plain English, Russian and Ukrainian**, with about
-  sixty statements corrected that were false or too absolute. For example: *zu* is also right for a
-  building or a square (*zur Schule, zum Markt*), *über* in *seit über einem Jahr* does not change
-  the case, and *kaputtgegangen* is one word.
-
 - **Floors are counted as in Germany.** *Im dritten Stock* is «на четвёртом этаже» in Russian and
   «на четвертому поверсі» in Ukrainian: German does not count the ground floor. This is corrected
   in every text, card and exercise.
-
-- **All B1 and B2 articles are rewritten in plain English, Russian and Ukrainian.** They no longer
-  follow the English sentence by sentence, and they use the usual grammar terms. About fifty
-  statements were false or too absolute and are corrected, for example that *etwas* must be
-  followed by *was* (*etwas, das …* is also correct), or that every ending in *-ent* or *-at*
-  marks a noun of the *Student* type (*der Moment* and *der Salat* are regular). Correct German no
-  longer stands behind a ❌ without a word on what was meant.
-
-- **The notes on the A1 and A2 word cards are rewritten**, in English, Russian and Ukrainian. A note
-  now says one useful thing in about twenty words: what the word does not mean, which word people
-  use instead, or the form that surprises. Notes that only repeated the example are gone. Some
-  translations on the front of the card are shorter, so that two similar words can be told apart,
-  and *der Nachname* and *der Familienname* each accept the other.
 
 - **Translation exercises say which form they want.** Where German has two correct ways and the
   exercise practises one — *uns* or *einander*, *brauchen nicht zu* or *müssen nicht*, *Futur I* or
   the present — the instruction now names it.
 
-- **Explanations you can follow, from A1 to B2.** The explanation after an answer is rewritten in all
-  exercise sets, in English, Russian and Ukrainian: first why the answer is right, then the likely
-  mistake, in ordinary grammar terms. About seventy explanations stated something false and
-  are corrected.
+- **Word cards no longer turn into dictation.** A card that shows a German word is always read:
+  you recall the meaning, reveal it and grade yourself. Listening stays in the listening exercises
+  and the exam practice.
 
-- **B1 word notes say one useful thing.** The note on the back of a B1 card used to be a paragraph of
-  word history and pointers to other entries. In 48 decks it is now two or three plain sentences:
-  the preposition or case the word needs, the word it is confused with, where it is said. Notes that
-  only repeated the card are gone. Your card history is unchanged.
+- **Long texts in the exam practice are real text**, not pictures: they wrap on a phone and grow with
+  your font size. *Richtig/Falsch* and lettered answers stay in their printed order.
+
+- **Easier to tap on a tablet.** Buttons, tabs and links are now as large on an iPad as on a phone,
+  at every window width. With a mouse nothing changes.
+
+- **Easier with a screen reader or a keyboard.** The verdict on an answer is announced, the current
+  page is marked in the navigation, and the first Tab press offers to skip the header.
 
 - **Heute, Karten and Fortschritt are smaller pages.** They no longer grow by the size of a whole
   deck with every new one: Fortschritt is a third of its former size, Heute about three fifths.
 
-- **Word cards no longer turn into dictation.** A card that shows a German word is always read:
-  you recall the meaning, reveal it and grade yourself. Listening stays in the listening exercises
-  and the exam practice.
 - **A quieter topic header.** The status badge sits on one line with the level and kind. What is
   still missing for *Gemeistert* opens from a small **?** beside the badge — tap it on a phone or
   tablet, hover it with a mouse — instead of a box above the title. *Als gelernt markieren* is a
   plain text button.
+
 - **A diagram for *ein paar*, *wenige* and *wenig*** in *Einkaufen & Reklamation*: start from the
   noun — pieces or an amount — then choose by what you want to say.
-- In the profile menu, the note on how new cards add to later reviews is behind a **?** next to
-  *Neue Karten pro Tag*.
+
+- **Small things:** German words in explanations are in italics instead of between asterisks; on
+  phones the light/dark switch is in the menu; in the profile menu, the note on how new cards add to
+  later reviews is behind a **?** next to *Neue Karten pro Tag*.
 
 ### Fixed
 
-- **Small corrections in A2 and B1 articles, readings and word cards.** For example: *das Netz*
-  is the phone signal and not the word for Wi-Fi, the box on a form is *Familienstand*, and *so
-  dass* is as correct as *sodass*.
+- **Correct answers are no longer marked wrong.** Sixty A1 sentences, about forty at A2 and B1, and
+  another round at B1 accept more correct German, such as *Ich komme von der Schule*, *Entweder wir
+  lesen den Bericht …* or *Bei Fragen stehe ich Ihnen zur Verfügung*; other tasks now name the word
+  or form they want. Where a task changed, earlier results no longer count.
 
 - **Two correct spellings and numbers in figures are no longer marked wrong.** Translation exercises
   accept both official spellings of a word (*zu Hause* or *zuhause*, *sodass* or *so dass*) and a
@@ -200,20 +163,6 @@ GitHub Release notes.
 - **The comma before *zu* and an infinitive** is explained by the current official rules: required
   as soon as another word belongs to the infinitive (*Ich habe vor, das Kleid zurückzuschicken*),
   free with *zu* and the infinitive alone, and never after *brauchen* or *scheinen*.
-
-- **Correct prepositions no longer marked wrong at A1.** *Ich komme von der Schule* and *zum Markt*
-  are accepted, or the exercise says which preposition it wants. Sixty A1 sentences accept more correct
-  German, and others now name the word or form they want; for these 93 tasks earlier results no
-  longer count.
-
-- **Correct answers no longer marked wrong.** About forty A2 and B1 sentences now accept more correct German, such
-  as *Entweder wir lesen den Bericht …*, *Bei Fragen stehe ich Ihnen zur Verfügung* and *… gingen wir
-  spazieren*.
-
-- **Wrong statements about Russian and Ukrainian corrected.** «Нельзя» is not always *darf nicht*
-  (it is often *kann nicht*); Russian does tell *ob* and *wenn* apart, as «ли» and «если»; and a
-  sentence like «я устал» is no example of a missing *sein*. Two surname glosses, eight set titles
-  and several unclear Russian and Ukrainian texts in the app are reworded.
 
 - **The daily session recovers when your progress could not be read.** *Retry* now loads again
   everything that failed, instead of leaving the page loading.
@@ -311,16 +260,6 @@ GitHub Release notes.
   on a study. In its listening task Timo shows Mira the leaflet of an evening course for his
   master craftsman's certificate, and Mira answers with a study about the many who give up. The
   unit has an article, a reading, a word deck and four recordings.
-
-- **B2.8 Konsum & Gestaltung, the eighth B2 unit.** It teaches when to say something with an
-  infinitive clause and when with *dass* (*Mira hat vor, das Kleid zurückzuschicken* · *Sie hofft,
-  dass der Laden das Geld zurückzahlt*), the infinitive for what already happened (*bestellt zu
-  haben*), the word *es* that stays or disappears when the sentence starts differently, *ohne
-  dass* and *statt dass* for two different people, and the purpose of a thing in three forms (*um
-  … zu*, *damit*, *zum Tanzen*). You describe and judge something you bought aloud and write your
-  opinion on renting clothes instead of buying them. In its listening task Mira shows Lena a dress
-  she ordered for a wedding, and Lena has another idea. The unit has an article, a reading, a
-  word deck and four recordings.
 
 - **Your whole history in Fortschritt → Aktivität.** The activity calendar still opens on the last
   13 weeks; arrows beside it now page back through every earlier week, to the first day you
@@ -1474,7 +1413,7 @@ GitHub Release notes.
   confident `0` where it is only a badge — and the migration has moved out of the store's
   open path entirely, to one owner that runs it once per profile in a single transaction, so
   it can no longer sit in front of a page nor drop a grade written beside it. Nothing here claims the stall itself is gone; it claims the app can no longer
-  render one as an absence of progress. → [ADR 0018](docs/adrs/0018-progress-reads-recover.md)
+  render one as an absence of progress. → [ADR 0006](docs/adrs/0006-local-first-durable-learner-state.md)
 - **Ten rejected renderings, ruled — seven of them correct German.** `feedback.md` had gone
   untriaged since 2026-08-28, so the whole capture is decided in
   `data/grading-decisions.yaml` and the file is empty again. Seven renderings were correct
