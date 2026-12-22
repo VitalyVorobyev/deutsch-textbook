@@ -30,6 +30,7 @@ items:
     key_tokens: ["Lehrerin"]
     explain: {en: 'Before a job after sein you normally have no article: Sie ist Lehrerin. English says "a teacher" here.', ru: 'Перед профессией после sein артикль обычно не ставят: Sie ist Lehrerin. Но сам глагол ist нужен.', uk: 'Перед професією після sein артикль зазвичай не ставлять: Sie ist Lehrerin. Але саме дієслово ist потрібне.'}
   - id: variant-c
+    revision: 2
     outcomes: [artikel-richtig-verwenden]
     type: translate
     focus: artikel-pflicht
@@ -38,5 +39,7 @@ items:
     prompt_ru: "Мы покупаем лампу."
     prompt_uk: "Ми купуємо лампу."
     answer: "Wir kaufen eine Lampe."
-    key_tokens: ["eine", "Lampe"]
+    key_tokens: ["eine", "Lampe", "die"]
+    accept:
+      - "Wir kaufen die Lampe."
     explain: {en: 'You need an article here, as in English "a lamp". Lampe is feminine, so it is eine Lampe.', ru: 'По-русски артикля нет, а по-немецки он здесь обязателен. Lampe женского рода, поэтому eine Lampe.', uk: 'Українською артикля немає, а німецькою він тут обов''язковий. Lampe жіночого роду, тому eine Lampe.'}

@@ -21,10 +21,11 @@ items:
       - { left: "ein Kilo", right: "Äpfel" }
     explain:
       en: 'German has no word for "of" here: eine Flasche Wasser, ein Stück Kuchen, ein Kilo Äpfel.'
-      ru: 'Второе слово стоит сразу после первого и не меняется: eine Flasche Wasser — «бутылка воды», ein Kilo Äpfel — «килограмм яблок».'
-      uk: 'Друге слово стоїть одразу після першого й не змінюється: eine Flasche Wasser — «пляшка води», ein Kilo Äpfel — «кілограм яблук».'
+      ru: 'Второе слово стоит сразу после первого, без предлога: eine Flasche Wasser — «бутылка воды», ein Kilo Äpfel — «килограмм яблок».'
+      uk: 'Друге слово стоїть одразу після першого, без прийменника: eine Flasche Wasser — «пляшка води», ein Kilo Äpfel — «кілограм яблук».'
 
   - id: cloze-nehmen
+    revision: 2
     outcomes: [essen-service-bezahlen]
     type: cloze
     focus: akkusativ-artikel
@@ -32,7 +33,7 @@ items:
       en: Fill in the article.
       ru: Вставьте артикль.
       uk: Вставте артикль.
-    text: "Ich nehme {{einen}} Kaffee und ein Stück Kuchen."
+    text: "Ich nehme {{einen|den}} Kaffee und ein Stück Kuchen."
     translation:
       en: I'll take a coffee and a piece of cake.
       ru: Я возьму кофе и кусок пирога.
@@ -59,6 +60,7 @@ items:
       uk: 'Після es gibt потрібен Akkusativ, у питанні теж. Salat чоловічого роду: Gibt es auch einen Salat?'
 
   - id: cloze-kostet
+    revision: 2
     outcomes: [essen-service-bezahlen]
     type: cloze
     focus: akkusativ-artikel
@@ -66,7 +68,7 @@ items:
       en: Fill in the article.
       ru: Вставьте артикль.
       uk: Вставте артикль.
-    text: "Was kostet {{der}} Kaffee? — Zwei Euro fünfzig."
+    text: "Was kostet {{der|ein}} Kaffee? — Zwei Euro fünfzig."
     translation:
       en: How much is the coffee? — Two euros fifty.
       ru: Сколько стоит кофе? — Два евро пятьдесят.

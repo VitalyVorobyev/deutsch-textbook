@@ -29,7 +29,7 @@ items:
       - "Der Kurs fängt um neun an, aber ich arbeite bis zehn."
     explain: {en: 'Aber does not change the word order: first ich, then arbeite. "At nine" is um neun, "until ten" is bis zehn.', ru: 'Aber не меняет порядок слов: сначала ich, потом arbeite. «В девять» — um neun, «до десяти» — bis zehn.', uk: 'Aber не змінює порядку слів: спочатку ich, потім arbeite. «О дев''ятій» — um neun, «до десятої» — bis zehn.'}
   - id: translate-denn-neuer-kontext
-    revision: 2
+    revision: 3
     outcomes: [praesens-koordination]
     type: translate
     focus: koordination-position-null
@@ -38,8 +38,8 @@ items:
     prompt_ru: "Мы едем на автобусе, потому что поезд опаздывает."
     prompt_uk: "Ми їдемо автобусом, бо потяг запізнюється."
     answer: "Wir fahren mit dem Bus, denn der Zug ist spät."
-    accept: ["Wir nehmen den Bus, denn der Zug ist spät.", "Wir fahren mit dem Bus, denn der Zug hat Verspätung.", "Wir fahren mit dem Bus, denn der Zug kommt spät.", "Wir fahren mit dem Bus, denn der Zug kommt zu spät.", "Wir fahren mit dem Bus, denn der Zug ist zu spät.", "Wir nehmen den Bus, denn der Zug hat Verspätung.", "Wir nehmen den Bus, denn der Zug kommt spät.", "Wir nehmen den Bus, denn der Zug kommt zu spät.", "Wir nehmen den Bus, denn der Zug ist zu spät."]
-    key_tokens: ["denn", "Zug", "spät"]
+    accept: ["Wir nehmen den Bus, denn der Zug ist spät.", "Wir fahren mit dem Bus, denn der Zug hat Verspätung.", "Wir fahren mit dem Bus, denn der Zug kommt spät.", "Wir fahren mit dem Bus, denn der Zug kommt zu spät.", "Wir fahren mit dem Bus, denn der Zug ist zu spät.", "Wir nehmen den Bus, denn der Zug hat Verspätung.", "Wir nehmen den Bus, denn der Zug kommt spät.", "Wir nehmen den Bus, denn der Zug kommt zu spät.", "Wir nehmen den Bus, denn der Zug ist zu spät.", "Wir fahren mit dem Bus, denn der Zug ist verspätet.", "Wir nehmen den Bus, denn der Zug ist verspätet."]
+    key_tokens: ["denn", "Zug", "spät", "Verspätung"]
     explain: {en: 'After denn comes the subject and then the verb: denn der Zug ist spät. You will often hear der Zug hat Verspätung.', ru: 'После denn идёт подлежащее, потом глагол: denn der Zug ist spät. Часто говорят и так: der Zug hat Verspätung.', uk: 'Після denn іде підмет, потім дієслово: denn der Zug ist spät. Часто кажуть і так: der Zug hat Verspätung.'}
   - id: write-zwei-plaene
     outcomes: [praesens-koordination]

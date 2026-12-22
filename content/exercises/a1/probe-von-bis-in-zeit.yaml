@@ -8,7 +8,7 @@ arming:
   - a1/alltag-zeit-von-bis::translate-zug-minuten
 items:
   - id: variant-a
-    revision: 2
+    revision: 3
     outcomes: [zeit-praepositionen]
     type: translate
     focus: von-bis-in-zeit
@@ -17,11 +17,11 @@ items:
     prompt_ru: "Аптека открыта с восьми до шести."
     prompt_uk: "Аптека відкрита з восьмої до шостої."
     answer: "Die Apotheke ist von acht bis sechs geöffnet."
-    accept: ["Die Apotheke ist von acht bis sechs offen.", "Die Apotheke ist von acht bis sechs Uhr geöffnet.", "Die Apotheke ist von acht bis sechs Uhr offen.", "Die Apotheke hat von acht bis sechs Uhr geöffnet.", "Die Apotheke hat von acht bis sechs Uhr offen.", "Die Apotheke hat von acht bis sechs geöffnet.", "Die Apotheke hat von acht bis sechs offen."]
+    accept: ["Die Apotheke ist von acht bis sechs offen.", "Die Apotheke ist von acht bis sechs Uhr geöffnet.", "Die Apotheke ist von acht bis sechs Uhr offen.", "Die Apotheke hat von acht bis sechs Uhr geöffnet.", "Die Apotheke hat von acht bis sechs Uhr offen.", "Die Apotheke hat von acht bis sechs geöffnet.", "Die Apotheke hat von acht bis sechs offen.", "Von acht bis sechs ist die Apotheke geöffnet.", "Von acht bis sechs ist die Apotheke offen.", "Von acht bis sechs hat die Apotheke geöffnet.", "Von acht bis sechs hat die Apotheke offen.", "Von acht bis sechs Uhr ist die Apotheke geöffnet.", "Von acht bis sechs Uhr ist die Apotheke offen.", "Von acht bis sechs Uhr hat die Apotheke geöffnet.", "Von acht bis sechs Uhr hat die Apotheke offen."]
     key_tokens: ["von", "bis"]
     explain: {en: '"From … to" with time is von … bis: von acht bis sechs. You may add Uhr after the second number.', ru: '«С … до …» — это von … bis: von acht bis sechs. После второго числа можно добавить Uhr.', uk: '«З … до …» — це von … bis: von acht bis sechs. Після другого числа можна додати Uhr.'}
   - id: variant-b
-    revision: 2
+    revision: 3
     outcomes: [zeit-praepositionen]
     type: translate
     focus: von-bis-in-zeit
@@ -33,6 +33,8 @@ items:
     key_tokens: ["in", "Minuten"]
     accept:
       - "In zehn Minuten kommt der Bus."
+      - "Der Bus kommt in zehn Minuten an."
+      - "In zehn Minuten kommt der Bus an."
     explain: {en: 'Ten minutes from now is in zehn Minuten. The verb is in the present tense: Der Bus kommt.', ru: '«Через десять минут» — in zehn Minuten. Глагол стоит в настоящем времени: Der Bus kommt.', uk: '«Через десять хвилин» — in zehn Minuten. Дієслово стоїть у теперішньому часі: Der Bus kommt.'}
   - id: variant-c
     revision: 2
