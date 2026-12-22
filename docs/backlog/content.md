@@ -35,9 +35,6 @@ Course content: articles, items, probes, vocabulary, readings and their language
 - **P19-3 · Irrealer Wunsch (*Wenn … doch/nur …!*) has no retrieval item.** B1.8 drills the
   two-clause condition only. First step: one `translate` in a later Konjunktiv II unit pinning the
   one-word form beside *doch*/*nur*.
-- **P18-4 · RU/UK produktion-set titles say «Продукция»/«Продукція»** (goods, not speech) on
-  some A1, A2 and B2 `*-produktion` sets (`grep -rln 'Продукц' content/exercises`). Retitle all of
-  them in one pass or none.
 - **P18-2 · `Kurz gesagt` runs ~145 words** in `a2/freunde-feste` and `a2/arbeit-beruf` against the
   ~100 target (`bun scripts/prose-shape.ts content/topics --worst`).
 - **P20-2 · Thin A1 backfill.** Some confusions sit far below the level median
