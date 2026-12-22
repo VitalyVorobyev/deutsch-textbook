@@ -15,7 +15,7 @@ items:
     prompt_uk: "Сусіди добре знають одне одного."
     answer: "Die Nachbarn kennen sich gut."
     key_tokens: ["Nachbarn", "kennen", "sich"]
-    explain: {en: "A third-person plural group uses sich. The neighbours are separate people, so the natural reading is reciprocal.", ru: "Группа в третьем лице множественного числа требует sich. Соседи — разные люди, поэтому естественный смысл взаимный.", uk: "Група в третій особі множини потребує sich. Сусіди — різні люди, тому природний зміст взаємний."}
+    explain: {en: '"Each other" is simply the reflexive pronoun in German. The subject is die Nachbarn (they), so the pronoun is sich.', ru: '«Друг друга» по-немецки передаёт возвратное местоимение. Подлежащее — die Nachbarn, то есть «они», поэтому sich.', uk: '«Одне одного» німецькою передає зворотний займенник. Підмет — die Nachbarn, тобто «вони», тому sich.'}
   - id: translate-kollegen
     outcomes: [beziehungen-reziprok-beschreiben]
     type: translate
@@ -26,7 +26,7 @@ items:
     prompt_uk: "Мої колеги телефонують одне одному щоранку."
     answer: "Meine Kollegen rufen sich jeden Morgen an."
     key_tokens: ["Kollegen", "rufen", "sich", "an"]
-    explain: {en: "sich carries the reciprocal relationship; anrufen still splits around the middle field. The pronoun is not a detachable part of the verb.", ru: "sich передаёт взаимное отношение; anrufen по-прежнему образует рамку с отделяемым an. Местоимение не является частью приставки.", uk: "sich передає взаємні стосунки; anrufen так само утворює рамку з відокремлюваним an. Займенник не є частиною префікса."}
+    explain: {en: '"Each other" is sich here, because the subject is meine Kollegen (they). Anrufen is separable: rufen stands in second position and an at the end.', ru: '«Друг другу» здесь sich, потому что подлежащее — meine Kollegen, то есть «они». Anrufen — отделяемый глагол: rufen стоит на втором месте, а an — в конце.', uk: '«Одне одному» тут sich, бо підмет — meine Kollegen, тобто «вони». Anrufen — відокремлюване дієслово: rufen стоїть на другому місці, а an — у кінці.'}
   - id: write-gruppe
     outcomes: [beziehungen-reziprok-beschreiben]
     type: write
@@ -39,4 +39,4 @@ items:
     min_words: 10
     model_answer: "Meine Schwester und ich wohnen in verschiedenen Städten, aber wir besuchen uns oft."
     model_translation: {en: "My sister and I live in different cities, but we visit each other often.", ru: "Мы с сестрой живём в разных городах, но часто навещаем друг друга.", uk: "Ми із сестрою живемо в різних містах, але часто відвідуємо одна одну."}
-    explain: {en: "The sentence needs at least two participants and an action that can run between them. The model uses uns because the speaker belongs to the pair.", ru: "В предложении нужны как минимум два участника и действие, возможное между ними. В образце стоит uns, потому что говорящий входит в пару.", uk: "У реченні потрібні щонайменше два учасники й дія, можлива між ними. У зразку стоїть uns, бо мовець входить до пари."}
+    explain: {en: 'You need at least two people and something they do to each other, for example sich besuchen or sich schreiben. With wir the pronoun is uns. If you write about other people, it is sich.', ru: 'Нужны как минимум два человека и то, что они делают в отношении друг друга, например sich besuchen или sich schreiben. При wir местоимение — uns. Если вы пишете о других людях, нужно sich.', uk: 'Потрібні щонайменше дві людини і те, що вони роблять одне щодо одного, наприклад sich besuchen чи sich schreiben. При wir займенник — uns. Якщо ви пишете про інших людей, потрібне sich.'}
