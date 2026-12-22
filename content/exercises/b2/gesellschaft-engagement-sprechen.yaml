@@ -5,16 +5,18 @@
 # to join — and in a situation that is neither the courtyard nor a sentence of the practice
 # sets.
 # Untagged: unverified production never feeds the weakness signal.
+# Then a talk at the exam's length: several alternatives, one project in detail, advantages
+# and disadvantages judged.
 topic: gesellschaft-engagement
 role: practice
 stage: transfer
 activity: task
 skill: sprechen
 title:
-  en: "Speaking — presenting a homework club to your course"
-  ru: "Говорение — рассказ на курсе о кружке помощи с уроками"
-  uk: "Говоріння — розповідь на курсі про гурток допомоги з уроками"
-  de: "Sprechen — eine Hausaufgabenhilfe im Kurs vorstellen"
+  en: "Speaking — a homework club, and a talk about volunteering in your free time"
+  ru: "Говорение — кружок помощи с уроками и доклад о том, как помогать другим в свободное время"
+  uk: "Говоріння — гурток допомоги з уроками і доповідь про те, як допомагати іншим у вільний час"
+  de: "Sprechen — eine Hausaufgabenhilfe und ein Vortrag über Engagement in der Freizeit"
 items:
   - id: sprechen-hausaufgabenhilfe-vorstellen
     outcomes: [projekt-vorstellen]
@@ -58,3 +60,98 @@ items:
       ru: "Образец проходит шаги из статьи по порядку. Ich möchte euch … vorstellen называет проект, а wurde … von einer pensionierten Lehrerin ins Leben gerufen сообщает о его начале — с von, потому что она действовала сама. Es richtet sich an Kinder, deren Eltern … говорит, для кого; deren смотрит назад, на множественное Kinder. То, что там делается, сказано пассивом без подлежащего: wird gelernt, wird gelesen и Den Kindern wird … geholfen — датив сохранён, глагол в единственном числе. von der Schule называет того, кто предоставляет, durch Spenden — средство. А Gesucht werden … и Mitmachen kann jeder, der … обращены к слушателям."
       uk: "Зразок проходить кроки зі статті по порядку. Ich möchte euch … vorstellen називає проєкт, а wurde … von einer pensionierten Lehrerin ins Leben gerufen повідомляє про його початок — із von, бо вона діяла сама. Es richtet sich an Kinder, deren Eltern … каже, для кого; deren дивиться назад, на множинне Kinder. Те, що там робиться, сказано пасивом без підмета: wird gelernt, wird gelesen і Den Kindern wird … geholfen — датив збережено, дієслово в однині. von der Schule називає того, хто надає, durch Spenden — засіб. А Gesucht werden … та Mitmachen kann jeder, der … звернені до слухачів."
       de: "Das Muster geht die Schritte des Artikels der Reihe nach. Ich möchte euch … vorstellen nennt das Projekt, und wurde … von einer pensionierten Lehrerin ins Leben gerufen erzählt den Anfang — mit von, weil sie selbst gehandelt hat. Es richtet sich an Kinder, deren Eltern … sagt, für wen; deren schaut zurück auf den Plural Kinder. Was gemacht wird, steht im Passiv ohne Subjekt: wird gelernt, wird gelesen und Den Kindern wird … geholfen, mit dem Dativ und dem Verb im Singular. von der Schule nennt den, der den Raum gibt, durch Spenden das Mittel. Und Gesucht werden … mit Mitmachen kann jeder, der … wendet sich an die Zuhörer."
+
+  - id: sprechen-vortrag-engagement
+    outcomes: [projekt-vorstellen]
+    type: speak
+    mode: spoken-production
+    instruction:
+      en: "Give a talk of about four minutes with an introduction, a main part and a conclusion. Make notes first."
+      ru: "Сделайте доклад примерно на четыре минуты: вступление, основная часть, заключение. Сначала набросайте заметки."
+      uk: "Зробіть доповідь приблизно на чотири хвилини: вступ, основна частина, висновок. Спочатку занотуйте свої думки."
+      de: "Halte einen Vortrag von etwa vier Minuten mit Einleitung, Hauptteil und Schluss. Mach dir vorher Notizen."
+    prompt:
+      en: |-
+        In your German course everybody gives a short talk. Your topic: „Wie kann man sich in seiner Freizeit für andere engagieren?“
+        1. Describe several ways of doing something for others.
+        2. Present one project in more detail: what is done there, by whom and for whom.
+        3. Name advantages and disadvantages and say what you think of them.
+      ru: |-
+        На курсе немецкого каждый делает небольшой доклад. Ваша тема: „Wie kann man sich in seiner Freizeit für andere engagieren?“
+        1. Опишите несколько возможностей делать что-то для других.
+        2. Представьте один проект подробнее: что там делают, кто и для кого.
+        3. Назовите преимущества и недостатки и оцените их.
+      uk: |-
+        На курсі німецької кожен робить невелику доповідь. Ваша тема: „Wie kann man sich in seiner Freizeit für andere engagieren?“
+        1. Опишіть кілька можливостей робити щось для інших.
+        2. Представте один проєкт докладніше: що там роблять, хто і для кого.
+        3. Назвіть переваги й недоліки та оцініть їх.
+      de: |-
+        In deinem Deutschkurs hält jeder einen kurzen Vortrag. Dein Thema: „Wie kann man sich in seiner Freizeit für andere engagieren?“
+        1. Beschreib mehrere Möglichkeiten, etwas für andere zu tun.
+        2. Stell ein Projekt genauer vor: was dort gemacht wird, von wem und für wen.
+        3. Nenn Vor- und Nachteile und bewerte sie.
+    goal:
+      en: "The others can picture one project and know what volunteering gives and costs."
+      ru: "Слушатели представляют себе один проект и знают, что такая помощь даёт и чего требует."
+      uk: "Слухачі уявляють собі один проєкт і знають, що така допомога дає і чого вимагає."
+      de: "Die anderen können sich ein Projekt vorstellen und wissen, was so ein Engagement bringt und kostet."
+    checklist:
+      - en: "You described several ways of doing something for others."
+        ru: "Вы описали несколько возможностей делать что-то для других."
+        uk: "Ви описали кілька можливостей робити щось для інших."
+        de: "Du hast mehrere Möglichkeiten beschrieben, etwas für andere zu tun."
+      - en: "You presented one project: what is done there, by whom and for whom."
+        ru: "Вы представили один проект: что там делают, кто и для кого."
+        uk: "Ви представили один проєкт: що там роблять, хто і для кого."
+        de: "Du hast ein Projekt vorgestellt: was dort gemacht wird, von wem und für wen."
+      - en: "You named advantages and disadvantages and gave your verdict."
+        ru: "Вы назвали преимущества и недостатки и дали свою оценку."
+        uk: "Ви назвали переваги й недоліки та дали свою оцінку."
+        de: "Du hast Vor- und Nachteile genannt und dein Urteil gesagt."
+    model_answer: |-
+      Guten Abend, schön, dass ihr da seid. Mein Thema ist die Frage, wie man sich in seiner Freizeit für andere engagieren kann. Ich nenne euch zuerst einige Möglichkeiten, dann stelle ich ein Projekt vor, das ich gut kenne, und danach spreche ich über Vor- und Nachteile.
+
+      Möglichkeiten gibt es viele. Man kann zum Beispiel im Sportverein Kinder trainieren. Man kann alte Menschen besuchen, die allein leben, oder in einem Tierheim helfen. In manchen Stadtteilen wird auch der Park oder der Spielplatz gemeinsam sauber gemacht. Und wer wenig Zeit hat, kann Geld oder Kleidung spenden.
+
+      Das Projekt, das ich euch vorstellen möchte, heißt „Suppe am Freitag“. Es wurde vor fünf Jahren von drei Nachbarinnen gegründet. In der Küche einer Kirche wird jeden Freitag für etwa sechzig Personen gekocht. Das Gemüse bekommen wir von zwei Supermärkten, deren Chefs das Projekt gut finden. Die Tische sind schon gedeckt, wenn die ersten Gäste kommen. Ich selbst schneide meistens Gemüse, andere spülen oder unterhalten sich mit den Gästen.
+
+      Damit komme ich zu den Vor- und Nachteilen. Man hilft nicht nur, man lernt auch Menschen kennen, mit denen man sonst nie sprechen würde. Für mich war das außerdem die beste Übung für mein Deutsch. Ein Nachteil ist die Zeit: Mein Freitagabend ist immer besetzt. Und manchmal kommen so viele Leute, dass das Essen nicht für alle reicht. Das ist kein schönes Gefühl. Trotzdem sind die Vorteile für mich größer.
+
+      Zum Schluss möchte ich euch einen Rat geben: Fangt klein an. Zwei Stunden im Monat sind besser als ein großer Plan, den man nach drei Wochen aufgibt. Und sucht euch etwas aus, was euch Spaß macht. Helfer werden fast überall gesucht, auch bei uns. Vielen Dank! Habt ihr noch Fragen?
+    model_translation:
+      en: |-
+        Good evening, it is nice that you are here. My topic is the question of how you can do something for others in your free time. First I will name some possibilities, then I will present a project that I know well, and after that I will talk about advantages and disadvantages.
+
+        There are many possibilities. For example, you can train children in a sports club. You can visit old people who live alone, or help in an animal shelter. In some districts people also clean up their park or playground together. And if you have little time, you can donate money or clothes.
+
+        The project I would like to present to you is called “Suppe am Freitag”. It was founded five years ago by three neighbours. Every Friday, food for about sixty people is cooked in the kitchen of a church. We get the vegetables from two supermarkets whose managers like the project. The tables are already laid when the first guests arrive. I myself usually cut vegetables; others wash up or chat with the guests.
+
+        This brings me to the advantages and disadvantages. You do not only help, you also get to know people you would otherwise never talk to. For me it was also the best practice for my German. One disadvantage is the time: my Friday evening is always taken. And sometimes so many people come that there is not enough food for everybody. That is not a nice feeling. Even so, for me the advantages are greater.
+
+        Finally I would like to give you some advice: start small. Two hours a month are better than a big plan that you give up after three weeks. And choose something you enjoy. Helpers are wanted almost everywhere, with us too. Thank you very much! Do you have any more questions?
+      ru: |-
+        Добрый вечер, хорошо, что вы пришли. Моя тема — как можно в свободное время делать что-то для других. Сначала я назову несколько возможностей, потом представлю проект, который хорошо знаю, а затем скажу о преимуществах и недостатках.
+
+        Возможностей много. Можно, например, тренировать детей в спортивном клубе. Можно навещать стариков, которые живут одни, или помогать в приюте для животных. В некоторых районах люди вместе убирают свой парк или детскую площадку. А у кого мало времени, тот может пожертвовать деньги или одежду.
+
+        Проект, который я хочу вам представить, называется „Suppe am Freitag“ — «Суп по пятницам». Пять лет назад его основали три соседки. Каждую пятницу на кухне при церкви готовят еду примерно на шестьдесят человек. Овощи нам дают два супермаркета, директорам которых проект нравится. Когда приходят первые гости, столы уже накрыты. Сам я обычно режу овощи, другие моют посуду или разговаривают с гостями.
+
+        Перехожу к преимуществам и недостаткам. Ты не только помогаешь, но и знакомишься с людьми, с которыми иначе никогда бы не заговорил. Для меня это было ещё и лучшей практикой немецкого. Один недостаток — время: вечер пятницы у меня всегда занят. А иногда приходит столько людей, что еды хватает не на всех. Это неприятное чувство. И всё же преимуществ для меня больше.
+
+        В заключение хочу дать вам совет: начните с малого. Два часа в месяц лучше, чем большой план, который бросаешь через три недели. И выберите то, что доставляет вам удовольствие. Помощники нужны почти везде, в том числе и нам. Большое спасибо! Есть ли у вас ещё вопросы?
+      uk: |-
+        Добрий вечір, добре, що ви прийшли. Моя тема — як можна у вільний час робити щось для інших. Спершу я назву кілька можливостей, потім представлю проєкт, який добре знаю, а далі скажу про переваги й недоліки.
+
+        Можливостей багато. Можна, наприклад, тренувати дітей у спортивному клубі. Можна відвідувати літніх людей, які живуть самі, або допомагати в притулку для тварин. У деяких районах люди разом прибирають свій парк або дитячий майданчик. А хто має мало часу, той може пожертвувати гроші або одяг.
+
+        Проєкт, який я хочу вам представити, називається „Suppe am Freitag“ — «Суп щоп'ятниці». П'ять років тому його заснували три сусідки. Щоп'ятниці на кухні при церкві готують їжу приблизно на шістдесят людей. Овочі нам дають два супермаркети, директорам яких проєкт подобається. Коли приходять перші гості, столи вже накриті. Сам я зазвичай ріжу овочі, інші миють посуд або розмовляють із гостями.
+
+        Переходжу до переваг і недоліків. Ти не тільки допомагаєш, а й знайомишся з людьми, з якими інакше ніколи б не заговорив. Для мене це була ще й найкраща практика німецької. Один недолік — час: вечір п'ятниці в мене завжди зайнятий. А іноді приходить стільки людей, що їжі вистачає не на всіх. Це неприємне відчуття. І все ж переваг для мене більше.
+
+        На завершення хочу дати вам пораду: почніть із малого. Дві години на місяць кращі за великий план, який кидаєш за три тижні. І виберіть те, що приносить вам задоволення. Помічники потрібні майже всюди, зокрема й нам. Щиро дякую! Чи є у вас ще запитання?
+    explain:
+      en: "When a project is presented, the work is more important than the people who do it, so most of the sentences about it are in the passive: Es wurde … gegründet, wird … gekocht. Die Tische sind schon gedeckt names the finished result, so it stands with sein. Where a person matters, the model returns to the active: Ich selbst schneide meistens Gemüse. A disadvantage named openly makes the recommendation at the end more believable."
+      ru: "Когда представляют проект, дело важнее людей, которые его делают, поэтому о нём говорят в основном в пассиве: Es wurde … gegründet, wird … gekocht. Die Tische sind schon gedeckt называет готовый результат, поэтому здесь sein. Там, где важен человек, образец возвращается к активу: Ich selbst schneide meistens Gemüse. Открыто названный недостаток делает совет в конце убедительнее."
+      uk: "Коли представляють проєкт, справа важливіша за людей, які її роблять, тому про нього говорять переважно в пасиві: Es wurde … gegründet, wird … gekocht. Die Tische sind schon gedeckt називає готовий результат, тому тут sein. Там, де важлива людина, зразок повертається до активу: Ich selbst schneide meistens Gemüse. Відверто названий недолік робить пораду наприкінці переконливішою."
+      de: "Wenn man ein Projekt vorstellt, ist die Arbeit wichtiger als die Menschen, die sie machen. Deshalb stehen viele Sätze darüber im Passiv: Es wurde … gegründet, wird … gekocht. Die Tische sind schon gedeckt nennt das fertige Ergebnis, also mit sein. Wo eine Person wichtig ist, steht wieder das Aktiv: Ich selbst schneide meistens Gemüse. Und ein offen genannter Nachteil macht den Rat am Ende glaubwürdiger."
