@@ -5,10 +5,12 @@ import { normalizeAnswer, normalizeTranslation } from '@da/grading/cloze';
 import {
   closestTranslationCandidate,
   gradeTranslation,
+  spelledLikeItem,
   translationCandidates,
   verdictIsCorrect,
   type TranslationVerdict,
 } from '@da/grading/production';
+import { respellLike } from '@da/grading/variants';
 import { diffExpectedWords } from '@da/grading/worddiff';
 import { GERMAN_INPUT_KEYS as SPECIAL_CHARS } from '../../lib/typing';
 import { pick } from '../../lib/prefs';
@@ -121,7 +123,7 @@ export function Translate({
     // what the audit already knows how to fall back from.
     const focusEvidence =
       item.focus && item.focus_evidence
-        ? evaluateFocusEvidence(value, isCorrect, item.focus_evidence)
+        ? evaluateFocusEvidence(spelledLikeItem(value, item), isCorrect, item.focus_evidence)
         : undefined;
     onResult({
       correct: isCorrect,
@@ -173,7 +175,14 @@ export function Translate({
     (candidate) => normalizeTranslation(candidate) !== normalizeTranslation(feedbackTarget),
   );
   const givenWords = normalizeAnswer(value).split(/\s+/);
-  const differs = checked && !isCorrect ? diffExpectedWords(answerWords, givenWords) : null;
+  // Each side is marked against the other in its own spelling, so an equal one is never marked.
+  const differs =
+    checked && !isCorrect
+      ? diffExpectedWords(
+          answerWords,
+          normalizeAnswer(respellLike(value, feedbackTarget)).split(/\s+/),
+        )
+      : null;
   /**
    * The same LCS the other way round, so the marks land on the learner's own words.
    *
@@ -182,7 +191,13 @@ export function Translate({
    * field above has just been disabled. `diffExpectedWords` is symmetric in shape, so
    * swapping the arguments needs no new code.
    */
-  const givenDiffers = checked && !isCorrect ? diffExpectedWords(givenWords, answerWords) : null;
+  const givenDiffers =
+    checked && !isCorrect
+      ? diffExpectedWords(
+          givenWords,
+          normalizeAnswer(respellLike(feedbackTarget, value)).split(/\s+/),
+        )
+      : null;
 
   return (
     <div>

@@ -26,6 +26,7 @@ import { evaluateFocusEvidence } from '@da/grading/evidence';
 import {
   closestTranslationCandidate,
   gradeTranslation,
+  spelledLikeItem,
   type TranslationSpec,
 } from '@da/grading/production';
 import { attemptScore, isVerifiedEvidence } from '../src/lib/scoring';
@@ -670,7 +671,7 @@ function currentSpec(item: CatalogItem): TranslationSpec {
 function keyTokensIntact(given: string, item: CatalogItem): boolean {
   if (!item.key_tokens?.length || !item.answer) return false;
   const target = tokens(closestTranslationCandidate(given, currentSpec(item)));
-  const got = tokens(given);
+  const got = tokens(spelledLikeItem(given, currentSpec(item)));
   const keys = new Set(item.key_tokens.map(bare));
   const answerHead = bare(tokens(item.answer)[0] ?? '');
   if (keys.has(answerHead)) {
@@ -1161,7 +1162,11 @@ function classifyProbe(attempt: AuditAttempt, item: CatalogItem | undefined): Pr
     if (verdict.kind !== 'wrong') return 'correct';
     if (item.focus && item.focus_evidence) {
       const { retained = [], failed = [], case_sensitive } = item.focus_evidence;
-      return evaluateFocusEvidence(attempt.given, false, { retained, failed, case_sensitive });
+      return evaluateFocusEvidence(spelledLikeItem(attempt.given, currentSpec(item)), false, {
+        retained,
+        failed,
+        case_sensitive,
+      });
     }
     return verdict.focus ? 'failed' : 'retained';
   }

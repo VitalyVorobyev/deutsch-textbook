@@ -11,6 +11,7 @@
  *  1. A one-token near-miss outside the graded tokens is a spelling slip: the learner
  *     sees the correction, the attempt scores correct, and no focus error is logged.
  *     `Ich kann gut schimmen` is a typo, not a broken Satzklammer.
+ *     A figure is never a typo: `8` for `9` is another number.
  *  2. A real error is attributed to the item's `focus` tag only when a token that tag
  *     actually grades is one of the tokens that diverged. Otherwise the attempt is
  *     logged wrong but *unattributed*: an honest gap beats a false signal.
@@ -20,6 +21,10 @@
  * all (`normalizeTranslation` removes them before tokens are compared). No focus tag
  * grades a comma, and an omitted dialogue "—" used to change the token count — which
  * silently disabled rule 1 for the sentence the learner actually wrote.
+ *
+ * Nor is a choice between two equal spellings (*zu Hause*, *zuhause*): the typed sentence is read in
+ * the spelling of the rendering it is compared with (`respellLike`), so tokens, `keyTokens` and
+ * `focus_evidence` all see the words the author wrote.
  *
  * `key_tokens` on the item names the tokens it actually grades. Where it is absent the
  * fallbacks are the old behaviour (attribute to the item's tag), so an unaudited item
@@ -36,7 +41,9 @@ import {
   normalizeDictation,
   normalizeTranslation,
   sentenceInitialIndices,
+  translationMatches,
 } from '@da/grading/cloze';
+import { respellLike } from '@da/grading/variants';
 import { diffExpectedWords } from '@da/grading/worddiff';
 
 /** Strip attached punctuation, so `Bahnhof?` and `Bahnhof` are the same token. */
@@ -282,16 +289,31 @@ export function closestTranslationCandidate(
   given: string,
   spec: Pick<TranslationSpec, 'answer' | 'accept'>,
 ): string {
-  const givenTokens = tokenize(given);
+  const typedLength = tokenize(given).length;
   return (
     translationCandidates(spec)
-      .map((candidate) => ({
-        candidate,
-        matched: diffExpectedWords(tokenize(candidate), givenTokens).filter((d) => !d).length,
-      }))
+      .map((candidate) => {
+        const respelled = tokenize(respellLike(given, candidate));
+        const same = diffExpectedWords(tokenize(candidate), respelled).filter((d) => !d).length;
+        // *so dass* is one word more than *sodass*, not one word closer: of two renderings that
+        // differ only in an equal spelling, the one the author wrote first must win.
+        return { candidate, matched: same - (respelled.length - typedLength) };
+      })
       // Stable sort: the canonical answer wins a genuine tie.
       .sort((a, b) => b.matched - a.matched)[0]!.candidate
   );
+}
+
+/**
+ * What the learner typed, in the spelling of the rendering they came closest to. An item's
+ * `focus_evidence` is written against its own words, so it is evaluated on this, never on the raw
+ * text: a predicate asking for *sodass* would otherwise call *so dass* a failure.
+ */
+export function spelledLikeItem(
+  given: string,
+  spec: Pick<TranslationSpec, 'answer' | 'accept'>,
+): string {
+  return respellLike(given, closestTranslationCandidate(given, spec));
 }
 
 export interface SpellingCorrection {
@@ -393,7 +415,7 @@ export function gradedTokenPositions(
 export function gradeTranslation(given: string, spec: TranslationSpec): TranslationVerdict {
   const candidates = translationCandidates(spec);
   const normalized = normalizeTranslation(given);
-  if (candidates.some((c) => normalizeTranslation(c) === normalized)) return { kind: 'correct' };
+  if (translationMatches(given, candidates)) return { kind: 'correct' };
 
   /**
    * A lower-case sentence head is a capital the position demanded, not a grammar error: `wenn ich
@@ -411,14 +433,15 @@ export function gradeTranslation(given: string, spec: TranslationSpec): Translat
     return { kind: 'spelling', correction: { given: typed[at]!, expected: tokenize(headed)[at]! } };
   }
 
-  const givenTokens = tokenize(given);
   const graded = buildGradedSet(spec);
   const isGraded = (tokens: readonly string[], heads: ReadonlySet<number>, i: number): boolean =>
     isGradedAt(graded, tokens, heads, i);
 
   // Rule 1 — a single slipped token, in any of the accepted renderings.
+  let wrongFigure = false;
   for (const candidate of candidates) {
     const want = tokenize(candidate);
+    const givenTokens = tokenize(respellLike(given, candidate));
     if (want.length !== givenTokens.length) continue;
 
     const diverged = want.reduce<number[]>((acc, tok, i) => {
@@ -431,11 +454,19 @@ export function gradeTranslation(given: string, spec: TranslationSpec): Translat
     const expected = want[at]!;
     const typed = givenTokens[at]!;
     if (isGraded(want, sentenceInitialIndices(candidate), at)) continue; // a token this item grades is never forgiven
+    if (/\d/.test(typed + expected)) {
+      // `8` for `9` is one character off and another number: a figure is never a typo.
+      wrongFigure = true;
+      continue;
+    }
     if (isFunctionWordSwap(typed, expected)) continue; // den for dem is a choice, not a slip
     if (!isOneEdit(typed, expected)) continue;
 
     return { kind: 'spelling', correction: { given: typed, expected } };
   }
+
+  // The number is all that is wrong, and the item does not grade it: nothing for a tag to own.
+  if (wrongFigure) return { kind: 'wrong' };
 
   // Rule 2 — a real error. Blame the item's tag only if a token that tag grades is
   // among the ones that actually diverged.
@@ -464,6 +495,7 @@ export function gradeTranslation(given: string, spec: TranslationSpec): Translat
   const closest = closestTranslationCandidate(given, spec);
   const target = tokenize(closest);
   const targetHeads = sentenceInitialIndices(closest);
+  const givenTokens = tokenize(respellLike(given, closest));
 
   const differs = diffExpectedWords(target, givenTokens);
 
