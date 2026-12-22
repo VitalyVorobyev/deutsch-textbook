@@ -25,7 +25,7 @@
  * the real implementation in store-read-retry.test.ts.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, mock, test } from 'bun:test';
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import type { CourseTopic, CourseUnit, PathCheckpoint } from '../src/components/atlas/course';
 import type { AtlasGroup } from '@da/schema';
@@ -249,9 +249,12 @@ describe('CurriculumPath with state stored by retired views', () => {
 
     expect(await screen.findByText(topic.title_de)).toBeTruthy();
     expect((screen.getByPlaceholderText(/Thema suchen/) as HTMLInputElement).value).toBe('Test');
-    const saved = JSON.parse(localStorage.getItem('da:resume:test:themen') ?? '{}');
-    expect(saved.state.query).toBe('Test');
-    expect(saved.state.atlas).toBeUndefined();
+    // The page saves its list state in an effect, which may run after the title is in the DOM.
+    await waitFor(() => {
+      const saved = JSON.parse(localStorage.getItem('da:resume:test:themen') ?? '{}');
+      expect(saved.state.query).toBe('Test');
+      expect(saved.state.atlas).toBeUndefined();
+    });
   });
 });
 
