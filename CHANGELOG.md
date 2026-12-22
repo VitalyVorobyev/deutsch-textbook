@@ -63,8 +63,8 @@ GitHub Release notes.
   «на четвертому поверсі» in Ukrainian: German does not count the ground floor. This is corrected
   in every text, card and exercise.
 
-- **Fourteen B1 articles are rewritten in plain English, Russian and Ukrainian.** They no longer
-  follow the English sentence by sentence, and they use the usual grammar terms. About thirty
+- **All B1 and B2 articles are rewritten in plain English, Russian and Ukrainian.** They no longer
+  follow the English sentence by sentence, and they use the usual grammar terms. About fifty
   statements were false or too absolute and are corrected, for example that *etwas* must be
   followed by *was* (*etwas, das …* is also correct), or that every ending in *-ent* or *-at*
   marks a noun of the *Student* type (*der Moment* and *der Salat* are regular). Correct German no
@@ -106,6 +106,10 @@ GitHub Release notes.
   *Neue Karten pro Tag*.
 
 ### Fixed
+
+- **The comma before *zu* and an infinitive** is explained by the current official rules: required
+  as soon as another word belongs to the infinitive (*Ich habe vor, das Kleid zurückzuschicken*),
+  free with *zu* and the infinitive alone, and never after *brauchen* or *scheinen*.
 
 - **Correct prepositions no longer marked wrong at A1.** *Ich komme von der Schule* and *zum Markt*
   are accepted, or the exercise says which preposition it wants.

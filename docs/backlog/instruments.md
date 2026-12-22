@@ -15,7 +15,7 @@ Graders, validators, measurements and the progress audit. The format and the ID 
   `probe-meinung-medien-da-weil` variants b and c, under the same instruction, accept only *Da*.
   Either key the practice gaps `{{Da}}` and amend the tag rule to "or the direction the instruction
   constrains", or let the probe accept *Weil* (then only variant-a measures). Also: who drafted
-  this unit's UK/DE halves and ran its C6-1 review is not in its provenance record.
+  this unit's UK/DE halves and ran their calque review is not in its provenance record.
 - **INS-3 · The grader's closed-class guard lacks *dies-*, *jed-*, *welch-* and *euer*.** `CLOSED_CLASS`
   (`packages/grading/src/production.ts`) lists articles, possessives and pronouns, so `den` for
   `dem` is a choice; but *dieser* for *dieses* is one edit and forgiven as a slip, although

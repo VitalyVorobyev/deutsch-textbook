@@ -2,12 +2,6 @@
 
 Course content: articles, items, probes, vocabulary, readings and their language. The format and the ID rule are in the [backlog README](README.md).
 
-- **C6-1 · RU/UK calque review.** Instrument: the `textbook-text-reviewer` → `textbook-text-editor`
-  loop ([article-prose.md](../authoring/article-prose.md)), then a fresh verify; two edit cycles at
-  most. Eight B1 units remain — all but `digitales-leben`, `kultur-freizeit`, `geld-vertraege`,
-  `erfahrungen-erzaehlen`, `leben-veraendern`, `meinung-medien`. Every unit reviewed so far had a
-  material defect, usually a false fact inherited from the EN half. No structural screen predicts
-  it, and authoring order does not either.
 - **CON-1 · A name in a Cyrillic prompt leaves its spelling free.** «Айлин» is Aylin, Ailin or Eilin and
   «Клара» Clara or Klara, so a `translate` item whose answer names a person grades a spelling its
   RU/UK prompt never gave. Two items now write the name in Latin script
@@ -47,9 +41,6 @@ Course content: articles, items, probes, vocabulary, readings and their language
   `gefuehle-reflexive-verben-b1` 16, `beziehungen-familie-b1` 13, `verben-handlungen-b1-*` 23,
   `redemittel-chunks-a2` 6, then a tail. A judgement pass — some are legitimate disambiguating
   parentheticals — lowering each deck's ratchet row in the same commit.
-- **P25-10 · The «рівно як» / «ровно как» idiom** — a calque of "exactly like" — across vocab,
-  articles and exercises (`grep -rn 'рівно як\|ровно как' content`). One file-scoped pass, each
-  replacement read in context.
 - **C6-2 · `tatsächlich` stress.** `content/vocab/meinung-medien.yaml` has initial `ˈtaːtzɛçlɪç`; a
   review argued for `taːtˈzɛçlɪç`. Settle against Duden's primary entry, then apply to other
   `-lich` adjectives built on a compound.
