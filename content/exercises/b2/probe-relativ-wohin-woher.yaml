@@ -1,0 +1,81 @@
+# Delayed probe family 2 of 6, for relativ-wohin-woher — ONE competence: reading off the verb
+# of the relative clause whether it asks for a place, a destination or an origin. Three
+# parallel cloze variants, two gaps each from wo, wohin, woher. The gap stands after überall,
+# dort, dorthin or a proper name wherever possible, because there the question word is the
+# normal form; the instruction names the three words, so in die is never the expected answer.
+#
+# Content fresh against the practice union: no spa town, no village, no houses. A cat, a
+# letter, a circus.
+#
+# arming: the practice items on wohin and woher.
+topic: wandel-zukunft
+role: probe
+title:
+  en: "Delayed check — wo, wohin or woher?"
+  ru: "Отложенная проверка — wo, wohin или woher?"
+  uk: "Відкладена перевірка — wo, wohin чи woher?"
+  de: "Späte Kontrolle — wo, wohin oder woher?"
+arming:
+  - b2/wandel-zukunft::mc-wohin-zurueckgekehrt
+  - b2/wandel-zukunft::cloze-wo-wohin-woher
+  - b2/wandel-zukunft-produktion::uebersetzen-ueberall-wohin
+items:
+  - id: variant-a
+    outcomes: [veraenderung-beschreiben]
+    type: cloze
+    focus: relativ-wohin-woher
+    instruction:
+      en: "Fill in wo, wohin or woher."
+      ru: "Впишите wo, wohin или woher."
+      uk: "Впишіть wo, wohin або woher."
+      de: "Ergänze wo, wohin oder woher."
+    text: "Unsere Katze schläft am liebsten dort, {{wo}} die Heizung am wärmsten ist. Und überall, {{wohin}} ich gehe, läuft sie mir nach."
+    translation:
+      en: "Our cat likes best to sleep where the radiator is warmest. And everywhere I go, she runs after me."
+      ru: "Наша кошка больше всего любит спать там, где батарея теплее всего. И куда бы я ни пошла, она бежит за мной."
+      uk: "Наша кішка найбільше любить спати там, де батарея найтепліша. І хоч куди б я пішла, вона біжить за мною."
+    explain:
+      en: "The radiator is in a place: wo … ist. Going has a destination: wohin … gehe. überall before the comma does not decide anything, only the verb in the clause does."
+      ru: "Батарея где-то находится: wo … ist. Идут куда-то: wohin … gehe. Слово überall перед запятой ничего не решает, важен только глагол в придаточном."
+      uk: "Батарея десь стоїть: wo … ist. Ідуть кудись: wohin … gehe. Слово überall перед комою нічого не вирішує, важливе лише дієслово в підрядному."
+      de: "Die Heizung ist an einem Ort: wo … ist. Gehen hat ein Ziel: wohin … gehe. überall vor dem Komma entscheidet nichts, nur das Verb im Nebensatz zählt."
+
+  - id: variant-b
+    outcomes: [veraenderung-beschreiben]
+    type: cloze
+    focus: relativ-wohin-woher
+    instruction:
+      en: "Fill in wo, wohin or woher."
+      ru: "Впишите wo, wohin или woher."
+      uk: "Впишіть wo, wohin або woher."
+      de: "Ergänze wo, wohin oder woher."
+    text: "Der Brief ging nach Leipzig, {{wohin}} mein Bruder im Mai gezogen ist. Leider kam er wieder dort an, {{woher}} er gekommen war: bei mir."
+    translation:
+      en: "The letter went to Leipzig, where my brother moved in May. Unfortunately it ended up back where it had come from: with me."
+      ru: "Письмо ушло в Лейпциг, куда мой брат переехал в мае. К сожалению, оно вернулось туда, откуда пришло: ко мне."
+      uk: "Лист пішов до Лейпцига, куди мій брат переїхав у травні. На жаль, він повернувся туди, звідки прийшов: до мене."
+    explain:
+      en: "Moving has a destination: wohin … gezogen ist. gekommen war asks for the starting point of the letter: woher. English has “where” in both places and shows the origin only with “from”."
+      ru: "Переезжают куда-то: wohin … gezogen ist. gekommen war указывает, откуда пришло письмо: woher. В русском переводе стоят те же вопросы: «куда» и «откуда»."
+      uk: "Переїжджають кудись: wohin … gezogen ist. gekommen war вказує, звідки прийшов лист: woher. В українському перекладі стоять ті самі запитання: «куди» і «звідки»."
+      de: "Ein Umzug hat ein Ziel: wohin … gezogen ist. gekommen war nennt den Ort, an dem der Brief gestartet ist: woher."
+
+  - id: variant-c
+    outcomes: [veraenderung-beschreiben]
+    type: cloze
+    focus: relativ-wohin-woher
+    instruction:
+      en: "Fill in wo, wohin or woher."
+      ru: "Впишите wo, wohin или woher."
+      uk: "Впишіть wo, wohin або woher."
+      de: "Ergänze wo, wohin oder woher."
+    text: "Da, {{wo}} sonst Autos parken, steht diese Woche ein Zirkus. Im Mai war er noch in Prag, {{woher}} auch die beiden Clowns kommen."
+    translation:
+      en: "Where cars usually park there is a circus this week. In May it was still in Prague, where the two clowns come from too."
+      ru: "Там, где обычно стоят машины, на этой неделе цирк. В мае он был ещё в Праге, откуда родом и оба клоуна."
+      uk: "Там, де зазвичай стоять машини, цього тижня цирк. У травні він був ще в Празі, звідки родом і обидва клоуни."
+    explain:
+      en: "Cars park in a place: wo. The clowns come from Prague, that is their origin: woher … kommen. After the name of a town the question word is the normal choice."
+      ru: "Машины где-то стоят: wo. Клоуны родом из Праги, это происхождение: woher … kommen. После названия города обычно ставят вопросительное слово."
+      uk: "Машини десь стоять: wo. Клоуни родом із Праги, це походження: woher … kommen. Після назви міста зазвичай ставлять питальне слово."
+      de: "Autos parken an einem Ort: wo. Die Clowns stammen aus Prag, das ist ihre Herkunft: woher … kommen. Nach einem Städtenamen steht normalerweise das Fragewort."

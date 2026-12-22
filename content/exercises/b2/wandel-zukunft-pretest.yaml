@@ -1,0 +1,67 @@
+# B2.13 pretest: three guesses before the article, one per new competence of the unit that the
+# learner has to produce — the adverb of time, the second word beside werden, and how certain
+# a sentence with wohl is. Diagnostic generation only: untagged, never weakness evidence.
+topic: wandel-zukunft
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — dreimal raten"
+items:
+  - id: pre-mc-wird-abgerissen
+    outcomes: [veraenderung-beschreiben]
+    type: mc
+    prompt: "„Das alte Schwimmbad wird abgerissen.“ Was passiert mit dem Schwimmbad?"
+    options:
+      - "Es wird etwas abreißen."
+      - "Man reißt es ab."
+      - "Es ist schon weg."
+    correct: 1
+    translation:
+      en: "“The old swimming pool is being pulled down.” What is happening to the pool?"
+      ru: "«Старый бассейн сносят». Что происходит с бассейном?"
+      uk: "«Старий басейн зносять». Що відбувається з басейном?"
+    explain:
+      en: "abgerissen is a Partizip II, so wird forms the passive here: somebody pulls the pool down. For the future there would have to be an infinitive at the end. The chapter shows how to tell the uses of werden apart."
+      ru: "abgerissen — это Partizip II, поэтому wird здесь образует пассив: кто-то сносит бассейн. Для будущего времени в конце должен стоять инфинитив. Как различать значения werden, рассказано в главе."
+      uk: "abgerissen — це Partizip II, тому wird тут утворює пасив: хтось зносить басейн. Для майбутнього часу в кінці має стояти інфінітив. Як розрізняти значення werden, розказано в розділі."
+      de: "abgerissen ist ein Partizip II, also bildet wird hier das Passiv: Jemand reißt das Schwimmbad ab. Für die Zukunft müsste am Ende ein Infinitiv stehen. Das Kapitel zeigt, wie man die Verwendungen von werden unterscheidet."
+
+  - id: pre-mc-wohl
+    outcomes: [prognose-einschaetzen]
+    type: mc
+    prompt: "„Der Bus kommt heute wohl nicht mehr.“ Wie sicher ist die Person?"
+    options:
+      - "Sie weiß es genau, denn sie hat im Fahrplan nachgesehen."
+      - "Sie freut sich darüber."
+      - "Sie vermutet es."
+    correct: 2
+    translation:
+      en: "“The bus probably won't come any more today.” How sure is the person?"
+      ru: "«Автобус сегодня, видимо, уже не придёт». Насколько человек уверен?"
+      uk: "«Автобус сьогодні, мабуть, уже не приїде». Наскільки людина впевнена?"
+    explain:
+      en: "wohl turns a statement into a guess: probably. Without it the sentence would sound like a fact. The word has nothing to do with feeling well here."
+      ru: "wohl превращает утверждение в предположение: «видимо, наверное». Без него предложение звучало бы как факт. С хорошим самочувствием это слово здесь никак не связано."
+      uk: "wohl перетворює твердження на припущення: «мабуть, певно». Без нього речення звучало б як факт. З добрим самопочуттям це слово тут ніяк не пов'язане."
+      de: "wohl macht aus einer Aussage eine Vermutung: wahrscheinlich. Ohne das Wort würde der Satz wie eine Tatsache klingen. Mit dem Gefühl in sich wohlfühlen hat es hier nichts zu tun."
+
+  - id: pre-cloze-heutig
+    outcomes: [veraenderung-beschreiben]
+    type: cloze
+    instruction:
+      en: "The word in brackets is an adverb. What does it look like in front of the noun?"
+      ru: "Слово в скобках — наречие. Как оно выглядит перед существительным?"
+      uk: "Слово в дужках — прислівник. Який вигляд воно має перед іменником?"
+      de: "Das Wort in der Klammer ist ein Adverb. Wie sieht es vor dem Nomen aus?"
+    text: "Mein Großvater kannte das Internet nicht. Das {{heutige}} (heute) Leben wäre ihm viel zu schnell."
+    translation:
+      en: "My grandfather did not know the internet. Life today would be much too fast for him."
+      ru: "Мой дед не знал интернета. Сегодняшняя жизнь была бы для него слишком быстрой."
+      uk: "Мій дід не знав інтернету. Сьогоднішнє життя було б для нього надто швидким."
+    explain:
+      en: "heute becomes the adjective heutig, and after das it has the ending -e: das heutige Leben. Several other adverbs of time have such an adjective too; the chapter lists them."
+      ru: "Из heute получается прилагательное heutig, и после das у него окончание -e: das heutige Leben. Такие прилагательные есть и у других наречий времени, они собраны в главе."
+      uk: "Із heute виходить прикметник heutig, і після das він має закінчення -e: das heutige Leben. Такі прикметники є і в інших прислівників часу, їх зібрано в розділі."
+      de: "Aus heute wird das Adjektiv heutig, und nach das hat es die Endung -e: das heutige Leben. Auch andere Adverbien der Zeit haben so ein Adjektiv, das Kapitel nennt sie."

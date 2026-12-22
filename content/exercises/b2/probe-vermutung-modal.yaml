@@ -1,0 +1,96 @@
+# Delayed probe family 5 of 6, for vermutung-modal — ONE competence, receptive: understanding a
+# modal verb, or wird with Partizip II + haben, as a guess. Three parallel mc variants. The
+# unit teaches these forms for understanding only, so no variant asks the learner to write one.
+# In each variant one distractor is the first meaning of the verb (permission, duty, future)
+# and one takes the guess for a fact.
+#
+# Content fresh against the practice union: no tickets, no bridge, no train. A delivery, keys,
+# a restaurant.
+#
+# arming: the practice items on the same reading.
+topic: wandel-zukunft
+role: probe
+title:
+  en: "Delayed check — permission, duty or guess?"
+  ru: "Отложенная проверка — разрешение, обязанность или предположение?"
+  uk: "Відкладена перевірка — дозвіл, обов'язок чи припущення?"
+  de: "Späte Kontrolle — Erlaubnis, Pflicht oder Vermutung?"
+arming:
+  - b2/wandel-zukunft::mc-duerfte-karten
+  - b2/wandel-zukunft-produktion::mc-nachricht-bruecke
+  - b2/wandel-zukunft-produktion::match-vermutung-verspaetung
+items:
+  - id: variant-a
+    outcomes: [zukunftstext-verstehen]
+    type: mc
+    focus: vermutung-modal
+    instruction:
+      en: "What does the sentence say?"
+      ru: "Что говорится в предложении?"
+      uk: "Про що говорить речення?"
+      de: "Was sagt der Satz?"
+    prompt: "Eine Firma schreibt: „Ihr Paket dürfte morgen bei Ihnen ankommen.“"
+    options:
+      - "Das Paket kommt ganz sicher morgen."
+      - "Das Paket kommt wahrscheinlich morgen."
+      - "Der Kunde hat erlaubt, dass das Paket morgen kommt."
+    correct: 1
+    translation:
+      en: "A company writes: “Your parcel should reach you tomorrow.”"
+      ru: "Фирма пишет: «Ваша посылка, скорее всего, придёт завтра»."
+      uk: "Фірма пише: «Ваша посилка, найімовірніше, прийде завтра»."
+    explain:
+      en: "A parcel cannot be allowed to do anything, so dürfte means probably. If the company were certain, it would write: Ihr Paket kommt morgen an."
+      ru: "Посылке ничего нельзя разрешить, поэтому dürfte значит «скорее всего». Если бы фирма знала точно, она написала бы: Ihr Paket kommt morgen an."
+      uk: "Посилці нічого не можна дозволити, тому dürfte означає «найімовірніше». Якби фірма знала точно, вона написала б: Ihr Paket kommt morgen an."
+      de: "Einem Paket kann man nichts erlauben, also heißt dürfte hier wahrscheinlich. Wäre die Firma sicher, würde sie schreiben: Ihr Paket kommt morgen an."
+
+  - id: variant-b
+    outcomes: [zukunftstext-verstehen]
+    type: mc
+    focus: vermutung-modal
+    instruction:
+      en: "What does the sentence say?"
+      ru: "Что говорится в предложении?"
+      uk: "Про що говорить речення?"
+      de: "Was sagt der Satz?"
+    prompt: "Jens sucht seine Schlüssel. Seine Frau sagt: „Du wirst sie im Auto vergessen haben.“"
+    options:
+      - "Er soll die Schlüssel später im Auto lassen."
+      - "Sie hat die Schlüssel im Auto gesehen."
+      - "Sie vermutet, dass die Schlüssel im Auto liegen."
+    correct: 2
+    translation:
+      en: "Jens is looking for his keys. His wife says: “You'll have left them in the car.”"
+      ru: "Йенс ищет ключи. Жена говорит: «Ты, наверное, забыл их в машине»."
+      uk: "Єнс шукає ключі. Дружина каже: «Ти, мабуть, забув їх у машині»."
+    explain:
+      en: "wirst … vergessen haben looks like the future, but it is a guess about something that is already over: he has probably forgotten them there. She has not seen them; then she would say: Sie liegen im Auto."
+      ru: "wirst … vergessen haben похоже на будущее, но это догадка о прошлом: скорее всего, он их там забыл. Сама она ключей не видела, иначе сказала бы: Sie liegen im Auto."
+      uk: "wirst … vergessen haben схоже на майбутнє, але це здогад про минуле: найімовірніше, він їх там забув. Сама вона ключів не бачила, інакше сказала б: Sie liegen im Auto."
+      de: "wirst … vergessen haben sieht aus wie Zukunft, ist aber eine Vermutung über etwas, was schon vorbei ist: Wahrscheinlich hat er sie dort vergessen. Gesehen hat sie die Schlüssel nicht, sonst würde sie sagen: Sie liegen im Auto."
+
+  - id: variant-c
+    outcomes: [zukunftstext-verstehen]
+    type: mc
+    focus: vermutung-modal
+    instruction:
+      en: "What does the sentence say?"
+      ru: "Что говорится в предложении?"
+      uk: "Про що говорить речення?"
+      de: "Was sagt der Satz?"
+    prompt: "Zwei Freunde sind hungrig. Einer sagt: „Es ist erst neun, das Restaurant müsste noch geöffnet sein.“"
+    options:
+      - "Er geht davon aus, dass das Restaurant geöffnet ist."
+      - "Er verlangt, dass das Restaurant länger öffnet."
+      - "Er hat angerufen und weiß, dass es geöffnet ist."
+    correct: 0
+    translation:
+      en: "Two friends are hungry. One says: “It's only nine, the restaurant should still be open.”"
+      ru: "Двое друзей проголодались. Один говорит: «Сейчас только девять, ресторан ещё должен быть открыт»."
+      uk: "Двоє друзів зголодніли. Один каже: «Зараз лише дев'ята, ресторан ще має бути відчинений»."
+    explain:
+      en: "müsste draws a conclusion here: it is only nine, so in all likelihood the place is open. He demands nothing from the restaurant, and he has not checked either."
+      ru: "müsste здесь — вывод: сейчас только девять, значит, скорее всего, открыто. Он ничего от ресторана не требует, но и не проверял."
+      uk: "müsste тут — висновок: зараз лише дев'ята, отже, найімовірніше, відчинено. Він нічого від ресторану не вимагає, але й не перевіряв."
+      de: "müsste zieht hier einen Schluss: Es ist erst neun, also ist sehr wahrscheinlich offen. Er verlangt nichts vom Restaurant, aber nachgesehen hat er auch nicht."
