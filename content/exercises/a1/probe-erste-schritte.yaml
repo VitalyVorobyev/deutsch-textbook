@@ -27,7 +27,7 @@ items:
   - id: variant-a
     outcomes: [erste-sich-vorstellen]
     type: translate
-    revision: 2
+    revision: 3
     instruction:
       en: Translate into German.
       ru: Переведите на немецкий.
@@ -39,12 +39,14 @@ items:
     accept:
       - "Mein Name ist Sofia. Ich komme aus Italien und ich spreche Italienisch."
       - "Ich heiße Sofia. Ich komme aus Italien und spreche Italienisch."
+      - "Mein Name ist Sofia. Ich komme aus Italien und spreche Italienisch."
     explain:
-      en: "A German introduction rests on three fixed chunks: ich heiße + name, ich komme aus + country, ich spreche + language. After aus the country takes no article (aus Italien), and the language is a bare capitalized noun."
-      ru: "Немецкое представление держится на трёх устойчивых формулах: ich heiße + имя, ich komme aus + страна, ich spreche + язык. После aus страна стоит без артикля (aus Italien), название языка тоже идёт без артикля и пишется с большой буквы."
-      uk: "Німецьке представлення тримається на трьох сталих формулах: ich heiße + ім'я, ich komme aus + країна, ich spreche + мова. Після aus країна стоїть без артикля (aus Italien), назва мови теж без артикля і з великої літери."
+      en: 'Countries like Italien and names of languages have no article here: Ich komme aus Italien. Ich spreche Italienisch. Both are written with a capital letter.'
+      ru: 'Здесь нет артикля ни перед страной, ни перед языком: aus Italien, Italienisch. Оба слова пишутся с заглавной буквы.'
+      uk: 'Тут немає артикля ні перед країною, ні перед мовою: aus Italien, Italienisch. Обидва слова пишуться з великої літери.'
 
   - id: variant-b
+    revision: 2
     outcomes: [erste-sich-vorstellen]
     type: translate
     instruction:
@@ -57,15 +59,21 @@ items:
     answer: "Hallo! Ich heiße Marta. Ich komme aus Spanien und ich wohne in Hamburg."
     accept:
       - "Hallo! Mein Name ist Marta. Ich komme aus Spanien und ich wohne in Hamburg."
+      - "Hallo! Ich heiße Marta. Ich komme aus Spanien und ich lebe in Hamburg."
+      - "Hallo! Ich heiße Marta. Ich komme aus Spanien und wohne in Hamburg."
+      - "Hallo! Ich heiße Marta. Ich komme aus Spanien und lebe in Hamburg."
+      - "Hallo! Mein Name ist Marta. Ich komme aus Spanien und ich lebe in Hamburg."
+      - "Hallo! Mein Name ist Marta. Ich komme aus Spanien und wohne in Hamburg."
+      - "Hallo! Mein Name ist Marta. Ich komme aus Spanien und lebe in Hamburg."
     explain:
-      en: "Where you are from and where you live are two different chunks: kommen aus + country (ich komme aus Spanien) and wohnen in + town (ich wohne in Hamburg). Both prepositions are fixed parts of the chunk, and the country stands with no article."
-      ru: "Откуда вы родом и где вы живёте — две разные формулы: kommen aus + страна (ich komme aus Spanien) и wohnen in + город (ich wohne in Hamburg). Предлог входит в формулу и не выбирается заново, а страна стоит без артикля. По-русски здесь «из» и «в», но опираться нужно на немецкую формулу, а не на русский предлог."
-      uk: "Звідки ви родом і де ви живете — дві різні формули: kommen aus + країна (ich komme aus Spanien) і wohnen in + місто (ich wohne in Hamburg). Прийменник — частина формули, його не добирають щоразу, а країна стоїть без артикля. Українською тут «з» і «в», але спиратися треба на німецьку формулу, а не на український прийменник."
+      en: 'You come aus a country and live in a city: Ich komme aus Spanien. Ich wohne in Hamburg. Neither name needs an article.'
+      ru: 'Откуда вы, говорят с aus: Ich komme aus Spanien. Где вы живёте, говорят с in: Ich wohne in Hamburg. Артикля здесь нет.'
+      uk: 'Звідки ви, кажуть з aus: Ich komme aus Spanien. Де ви живете, кажуть з in: Ich wohne in Hamburg. Артикля тут немає.'
 
   - id: variant-c
     outcomes: [erste-sich-vorstellen]
     type: translate
-    revision: 2
+    revision: 3
     instruction:
       en: Translate into German.
       ru: Переведите на немецкий.
@@ -78,7 +86,11 @@ items:
       - "Guten Morgen! Mein Name ist Viktor. Ich wohne in Wien und ich lerne Deutsch."
       - "Guten Morgen! Ich heiße Viktor. Ich wohne in Wien und lerne Deutsch."
       - "Guten Morgen! Mein Name ist Viktor. Ich wohne in Wien und lerne Deutsch."
+      - "Guten Morgen! Ich heiße Viktor. Ich lebe in Wien und ich lerne Deutsch."
+      - "Guten Morgen! Ich heiße Viktor. Ich lebe in Wien und lerne Deutsch."
+      - "Guten Morgen! Mein Name ist Viktor. Ich lebe in Wien und ich lerne Deutsch."
+      - "Guten Morgen! Mein Name ist Viktor. Ich lebe in Wien und lerne Deutsch."
     explain:
-      en: "Two different chunks of the same introduction: wohnen takes in + the city you live in (ich wohne in Wien), and lernen names what you are studying (ich lerne Deutsch). Present tense covers both — German has no separate continuous form."
-      ru: "Две другие формулы того же представления: wohnen требует in + город (ich wohne in Wien), а lernen называет то, что вы изучаете (ich lerne Deutsch). Обе — в настоящем времени: отдельной формы «продолженного» времени в немецком нет."
-      uk: "Дві інші формули того самого представлення: wohnen вимагає in + місто (ich wohne in Wien), а lernen називає те, що ви вивчаєте (ich lerne Deutsch). Обидві — в теперішньому часі: окремої «тривалої» форми в німецькій немає."
+      en: 'German has one present tense: ich lerne Deutsch means both "I learn" and "I am learning German". A city comes after in: in Wien.'
+      ru: 'Где вы живёте, говорят с предлогом in: in Wien. С ich глагол оканчивается на -e: ich wohne, ich lerne.'
+      uk: 'Де ви живете, кажуть з прийменником in: in Wien. З ich дієслово закінчується на -e: ich wohne, ich lerne.'

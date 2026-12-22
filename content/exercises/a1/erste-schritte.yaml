@@ -12,13 +12,14 @@ items:
     options: ["Guten Tag!", "Tschüs!", "Gute Nacht!"]
     correct: 0
     translation: { en: "You are speaking with an employee at the citizens' office.", ru: "Вы разговариваете с сотрудницей ведомства.", uk: "Ви розмовляєте зі співробітницею відомства." }
-    explain: { en: "Guten Tag is the neutral formal greeting.", ru: "Guten Tag — нейтральное официальное приветствие.", uk: "Guten Tag — нейтральне офіційне вітання." }
+    explain: { en: 'Guten Tag is the polite greeting during the day. Tschüs is said when you leave, Gute Nacht before going to bed.', ru: 'Guten Tag — вежливое приветствие днём. Tschüs говорят на прощание, а Gute Nacht — перед сном.', uk: 'Guten Tag — ввічливе вітання вдень. Tschüs кажуть на прощання, а Gute Nacht — перед сном.' }
   - id: cloze-intro
+    revision: 2
     outcomes: [erste-sich-vorstellen]
     type: cloze
-    text: "Guten Tag. Ich {{heiße}} Amir und ich {{komme}} aus Syrien."
+    text: "Guten Tag. Ich {{heiße|bin}} Amir und ich {{komme|bin}} aus Syrien."
     translation: { en: "Hello. My name is Amir and I come from Syria.", ru: "Добрый день. Меня зовут Амир, я из Сирии.", uk: "Добрий день. Мене звати Амір, я з Сирії." }
-    explain: { en: "Use heiße for the name and komme aus for origin.", ru: "Для имени используется heiße, для происхождения — komme aus.", uk: "Для імені вживається heiße, для походження — komme aus." }
+    explain: { en: 'Say your name with ich heiße and your country with ich komme aus. Ich bin is also correct in both places.', ru: 'Имя называют с ich heiße, а страну — с ich komme aus. В обоих случаях можно сказать и ich bin.', uk: 'Ім''я називають з ich heiße, а країну — з ich komme aus. В обох випадках можна сказати й ich bin.' }
   - id: match-numbers
     outcomes: [erste-zahlen-verstehen]
     type: match
@@ -27,14 +28,15 @@ items:
       - { left: "5", right: "fünf" }
       - { left: "8", right: "acht" }
       - { left: "0", right: "null" }
-    explain: { en: "These digits are often heard in telephone numbers.", ru: "Эти цифры часто встречаются в номерах телефонов.", uk: "Ці цифри часто трапляються в номерах телефонів." }
+    explain: { en: 'In German a phone number is usually said digit by digit. On the phone people often say zwo instead of zwei, because zwei sounds like drei.', ru: 'Номер телефона по-немецки обычно называют по одной цифре. Вместо zwei по телефону часто говорят zwo, чтобы не спутать с drei.', uk: 'Номер телефону німецькою зазвичай називають по одній цифрі. Замість zwei телефоном часто кажуть zwo, щоб не сплутати з drei.' }
   - id: order-question
     outcomes: [erste-sich-vorstellen]
     type: order
     words: ["Wie", "heißen", "Sie", "?"]
     translation: { en: "What is your name? (formal)", ru: "Как вас зовут? (вежливая форма)", uk: "Як вас звати? (ввічлива форма)" }
-    explain: { en: "In this question the W-word comes first, then the verb: Wie heißen Sie?", ru: "Сначала вопросительное слово, затем глагол: Wie heißen Sie?", uk: "Спершу питальне слово, потім дієслово: Wie heißen Sie?" }
+    explain: { en: 'The question word comes first and the verb straight after it: Wie heißen Sie?', ru: 'Сначала стоит вопросительное слово, сразу за ним глагол: Wie heißen Sie?', uk: 'Спочатку стоїть питальне слово, одразу за ним дієслово: Wie heißen Sie?' }
   - id: translate-language
+    revision: 2
     outcomes: [erste-sich-vorstellen]
     type: translate
     prompt_en: "I speak Russian and a little German."
@@ -43,8 +45,9 @@ items:
     answer: "Ich spreche Russisch und ein bisschen Deutsch."
     accept:
       - "Ich spreche Russisch und ein wenig Deutsch."
+      - "Ich spreche Russisch und etwas Deutsch."
     key_tokens: ["spreche", "Russisch", "Deutsch"]
-    explain: { en: "Language names are capitalized: Russisch, Deutsch.", ru: "Названия языков пишутся с заглавной буквы: Russisch, Deutsch.", uk: "Назви мов пишуться з великої літери: Russisch, Deutsch." }
+    explain: { en: 'Names of languages are written with a capital letter and need no article here: Ich spreche Russisch.', ru: 'Названия языков пишутся с заглавной буквы: Russisch, Deutsch. Артикль после sprechen не нужен.', uk: 'Назви мов пишуться з великої літери: Russisch, Deutsch. Артикль після sprechen не потрібен.' }
   - id: cloze-spell
     # revision 2: the name being spelled was printed in the sentence, so every gap answered itself.
     # Now the letters are given by name and the learner writes the name they spell.
@@ -53,7 +56,7 @@ items:
     type: cloze
     instruction: { en: "Write the surname Klara spells out.", ru: "Напишите фамилию, которую Klara диктует по буквам.", uk: "Напишіть прізвище, яке Klara диктує по літерах." }
     text: "— Wie heißen Sie? — Klara {{Vogel}}. Ich buchstabiere: Vau – O – Ge – E – El."
-    explain: { en: "Vau is V, Ge is G, El is L: V-o-g-e-l. A surname starts with a capital letter.", ru: "Vau — это V, Ge — G, El — L: V-o-g-e-l. Фамилия пишется с большой буквы.", uk: "Vau — це V, Ge — G, El — L: V-o-g-e-l. Прізвище пишеться з великої літери." }
+    explain: { en: 'Vau is the letter V, Ge is G and El is L: Vogel. A surname starts with a capital letter.', ru: 'Vau — это буква V, Ge — G, El — L. Получается Vogel. Фамилия пишется с заглавной буквы.', uk: 'Vau — це літера V, Ge — G, El — L. Виходить Vogel. Прізвище пишеться з великої літери.' }
   - id: audio-phone
     outcomes: [erste-zahlen-verstehen]
     type: audio-comprehension
@@ -68,7 +71,7 @@ items:
     options: ["sieben", "drei", "neun"]
     correct: 0
     translation: { en: "Which digit comes after five?", ru: "Какая цифра идёт после пяти?", uk: "Яка цифра йде після п'яти?" }
-    explain: { en: "The number begins null – eins – fünf – sieben.", ru: "Номер начинается: null – eins – fünf – sieben.", uk: "Номер починається: null – eins – fünf – sieben." }
+    explain: { en: 'The number begins null – eins – fünf – sieben, so sieben comes after fünf.', ru: 'Номер начинается так: null – eins – fünf – sieben. После fünf идёт sieben.', uk: 'Номер починається так: null – eins – fünf – sieben. Після fünf іде sieben.' }
   - id: mc-email
     # revision 2: the question named the answer (den Punkt).
     revision: 2
@@ -78,7 +81,7 @@ items:
     options: ["Punkt", "Komma", "Strich"]
     correct: 0
     translation: { en: "What do you say between example and de?", ru: "Что говорят между example и de?", uk: "Що кажуть між example і de?" }
-    explain: { en: "A dot in an email address is Punkt.", ru: "Точка в электронном адресе — Punkt.", uk: "Крапка в електронній адресі — Punkt." }
+    explain: { en: 'The dot in an email address is read as Punkt. Komma is a comma, and Strich is a line or dash.', ru: 'Точка в электронном адресе читается Punkt. Komma — это запятая, а Strich — чёрточка.', uk: 'Крапка в електронній адресі читається Punkt. Komma — це кома, а Strich — риска.' }
   - id: write-profile
     outcomes: [erste-sich-vorstellen]
     type: write
@@ -91,7 +94,7 @@ items:
     min_words: 10
     model_answer: "Ich heiße Olga. Ich komme aus Lettland und wohne in Berlin. Ich spreche Russisch und Deutsch."
     model_translation: { en: "My name is Olga. I come from Latvia and live in Berlin. I speak Russian and German.", ru: "Меня зовут Ольга. Я из Латвии и живу в Берлине. Я говорю по-русски и по-немецки.", uk: "Мене звати Ольга. Я з Латвії, живу в Берліні. Я розмовляю російською та німецькою." }
-    explain: { en: "Use one clear sentence for name, origin/home and language.", ru: "Используйте по одному ясному предложению для имени, страны/места жительства и языка.", uk: "На ім'я, країну чи місто та мову — по одному простому реченню." }
+    explain: { en: 'Three short sentences are enough: Ich heiße … Ich komme aus … Ich spreche …', ru: 'Достаточно трёх коротких предложений: Ich heiße … Ich komme aus … Ich spreche …', uk: 'Досить трьох коротких речень: Ich heiße … Ich komme aus … Ich spreche …' }
   - id: speak-introduction
     outcomes: [erste-sich-vorstellen]
     type: speak
@@ -104,11 +107,12 @@ items:
       - { en: "I named at least one language.", ru: "Я назвал(а) хотя бы один язык.", uk: "Я назвав/назвала принаймні одну мову." }
     model_answer: "Guten Tag! Ich heiße Olga. Ich komme aus Lettland und wohne in Berlin. Ich spreche Russisch und ein bisschen Deutsch."
     model_translation: { en: "Hello! My name is Olga. I come from Latvia and live in Berlin. I speak Russian and a little German.", ru: "Добрый день! Меня зовут Ольга. Я из Латвии и живу в Берлине. Я говорю по-русски и немного по-немецки.", uk: "Добрий день! Мене звати Ольга. Я з Латвії, живу в Берліні. Я розмовляю російською і трохи німецькою." }
-    explain: { en: "A short introduction is built from reusable chunks: Ich heiße …, ich komme aus …, ich wohne in …, ich spreche …", ru: "Короткое представление строится из готовых связок: Ich heiße …, ich komme aus …, ich wohne in …, ich spreche …", uk: "Коротке представлення складається з готових формул: Ich heiße …, ich komme aus …, ich wohne in …, ich spreche …" }
+    explain: { en: 'Learn these beginnings by heart and add your own details: Ich heiße …, ich komme aus …, ich wohne in …, ich spreche …', ru: 'Выучите эти начала фраз и подставляйте свои данные: Ich heiße …, ich komme aus …, ich wohne in …, ich spreche …', uk: 'Вивчіть ці початки фраз і підставляйте свої дані: Ich heiße …, ich komme aus …, ich wohne in …, ich spreche …' }
 
   # Untagged on purpose: erste-schritte comes before any focus tag is introduced, and an
   # introduction is formulaic language — a reusable chunk, not one confusion to drill.
   - id: uebersetzen-wohne-berlin
+    revision: 2
     outcomes: [erste-sich-vorstellen]
     type: translate
     instruction:
@@ -121,11 +125,21 @@ items:
     answer: "Ich wohne in Berlin und ich spreche ein bisschen Deutsch."
     accept:
       - "Ich wohne in Berlin und spreche ein bisschen Deutsch."
+      - "Ich wohne in Berlin und ich spreche ein wenig Deutsch."
+      - "Ich wohne in Berlin und ich spreche etwas Deutsch."
+      - "Ich wohne in Berlin und spreche ein wenig Deutsch."
+      - "Ich wohne in Berlin und spreche etwas Deutsch."
+      - "Ich lebe in Berlin und ich spreche ein bisschen Deutsch."
+      - "Ich lebe in Berlin und ich spreche ein wenig Deutsch."
+      - "Ich lebe in Berlin und ich spreche etwas Deutsch."
+      - "Ich lebe in Berlin und spreche ein bisschen Deutsch."
+      - "Ich lebe in Berlin und spreche ein wenig Deutsch."
+      - "Ich lebe in Berlin und spreche etwas Deutsch."
     key_tokens: ["wohne", "Berlin", "spreche", "Deutsch"]
     explain:
-      en: "Both verbs take the ich-ending -e: wohne, spreche. ein bisschen is a fixed chunk — learn it whole."
-      ru: "Оба глагола получают окончание 1-го лица -e: wohne, spreche. ein bisschen — устойчивое сочетание, запоминается целиком."
-      uk: "Обидва дієслова мають закінчення 1-ї особи -e: wohne, spreche. ein bisschen — стала сполука, запам'ятовуйте її цілком."
+      en: 'With ich the verb ends in -e: ich wohne, ich spreche. "A little" is ein bisschen; it does not change its form.'
+      ru: 'С ich глагол оканчивается на -e: ich wohne, ich spreche. «Немного» — это ein bisschen, форма всегда одна.'
+      uk: 'З ich дієслово закінчується на -e: ich wohne, ich spreche. «Трохи» — це ein bisschen, форма завжди одна.'
 
   - id: cloze-vorstellung-chunks
     revision: 2
@@ -137,6 +151,6 @@ items:
       uk: Заповніть пропуски.
     text: "Ich {{heiße}} Marek. (heißen) Ich {{komme}} aus Polen. (kommen) Ich {{bin}} Ingenieur."
     explain:
-      en: "Three chunks that carry every introduction: ich heiße + name, ich komme aus + country, ich bin + profession (no article)."
-      ru: "Три связки, на которых держится любое представление: ich heiße + имя, ich komme aus + страна, ich bin + профессия (без артикля)."
-      uk: "Три формули, на яких тримається будь-яке представлення: ich heiße + ім'я, ich komme aus + країна, ich bin + професія (без артикля)."
+      en: 'Ich heiße is followed by your name and ich komme aus by your country. Before a job there is no article: Ich bin Ingenieur.'
+      ru: 'После ich heiße называют имя, после ich komme aus — страну. Перед профессией артикля нет: Ich bin Ingenieur.'
+      uk: 'Після ich heiße називають ім''я, після ich komme aus — країну. Перед професією артикля немає: Ich bin Ingenieur.'

@@ -9,29 +9,29 @@ items:
     outcomes: [praesens-koordination]
     type: translate
     focus: koordination-position-null
-    instruction: {en: "Join the two facts with und.", ru: "Соедините два факта с und.", uk: "Поєднайте два факти з und."}
+    instruction: {en: 'Translate into German. Join the two sentences with und.', ru: 'Переведите на немецкий. Соедините два предложения союзом und.', uk: 'Перекладіть німецькою. З''єднайте два речення сполучником und.'}
     prompt_en: "I work in Bonn, and my wife works in Cologne."
     prompt_ru: "Я работаю в Бонне, а моя жена работает в Кёльне."
     prompt_uk: "Я працюю в Бонні, а моя дружина працює в Кельні."
     answer: "Ich arbeite in Bonn, und meine Frau arbeitet in Köln."
     key_tokens: ["und", "Frau", "arbeitet"]
-    explain: {en: "und joins two complete V2 clauses. The second subject still comes before its verb: meine Frau arbeitet.", ru: "und соединяет два полных предложения с V2. Во второй части подлежащее остаётся перед глаголом: meine Frau arbeitet.", uk: "und поєднує два повні речення з V2. У другій частині підмет лишається перед дієсловом: meine Frau arbeitet."}
+    explain: {en: 'Und does not change the word order. After it comes the subject and then the verb: und meine Frau arbeitet in Köln.', ru: 'Und не меняет порядок слов. После него идёт подлежащее, а потом глагол: und meine Frau arbeitet in Köln.', uk: 'Und не змінює порядку слів. Після нього йде підмет, а потім дієслово: und meine Frau arbeitet in Köln.'}
   - id: translate-aber-wetter
     outcomes: [praesens-koordination]
     type: translate
     focus: koordination-position-null
-    instruction: {en: "Express the contrast with aber.", ru: "Передайте противопоставление с aber.", uk: "Передайте протиставлення з aber."}
+    instruction: {en: 'Translate into German. Use aber.', ru: 'Переведите на немецкий. Используйте aber.', uk: 'Перекладіть німецькою. Вживайте aber.'}
     prompt_en: "It is cold, but the sun is shining."
     prompt_ru: "Холодно, но светит солнце."
     prompt_uk: "Холодно, але світить сонце."
     answer: "Es ist kalt, aber die Sonne scheint."
     key_tokens: ["aber", "Sonne", "scheint"]
-    explain: {en: "The contrast does not trigger inversion: aber | die Sonne | scheint.", ru: "Противопоставление не вызывает инверсию: aber | die Sonne | scheint.", uk: "Протиставлення не викликає інверсії: aber | die Sonne | scheint."}
+    explain: {en: 'Aber does not change the word order. After it comes the subject and then the verb: aber die Sonne scheint.', ru: 'Aber не меняет порядок слов. После него идёт подлежащее, а потом глагол: aber die Sonne scheint. В русском предложении порядок другой.', uk: 'Aber не змінює порядку слів. Після нього йде підмет, а потім дієслово: aber die Sonne scheint. В українському реченні порядок інший.'}
   - id: cloze-denn-grund
     revision: 2
     outcomes: [praesens-koordination]
     type: cloze
     focus: koordination-position-null
-    instruction: {en: "Complete the reason with the finite verb.", ru: "Дополните причину спрягаемым глаголом.", uk: "Доповніть причину відмінюваним дієсловом."}
+    instruction: {en: 'Fill in the right form of the verb in brackets.', ru: 'Вставьте глагол в скобках в нужной форме.', uk: 'Вставте дієслово в дужках у потрібній формі.'}
     text: "Wir gehen zu Fuß, denn der Bus {{kommt}} heute nicht. (kommen)"
-    explain: {en: "After denn, the subject der Bus is followed by the V2 verb kommt.", ru: "После denn за подлежащим der Bus следует глагол в позиции 2: kommt.", uk: "Після denn за підметом der Bus іде дієслово в позиції 2: kommt."}
+    explain: {en: 'After denn the word order is the same as in a simple sentence: Der Bus kommt heute nicht. With der Bus the ending is -t.', ru: 'После denn порядок слов такой же, как в простом предложении: Der Bus kommt heute nicht. С der Bus окончание -t.', uk: 'Після denn порядок слів такий самий, як у простому реченні: Der Bus kommt heute nicht. З der Bus закінчення -t.'}

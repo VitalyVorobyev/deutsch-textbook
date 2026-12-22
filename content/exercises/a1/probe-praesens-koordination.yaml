@@ -10,21 +10,24 @@ arming:
   - a1/praesens-wortstellung-koordination-transfer::translate-denn-neuer-kontext
 items:
   - id: variant-a
+    revision: 2
     outcomes: [praesens-koordination]
     type: translate
     focus: koordination-position-null
-    instruction: {en: "Translate with denn.", ru: "Переведите с denn.", uk: "Перекладіть з denn."}
+    instruction: {en: 'Translate into German. Use denn.', ru: 'Переведите на немецкий. Используйте denn.', uk: 'Перекладіть німецькою. Вживайте denn.'}
     prompt_en: "Mia is staying home because she is ill."
     prompt_ru: "Миа остаётся дома, потому что она больна."
     prompt_uk: "Міа лишається вдома, бо вона хвора."
     answer: "Mia bleibt zu Hause, denn sie ist krank."
     key_tokens: ["denn", "sie", "ist"]
-    explain: {en: "denn introduces a complete main clause: sie ist krank. The subject stays before the verb.", ru: "denn вводит полное главное предложение: sie ist krank. Подлежащее остаётся перед глаголом.", uk: "denn вводить повне головне речення: sie ist krank. Підмет лишається перед дієсловом."}
+    accept:
+      - "Mia bleibt zuhause, denn sie ist krank."
+    explain: {en: 'After denn comes the subject and then the verb: denn sie ist krank. The verb does not go to the end.', ru: 'После denn идёт подлежащее, потом глагол: denn sie ist krank. Глагол ist пропустить нельзя.', uk: 'Після denn іде підмет, потім дієслово: denn sie ist krank. Дієслово ist пропустити не можна.'}
   - id: variant-b
     outcomes: [praesens-koordination]
     type: translate
     focus: koordination-position-null
-    instruction: {en: "Translate with aber.", ru: "Переведите с aber.", uk: "Перекладіть з aber."}
+    instruction: {en: 'Translate into German. Use aber.', ru: 'Переведите на немецкий. Используйте aber.', uk: 'Перекладіть німецькою. Вживайте aber.'}
     prompt_en: "The shop is open, but the café is closed."
     prompt_ru: "Магазин открыт, но кафе закрыто."
     prompt_uk: "Магазин відкритий, але кафе зачинене."
@@ -33,12 +36,12 @@ items:
     accept: ["Der Laden ist offen, aber das Café ist geschlossen.", "Das Geschäft ist geöffnet, aber das Café ist geschlossen.", "Der Laden ist geöffnet, aber das Café ist geschlossen."]
     key_tokens: ["aber", "Café", "geschlossen"]
     revision: 2
-    explain: {en: "aber adds the intact clause das Café ist geschlossen. It changes the relation, not the clause frame.", ru: "aber добавляет неизменённую часть das Café ist geschlossen. Меняется отношение между частями, не их каркас.", uk: "aber додає незмінену частину das Café ist geschlossen. Змінюється відношення між частинами, не їхній каркас."}
+    explain: {en: 'Aber does not change the word order: first das Café, then ist, then geschlossen.', ru: 'Aber не меняет порядок слов: сначала das Café, потом ist, потом geschlossen. Пропустить ist нельзя.', uk: 'Aber не змінює порядку слів: спочатку das Café, потім ist, потім geschlossen. Пропустити ist не можна.'}
   - id: variant-c
     outcomes: [praesens-koordination]
     type: translate
     focus: koordination-position-null
-    instruction: {en: "Translate the alternative with oder.", ru: "Переведите альтернативу с oder.", uk: "Перекладіть альтернативу з oder."}
+    instruction: {en: 'Translate into German. Use oder. You are talking to a friend.', ru: 'Переведите на немецкий. Используйте oder. Вы говорите с другом.', uk: 'Перекладіть німецькою. Вживайте oder. Ви говорите з другом.'}
     prompt_en: "Are you coming with us, or are you working today?"
     prompt_ru: "Ты идёшь с нами или сегодня работаешь?"
     prompt_uk: "Ти йдеш із нами чи сьогодні працюєш?"
@@ -46,5 +49,5 @@ items:
     # «с нами» may be said: mit uns, with or without the separable mit closing the clause.
     accept: ["Kommst du mit uns, oder arbeitest du heute?", "Kommst du mit uns mit, oder arbeitest du heute?"]
     key_tokens: ["oder", "arbeitest"]
-    revision: 2
-    explain: {en: "Both halves are yes/no questions and each begins with its verb: Kommst du …? Arbeitest du …? oder only joins them.", ru: "Обе части — общие вопросы, и каждая начинается с глагола: Kommst du …? Arbeitest du …? oder только соединяет их.", uk: "Обидві частини — загальні питання, і кожна починається з дієслова: Kommst du …? Arbeitest du …? oder лише поєднує їх."}
+    revision: 3
+    explain: {en: 'Both parts are yes/no questions, so each begins with its verb: Kommst du mit, oder arbeitest du heute?', ru: 'Обе части — вопросы, и каждый начинается с глагола: Kommst du mit, oder arbeitest du heute?', uk: 'Обидві частини — питання, і кожне починається з дієслова: Kommst du mit, oder arbeitest du heute?'}

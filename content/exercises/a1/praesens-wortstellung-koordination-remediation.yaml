@@ -9,28 +9,29 @@ items:
     outcomes: [praesens-koordination]
     type: cloze
     focus: koordination-position-null
-    instruction: {en: "Complete the intact second clause.", ru: "Дополните неизменную вторую часть.", uk: "Доповніть незмінену другу частину."}
+    instruction: {en: 'Fill in the subject of the second sentence.', ru: 'Вставьте подлежащее второго предложения.', uk: 'Вставте підмет другого речення.'}
     text: "Das Zimmer ist klein, aber {{es}} ist hell."
-    explain: {en: "aber is outside the clause frame; the second clause still begins with its subject es.", ru: "aber находится вне каркаса предложения; вторая часть по-прежнему начинается с подлежащего es.", uk: "aber перебуває поза каркасом речення; друга частина й далі починається з підмета es."}
+    explain: {en: 'The room is das Zimmer, so the pronoun is es. After aber the subject comes first and then the verb: aber es ist hell.', ru: '«Комната» по-немецки das Zimmer, поэтому нужно es. После aber сначала стоит подлежащее, потом глагол: aber es ist hell.', uk: '«Кімната» німецькою das Zimmer, тому потрібне es. Після aber спочатку стоїть підмет, потім дієслово: aber es ist hell.'}
   - id: translate-oder-termin
+    revision: 2
     outcomes: [praesens-koordination]
     type: translate
     focus: koordination-position-null
-    instruction: {en: "Translate the choice with oder.", ru: "Переведите выбор с oder.", uk: "Перекладіть вибір з oder."}
+    instruction: {en: 'Translate into German. Use oder. You are talking to a friend.', ru: 'Переведите на немецкий. Используйте oder. Вы говорите с другом.', uk: 'Перекладіть німецькою. Вживайте oder. Ви говорите з другом.'}
     prompt_en: "Are you coming on Monday, or do you have no time?"
     prompt_ru: "Ты придёшь в понедельник или у тебя нет времени?"
     prompt_uk: "Ти прийдеш у понеділок чи не маєш часу?"
     answer: "Kommst du am Montag, oder hast du keine Zeit?"
     key_tokens: ["oder", "hast"]
-    explain: {en: "Both halves are yes/no questions and keep verb-first order. oder only links them.", ru: "Обе части — общие вопросы и сохраняют порядок с глаголом в начале. oder только соединяет их.", uk: "Обидві частини — загальні питання й зберігають порядок із дієсловом на початку. oder лише поєднує їх."}
+    explain: {en: 'Both parts are yes/no questions, so each begins with the verb: Kommst du …, oder hast du …? Oder only joins them.', ru: 'Обе части — вопросы без вопросительного слова, поэтому каждая начинается с глагола: Kommst du …, oder hast du …? Oder только соединяет их.', uk: 'Обидві частини — питання без питального слова, тому кожна починається з дієслова: Kommst du …, oder hast du …? Oder лише з''єднує їх.'}
   - id: translate-denn-muede
     outcomes: [praesens-koordination]
     type: translate
     focus: koordination-position-null
-    instruction: {en: "Give the reason with denn.", ru: "Назовите причину с denn.", uk: "Назвіть причину з denn."}
+    instruction: {en: 'Translate into German. Use denn.', ru: 'Переведите на немецкий. Используйте denn.', uk: 'Перекладіть німецькою. Вживайте denn.'}
     prompt_en: "I am going home because I am tired."
     prompt_ru: "Я иду домой, потому что устал."
     prompt_uk: "Я йду додому, бо втомився."
     answer: "Ich gehe nach Hause, denn ich bin müde."
     key_tokens: ["denn", "bin"]
-    explain: {en: "denn introduces the main clause ich bin müde, not a verb-final clause.", ru: "denn вводит главное предложение ich bin müde, а не придаточное с глаголом в конце.", uk: "denn вводить головне речення ich bin müde, а не підрядне з дієсловом у кінці."}
+    explain: {en: 'After denn the word order is normal: subject, then verb. So it is denn ich bin müde, and the verb does not go to the end.', ru: 'После denn порядок слов обычный: подлежащее, потом глагол. Поэтому denn ich bin müde, глагол в конец не уходит.', uk: 'Після denn порядок слів звичайний: підмет, потім дієслово. Тому denn ich bin müde, дієслово в кінець не йде.'}
