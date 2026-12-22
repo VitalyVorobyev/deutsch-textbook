@@ -13,7 +13,7 @@ items:
     prompt: "Ich brauche ___ Tomaten."
     options: ["ein paar", "wenig", "ein Paar"]
     correct: 0
-    explain: {en: "Tomaten are countable and plural; ein paar reports a neutral small number. wenig needs a non-count amount, while ein Paar names a pair as one unit.", ru: "Tomaten — счётное Plural; ein paar нейтрально называет небольшое число. wenig требует неисчисляемого количества, ein Paar означает пару как единицу.", uk: "Tomaten — злічуваний Plural; ein paar нейтрально називає невелику кількість. wenig потребує незлічуваної величини, ein Paar означає пару як одиницю."}
+    explain: {en: 'Ein paar with a small p means "a few" and is neutral. Ein Paar with a capital P is a pair, for example ein Paar Schuhe. Wenig without an ending does not go with the plural Tomaten here.', ru: 'Ein paar со строчной буквы значит «несколько» и звучит нейтрально. Ein Paar с заглавной — это пара, например ein Paar Schuhe. Wenig без окончания к множественному числу Tomaten здесь не подходит.', uk: 'Ein paar з малої літери означає «кілька» і звучить нейтрально. Ein Paar з великої — це пара, наприклад ein Paar Schuhe. Wenig без закінчення до множини Tomaten тут не підходить.'}
   - id: mc-zu-kleine-zahl
     outcomes: [produkte-vergleichen]
     type: mc
@@ -22,7 +22,7 @@ items:
     prompt: "Es sind nur ___ Größen da."
     options: ["wenige", "wenig", "ein paar"]
     correct: 0
-    explain: {en: "Größen are countable plural and nur makes the low evaluation explicit: wenige Größen.", ru: "Größen — счётное Plural, а nur явно выражает оценку недостатка: wenige Größen.", uk: "Größen — злічуваний Plural, а nur явно виражає оцінку нестачі: wenige Größen."}
+    explain: {en: 'Three sizes are too few for the speaker, so you need nur wenige. Größen is plural, so wenige has the ending -e. Ein paar would be neutral.', ru: 'Для говорящего три размера — это мало, поэтому nur wenige. Größen — множественное число, поэтому окончание -e. Ein paar звучало бы нейтрально.', uk: 'Для мовця три розміри — це мало, тому nur wenige. Größen — множина, тому закінчення -e. Ein paar звучало б нейтрально.'}
   - id: mc-menge
     outcomes: [produkte-vergleichen]
     type: mc
@@ -31,11 +31,11 @@ items:
     prompt: "Ich habe heute ___ Zeit."
     options: ["wenig", "wenige", "ein paar"]
     correct: 0
-    explain: {en: "Zeit is an abstract non-count amount here and stays singular: wenig Zeit.", ru: "Zeit здесь абстрактное неисчисляемое количество и остаётся в Singular: wenig Zeit.", uk: "Zeit тут абстрактна незлічувана величина й лишається в Singular: wenig Zeit."}
+    explain: {en: 'You do not count Zeit here, so the noun is singular and wenig has no ending. Wenige and ein paar go with plural nouns: wenige Stunden, ein paar Stunden.', ru: 'Zeit здесь не считают, поэтому существительное стоит в единственном числе, а wenig — без окончания. Wenige и ein paar нужны при множественном числе: wenige Stunden, ein paar Stunden.', uk: 'Zeit тут не рахують, тому іменник стоїть в однині, а wenig — без закінчення. Wenige і ein paar потрібні при множині: wenige Stunden, ein paar Stunden.'}
   - id: cloze-drei-formen
     outcomes: [produkte-vergleichen]
     type: cloze
     focus: wenig-ein-paar
     instruction: {en: "Complete all three quantity decisions.", ru: "Дополните все три выражения количества.", uk: "Доповніть усі три вирази кількості."}
     text: "Für die Suppe kaufe ich {{ein paar}} Kartoffeln. Im Laden gibt es heute nur {{wenige}} Angebote, und ich habe außerdem {{wenig}} Geld dabei."
-    explain: {en: "Potatoes are neutral countable units, offers are evaluated as too few, and money is treated as an amount: ein paar, wenige, wenig.", ru: "Картофель — нейтральное число единиц, предложений оценивается как мало, деньги выступают как количество: ein paar, wenige, wenig.", uk: "Картопля — нейтральна кількість одиниць, пропозицій оцінено як замало, гроші виступають як величина: ein paar, wenige, wenig."}
+    explain: {en: 'Ein paar Kartoffeln is neutral: "a few potatoes". Nur wenige Angebote means that there are too few offers. You do not count Geld, so it is wenig Geld, without an ending.', ru: 'Ein paar Kartoffeln звучит нейтрально: «несколько картофелин». Nur wenige Angebote значит, что предложений мало. Geld не считают, поэтому wenig Geld, без окончания.', uk: 'Ein paar Kartoffeln звучить нейтрально: «кілька картоплин». Nur wenige Angebote означає, що пропозицій мало. Geld не рахують, тому wenig Geld, без закінчення.'}

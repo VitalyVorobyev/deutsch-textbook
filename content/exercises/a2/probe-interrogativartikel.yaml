@@ -20,7 +20,7 @@ items:
     prompt_uk: "Яка зустріч Вам підходить?"
     answer: "Welcher Termin passt Ihnen?"
     key_tokens: ["Welcher", "Termin", "passt"]
-    explain: {en: "der Termin is the subject, so nominative masculine gives welcher.", ru: "der Termin — подлежащее, поэтому Nominativ мужского рода даёт welcher.", uk: "der Termin — підмет, тому Nominativ чоловічого роду дає welcher."}
+    explain: {en: 'Der Termin is the subject of passen, so it is in the nominative: der → welcher Termin. The person is in the dative: Ihnen.', ru: 'Der Termin — подлежащее при passen, поэтому Nominativ: der → welcher Termin. Человек стоит в Dativ: Ihnen.', uk: 'Der Termin — підмет при passen, тому Nominativ: der → welcher Termin. Людина стоїть у Dativ: Ihnen.'}
   - id: variant-b
     outcomes: [produkt-mit-welch-bestimmen]
     type: translate
@@ -31,7 +31,7 @@ items:
     prompt_uk: "Які документи мені потрібні?"
     answer: "Welche Dokumente brauche ich?"
     key_tokens: ["Welche", "Dokumente", "brauche"]
-    explain: {en: "Plural accusative has the same -e form as plural nominative: welche Dokumente.", ru: "Форма Akkusativ Plural совпадает с Nominativ Plural: welche Dokumente.", uk: "Форма Akkusativ Plural збігається з Nominativ Plural: welche Dokumente."}
+    explain: {en: 'Brauchen needs the accusative. In the plural it looks like the nominative: die Dokumente → welche Dokumente. The subject is ich.', ru: 'После brauchen стоит Akkusativ. Во множественном числе он совпадает с Nominativ: die Dokumente → welche Dokumente. Подлежащее здесь ich.', uk: 'Після brauchen стоїть Akkusativ. У множині він збігається з Nominativ: die Dokumente → welche Dokumente. Підмет тут ich.'}
   - id: variant-c
     outcomes: [produkt-mit-welch-bestimmen]
     type: translate
@@ -42,4 +42,4 @@ items:
     prompt_uk: "У якій аудиторії проходить курс?"
     answer: "In welchem Raum ist der Kurs?"
     key_tokens: ["In", "welchem", "Raum"]
-    explain: {en: "The course is located in the room, so in answers Wo? and takes the dative: welchem Raum.", ru: "Курс находится в помещении, поэтому in отвечает на Wo? и требует Dativ: welchem Raum.", uk: "Курс перебуває в приміщенні, тому in відповідає на Wo? й потребує Dativ: welchem Raum."}
+    explain: {en: 'You ask where the course is (Wo?), so in requires the dative: der Raum → in welchem Raum.', ru: 'Спрашивают, где проходит курс (Wo?), поэтому после in стоит Dativ: der Raum → in welchem Raum.', uk: 'Запитують, де проходить курс (Wo?), тому після in стоїть Dativ: der Raum → in welchem Raum.'}

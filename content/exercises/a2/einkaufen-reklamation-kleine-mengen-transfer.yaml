@@ -21,7 +21,7 @@ items:
       - "Es stehen nur wenige Stühle im Wartezimmer."
     revision: 2
     key_tokens: ["Wartezimmer", "nur", "wenige", "Stühle"]
-    explain: {en: "Countable plural Stühle plus an explicit low evaluation selects wenige, not neutral ein paar.", ru: "Счётное Plural Stühle и явная оценка недостатка требуют wenige, а не нейтрального ein paar.", uk: "Злічуваний Plural Stühle й явна оцінка нестачі потребують wenige, а не нейтрального ein paar."}
+    explain: {en: 'The speaker thinks there are too few chairs, so you need nur wenige. You can count chairs, so wenige has the plural ending -e.', ru: 'Говорящий считает, что стульев мало, поэтому nur wenige. Стулья можно посчитать, поэтому wenige стоит с окончанием множественного числа -e.', uk: 'Мовець вважає, що стільців мало, тому nur wenige. Стільці можна порахувати, тому wenige стоїть із закінченням множини -e.'}
   - id: translate-fragen
     outcomes: [produkte-vergleichen]
     type: translate
@@ -32,7 +32,7 @@ items:
     prompt_uk: "У мене залишилося кілька запитань."
     answer: "Ich habe noch ein paar Fragen."
     key_tokens: ["noch", "ein", "paar", "Fragen"]
-    explain: {en: "Fragen are countable plural and no shortage is evaluated, so ein paar is the neutral choice.", ru: "Fragen — счётное Plural, оценки недостатка нет, поэтому нейтральный выбор — ein paar.", uk: "Fragen — злічуваний Plural, оцінки нестачі немає, тому нейтральний вибір — ein paar."}
+    explain: {en: '"A few" is neutral here: you have some questions, and you do not say that this is little. That is ein paar. It never changes its form.', ru: '«Несколько» здесь нейтрально: вопросы есть, и никто не говорит, что их мало. Это ein paar. Форма этого выражения не меняется.', uk: '«Кілька» тут нейтральне: запитання є, і ніхто не каже, що їх мало. Це ein paar. Форма цього вислову не змінюється.'}
   - id: translate-wohnungen
     outcomes: [produkte-vergleichen]
     type: translate
@@ -44,7 +44,7 @@ items:
     answer: "Nur wenige Wohnungen hier sind bezahlbar."
     accept: ["Hier sind nur wenige Wohnungen bezahlbar."]
     key_tokens: ["nur", "wenige", "Wohnungen", "bezahlbar"]
-    explain: {en: "Wohnungen are countable plural, and nur evaluates their number as insufficient: wenige Wohnungen.", ru: "Wohnungen — счётное Plural, а nur оценивает число как недостаточное: wenige Wohnungen.", uk: "Wohnungen — злічуваний Plural, а nur оцінює кількість як недостатню: wenige Wohnungen."}
+    explain: {en: 'The speaker would like more affordable flats, so you need nur wenige. Wohnungen is plural, and wenige has the plural ending -e.', ru: 'Говорящий недоволен: доступных квартир мало. Поэтому nur wenige. Wohnungen — множественное число, поэтому у wenige есть окончание -e.', uk: 'Мовець незадоволений: доступних квартир мало. Тому nur wenige. Wohnungen — множина, тому у wenige є закінчення -e.'}
   - id: translate-platz
     outcomes: [produkte-vergleichen]
     type: translate
@@ -61,7 +61,7 @@ items:
       - "Es gibt in der Küche wenig Platz."
     key_tokens: ["wenig", "Platz"]
     revision: 2
-    explain: {en: "Platz is measured as an uncountable amount of room in this meaning and stays singular with wenig. The form wenige belongs to a plural noun: wenige Stühle, but wenig Platz.", ru: "Platz в значении свободного пространства измеряется как неисчисляемое количество и остаётся в Singular с wenig. Форма wenige стоит только при Plural: wenige Stühle, но wenig Platz.", uk: "Platz у значенні вільного простору вимірюється як незлічувана величина й лишається в Singular із wenig. Форма wenige стоїть лише при Plural: wenige Stühle, але wenig Platz."}
+    explain: {en: 'Platz means "space" here. You cannot count it, so it is singular and you need wenig without an ending. With a plural noun you say wenige: wenige Stühle.', ru: 'Platz здесь значит «место, пространство». Его не считают, поэтому слово стоит в единственном числе, а wenig — без окончания. С множественным числом говорят wenige: wenige Stühle.', uk: 'Platz тут означає «місце, простір». Його не рахують, тому слово стоїть в однині, а wenig — без закінчення. З множиною кажуть wenige: wenige Stühle.'}
   - id: write-vorrat
     outcomes: [produkte-vergleichen]
     type: write
@@ -74,4 +74,4 @@ items:
     min_words: 12
     model_answer: "Wir haben noch ein paar Flaschen Wasser, aber nur wenig Kaffee für das Treffen."
     model_translation: {en: "We still have a few bottles of water, but only a little coffee for the meeting.", ru: "У нас осталось несколько бутылок воды, но для встречи мало кофе.", uk: "У нас лишилося кілька пляшок води, але для зустрічі мало кави."}
-    explain: {en: "Flaschen are countable plural units; Kaffee is measured as a substance. The contrast selects ein paar and wenig.", ru: "Flaschen — счётные единицы во множественном числе; Kaffee измеряется как вещество. Контраст требует ein paar и wenig.", uk: "Flaschen — злічувані одиниці в множині; Kaffee вимірюється як речовина. Контраст потребує ein paar і wenig."}
+    explain: {en: 'You can count bottles, so you say ein paar Flaschen or wenige Flaschen. You do not count coffee as a substance, so you say wenig Kaffee, without an ending.', ru: 'Бутылки можно посчитать, поэтому ein paar Flaschen или wenige Flaschen. Кофе как продукт не считают, поэтому wenig Kaffee, без окончания.', uk: 'Пляшки можна порахувати, тому ein paar Flaschen або wenige Flaschen. Каву як продукт не рахують, тому wenig Kaffee, без закінчення.'}
