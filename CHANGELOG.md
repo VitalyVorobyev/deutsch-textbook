@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **New B2 unit *Kunst & Kultur*:** present a place or a work of art, give an honest opinion with
+  *obwohl*, *trotzdem* and *trotz*, and say what happens when. With an audio guide through Bremen, a
+  forum post and a discussion at exam length.
+
 - **Two new reference pages.** *Passiv*: every tense, modal verbs, *wird* or *ist repariert*, *von* or
   *durch*, and what can replace it. *Wortstellung*: where the verb, the objects, the time and *nicht*
   stand. Each rule says how far it goes and links to the lesson that teaches it.

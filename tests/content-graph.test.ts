@@ -27,7 +27,7 @@ describe('content graph', () => {
     // the graph agrees with it, because the graph deliberately does not throw on a bad file.
     expect(graph.notes).toEqual([]);
     expect(graph.topics.size).toBe(67);
-    expect(graph.sets.size).toBe(687);
+    expect(graph.sets.size).toBe(703);
     expect(graph.readings.size).toBe(101);
     expect(graph.vocab.size).toBe(139);
     expect(graph.listening.size).toBe(188);
@@ -35,12 +35,12 @@ describe('content graph', () => {
     expect(graph.discovery.size).toBe(16);
     expect(graph.wortfelder.size).toBe(2);
     expect(graph.wortnetze.size).toBe(10);
-    expect(graph.muster.size).toBe(4);
+    expect(graph.muster.size).toBe(6);
     expect(graph.units.length).toBe(67);
-    expect(graph.outcomes.size).toBe(261);
+    expect(graph.outcomes.size).toBe(263);
     // The source-led A2 slices that close the DTZ tail are inventory rows of their own, not
     // aliases on broader existing structures.
-    expect(graph.inventory.length).toBe(131);
+    expect(graph.inventory.length).toBe(135);
     expect(graph.grammarTracks).toHaveLength(10);
     expect(
       graph.inventory.every((point) =>
@@ -125,17 +125,17 @@ describe('content graph', () => {
       'lesetext-extensiv': 23,
       'lesetext-intensiv': 78,
       'lid-lektion': 12,
-      muster: 4,
-      praxis: 370,
+      muster: 6,
+      praxis: 382,
       pretest: 67,
-      probe: 199,
+      probe: 203,
       pruefungspraxis: 12,
       referenz: 11,
       wortfeld: 2,
       wortnetz: 10,
       wortschatz: 139,
     });
-    expect(graph.elements.length).toBe(1260);
+    expect(graph.elements.length).toBe(1278);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
@@ -146,12 +146,12 @@ describe('content graph', () => {
       byStage.set(element.stage, (byStage.get(element.stage) ?? 0) + 1);
     for (const stage of byStage.keys()) expect(LESSON_STAGES).toContain(stage);
 
-    expect(byStage.get('transfer')).toBe(292);
+    expect(byStage.get('transfer')).toBe(300);
     expect(byStage.get('geruest')).toBe(87);
-    expect(byStage.get('nachpruefung')).toBe(202);
+    expect(byStage.get('nachpruefung')).toBe(206);
 
     const teaching = graph.elements.filter((element) => element.activity);
-    expect(teaching).toHaveLength(401);
+    expect(teaching).toHaveLength(413);
     expect(
       Object.fromEntries(
         LEARNING_ACTIVITIES.map((activity) => [
@@ -159,7 +159,7 @@ describe('content graph', () => {
           teaching.filter((element) => element.activity === activity).length,
         ]),
       ),
-    ).toEqual({ core: 67, extension: 23, application: 80, task: 200, remediation: 31 });
+    ).toEqual({ core: 67, extension: 27, application: 80, task: 208, remediation: 31 });
     expect(
       [...graph.topics.keys()].filter(
         (topic) =>
