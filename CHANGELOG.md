@@ -13,6 +13,13 @@ GitHub Release notes.
 
 ### Added
 
+- **New B2 unit *Wandel & Zukunft*:** say what a place was, is and will be (*aus der Fabrik wurde eine
+  Schule*), and how sure you are of a forecast. Frau Kern tells Timo what the street looked like forty
+  years ago; with a forum post and a talk at exam length. All thirteen B2 units are now published.
+
+- **A checkpoint for the whole of B2:** 33 tasks from all thirteen units, with listening, a reading
+  text and a letter.
+
 - **New B2 unit *Reisen & Mobilität*:** set conditions with *sofern*, *es sei denn* and *andernfalls*,
   and say what matters with *Es hängt davon ab, ob …*. Lena, Mira and Timo discuss how to travel to
   Poland, the first conversation of three at B2; with a formal complaint and a talk at exam length.

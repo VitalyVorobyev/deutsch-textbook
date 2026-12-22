@@ -478,15 +478,24 @@ const principles = [
 
       <article class="rounded-lg border-l-4 border-amber-500 bg-amber-50/60 p-5 dark:bg-amber-950/25">
         <h3 class="font-bold">
-          B2 — <span class="lang-en">in progress</span><span class="lang-ru">в работе</span>
-          <span class="lang-uk">у роботі</span><span class="lang-de">im Aufbau</span>
+          {openB2.length > 0 ? (
+            <Fragment>
+              B2 — <span class="lang-en">in progress</span><span class="lang-ru">в работе</span>
+              <span class="lang-uk">у роботі</span><span class="lang-de">im Aufbau</span>
+            </Fragment>
+          ) : (
+            <Fragment>
+              B2 — <span class="lang-en">all units published</span><span class="lang-ru">опубликован целиком</span>
+              <span class="lang-uk">опубліковано повністю</span><span class="lang-de">alle Einheiten veröffentlicht</span>
+            </Fragment>
+          )}
         </h3>
         <p class="mt-2 max-w-prose text-sm text-stone-700 dark:text-stone-300">
           <span class="lang-en">
             {publishedB2.length} of the {plannedB2.length} planned units are published. Each of them
-            is finished and built like a B1 unit, so you can study it now. Together they do not cover
-            the level yet.
-            {openB2.length > 0 && ` Still to come: ${openB2.join(', ')}.`}
+            is finished and built like a B1 unit, so you can study it now.
+            {openB2.length > 0 &&
+              ` Together they do not cover the level yet. Still to come: ${openB2.join(', ')}.`}
             {checkpointB2
               ? ` A cumulative B2 checkpoint has ${checkpointB2.items.length} items.`
               : ' There is no B2 checkpoint yet.'}
@@ -495,8 +504,8 @@ const principles = [
           <span class="lang-ru">
             Опубликовано юнитов: {publishedB2.length} из {plannedB2.length} запланированных. Каждый
             из них закончен и устроен так же, как юнит B1, поэтому заниматься по ним можно уже
-            сейчас. Но весь уровень они пока не охватывают.
-            {openB2.length > 0 && ` Ещё появятся: ${openB2.join(', ')}.`}
+            сейчас.
+            {openB2.length > 0 && ` Но весь уровень они пока не охватывают. Ещё появятся: ${openB2.join(', ')}.`}
             {checkpointB2
               ? ` Заданий в итоговой контрольной точке B2: ${checkpointB2.items.length}.`
               : ' Контрольной точки B2 пока нет.'}
@@ -504,9 +513,8 @@ const principles = [
           </span>
           <span class="lang-uk">
             Опубліковано юнітів: {publishedB2.length} із {plannedB2.length} запланованих. Кожен із них
-            завершений і побудований так само, як юніт B1, тож працювати з ними можна вже зараз. Але
-            всього рівня вони поки не охоплюють.
-            {openB2.length > 0 && ` Ще з’являться: ${openB2.join(', ')}.`}
+            завершений і побудований так само, як юніт B1, тож працювати з ними можна вже зараз.
+            {openB2.length > 0 && ` Але всього рівня вони поки не охоплюють. Ще з’являться: ${openB2.join(', ')}.`}
             {checkpointB2
               ? ` Завдань у підсумковій контрольній точці B2: ${checkpointB2.items.length}.`
               : ' Контрольної точки B2 поки немає.'}

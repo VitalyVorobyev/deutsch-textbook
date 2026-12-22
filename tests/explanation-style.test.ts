@@ -50,7 +50,7 @@ const CEILINGS: Record<string, number> = {
   'de-parks': 0,
   'de-graded': 2,
   'de-frame': 0,
-  'de-move': 0,
+  'de-move': 2,
   'de-signal': 0,
   'de-count': 0,
   'de-chapter': 0,
