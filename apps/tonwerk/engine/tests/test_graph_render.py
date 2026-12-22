@@ -1076,3 +1076,28 @@ def test_a_silent_bed_gets_no_gain_and_no_speech_means_the_corpus_target(tmp_pat
     assert level is not None
     assert bed_level_db(tone, None) == round(LOUDNESS_TARGET_LUFS - level, 2)
     assert bed_level_db(tone, silent) == round(LOUDNESS_TARGET_LUFS - level, 2)
+
+
+def test_the_voice_is_let_go_once_every_take_exists(tmp_path: Path) -> None:
+    """The voice model is by far the largest thing in the process, and only the takes need it."""
+
+    events: list[str] = []
+
+    class Speech(FakeSpeech):
+        def generate(self, request, target):  # type: ignore[no-untyped-def]
+            events.append("take")
+            return super().generate(request, target)
+
+        def release(self) -> None:
+            events.append("release")
+
+    class Sound(FakeSound):
+        def generate(self, request, target):  # type: ignore[no-untyped-def]
+            events.append("sound")
+            return super().generate(request, target)
+
+    store = tmp_path / "store"
+    scene = cafe_scene(tone_in_store(store))
+    events.clear()
+    render_scene(scene, store, speech_engines={"fake": Speech()}, sound_engine=Sound())
+    assert events == ["take", "take", "take", "release", "sound"]
