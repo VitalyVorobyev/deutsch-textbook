@@ -47,8 +47,8 @@ const UI = {
   },
   savedNote: {
     en: 'The text is saved as writing practice, not as an automatically verified score.',
-    ru: 'Текст сохранён как практика письма, а не автоматически проверенная оценка.',
-    uk: 'Текст збережено як практику письма, а не як автоматично перевірену оцінку.',
+    ru: 'Текст сохранён как упражнение в письме. Автоматически он не проверяется.',
+    uk: 'Текст збережено як вправу з письма. Автоматично він не перевіряється.',
     de: 'Der Text ist als Schreibübung gespeichert, nicht als automatisch geprüfte Bewertung.',
   },
   placeholder: {

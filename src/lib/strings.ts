@@ -462,8 +462,8 @@ export const STRINGS = {
   'topics.relDeepenedBy': {
     de: 'Wird vertieft durch',
     en: 'Deepened by',
-    ru: 'Углубляется темами',
-    uk: 'Поглиблюється темами',
+    ru: 'Подробнее в темах',
+    uk: 'Докладніше в темах',
   },
   'topics.relRelated': {
     de: 'Verwandte Themen',
@@ -537,8 +537,8 @@ export const STRINGS = {
   'probe.remediationExhausted': {
     de: 'gemessen, nicht bestanden — braucht eine neue Probefamilie',
     en: 'measured, not passed — needs a new probe family',
-    ru: 'измерено, но не пройдено — нужна новая проба-серия',
-    uk: 'виміряно, але не пройдено — потрібна нова проба-серія',
+    ru: 'измерено, но не пройдено — нужны новые контрольные задания',
+    uk: 'виміряно, але не пройдено — потрібні нові контрольні завдання',
   },
 
   // First-steps onboarding card (Heute).
@@ -870,8 +870,8 @@ export const STRINGS = {
   'topic.stepWiederholenHint': {
     de: 'Nur für eine konkrete Verwechslung; auch im gemischten Training verfügbar.',
     en: 'For a specific confusion only; also available in mixed training.',
-    ru: 'Только для конкретной путаницы; также доступно в смешанной тренировке.',
-    uk: 'Лише для конкретної плутанини; також доступно у змішаному тренуванні.',
+    ru: 'Пригодится, если вы путаете именно эти формы; задания встречаются и в смешанной тренировке.',
+    uk: 'Стане в пригоді, якщо ви плутаєте саме ці форми; завдання трапляються й у змішаному тренуванні.',
   },
   'topic.stepOptional': { de: 'freiwillig', en: 'optional', ru: 'по желанию', uk: 'за бажанням' },
   'topic.countsForCompletion': {
