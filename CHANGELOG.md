@@ -66,6 +66,10 @@ GitHub Release notes.
 
 ### Changed
 
+- **German explanations of the B1 and B2 exercises are written in simple, direct German**, and
+  a few rules that were too strict have been corrected; for example, after *etwas* both *was* and
+  *das* are right.
+
 - **Easier with a screen reader or a keyboard.** The verdict on an answer is announced, the current
   page is marked in the navigation, and the first Tab press offers to skip the header.
 
