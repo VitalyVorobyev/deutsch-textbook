@@ -32,6 +32,22 @@ export interface VocabGlossEntry {
   de: string;
   en?: string;
   en_compact?: string;
+  ru?: string;
+  uk?: string;
+  accept?: string[];
+  cards?: string;
+}
+
+export const GLOSS_LANGS = ['en', 'ru', 'uk'] as const;
+export type GlossLang = (typeof GLOSS_LANGS)[number];
+
+export interface RivalGlossGroup {
+  lang: GlossLang;
+  /** the shared prompt, as the first entry writes it */
+  gloss: string;
+  members: Array<{ deck: string; de: string }>;
+  /** true when the headwords come from more than one deck */
+  crossDeck: boolean;
 }
 
 export interface DeckGlossShape {
@@ -128,10 +144,15 @@ export function deckGlossShape(
   };
 }
 
-/** Measure every deck under `<root>/content/vocab` (optionally one level). */
-export function glossShapeReport(root: string, level?: string): DeckGlossShape[] {
+interface VocabDeck {
+  id: string;
+  file: string;
+  entries: VocabGlossEntry[];
+}
+
+function readDecks(root: string, level?: string): VocabDeck[] {
   const dir = join(root, 'content', 'vocab');
-  const out: DeckGlossShape[] = [];
+  const out: VocabDeck[] = [];
   for (const file of readdirSync(dir)
     .filter((f) => f.endsWith('.yaml'))
     .sort()) {
@@ -142,7 +163,67 @@ export function glossShapeReport(root: string, level?: string): DeckGlossShape[]
     } | null;
     if (!doc?.entries) continue;
     if (level && doc.level?.toUpperCase() !== level.toUpperCase()) continue;
-    out.push(deckGlossShape(doc.id ?? file.replace(/\.yaml$/, ''), file, doc.entries));
+    out.push({ id: doc.id ?? file.replace(/\.yaml$/, ''), file, entries: doc.entries });
   }
   return out;
+}
+
+/** Measure every deck under `<root>/content/vocab` (optionally one level). */
+export function glossShapeReport(root: string, level?: string): DeckGlossShape[] {
+  return readDecks(root, level).map((d) => deckGlossShape(d.id, d.file, d.entries));
+}
+
+/** The alternatives of a gloss without regard to case or order; a parenthetical stays, because
+    it is what tells two prompts apart. */
+function promptKey(gloss: string): string {
+  return gloss
+    .toLowerCase()
+    .split(/[,;/]/)
+    .map((part) => part.trim().replace(/\s+/g, ' '))
+    .filter(Boolean)
+    .sort()
+    .join('|');
+}
+
+/**
+ * Different headwords that share one production prompt in EN, RU or UK, within a deck or across
+ * decks. Recognition-only entries have no such prompt. A headword leaves its group when every
+ * rival is already interchangeable with it through `accept`.
+ */
+export function rivalGlossGroups(
+  decks: Array<{ id: string; entries: VocabGlossEntry[] }>,
+  lang: GlossLang,
+): RivalGlossGroup[] {
+  const byKey = new Map<string, Array<{ deck: string; entry: VocabGlossEntry }>>();
+  for (const { id, entries } of decks) {
+    for (const entry of entries) {
+      const key = entry.cards === 'recognition' ? '' : promptKey(entry[lang] ?? '');
+      if (!key) continue;
+      const list = byKey.get(key) ?? [];
+      list.push({ deck: id, entry });
+      byKey.set(key, list);
+    }
+  }
+  const accepts = (a: VocabGlossEntry, b: VocabGlossEntry) =>
+    a.de === b.de || (a.accept ?? []).includes(b.de);
+  const groups: RivalGlossGroup[] = [];
+  for (const list of byKey.values()) {
+    const rivals = list.filter((a) =>
+      list.some((b) => !accepts(a.entry, b.entry) || !accepts(b.entry, a.entry)),
+    );
+    if (rivals.length < 2) continue;
+    groups.push({
+      lang,
+      gloss: rivals[0].entry[lang] ?? '',
+      members: rivals.map((r) => ({ deck: r.deck, de: r.entry.de })),
+      crossDeck: new Set(rivals.map((r) => r.deck)).size > 1,
+    });
+  }
+  return groups;
+}
+
+/** Rival prompts over every deck under `<root>/content/vocab` (optionally one level). */
+export function rivalGlossReport(root: string, level?: string): RivalGlossGroup[] {
+  const decks = readDecks(root, level);
+  return GLOSS_LANGS.flatMap((lang) => rivalGlossGroups(decks, lang));
 }

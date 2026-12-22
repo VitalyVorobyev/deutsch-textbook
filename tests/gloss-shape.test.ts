@@ -19,7 +19,7 @@
  * value on judgement, but never raise one.
  */
 import { describe, expect, test } from 'bun:test';
-import { glossShapeReport } from '@da/content/gloss-shape';
+import { glossShapeReport, rivalGlossGroups } from '@da/content/gloss-shape';
 import { repoRoot } from '@da/content/repo-root';
 
 const PINNED_LONG: ReadonlyArray<readonly [string, number]> = [
@@ -91,5 +91,36 @@ describe('gloss-shape ratchet', () => {
     const ids = new Set(report.map((d) => d.id));
     const stale = PINNED_LONG.filter(([id]) => !ids.has(id)).map(([id]) => id);
     expect(stale).toEqual([]);
+  });
+});
+
+describe('rival glosses', () => {
+  const groups = (entries: Parameters<typeof rivalGlossGroups>[0]) =>
+    rivalGlossGroups(entries, 'ru').map((g) => [g.members.map((m) => m.de), g.crossDeck]);
+
+  test('finds a shared prompt across decks, whatever the order of its alternatives', () => {
+    expect(
+      groups([
+        { id: 'one', entries: [{ de: 'prüfen', ru: 'проверять, контролировать' }] },
+        { id: 'two', entries: [{ de: 'kontrollieren', ru: 'контролировать, проверять' }] },
+      ]),
+    ).toEqual([[['prüfen', 'kontrollieren'], true]]);
+  });
+
+  test('ignores recognition cards, a disambiguated prompt and words that accept each other', () => {
+    expect(
+      groups([
+        {
+          id: 'one',
+          entries: [
+            { de: 'sperren', ru: 'закрывать' },
+            { de: 'zumachen', ru: 'закрывать', cards: 'recognition' },
+            { de: 'schließen', ru: 'закрывать (дверь)' },
+            { de: 'Samstag', ru: 'суббота', accept: ['Sonnabend'] },
+            { de: 'Sonnabend', ru: 'суббота', accept: ['Samstag'] },
+          ],
+        },
+      ]),
+    ).toEqual([]);
   });
 });

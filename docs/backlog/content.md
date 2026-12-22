@@ -155,6 +155,13 @@ Findings on single files, below the material bar, live in the shared queue (`bun
      new written items, authored and reviewed as any others.
   3. `task-schreiben` (almost every topic from A2) and `task-sprechen` (A1 `akkusativ`,
      `artikel-genus`, `erste-schritte`, `wortbildung`).
+- **CON-18 · Two words, one prompt.** `bun scripts/gloss-shape.ts --rivals` lists the typed cards of
+  different German words that show the same prompt: 17 groups in English, 20 in Russian, 18 in
+  Ukrainian (*überprüfen*, *kontrollieren*, *prüfen* for «проверять»). A correct word is then marked
+  wrong. First step: for each group, either a prompt that tells the words apart or `accept_de`.
+- **CON-19 · Three A2 listening sets use words above A2** (`arbeit-beruf`, `nebensaetze-plaene`,
+  `infinitiv-mit-zu`). No answer depends on them. First step: settle it when the topics are
+  converted (CON-10) and their recordings replaced.
 - **CON-17 · Formen & Muster programme.** The pattern family covers verb principal parts, plurals,
   government, collocations, Redemittel, sentence transformations, endings and prepositions. Open,
   one PR each:

@@ -138,6 +138,10 @@ GitHub Release notes.
 
 ### Fixed
 
+- **Small corrections in A2 and B1 articles, readings and word cards.** For example: *das Netz*
+  is the phone signal and not the word for Wi-Fi, the box on a form is *Familienstand*, and *so
+  dass* is as correct as *sodass*.
+
 - **Two correct spellings and numbers in figures are no longer marked wrong.** Translation exercises
   accept both official spellings of a word (*zu Hause* or *zuhause*, *sodass* or *so dass*) and a
   number in figures or in words (*um 9 Uhr* or *um neun Uhr*); typed gaps accept both spellings too.
