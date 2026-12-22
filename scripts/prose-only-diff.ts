@@ -17,7 +17,8 @@ const PROSE_KEYS = new Set(['explain', 'note', 'goal', 'checklist', 'intro']);
 const args = process.argv.slice(2);
 const allowAt = args.indexOf('--allow');
 const prose = new Set([...PROSE_KEYS, ...(allowAt >= 0 ? args[allowAt + 1]!.split(',') : [])]);
-const base = args.find((arg, i) => !arg.startsWith('--') && i !== allowAt + 1) ?? 'main';
+const positional = allowAt < 0 ? args : args.filter((_, i) => i !== allowAt && i !== allowAt + 1);
+const base = positional[0] ?? 'main';
 const git = (...rest: string[]) =>
   execFileSync('git', rest, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
@@ -67,6 +68,6 @@ for (const [status, file] of changed) {
   console.log(`${file}\n${moved.map((line) => line.slice(0, 220)).join('\n')}`);
 }
 console.log(
-  `${changed.length} content files changed; ${problems} changed something besides explanations.`,
+  `Against ${base}: ${changed.length} content files changed; ${problems} changed something besides explanations.`,
 );
 process.exit(problems ? 1 : 0);

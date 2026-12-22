@@ -83,7 +83,7 @@ do not understand is a rule to go read**, not a rule to guess at. The full doc m
 ## The team → [`docs/team.md`](docs/team.md)
 
 - **The main session leads; six project agents do the work**: `course-author`, `language-editor`, `course-reviewer`, `app-engineer`, `audio-producer`, `steward` (`.claude/agents/`).
-- **At most three at once, on files that do not overlap, each writer in its own worktree.** Agents commit locally; only the lead pushes, merges, and writes the changelog, ledger, queue, backlog and roadmap.
+- **As many at once as there is independent work, never two on the same files, each writer in its own worktree.** Agents commit locally; only the lead pushes, merges, and writes the changelog, ledger, queue, backlog and roadmap.
 - **Nobody reviews their own work**, and the lead reads every diff before it ships.
 
 ## Rules that apply everywhere
