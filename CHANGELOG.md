@@ -13,6 +13,14 @@ GitHub Release notes.
 
 ### Added
 
+- **Writing and speaking at the length of the B2 exam.** Every B2 topic now has one long writing
+  task (a forum post of 150 words or a formal message of 100) and one long speaking task (a talk of
+  about four minutes or a discussion), with a full model answer. The writing box is larger for long
+  texts, and model answers keep their paragraphs.
+
+- **24 B2 phrase cards** for discussions, talks and formal messages: *Das kommt darauf an, ob …*,
+  *Dagegen spricht, dass …*, *Leider musste ich feststellen, dass …*.
+
 - **When to say *ein*, *der* or nothing at all.** *Artikel & Genus* (A1) now teaches how to choose
   the article: four questions in a fixed order, a check you can do in Russian or Ukrainian, twelve
   exercises, and a short check that comes back days later.

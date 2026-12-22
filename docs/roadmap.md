@@ -49,14 +49,11 @@ row of them, and each leaves `main` complete. A finished step is deleted here; `
    structure does not (`bun run progress:audit --profile vitaly`, the `translate` score and the
    *readable competences at ≥80%* lines). Cards for adjective endings and word order (CON-17), and
    sessions that lean toward production where selection is already safe.
-4. **B2 at the exam's length.** The shipped units ask for short texts and short turns; the exam asks
-   for about 150 written words, a structured talk and a discussion. The template grows first, then
-   the shipped units, then the units still open.
-5. **The rest of the B2 path**, one unit per pull request
+4. **The rest of the B2 path**, one unit per pull request
    ([`curriculum/b1-b2.md`](curriculum/b1-b2.md), CON-11), with a monologue and a discussion of
    three among their recordings.
-6. **Exam practice** at B1 and B2 with original sets (CON-5).
-7. **Finding things.** Search, a list of the readings, and reference pages for the passive and word
+5. **Exam practice** at B1 and B2 with original sets (CON-5).
+6. **Finding things.** Search, a list of the readings, and reference pages for the passive and word
    order (F-2, APP-2, APP-5).
 
 ### Next
