@@ -1,0 +1,264 @@
+# B2.10 application set: the same three competences in whole sentences and short texts, and
+# the unit's reading outcome in one item. No sentence repeats the core set.
+# The first translation grades trotz with a genitive inside a genitive (der Proteste vieler
+# Einwohner), the second, under the tag B1 gave it, the verb after dennoch, the third the choice between solange and bis, with a passive, the
+# fourth the present after seitdem, the fifth the Plusquamperfekt after nachdem under the
+# tag B1 gave it, which is the channel of the deepens edge to erfahrungen-erzaehlen.
+# Every translation names its connector, because obwohl, auch wenn, während and wenn would
+# often be correct as well.
+topic: kunst-kultur
+role: practice
+stage: transfer
+activity: application
+title:
+  en: "Application — judging a work, telling the story of a place, writing a short review"
+  ru: "Применение — оценить произведение, рассказать историю места, написать короткий отзыв"
+  uk: "Застосування — оцінити твір, розповісти історію місця, написати короткий відгук"
+  de: "Anwendung — ein Werk beurteilen, die Geschichte eines Ortes erzählen, eine kurze Kritik schreiben"
+items:
+  - id: uebersetzen-trotz-der-proteste
+    outcomes: [meinung-einraeumen]
+    type: translate
+    focus: konzessiv-formen
+    instruction:
+      en: "From a report on an old hotel. Begin with trotz and use the genitive; take die Proteste, viele Einwohner, das Hotel and abreißen in the passive, Präteritum."
+      ru: "Из статьи о старой гостинице. Начните с trotz и используйте родительный падеж; возьмите die Proteste, viele Einwohner, das Hotel и abreißen в пассиве, претерит."
+      uk: "Зі статті про старий готель. Почніть із trotz і вживайте родовий відмінок; візьміть die Proteste, viele Einwohner, das Hotel і abreißen у пасиві, претерит."
+      de: "Aus einem Bericht über ein altes Hotel. Beginn mit trotz und nimm den Genitiv; dazu die Proteste, viele Einwohner, das Hotel und abreißen im Passiv Präteritum."
+    prompt_en: "In spite of the protests of many residents the hotel was pulled down."
+    prompt_ru: "Несмотря на протесты многих жителей, гостиницу снесли."
+    prompt_uk: "Попри протести багатьох мешканців, готель знесли."
+    answer: "Trotz der Proteste vieler Einwohner wurde das Hotel abgerissen."
+    accept:
+      - "Trotz der Proteste von vielen Einwohnern wurde das Hotel abgerissen."
+      - "Trotz der Proteste vieler Einwohner ist das Hotel abgerissen worden."
+      - "Trotz der Proteste vieler Einwohner wurde das alte Hotel abgerissen."
+    key_tokens: ["Trotz", "der", "Proteste", "vieler", "Einwohner"]
+    explain:
+      en: "Two genitives follow each other: der Proteste after trotz, and vieler Einwohner for the people who protested. The verb comes straight after the whole group."
+      ru: "Здесь подряд два родительного падежа: der Proteste после trotz и vieler Einwohner — чьи это были протесты. «Многих жителей» и по-русски стоит в родительном, а вот «протесты» после «несмотря на» — в винительном. Сразу за всей группой идёт глагол."
+      uk: "Тут поспіль два родові відмінки: der Proteste після trotz і vieler Einwohner — чиї це були протести. «Багатьох мешканців» і українською стоїть у родовому, а от «протести» після «попри» — у знахідному. Одразу за всією групою йде дієслово."
+      de: "Hier stehen zwei Genitive hintereinander: der Proteste nach trotz und vieler Einwohner für die Leute, die protestiert haben. Direkt nach der ganzen Gruppe kommt das Verb."
+
+  - id: uebersetzen-dennoch-gelangweilt
+    outcomes: [meinung-einraeumen]
+    type: translate
+    focus: obwohl-trotzdem
+    instruction:
+      en: "Two sentences from a theatre review. Begin the second with dennoch; take das Stück, dauern and sich langweilen in the Perfekt."
+      ru: "Два предложения из театральной рецензии. Второе начните с dennoch; возьмите das Stück, dauern и sich langweilen в перфекте."
+      uk: "Два речення з театральної рецензії. Друге почніть із dennoch; візьміть das Stück, dauern і sich langweilen у перфекті."
+      de: "Zwei Sätze aus einer Theaterkritik. Beginn den zweiten mit dennoch; nimm das Stück, dauern und sich langweilen im Perfekt."
+    prompt_en: "The play lasts four hours. Nevertheless I was never bored."
+    prompt_ru: "Спектакль идёт четыре часа. И всё же мне ни разу не было скучно."
+    prompt_uk: "Вистава триває чотири години. І все ж мені жодного разу не було нудно."
+    answer: "Das Stück dauert vier Stunden. Dennoch habe ich mich nie gelangweilt."
+    accept:
+      - "Das Stück dauert vier Stunden. Dennoch habe ich mich nicht gelangweilt."
+      - "Das Stück dauert vier Stunden. Dennoch habe ich mich niemals gelangweilt."
+      - "Das Stück dauert vier Stunden. Dennoch habe ich mich überhaupt nicht gelangweilt."
+      - "Das Stück dauert vier Stunden. Dennoch habe ich mich zu keiner Zeit gelangweilt."
+      - "Das Stück dauert vier Stunden, dennoch habe ich mich nie gelangweilt."
+      - "Das Theaterstück dauert vier Stunden. Dennoch habe ich mich nie gelangweilt."
+      - "Das Stück dauert vier Stunden. Dennoch habe ich mich kein einziges Mal gelangweilt."
+      - "Das Stück dauert vier Stunden. Dennoch habe ich mich nicht ein einziges Mal gelangweilt."
+      - "Das Stück dauert vier Stunden. Dennoch habe ich mich keinen Moment gelangweilt."
+      - "Das Stück dauert 4 Stunden. Dennoch habe ich mich nie gelangweilt."
+    key_tokens: ["Dennoch", "habe"]
+    explain:
+      en: "dennoch stands with the surprising part and fills position 1, so the verb comes before ich: Dennoch habe ich mich … After \"nevertheless\" English keeps \"I was\"."
+      ru: "dennoch стоит во втором предложении, где говорится о неожиданном, и занимает первую позицию, поэтому глагол идёт перед ich: Dennoch habe ich mich … Запятой после dennoch нет."
+      uk: "dennoch стоїть у другому реченні, де йдеться про несподіване, і займає першу позицію, тому дієслово йде перед ich: Dennoch habe ich mich … Коми після dennoch немає."
+      de: "dennoch steht in dem Satz, der überrascht, und auf Position 1. Deshalb kommt habe vor ich: Dennoch habe ich mich … Nach dennoch steht kein Komma."
+
+  - id: cloze-konzertkritik
+    outcomes: [meinung-einraeumen]
+    type: cloze
+    focus: konzessiv-formen
+    instruction:
+      en: "Somebody writes about an open-air concert. Fill in obwohl, trotz or trotzdem; each word is needed at least once."
+      ru: "Кто-то пишет о концерте под открытым небом. Впишите obwohl, trotz или trotzdem; каждое слово нужно хотя бы один раз."
+      uk: "Хтось пише про концерт просто неба. Впишіть obwohl, trotz або trotzdem; кожне слово потрібне принаймні один раз."
+      de: "Jemand schreibt über ein Konzert im Freien. Ergänze obwohl, trotz oder trotzdem; jedes Wort kommt mindestens einmal vor."
+    text: "Es fing eine Stunde zu spät an, und {{trotz}} meiner dicken Jacke war mir kalt. Die Sängerin war erkältet, hat aber {{trotzdem}} drei Stunden gesungen. {{Obwohl}} ich am Anfang schlechte Laune hatte, habe ich am Ende laut mitgesungen. Ich komme nächstes Jahr wieder, {{trotz}} des Wetters."
+    translation:
+      en: "It began an hour late, and in spite of my thick jacket I was cold. The singer had a cold but sang for three hours all the same. Although I was in a bad mood at the beginning, I was singing along loudly by the end. I'm coming back next year, in spite of the weather."
+      ru: "Начали на час позже, и, несмотря на тёплую куртку, мне было холодно. Певица была простужена, но всё равно пела три часа. Хотя сначала у меня было плохое настроение, в конце я громко подпевала. На следующий год приду опять, несмотря на погоду."
+      uk: "Почали на годину пізніше, і, попри теплу куртку, мені було холодно. Співачка була застуджена, але все одно співала три години. Хоча спочатку в мене був поганий настрій, наприкінці я голосно підспівувала. Наступного року прийду знову, попри погоду."
+    explain:
+      en: "Before meiner dicken Jacke and des Wetters there is only a noun group, so trotz. hat aber … gesungen is already a complete main clause, and trotzdem fits inside it. The clause with hatte at the end needs obwohl."
+      ru: "Перед meiner dicken Jacke и des Wetters — только группа существительного, значит trotz. hat aber … gesungen — уже готовое главное предложение, внутри него может стоять trotzdem. Придаточному с hatte в конце нужно obwohl."
+      uk: "Перед meiner dicken Jacke і des Wetters — лише група іменника, отже trotz. hat aber … gesungen — уже готове головне речення, усередині нього може стояти trotzdem. Підрядному з hatte у кінці потрібне obwohl."
+      de: "Vor meiner dicken Jacke und des Wetters steht nur eine Nomengruppe, also trotz. hat aber … gesungen ist schon ein vollständiger Hauptsatz, und trotzdem kann in seiner Mitte stehen. Der Nebensatz mit hatte am Ende braucht obwohl."
+
+  - id: mc-was-meint-die-kritikerin
+    outcomes: [kulturtext-urteil-verstehen]
+    type: mc
+    focus: konzessiv-formen
+    instruction:
+      en: "Read to the end: which sentence is the verdict, and which only admits something?"
+      ru: "Прочитайте до конца: где вывод, а где автор только кое-что признаёт?"
+      uk: "Прочитайте до кінця: де висновок, а де авторка лише дещо визнає?"
+      de: "Lies bis zum Ende: Welcher Satz ist das Urteil, und welcher gibt nur etwas zu?"
+    prompt: "„Zugegeben, die Geschichte ist nicht neu, und nach der Pause wird der Abend etwas lang. Dennoch: So gut gespielt habe ich dieses Stück noch nie gesehen.“ Was meint die Kritikerin?"
+    options:
+      - "Man sollte in der Pause nach Hause gehen."
+      - "Der Abend lohnt sich vor allem wegen der Schauspieler."
+      - "Die Schauspieler sind gut, aber das reicht für diesen Abend nicht."
+    correct: 1
+    translation:
+      en: '„Zugegeben, die Geschichte ist nicht neu, und nach der Pause wird der Abend etwas lang. Dennoch: So gut gespielt habe ich dieses Stück noch nie gesehen.“ What does the critic think?'
+      ru: '„Zugegeben, die Geschichte ist nicht neu, und nach der Pause wird der Abend etwas lang. Dennoch: So gut gespielt habe ich dieses Stück noch nie gesehen.“ Что думает критик?'
+      uk: '„Zugegeben, die Geschichte ist nicht neu, und nach der Pause wird der Abend etwas lang. Dennoch: So gut gespielt habe ich dieses Stück noch nie gesehen.“ Що думає критикиня?'
+    explain:
+      en: "Zugegeben introduces what speaks against the evening. The verdict stands after dennoch, and it is praise. If it were the other way round, the text would first praise the acting and then object with allerdings."
+      ru: "После Zugegeben названо то, что говорит против спектакля. Вывод стоит после dennoch, и это похвала. Будь всё наоборот, сначала похвалили бы актёров, а потом возразили бы: allerdings …"
+      uk: "Після Zugegeben названо те, що свідчить проти вистави. Висновок стоїть після dennoch, і це похвала. Якби було навпаки, спершу похвалили б акторів, а потім заперечили б: allerdings …"
+      de: "Nach Zugegeben steht, was gegen den Abend spricht. Das Urteil kommt nach dennoch, und es ist ein Lob. Wäre es umgekehrt, stünde das Lob für die Schauspieler zuerst und danach ein Einwand mit allerdings."
+
+  - id: uebersetzen-solange-umgebaut
+    outcomes: [ort-werk-vorstellen]
+    type: translate
+    focus: temporal-konjunktion
+    instruction:
+      en: "A notice at the museum: begin with the conjunction, solange or bis, and use the passive. Take umbauen, die Bilder and hängen."
+      ru: "Объявление в музее: начните с союза (solange или bis?) и используйте пассив. Возьмите umbauen, die Bilder и hängen."
+      uk: "Оголошення в музеї: почніть зі сполучника (solange чи bis?) і вживайте пасив. Візьміть umbauen, die Bilder і hängen."
+      de: "Ein Hinweis im Museum: Beginn mit der Konjunktion (solange oder bis?) und nimm das Passiv. Dazu umbauen, die Bilder und hängen."
+    prompt_en: "As long as the museum is being rebuilt, the pictures are hanging in the town hall."
+    prompt_ru: "Пока музей перестраивают, картины висят в ратуше."
+    prompt_uk: "Поки музей перебудовують, картини висять у ратуші."
+    answer: "Solange das Museum umgebaut wird, hängen die Bilder im Rathaus."
+    accept:
+      - "Solange das Museum umgebaut wird, hängen die Bilder in dem Rathaus."
+      - "Solange das Museum umgebaut wird, sind die Bilder im Rathaus."
+    key_tokens: ["Solange", "umgebaut", "wird"]
+    explain:
+      en: "The rebuilding and the hanging last equally long, so solange; bis would name the moment when the rebuilding starts. In the passive clause wird comes last, and ge- stands between um and baut: umgebaut wird."
+      ru: "Перестройка идёт, и всё это время картины висят в другом месте, поэтому solange, а не bis. В придаточном с пассивом последним стоит wird: umgebaut wird."
+      uk: "Перебудова триває, і весь цей час картини висять в іншому місці, тому solange, а не bis. У підрядному з пасивом останнім стоїть wird: umgebaut wird."
+      de: "Der Umbau dauert genauso lange wie das Hängen im Rathaus, deshalb solange und nicht bis. Im Nebensatz mit Passiv steht wird ganz am Ende: umgebaut wird."
+
+  - id: uebersetzen-seitdem-kino-offen
+    outcomes: [ort-werk-vorstellen]
+    type: translate
+    focus: temporal-zeitfolge
+    instruction:
+      en: "It is still true today. Begin with seitdem; take das alte Kino, wieder geöffnet sein and hingehen."
+      ru: "Это верно и сегодня. Начните с seitdem; возьмите das alte Kino, wieder geöffnet sein и hingehen."
+      uk: "Це правда й сьогодні. Почніть із seitdem; візьміть das alte Kino, wieder geöffnet sein і hingehen."
+      de: "Es gilt noch heute. Beginn mit seitdem; nimm das alte Kino, wieder geöffnet sein und hingehen."
+    prompt_en: "Since the old cinema has been open again, we have been going there every week."
+    prompt_ru: "С тех пор как старый кинотеатр снова открыт, мы ходим туда каждую неделю."
+    prompt_uk: "Відтоді як старий кінотеатр знову відчинений, ми ходимо туди щотижня."
+    answer: "Seitdem das alte Kino wieder geöffnet ist, gehen wir jede Woche hin."
+    accept:
+      - "Seit das alte Kino wieder geöffnet ist, gehen wir jede Woche hin."
+      - "Seitdem das alte Kino wieder geöffnet hat, gehen wir jede Woche hin."
+      - "Seitdem das alte Kino wieder geöffnet ist, gehen wir jede Woche dorthin."
+      - "Seitdem das alte Kino wieder geöffnet ist, gehen wir jede Woche dahin."
+      - "Seit das alte Kino wieder geöffnet ist, gehen wir jede Woche dorthin."
+      - "Seit das alte Kino wieder geöffnet hat, gehen wir jede Woche hin."
+      - "Seitdem das alte Kino wieder geöffnet ist, gehen wir dort jede Woche hin."
+      - "Seitdem das alte Kino wieder geöffnet ist, gehen wir da jede Woche hin."
+      - "Seitdem das alte Kino wieder geöffnet ist, gehen wir wöchentlich hin."
+    key_tokens: ["ist", "gehen"]
+    explain:
+      en: "\"Has been open\" and \"have been going\" are both plain present in German: ist, gehen. The state began earlier and still lasts."
+      ru: "Кинотеатр открыт до сих пор, и ходите вы туда до сих пор, поэтому оба глагола в настоящем времени, как и по-русски: ist, gehen."
+      uk: "Кінотеатр відчинений досі, і ходите ви туди досі, тому обидва дієслова в теперішньому часі, як і українською: ist, gehen."
+      de: "Das Kino ist noch immer offen, und wir gehen noch immer hin. Deshalb stehen beide Verben im Präsens: ist, gehen."
+
+  - id: uebersetzen-nachdem-regen-aufgehoert
+    outcomes: [ort-werk-vorstellen]
+    type: translate
+    focus: plusquamperfekt-nachdem
+    instruction:
+      en: "From a written story: begin with nachdem. Take der Regen, aufhören, das Konzert and beginnen in the Präteritum."
+      ru: "Из рассказа: начните с nachdem. Возьмите der Regen, aufhören, das Konzert и beginnen в претерите."
+      uk: "З оповідання: почніть із nachdem. Візьміть der Regen, aufhören, das Konzert і beginnen у претериті."
+      de: "Aus einer geschriebenen Erzählung: Beginn mit nachdem. Nimm der Regen, aufhören, das Konzert und beginnen im Präteritum."
+    prompt_en: "After the rain had stopped, the concert began."
+    prompt_ru: "После того как дождь закончился, начался концерт."
+    prompt_uk: "Після того як дощ закінчився, почався концерт."
+    answer: "Nachdem der Regen aufgehört hatte, begann das Konzert."
+    accept:
+      - "Nachdem der Regen aufgehört hatte, begann dann das Konzert."
+      - "Nachdem es aufgehört hatte zu regnen, begann das Konzert."
+      - "Nachdem der Regen aufgehört hatte, fing das Konzert an."
+      - "Nachdem der Regen aufgehört hatte, hat das Konzert begonnen."
+      - "Nachdem der Regen aufgehört hatte, hat das Konzert angefangen."
+      - "Nachdem es zu regnen aufgehört hatte, begann das Konzert."
+    key_tokens: ["aufgehört", "hatte"]
+    explain:
+      en: "The main clause is in the past, begann, so the clause with nachdem goes one step further back: aufgehört hatte."
+      ru: "Главное предложение в прошедшем, begann, поэтому в придаточном с nachdem стоит ещё более раннее время: aufgehört hatte. В русском оба глагола просто в прошедшем, и этот шаг легко пропустить."
+      uk: "Головне речення в минулому, begann, тому в підрядному з nachdem стоїть ще раніший час: aufgehört hatte. Українською обидва дієслова просто в минулому, і цей крок легко пропустити."
+      de: "Der Hauptsatz steht in der Vergangenheit, begann, deshalb steht der Satz mit nachdem noch eine Stufe davor: aufgehört hatte."
+
+  - id: cloze-theater-in-der-turnhalle
+    outcomes: [ort-werk-vorstellen]
+    type: cloze
+    focus: temporal-zeitfolge
+    instruction:
+      en: "The story of a theatre. For each verb in brackets decide: was it finished before the main clause (Plusquamperfekt), or was it going on at the same time (Präteritum)?"
+      ru: "История одного театра. Для каждого глагола в скобках решите: это закончилось до действия в главном предложении (плюсквамперфект) или происходило в то же время (претерит)?"
+      uk: "Історія одного театру. Для кожного дієслова в дужках вирішіть: це закінчилося до дії в головному реченні (плюсквамперфект) чи відбувалося в той самий час (претерит)?"
+      de: "Die Geschichte eines Theaters. Entscheide bei jedem Verb in Klammern: War es vor dem Hauptsatz schon fertig (Plusquamperfekt), oder passierte es zur gleichen Zeit (Präteritum)?"
+    text: "Nachdem ein Feuer das Theater {{zerstört hatte}}, spielten die Schauspieler in einer Turnhalle weiter. (zerstören) Solange sie dort {{spielten}}, kamen mehr Zuschauer als früher. (spielen) Nachdem die Schauspieler in ihr neues Haus {{umgezogen waren}}, blieben viele von diesen Zuschauern leider weg. (umziehen)"
+    translation:
+      en: "After a fire had destroyed the theatre, the actors went on performing in a gym. As long as they were performing there, more people came than before. After the actors had moved into their new building, many of these people unfortunately stayed away."
+      ru: "После того как театр сгорел, актёры продолжали играть в спортзале. Пока они там играли, зрителей приходило больше, чем раньше. После того как актёры переехали в новое здание, многие из этих зрителей, к сожалению, перестали ходить."
+      uk: "Після того як театр згорів, актори продовжували грати у спортзалі. Поки вони там грали, глядачів приходило більше, ніж раніше. Після того як актори переїхали в нову будівлю, багато хто з цих глядачів, на жаль, перестав ходити."
+    explain:
+      en: "The fire and the move were over before the main clause begins: zerstört hatte, umgezogen waren, the second with sein because umziehen is a change of place. solange joins two things that happen side by side, so both verbs have the same tense: spielten, kamen."
+      ru: "Пожар и переезд закончились раньше, чем началось действие главного предложения: zerstört hatte, umgezogen waren; umziehen образует прошедшее с sein. solange соединяет то, что происходит одновременно, поэтому время в обеих частях одинаковое: spielten, kamen."
+      uk: "Пожежа й переїзд закінчилися раніше, ніж почалася дія головного речення: zerstört hatte, umgezogen waren; umziehen утворює минулий час із sein. solange з'єднує те, що відбувається одночасно, тому час в обох частинах однаковий: spielten, kamen."
+      de: "Das Feuer und der Umzug waren vorbei, bevor der Hauptsatz beginnt: zerstört hatte, umgezogen waren; umziehen bildet das Plusquamperfekt mit sein. solange verbindet zwei Dinge, die gleichzeitig passieren, deshalb haben beide Teile dieselbe Zeitform: spielten, kamen."
+
+  - id: schreiben-kurzkritik
+    outcomes: [meinung-einraeumen]
+    type: write
+    instruction:
+      en: "Write the review yourself; the list shows what it needs."
+      ru: "Напишите отзыв сами; список показывает, что в нём должно быть."
+      uk: "Напишіть відгук самі; список показує, що в ньому має бути."
+      de: "Schreib die Kritik selbst; die Liste zeigt, was hineingehört."
+    prompt:
+      en: "You were at a small open-air cinema in the park yesterday and are writing a review for its website. These are your notes. Good: an old comedy, a big screen under the trees, a friendly atmosphere. Bad: the sound too quiet, hard benches. Your verdict: go there, but take a cushion."
+      ru: "Вчера вы были в маленьком летнем кинотеатре в парке и пишете отзыв на его сайте. Вот ваши заметки. Хорошо: старая комедия, большой экран под деревьями, приятная атмосфера. Плохо: слишком тихий звук, жёсткие скамейки. Вывод: сходить стоит, но подушку берите с собой."
+      uk: "Учора ви були в маленькому літньому кінотеатрі в парку й пишете відгук на його сайті. Ось ваші нотатки. Добре: стара комедія, великий екран під деревами, приємна атмосфера. Погано: надто тихий звук, тверді лавки. Висновок: сходити варто, але подушку беріть із собою."
+      de: "Du warst gestern in einem kleinen Kino im Park und schreibst eine Kritik für die Webseite. Das sind deine Notizen. Gut: eine alte Komödie, eine große Leinwand unter Bäumen, nette Stimmung. Schlecht: der Ton zu leise, harte Bänke. Dein Urteil: hingehen, aber ein Kissen mitnehmen."
+    goal:
+      en: "Readers know what the evening was like and whether it is worth going."
+      ru: "Читатели понимают, каким был вечер и стоит ли туда идти."
+      uk: "Читачі розуміють, яким був вечір і чи варто туди йти."
+      de: "Die Leser wissen, wie der Abend war und ob es sich lohnt."
+    requirements:
+      - en: "Say where you were and what you saw."
+        ru: "Напишите, где вы были и что смотрели."
+        uk: "Напишіть, де ви були й що дивилися."
+        de: "Schreib, wo du warst und was du gesehen hast."
+      - en: "Admit what was not good: Zugegeben, … / Allerdings …"
+        ru: "Признайте, что было плохо: Zugegeben, … / Allerdings …"
+        uk: "Визнайте, що було погано: Zugegeben, … / Allerdings …"
+        de: "Gib zu, was nicht gut war: Zugegeben, … / Allerdings …"
+      - en: "Say why you liked the evening in spite of it: Trotz … / Obwohl … / Trotzdem …"
+        ru: "Напишите, почему вечер вам всё-таки понравился: Trotz … / Obwohl … / Trotzdem …"
+        uk: "Напишіть, чому вечір вам усе-таки сподобався: Trotz … / Obwohl … / Trotzdem …"
+        de: "Schreib, warum dir der Abend dennoch gefallen hat: Trotz … / Obwohl … / Trotzdem …"
+      - en: "End with a tip for the readers."
+        ru: "Закончите советом для читателей."
+        uk: "Закінчіть порадою для читачів."
+        de: "Schließ mit einem Tipp für die Leser."
+    min_words: 50
+    model_answer: "Gestern war ich im Kino im Park und habe eine alte Komödie gesehen. Zugegeben, bequem war es nicht: Die Bänke sind hart, und der Ton war so leise, dass ich nicht jeden Witz verstanden habe. Trotz der harten Bänke bin ich bis zum Schluss geblieben. Sobald es dunkel wird und die große Leinwand unter den Bäumen leuchtet, ist die Stimmung wunderbar. Obwohl sich niemand kannte, haben alle zusammen gelacht. Mein Tipp: Gehen Sie hin, aber nehmen Sie ein Kissen mit!"
+    model_translation:
+      en: "Yesterday I was at the cinema in the park and saw an old comedy. Admittedly, it was not comfortable: the benches are hard, and the sound was so quiet that I did not catch every joke. In spite of the hard benches I stayed until the end. As soon as it gets dark and the big screen lights up under the trees, the atmosphere is wonderful. Although nobody knew each other, everyone laughed together. My tip: go, but take a cushion!"
+      ru: "Вчера я была в кинотеатре в парке и смотрела старую комедию. Надо признать, удобно не было: скамейки жёсткие, а звук такой тихий, что я расслышала не каждую шутку. Несмотря на жёсткие скамейки, я досидела до конца. Как только темнеет и под деревьями загорается большой экран, становится чудесно. Хотя никто друг друга не знал, смеялись все вместе. Мой совет: сходите, но возьмите с собой подушку!"
+      uk: "Учора я була в кінотеатрі в парку й дивилася стару комедію. Треба визнати, зручно не було: лавки тверді, а звук такий тихий, що я розчула не кожен жарт. Попри тверді лавки, я досиділа до кінця. Щойно темніє і під деревами загоряється великий екран, стає чудово. Хоча ніхто одне одного не знав, сміялися всі разом. Моя порада: сходіть, але візьміть із собою подушку!"
+    explain:
+      en: "The model first admits the drawbacks after Zugegeben and only then praises, so the praise is what the reader remembers. In the other order, praise first and then allerdings, the same facts would sound like a warning."
+      ru: "В образце сначала признаны недостатки, после Zugegeben, и только потом идёт похвала, поэтому читатель запомнит именно её. Если начать с похвалы и продолжить с allerdings, те же факты прозвучат как предостережение."
+      uk: "У зразку спершу визнано недоліки, після Zugegeben, і лише потім іде похвала, тому читач запам'ятає саме її. Якщо почати з похвали й продовжити з allerdings, ті самі факти прозвучать як застереження."
+      de: "Das Muster gibt zuerst die Nachteile zu, nach Zugegeben, und lobt erst danach. So bleibt das Lob im Kopf. Umgekehrt, zuerst Lob und dann allerdings, würden dieselben Fakten wie eine Warnung klingen."

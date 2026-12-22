@@ -284,3 +284,24 @@ def test_a_compound_the_asr_split_is_one_word_even_beside_a_real_difference() ->
     want = "Der Regionalexpress nach Würzburg hat heute circa fünfzehn Minuten Verspätung."
     assert word_error_rate(want, "Der Regional Express nach Würzburg hat heute ca. 15 Minuten Verspätung.") == 0
     assert word_error_rate(want, "Der Regional Express nach Bamberg hat heute ca. 15 Minuten Verspätung.") == 1 / 11
+
+
+def test_a_year_said_in_hundreds_is_the_numeral_the_recogniser_writes():
+    """`vierzehnhundertvier` comes back as `1404`; the line that says it is not misheard."""
+    from listening_studio.domain import german_number, word_error_rate
+
+    assert german_number("vierzehnhundertvier") == "1404"
+    assert german_number("neunzehnhundertdreiundfünfzig") == "1953"
+    assert german_number("elfhundert") == "1100"
+    assert word_error_rate("seit vierzehnhundertvier", "seit 1404") == 0.0
+    assert word_error_rate("seit vierzehnhundertvier", "seit 1440") > 0.0
+
+
+def test_a_number_and_a_half_is_the_decimal_the_recogniser_writes():
+    """`fünfeinhalb Meter` comes back as `5,5 Meter`."""
+    from listening_studio.domain import word_error_rate
+
+    assert word_error_rate("fünfeinhalb Meter", "5,5 Meter") == 0.0
+    assert word_error_rate("zweieinhalb Stunden", "2,5 Stunden") == 0.0
+    assert word_error_rate("fünfeinhalb Meter", "5 Meter") > 0.0
+    assert word_error_rate("fünfeinhalb Meter", "6,5 Meter") > 0.0

@@ -1,0 +1,128 @@
+# Delayed probe family 4 of 4, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, what a speaker values in a place or a work after admitting
+# what speaks against it. Three parallel audio-comprehension variants, each on its own
+# recording, served in authoring order across the 2/7/21 delays.
+#
+# Each variant is a monologue on something invented (a clock museum on the radio, a picture
+# in a museum, a new theatre), spoken by one walk-on voice, never the cast. Each one names
+# drawbacks, mentions a detail that sounds like praise and is not the reason, and says what
+# the speaker does value, so the question has one target.
+#
+# Untagged, like the listening items of the task set: following a verdict by ear is
+# comprehension, and no registered tag names a mishearing.
+#
+# Content fresh against the task set and the practice union: no Bremen, no statue, and none
+# of the three verdicts is said anywhere else in the topic.
+#
+# arming: the three detail items of the task set. The gist item is left out: saying what a
+# recording is about is not following it to its verdict.
+topic: kunst-kultur
+role: probe
+title:
+  en: "Delayed check — what does the speaker value?"
+  ru: "Отложенная проверка — что ценит говорящий?"
+  uk: "Відкладена перевірка — що цінує мовець?"
+  de: "Späte Kontrolle — was findet die Person gut?"
+arming:
+  - b2/kunst-kultur-aufgabe::aufgabe-was-er-beim-roland-zugibt
+  - b2/kunst-kultur-aufgabe::aufgabe-kritik-an-den-tieren
+  - b2/kunst-kultur-aufgabe::aufgabe-welches-werk-lieber
+items:
+  - id: variant-a
+    outcomes: [audioguide-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A tip for the weekend on the radio. Listen for the reason why the trip is worth it, then choose the answer."
+      ru: "Совет на выходные по радио. Послушайте, почему туда стоит поехать, и выберите ответ."
+      uk: "Порада на вихідні по радіо. Послухайте, чому туди варто поїхати, і виберіть відповідь."
+      de: "Ein Tipp fürs Wochenende im Radio. Hör darauf, warum sich der Weg lohnt, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Moderatorin", text: "Unser Tipp fürs Wochenende ist das kleine Uhrenmuseum in der alten Mühle. Zugegeben, mit dem Bus braucht man fast eine Stunde, und ein Café gibt es dort auch nicht." }
+        - { speaker: "Moderatorin", text: "Der Weg lohnt sich trotzdem. Und zwar nicht wegen der goldenen Uhren unten, die sehen Sie auch in anderen Museen." }
+        - { speaker: "Moderatorin", text: "Gehen Sie gleich nach oben! Dort steht eine Küchenuhr aus Holz, die ein Kind gebaut hat. Sobald Sie auf den Knopf gedrückt haben, spielt sie ein Lied. Dafür würde ich noch viel länger Bus fahren." }
+        - { speaker: "Moderatorin", text: "Der Eintritt kostet übrigens drei Euro." }
+    recording: ls-probe-kunst-kultur-hoeren-01
+    question: "Warum lohnt sich der Weg ins Museum nach Meinung der Moderatorin?"
+    options:
+      - "wegen der goldenen Uhren"
+      - "wegen einer Uhr, die ein Kind gebaut hat"
+      - "weil der Eintritt nicht teuer ist"
+      - "weil man mit dem Bus schnell dort ist"
+    correct: 1
+    translation:
+      en: "Why is the trip to the museum worth it, in the presenter's opinion?"
+      ru: "Почему, по мнению ведущей, стоит съездить в этот музей?"
+      uk: "Чому, на думку ведучої, варто з'їздити до цього музею?"
+    explain:
+      en: "„Dort steht eine Küchenuhr aus Holz, die ein Kind gebaut hat … Dafür würde ich noch viel länger Bus fahren.“ The golden clocks she rules out: „nicht wegen der goldenen Uhren“. The bus takes almost an hour, which is a drawback, and the three euros are only information at the end."
+      ru: "„Dort steht eine Küchenuhr aus Holz, die ein Kind gebaut hat … Dafür würde ich noch viel länger Bus fahren.“ Золотые часы она прямо исключает: „nicht wegen der goldenen Uhren“. На автобусе ехать почти час, и это недостаток, а три евро за вход упомянуты в конце просто для сведения."
+      uk: "„Dort steht eine Küchenuhr aus Holz, die ein Kind gebaut hat … Dafür würde ich noch viel länger Bus fahren.“ Золоті годинники вона прямо виключає: „nicht wegen der goldenen Uhren“. Автобусом їхати майже годину, і це недолік, а три євро за вхід згадано наприкінці просто до відома."
+      de: "„Dort steht eine Küchenuhr aus Holz, die ein Kind gebaut hat … Dafür würde ich noch viel länger Bus fahren.“ Die goldenen Uhren schließt sie aus: „nicht wegen der goldenen Uhren“. Mit dem Bus braucht man fast eine Stunde, das ist ein Nachteil, und die drei Euro sind am Ende nur eine Information."
+
+  - id: variant-b
+    outcomes: [audioguide-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "An audio guide in a museum. Listen for what the speaker likes about the picture, then choose the answer."
+      ru: "Аудиогид в музее. Послушайте, что рассказчику нравится в картине, и выберите ответ."
+      uk: "Аудіогід у музеї. Послухайте, що оповідачеві подобається в картині, і виберіть відповідь."
+      de: "Ein Audioguide in einem Museum. Hör darauf, was dem Sprecher an dem Bild gefällt, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Sprecher", text: "Das nächste Bild heißt „Hafen im Regen“. Es lag dreißig Jahre im Keller, bis eine Mitarbeiterin es beim Aufräumen gefunden hat." }
+        - { speaker: "Sprecher", text: "Viele Besucher sagen, das Bild ist zu dunkel. Da haben sie recht: Farben gibt es hier kaum. Und Schiffe hat dieser Maler auch schon besser gemalt." }
+        - { speaker: "Sprecher", text: "Bleiben Sie trotzdem einen Moment stehen. Sehen Sie das kleine gelbe Fenster, ganz links? Dort ist noch jemand wach. Seitdem ich es entdeckt habe, sehe ich nur noch dieses Licht." }
+        - { speaker: "Sprecher", text: "Wenn Sie so weit sind, gehen Sie bitte weiter in den nächsten Raum." }
+    recording: ls-probe-kunst-kultur-hoeren-02
+    question: "Was gefällt dem Sprecher an dem Bild?"
+    options:
+      - "wie gut die Schiffe gemalt sind"
+      - "die vielen dunklen Farben"
+      - "das Licht in einem kleinen Fenster"
+      - "dass es im Keller gefunden wurde"
+    correct: 2
+    translation:
+      en: "What does the speaker like about the picture?"
+      ru: "Что нравится рассказчику в картине?"
+      uk: "Що подобається оповідачеві в картині?"
+    explain:
+      en: "„Seitdem ich es entdeckt habe, sehe ich nur noch dieses Licht.“ He agrees with the visitors that the picture is too dark, and he does not praise the ships: the painter has done better ones. The cellar is only the history of the picture."
+      ru: "„Seitdem ich es entdeckt habe, sehe ich nur noch dieses Licht.“ С посетителями, которым картина кажется слишком тёмной, он согласен, корабли тоже не хвалит: у этого художника есть и получше. А подвал — просто история картины."
+      uk: "„Seitdem ich es entdeckt habe, sehe ich nur noch dieses Licht.“ З відвідувачами, яким картина здається надто темною, він згоден, кораблі теж не хвалить: у цього художника є й кращі. А підвал — просто історія картини."
+      de: "„Seitdem ich es entdeckt habe, sehe ich nur noch dieses Licht.“ Den Besuchern, die das Bild zu dunkel finden, gibt er recht, und auch die Schiffe lobt er nicht: Der Maler hat schon bessere gemalt. Der Keller gehört nur zur Geschichte des Bildes."
+
+  - id: variant-c
+    outcomes: [audioguide-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A reporter in front of a new building. Listen for what she praises, then choose the answer."
+      ru: "Репортаж у нового здания. Послушайте, что репортёр хвалит, и выберите ответ."
+      uk: "Репортаж біля нової будівлі. Послухайте, що репортерка хвалить, і виберіть відповідь."
+      de: "Eine Reporterin vor einem neuen Gebäude. Hör darauf, was sie lobt, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Reporterin", text: "Ich stehe hier vor dem neuen Theater. Sechs Jahre hat der Bau gedauert, zwei Jahre länger als geplant. Und von außen, ehrlich gesagt, erinnert mich das Haus an ein Parkhaus." }
+        - { speaker: "Reporterin", text: "Aber warten Sie, bis Sie drin sitzen! Ich war gestern bei der ersten Vorstellung, in der letzten Reihe." }
+        - { speaker: "Reporterin", text: "Obwohl die Schauspieler ohne Mikrofon gesprochen haben, habe ich jedes Wort verstanden. Das habe ich in keinem anderen Theater erlebt. Das Stück selbst war übrigens ziemlich langweilig." }
+        - { speaker: "Reporterin", text: "Schön ist das Haus also nicht. Aber hingehen würde ich sofort wieder." }
+    recording: ls-probe-kunst-kultur-hoeren-03
+    question: "Was findet die Reporterin am neuen Theater gut?"
+    options:
+      - "Man hört die Schauspieler auch ganz hinten."
+      - "Es ist schneller fertig geworden als geplant."
+      - "Es sieht von außen modern und schön aus."
+      - "Das erste Stück war sehr spannend."
+    correct: 0
+    translation:
+      en: "What does the reporter like about the new theatre?"
+      ru: "Что репортёру нравится в новом театре?"
+      uk: "Що репортерці подобається в новому театрі?"
+    explain:
+      en: "She was sitting in the last row: „Obwohl die Schauspieler ohne Mikrofon gesprochen haben, habe ich jedes Wort verstanden.“ The building took two years longer than planned, from outside it reminds her of a car park, and she found the play itself boring."
+      ru: "Она сидела в последнем ряду: „Obwohl die Schauspieler ohne Mikrofon gesprochen haben, habe ich jedes Wort verstanden.“ Строили на два года дольше, чем планировали, снаружи здание напоминает ей парковку, а сама пьеса показалась ей скучной."
+      uk: "Вона сиділа в останньому ряду: „Obwohl die Schauspieler ohne Mikrofon gesprochen haben, habe ich jedes Wort verstanden.“ Будували на два роки довше, ніж планували, зовні будівля нагадує їй паркінг, а сама п'єса здалася їй нудною."
+      de: "Sie saß in der letzten Reihe: „Obwohl die Schauspieler ohne Mikrofon gesprochen haben, habe ich jedes Wort verstanden.“ Der Bau hat zwei Jahre länger gedauert als geplant, von außen erinnert das Haus sie an ein Parkhaus, und das Stück selbst fand sie langweilig."

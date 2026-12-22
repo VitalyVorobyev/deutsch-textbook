@@ -1013,6 +1013,24 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "ruhige Küche am Sonntagnachmittag, leises Raumgeräusch"
+  # A monologue of 361 words, with a longer pause where the listener walks round the corner:
+  # 168 seconds at 2.15 words a second, so the window lies higher than the dialogues'.
+  - unit: kunst-kultur
+    level: B2
+    artifacts:
+      - id: ls-kunst-kultur-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Audioguide durch die Bremer Altstadt, ein Sprecher: Auf dem Marktplatz stellt er den Roland vor, der seit 1404 dort steht, für die Freiheit der Stadt, im Krieg eingemauert; er gibt zu, dass der Kopf nur eine Kopie ist. Dann schickt er die Hörer links am Rathaus vorbei zu den Bremer Stadtmusikanten: zwei Meter hoch, von Gerhard Marcks, am Anfang einigen zu klein und nicht lustig genug, im Märchen nie in Bremen angekommen. Sein Urteil: Der Roland ist älter und wichtiger, die Tiere mag er trotzdem lieber, wegen ihrer Geschichte. Zum Schluss schickt er die Hörer mit einer Münze zu einem Loch im Boden"
+        outcomes: [audioguide-verstehen]
+        required_vocabulary: [Marktplatz, Rathaus, Roland, Holz, freundlich, Freiheit, Legende, eingemauert, Kopf, Kopie, Original, Museum, Ecke, Esel, zwei Meter, Kritik, klein, lustig, Märchen, angekommen, Glück, Hände, wichtiger, lieber, Münze, Loch]
+        grammar_target: "Temporalsätze (Solange der Roland steht, bleibt Bremen frei · Sobald Sie um die Ecke gegangen sind, drücken Sie wieder auf Start · Warten Sie, bis sich jemand bedankt); konzessiv (Trotz seiner fünfeinhalb Meter · Obwohl die vier nach Bremen wollten, sind sie nie angekommen · Ich mag die Tiere trotzdem lieber)"
+        duration_seconds: { min: 130, max: 190 }
+        speakers: { min: 1, max: 1 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "Altstadtplatz im Freien am ruhigen Morgen, ein paar Tauben, entfernte Schritte"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2619,3 +2637,50 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "ruhiges Beratungsbüro, leises Raumgeräusch"
+  # One speaker each; the three scripts have 90, 90 and 87 words, a little shorter than the
+  # B2.9 family, so the window goes back by the five seconds.
+  - collection: probe-kunst-kultur-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-kunst-kultur-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Ausflugstipp im Radio, eine Moderatorin: das kleine Uhrenmuseum in einer alten Mühle. Der Weg mit dem Bus dauert fast eine Stunde, ein Café gibt es nicht. Der Weg lohnt sich trotzdem, nicht wegen der goldenen Uhren unten, sondern wegen einer Küchenuhr aus Holz, die ein Kind gebaut hat"
+        outcomes: [audioguide-verstehen]
+        required_vocabulary: [Uhrenmuseum, Mühle, Bus, Stunde, Café, goldenen, oben, Küchenuhr, Kind, Holz, Eintritt]
+        grammar_target: "konzessiv (Zugegeben, … Trotzdem lohnt sich der Weg); sobald + Perfekt (Sobald Sie auf den Knopf gedrückt haben, spielt sie ein Lied)"
+        duration_seconds: { min: 25, max: 50 }
+        speakers: { min: 1, max: 1 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "kleines Radiostudio, sehr leises Raumgeräusch"
+      - id: ls-probe-kunst-kultur-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Audioguide in einem Museum, ein Sprecher: das Bild „Hafen im Regen“. Es lag dreißig Jahre im Keller, bis eine Mitarbeiterin es gefunden hat. Viele Besucher finden es zu dunkel, und er gibt ihnen recht; Schiffe hat der Maler schon besser gemalt. Ihm gefällt das kleine gelbe Fenster ganz links"
+        outcomes: [audioguide-verstehen]
+        required_vocabulary: [Hafen, Regen, Keller, Mitarbeiterin, dunkel, Farben, Schiffe, gelbe, Fenster, links, Licht]
+        grammar_target: "Temporalsätze (bis eine Mitarbeiterin es gefunden hat · Seitdem ich es entdeckt habe, sehe ich nur noch dieses Licht); trotzdem"
+        duration_seconds: { min: 25, max: 50 }
+        speakers: { min: 1, max: 1 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiger Museumssaal, leises Raumgeräusch"
+      - id: ls-probe-kunst-kultur-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Eine Reporterin steht vor dem neuen Theater einer Stadt: Der Bau hat sechs Jahre gedauert, zwei länger als geplant, und von außen erinnert er sie an ein Parkhaus. Gestern saß sie bei der ersten Vorstellung in der letzten Reihe und hat ohne Mikrofone jedes Wort verstanden. Schön findet sie das Haus nicht, hingehen würde sie sofort wieder"
+        outcomes: [audioguide-verstehen]
+        required_vocabulary: [Theater, sechs Jahre, geplant, außen, Parkhaus, Vorstellung, letzten Reihe, Mikrofon, Wort, verstanden, schön]
+        grammar_target: "obwohl (Obwohl die Schauspieler ohne Mikrofon gesprochen haben, habe ich jedes Wort verstanden); warten, bis"
+        duration_seconds: { min: 25, max: 50 }
+        speakers: { min: 1, max: 1 }
+        register: "neutral, höflich, Sie"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhige Straße vor einem Gebäude, leichter Wind"

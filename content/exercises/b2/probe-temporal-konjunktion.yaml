@@ -1,0 +1,81 @@
+# Delayed probe family 2 of 4, for temporal-konjunktion — ONE competence: choosing the
+# conjunction of time by the question its clause answers. Three parallel cloze variants,
+# two gaps each, from one word list (solange, bis, seitdem, sobald), so that wenn, während
+# and nachdem do not compete. Each word stands in at least one variant.
+#
+# Content fresh against the practice union: no museum, no square, no tickets. A washing
+# machine, a recipe, an office.
+#
+# arming: the practice items in which the learner writes such a conjunction.
+topic: kunst-kultur
+role: probe
+title:
+  en: "Delayed check — solange, bis, seitdem or sobald?"
+  ru: "Отложенная проверка — solange, bis, seitdem или sobald?"
+  uk: "Відкладена перевірка — solange, bis, seitdem чи sobald?"
+  de: "Späte Kontrolle — solange, bis, seitdem oder sobald?"
+arming:
+  - b2/kunst-kultur::cloze-solange-bis-seitdem-sobald
+  - b2/kunst-kultur::uebersetzen-warten-bis-aufgeht
+  - b2/kunst-kultur-produktion::uebersetzen-solange-umgebaut
+  - b2/kunst-kultur-aufgabe::aufgabe-form-wie-lange-bis-wann
+items:
+  - id: variant-a
+    outcomes: [ort-werk-vorstellen]
+    type: cloze
+    focus: temporal-konjunktion
+    instruction:
+      en: "Which two of these words fit: solange, bis, seitdem, sobald?"
+      ru: "Какие два из этих слов подходят: solange, bis, seitdem, sobald?"
+      uk: "Які два з цих слів підходять: solange, bis, seitdem, sobald?"
+      de: "Welche zwei von diesen Wörtern passen: solange, bis, seitdem, sobald?"
+    text: "Die Tür der Waschmaschine bleibt die ganze Zeit zu, {{solange}} die Maschine läuft. {{Sobald}} das rote Licht ausgegangen ist, können Sie die Wäsche herausnehmen."
+    translation:
+      en: "The door of the washing machine stays shut the whole time as long as the machine is running. As soon as the red light has gone out, you can take out the laundry."
+      ru: "Дверца стиральной машины закрыта всё время, пока машина работает. Как только красная лампочка погаснет, бельё можно доставать."
+      uk: "Дверцята пральної машини зачинені весь час, поки машина працює. Щойно червона лампочка згасне, білизну можна діставати."
+    explain:
+      en: "die ganze Zeit points to solange: the door is shut for just as long as the machine is running. The light going out is a single moment, and after it something new is possible: sobald."
+      ru: "die ganze Zeit подсказывает solange: дверца закрыта столько же, сколько работает машина. Лампочка гаснет в один момент, и сразу после него можно действовать: sobald."
+      uk: "die ganze Zeit підказує solange: дверцята зачинені стільки ж, скільки працює машина. Лампочка гасне в одну мить, і одразу після неї можна діяти: sobald."
+      de: "die ganze Zeit passt zu solange: Die Tür ist genauso lange zu, wie die Maschine läuft. Dass das Licht ausgeht, ist ein einziger Moment, und direkt danach geht etwas Neues: sobald."
+
+  - id: variant-b
+    outcomes: [ort-werk-vorstellen]
+    type: cloze
+    focus: temporal-konjunktion
+    instruction:
+      en: "Which two of these words fit: solange, bis, seitdem, sobald?"
+      ru: "Какие два из этих слов подходят: solange, bis, seitdem, sobald?"
+      uk: "Які два з цих слів підходять: solange, bis, seitdem, sobald?"
+      de: "Welche zwei von diesen Wörtern passen: solange, bis, seitdem, sobald?"
+    text: "{{Seitdem}} ich das Rezept von meiner Nachbarin habe, koche ich diese Suppe jede Woche. Wichtig ist nur: Man muss so lange rühren, {{bis}} sie dick geworden ist."
+    translation:
+      en: "Since I got the recipe from my neighbour, I have been cooking this soup every week. There is only one important thing: you have to keep stirring until it has become thick."
+      ru: "С тех пор как соседка дала мне рецепт, я варю этот суп каждую неделю. Важно только одно: мешать нужно до тех пор, пока он не загустеет."
+      uk: "Відколи сусідка дала мені рецепт, я варю цей суп щотижня. Важливо лише одне: мішати треба доти, доки він не загусне."
+    explain:
+      en: "seitdem gives the beginning of something that still goes on, and both verbs are present: habe, koche. so lange in the main clause is followed by bis, the moment when you may stop."
+      ru: "seitdem называет начало того, что продолжается, и оба глагола стоят в настоящем: habe, koche. После so lange в главном предложении идёт bis — момент, когда можно перестать. Отрицания, как в русском «пока не», здесь нет."
+      uk: "seitdem називає початок того, що триває, і обидва дієслова стоять у теперішньому: habe, koche. Після so lange в головному реченні йде bis — момент, коли можна перестати. Заперечення, як в українському «доки не», тут немає."
+      de: "seitdem nennt den Anfang von etwas, das noch dauert, und beide Verben stehen im Präsens: habe, koche. Auf so lange im Hauptsatz folgt bis, der Moment, in dem man aufhören darf."
+
+  - id: variant-c
+    outcomes: [ort-werk-vorstellen]
+    type: cloze
+    focus: temporal-konjunktion
+    instruction:
+      en: "Which two of these words fit: solange, bis, seitdem, sobald?"
+      ru: "Какие два из этих слов подходят: solange, bis, seitdem, sobald?"
+      uk: "Які два з цих слів підходять: solange, bis, seitdem, sobald?"
+      de: "Welche zwei von diesen Wörtern passen: solange, bis, seitdem, sobald?"
+    text: "Bitte bleiben Sie im Wartezimmer sitzen, {{bis}} Ihre Nummer aufgerufen wird. Sie dürfen nicht hineingehen, {{solange}} die Lampe über der Tür noch rot ist."
+    translation:
+      en: "Please stay seated in the waiting room until your number is called. You may not go in as long as the lamp above the door is still red."
+      ru: "Пожалуйста, оставайтесь в зале ожидания, пока не вызовут ваш номер. Входить нельзя, пока лампа над дверью ещё красная."
+      uk: "Будь ласка, лишайтеся в залі очікування, поки не викличуть ваш номер. Заходити не можна, поки лампа над дверима ще червона."
+    explain:
+      en: "The call ends the waiting, so bis. The red lamp lasts, and noch shows it: for that long you stay out, so solange."
+      ru: "Вызов заканчивает ожидание, поэтому bis. Красная лампа горит какое-то время, на это указывает noch, и всё это время входить нельзя, поэтому solange. По-русски в обоих местах «пока», поэтому смотрите на смысл."
+      uk: "Виклик закінчує чекання, тому bis. Червона лампа горить якийсь час, на це вказує noch, і весь цей час заходити не можна, тому solange. Українською в обох місцях «поки», тому зважайте на зміст."
+      de: "Der Aufruf beendet das Warten, deshalb bis. Die rote Lampe ist eine Zeit lang an, das zeigt noch, und genauso lange bleibt man draußen: solange."

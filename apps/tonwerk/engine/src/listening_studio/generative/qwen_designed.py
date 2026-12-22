@@ -20,6 +20,8 @@ that was not resolved is refused here rather than spoken in some other voice.
 
 from __future__ import annotations
 
+import gc
+import sys
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -99,6 +101,7 @@ class QwenDesignedClone:
             # talking after the line ended.
             max_new_tokens=MAX_NEW_TOKENS,
         )
+        _empty_device_cache()
         target.parent.mkdir(parents=True, exist_ok=True)
         sf.write(target, wavs[0], rate)
         return AudioAsset.record(
@@ -113,6 +116,14 @@ class QwenDesignedClone:
             request_sha256=request.sha256(),
             params=request.params,
         )
+
+    def release(self) -> None:
+        """Drop the weights and the prompts. The next `generate` loads them again."""
+
+        self._model = None
+        self._prompts = {}
+        gc.collect()
+        _empty_device_cache()
 
     def _prompt_for(self, voice: DesignedVoice) -> Any:
         """The clone prompt, built once per reference per process, exactly as the evaluation did.
@@ -130,3 +141,15 @@ class QwenDesignedClone:
             )
             self._prompts[voice.reference_sha256] = cached
         return cached
+
+
+def _empty_device_cache() -> None:
+    """Hand the buffers a generation freed back to the system.
+
+    The MPS allocator keeps them, so the process grew with every longer line, far past the size of
+    the weights, and pushed the machine into swap. Emptying the cache does not change the take.
+    """
+
+    torch = sys.modules.get("torch")
+    if torch is not None and torch.backends.mps.is_available():
+        torch.mps.empty_cache()

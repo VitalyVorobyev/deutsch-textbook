@@ -781,6 +781,13 @@ def _sources(
         node = pace_node(pace, take)
         paced[utterance.id] = run(node, partial(_paced, assets, take, utterance, node, pace))
 
+    # Only the takes need the voice model. Let it go before the sound engine and the mix: it holds
+    # about 10 GB that neither of them uses.
+    for voice_engine in {id(engine): engine for engine in engines.values()}.values():
+        release = getattr(voice_engine, "release", None)
+        if release is not None:
+            release()
+
     sounds: dict[int, str] = {}
     for index, entry in enumerate(scene.timeline):
         if isinstance(entry, SpeechEntry):

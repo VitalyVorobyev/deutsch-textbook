@@ -1,0 +1,67 @@
+# B2.10 pretest: three guesses before the article, one per new competence of the unit — the
+# word before a noun group, solange against bis, and the tense after nachdem. Diagnostic
+# generation only: untagged, never weakness evidence.
+topic: kunst-kultur
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — dreimal raten"
+items:
+  - id: pre-mc-trotz
+    outcomes: [meinung-einraeumen]
+    type: mc
+    prompt: "Der Film war lang, aber gut. Welcher Satz ist richtig?"
+    options:
+      - "Obwohl seiner Länge hat mir der Film gefallen."
+      - "Trotzdem seiner Länge hat mir der Film gefallen."
+      - "Trotz seiner Länge hat mir der Film gefallen."
+    correct: 2
+    translation:
+      en: "The film was long, but good. Which sentence is correct?"
+      ru: "Фильм был длинный, но хороший. Какое предложение правильное?"
+      uk: "Фільм був довгий, але добрий. Яке речення правильне?"
+    explain:
+      en: "Before a noun group like seiner Länge only trotz is possible. obwohl needs a whole clause: Obwohl er lang war, … trotzdem opens a new sentence: Trotzdem hat er mir gefallen."
+      ru: "Перед группой существительного, например seiner Länge, возможно только trotz. После obwohl нужно целое придаточное: Obwohl er lang war, … А trotzdem начинает новое предложение: Trotzdem hat er mir gefallen."
+      uk: "Перед групою іменника, наприклад seiner Länge, можливе лише trotz. Після obwohl потрібне ціле підрядне: Obwohl er lang war, … А trotzdem починає нове речення: Trotzdem hat er mir gefallen."
+      de: "Vor einer Nomengruppe wie seiner Länge ist nur trotz möglich. obwohl braucht einen ganzen Nebensatz: Obwohl er lang war, … trotzdem beginnt einen neuen Satz: Trotzdem hat er mir gefallen."
+
+  - id: pre-mc-bis-solange
+    outcomes: [ort-werk-vorstellen]
+    type: mc
+    prompt: "Der Museumsführer kommt gleich. Was sagt die Frau an der Kasse?"
+    options:
+      - "„Warten Sie bitte, bis er kommt.“"
+      - "„Warten Sie bitte, solange er kommt.“"
+      - "„Warten Sie bitte, bis er nicht kommt.“"
+    correct: 0
+    translation:
+      en: "The museum guide is on his way. What does the woman at the ticket desk say?"
+      ru: "Экскурсовод сейчас придёт. Что говорит женщина на кассе?"
+      uk: "Екскурсовод зараз прийде. Що каже жінка на касі?"
+    explain:
+      en: "bis names the moment when the waiting ends. solange would mean: for as long as he is coming."
+      ru: "bis называет момент, когда ожидание закончится, и отрицания при нём нет, хотя по-русски говорят «пока он не придёт». solange значит «всё то время, пока»."
+      uk: "bis називає момент, коли чекання закінчиться, і заперечення при ньому немає, хоча українською кажуть «поки він не прийде». solange означає «увесь той час, поки»."
+      de: "bis nennt den Moment, in dem das Warten zu Ende ist, und steht hier ohne nicht. solange würde bedeuten: die ganze Zeit, in der er kommt."
+
+  - id: pre-cloze-nachdem
+    outcomes: [ort-werk-vorstellen]
+    type: cloze
+    instruction:
+      en: "Which form of haben is missing? Look at the second half of the sentence."
+      ru: "Какой формы глагола haben не хватает? Посмотрите на вторую половину предложения."
+      uk: "Якої форми дієслова haben бракує? Подивіться на другу половину речення."
+      de: "Welche Form von haben fehlt? Schau dir die zweite Hälfte des Satzes an."
+    text: "Nachdem Sie die Kirche gesehen {{haben}}, gehen Sie bitte nach links."
+    translation:
+      en: "After you have seen the church, please go left."
+      ru: "После того как осмотрите церковь, поверните, пожалуйста, налево."
+      uk: "Після того як оглянете церкву, поверніть, будь ласка, ліворуч."
+    explain:
+      en: "The second half is an instruction for now, so the step before it is the Perfekt: gesehen haben. In a story about the past it would be gesehen hatten."
+      ru: "Во второй половине говорится, что делать сейчас, поэтому в первой стоит перфект: gesehen haben. В рассказе о прошлом было бы gesehen hatten."
+      uk: "У другій половині йдеться про те, що робити зараз, тому в першій стоїть перфект: gesehen haben. У розповіді про минуле було б gesehen hatten."
+      de: "Die zweite Hälfte ist eine Anweisung für jetzt, deshalb steht der Schritt davor im Perfekt: gesehen haben. In einer Erzählung über früher hieße es gesehen hatten."
