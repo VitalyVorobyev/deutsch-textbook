@@ -325,7 +325,8 @@ validator says so.
   definitional gloss; `bun scripts/gloss-shape.ts` measures it. A short **disambiguating
   parenthetical** is allowed
   only where two shipped cards would otherwise share a production prompt (the P22-11
-  `Angebot`/`Sonderangebot` hazard — `bun scripts/gloss-shape.ts` reports same-deck collisions),
+  `Angebot`/`Sonderangebot` hazard — `bun scripts/gloss-shape.ts` reports same-deck collisions in EN, and `--rivals` the prompts
+  shared in EN, RU or UK across all decks),
   and it still must not contain the German answer. Everything the definition was trying to teach
   — usage, register, L1 contrast, idioms — lives in `note`, on the answer side. Measured by
   `bun scripts/gloss-shape.ts`; `tests/gloss-shape.test.ts` pins each deck's count of ≥8-word
