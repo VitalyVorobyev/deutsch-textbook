@@ -72,6 +72,27 @@ describe('minimal-ceremony writing flow', () => {
     expect((screen.getByLabelText('Your text') as HTMLTextAreaElement).disabled).toBe(false);
   });
 
+  test('the box grows with the length the item asks for, within limits', () => {
+    const rows = (minWords: number) => {
+      renderWrite(mock(), minWords);
+      const box = screen.getByLabelText('Your text') as HTMLTextAreaElement;
+      cleanup();
+      return Number(box.rows);
+    };
+    expect(rows(20)).toBe(5);
+    expect(rows(100)).toBe(10);
+    expect(rows(150)).toBe(15);
+    expect(rows(400)).toBe(16);
+  });
+
+  test('prompt and model keep the paragraphs they were authored with', () => {
+    renderWrite();
+    expect(screen.getByText('Write.').className).toContain('whitespace-pre-line');
+    fireEvent.change(screen.getByLabelText('Your text'), { target: { value: 'Ich komme.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Compare with model' }));
+    expect(screen.getByText('Ich komme später.').closest('.whitespace-pre-line')).toBeTruthy();
+  });
+
   test('saving logs the submitted draft and the final text — an edit on the compare screen is the revision', () => {
     const onResult = renderWrite();
 

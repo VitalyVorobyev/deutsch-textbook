@@ -126,6 +126,14 @@ describe('Speak minimal-ceremony flow', () => {
     expect(onResult).toHaveBeenCalledTimes(1);
   });
 
+  test('prompt and model keep the paragraphs they were authored with', () => {
+    renderSpeak();
+    expect(screen.getByText('Introduce yourself.').className).toContain('whitespace-pre-line');
+    fireEvent.click(screen.getByRole('button', { name: 'Show model' }));
+    const model = screen.getByText('Ich heiße Anna und wohne in Bremen.');
+    expect(model.closest('.whitespace-pre-line')).toBeTruthy();
+  });
+
   test('a refused autoplay falls back to a visible listen button that retries play()', async () => {
     let callCount = 0;
     playMock = mock(async () => {

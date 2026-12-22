@@ -1396,8 +1396,8 @@ export type VisualDocument = z.infer<typeof visualDocumentSchema>;
 export const MUSTER_KINDS = ['rektion', 'kollokation', 'redemittel', 'umformung'] as const;
 export type MusterKind = (typeof MUSTER_KINDS)[number];
 
-/** The levels a Muster entry may carry: the course's authored levels, below B2. */
-export const MUSTER_LEVELS = ['A1', 'A2', 'B1'] as const;
+/** The levels a Muster entry may carry: the course's authored levels. */
+export const MUSTER_LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
 
 /** The gap a frame asks the learner to fill. */
 export const MUSTER_GAP = '___';

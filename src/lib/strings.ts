@@ -856,10 +856,10 @@ export const STRINGS = {
   },
   'topic.stepAufgaben': { de: 'Aufgaben', en: 'Tasks', ru: 'Задания', uk: 'Завдання' },
   'topic.stepAufgabenHint': {
-    de: 'Eine Situation je Fertigkeit, rund um einen Text oder eine Aufnahme.',
-    en: 'One situation per skill, around one text or recording.',
-    ru: 'По одной ситуации на каждый навык — вокруг одного текста или записи.',
-    uk: 'По одній ситуації на кожну навичку — навколо одного тексту чи запису.',
+    de: 'Situationen aus dem Alltag, nach Fertigkeiten geordnet.',
+    en: 'Everyday situations, sorted by skill.',
+    ru: 'Ситуации из жизни, отдельно для каждого навыка.',
+    uk: 'Ситуації з життя, окремо для кожної навички.',
   },
   'topic.stepWiederholen': {
     de: 'Gezielt wiederholen',

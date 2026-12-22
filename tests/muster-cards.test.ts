@@ -44,7 +44,11 @@ const frame = (de: string, answer: string, accept?: string[]) => ({
 });
 
 /** A deck of `n` entries of one kind and level, two frames each. */
-function deck(id: string, kind: MusterFile['kind'], levels: Array<'A1' | 'A2' | 'B1'>): MusterFile {
+function deck(
+  id: string,
+  kind: MusterFile['kind'],
+  levels: Array<'A1' | 'A2' | 'B1' | 'B2'>,
+): MusterFile {
   return {
     id,
     kind,
@@ -134,6 +138,10 @@ describe('musterFileSchema', () => {
 
   test('a well-formed deck passes', () => {
     expect(issues(valid())).toEqual([]);
+  });
+
+  test('every authored level is a Muster level, B2 included', () => {
+    expect(issues(deck('muster-test', 'redemittel', ['A1', 'A2', 'B1', 'B2']))).toEqual([]);
   });
 
   test('a frame has exactly one ___ gap: none, two and a four-underscore typo fail', () => {

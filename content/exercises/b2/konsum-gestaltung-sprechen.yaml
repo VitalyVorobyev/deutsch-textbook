@@ -1,6 +1,7 @@
-# B2.8 speaking task: the unit's spoken outcome done once, aloud — an object described and
+# B2.8 speaking tasks. The unit's spoken outcome is done once, aloud: an object described and
 # judged in one connected turn, from notes. A coffee machine, so that nothing rehearses the
-# dress of the scene or the rucksack of the article.
+# dress of the scene or the rucksack of the article. Then a talk at the exam's length: several
+# alternatives, one of them in detail, advantages and disadvantages judged.
 # Untagged and ungraded: a spoken turn cannot be verified, so it is an attempt held against
 # a model and a checklist, and it never feeds the weakness signal.
 topic: konsum-gestaltung
@@ -9,10 +10,10 @@ stage: transfer
 activity: task
 skill: sprechen
 title:
-  en: "Speaking — describe a thing you bought and say what you think of it"
-  ru: "Говорение — опишите купленную вещь и скажите, что вы о ней думаете"
-  uk: "Говоріння — опишіть куплену річ і скажіть, що ви про неї думаєте"
-  de: "Sprechen — einen gekauften Gegenstand beschreiben und beurteilen"
+  en: "Speaking — judge a coffee machine, and give a talk about furniture for a first flat"
+  ru: "Говорение — оценить кофемашину и сделать доклад о мебели для первой квартиры"
+  uk: "Говоріння — оцінити кавоварку й зробити доповідь про меблі для першої квартири"
+  de: "Sprechen — eine Kaffeemaschine beurteilen und ein Vortrag über Möbel für die erste Wohnung"
 items:
   - id: sprechen-kaffeemaschine-beurteilen
     outcomes: [gegenstand-beschreiben-beurteilen]
@@ -60,3 +61,98 @@ items:
       ru: "Образец проходит шаги из статьи. Он говорит, как выглядит вещь и сколько она стоила. Достоинства и недостаток выражены придаточными с dass — Mir gefällt, dass …; Mich stört nur, dass …, — а Es dauert keine Minute, einen Kaffee zu machen начинается с es, которое предваряет инфинитивный оборот. Назначение названо дважды через für и существительное. Оценка использует инфинитив предшествующего действия: gekauft zu haben, ведь покупка уже состоялась. А в совете у цели другое действующее лицо, поэтому damit du … findest, а не um … zu."
       uk: "Зразок проходить кроки зі статті. Він каже, який вигляд має річ і скільки вона коштувала. Переваги й недолік висловлено підрядними з dass — Mir gefällt, dass …; Mich stört nur, dass …, — а Es dauert keine Minute, einen Kaffee zu machen починається з es, яке попереджає інфінітивний зворот. Призначення названо двічі через für та іменник. Оцінка використовує інфінітив попередньої дії: gekauft zu haben, адже покупка вже відбулася. А в пораді мета має іншу дійову особу, тому damit du … findest, а не um … zu."
       de: "Das Muster geht die Schritte des Artikels. Es sagt, wie der Gegenstand aussieht und was er gekostet hat. Was gut ist und was stört, steht in dass-Sätzen — Mir gefällt, dass …; Mich stört nur, dass … —, und Es dauert keine Minute, einen Kaffee zu machen beginnt mit dem es, das einen Infinitivsatz ankündigt. Der Zweck steht zweimal mit für und einem Nomen. Das Urteil nimmt den Infinitiv für das Vorher: gekauft zu haben, denn der Kauf ist vorbei. Und im Rat hat der Zweck eine andere handelnde Person, also damit du … findest, nicht um … zu."
+
+  - id: sprechen-vortrag-moebel
+    outcomes: [gegenstand-beschreiben-beurteilen]
+    type: speak
+    mode: spoken-production
+    instruction:
+      en: "Give a talk of about four minutes with an introduction, a main part and a conclusion. Make notes first."
+      ru: "Сделайте доклад примерно на четыре минуты: вступление, основная часть, заключение. Сначала набросайте заметки."
+      uk: "Зробіть доповідь приблизно на чотири хвилини: вступ, основна частина, висновок. Спочатку занотуйте свої думки."
+      de: "Halte einen Vortrag von etwa vier Minuten mit Einleitung, Hauptteil und Schluss. Mach dir vorher Notizen."
+    prompt:
+      en: |-
+        In your German course everybody gives a short talk. Your topic: „Die erste eigene Wohnung — woher kommen die Möbel?“
+        1. Describe several ways of getting furniture.
+        2. Describe one of them in more detail.
+        3. Compare the arguments for and against, and say what you think.
+      ru: |-
+        На курсе немецкого каждый делает небольшой доклад. Ваша тема: „Die erste eigene Wohnung — woher kommen die Möbel?“
+        1. Опишите несколько способов обзавестись мебелью.
+        2. Об одном из них расскажите подробнее.
+        3. Сравните доводы за и против и скажите, что думаете вы сами.
+      uk: |-
+        На курсі німецької кожен робить невелику доповідь. Ваша тема: „Die erste eigene Wohnung — woher kommen die Möbel?“
+        1. Опишіть кілька способів придбати меблі.
+        2. Про один із них розкажіть докладніше.
+        3. Порівняйте аргументи за і проти та скажіть, що думаєте ви самі.
+      de: |-
+        In deinem Deutschkurs hält jeder einen kurzen Vortrag. Dein Thema: „Die erste eigene Wohnung — woher kommen die Möbel?“
+        1. Beschreib mehrere Möglichkeiten, an Möbel zu kommen.
+        2. Beschreib eine davon genauer.
+        3. Vergleich, was dafür und was dagegen spricht, und sag deine Meinung dazu.
+    goal:
+      en: "The others know what choices there are and which one you would make."
+      ru: "Слушатели знают, какие есть варианты и какой выбрали бы вы."
+      uk: "Слухачі знають, які є варіанти і який обрали б ви."
+      de: "Die anderen wissen, welche Möglichkeiten es gibt und welche du wählen würdest."
+    checklist:
+      - en: "You described several ways of getting furniture."
+        ru: "Вы описали несколько способов обзавестись мебелью."
+        uk: "Ви описали кілька способів придбати меблі."
+        de: "Du hast mehrere Möglichkeiten beschrieben, an Möbel zu kommen."
+      - en: "You described one of them in detail, with an example."
+        ru: "Об одном способе вы рассказали подробно и привели пример."
+        uk: "Про один спосіб ви розповіли докладно й навели приклад."
+        de: "Du hast eine davon genau beschrieben, mit einem Beispiel."
+      - en: "You compared the arguments for and against and gave your opinion."
+        ru: "Вы сравнили доводы за и против и высказали своё мнение."
+        uk: "Ви порівняли аргументи за і проти та висловили свою думку."
+        de: "Du hast verglichen, was dafür und was dagegen spricht, und deine Meinung gesagt."
+    model_answer: |-
+      Guten Tag, in meinem Vortrag geht es um die erste eigene Wohnung und um die Frage, woher man die Möbel dafür bekommt. Zuerst nenne ich euch einige Möglichkeiten, dann beschreibe ich eine davon genauer, und am Ende sage ich, was ich davon halte.
+
+      Die bekannteste Möglichkeit ist das Möbelhaus: Man sucht sich an einem Tag alles aus und lässt es nach Hause liefern. Man kann aber auch gebrauchte Möbel kaufen, zum Beispiel im Internet oder auf dem Flohmarkt. Inzwischen gibt es auch Firmen, die Möbel vermieten. Und wer geschickt ist, baut sich ein Regal oder einen Tisch selbst. Außerdem lohnt es sich, Freunde und Verwandte zu fragen: Fast jeder hat einen Stuhl im Keller, den er nicht mehr braucht.
+
+      Genauer möchte ich über gebrauchte Möbel sprechen, denn damit habe ich selbst Erfahrung. Mein Schreibtisch zum Beispiel ist aus dunklem Holz, hat drei Schubladen und ist mindestens dreißig Jahre alt. Ich habe ihn über eine Anzeige gefunden und nur vierzig Euro dafür bezahlt. Um ihn abzuholen, habe ich mir das Auto von einem Freund geliehen. Danach habe ich ihn gründlich gereinigt, und jetzt benutze ich ihn jeden Tag zum Arbeiten. Nicht jeder Kauf war so gut. Einmal habe ich ein Sofa gekauft, ohne es vorher anzusehen. Auf dem Foto sah es wie neu aus, aber zu Hause merkte ich, dass es nach Rauch roch. Seitdem sehe ich mir alles selbst an, bevor ich bezahle.
+
+      Damit komme ich zu den Vor- und Nachteilen. Für gebrauchte Möbel spricht, dass man viel Geld spart und dass nichts weggeworfen wird, was noch gut ist. Dagegen spricht, dass man Zeit braucht und manchmal etwas reparieren muss. Ich habe das einmal verglichen: Ein neuer Schreibtisch aus Holz hätte fast dreihundert Euro gekostet, meiner dagegen nur vierzig Euro und einen Samstag Arbeit. Neue Möbel bekommt man zwar schneller, aber billige Sachen gehen oft schon nach zwei Jahren kaputt. Und Möbel zu mieten lohnt sich nur, wenn man bald wieder umziehen will.
+
+      Zusammenfassend lässt sich sagen, dass keine Möglichkeit für alle passt. Was mich betrifft, würde ich die meisten Möbel gebraucht kaufen, ein gutes Bett aber immer neu. Ich rate euch, nicht alles am ersten Tag zu kaufen, sondern erst einmal eine Weile in der Wohnung zu leben. Dann merkt man, was man wirklich braucht. Vielen Dank fürs Zuhören! Habt ihr Fragen?
+    model_translation:
+      en: |-
+        Hello, my talk is about the first flat of your own and the question of where you get the furniture for it. First I will name some possibilities, then I will describe one of them in more detail, and at the end I will say what I think of it.
+
+        The best-known possibility is the furniture store: you choose everything in one day and have it delivered to your home. But you can also buy second-hand furniture, for example online or at a flea market. By now there are also companies that rent out furniture. And anyone who is good with their hands builds a shelf or a table themselves. It is also worth asking friends and relatives: almost everybody has a chair in the cellar that they no longer need.
+
+        I would like to say more about second-hand furniture, because I have experience with it myself. My desk, for example, is made of dark wood, has three drawers and is at least thirty years old. I found it through an advert and paid only forty euros for it. To pick it up I borrowed a friend's car. After that I cleaned it thoroughly, and now I use it every day for working. Not every purchase was as good. Once I bought a sofa without looking at it first. In the photo it looked like new, but at home I noticed that it smelled of smoke. Since then I have looked at everything myself before paying.
+
+        This brings me to the advantages and disadvantages. The argument for second-hand furniture is that you save a lot of money and that nothing is thrown away that is still good. The argument against it is that you need time and sometimes have to repair something. I once compared the two: a new wooden desk would have cost almost three hundred euros, mine only forty euros and a Saturday's work. You do get new furniture faster, but cheap things often break after only two years. And renting furniture only pays off if you want to move again soon.
+
+        To sum up, one can say that no possibility suits everybody. As for me, I would buy most of the furniture second-hand, but a good bed always new. I advise you not to buy everything on the first day but to live in the flat for a while first. Then you notice what you really need. Thank you for listening! Do you have any questions?
+      ru: |-
+        Добрый день! Мой доклад посвящён первой собственной квартире и вопросу о том, где взять для неё мебель. Сначала я назову несколько возможностей, затем одну из них опишу подробнее, а в конце скажу, что я об этом думаю.
+
+        Самый известный вариант — мебельный магазин: за один день выбираешь всё сразу и заказываешь доставку домой. Но можно купить и подержанную мебель, например в интернете или на блошином рынке. Сейчас есть и фирмы, которые сдают мебель напрокат. А у кого умелые руки, тот сам смастерит полку или стол. А ещё стоит спросить друзей и родственников: почти у каждого в подвале стоит стул, который ему уже не нужен.
+
+        Подробнее я хочу рассказать о подержанной мебели, потому что с ней у меня есть собственный опыт. Например, мой письменный стол сделан из тёмного дерева, в нём три ящика, и ему не меньше тридцати лет. Я нашёл его по объявлению и заплатил всего сорок евро. Чтобы его забрать, я одолжил машину у друга. Потом я как следует его отчистил и теперь каждый день за ним работаю. Не все покупки были такими удачными. Однажды я купил диван, не посмотрев его заранее. На фотографии он выглядел как новый, но дома я заметил, что он пахнет дымом. С тех пор я сначала сам всё осматриваю и только потом плачу.
+
+        Перехожу к преимуществам и недостаткам. В пользу подержанной мебели говорит то, что экономишь много денег и что не выбрасывают вещи, которые ещё хорошо служат. Против — то, что нужно время, а иногда приходится что-то чинить. Однажды я сравнил: новый деревянный стол обошёлся бы почти в триста евро, а мой — всего в сорок и одну субботу работы. Новую мебель, конечно, получаешь быстрее, но дешёвые вещи часто ломаются уже через два года. А брать мебель напрокат выгодно, только если скоро снова переезжать.
+
+        Подводя итог, можно сказать, что варианта, который подходит всем, нет. Что касается меня, то бо́льшую часть мебели я бы купил подержанной, а вот хорошую кровать — только новую. Советую вам не покупать всё в первый же день, а сначала немного пожить в квартире. Тогда станет понятно, что вам действительно нужно. Спасибо за внимание! Есть ли у вас вопросы?
+      uk: |-
+        Добрий день! Моя доповідь присвячена першій власній квартирі й питанню, де взяти для неї меблі. Спочатку я назву кілька можливостей, потім одну з них опишу докладніше, а наприкінці скажу, що я про це думаю.
+
+        Найвідоміший варіант — меблевий магазин: за один день вибираєш усе одразу й замовляєш доставку додому. Але можна купити і вживані меблі, наприклад в інтернеті або на блошиному ринку. Тепер є й фірми, які здають меблі напрокат. А хто має вмілі руки, той сам змайструє полицю чи стіл. А ще варто запитати друзів і родичів: майже в кожного в підвалі стоїть стілець, який йому вже не потрібен.
+
+        Докладніше я хочу розповісти про вживані меблі, бо з ними маю власний досвід. Наприклад, мій письмовий стіл зроблений із темного дерева, має три шухляди, і йому щонайменше тридцять років. Я знайшов його за оголошенням і заплатив лише сорок євро. Щоб його забрати, я позичив машину в друга. Потім я ретельно його почистив і тепер щодня за ним працюю. Не всі покупки були такі вдалі. Одного разу я купив диван, не подивившись на нього заздалегідь. На фотографії він мав вигляд нового, але вдома я помітив, що він пахне димом. Відтоді я спершу сам усе оглядаю і лише потім плачу.
+
+        Переходжу до переваг і недоліків. На користь вживаних меблів свідчить те, що заощаджуєш багато грошей і що не викидають речей, які ще добре служать. Проти — те, що потрібен час, а іноді доводиться щось лагодити. Якось я порівняв: новий дерев'яний стіл коштував би майже триста євро, а мій — лише сорок і одну суботу роботи. Нові меблі, звісно, отримуєш швидше, але дешеві речі часто ламаються вже за два роки. А брати меблі напрокат вигідно, лише якщо скоро знову переїжджати.
+
+        Підсумовуючи, можна сказати, що варіанта, який підходить усім, немає. Щодо мене, то більшість меблів я купив би вживаними, а от добре ліжко — тільки нове. Раджу вам не купувати все першого ж дня, а спочатку трохи пожити у квартирі. Тоді стане зрозуміло, що вам справді потрібно. Дякую за увагу! Чи є у вас запитання?
+    explain:
+      en: "The introduction tells the listeners what is coming, and Damit komme ich zu den Vor- und Nachteilen tells them that a new part begins. That matters more in a talk than in a text, because nobody can look back. The part in the middle is about two real purchases, a good one and a bad one. It is easier to talk for a minute about a desk and a sofa of your own than about furniture in general."
+      ru: "Во вступлении слушатели узнают, о чём пойдёт речь, а фраза Damit komme ich zu den Vor- und Nachteilen показывает, что начинается новая часть. В докладе это важнее, чем в тексте: слушатель не может вернуться назад. В середине рассказано о двух настоящих покупках, удачной и неудачной. О собственных столе и диване говорить целую минуту легче, чем о мебели вообще."
+      uk: "Зі вступу слухачі дізнаються, про що йтиметься, а фраза Damit komme ich zu den Vor- und Nachteilen показує, що починається нова частина. У доповіді це важливіше, ніж у тексті: слухач не може повернутися назад. У середині розказано про дві справжні покупки, вдалу і невдалу. Про власні стіл і диван говорити цілу хвилину легше, ніж про меблі взагалі."
+      de: "Die Einleitung sagt den Zuhörern, was kommt, und Damit komme ich zu den Vor- und Nachteilen sagt ihnen, dass ein neuer Teil beginnt. In einem Vortrag ist das wichtiger als in einem Text, denn niemand kann zurückblättern. Im mittleren Teil geht es um zwei echte Käufe, einen guten und einen schlechten. Über den eigenen Schreibtisch und das eigene Sofa spricht man leichter eine Minute lang als über Möbel im Allgemeinen."

@@ -5,16 +5,18 @@
 # certificate allows — and in a situation that is neither Timo's master's course nor a
 # sentence of the practice sets: an evening German course at an adult education centre.
 # Untagged: unverified production never feeds the weakness signal.
+# Then a discussion at the exam's length: the partner's three arguments are printed, and the
+# model holds the learner's own turns, one paragraph per turn.
 topic: wissenschaft-bildung
 role: practice
 stage: transfer
 activity: task
 skill: sprechen
 title:
-  en: "Speaking — presenting an evening course to a colleague"
-  ru: "Говорение — рассказать коллеге о вечернем курсе"
-  uk: "Говоріння — розповісти колезі про вечірній курс"
-  de: "Sprechen — einer Kollegin einen Abendkurs vorstellen"
+  en: "Speaking — an evening course, and a discussion: courses only online?"
+  ru: "Говорение — вечерний курс и дискуссия: занятия только онлайн?"
+  uk: "Говоріння — вечірній курс і дискусія: заняття лише онлайн?"
+  de: "Sprechen — ein Abendkurs und eine Diskussion: Kurse nur noch online?"
 items:
   - id: sprechen-abendkurs-vorstellen
     outcomes: [moeglichkeiten-darstellen]
@@ -62,3 +64,98 @@ items:
       ru: "Образец проходит шаги из статьи. Он называет предложение через Es handelt sich um … и даёт расписание. Возможное выражено через sich lassen, дважды — Das lässt sich … verbinden; verpasste Stunden lassen sich … ansehen, — инфинитив в конце и без zu. Необходимое — через sein + zu и срок: ist bis zum ersten Februar … einzureichen, с zu внутри отделяемого глагола. bezahlbar одним словом подводит итог стоимости. А заканчивается рассказ тем, что даёт сертификат, — ради этого курс и проходят."
       uk: "Зразок проходить кроки зі статті. Він називає пропозицію через Es handelt sich um … і подає розклад. Можливе висловлено через sich lassen, двічі — Das lässt sich … verbinden; verpasste Stunden lassen sich … ansehen, — інфінітив у кінці й без zu. Необхідне — через sein + zu і термін: ist bis zum ersten Februar … einzureichen, із zu всередині відокремлюваного дієслова. bezahlbar одним словом підсумовує вартість. А закінчується розповідь тим, що дає сертифікат, — заради цього курс і проходять."
       de: "Das Muster geht die Schritte des Artikels. Es nennt das Angebot mit Es handelt sich um … und gibt die Zeiten an. Was möglich ist, sagt es zweimal mit sich lassen — Das lässt sich … verbinden; verpasste Stunden lassen sich … ansehen —, der Infinitiv am Ende und ohne zu. Was nötig ist, sagt es mit sein + zu und einer Frist: ist bis zum ersten Februar … einzureichen, mit zu im trennbaren Verb. bezahlbar fasst die Kosten in einem Wort zusammen. Und am Ende steht, was das Zertifikat erlaubt — der Grund, warum man den Kurs macht."
+
+  - id: sprechen-diskussion-online-kurse
+    outcomes: [moeglichkeiten-darstellen]
+    type: speak
+    mode: spoken-interaction
+    instruction:
+      en: "Hold the discussion aloud: say where you stand, answer each argument and sum up at the end. Speak for two to three minutes in all."
+      ru: "Проведите дискуссию вслух: выскажите свою позицию, ответьте на каждый аргумент и в конце подведите итог. Всего говорите две-три минуты."
+      uk: "Проведіть дискусію вголос: висловте свою позицію, дайте відповідь на кожен аргумент і наприкінці підбийте підсумок. Загалом говоріть дві-три хвилини."
+      de: "Führ die Diskussion laut: Sag, wo du stehst, antworte auf jedes Argument und fass am Ende zusammen. Sprich insgesamt zwei bis drei Minuten."
+    prompt:
+      en: |-
+        At your adult education centre this question is being discussed: „Sollen Abendkurse nur noch online stattfinden?“ Somebody from your course is in favour. He says:
+        1. „Online spart jeder Zeit. Niemand muss nach der Arbeit noch durch die Stadt fahren.“
+        2. „Wer eine Stunde verpasst, sieht sich einfach die Aufnahme an.“
+        3. „Online-Kurse sind billiger, denn die Schule braucht keine Räume mehr.“
+      ru: |-
+        В вашей школе для взрослых обсуждают вопрос: „Sollen Abendkurse nur noch online stattfinden?“ Один участник курса — за. Он говорит:
+        1. „Online spart jeder Zeit. Niemand muss nach der Arbeit noch durch die Stadt fahren.“
+        2. „Wer eine Stunde verpasst, sieht sich einfach die Aufnahme an.“
+        3. „Online-Kurse sind billiger, denn die Schule braucht keine Räume mehr.“
+      uk: |-
+        У вашій школі для дорослих обговорюють питання: „Sollen Abendkurse nur noch online stattfinden?“ Один учасник курсу — за. Він каже:
+        1. „Online spart jeder Zeit. Niemand muss nach der Arbeit noch durch die Stadt fahren.“
+        2. „Wer eine Stunde verpasst, sieht sich einfach die Aufnahme an.“
+        3. „Online-Kurse sind billiger, denn die Schule braucht keine Räume mehr.“
+      de: |-
+        An deiner Volkshochschule wird diese Frage diskutiert: „Sollen Abendkurse nur noch online stattfinden?“ Ein Teilnehmer aus deinem Kurs ist dafür. Er sagt:
+        1. „Online spart jeder Zeit. Niemand muss nach der Arbeit noch durch die Stadt fahren.“
+        2. „Wer eine Stunde verpasst, sieht sich einfach die Aufnahme an.“
+        3. „Online-Kurse sind billiger, denn die Schule braucht keine Räume mehr.“
+    goal:
+      en: "The other person knows your position and a solution that uses both kinds of course."
+      ru: "Собеседник знает вашу позицию и решение, в котором есть место обоим видам занятий."
+      uk: "Співрозмовник знає вашу позицію і рішення, у якому є місце обом видам занять."
+      de: "Der andere kennt deine Position und eine Lösung, in der beide Kursformen ihren Platz haben."
+    checklist:
+      - en: "You said at the start where you stand and why."
+        ru: "Вы сразу сказали, какова ваша позиция и почему."
+        uk: "Ви одразу сказали, яка ваша позиція і чому."
+        de: "Du hast am Anfang gesagt, wo du stehst und warum."
+      - en: "You answered each of the three arguments: you agreed with a part of it, or you said what speaks against it."
+        ru: "Вы ответили на каждый из трёх аргументов: в чём-то согласились или сказали, что говорит против."
+        uk: "Ви відповіли на кожен із трьох аргументів: у чомусь погодилися або сказали, що свідчить проти."
+        de: "Du hast auf jedes der drei Argumente geantwortet: Du hast einem Teil zugestimmt oder gesagt, was dagegen spricht."
+      - en: "You summed up your opinion at the end."
+        ru: "В конце вы подвели итог и назвали своё мнение."
+        uk: "Наприкінці ви підбили підсумок і назвали свою думку."
+        de: "Du hast am Ende deine Meinung zusammengefasst."
+    model_answer: |-
+      Ich bin dagegen, dass alle Abendkurse nur noch online stattfinden. Für manche Themen reicht ein Bildschirm vielleicht aus, aber ein Sprachkurs oder ein Kochkurs lässt sich so nicht ersetzen.
+
+      Das stimmt, die Fahrt kostet Zeit, und im Winter bleibe ich auch lieber zu Hause. Aber dort bin ich nach zehn Minuten so abgelenkt, dass ich kaum noch zuhöre. Im Kursraum kann ich mich besser konzentrieren. Und das Wichtigste passiert oft in der Pause: Man lernt Leute kennen und spricht miteinander Deutsch.
+
+      Aufnahmen finde ich auch praktisch, denn man kann sie jederzeit anhalten und wiederholen. Das lässt sich aber auch mit einem normalen Kurs verbinden: Die Lehrerin nimmt die Stunde auf, und wer krank war, sieht sie sich später an. Dafür muss man den Kursraum nicht abschaffen.
+
+      Ich verstehe, was du meinst, aber ist das wirklich billiger? Die Schule spart zwar Geld für die Räume, aber jeder Teilnehmer braucht einen guten Computer und schnelles Internet. Für manche ist das nicht bezahlbar. Das führt dazu, dass gerade die Leute nicht mehr mitmachen, die einen Kurs besonders nötig haben.
+
+      Mein Vorschlag ist deshalb ein Kurs, der beides verbindet: einmal pro Woche in der Schule und einmal online. So spart man Zeit, und die Gruppe trifft sich trotzdem. Zusammenfassend lässt sich sagen: online ja, aber nicht nur online. Wärst du damit einverstanden?
+    model_translation:
+      en: |-
+        I am against all evening courses taking place only online. For some subjects a screen is perhaps enough, but a language course or a cookery course cannot be replaced that way.
+
+        That is true, the journey costs time, and in winter I too prefer to stay at home. But there I am so distracted after ten minutes that I hardly listen any more. In the classroom I can concentrate better. And the most important thing often happens in the break: you get to know people and speak German with each other.
+
+        I find recordings practical too, because you can stop and repeat them at any time. But that can also be combined with an ordinary course: the teacher records the lesson, and anyone who was ill watches it later. You do not have to abolish the classroom for that.
+
+        I understand what you mean, but is it really cheaper? The school does save money on the rooms, but every participant needs a good computer and fast internet. For some people that is not affordable. This leads to exactly those people dropping out who need a course most.
+
+        My suggestion is therefore a course that combines both: once a week at the school and once online. That way you save time, and the group still meets. To sum up, one can say: online yes, but not only online. Would you agree to that?
+      ru: |-
+        Я против того, чтобы все вечерние курсы проходили только онлайн. Для некоторых тем экрана, может быть, и хватит, но языковой или кулинарный курс так не заменить.
+
+        Это верно, дорога отнимает время, и зимой я тоже охотнее остаюсь дома. Но там я через десять минут так отвлекаюсь, что почти уже не слушаю. В аудитории мне легче сосредоточиться. А самое важное часто происходит на перемене: знакомишься с людьми и говоришь с ними по-немецки.
+
+        Записи я тоже считаю удобными: их можно в любой момент остановить и повторить. Но это можно совместить и с обычным курсом: преподавательница записывает занятие, а кто болел, посмотрит его потом. Отменять ради этого аудиторию не нужно.
+
+        Я понимаю, что ты имеешь в виду, но разве это правда дешевле? Школа, конечно, экономит на помещениях, зато каждому участнику нужны хороший компьютер и быстрый интернет. Некоторым это не по карману. В результате перестают ходить как раз те, кому курс особенно нужен.
+
+        Поэтому я предлагаю курс, в котором есть и то и другое: раз в неделю в школе и раз онлайн. Так экономишь время, а группа всё равно встречается. Подводя итог, можно сказать: онлайн — да, но не только онлайн. Ты бы на это согласился?
+      uk: |-
+        Я проти того, щоб усі вечірні курси проходили лише онлайн. Для деяких тем екрана, може, й вистачить, але мовний чи кулінарний курс так не заміниш.
+
+        Це правда, дорога забирає час, і взимку я теж охочіше лишаюся вдома. Але там я за десять хвилин так відволікаюся, що майже вже не слухаю. В аудиторії мені легше зосередитися. А найважливіше часто відбувається на перерві: знайомишся з людьми і говориш із ними німецькою.
+
+        Записи я теж вважаю зручними: їх можна будь-коли зупинити й повторити. Але це можна поєднати і зі звичайним курсом: викладачка записує заняття, а хто хворів, подивиться його потім. Скасовувати заради цього аудиторію не треба.
+
+        Я розумію, що ти маєш на увазі, але хіба це справді дешевше? Школа, звісно, заощаджує на приміщеннях, зате кожному учасникові потрібні добрий комп'ютер і швидкий інтернет. Декому це не по кишені. Унаслідок цього перестають ходити саме ті, кому курс особливо потрібен.
+
+        Тому я пропоную курс, у якому є і те, і те: раз на тиждень у школі й раз онлайн. Так заощаджуєш час, а група все одно зустрічається. Підсумовуючи, можна сказати: онлайн — так, але не тільки онлайн. Ти б на це погодився?
+    explain:
+      en: "Each answer accepts something before it disagrees: Das stimmt …, Aufnahmen finde ich auch praktisch …, Ich verstehe, was du meinst … So the partner can agree to the solution at the end, which combines both. What is possible is expressed with sich lassen and an infinitive without zu: Das lässt sich … verbinden. The consequence is expressed with so abgelenkt, dass … and with Das führt dazu, dass …, both with the verb at the end of the clause."
+      ru: "Каждый ответ сначала с чем-то соглашается и только потом возражает: Das stimmt …, Aufnahmen finde ich auch praktisch …, Ich verstehe, was du meinst … Поэтому и собеседник может согласиться с решением в конце, где есть и то и другое. Возможность выражена через sich lassen без zu: Das lässt sich … verbinden. Следствие стоит в so abgelenkt, dass … и в Das führt dazu, dass …, оба раза с глаголом в конце придаточного."
+      uk: "Кожна відповідь спершу з чимось погоджується і лише потім заперечує: Das stimmt …, Aufnahmen finde ich auch praktisch …, Ich verstehe, was du meinst … Тому й співрозмовник може погодитися з рішенням наприкінці, де є і те, і те. Можливість висловлено через sich lassen без zu: Das lässt sich … verbinden. Наслідок стоїть у so abgelenkt, dass … та в Das führt dazu, dass …, обидва рази з дієсловом у кінці підрядного."
+      de: "Jede Antwort stimmt zuerst etwas zu und widerspricht erst dann: Das stimmt …, Aufnahmen finde ich auch praktisch …, Ich verstehe, was du meinst … So kann auch der andere der Lösung am Ende zustimmen, die beides verbindet. Was möglich ist, steht mit sich lassen und ohne zu: Das lässt sich … verbinden. Die Folge steht in so abgelenkt, dass … und in Das führt dazu, dass …, beide Male mit dem Verb am Ende des Nebensatzes."

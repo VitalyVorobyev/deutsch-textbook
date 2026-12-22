@@ -267,7 +267,7 @@ export function Speak({ item, lang, onResult, locked, onNext, nextLabel }: ItemP
   return (
     <div>
       <Instruction text={item.instruction} lang={lang} />
-      <p className="text-lg font-medium">{pick(lang, item.prompt)}</p>
+      <p className="whitespace-pre-line text-lg font-medium">{pick(lang, item.prompt)}</p>
       <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">{pick(lang, item.goal)}</p>
 
       {stage === 'attempt' && (
@@ -308,7 +308,7 @@ export function Speak({ item, lang, onResult, locked, onNext, nextLabel }: ItemP
                 played={played}
               />
             )}
-            <div className="min-w-0 flex-1 rounded-md border border-sky-200 bg-sky-50 px-4 py-3 dark:border-sky-800 dark:bg-sky-950/40">
+            <div className="min-w-0 flex-1 whitespace-pre-line rounded-md border border-sky-200 bg-sky-50 px-4 py-3 dark:border-sky-800 dark:bg-sky-950/40">
               <div className="flex items-center gap-2">
                 <p className="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">
                   {pick(lang, UI.modelResponse)}

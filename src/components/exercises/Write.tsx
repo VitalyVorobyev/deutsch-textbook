@@ -137,6 +137,14 @@ function readDraft(draftKey: string, storageKey: string): string | null {
   return null;
 }
 
+/**
+ * Rows of the writing box: about ten words a row, so that a text at the item's length is mostly in
+ * view on a phone, where the box cannot be dragged larger. Short items keep the old five rows.
+ */
+function rowsFor(minWords: number): number {
+  return Math.min(16, Math.max(5, Math.ceil(minWords / 10)));
+}
+
 function wordCount(value: string): number {
   return value.trim() ? value.trim().split(/\s+/).length : 0;
 }
@@ -206,7 +214,7 @@ export function Write({
   return (
     <div>
       <Instruction text={item.instruction} lang={lang} />
-      <p className="text-lg font-medium">{pick(lang, item.prompt)}</p>
+      <p className="whitespace-pre-line text-lg font-medium">{pick(lang, item.prompt)}</p>
       <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">{pick(lang, item.goal)}</p>
       <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-stone-600 dark:text-stone-300">
         {item.requirements.map((r, i) => (
@@ -215,7 +223,7 @@ export function Write({
       </ul>
 
       {stage !== 'draft' && (
-        <div className="mt-4 rounded-md border border-sky-200 bg-sky-50 px-4 py-3 dark:border-sky-800 dark:bg-sky-950/40">
+        <div className="mt-4 whitespace-pre-line rounded-md border border-sky-200 bg-sky-50 px-4 py-3 dark:border-sky-800 dark:bg-sky-950/40">
           <p className="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">
             {pick(lang, UI.modelHeading)}
           </p>
@@ -313,7 +321,7 @@ function WritingArea({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         disabled={disabled}
-        rows={5}
+        rows={rowsFor(minWords)}
         className="mt-2 w-full resize-y rounded-md border-2 border-stone-300 bg-transparent px-3 py-2 text-base outline-none focus:border-amber-500 disabled:opacity-80 dark:border-stone-600"
         placeholder={pick(lang, UI.placeholder)}
       />
