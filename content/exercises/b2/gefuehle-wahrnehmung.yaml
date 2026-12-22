@@ -1,0 +1,422 @@
+# B2.11 primary practice. Four new tags, blocked and in the article's order:
+# als-ob-irreal (a comparison with something that is not so: the place of the verb after als ob
+# and after als, and the time of the comparison), konjunktiv2-vergangenheit (hätte or wäre and
+# the participle in both halves of an unreal condition, and in a wish),
+# konjunktiv2-modal-vergangenheit (hätte and two infinitives) and adversativ-gegensatz
+# (während, wohingegen, dagegen, jedoch).
+# The recycled tags stand in the application set, where they are the channels of the deepens
+# edges: irreale-bedingung (reisen-probleme) and reflexiv-praeposition
+# (gesundheit-wohlbefinden).
+# Determinacy. als wenn and the one-word forms (schliefe) are accepted wherever a whole
+# sentence is typed; where a gap or a cell asks for one form, the instruction names it.
+# dagegen, hingegen and jedoch are never graded against each other unless the word list and
+# the sentences leave one solution.
+topic: gefuehle-wahrnehmung
+role: practice
+stage: geruest
+activity: core
+title:
+  en: "Practice — as if, if I had known, I should have asked, and two views side by side"
+  ru: "Практика — «как будто», «если бы я знал», «надо было спросить» и два взгляда рядом"
+  uk: "Практика — «наче», «якби я знав», «треба було спитати» і два погляди поруч"
+  de: "Übung — als ob, wenn ich gewusst hätte, ich hätte fragen sollen und zwei Sichtweisen"
+items:
+  - id: mc-als-verbstelle
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: mc
+    focus: als-ob-irreal
+    instruction:
+      en: "Look at the end of the sentence: is there a verb? And which auxiliary does rennen need?"
+      ru: "Посмотрите на конец предложения: есть ли там глагол? И с каким вспомогательным глаголом употребляется rennen?"
+      uk: "Подивіться на кінець речення: чи є там дієслово? І з яким допоміжним дієсловом уживається rennen?"
+      de: "Schau auf das Ende des Satzes: Steht dort ein Verb? Und welches Hilfsverb braucht rennen?"
+    prompt: "Mein Herz klopfte, … ich gerade drei Stockwerke hochgerannt."
+    options:
+      - "als ob"
+      - "als hätte"
+      - "als wäre"
+    correct: 2
+    translation:
+      en: "My heart was pounding as if I had just run up three floors."
+      ru: "Сердце колотилось так, как будто я только что взбежал на четвёртый этаж."
+      uk: "Серце калатало так, ніби я щойно вибіг на четвертий поверх."
+    explain:
+      en: "After hochgerannt nothing follows, so the finite verb has to stand right after als. rennen names a movement to another place and forms its past with sein: als wäre ich … hochgerannt. With als ob the verb would be missing at the end: als ob ich … hochgerannt wäre."
+      ru: "После hochgerannt ничего нет, значит, спрягаемый глагол стоит сразу после als. rennen — движение к другому месту, прошедшее время с sein: als wäre ich … hochgerannt. С als ob не хватало бы глагола в конце: als ob ich … hochgerannt wäre."
+      uk: "Після hochgerannt нічого немає, отже, відмінюване дієслово стоїть одразу після als. rennen — рух до іншого місця, минулий час із sein: als wäre ich … hochgerannt. З als ob бракувало б дієслова в кінці: als ob ich … hochgerannt wäre."
+      de: "Nach hochgerannt kommt nichts mehr, also muss das konjugierte Verb direkt nach als stehen. rennen nennt hier eine Bewegung zu einem anderen Ort und bildet die Vergangenheit mit sein: als wäre ich … hochgerannt. Mit als ob würde am Ende das Verb fehlen: als ob ich … hochgerannt wäre."
+
+  - id: table-als-ob-und-als
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: table
+    focus: als-ob-irreal
+    title: "Es sieht nur so aus"
+    instruction:
+      en: "Say what it looks like, first with als ob, then with als alone. Take the verb of the first sentence and put it into the Konjunktiv II."
+      ru: "Скажите, как это выглядит: сначала с als ob, потом с одним als. Возьмите глагол из первого предложения и поставьте его в конъюнктив II."
+      uk: "Скажіть, який це має вигляд: спершу з als ob, потім із самим als. Візьміть дієслово з першого речення й поставте його в кон'юнктив II."
+      de: "Sag, wie es aussieht, erst mit als ob, dann mit als allein. Nimm das Verb aus dem ersten Satz und setz es in den Konjunktiv II."
+    columns: ["mit als ob", "mit als"]
+    rows:
+      - label: "Er schläft gar nicht. Er tut nur so, …"
+        cells:
+          - { answer: "als ob er schlafen würde", given: true }
+          - { answer: "als würde er schlafen", given: true }
+      - label: "Sie ist nicht krank. Sie sieht nur so aus, …"
+        cells:
+          - { answer: "als ob sie krank wäre" }
+          - { answer: "als wäre sie krank" }
+      - label: "Er hat nicht geweint. Seine Augen sind nur so rot, …"
+        cells:
+          - { answer: "als ob er geweint hätte" }
+          - { answer: "als hätte er geweint" }
+      - label: "Der Hund ist nicht weggelaufen. Das Kind weint nur so, …"
+        cells:
+          - { answer: "als ob der Hund weggelaufen wäre", accept: ["als ob er weggelaufen wäre"] }
+          - { answer: "als wäre der Hund weggelaufen", accept: ["als wäre er weggelaufen"] }
+    explain:
+      en: "The comparison leaves out nicht: sick is what she only seems to be. After als ob the verb goes to the end, after als it comes at once. ist krank becomes wäre krank; hat geweint and ist weggelaufen keep their participle, and only hat and ist change: hätte, wäre."
+      ru: "В сравнении слова nicht нет: больной она только кажется. После als ob глагол стоит в конце, после als — сразу. ist krank превращается в wäre krank. В hat geweint и ist weggelaufen причастие остаётся, меняется только вспомогательный глагол: hätte, wäre."
+      uk: "У порівнянні слова nicht немає: хворою вона лише здається. Після als ob дієслово стоїть у кінці, після als — одразу. ist krank перетворюється на wäre krank. У hat geweint та ist weggelaufen дієприкметник лишається, змінюється тільки допоміжне дієслово: hätte, wäre."
+      de: "Im Vergleich steht kein nicht: Krank ist sie ja nur scheinbar. Nach als ob steht das Verb am Ende, nach als kommt es sofort. Aus ist krank wird wäre krank; bei hat geweint und ist weggelaufen bleibt das Partizip, und nur hat und ist ändern sich: hätte, wäre."
+
+  - id: cloze-gleichzeitig-oder-vorher
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: cloze
+    focus: als-ob-irreal
+    instruction:
+      en: "Is it (seemingly) so at the same moment, or did it happen before? Put the verb in brackets into the right form of the Konjunktiv II."
+      ru: "Так кажется в этот же момент или это будто бы случилось раньше? Поставьте глагол из скобок в нужную форму конъюнктива II."
+      uk: "Так здається тієї ж миті чи це нібито сталося раніше? Поставте дієслово з дужок у потрібну форму кон'юнктива II."
+      de: "Ist es scheinbar im selben Moment so, oder ist es vorher passiert? Setz das Verb aus der Klammer in die passende Form des Konjunktivs II."
+    text: "Du zitterst ja, als ob dir kalt {{wäre}}. (sein) Mein Bruder isst, als ob er seit drei Tagen nichts {{bekommen hätte}}. (bekommen) Der Chef sah mich an, als ob ich Chinesisch {{sprechen würde|spräche}}. (sprechen) Sie spricht Deutsch, als ob sie hier {{aufgewachsen wäre}}. (aufwachsen)"
+    translation:
+      en: "You're shivering as if you were cold. My brother is eating as if he hadn't been given anything for three days. The boss looked at me as if I were speaking Chinese. She speaks German as if she had grown up here."
+      ru: "Ты дрожишь, как будто тебе холодно. Брат ест так, словно его три дня не кормили. Начальник смотрел на меня так, будто я говорю по-китайски. Она говорит по-немецки так, как будто здесь выросла."
+      uk: "Ти тремтиш, наче тобі холодно. Брат їсть так, ніби його три дні не годували. Начальник дивився на мене так, наче я говорю китайською. Вона говорить німецькою так, ніби тут виросла."
+    explain:
+      en: "Only the relation inside the sentence counts. The boss looked at me in the past, but the Chinese belongs to the same moment, so sprechen würde and not gesprochen hätte. The three days without food and the childhood here come before: bekommen hätte, aufgewachsen wäre."
+      ru: "Важно только то, что раньше, а что одновременно. Начальник смотрел в прошлом, но «говорю по-китайски» относится к тому же моменту, поэтому sprechen würde. Три дня без еды и детство в этой стране были раньше: bekommen hätte, aufgewachsen wäre."
+      uk: "Важливо лише те, що було раніше, а що відбувається водночас. Начальник дивився в минулому, але «говорю китайською» стосується тієї ж миті, тому sprechen würde. Три дні без їжі й дитинство в цій країні були раніше: bekommen hätte, aufgewachsen wäre."
+      de: "Es zählt nur, was im Satz früher und was gleichzeitig ist. Der Chef hat mich früher angesehen, aber das Chinesisch gehört zum selben Moment, also sprechen würde und nicht gesprochen hätte. Die drei Tage ohne Essen und die Kindheit hier liegen davor: bekommen hätte, aufgewachsen wäre."
+
+  - id: uebersetzen-tut-so-gehoert
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: translate
+    focus: als-ob-irreal
+    instruction:
+      en: "Use so tun with als ob or als and the Konjunktiv II."
+      ru: "Используйте so tun, als ob или als и конъюнктив II."
+      uk: "Використайте so tun, als ob або als і кон'юнктив II."
+      de: "Nimm so tun mit als ob oder als und den Konjunktiv II."
+    prompt_en: "He is acting as if he hadn't heard me."
+    prompt_ru: "Он делает вид, что не слышал меня."
+    prompt_uk: "Він удає, ніби не чув мене."
+    answer: "Er tut so, als ob er mich nicht gehört hätte."
+    accept:
+      - "Er tut so, als hätte er mich nicht gehört."
+      - "Er tut so, als wenn er mich nicht gehört hätte."
+      - "Er tut, als ob er mich nicht gehört hätte."
+      - "Er tut, als hätte er mich nicht gehört."
+    key_tokens: ["gehört", "hätte"]
+    explain:
+      en: "The hearing would come before the pretending, so the past form: gehört hätte. so in the main clause announces the comparison. With als alone the verb moves forward: als hätte er mich nicht gehört."
+      ru: "«Делать вид» — so tun, als ob. Слышать он должен был раньше, чем начал притворяться, поэтому прошедшее: gehört hätte. По-русски здесь обычное «не слышал», а по-немецки без конъюнктива II фраза звучит разговорно. Второй вариант: als hätte er mich nicht gehört."
+      uk: "«Удавати» — so tun, als ob. Чути він мав раніше, ніж почав удавати, тому минуле: gehört hätte. Українською тут звичайне «не чув», а німецькою без кон'юнктива II фраза звучить розмовно. Другий варіант: als hätte er mich nicht gehört."
+      de: "Das Hören läge vor dem So-Tun, deshalb die Form der Vergangenheit: gehört hätte. so im Hauptsatz kündigt den Vergleich an. Mit als allein kommt das Verb sofort: als hätte er mich nicht gehört."
+
+  - id: mc-wenn-ich-das-gewusst
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: mc
+    focus: konjunktiv2-vergangenheit
+    instruction:
+      en: "The party was last Saturday. Which pair fits?"
+      ru: "Праздник был в прошлую субботу. Какая пара подходит?"
+      uk: "Свято було минулої суботи. Яка пара підходить?"
+      de: "Das Fest war letzten Samstag. Welches Paar passt?"
+    prompt: "Wenn ich von dem Fest gewusst …, … ich natürlich gekommen."
+    options:
+      - "hätte … wäre"
+      - "würde … hätte"
+      - "hatte … würde"
+    correct: 0
+    translation:
+      en: "If I had known about the party, of course I would have come."
+      ru: "Если бы я знала о празднике, я бы, конечно, пришла."
+      uk: "Якби я знала про свято, я б, звісно, прийшла."
+    explain:
+      en: "Both halves speak about something that did not happen, so both have the Konjunktiv II of an auxiliary and a participle. wissen goes with haben, kommen with sein: gewusst hätte, wäre gekommen. English \"would have come\" does not become würde haben gekommen; one word, wäre, does it."
+      ru: "В обеих частях речь о том, чего не было, поэтому в обеих стоит вспомогательный глагол в конъюнктиве II и причастие. wissen употребляется с haben, kommen — с sein: gewusst hätte, wäre gekommen. Русское «бы» хочется передать словом würde, но würde стоит с инфинитивом, а не с причастием gewusst."
+      uk: "В обох частинах ідеться про те, чого не було, тому в обох стоїть допоміжне дієслово в кон'юнктиві II і дієприкметник. wissen уживається з haben, kommen — із sein: gewusst hätte, wäre gekommen. Українське «б» хочеться передати словом würde, але würde стоїть з інфінітивом, а не з дієприкметником gewusst."
+      de: "Beide Teile erzählen von etwas, das nicht passiert ist. Deshalb steht in beiden ein Hilfsverb im Konjunktiv II und ein Partizip. wissen braucht haben, kommen braucht sein: gewusst hätte, wäre gekommen. würde steht mit einem Infinitiv und passt nicht zum Partizip gewusst."
+
+  - id: cloze-haette-oder-waere
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: cloze
+    focus: konjunktiv2-vergangenheit
+    instruction:
+      en: "After a quarrel. Put in hätte or wäre in the right form."
+      ru: "После ссоры. Впишите hätte или wäre в нужной форме."
+      uk: "Після сварки. Впишіть hätte або wäre у потрібній формі."
+      de: "Nach einem Streit. Ergänze hätte oder wäre in der richtigen Form."
+    text: "Wenn du etwas gesagt {{hättest}}, {{wäre}} ich sofort zu dir gefahren. Wir {{hätten}} uns gar nicht gestritten, wenn ich nicht so müde gewesen {{wäre}}. Und wenn ihr nicht dazwischengegangen {{wärt|wäret}}, {{hätte}} ich noch Schlimmeres gesagt."
+    translation:
+      en: "If you had said something, I would have driven to you at once. We wouldn't have quarrelled at all if I hadn't been so tired. And if you two hadn't stepped in, I would have said worse things."
+      ru: "Если бы ты что-нибудь сказала, я бы сразу к тебе поехал. Мы бы вообще не поссорились, если бы я так не устал. А если бы вы нас не остановили, я бы наговорил и не такого."
+      uk: "Якби ти щось сказала, я б одразу до тебе поїхав. Ми б узагалі не посварилися, якби я так не втомився. А якби ви нас не зупинили, я б наговорив іще й не такого."
+    explain:
+      en: "The choice is the same as in the Perfekt: fahren, sein and dazwischengehen form it with sein, sagen and sich streiten with haben. Then the ending follows the subject: du hättest, wir hätten, ihr wärt."
+      ru: "Выбор такой же, как в перфекте: fahren, sein и dazwischengehen употребляются с sein, а sagen и sich streiten — с haben. Окончание зависит от подлежащего: du hättest, wir hätten, ihr wärt."
+      uk: "Вибір такий самий, як у перфекті: fahren, sein і dazwischengehen уживаються із sein, а sagen і sich streiten — із haben. Закінчення залежить від підмета: du hättest, wir hätten, ihr wärt."
+      de: "Die Wahl ist dieselbe wie im Perfekt: fahren, sein und dazwischengehen bilden es mit sein, sagen und sich streiten mit haben. Die Endung richtet sich nach dem Subjekt: du hättest, wir hätten, ihr wärt."
+
+  - id: table-wirklich-und-irreal
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: table
+    focus: konjunktiv2-vergangenheit
+    title: "So war es – und so wäre es anders gekommen"
+    instruction:
+      en: "On the left is what really happened. Imagine the opposite: what was not so is so now, and the other way round."
+      ru: "Слева написано, как всё было на самом деле. Представьте обратное: чего не было, то случилось, а что было — не случилось."
+      uk: "Ліворуч написано, як усе було насправді. Уявіть протилежне: чого не було, те сталося, а що було — не сталося."
+      de: "Links steht, was wirklich passiert ist. Stell dir das Gegenteil vor: Was nicht war, ist jetzt so, und umgekehrt."
+    columns: ["Wenn-Satz", "Hauptsatz"]
+    rows:
+      - label: "Ich war krank. Ich bin nicht mitgefahren."
+        cells:
+          - { answer: "wenn ich nicht krank gewesen wäre,", given: true }
+          - { answer: "wäre ich mitgefahren", given: true }
+      - label: "Er hat nicht angerufen. Sie war traurig."
+        cells:
+          - { answer: "wenn er angerufen hätte" }
+          - { answer: "wäre sie nicht traurig gewesen" }
+      - label: "Ich habe den Wecker nicht gehört. Ich bin zu spät gekommen."
+        cells:
+          - { answer: "wenn ich den Wecker gehört hätte" }
+          - { answer: "wäre ich nicht zu spät gekommen" }
+      - label: "Du bist allein gegangen. Du hast dich verlaufen."
+        cells:
+          - { answer: "wenn du nicht allein gegangen wärst", accept: ["wenn du nicht allein gegangen wärest"] }
+          - { answer: "hättest du dich nicht verlaufen" }
+    explain:
+      en: "nicht appears where it was missing and disappears where it stood. The participles stay the same; hat becomes hätte, ist and war become wäre. The wenn-clause fills position 1, so the main clause begins with its verb: wäre sie …"
+      ru: "nicht появляется там, где его не было, и пропадает там, где было. Причастия не меняются, hat превращается в hätte, а ist и war — в wäre. Придаточное с wenn стоит на первом месте, поэтому главное начинается с глагола: wäre sie …"
+      uk: "nicht з'являється там, де його не було, і зникає там, де було. Дієприкметники не змінюються, hat перетворюється на hätte, а ist і war — на wäre. Підрядне з wenn стоїть на першому місці, тому головне починається з дієслова: wäre sie …"
+      de: "nicht kommt dazu, wo es gefehlt hat, und fällt weg, wo es stand. Die Partizipien bleiben gleich; aus hat wird hätte, aus ist und war wird wäre. Der wenn-Satz steht auf Position 1, deshalb beginnt der Hauptsatz mit dem Verb: wäre sie …"
+
+  - id: uebersetzen-wunsch-nur-gewusst
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: translate
+    focus: konjunktiv2-vergangenheit
+    instruction:
+      en: "A wish that comes too late. Use wissen and the little word nur."
+      ru: "Желание, которое уже не исполнить. Используйте wissen и словечко nur."
+      uk: "Бажання, яке вже не здійснити. Використайте wissen і слівце nur."
+      de: "Ein Wunsch, der zu spät kommt. Nimm wissen und das kleine Wort nur."
+    prompt_en: "If only I had known that!"
+    prompt_ru: "Если бы я только это знала!"
+    prompt_uk: "Якби ж я тільки це знала!"
+    answer: "Wenn ich das nur gewusst hätte!"
+    accept:
+      - "Hätte ich das nur gewusst!"
+      - "Wenn ich das doch nur gewusst hätte!"
+      - "Hätte ich das doch nur gewusst!"
+      - "Wenn ich es nur gewusst hätte!"
+      - "Hätte ich es nur gewusst!"
+      - "Wenn ich es doch nur gewusst hätte!"
+      - "Hätte ich es doch nur gewusst!"
+      - "Wenn ich nur das gewusst hätte!"
+      - "Wenn ich das bloß gewusst hätte!"
+      - "Hätte ich das bloß gewusst!"
+      - "Hätte ich nur das gewusst!"
+      - "Wenn ich doch nur das gewusst hätte!"
+      - "Hätte ich doch nur das gewusst!"
+      - "Wenn ich nur davon gewusst hätte!"
+      - "Wenn ich davon nur gewusst hätte!"
+      - "Hätte ich nur davon gewusst!"
+      - "Hätte ich davon nur gewusst!"
+    key_tokens: ["gewusst", "hätte"]
+    explain:
+      en: "A wish about the past is a wenn-clause that nobody finishes: Wenn ich das nur gewusst hätte! Without wenn the verb comes first: Hätte ich das nur gewusst! nur or doch turns the condition into a wish."
+      ru: "Такое желание — это придаточное с wenn без продолжения: Wenn ich das nur gewusst hätte! Без wenn первым стоит глагол: Hätte ich das nur gewusst! Слово nur или doch показывает, что это не условие, а сожаление."
+      uk: "Таке бажання — це підрядне з wenn без продовження: Wenn ich das nur gewusst hätte! Без wenn першим стоїть дієслово: Hätte ich das nur gewusst! Слово nur або doch показує, що це не умова, а жаль."
+      de: "Ein Wunsch über die Vergangenheit ist ein wenn-Satz ohne Fortsetzung: Wenn ich das nur gewusst hätte! Ohne wenn steht das Verb am Anfang: Hätte ich das nur gewusst! nur oder doch macht aus der Bedingung einen Wunsch."
+
+  - id: table-rat-wird-reue
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: table
+    focus: konjunktiv2-modal-vergangenheit
+    title: "Heute ein Rat, gestern zu spät"
+    instruction:
+      en: "Say the same about yesterday, when it did not happen. Keep the modal verb."
+      ru: "Скажите то же самое о вчерашнем дне, когда этого не случилось. Модальный глагол оставьте тот же."
+      uk: "Скажіть те саме про вчорашній день, коли цього не сталося. Модальне дієслово залиште те саме."
+      de: "Sag dasselbe über gestern, als es nicht passiert ist. Das Modalverb bleibt."
+    columns: ["heute", "gestern"]
+    rows:
+      - label: "sollen"
+        cells:
+          - { answer: "Ich sollte mehr schlafen.", given: true }
+          - { answer: "Ich hätte mehr schlafen sollen.", given: true }
+      - label: "sollen"
+        cells:
+          - { answer: "Du solltest zum Arzt gehen.", given: true }
+          - { answer: "Du hättest zum Arzt gehen sollen." }
+      - label: "können"
+        cells:
+          - { answer: "Er könnte sich entschuldigen.", given: true }
+          - { answer: "Er hätte sich entschuldigen können." }
+      - label: "müssen"
+        cells:
+          - { answer: "Wir müssten früher losfahren.", given: true }
+          - { answer: "Wir hätten früher losfahren müssen." }
+    explain:
+      en: "The modal verb moves to the very end and becomes an infinitive; its place in position 2 goes to hätte. It is always hätte, even with gehen and losfahren, because the auxiliary belongs to the modal verb: hättest … gehen sollen."
+      ru: "Модальный глагол уходит в самый конец и становится инфинитивом, а на втором месте стоит hätte. Именно hätte, даже с gehen и losfahren: вспомогательный глагол относится к модальному, а не к глаголу движения. Поэтому hättest … gehen sollen."
+      uk: "Модальне дієслово переходить у самий кінець і стає інфінітивом, а на другому місці стоїть hätte. Саме hätte, навіть із gehen і losfahren: допоміжне дієслово стосується модального, а не дієслова руху. Тому hättest … gehen sollen."
+      de: "Das Modalverb steht jetzt ganz am Ende und ist ein Infinitiv; auf Position 2 steht hätte. Es heißt immer hätte, auch bei gehen und losfahren, denn das Hilfsverb gehört zum Modalverb: hättest … gehen sollen."
+
+  - id: cloze-haette-zwei-infinitive
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: cloze
+    focus: konjunktiv2-modal-vergangenheit
+    instruction:
+      en: "It is too late now. Put haben into the Konjunktiv II and the two verbs in brackets at the end in the right order."
+      ru: "Теперь уже поздно. Поставьте haben в конъюнктив II, а два глагола из скобок — в конец, в правильном порядке."
+      uk: "Тепер уже пізно. Поставте haben у кон'юнктив II, а два дієслова з дужок — у кінець, у правильному порядку."
+      de: "Jetzt ist es zu spät. Setz haben in den Konjunktiv II und die zwei Verben aus der Klammer in der richtigen Reihenfolge ans Ende."
+    text: "Du {{hättest}} mich ruhig {{wecken können}}, ich war sowieso wach. (können, wecken) Das {{hätte}} ich nicht {{sagen dürfen}}. Jetzt ist sie gekränkt. (dürfen, sagen) Ihr {{hättet}} nicht extra {{kommen müssen}}, aber schön, dass ihr da seid! (müssen, kommen)"
+    translation:
+      en: "You could easily have woken me, I was awake anyway. I shouldn't have said that. Now she is hurt. You needn't have come specially, but how nice that you're here!"
+      ru: "Мог бы меня и разбудить, я всё равно не спала. Нельзя было мне этого говорить. Теперь она обижена. Не стоило вам специально приезжать, но как хорошо, что вы здесь!"
+      uk: "Міг би мене й розбудити, я однаково не спала. Не можна було мені цього казати. Тепер вона ображена. Не варто було вам спеціально приїжджати, але як добре, що ви тут!"
+    explain:
+      en: "The modal verb always closes the sentence: wecken können, sagen dürfen, kommen müssen. nicht dürfen speaks of a mistake that was made, nicht müssen of an effort that was not necessary. English \"needn't have come\" is hättet nicht kommen müssen."
+      ru: "Модальный глагол всегда последний: wecken können, sagen dürfen, kommen müssen. С nicht dürfen говорят о сделанной ошибке («нельзя было»), с nicht müssen — о том, что было необязательно («не стоило», «могли бы и не»)."
+      uk: "Модальне дієслово завжди останнє: wecken können, sagen dürfen, kommen müssen. З nicht dürfen кажуть про зроблену помилку («не можна було»), з nicht müssen — про те, що було необов'язково («не варто було», «могли б і не»)."
+      de: "Das Modalverb schließt den Satz: wecken können, sagen dürfen, kommen müssen. nicht dürfen spricht von einem Fehler, der passiert ist, nicht müssen von einer Mühe, die nicht nötig war."
+
+  - id: uebersetzen-haette-dich-fragen-sollen
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: translate
+    focus: konjunktiv2-modal-vergangenheit
+    instruction:
+      en: "You are talking to a friend (du) and regret something. Use zuerst and sollen."
+      ru: "Вы говорите с подругой (du) и о чём-то жалеете. Используйте zuerst и sollen."
+      uk: "Ви говорите з подругою (du) і про щось шкодуєте. Використайте zuerst і sollen."
+      de: "Du sprichst mit einer Freundin (du) und bereust etwas. Nimm zuerst und sollen."
+    prompt_en: "I should have asked you first."
+    prompt_ru: "Надо было сначала спросить тебя."
+    prompt_uk: "Треба було спершу спитати тебе."
+    answer: "Ich hätte dich zuerst fragen sollen."
+    accept:
+      - "Ich hätte zuerst dich fragen sollen."
+      - "Zuerst hätte ich dich fragen sollen."
+      - "Dich hätte ich zuerst fragen sollen."
+      - "Ich hätte dich vorher fragen sollen."
+      - "Ich hätte dich erst fragen sollen."
+      - "Ich hätte erst dich fragen sollen."
+      - "Ich hätte dich erst mal fragen sollen."
+      - "Ich hätte dich erst einmal fragen sollen."
+      - "Ich hätte dich zuerst mal fragen sollen."
+      - "Vorher hätte ich dich fragen sollen."
+    key_tokens: ["hätte", "fragen", "sollen"]
+    explain:
+      en: "\"Should have asked\": hätte in position 2, fragen sollen at the end. Not gefragt: with a modal verb both verbs at the end are infinitives."
+      ru: "«Надо было» — это не musste. Ich musste dich fragen значит «пришлось тебя спросить», то есть вы спросили. Здесь же вы не спросили и жалеете: hätte на втором месте, fragen sollen в конце."
+      uk: "«Треба було» — це не musste. Ich musste dich fragen означає «довелося тебе спитати», тобто ви спитали. А тут ви не спитали й шкодуєте: hätte на другому місці, fragen sollen у кінці."
+      de: "hätte steht auf Position 2, fragen sollen am Ende. Nicht gefragt: Beim Modalverb stehen am Ende zwei Infinitive. Ich musste dich fragen würde bedeuten, dass du wirklich gefragt hast."
+
+  - id: mc-waehrend-kein-hindernis
+    outcomes: [zwei-sichtweisen-vergleichen]
+    type: mc
+    focus: adversativ-gegensatz
+    instruction:
+      en: "Two people are compared. Nobody does anything in spite of an obstacle."
+      ru: "Здесь сравниваются два человека. Никто ничего не делает вопреки препятствию."
+      uk: "Тут порівнюють двох людей. Ніхто нічого не робить усупереч перешкоді."
+      de: "Hier werden zwei Menschen verglichen. Niemand tut etwas trotz eines Hindernisses."
+    prompt: "Meine Schwester liebt volle Konzerte, … ich dort nach zehn Minuten Kopfschmerzen bekomme."
+    options:
+      - "obwohl"
+      - "während"
+      - "dagegen"
+    correct: 1
+    translation:
+      en: "My sister loves crowded concerts, whereas I get a headache there after ten minutes."
+      ru: "Моя сестра обожает многолюдные концерты, а у меня там через десять минут начинает болеть голова."
+      uk: "Моя сестра обожнює багатолюдні концерти, а в мене там за десять хвилин починає боліти голова."
+    explain:
+      en: "während sets two sides next to each other: she one way, I another. obwohl would mean that my headache ought to stop her from loving concerts. dagegen is an adverb and cannot open a clause with the verb bekomme at the end."
+      ru: "während ставит рядом две стороны, как русское «а»: она так, а я иначе. С obwohl получилось бы, что моя головная боль должна была бы помешать сестре любить концерты. dagegen — наречие, оно не может начинать придаточное с глаголом bekomme в конце."
+      uk: "während ставить поруч дві сторони, як українське «а»: вона так, а я інакше. З obwohl вийшло б, що мій головний біль мав би завадити сестрі любити концерти. dagegen — прислівник, він не може починати підрядне з дієсловом bekomme у кінці."
+      de: "während stellt zwei Seiten nebeneinander: sie so, ich anders. obwohl würde bedeuten, dass meine Kopfschmerzen meine Schwester eigentlich stören müssten. dagegen ist ein Adverb und kann keinen Nebensatz mit bekomme am Ende beginnen."
+
+  - id: cloze-zwei-geschwister
+    outcomes: [zwei-sichtweisen-vergleichen]
+    type: cloze
+    focus: adversativ-gegensatz
+    instruction:
+      en: "Fill in während, wohingegen, dagegen and jedoch, each once. Look at the place of the verb, and ask whether two people are compared."
+      ru: "Впишите während, wohingegen, dagegen и jedoch, каждое слово один раз. Смотрите, где стоит глагол, и спросите себя, сравниваются ли здесь два человека."
+      uk: "Впишіть während, wohingegen, dagegen і jedoch, кожне слово один раз. Дивіться, де стоїть дієслово, і спитайте себе, чи порівнюють тут двох людей."
+      de: "Ergänze während, wohingegen, dagegen und jedoch, jedes Wort einmal. Achte auf den Platz des Verbs und frag dich, ob zwei Menschen verglichen werden."
+    text: "{{Während}} ich vor jeder Reise schlecht schlafe, packt mein Bruder erst am Morgen. Er freut sich auf jedes fremde Bett, {{wohingegen}} ich mein eigenes vermisse. Ich schreibe lange Listen, er {{dagegen}} vergisst jedes Mal die Zahnbürste. Einmal wollte ich ganz allein verreisen, habe die Reise {{jedoch}} am Abend vorher abgesagt."
+    translation:
+      en: "While I sleep badly before every trip, my brother packs only in the morning. He looks forward to every strange bed, whereas I miss my own. I write long lists; he, on the other hand, forgets his toothbrush every time. Once I wanted to travel all alone, but I cancelled the trip the evening before."
+      ru: "Я перед каждой поездкой плохо сплю, а брат собирает вещи только утром. Он радуется любой чужой кровати, тогда как я скучаю по своей. Я составляю длинные списки, а он каждый раз забывает зубную щётку. Однажды я хотела поехать совсем одна, но вечером накануне всё отменила."
+      uk: "Я перед кожною поїздкою погано сплю, а брат пакується аж уранці. Він радіє будь-якому чужому ліжку, тоді як я сумую за своїм. Я складаю довгі списки, а він щоразу забуває зубну щітку. Якось я хотіла поїхати зовсім сама, але ввечері напередодні все скасувала."
+    explain:
+      en: "während and wohingegen send the verb to the end, and only während can open the whole sentence. dagegen compares two people: I write lists, he forgets things. In the last sentence only one person acts, and her plan changes; there dagegen is impossible and jedoch, a formal aber, fits."
+      ru: "После während и wohingegen глагол стоит в конце, и только während может открывать всё предложение. dagegen сравнивает двух людей: я пишу списки, а он всё забывает. В последнем предложении человек один, просто план изменился, поэтому dagegen не подходит, а подходит jedoch — более книжное «но», «однако»."
+      uk: "Після während і wohingegen дієслово стоїть у кінці, і тільки während може відкривати все речення. dagegen порівнює двох людей: я пишу списки, а він усе забуває. В останньому реченні людина одна, просто план змінився, тому dagegen не підходить, а підходить jedoch — більш книжне «але», «однак»."
+      de: "Nach während und wohingegen steht das Verb am Ende, und nur während kann den ganzen Satz eröffnen. dagegen vergleicht zwei Menschen: Ich schreibe Listen, er vergisst alles. Im letzten Satz geht es nur um eine Person, deren Plan sich ändert. Dort passt dagegen nicht, sondern jedoch, ein formelleres aber."
+
+  - id: cloze-gegensatz-verbstelle
+    outcomes: [zwei-sichtweisen-vergleichen]
+    type: cloze
+    focus: adversativ-gegensatz
+    instruction:
+      en: "Three times two people experience the same thing differently. Put the sentence in brackets after the words that are given. Watch where the verb goes."
+      ru: "Трижды два человека видят одно и то же по-разному. Поставьте предложение из скобок после данных слов. Следите за местом глагола."
+      uk: "Тричі двоє людей сприймають те саме по-різному. Поставте речення з дужок після поданих слів. Стежте за місцем дієслова."
+      de: "Dreimal erleben zwei Menschen dasselbe verschieden. Setz den Satz aus der Klammer hinter die Wörter, die schon dastehen. Achte auf den Platz des Verbs."
+    text: "Mein Mann fand den Film traurig. Ich dagegen {{habe viel gelacht}}. (Ich habe viel gelacht.) Sie genoss den Flug, während {{ich große Angst hatte}}. (Ich hatte große Angst.) Mein Vater schlief die ganze Nacht. Dagegen {{hat meine Mutter kein Auge zugemacht}}. (Meine Mutter hat kein Auge zugemacht.)"
+    translation:
+      en: "My husband found the film sad. I, on the other hand, laughed a lot. She enjoyed the flight while I was very scared. My father slept all night. My mother, by contrast, didn't sleep a wink."
+      ru: "Мужу фильм показался грустным. А я много смеялась. Она наслаждалась полётом, а мне было очень страшно. Отец проспал всю ночь. А мама не сомкнула глаз."
+      uk: "Чоловікові фільм здався сумним. А я багато сміялася. Вона насолоджувалася польотом, а мені було дуже страшно. Батько проспав усю ніч. А мама не склепила очей."
+    explain:
+      en: "dagegen can stand right after the person it is about; both together fill position 1: Ich dagegen habe … If dagegen stands first alone, the verb follows and the subject comes third: Dagegen hat meine Mutter … während opens a subordinate clause, so hatte goes to the end."
+      ru: "dagegen может стоять сразу после того, о ком речь, и вместе они занимают первую позицию: Ich dagegen habe … Если dagegen стоит в начале одно, за ним идёт глагол и только потом подлежащее: Dagegen hat meine Mutter … während начинает придаточное, поэтому hatte в конце."
+      uk: "dagegen може стояти одразу після того, про кого мова, і разом вони займають першу позицію: Ich dagegen habe … Якщо dagegen стоїть на початку саме, за ним іде дієслово і лише потім підмет: Dagegen hat meine Mutter … während починає підрядне, тому hatte в кінці."
+      de: "dagegen kann direkt nach der Person stehen, um die es geht; zusammen füllen sie Position 1: Ich dagegen habe … Steht dagegen allein am Anfang, folgt das Verb und dann erst das Subjekt: Dagegen hat meine Mutter … während beginnt einen Nebensatz, deshalb steht hatte am Ende."
+
+  - id: uebersetzen-sie-dagegen-ruhig
+    outcomes: [zwei-sichtweisen-vergleichen]
+    type: translate
+    focus: adversativ-gegensatz
+    instruction:
+      en: "Use dagegen in the second part. Take Angst haben in the Präteritum and ganz ruhig."
+      ru: "Во второй части используйте dagegen. Возьмите Angst haben в претерите и ganz ruhig."
+      uk: "У другій частині використайте dagegen. Візьміть Angst haben у претериті та ganz ruhig."
+      de: "Nimm im zweiten Teil dagegen, dazu Angst haben im Präteritum und ganz ruhig."
+    prompt_en: "I was afraid; she, on the other hand, was quite calm."
+    prompt_ru: "Мне было страшно, а она была совершенно спокойна."
+    prompt_uk: "Мені було страшно, а вона була зовсім спокійна."
+    answer: "Ich hatte Angst, sie dagegen war ganz ruhig."
+    accept:
+      - "Ich hatte Angst. Sie dagegen war ganz ruhig."
+      - "Ich hatte Angst, sie war dagegen ganz ruhig."
+      - "Ich hatte Angst, dagegen war sie ganz ruhig."
+      - "Ich hatte Angst. Dagegen war sie ganz ruhig."
+      - "Ich hatte Angst, aber sie dagegen war ganz ruhig."
+      - "Ich hatte Angst, sie blieb dagegen ganz ruhig."
+      - "Ich hatte Angst, sie dagegen blieb ganz ruhig."
+      - "Ich hatte Angst, sie dagegen ganz ruhig."
+    key_tokens: ["dagegen", "war"]
+    explain:
+      en: "dagegen marks the second side of the comparison. It can stand after sie, after war or at the head of the sentence, and the sentence stays a main clause."
+      ru: "Русское «а» между двумя сторонами — это dagegen. Оно может стоять после sie, после war или в начале, но предложение остаётся главным, глагол в конец не уходит."
+      uk: "Українське «а» між двома сторонами — це dagegen. Воно може стояти після sie, після war або на початку, але речення лишається головним, дієслово в кінець не переходить."
+      de: "dagegen zeigt die zweite Seite des Vergleichs. Es kann nach sie, nach war oder am Anfang stehen, und der Satz bleibt ein Hauptsatz."

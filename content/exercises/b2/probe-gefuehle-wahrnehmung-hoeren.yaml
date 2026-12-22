@@ -1,0 +1,128 @@
+# Delayed probe family 5 of 5, for the topic's listening outcome — ONE competence: hearing, cold
+# and with no transcript, how somebody really felt when others expected or believed something
+# else. Three parallel audio-comprehension variants, each on its own recording, served in
+# authoring order across the 2/7/21 delays.
+#
+# Each variant is a different experience (a visit to the dentist, a race, a birthday party) told
+# by one walk-on voice, never the cast. In each the feeling that others expect is named first and
+# then taken back, so the question has one target and the first feeling one hears is wrong.
+#
+# Untagged, like the listening items of the task set: following an account of feelings is
+# comprehension, and no registered tag names a mishearing.
+#
+# Content fresh against the task set and the practice union: no visit to a relative, no silence,
+# no speech.
+#
+# arming: the three detail items of the task set, in which the learner tells what somebody kept
+# to herself, how the other one felt and why she called so rarely. The gist item is left out:
+# saying what a conversation is about is not following a feeling.
+topic: gefuehle-wahrnehmung
+role: probe
+title:
+  en: "Delayed check — how did it really feel?"
+  ru: "Отложенная проверка — что человек чувствовал на самом деле?"
+  uk: "Відкладена перевірка — що людина відчувала насправді?"
+  de: "Späte Kontrolle — wie hat es sich wirklich angefühlt?"
+arming:
+  - b2/gefuehle-wahrnehmung-aufgabe::aufgabe-was-behaelt-sie-fuer-sich
+  - b2/gefuehle-wahrnehmung-aufgabe::aufgabe-das-stille-fruehstueck
+  - b2/gefuehle-wahrnehmung-aufgabe::aufgabe-warum-so-selten
+items:
+  - id: variant-a
+    outcomes: [gefuehlsbericht-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A man talks about his visit to the dentist. Listen for how he himself felt, then choose the answer."
+      ru: "Мужчина рассказывает, как сходил к зубному врачу. Послушайте, что чувствовал он сам, и выберите ответ."
+      uk: "Чоловік розповідає, як сходив до стоматолога. Послухайте, що відчував він сам, і виберіть відповідь."
+      de: "Ein Mann erzählt von seinem Besuch beim Zahnarzt. Hör darauf, wie er sich selbst gefühlt hat, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Gestern war ich beim Zahnarzt, zum ersten Mal nach sechs Jahren. Im Wartezimmer war es, als würden mich alle ansehen. Meine Frau hatte noch gesagt: Nimm eine Tablette, sonst läufst du vor Angst weg." }
+        - { speaker: "Mann", text: "Aber Angst hatte ich gar nicht. Das hat mich selbst gewundert. Geschämt habe ich mich! Sechs Jahre, und dann macht man den Mund auf." }
+        - { speaker: "Mann", text: "Die Zahnärztin hat kein Wort dazu gesagt. Sie hat nur gefragt, ob ich Musik hören möchte." }
+        - { speaker: "Mann", text: "Ich hätte viel früher hingehen sollen. Der nächste Termin ist im Mai." }
+    recording: ls-probe-gefuehle-wahrnehmung-hoeren-01
+    question: "Wie ging es dem Mann bei der Zahnärztin?"
+    options:
+      - "Er hatte große Angst."
+      - "Es war ihm peinlich, dass er so lange nicht da war."
+      - "Er hat sich über eine Bemerkung der Ärztin geärgert."
+      - "Er war so entspannt, dass er Musik hören wollte."
+    correct: 1
+    translation:
+      en: "How did the man feel at the dentist's?"
+      ru: "Что чувствовал мужчина у зубного врача?"
+      uk: "Що відчував чоловік у стоматолога?"
+    explain:
+      en: "„Aber Angst hatte ich gar nicht … Geschämt habe ich mich! Sechs Jahre, und dann macht man den Mund auf.“ It was his wife who expected him to be afraid. The dentist made no remark: „kein Wort dazu“. And the music was her question, not his wish."
+      ru: "„Aber Angst hatte ich gar nicht … Geschämt habe ich mich! Sechs Jahre, und dann macht man den Mund auf.“ Что он испугается, думала жена. Врач ничего не сказала: „kein Wort dazu“. Про музыку спросила она, сам он об этом не просил."
+      uk: "„Aber Angst hatte ich gar nicht … Geschämt habe ich mich! Sechs Jahre, und dann macht man den Mund auf.“ Що він злякається, думала дружина. Лікарка нічого не сказала: „kein Wort dazu“. Про музику спитала вона, сам він про це не просив."
+      de: "„Aber Angst hatte ich gar nicht … Geschämt habe ich mich! Sechs Jahre, und dann macht man den Mund auf.“ Die Angst hat seine Frau erwartet. Die Ärztin hat nichts bemerkt: „kein Wort dazu“. Und nach der Musik hat sie gefragt, er hat es sich nicht gewünscht."
+
+  - id: variant-b
+    outcomes: [gefuehlsbericht-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A woman talks about her first half marathon. Listen for how she really felt at the finish, then choose the answer."
+      ru: "Женщина рассказывает о своём первом полумарафоне. Послушайте, что она на самом деле чувствовала на финише, и выберите ответ."
+      uk: "Жінка розповідає про свій перший півмарафон. Послухайте, що вона насправді відчувала на фініші, і виберіть відповідь."
+      de: "Eine Frau erzählt von ihrem ersten Halbmarathon. Hör darauf, wie es ihr im Ziel wirklich ging, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Am Sonntag bin ich meinen ersten Halbmarathon gelaufen, einundzwanzig Kilometer. Im Ziel haben alle gejubelt, und mein Trainer hat vor Freude fast geweint." }
+        - { speaker: "Frau", text: "Alle dachten, ich bin furchtbar stolz. Und ich habe so getan, als wäre ich es." }
+        - { speaker: "Frau", text: "Aber ehrlich? Ich war einfach nur leer. Ein halbes Jahr lang habe ich jeden Morgen trainiert, und auf einmal gab es nichts mehr zu tun." }
+        - { speaker: "Frau", text: "Traurig war ich nicht, das Ergebnis war ja gut. Aber am Montag bin ich wieder um sechs aufgewacht und wusste nicht, was ich machen soll." }
+    recording: ls-probe-gefuehle-wahrnehmung-hoeren-02
+    question: "Wie ging es der Frau nach dem Lauf wirklich?"
+    options:
+      - "Sie war sehr stolz auf sich."
+      - "Sie war traurig über ihr Ergebnis."
+      - "Ihr hat plötzlich eine Aufgabe gefehlt."
+      - "Sie war froh, dass sie nicht mehr trainieren muss."
+    correct: 2
+    translation:
+      en: "How did the woman really feel after the race?"
+      ru: "Что женщина на самом деле чувствовала после забега?"
+      uk: "Що жінка насправді відчувала після забігу?"
+    explain:
+      en: "„Ich war einfach nur leer … auf einmal gab es nichts mehr zu tun.“ She only acted proud: „so getan, als wäre ich es“. Sadness she rules out, the result was good. And she is not glad about the free mornings: on Monday she did not know what to do."
+      ru: "„Ich war einfach nur leer … auf einmal gab es nichts mehr zu tun.“ Гордость она только изображала: „so getan, als wäre ich es“. Грусти не было, результат ведь хороший. И свободному утру она не рада: в понедельник не знала, чем заняться."
+      uk: "„Ich war einfach nur leer … auf einmal gab es nichts mehr zu tun.“ Гордість вона лише вдавала: „so getan, als wäre ich es“. Смутку не було, результат же добрий. І вільному ранку вона не рада: у понеділок не знала, що робити."
+      de: "„Ich war einfach nur leer … auf einmal gab es nichts mehr zu tun.“ Stolz hat sie nur gespielt: „so getan, als wäre ich es“. Traurig war sie nicht, das Ergebnis war gut. Und über den freien Morgen freut sie sich nicht: Am Montag wusste sie nicht, was sie machen soll."
+
+  - id: variant-c
+    outcomes: [gefuehlsbericht-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A colleague talks about his fiftieth birthday. Listen for when he himself felt good, then choose the answer."
+      ru: "Коллега рассказывает о своём пятидесятилетии. Послушайте, когда ему самому стало хорошо, и выберите ответ."
+      uk: "Колега розповідає про своє п'ятдесятиріччя. Послухайте, коли йому самому стало добре, і виберіть відповідь."
+      de: "Ein Kollege erzählt von seinem fünfzigsten Geburtstag. Hör darauf, wann er sich selbst wohlgefühlt hat, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kollege", text: "Zu meinem fünfzigsten Geburtstag hat meine Frau eine Überraschungsparty gemacht. Licht an, dreißig Leute, alle schreien! Mein Bruder fand es großartig, er redet heute noch davon." }
+        - { speaker: "Kollege", text: "Ich dagegen wäre am liebsten in den Keller gegangen. Mein Herz klopfte, als wäre jemand eingebrochen." }
+        - { speaker: "Kollege", text: "Böse war ich aber keinem. Und später, da saßen nur noch fünf Leute in der Küche und haben Suppe gegessen. Da war ich richtig glücklich." }
+        - { speaker: "Kollege", text: "Meine Frau sagt, beim nächsten Mal lädt sie gleich nur fünf ein." }
+    recording: ls-probe-gefuehle-wahrnehmung-hoeren-03
+    question: "Wann hat sich der Kollege an dem Abend wohlgefühlt?"
+    options:
+      - "als das Licht anging und alle gerufen haben"
+      - "als er für einen Moment im Keller war"
+      - "als sein Bruder von dem Fest erzählt hat"
+      - "als nur noch wenige Gäste da waren"
+    correct: 3
+    translation:
+      en: "When did the colleague feel good that evening?"
+      ru: "Когда коллеге в тот вечер было хорошо?"
+      uk: "Коли колезі того вечора було добре?"
+    explain:
+      en: "„Und später, da saßen nur noch fünf Leute in der Küche … Da war ich richtig glücklich.“ It was his brother who loved the moment with the light. He only wished himself into the cellar, he did not go: wäre am liebsten … gegangen."
+      ru: "„Und später, da saßen nur noch fünf Leute in der Küche … Da war ich richtig glücklich.“ Момент, когда включили свет, понравился брату. В подвал коллега не ходил, ему только хотелось: wäre am liebsten … gegangen."
+      uk: "„Und später, da saßen nur noch fünf Leute in der Küche … Da war ich richtig glücklich.“ Мить, коли ввімкнули світло, сподобалася братові. У підвал колега не ходив, йому лише хотілося: wäre am liebsten … gegangen."
+      de: "„Und später, da saßen nur noch fünf Leute in der Küche … Da war ich richtig glücklich.“ Den Moment mit dem Licht fand sein Bruder großartig. Im Keller war der Kollege nicht, er hat es sich nur gewünscht: wäre am liebsten … gegangen."
