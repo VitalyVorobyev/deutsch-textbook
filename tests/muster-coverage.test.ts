@@ -110,6 +110,16 @@ describe('computeCoverage', () => {
         entries: [muster('u1', '…, weil …', 'A2'), muster('u2', '…, obwohl …', 'B1')],
       },
       {
+        id: 'dek',
+        kind: 'deklination',
+        entries: [muster('d1', 'ein + Adjektiv, Dativ maskulin: einem guten Freund', 'A2')],
+      },
+      {
+        id: 'prae',
+        kind: 'praeposition',
+        entries: [muster('p1', 'an + Akk (Richtung): an den Haken', 'B2')],
+      },
+      {
         id: 'red',
         kind: 'redemittel',
         entries: [
@@ -159,6 +169,10 @@ describe('computeCoverage', () => {
     expect(report.musterEntries.umformung).toEqual({ A1: 0, A2: 1, B1: 1, B2: 0 });
     expect(rowOf('muster-umformung').total).toEqual({ n: 2 });
     expect(rowOf('muster-umformung').label).toContain('no denominator');
+    expect(report.musterEntries.deklination).toEqual({ A1: 0, A2: 1, B1: 0, B2: 0 });
+    expect(rowOf('muster-deklination').label).toContain('no denominator');
+    expect(report.musterEntries.praeposition).toEqual({ A1: 0, A2: 0, B1: 0, B2: 1 });
+    expect(rowOf('muster-praeposition').label).toContain('no denominator');
   });
   test('an entry that loses its card moves the figure', () => {
     const without = computeCoverage({ ...input, hasFormenCard: () => false });

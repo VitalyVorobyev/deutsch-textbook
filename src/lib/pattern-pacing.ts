@@ -4,9 +4,9 @@
  *
  * A pattern card writes no attempt (ADR 0029), so it has no `focus` tag in the evidence sense. What
  * it does carry is a *shape* — which part of its kind it trains — and `PATTERN_FOCUS` names, per
- * shape, the focus tags whose weakness the card practises. An Umformung card is the one exception
- * to the table: its structure cannot be read off a citation form, so its entry names the tags
- * itself (`CardRef.focus`). The weak focuses themselves come from the attempt
+ * shape, the focus tags whose weakness the card practises. Umformung, Deklination and
+ * Präposition cards are the exception to the table: what they train cannot be read off a citation
+ * form, so the entry names the tags itself (`CardRef.focus`). The weak focuses themselves come from the attempt
  * log (`weakFocuses`, src/lib/weakness.ts); this module only reads them, to order cards nobody has
  * started yet. A pattern grade still never reaches the attempt log, mastery or `weakFocuses`.
  *
@@ -59,12 +59,16 @@ export const PATTERN_FOCUS = {
   // An Umformung entry rewrites a sentence with one connector. Which connector is the entry's
   // own, so the shape names no tag: the pull is the entry's authored `focus` list (`patternFoci`).
   umformung: [],
+  // Likewise a Deklination entry (which case and which article row) and a Präposition entry (which
+  // use of the preposition): their entries name the tags.
+  deklination: [],
+  praeposition: [],
 } as const satisfies Record<string, readonly string[]>;
 
 export type PatternShape = keyof typeof PATTERN_FOCUS;
 
 /**
- * The six kinds the fresh order rotates over. Formen splits in two here because a plural and a
+ * The eight kinds the fresh order rotates over. Formen splits in two here because a plural and a
  * verb's principal parts are different competences with different tags, and the plurals (several
  * times the verbs in number) would otherwise set the pace for both.
  */
@@ -75,15 +79,18 @@ export const PATTERN_KINDS = [
   'kollokation',
   'redemittel',
   'umformung',
+  'deklination',
+  'praeposition',
 ] as const;
 export type PatternKind = (typeof PATTERN_KINDS)[number];
 
 /**
  * A kind with eligible cards that has introduced nothing for this many days takes one of the
  * day's first slots, whatever the weak focuses say — the floor that keeps a kind no weak focus
- * pulls from waiting forever. With six kinds and the default daily ration of five, it bounds the
- * wait to three days: when one kind is pulled, the other five claim five slots in three days and
- * leave it about two slots in three. A heuristic, not a measured optimum.
+ * pulls from waiting forever. With eight kinds and the default daily ration of five, a kind waits
+ * three days, or four when more kinds fall due on one day than the day has slots: when one kind is
+ * pulled, the other seven claim seven of the fifteen slots of three days and leave it about half.
+ * A heuristic, not a measured optimum.
  */
 export const PATTERN_KIND_FLOOR_DAYS = 3;
 

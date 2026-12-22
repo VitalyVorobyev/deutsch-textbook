@@ -251,6 +251,18 @@ export const STRINGS = {
   'flashcards.dirFormen': { de: 'Formen', en: 'Forms', ru: 'Формы', uk: 'Форми' },
   'flashcards.dirMuster': { de: 'Muster', en: 'Pattern', ru: 'Конструкция', uk: 'Конструкція' },
   'flashcards.musterGap': { de: 'Lücke', en: 'Gap', ru: 'Пропуск', uk: 'Пропуск' },
+  'flashcards.taskDeklination': {
+    de: 'Setze die Wortgruppe in der richtigen Form ein.',
+    en: 'Put the phrase into the sentence in the right form.',
+    ru: 'Вставьте словосочетание в предложение в нужной форме.',
+    uk: 'Вставте словосполучення в речення в потрібній формі.',
+  },
+  'flashcards.taskPraeposition': {
+    de: 'Ergänze die Präposition, wenn nötig mit Artikel.',
+    en: 'Fill in the preposition, and the article if there is one.',
+    ru: 'Вставьте предлог и артикль, если он есть.',
+    uk: 'Вставте прийменник і артикль, якщо він є.',
+  },
   'flashcards.alsoCorrect': {
     de: 'Auch richtig:',
     en: 'Also correct:',

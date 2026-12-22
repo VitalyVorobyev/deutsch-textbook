@@ -80,8 +80,14 @@ import {
 import { wortnetzCardRefProblems } from '../src/lib/wortnetze';
 import { focusIntroducedBy } from '@da/content/focus-tags';
 import { focusEvidenceProblems } from '@da/content/focus-evidence';
+import { deklinationProblem, praepositionProblems } from '@da/content/muster-forms';
 import { umformungNewWords, verbIndex } from '@da/content/umformung-overlap';
-import { articledForm, GERMAN_INPUT_KEYS, normalizeTyped } from '../src/lib/typing';
+import {
+  articledForm,
+  gapOpensSentence,
+  GERMAN_INPUT_KEYS,
+  normalizeTyped,
+} from '../src/lib/typing';
 import { responseModeForItem } from '../src/lib/evidence';
 import { authorshipProvenanceProblems } from '@da/content/authorship-provenance';
 import { audioProvenanceProblems } from '@da/schema/audio-provenance';
@@ -470,7 +476,7 @@ const LEGACY_DUPLICATE_PAIRS: Record<string, string> = {};
 
 // Muster decks (content/muster/): authored patterns, one pattern card per entry (ADR 0029). The
 // schema holds the shape — one `___` per frame, 2–3 frames, unique entry ids, `handlung` on
-// redemittel only, `from` and `focus` on umformung only, no literal duplicate filling. What needs
+// redemittel only, `from` and `focus` on their kinds only, no literal duplicate filling. What needs
 // the grader or another file is here.
 const DTZ_HANDLUNGEN = 'goethe-dtz-handlungen';
 const handlungKeys = new Set(
@@ -526,7 +532,7 @@ for (const file of listFiles(join(CONTENT, 'muster'), '.yaml')) {
           `handlung "${entry.handlung}" is no Sprachhandlung in data/handlungslisten/goethe-dtz.yaml`,
         );
     }
-    // An Umformung entry names the focus tags its structure practises: registered ones, each
+    // Some kinds name the focus tags an entry practises (`FOCUS_KINDS`): registered ones, each
     // introduced by a topic at or below the entry's level, or its pull would deal a card for a
     // weakness the learner cannot have yet.
     for (const tag of entry.focus ?? []) {
@@ -544,10 +550,25 @@ for (const file of listFiles(join(CONTENT, 'muster'), '.yaml')) {
         );
     }
     entry.frames.forEach((frame, i) => {
+      const fillings = [frame.answer, ...(frame.accept ?? [])];
+      // A form kind asks its phrase in a case, or a preposition with its article (ADR 0034).
+      if (data.kind === 'deklination' && frame.from !== undefined)
+        for (const filling of fillings) {
+          const problem = deklinationProblem({
+            from: frame.from,
+            filling,
+            citation: entry.de,
+            opensSentence: gapOpensSentence(frame.de),
+          });
+          if (problem) fail(where, `frame ${i + 1}: ${problem}`);
+        }
+      if (data.kind === 'praeposition')
+        for (const problem of praepositionProblems(fillings))
+          fail(where, `frame ${i + 1}: ${problem}`);
       // A transformation adds no vocabulary: every content word of a filling has a counterpart
       // in the source sentence (`umformungNewWords`, with what it cannot see).
-      if (frame.from !== undefined)
-        for (const filling of [frame.answer, ...(frame.accept ?? [])]) {
+      if (data.kind === 'umformung' && frame.from !== undefined)
+        for (const filling of fillings) {
           const added = umformungNewWords(filling, frame.from, vocabVerbs);
           if (added.length > 0)
             fail(
@@ -559,7 +580,7 @@ for (const file of listFiles(join(CONTENT, 'muster'), '.yaml')) {
         }
       // Two fillings the grader cannot tell apart are one filling listed twice.
       const seen = new Map<string, string>();
-      for (const filling of [frame.answer, ...(frame.accept ?? [])]) {
+      for (const filling of fillings) {
         const key = normalizeTyped(filling);
         const twin = seen.get(key);
         if (twin !== undefined)

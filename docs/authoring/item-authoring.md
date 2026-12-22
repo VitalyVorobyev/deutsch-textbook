@@ -343,7 +343,7 @@ validator says so.
 ## Muster entries
 
 A Muster deck (`content/muster/<id>.yaml`, file name = `id`) holds one `kind` of authored pattern —
-`rektion`, `kollokation`, `redemittel` or `umformung` — and each entry becomes **one production card** in the
+`rektion`, `kollokation`, `redemittel`, `umformung`, `deklination` or `praeposition` — and each entry becomes **one production card** in the
 pattern family ([ADR 0029](../adrs/0029-pattern-cards-are-a-second-card-family.md)): the learner
 reads a sentence frame and its meaning and types the gap. The card never shows the citation form
 `de` or the entry's gloss before the answer; they come after it, with the `note`. Muster entries
@@ -352,9 +352,10 @@ are not vocabulary: no Wortliste coverage, vocab page, IPA or word count reads t
 The validator holds the shape — exactly one `___` per frame, 2–3 frames, unique entry `id`s,
 non-empty `answer`/`accept` with no filling listed twice (after the grader's normalisation),
 every filling typeable from the insert bar, `handlung` only on `kind: redemittel` and resolving to
-a key of `data/handlungslisten/goethe-dtz.yaml` (bare, or as `goethe-dtz-handlungen:<key>`), on
-`kind: umformung` alone a `from` on every frame, a `focus` list of registered tags at or below the
-entry's level, fillings of two words or more and no content word the source lacks, and
+a key of `data/handlungslisten/goethe-dtz.yaml` (bare, or as `goethe-dtz-handlungen:<key>`), a
+`from` on every `umformung` and `deklination` frame and on no other, a `focus` list of registered tags
+at or below the entry's level on every `umformung`, `deklination` and `praeposition` entry and on no
+other, the shape of the filling those three kinds ask for (below), and
 language discipline as on every content file. What it cannot see is whether a frame is
 determinate, so these are the author's:
 
@@ -405,6 +406,36 @@ determinate, so these are the author's:
     learner's weak focuses and do nothing else: a card grade is never an attempt.
   - **The citation form names the structure and its verb position** (`…, weil + Nebensatz (Verb am
     Ende)`), and the frame's translation is the meaning of the rewritten sentence.
+- **Deklination shows a phrase in the nominative in `from` and gaps the whole phrase in the case the
+  sentence needs** ([ADR 0034](../adrs/0034-endings-and-prepositions-are-muster-kinds.md)):
+  `from: "ein guter Freund"`, `de: "Ich fahre mit ___ in den Urlaub."`, `answer: "einem guten
+  Freund"`. Its own rules:
+  - **The gap is the article, the adjective and the noun together**, word for word the phrase of
+    `from`: no word added or left out, the same article word (*ein* never becomes *der*) and the same
+    number. A participle or a comparative stands in `from` already formed (*das gestohlene Fahrrad*).
+  - **An entry is one row**: article word (*der*, *ein*, none), case, and gender or plural where the
+    ending differs. Its citation form names the row with an example, the case written out:
+    `ein + Adjektiv, Dativ maskulin: einem guten Freund`.
+  - **The filling differs from `from`.** Only an entry whose citation form names the *Nominativ*, or an
+    *Akkusativ* that looks like it (feminine, neuter, plural), may leave the phrase unchanged, and
+    then at least one of its frames differs in form from the entry the learner confuses it with
+    (*das neue Auto* beside *ein neues Auto*). The validator reads the case from the citation form; it
+    does not check the comparison.
+  - The validator compares the words by their endings. It cannot see that the case is the wrong one
+    for the sentence, nor a plural that looks like a declined singular (*die Frau* → *den Frauen*).
+- **Präposition gaps the preposition and, where there is one, the article** *der* or *ein* (`an den`,
+  `im`, `nach`, `seit einem`), and no other word: a possessive or *dieser* stays in the frame
+  (`___ meinem Zimmer` → `in`). It has no `from`. Its own rules:
+  - **The sentence and its translation decide the meaning.** Every other preposition a native speaker
+    would use there is in `accept`, with its article. A frame that admits more than three prepositions
+    is rewritten; *am* and *an dem* count as one.
+  - **An entry is one use**: *an* with a direction, *um* with a clock time, *bis zu* with a point in
+    time. The fixed preposition of a verb, an adjective or a noun is a Rektion entry.
+  - **The article is graded.** Unlike a Rektion gap, this one derives nothing: list the contraction
+    and the full form where both are normal, and make the translation decide between *der* and *ein*,
+    or accept both.
+- **The `focus` of a Deklination or Präposition entry** follows the Umformung rule: the registered tags
+  the entry practises, each introduced at or below its level.
 - **The frames of one entry differ in person, tense or clause type**, so the pattern is retrieved,
   not the sentence remembered. A review moves to the next frame; a retry after a miss repeats the
   frame it was missed on.
@@ -412,6 +443,6 @@ determinate, so these are the author's:
 - **Card identity is `<deck id>::<entry id>::muster`.** Reword a frame or the citation form freely;
   renaming an entry `id` or the deck `id` resets the learner's history for it.
 
-Kollokation, Redemittel and Umformung gaps are graded exactly against `answer` and `accept`, with the
+The gaps of every kind but Rektion are graded exactly against `answer` and `accept`, with the
 production card's normalisation (punctuation and spacing are not graded, case is, and an `ae`/`oe`/
 `ue`/`ss` substitute is a near miss).

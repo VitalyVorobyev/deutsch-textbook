@@ -1385,16 +1385,31 @@ export type VisualDocument = z.infer<typeof visualDocumentSchema>;
 // ---------------------------------------------------------------------------
 
 /**
- * The four kinds of authored pattern: a verb's, noun's or adjective's government (*teilnehmen an
+ * The six kinds of authored pattern: a verb's, noun's or adjective's government (*teilnehmen an
  * + Dat*), a collocation (*eine Entscheidung treffen*), a fixed chunk for a language function
- * (*meiner Meinung nach*), and a sentence transformation, whose frame shows source German and
- * gaps the clause a connector governs (*…, weil ___.*). Each becomes one production
- * card in the pattern family (ADR 0029), outside the vocabulary: a Muster entry is never a
- * Wortliste word, a vocab page row or an IPA target, which is why it is its own collection rather
- * than a vocab deck.
+ * (*meiner Meinung nach*), a sentence transformation, whose frame shows source German and
+ * gaps the clause a connector governs (*…, weil ___.*), an ending, whose frame shows a phrase in
+ * the nominative and gaps the same phrase in the case the sentence needs (*ein guter Freund* →
+ * *mit ___*), and a preposition of place, direction or time with its article (*___ Haken*: *an
+ * den*). Each becomes one production card in the pattern family (ADR 0029), outside the
+ * vocabulary: a Muster entry is never a Wortliste word, a vocab page row or an IPA target, which
+ * is why it is its own collection rather than a vocab deck.
  */
-export const MUSTER_KINDS = ['rektion', 'kollokation', 'redemittel', 'umformung'] as const;
+export const MUSTER_KINDS = [
+  'rektion',
+  'kollokation',
+  'redemittel',
+  'umformung',
+  'deklination',
+  'praeposition',
+] as const;
 export type MusterKind = (typeof MUSTER_KINDS)[number];
+
+/** The kinds whose frames show German to work from (`from`): required there, refused elsewhere. */
+const FROM_KINDS: readonly MusterKind[] = ['umformung', 'deklination'];
+
+/** The kinds whose entries name their own focus tags (`focus`): required there, refused elsewhere. */
+const FOCUS_KINDS: readonly MusterKind[] = ['umformung', 'deklination', 'praeposition'];
 
 /** The levels a Muster entry may carry: the course's authored levels. */
 export const MUSTER_LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
@@ -1409,7 +1424,8 @@ const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 const musterFrameSchema = z
   .strictObject({
-    /** umformung only: the source sentence or sentences in German, the card's cue */
+    /** the German the learner works from, the card's cue: the source sentence or sentences
+        (umformung), the phrase in the nominative (deklination); no other kind has it */
     from: z.string().trim().min(1).optional(),
     /** the German sentence with exactly one `___` where the pattern goes */
     de: z.string().min(1),
@@ -1455,7 +1471,8 @@ export const musterEntrySchema = z.strictObject({
   uk: z.string().min(1).optional(),
   /** redemittel only: the Sprachhandlung it realises, a key in data/handlungslisten/ */
   handlung: z.string().min(1).optional(),
-  /** umformung only: the registered focus tags the entry's structure practises (its pacing pull) */
+  /** umformung, deklination and praeposition only: the registered focus tags the entry practises
+      (its pacing pull) */
   focus: z.array(z.string().min(1)).min(1).optional(),
   note: bilingualSchema.optional(),
   frames: z.array(musterFrameSchema).min(2).max(3),
@@ -1488,34 +1505,35 @@ export const musterFileSchema = z
           path: ['entries', i, 'handlung'],
           message: `"${entry.id}": handlung belongs to kind redemittel only, not ${file.kind}`,
         });
-      const umformung = file.kind === 'umformung';
-      if (umformung && entry.focus === undefined)
+      const namesFocus = FOCUS_KINDS.includes(file.kind);
+      if (namesFocus && entry.focus === undefined)
         ctx.addIssue({
           code: 'custom',
           path: ['entries', i, 'focus'],
-          message: `"${entry.id}": an umformung entry names at least one focus tag`,
+          message: `"${entry.id}": an entry of kind ${file.kind} names at least one focus tag`,
         });
-      if (!umformung && entry.focus !== undefined)
+      if (!namesFocus && entry.focus !== undefined)
         ctx.addIssue({
           code: 'custom',
           path: ['entries', i, 'focus'],
-          message: `"${entry.id}": focus belongs to kind umformung only, not ${file.kind}`,
+          message: `"${entry.id}": focus belongs to ${FOCUS_KINDS.join(', ')} only, not ${file.kind}`,
         });
+      const showsFrom = FROM_KINDS.includes(file.kind);
       entry.frames.forEach((frame, j) => {
         const path = ['entries', i, 'frames', j];
-        if (umformung && frame.from === undefined)
+        if (showsFrom && frame.from === undefined)
           ctx.addIssue({
             code: 'custom',
             path: [...path, 'from'],
-            message: `"${entry.id}" frame ${j + 1}: an umformung frame needs its source German in from`,
+            message: `"${entry.id}" frame ${j + 1}: a frame of kind ${file.kind} needs from, the German it starts from`,
           });
-        if (!umformung && frame.from !== undefined)
+        if (!showsFrom && frame.from !== undefined)
           ctx.addIssue({
             code: 'custom',
             path: [...path, 'from'],
-            message: `"${entry.id}" frame ${j + 1}: from belongs to kind umformung only, not ${file.kind}`,
+            message: `"${entry.id}" frame ${j + 1}: from belongs to ${FROM_KINDS.join(' and ')} only, not ${file.kind}`,
           });
-        if (!umformung) return;
+        if (file.kind !== 'umformung') return;
         // The gap of a transformation is a clause: one word would ask a connector or a form.
         for (const filling of [frame.answer, ...(frame.accept ?? [])])
           if (wordCount(filling) < UMFORMUNG_MIN_WORDS)

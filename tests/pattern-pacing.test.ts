@@ -20,6 +20,7 @@ import {
 import {
   PATTERN_FOCUS,
   PATTERN_KIND_FLOOR_DAYS,
+  PATTERN_KINDS,
   orderPatternFresh,
   patternFoci,
   patternKind,
@@ -515,5 +516,63 @@ describe('umformung', () => {
         ),
       ).slice(0, 5),
     );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Deklination and Präposition: kinds seven and eight, pulled the same way
+// ---------------------------------------------------------------------------
+
+describe('deklination and praeposition', () => {
+  /** Two A1 cards of a form kind; `tag` is the focus tag the second entry names. */
+  const formKind = (kind: 'deklination' | 'praeposition', tag: string) => {
+    const file = muster(kind, [
+      { de: 'Zeile 1', level: 'A1' },
+      { de: 'Zeile 2', level: 'A1' },
+    ]);
+    file.entries[0]!.focus = ['wechsel-akk-dat'];
+    file.entries[1]!.focus = [tag];
+    return buildMusterDeck(file);
+  };
+  const deklination = formKind('deklination', 'adjektiv-unbestimmt');
+  const praeposition = formKind('praeposition', 'wo-wohin');
+  const vocab = words(20, 20);
+  const formen = vocab.filter((c) => c.dir === 'formen');
+  const all = [...formen, ...rektion, ...redemittel, ...deklination, ...praeposition];
+  const states = produced(vocab);
+
+  test('each is a kind of its own, whose pull is the tags its entries name', () => {
+    expect(PATTERN_KINDS).toHaveLength(8);
+    expect(kinds([deklination[0]!, praeposition[0]!])).toEqual(['deklination', 'praeposition']);
+    expect(patternFoci(deklination[1]!)).toEqual(['adjektiv-unbestimmt']);
+    expect(patternFoci(praeposition[1]!)).toEqual(['wo-wohin']);
+  });
+
+  test('a weak focus pulls the entry that names it before the entry above it in the file', () => {
+    const yesterday = { ...states, ...yesterdayOfEach(all) };
+    // yesterdayOfEach starts the first card of each kind: offer both again to compare them
+    for (const card of [...deklination, ...praeposition]) delete yesterday[card.id];
+    const fresh = all.filter((c) => !yesterday[c.id]);
+    const order = orderPatternFresh(
+      fresh,
+      all,
+      yesterday,
+      ['wo-wohin', 'adjektiv-unbestimmt'],
+      now,
+    );
+    expect(order.slice(0, 2).map((c) => c.id)).toEqual([praeposition[1]!.id, deklination[1]!.id]);
+  });
+
+  test('each keeps the floor against a pulled kind', () => {
+    for (const cards of [deklination, praeposition]) {
+      const s = {
+        ...states,
+        ...yesterdayOfEach(all),
+        [cards[0]!.id]: startedAgo(PATTERN_KIND_FLOOR_DAYS),
+      };
+      const fresh = all.filter((c) => !s[c.id]);
+      const order = orderPatternFresh(fresh, all, s, ['praeteritum-vollverben'], now);
+      expect(order[0]!.id).toBe(cards[1]!.id);
+    }
   });
 });

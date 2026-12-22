@@ -6,8 +6,9 @@
  */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { MusterKind } from '@da/schema';
 import MusterCard from '../src/components/srs/MusterCard';
-import { Rating, type CardDef } from '../src/lib/srs';
+import { Rating, type CardDef, type MusterFrame } from '../src/lib/srs';
 
 const wartenAuf: CardDef = {
   id: 'muster-rek::warten-auf::muster',
@@ -91,5 +92,67 @@ describe('MusterCard', () => {
     expect(container.textContent).toMatch(/Auch richtig:\s*auf einen/);
     fireEvent.keyDown(window, { key: 'Enter' });
     expect(onGrade).toHaveBeenCalledWith(Rating.Good, { kind: 'correct' });
+  });
+
+  /** The Muster card of a form kind: one frame, shown twice, and no gloss the assertions read. */
+  const formCard = (kind: MusterKind, frame: MusterFrame): CardDef => ({
+    ...wartenAuf,
+    pos: kind,
+    muster: { kind, level: 'A2', order: 0, citation: 'Zeile', frames: [frame, frame] },
+  });
+
+  test('deklination: the phrase stands above the frame, the task is said, the gap has its own line', () => {
+    const card = formCard('deklination', {
+      from: 'ein guter Freund',
+      de: 'Ich fahre mit ___ in den Urlaub.',
+      answer: 'einem guten Freund',
+      en: 'I am going on holiday with a good friend.',
+      ru: 'Я еду в отпуск с хорошим другом.',
+    });
+    const { container } = render(<MusterCard card={card} frameIndex={0} onGrade={() => {}} />);
+    expect(container.querySelector('[data-from]')?.textContent).toBe('ein guter Freund');
+    expect(container.textContent).toContain('Setze die Wortgruppe in der richtigen Form');
+    expect(container.textContent).not.toContain('einem guten Freund');
+    // The sentence goes on below the gap: beside it, it would leave a phone no room to type.
+    const gap = screen.getByRole('textbox');
+    expect(gap.parentElement!.textContent).toBe('');
+    expect(container.textContent).toContain('in den Urlaub.');
+    expect(gap.getAttribute('style')).toBeNull();
+    answer('einem guten Freund');
+    expect(
+      container.querySelector('[data-filling="correct"]')?.parentElement?.textContent,
+    ).toContain('Ich fahre mit einem guten Freund in den Urlaub.');
+  });
+
+  test('praeposition: the task names the preposition and the article, and the gap is inline', () => {
+    const card = formCard('praeposition', {
+      de: 'Häng die Jacke bitte ___ Haken.',
+      answer: 'an den',
+      en: 'Please hang the jacket on the hook.',
+      ru: 'Повесь куртку, пожалуйста, на крючок.',
+    });
+    const { container } = render(<MusterCard card={card} frameIndex={0} onGrade={() => {}} />);
+    expect(container.textContent).toContain('Ergänze die Präposition, wenn nötig mit Artikel');
+    expect(container.querySelector('[data-from]')).toBeNull();
+    const gap = screen.getByRole('textbox');
+    expect(gap.getAttribute('style')).toContain('width');
+    expect(document.getElementById(gap.getAttribute('aria-describedby')!)?.textContent).toContain(
+      'Präposition',
+    );
+  });
+
+  test('umformung keeps its closing punctuation beside the gap; a Rektion card has no task line', () => {
+    const clause = formCard('umformung', {
+      from: 'Ich bin krank. Ich bleibe zu Hause.',
+      de: 'Ich bleibe zu Hause, weil ___.',
+      answer: 'ich krank bin',
+      en: 'I am staying at home because I am ill.',
+      ru: 'Я остаюсь дома, потому что болею.',
+    });
+    render(<MusterCard card={clause} frameIndex={0} onGrade={() => {}} />);
+    expect(screen.getByRole('textbox').parentElement!.textContent).toBe('.');
+    cleanup();
+    render(<MusterCard card={wartenAuf} frameIndex={0} onGrade={() => {}} />);
+    expect(screen.getByRole('textbox').hasAttribute('aria-describedby')).toBe(false);
   });
 });

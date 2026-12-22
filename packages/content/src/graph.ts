@@ -142,7 +142,7 @@ export interface ContentGraph {
   discovery: Map<string, { id: string; data: Discovery; file: string }>;
   wortfelder: Map<string, { id: string; data: WordField; file: string }>;
   wortnetze: Map<string, { id: string; data: Wortnetz; file: string }>;
-  /** `content/muster/<id>.yaml`: the authored pattern-card decks (rektion, kollokation, redemittel). */
+  /** `content/muster/<id>.yaml`: the authored pattern-card decks (ADR 0029), of any `MUSTER_KINDS`. */
   muster: Map<string, MusterDeck>;
   /** `content/reference-data/<id>.yaml`, each behind one Referenz page, with the tags it covers. */
   referenceData: Map<string, { id: string; focus: string[]; file: string }>;
