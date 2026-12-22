@@ -384,7 +384,14 @@ Everything exam-shaped lives under Prüfung: its hub (`/pruefung`) is the map �
 level and one for Leben in Deutschland — and every page below it says where it sits with a
 breadcrumb (`src/components/PruefungCrumbs.astro`), never a third row of tabs. Entdecken is reading
 practice — optional real-world material, grouped by level — and keeps its `/entdecken` routes,
-which light the Üben link; a piece page shows the tab row above its own title.
+which light the Üben link; a piece page shows the tab row above its own title. Its first row leads
+to every reading text of the course by level (`/entdecken/lesetexte`); a row there opens the text on
+its topic page, where it has its narration and questions.
+
+**Search is in the header, not in a tab.** It answers "where is …?" from any page, so it is a button
+beside the profile menu, `/` and Ctrl K or ⌘ K, and opens over the page the learner is on
+(`src/components/search/SearchDialog.tsx`). Below 768 px the light/dark switch moves into the section
+menu to give it the room.
 
 **A word card has no input mode to choose.** A production card (`x-de`) is typed. A recognition
 card (`de-x`) is read — the German word shown, the meaning recalled and self-graded

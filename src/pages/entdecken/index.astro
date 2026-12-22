@@ -3,10 +3,13 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Chrome from '../../components/Chrome.astro';
 import UebenNav from '../../components/UebenNav.astro';
+import { t } from '../../lib/strings';
 import { withBase } from '../../lib/url';
+import { getCurriculum } from '@da/content/curriculum';
 
 const pieces = await getCollection('discovery', ({ data }) => data.status === 'reviewed');
-// Grouped by level rather than one flat grid: the collection now spans A1 to B1, and a
+const readings = getCurriculum().nodes.flatMap((topic) => topic.elements.reading).length;
+// Grouped by level rather than one flat grid: the collection spans every level, and a
 // learner scanning for something at their own level should not have to read every card.
 // Order is the CEFR order, not authoring order, and an empty level simply does not appear.
 const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
@@ -20,6 +23,16 @@ const byLevel = LEVELS.map((level) => ({
   <UebenNav active="entdecken" />
   <!-- The highlighted Üben tab names the page; the description is its tooltip (docs/overview.md, "Page chrome"). -->
   <h1 class="sr-only"><Chrome k="nav.entdecken" /></h1>
+  <a
+    href={withBase('/entdecken/lesetexte')}
+    class="group mb-8 flex items-center justify-between gap-4 rounded-lg border border-stone-200 bg-white px-5 py-3 hover:border-amber-400 dark:border-stone-700 dark:bg-stone-800 dark:hover:border-amber-500"
+  >
+    <span lang="de">
+      <span class="font-semibold"><Chrome k="nav.lesetexte" /></span>
+      <span class="ml-2 text-sm text-stone-500 dark:text-stone-400">{t('reading.count', 'de').replace('{n}', String(readings))}</span>
+    </span>
+    <span aria-hidden="true" class="text-xl text-amber-700 group-hover:translate-x-0.5 dark:text-amber-400">→</span>
+  </a>
   {byLevel.map((group, i) => <section class={i === 0 ? '' : 'mt-8'}>
     <h2 class="text-sm font-bold uppercase tracking-wide text-amber-700">{group.level}</h2>
     <div class="mt-3 grid gap-4 sm:grid-cols-2">

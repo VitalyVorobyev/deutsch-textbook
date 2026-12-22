@@ -46,6 +46,62 @@ export const STRINGS = {
     uk: 'Перейти до вмісту',
   },
 
+  // The course search (src/components/search/) and the list of reading texts.
+  'search.open': { de: 'Suche', en: 'Search', ru: 'Поиск', uk: 'Пошук' },
+  'search.close': {
+    de: 'Suche schließen',
+    en: 'Close search',
+    ru: 'Закрыть поиск',
+    uk: 'Закрити пошук',
+  },
+  'search.placeholder': {
+    de: 'Wort, Thema oder Text',
+    en: 'Word, topic or text',
+    ru: 'Слово, тема или текст',
+    uk: 'Слово, тема або текст',
+  },
+  'search.words': { de: 'Wörter', en: 'Words', ru: 'Слова', uk: 'Слова' },
+  'search.count': {
+    de: '{n} Treffer',
+    en: 'Results: {n}',
+    ru: 'Найдено: {n}',
+    uk: 'Знайдено: {n}',
+  },
+  'search.none': {
+    de: 'Nichts gefunden',
+    en: 'Nothing found',
+    ru: 'Ничего не найдено',
+    uk: 'Нічого не знайдено',
+  },
+  'search.loading': { de: 'Suche lädt …', en: 'Loading …', ru: 'Загрузка…', uk: 'Завантаження…' },
+  'search.more': {
+    de: 'Mehr zeigen (noch {n})',
+    en: 'Show more ({n} left)',
+    ru: 'Показать ещё (осталось {n})',
+    uk: 'Показати ще (залишилося {n})',
+  },
+  'nav.lesetexte': { de: 'Lesetexte', en: 'Reading texts', ru: 'Тексты', uk: 'Тексти' },
+  'nav.theme': {
+    de: 'Helles oder dunkles Design',
+    en: 'Light or dark design',
+    ru: 'Светлая или тёмная тема',
+    uk: 'Світла або темна тема',
+  },
+  'reading.all': {
+    de: 'Alle Lesetexte',
+    en: 'All reading texts',
+    ru: 'Все тексты',
+    uk: 'Усі тексти',
+  },
+  'reading.count': { de: '{n} Texte', en: '{n} texts', ru: 'Текстов: {n}', uk: 'Текстів: {n}' },
+  'reading.stories': { de: 'Geschichten', en: 'Stories', ru: 'Рассказы', uk: 'Оповідання' },
+  'reading.topicTexts': {
+    de: 'Texte zu den Themen',
+    en: 'Texts on the topics',
+    ru: 'Тексты по темам',
+    uk: 'Тексти за темами',
+  },
+
   // Shared action buttons (exercise runners, session flow).
   'action.check': { de: 'Prüfen', en: 'Check', ru: 'Проверить', uk: 'Перевірити' },
   'action.next': { de: 'Weiter →', en: 'Next →', ru: 'Дальше →', uk: 'Далі →' },

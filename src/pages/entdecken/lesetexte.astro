@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import { getCurriculum } from '@da/content/curriculum';
+import Base from '../../layouts/Base.astro';
+import Chrome from '../../components/Chrome.astro';
+import UebenNav from '../../components/UebenNav.astro';
+import { t } from '../../lib/strings';
+import { readingAnchor, topicPath, withBase } from '../../lib/url';
+
+// Every reading text of the course, which otherwise shows only at the end of its topic. A row leads
+// to the text on the topic page: the text has one home, with its narration and questions.
+const titles = new Map((await getCollection('reading')).map((r) => [r.id, r.data]));
+const texts = getCurriculum().nodes.flatMap((topic) =>
+  topic.elements.reading.map((id) => {
+    const reading = titles.get(id);
+    if (!reading) throw new Error(`Topic ${topic.id}: reading "${id}" not found`);
+    return {
+      id,
+      level: topic.level,
+      title: reading.title_de,
+      story: reading.kind === 'extensive',
+      topic: topic.title_de,
+      href: withBase(`${topicPath(topic)}#${readingAnchor(id)}`),
+    };
+  }),
+);
+// The stories come in numbered series whose files are numbered too; the topic texts keep the
+// order of the curriculum.
+const byLevel = (['A1', 'A2', 'B1', 'B2'] as const)
+  .map((level) => {
+    const own = texts.filter((text) => text.level === level);
+    return {
+      level,
+      count: own.length,
+      parts: [
+        {
+          label: 'reading.stories',
+          rows: own
+            .filter((text) => text.story)
+            .sort((a, b) => a.id.localeCompare(b.id, 'de', { numeric: true })),
+        },
+        { label: 'reading.topicTexts', rows: own.filter((text) => !text.story) },
+      ] as const,
+    };
+  })
+  .filter((group) => group.count > 0);
+---
+
+<Base title="Lesetexte">
+  <UebenNav active="entdecken" />
+  <h1 class="text-2xl font-bold tracking-tight" lang="de"><Chrome k="nav.lesetexte" /></h1>
+  <div class="mt-4 space-y-1">
+    {/* Folded, like the deck list on Karten: the four levels are in view before any list is. */}
+    {byLevel.map((group) => (
+      <details class="group/level">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm">
+          <span aria-hidden="true" class="text-xs text-stone-400 transition-transform group-open/level:rotate-90">▸</span>
+          <h2 class="font-semibold">{group.level}</h2>
+          <span lang="de" class="text-stone-500 dark:text-stone-400">{t('reading.count', 'de').replace('{n}', String(group.count))}</span>
+        </summary>
+        {group.parts.filter((part) => part.rows.length > 0).map((part) => (
+          <div class="mb-4 pl-4">
+            <h3 lang="de" class="mt-1 text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400"><Chrome k={part.label} /></h3>
+            <ul class="gap-x-6 sm:columns-2 lg:columns-3">
+              {part.rows.map((text) => (
+                <li class="break-inside-avoid">
+                  <a href={text.href} lang="de" class="flex min-h-11 flex-col justify-center py-1 text-sm leading-snug hover:text-amber-700 dark:hover:text-amber-400">
+                    <span class="font-medium">{text.title}</span>
+                    <span class="text-xs text-stone-500 dark:text-stone-400">{text.topic}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </details>
+    ))}
+  </div>
+</Base>

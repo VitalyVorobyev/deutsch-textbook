@@ -7,6 +7,7 @@ import PersistenceAlert from '../components/PersistenceAlert';
 import ReportMistake from '../components/ReportMistake';
 import SelectionReport from '../components/SelectionReport';
 import { withBase } from '../lib/url';
+import { corpusUrl } from '../lib/corpus-payload';
 import { t, type StringKey } from '../lib/strings';
 import { hintAttrs, type HintKey } from '../lib/nav-hints';
 
@@ -19,6 +20,7 @@ interface Props {
 const { title, description = 'Deutsch-Atlas — ein interaktives Lehrbuch', preload = [] } = Astro.props;
 
 const home = withBase('/');
+const searchUrl = await corpusUrl('search');
 interface NavItem {
   href: string;
   /** Chrome-string key, rendered in German — the pinned chrome language. */
@@ -188,15 +190,39 @@ function ariaCurrent(item: NavItem): 'page' | 'true' | undefined {
                 </a>
               ))
             }
+            <button
+              type="button"
+              data-theme-toggle
+              class="col-span-2 flex min-h-11 items-center gap-2 rounded border-t border-stone-200 px-3 text-left text-sm text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-400 dark:hover:bg-stone-800"
+            >
+              <span aria-hidden="true"><span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span></span>
+              {t('nav.theme', 'de')}
+            </button>
           </nav>
         </details>
         <div class="ml-auto flex shrink-0 items-center gap-2">
           <ProfileSwitcher client:only="react" />
+          {/* Fetches the search and its index on first use; `/` and Ctrl/⌘ K do the same. Right of the
+              profile menu, which renders late and would push it aside. From 768 px on it is as low as its
+              neighbours, and `after:` keeps the area that takes a tap at 44 px. */}
           <button
             type="button"
-            id="theme-toggle"
-            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-stone-300 px-2.5 py-1.5 text-xs dark:border-stone-600 sm:min-h-0 sm:min-w-0 sm:px-2 sm:py-1"
-            aria-label="Toggle dark mode"
+            id="search-open"
+            data-index={searchUrl}
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-stone-300 px-2 text-stone-600 hover:text-stone-900 md:relative md:min-h-[26px] md:min-w-0 md:after:absolute md:after:-inset-x-1.5 md:after:-inset-y-2.5 dark:border-stone-600 dark:text-stone-300 dark:hover:text-stone-100"
+            aria-label={t('search.open', 'de')}
+            aria-haspopup="dialog"
+            aria-keyshortcuts="/ Control+K Meta+K"
+            title={`${t('search.open', 'de')} (/)`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3.5 3.5" /></svg>
+          </button>
+          {/* A phone's one row has no room for it beside the search: there it is in the menu. */}
+          <button
+            type="button"
+            data-theme-toggle
+            class="hidden min-h-11 min-w-11 items-center justify-center rounded-md border border-stone-300 px-2 py-1 text-xs md:inline-flex md:min-h-0 md:min-w-0 dark:border-stone-600"
+            aria-label={t('nav.theme', 'de')}
           >
             <span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span>
           </button>
@@ -219,6 +245,7 @@ function ariaCurrent(item: NavItem): 'page' | 'true' | undefined {
     <script>
       import { setTheme } from '../lib/prefs';
       import { applyHints } from '../lib/nav-hints';
+      import { initSearch } from '../lib/search-shortcut';
       import { initSiehe } from '../lib/siehe';
       import { labelStackTables } from '../lib/stack-table';
 
@@ -231,10 +258,13 @@ function ariaCurrent(item: NavItem): 'page' | 'true' | undefined {
         /* storage unavailable */
       }
 
-      document.getElementById('theme-toggle')?.addEventListener('click', () => {
-        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        setTheme(next);
-      });
+      for (const toggle of document.querySelectorAll('[data-theme-toggle]'))
+        toggle.addEventListener('click', () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          setTheme(next);
+        });
+
+      initSearch(() => import('../components/search/open'));
 
       // Navigation tooltips follow Lernsprache, including a switch made without a reload.
       applyHints(document, document.documentElement.dataset.explainLang);

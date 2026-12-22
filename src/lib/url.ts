@@ -26,3 +26,16 @@ export function withoutBase(path: string): string {
 export function topicPath(topic: { id: string; level: string }): string {
   return `/topics/${topic.level.toLowerCase()}/${topic.id}`;
 }
+
+/** The id of a reading's block on its topic page; readings are keyed `a2/dativ-2`. */
+export function readingAnchor(readingId: string): string {
+  return `text-${readingId.split('/').at(-1)!}`;
+}
+
+/**
+ * The id of a word's row on its deck page, the same with and without the article or `sich` it is
+ * shown with. An id holds no spaces.
+ */
+export function wordAnchor(headword: string): string {
+  return `wort-${headword.replace(/^(?:der|die|das|sich) /, '').replace(/\s+/g, '_')}`;
+}

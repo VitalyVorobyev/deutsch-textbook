@@ -8,6 +8,9 @@ import {
   wortnetzContexts,
   type CardDef,
 } from './srs';
+import { REFERENZ_GROUPS } from './referenz-pages';
+import type { SearchIndex } from './search';
+import { buildSearchIndex } from './search-index';
 import { topicPath, withBase } from './url';
 import type { CheckpointItemRef } from './checkpoint';
 import type { ExerciseSet, Level } from '@da/schema';
@@ -17,6 +20,8 @@ import type { LevelDoor } from './level-gate';
 import type { TrainingSet } from './training';
 import { getCurriculum } from '@da/content/curriculum';
 import { loadLidBank, loadLidLessons, loadLidNotes, loadLidTopics } from '@da/content/lid';
+import { focusIntroducedBy } from '@da/content/focus-tags';
+import { loadGrammarInventory } from '@da/content/grammar-coverage';
 import { contentGraph } from '@da/content/graph';
 import { repoRoot } from '@da/content/repo-root';
 import { topicReviewStates } from '@da/content/review-ledger';
@@ -168,6 +173,36 @@ export async function getMusterCards(): Promise<CardDef[]> {
   return decks
     .sort((a, b) => a.data.id.localeCompare(b.data.id))
     .flatMap((deck) => buildMusterDeck(deck.data));
+}
+
+/** The reference page that prints a Muster deck; Umformungen have none. */
+const MUSTER_PAGE: Partial<Record<string, string>> = {
+  rektion: '/referenz/rektion',
+  redemittel: '/referenz/redemittel',
+  kollokation: '/referenz/kollokationen',
+};
+
+/** What the course search finds (src/lib/search-index.ts), over the collections the pages render. */
+export async function getSearchIndex(): Promise<SearchIndex> {
+  const [readings, discovery, vocab, muster] = await Promise.all([
+    getCollection('reading'),
+    getCollection('discovery', ({ data }) => data.status === 'reviewed'),
+    getCollection('vocab'),
+    getCollection('muster'),
+  ]);
+  return buildSearchIndex({
+    topics: getCurriculum().nodes,
+    grammar: loadGrammarInventory(),
+    focusOwner: focusIntroducedBy,
+    readings: readings.map(({ id, data }) => ({ id, ...data })),
+    discovery: discovery.map(({ id, data }) => ({ ...data, id })),
+    pages: REFERENZ_GROUPS.flatMap((group) => group.cards),
+    patterns: muster.flatMap(({ data }) => {
+      const href = MUSTER_PAGE[data.kind];
+      return href ? [{ href, entries: data.entries }] : [];
+    }),
+    decks: vocab.map(({ data }) => data),
+  });
 }
 
 /**
