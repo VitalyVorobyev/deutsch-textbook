@@ -107,8 +107,12 @@ def check_units(
         for word in normalized_words(expected_full)
         if word.isdigit() or word in ALWAYS_PROTECTED
     )
-    actual_full = full_transcript or " ".join(
-        transcripts.get(unit_id, "") for unit_id, _ in expected
+    # Only a caller with no whole-file pass gets the lines joined; a pass that heard nothing
+    # gives an empty transcript.
+    actual_full = (
+        full_transcript
+        if full_transcript is not None
+        else " ".join(transcripts.get(unit_id, "") for unit_id, _ in expected)
     )
     full_wer = word_error_rate(expected_full, actual_full)
     if full_wer > FULL_WER_LIMIT:

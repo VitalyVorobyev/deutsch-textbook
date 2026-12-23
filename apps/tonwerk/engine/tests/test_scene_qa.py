@@ -65,7 +65,9 @@ def test_the_slices_come_out_of_the_mix_at_the_qa_format(rendered) -> None:  # t
     def transcribe(path: Path) -> str:
         info = sf.info(str(path))
         seen.append((info.samplerate, info.channels, round(info.duration * 1000)))
-        return scene.utterance(path.stem).spoken_text() if path.name != "qa.wav" else ""
+        if path.name == "qa.wav":
+            return " ".join(utterance.spoken_text() for utterance in scene.script)
+        return scene.utterance(path.stem).spoken_text()
 
     scene_qa(scene, result.directory, transcribe_fn=transcribe, speaker_qa=False)
     slices = seen[: len(scene.script)]
@@ -177,6 +179,19 @@ def test_without_a_finished_file_the_whole_file_pass_decides(rendered) -> None: 
     transcribe, _ = hearing(scene, without(scene, "line-2"))
     report = scene_qa(scene, result.directory, transcribe_fn=transcribe, speaker_qa=False)
     assert report["passed"] is False and "windowed" not in report["transcripts"]
+
+
+def test_an_empty_whole_file_transcript_is_not_replaced_by_the_lines(rendered) -> None:  # type: ignore[no-untyped-def]
+    """Hearing nothing in the whole file is every word left out, not a transcript never made."""
+
+    alone = check_units([("a", "Guten Tag")], {"a": "Guten Tag"}, full_transcript="")
+    assert alone.passed is False and alone.full_transcript == ""
+
+    scene, result = rendered
+    transcribe, _ = hearing(scene, "")
+    report = scene_qa(scene, result.directory, transcribe_fn=transcribe, speaker_qa=False)
+    assert report["passed"] is True
+    assert [row["passed"] for row in report["transcripts"]["windowed"]] == [True, True, True]
 
 
 def test_a_number_dropped_from_a_window_fails_the_second_look() -> None:
