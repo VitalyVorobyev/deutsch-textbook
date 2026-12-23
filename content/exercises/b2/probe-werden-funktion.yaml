@@ -1,0 +1,81 @@
+# Delayed probe family 3 of 6, for werden-funktion — ONE competence: seeing which use of werden
+# a sentence has, and giving the form that belongs to it. Three parallel cloze variants, two
+# gaps each: one gap chooses among geworden, worden and werden, the other builds the word that
+# makes the passive or the future out of the verb in brackets.
+#
+# Content fresh against the practice union: no neighbourhood, no school, no factory. A bread, a
+# road accident, a team.
+#
+# arming: the practice items in which the learner forms such a sentence.
+topic: wandel-zukunft
+role: probe
+title:
+  en: "Delayed check — change, passive or future?"
+  ru: "Отложенная проверка — изменение, пассив или будущее?"
+  uk: "Відкладена перевірка — зміна, пасив чи майбутнє?"
+  de: "Späte Kontrolle — Veränderung, Passiv oder Zukunft?"
+arming:
+  - b2/wandel-zukunft::table-werden-drei-saetze
+  - b2/wandel-zukunft::cloze-geworden-worden-werden
+  - b2/wandel-zukunft-produktion::uebersetzen-aus-der-fabrik-wurde
+  - b2/wandel-zukunft-aufgabe::aufgabe-form-werden
+items:
+  - id: variant-a
+    outcomes: [veraenderung-beschreiben]
+    type: cloze
+    focus: werden-funktion
+    instruction:
+      en: "First gap: geworden, worden or werden? Second gap: the right form of the verb in brackets."
+      ru: "Первый пропуск: geworden, worden или werden? Второй пропуск: нужная форма глагола в скобках."
+      uk: "Перший пропуск: geworden, worden чи werden? Другий пропуск: потрібна форма дієслова в дужках."
+      de: "Erste Lücke: geworden, worden oder werden? Zweite Lücke: die richtige Form des Verbs in der Klammer."
+    text: "Das Brot von gestern ist leider hart {{geworden}}. Wegwerfen müssen wir es nicht, daraus wird heute eine Suppe {{gekocht}} (kochen)."
+    translation:
+      en: "Yesterday's bread has gone hard, unfortunately. We don't have to throw it away; a soup is being made from it today."
+      ru: "Вчерашний хлеб, к сожалению, зачерствел. Выбрасывать его не нужно, сегодня из него сварят суп."
+      uk: "Учорашній хліб, на жаль, зачерствів. Викидати його не треба, сьогодні з нього зварять суп."
+    explain:
+      en: "hart is an adjective, the bread has changed: geworden. The soup does not cook anything, somebody cooks it, so the passive with the Partizip II: wird … gekocht."
+      ru: "hart — прилагательное, хлеб изменился: geworden. Суп сам ничего не варит, его варят, поэтому пассив с Partizip II: wird … gekocht."
+      uk: "hart — прикметник, хліб змінився: geworden. Суп сам нічого не варить, його варять, тому пасив із Partizip II: wird … gekocht."
+      de: "hart ist ein Adjektiv, das Brot hat sich verändert: geworden. Die Suppe kocht nicht selbst, jemand kocht sie, also Passiv mit Partizip II: wird … gekocht."
+
+  - id: variant-b
+    outcomes: [veraenderung-beschreiben]
+    type: cloze
+    focus: werden-funktion
+    instruction:
+      en: "First gap: geworden, worden or werden? Second gap: the right form of the verb in brackets."
+      ru: "Первый пропуск: geworden, worden или werden? Второй пропуск: нужная форма глагола в скобках."
+      uk: "Перший пропуск: geworden, worden чи werden? Другий пропуск: потрібна форма дієслова в дужках."
+      de: "Erste Lücke: geworden, worden oder werden? Zweite Lücke: die richtige Form des Verbs in der Klammer."
+    text: "Bei dem Unfall ist zum Glück niemand verletzt {{worden}}. Aber der Verkehr wird hier noch bis Mitternacht {{stehen}} (stehen)."
+    translation:
+      en: "Luckily nobody was injured in the accident. But the traffic here will be at a standstill until midnight."
+      ru: "К счастью, в аварии никто не пострадал. Но движение здесь будет стоять до полуночи."
+      uk: "На щастя, в аварії ніхто не постраждав. Але рух тут стоятиме до півночі."
+    explain:
+      en: "verletzt is a Partizip II, and this is the passive in the Perfekt, so worden. The traffic itself will stand, that is a forecast with the infinitive: wird … stehen."
+      ru: "verletzt — Partizip II, это пассив в перфекте, поэтому worden. А движение само будет стоять, это прогноз с инфинитивом: wird … stehen."
+      uk: "verletzt — Partizip II, це пасив у перфекті, тому worden. А рух сам стоятиме, це прогноз з інфінітивом: wird … stehen."
+      de: "verletzt ist ein Partizip II, das ist Passiv im Perfekt, deshalb worden. Der Verkehr steht selbst, das ist eine Prognose mit dem Infinitiv: wird … stehen."
+
+  - id: variant-c
+    outcomes: [veraenderung-beschreiben]
+    type: cloze
+    focus: werden-funktion
+    instruction:
+      en: "First gap: geworden, worden or werden? Second gap: the right form of the verb in brackets."
+      ru: "Первый пропуск: geworden, worden или werden? Второй пропуск: нужная форма глагола в скобках."
+      uk: "Перший пропуск: geworden, worden чи werden? Другий пропуск: потрібна форма дієслова в дужках."
+      de: "Erste Lücke: geworden, worden oder werden? Zweite Lücke: die richtige Form des Verbs in der Klammer."
+    text: "Aus den elf Freunden ist in einem Jahr eine richtige Mannschaft {{geworden}}. Am Sonntag wird ihr erstes großes Spiel sogar im Radio {{übertragen}} (übertragen)."
+    translation:
+      en: "Within a year the eleven friends have become a real team. On Sunday their first big match is even being broadcast on the radio."
+      ru: "За год одиннадцать друзей стали настоящей командой. В воскресенье их первый большой матч даже передадут по радио."
+      uk: "За рік одинадцятеро друзів стали справжньою командою. У неділю їхній перший великий матч навіть передаватимуть по радіо."
+    explain:
+      en: "aus … ist … geworden describes a change, and the team is the subject. The match does not broadcast anything, it is broadcast: passive. übertragen has no ge-, because über- is not separable here."
+      ru: "aus … ist … geworden говорит об изменении, подлежащее — команда. Матч сам ничего не передаёт, его передают: пассив. У übertragen нет ge-, потому что приставка über- здесь неотделяемая."
+      uk: "aus … ist … geworden говорить про зміну, підмет — команда. Матч сам нічого не передає, його передають: пасив. В übertragen немає ge-, бо префікс über- тут невідокремлюваний."
+      de: "aus … ist … geworden beschreibt eine Veränderung, und die Mannschaft ist das Subjekt. Das Spiel überträgt nichts, es wird übertragen: Passiv. übertragen hat kein ge-, weil über- hier nicht trennbar ist."

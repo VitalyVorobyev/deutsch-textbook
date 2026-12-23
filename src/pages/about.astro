@@ -62,12 +62,9 @@ const checkpointA1 = checkpoints.find((c) => c.level === 'A1');
 const checkpointA2 = checkpoints.find((c) => c.level === 'A2');
 const checkpointB1 = checkpoints.find((c) => c.level === 'B1');
 const checkpointB2 = checkpoints.find((c) => c.level === 'B2');
-// B2 is open: its published units against the units its contract names. Counts and no percentage,
-// because no official B2 word list exists to measure against (ADR 0024).
+// B2: the units its contract names. A count and no percentage, because no official B2 word list
+// exists to measure against (ADR 0024).
 const plannedB2 = contractedB2Units();
-const isPublished = (id: string) => units.some((unit) => unit.level === 'B2' && unit.id === id);
-const publishedB2 = plannedB2.filter((unit) => isPublished(unit.id));
-const openB2 = plannedB2.filter((unit) => !isPublished(unit.id)).map((unit) => unit.title_de);
 
 const principles = [
   {
@@ -478,48 +475,31 @@ const principles = [
 
       <article class="rounded-lg border-l-4 border-amber-500 bg-amber-50/60 p-5 dark:bg-amber-950/25">
         <h3 class="font-bold">
-          B2 — <span class="lang-en">in progress</span><span class="lang-ru">в работе</span>
-          <span class="lang-uk">у роботі</span><span class="lang-de">im Aufbau</span>
+          B2 — <span class="lang-en">all units published</span><span class="lang-ru">все юниты опубликованы</span>
+          <span class="lang-uk">усі юніти опубліковано</span><span class="lang-de">alle Einheiten veröffentlicht</span>
         </h3>
         <p class="mt-2 max-w-prose text-sm text-stone-700 dark:text-stone-300">
           <span class="lang-en">
-            {publishedB2.length} of the {plannedB2.length} planned units are published. Each of them
-            is finished and built like a B1 unit, so you can study it now. Together they do not cover
-            the level yet.
-            {openB2.length > 0 && ` Still to come: ${openB2.join(', ')}.`}
-            {checkpointB2
-              ? ` A cumulative B2 checkpoint has ${checkpointB2.items.length} items.`
-              : ' There is no B2 checkpoint yet.'}
+            All {plannedB2.length} planned units are published, each built like a B1 unit.
+            {checkpointB2 && ` A cumulative B2 checkpoint has ${checkpointB2.items.length} items.`}
             {' '}There is no official word list for B2, so you will find no percentage here.
           </span>
           <span class="lang-ru">
-            Опубликовано юнитов: {publishedB2.length} из {plannedB2.length} запланированных. Каждый
-            из них закончен и устроен так же, как юнит B1, поэтому заниматься по ним можно уже
-            сейчас. Но весь уровень они пока не охватывают.
-            {openB2.length > 0 && ` Ещё появятся: ${openB2.join(', ')}.`}
-            {checkpointB2
-              ? ` Заданий в итоговой контрольной точке B2: ${checkpointB2.items.length}.`
-              : ' Контрольной точки B2 пока нет.'}
+            Опубликованы все запланированные юниты, всего {plannedB2.length}. Каждый устроен так же,
+            как юнит B1.
+            {checkpointB2 && ` Заданий в итоговой контрольной точке B2: ${checkpointB2.items.length}.`}
             {' '}Официального списка слов для B2 не существует, поэтому процентов здесь нет.
           </span>
           <span class="lang-uk">
-            Опубліковано юнітів: {publishedB2.length} із {plannedB2.length} запланованих. Кожен із них
-            завершений і побудований так само, як юніт B1, тож працювати з ними можна вже зараз. Але
-            всього рівня вони поки не охоплюють.
-            {openB2.length > 0 && ` Ще з’являться: ${openB2.join(', ')}.`}
-            {checkpointB2
-              ? ` Завдань у підсумковій контрольній точці B2: ${checkpointB2.items.length}.`
-              : ' Контрольної точки B2 поки немає.'}
+            Опубліковано всі заплановані юніти, усього {plannedB2.length}. Кожен побудований так само,
+            як юніт B1.
+            {checkpointB2 && ` Завдань у підсумковій контрольній точці B2: ${checkpointB2.items.length}.`}
             {' '}Офіційного списку слів для B2 не існує, тому відсотків тут немає.
           </span>
           <span class="lang-de">
-            {publishedB2.length} von {plannedB2.length} geplanten Einheiten sind veröffentlicht. Jede
-            davon ist fertig und aufgebaut wie eine B1-Einheit, du kannst also schon damit lernen. Das
-            ganze Niveau decken sie noch nicht ab.
-            {openB2.length > 0 && ` Es folgen noch: ${openB2.join(', ')}.`}
-            {checkpointB2
-              ? ` Der kumulative B2-Checkpoint hat ${checkpointB2.items.length} Aufgaben.`
-              : ' Einen B2-Checkpoint gibt es noch nicht.'}
+            Alle {plannedB2.length} geplanten Einheiten sind veröffentlicht, jede aufgebaut wie eine
+            B1-Einheit.
+            {checkpointB2 && ` Der kumulative B2-Checkpoint hat ${checkpointB2.items.length} Aufgaben.`}
             {' '}Eine offizielle Wortliste für B2 gibt es nicht, deshalb steht hier kein Prozentwert.
           </span>
         </p>

@@ -1,0 +1,282 @@
+# B2.13 application set: the unit's competences in whole sentences and short texts, the
+# receptive modal verbs in a news item, and one short text of the learner's own. No sentence
+# repeats the core set.
+# Two recycled tags are channels of the deepens edges: zeitangaben-system (zeit-praepositionen)
+# in the sentence that begins with nächstes Jahr, and futur-werden (infinitiv-mit-zu) in the
+# promise about the library.
+# Every translation names the word it practises, because in zwei Jahren, vermutlich, wo … hin
+# and zu … werden would often be correct as well.
+topic: wandel-zukunft
+role: practice
+stage: transfer
+activity: application
+title:
+  en: "Application — what became of a place, what will come, and what a news item only guesses"
+  ru: "Применение — чем стало место, что будет дальше и что в новости только предполагают"
+  uk: "Застосування — чим стало місце, що буде далі і що в новині лише припускають"
+  de: "Anwendung — was aus einem Ort geworden ist, was kommt und was eine Nachricht nur vermutet"
+items:
+  - id: uebersetzen-aus-der-fabrik-wurde
+    outcomes: [veraenderung-beschreiben]
+    type: translate
+    focus: werden-funktion
+    instruction:
+      en: "Begin with aus and use werden in the Präteritum. Take die alte Fabrik and eine Schule."
+      ru: "Начните с aus и используйте werden в претерите. Возьмите die alte Fabrik и eine Schule."
+      uk: "Почніть з aus і вживайте werden у претериті. Візьміть die alte Fabrik і eine Schule."
+      de: "Beginn mit aus und nimm werden im Präteritum, dazu die alte Fabrik und eine Schule."
+    prompt_en: "The old factory became a school."
+    prompt_ru: "Старая фабрика стала школой."
+    prompt_uk: "Стара фабрика стала школою."
+    answer: "Aus der alten Fabrik wurde eine Schule."
+    accept:
+      - "Aus der alten Fabrik ist eine Schule geworden."
+    key_tokens: ["Aus", "der", "alten", "wurde", "eine"]
+    explain:
+      en: "The old thing stands after aus in the dative: aus der alten Fabrik. The new one is the subject: eine Schule. In English the factory is the subject, so the sentence has to be turned round."
+      ru: "Старое стоит после aus в дательном падеже: aus der alten Fabrik. Новое — подлежащее: eine Schule. По-русски подлежащее — фабрика, поэтому предложение приходится перестроить."
+      uk: "Старе стоїть після aus у давальному відмінку: aus der alten Fabrik. Нове — підмет: eine Schule. Українською підмет — фабрика, тому речення доводиться перебудувати."
+      de: "Das Alte steht nach aus im Dativ: aus der alten Fabrik. Das Neue ist das Subjekt: eine Schule. Deshalb steht wurde im Singular und richtet sich nach der Schule."
+
+  - id: uebersetzen-ueberall-wohin
+    outcomes: [veraenderung-beschreiben]
+    type: translate
+    focus: relativ-wohin-woher
+    instruction:
+      en: "Someone comes back to their home town. Begin with überall and use wohin. Take ich, kommen, neue Häuser and stehen, both verbs in the Präteritum."
+      ru: "Кто-то вернулся в родной город. Начните с überall и используйте wohin. Возьмите ich, kommen, neue Häuser и stehen, оба глагола в претерите."
+      uk: "Хтось повернувся до рідного міста. Почніть з überall і вживайте wohin. Візьміть ich, kommen, neue Häuser і stehen, обидва дієслова в претериті."
+      de: "Jemand kommt in seine Heimatstadt zurück. Beginn mit überall und nimm wohin, dazu ich, kommen, neue Häuser und stehen, beide Verben im Präteritum."
+    prompt_en: "Everywhere I went, there were new houses."
+    prompt_ru: "Куда бы я ни пришёл, везде стояли новые дома."
+    prompt_uk: "Хоч куди б я прийшов, усюди стояли нові будинки."
+    answer: "Überall, wohin ich kam, standen neue Häuser."
+    accept:
+      - "Überall, wo ich hinkam, standen neue Häuser."
+      - "Überall, wo ich auch hinkam, standen neue Häuser."
+      - "Überall standen neue Häuser, wo ich hinkam."
+      - "Überall, wohin ich gekommen bin, standen neue Häuser."
+      - "Überall standen neue Häuser, wohin ich kam."
+      - "Überall, wohin ich auch kam, standen neue Häuser."
+      - "Überall, wo ich hingekommen bin, standen neue Häuser."
+    key_tokens: ["wohin", "hinkam", "hingekommen"]
+    explain:
+      en: "kommen here names a destination, so the clause begins with wohin. The whole group with überall is position 1, and the verb follows straight after the comma: standen neue Häuser."
+      ru: "kommen здесь указывает, куда человек пришёл, поэтому придаточное начинается с wohin. Вся группа с überall занимает первую позицию, и сразу после запятой идёт глагол: standen neue Häuser. Частица «ни» из русского предложения не переводится."
+      uk: "kommen тут указує, куди людина прийшла, тому підрядне починається з wohin. Уся група з überall займає першу позицію, і одразу після коми йде дієслово: standen neue Häuser. «Хоч» і «б» з українського речення не перекладаються."
+      de: "kommen nennt hier ein Ziel, deshalb beginnt der Nebensatz mit wohin. Die ganze Gruppe mit überall steht auf Position 1, und direkt nach dem Komma folgt das Verb: standen neue Häuser."
+
+  - id: cloze-dorfladen-frueher-heute
+    outcomes: [veraenderung-beschreiben]
+    type: cloze
+    focus: temporal-angabe
+    instruction:
+      en: "A post about a village shop. Put the word in brackets into the right form, or choose one of the two."
+      ru: "Заметка о деревенском магазине. Поставьте слово в скобках в нужную форму или выберите одно из двух."
+      uk: "Допис про сільську крамницю. Поставте слово в дужках у потрібну форму або виберіть одне з двох."
+      de: "Ein Beitrag über einen Dorfladen. Setz das Wort in der Klammer in die richtige Form, oder wähl eins von beiden."
+    text: "Die {{damalige}} (damals) Besitzerin hat den Laden 2009 aufgegeben, und wir mussten für jedes Brot acht Kilometer fahren. Im letzten Winter haben sich dann vierzig Familien getroffen und {{innerhalb}} (innerhalb / seit) weniger Monate genug Geld gesammelt. Im Mai haben wir eröffnet. {{Seither}} (seither / künftig) hat sich im Dorf viel verändert. Der {{jetzige}} (jetzt) Laden gehört uns allen."
+    translation:
+      en: "The owner at the time gave up the shop in 2009, and we had to drive eight kilometres for every loaf of bread. Then last winter forty families met and raised enough money within a few months. In May we opened. Since then a lot has changed in the village. The present shop belongs to all of us."
+      ru: "Тогдашняя хозяйка закрыла магазин в 2009 году, и за каждой буханкой хлеба приходилось ехать восемь километров. А прошлой зимой собрались сорок семей и за несколько месяцев набрали достаточно денег. В мае мы открылись. С тех пор в деревне многое изменилось. Нынешний магазин принадлежит нам всем."
+      uk: "Тодішня власниця закрила крамницю 2009 року, і по кожну хлібину доводилося їхати вісім кілометрів. А минулої зими зібралися сорок родин і за кілька місяців назбирали досить грошей. У травні ми відкрилися. Відтоді в селі багато що змінилося. Теперішня крамниця належить нам усім."
+    explain:
+      en: "In front of a noun the adverb becomes an adjective with an ending: die damalige Besitzerin, der jetzige Laden. The opening in May is the starting point and the change lasts until today, so seither. The families needed only a few months, and weniger Monate is a genitive, so innerhalb; seit goes with the dative and would mean that they are still collecting."
+      ru: "Перед существительным наречие превращается в прилагательное с окончанием: die damalige Besitzerin, der jetzige Laden. Точка отсчёта — открытие в мае, а перемены длятся до сих пор, поэтому seither. На сбор денег хватило нескольких месяцев, и weniger Monate стоит в родительном падеже, поэтому innerhalb. После seit нужен дательный падеж, и получилось бы, что деньги собирают до сих пор."
+      uk: "Перед іменником прислівник перетворюється на прикметник із закінченням: die damalige Besitzerin, der jetzige Laden. Точка відліку — відкриття в травні, а зміни тривають досі, тому seither. На збір грошей вистачило кількох місяців, і weniger Monate стоїть у родовому відмінку, тому innerhalb. Після seit потрібен давальний відмінок, і вийшло б, що гроші збирають досі."
+      de: "Vor einem Nomen wird aus dem Adverb ein Adjektiv mit Endung: die damalige Besitzerin, der jetzige Laden. Die Eröffnung im Mai ist der Anfang, und die Veränderung reicht bis heute, deshalb seither. Die Familien haben nur wenige Monate gebraucht, und weniger Monate ist ein Genitiv, deshalb innerhalb. Nach seit steht der Dativ, und dann würden sie heute noch sammeln."
+
+  - id: uebersetzen-naechstes-jahr-gesperrt
+    outcomes: [prognose-einschaetzen]
+    type: translate
+    focus: zeitangaben-system
+    instruction:
+      en: "A notice: begin with the time, without a preposition. Take die Straße and sperren in the present passive."
+      ru: "Объявление: начните с указания времени, без предлога. Возьмите die Straße и sperren в настоящем времени пассива."
+      uk: "Оголошення: почніть із вказівки часу, без прийменника. Візьміть die Straße і sperren у теперішньому часі пасиву."
+      de: "Eine Mitteilung: Beginn mit der Zeitangabe, ohne Präposition. Nimm die Straße und sperren im Passiv Präsens."
+    prompt_en: "Next year the street will be closed."
+    prompt_ru: "В следующем году улицу перекроют."
+    prompt_uk: "Наступного року вулицю перекриють."
+    answer: "Nächstes Jahr wird die Straße gesperrt."
+    accept:
+      - "Nächstes Jahr wird die Straße gesperrt werden."
+      - "Im nächsten Jahr wird die Straße gesperrt."
+      - "Kommendes Jahr wird die Straße gesperrt."
+      - "Im nächsten Jahr wird die Straße gesperrt werden."
+      - "Im kommenden Jahr wird die Straße gesperrt."
+      - "Im kommenden Jahr wird die Straße gesperrt werden."
+    key_tokens: ["Nächstes", "Kommendes", "Im", "gesperrt"]
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})(?:am|an|in|zum)\\s+nächst"
+        - "^nächste(?:r|n|m)?\\s+jahr"
+    explain:
+      en: "nächstes Jahr stands without a preposition in the accusative. The passive in the present is enough here, because the time already points to the future."
+      ru: "nächstes Jahr употребляется без предлога, в винительном падеже; «в» из русского предложения не переводится. Настоящего времени пассива здесь достаточно: на будущее уже указывает время."
+      uk: "nächstes Jahr уживається без прийменника, у знахідному відмінку. Теперішнього часу пасиву тут досить: на майбутнє вже вказує час."
+      de: "nächstes Jahr steht ohne Präposition im Akkusativ. Das Passiv im Präsens reicht hier, weil die Zeitangabe schon in die Zukunft zeigt."
+
+  - id: uebersetzen-bibliothek-gefallen
+    outcomes: [prognose-einschaetzen]
+    type: translate
+    focus: futur-werden
+    instruction:
+      en: "You promise a friend something. Use the future with werden and the adverb bestimmt. Take die neue Bibliothek and gefallen."
+      ru: "Вы обещаете что-то подруге. Используйте будущее время с werden и наречие bestimmt. Возьмите die neue Bibliothek и gefallen."
+      uk: "Ви обіцяєте щось подрузі. Ужийте майбутній час із werden і прислівник bestimmt. Візьміть die neue Bibliothek і gefallen."
+      de: "Du versprichst einer Freundin etwas. Nimm das Futur mit werden und das Adverb bestimmt, dazu die neue Bibliothek und gefallen."
+    prompt_en: "I'm sure you will like the new library."
+    prompt_ru: "Новая библиотека тебе точно понравится."
+    prompt_uk: "Нова бібліотека тобі точно сподобається."
+    answer: "Die neue Bibliothek wird dir bestimmt gefallen."
+    accept:
+      - "Dir wird die neue Bibliothek bestimmt gefallen."
+      - "Dir wird bestimmt die neue Bibliothek gefallen."
+      - "Bestimmt wird dir die neue Bibliothek gefallen."
+      - "Bestimmt wird die neue Bibliothek dir gefallen."
+      - "Die neue Bibliothek wird bestimmt dir gefallen."
+    key_tokens: ["dir"]
+    focus_evidence:
+      failed:
+        - "(?<!\\p{L})zu\\s+gefallen(?!\\p{L})"
+    explain:
+      en: "The library is the subject, and the person stands in the dative: dir. wird stands in second position and gefallen at the end, without zu."
+      ru: "Подлежащее — библиотека, а человек стоит в дательном падеже, как и в русском «тебе понравится»: dir. wird стоит на втором месте, gefallen — в конце, без zu."
+      uk: "Підмет — бібліотека, а людина стоїть у давальному відмінку, як і в українському «тобі сподобається»: dir. wird стоїть на другому місці, gefallen — у кінці, без zu."
+      de: "Die Bibliothek ist das Subjekt, und die Person steht im Dativ: dir. wird steht auf Position 2 und gefallen am Ende, ohne zu."
+
+  - id: cloze-prognosen-mit-grund
+    outcomes: [prognose-einschaetzen]
+    type: cloze
+    focus: gewissheit-futur
+    instruction:
+      en: "Read the reason after each forecast. Then choose bestimmt, vielleicht or wohl kaum, each once."
+      ru: "Прочитайте, чем обосновано каждое предсказание, и выберите bestimmt, vielleicht или wohl kaum, каждое один раз."
+      uk: "Прочитайте, чим обґрунтовано кожне передбачення, і виберіть bestimmt, vielleicht або wohl kaum, кожне один раз."
+      de: "Lies den Grund für jede Prognose. Wähl dann bestimmt, vielleicht oder wohl kaum, jedes einmal."
+    text: "Das Freibad öffnet dieses Jahr {{wohl kaum}} pünktlich, denn im Becken ist noch nicht einmal Wasser. Zur Eröffnung kommt der Bürgermeister {{bestimmt}}, er hat es mir ja selbst versprochen. {{Vielleicht}} springt er sogar ins Wasser. Bei ihm weiß man das nie."
+    translation:
+      en: "The open-air pool will … open on time this year, because there isn't even any water in it yet. The mayor will … come to the opening; after all, he promised me himself. … he'll even jump into the water. With him you never know."
+      ru: "Открытый бассейн в этом году … откроется вовремя: в нём ещё даже воды нет. На открытие мэр … придёт, он ведь сам мне обещал. … он даже прыгнет в воду. С ним никогда не знаешь."
+      uk: "Відкритий басейн цього року … відкриється вчасно: у ньому ще навіть води немає. На відкриття мер … прийде, він же сам мені обіцяв. … він навіть стрибне у воду. З ним ніколи не знаєш."
+    explain:
+      en: "A pool without water speaks against an opening, so wohl kaum. The mayor's promise is a strong reason: bestimmt. The last sentence says that nobody can know, so only vielleicht is left."
+      ru: "Бассейн без воды говорит о том, что открытия в срок не будет, поэтому wohl kaum. Обещание мэра — сильное основание: bestimmt. В последнем предложении сказано, что заранее ничего не узнаешь, и остаётся vielleicht."
+      uk: "Басейн без води вказує, що вчасного відкриття не буде, тому wohl kaum. Обіцянка мера — сильна підстава: bestimmt. В останньому реченні сказано, що наперед нічого не дізнаєшся, і лишається vielleicht."
+      de: "Ein Becken ohne Wasser spricht gegen eine pünktliche Eröffnung, also wohl kaum. Das Versprechen des Bürgermeisters ist ein starker Grund: bestimmt. Der letzte Satz sagt, dass man es nicht wissen kann, da bleibt nur vielleicht."
+
+  - id: uebersetzen-davon-ausgehen-klima
+    outcomes: [prognose-einschaetzen]
+    type: translate
+    focus: gewissheit-futur
+    instruction:
+      en: "A forecast with a reason of its own: begin with ich gehe davon aus. Take die Sommer, noch and heiß; put werden in the present."
+      ru: "Прогноз целой фразой: начните с ich gehe davon aus. Возьмите die Sommer, noch и heiß; глагол werden поставьте в настоящее время."
+      uk: "Прогноз цілою фразою: почніть з ich gehe davon aus. Візьміть die Sommer, noch і heiß; дієслово werden поставте в теперішній час."
+      de: "Eine Prognose als ganzer Satz: Beginn mit ich gehe davon aus. Nimm die Sommer, noch und heiß; werden steht im Präsens."
+    prompt_en: "I assume that the summers are getting even hotter."
+    prompt_ru: "Я исхожу из того, что лето будет становиться ещё жарче."
+    prompt_uk: "Я виходжу з того, що літо ставатиме ще спекотнішим."
+    answer: "Ich gehe davon aus, dass die Sommer noch heißer werden."
+    accept:
+      - "Ich gehe davon aus, dass die Sommer noch heißer werden werden."
+      - "Ich gehe davon aus, die Sommer werden noch heißer."
+    key_tokens: ["davon", "dass", "heißer"]
+    explain:
+      en: "davon announces the clause with dass and cannot be left out. In the clause werden stands at the end and means get here: noch heißer werden. A second werden for the future would be possible, but nobody misses it."
+      ru: "davon указывает на придаточное с dass, и пропускать его нельзя, как и «из того» в русском предложении. В придаточном werden стоит в конце и значит «становиться»: noch heißer werden. Второе werden для будущего времени возможно, но не нужно. Слово die Sommer стоит во множественном числе."
+      uk: "davon указує на підрядне з dass, і пропускати його не можна, як і «з того» в українському реченні. У підрядному werden стоїть у кінці й означає «ставати»: noch heißer werden. Друге werden для майбутнього часу можливе, але не потрібне. Слово die Sommer стоїть у множині."
+      de: "davon kündigt den Nebensatz mit dass an und darf nicht fehlen. Im Nebensatz steht werden am Ende und ist das Vollverb der Veränderung: noch heißer werden. Ein zweites werden für das Futur wäre möglich, ist aber nicht nötig."
+
+  - id: mc-nachricht-bruecke
+    outcomes: [zukunftstext-verstehen]
+    type: mc
+    focus: vermutung-modal
+    instruction:
+      en: "Read the news item. What is fact, what is a plan and what is a guess?"
+      ru: "Прочитайте новость. Где факт, где план, а где предположение?"
+      uk: "Прочитайте новину. Де факт, де план, а де припущення?"
+      de: "Lies die Nachricht. Was ist Tatsache, was ist Plan und was Vermutung?"
+    prompt: "„Seit Montag ist die Rheinbrücke gesperrt. Bis Weihnachten soll sie repariert sein, teilt die Stadt mit. Nach Meinung von Fachleuten dürfte es allerdings Ostern werden.“ Womit rechnen die Fachleute?"
+    options:
+      - "Sie halten es für wahrscheinlich, dass die Reparatur länger dauert."
+      - "Sie erlauben der Stadt, erst zu Ostern fertig zu sein."
+      - "Sie wissen, dass die Brücke zu Weihnachten wieder offen ist."
+    correct: 0
+    translation:
+      en: "„Seit Montag ist die Rheinbrücke gesperrt. Bis Weihnachten soll sie repariert sein, teilt die Stadt mit. Nach Meinung von Fachleuten dürfte es allerdings Ostern werden.“ What do the experts expect?"
+      ru: "„Seit Montag ist die Rheinbrücke gesperrt. Bis Weihnachten soll sie repariert sein, teilt die Stadt mit. Nach Meinung von Fachleuten dürfte es allerdings Ostern werden.“ Чего ожидают специалисты?"
+      uk: "„Seit Montag ist die Rheinbrücke gesperrt. Bis Weihnachten soll sie repariert sein, teilt die Stadt mit. Nach Meinung von Fachleuten dürfte es allerdings Ostern werden.“ Чого очікують фахівці?"
+    explain:
+      en: "dürfte es Ostern werden is the experts' guess: probably not before Easter. Nobody gives a permission here. Christmas is the town's plan, and soll shows that."
+      ru: "dürfte es Ostern werden — предположение специалистов: скорее всего, не раньше Пасхи. Разрешения здесь никто не даёт. Рождество — это план города, на что указывает soll."
+      uk: "dürfte es Ostern werden — припущення фахівців: найімовірніше, не раніше Великодня. Дозволу тут ніхто не дає. Різдво — це план міста, на що вказує soll."
+      de: "dürfte es Ostern werden ist die Vermutung der Fachleute: wahrscheinlich nicht vor Ostern. Eine Erlaubnis gibt hier niemand. Weihnachten ist der Plan der Stadt, das zeigt soll."
+
+  - id: match-vermutung-verspaetung
+    outcomes: [zukunftstext-verstehen]
+    type: match
+    focus: vermutung-modal
+    instruction:
+      en: "You are waiting for Eva at the station. Which plain sentence means the same?"
+      ru: "Вы ждёте Еву на вокзале. Какое простое предложение значит то же самое?"
+      uk: "Ви чекаєте на Еву на вокзалі. Яке просте речення означає те саме?"
+      de: "Du wartest am Bahnhof auf Eva. Welcher einfache Satz bedeutet dasselbe?"
+    pairs:
+      - left: "Sie könnte im Zug sitzen."
+        right: "Vielleicht sitzt sie im Zug."
+      - left: "Sie dürfte im Zug sitzen."
+        right: "Wahrscheinlich sitzt sie im Zug."
+      - left: "Sie müsste im Zug sitzen."
+        right: "Nach allem, was ich weiß, sitzt sie im Zug."
+      - left: "Sie wird im Zug gesessen haben."
+        right: "Wahrscheinlich hat sie im Zug gesessen."
+    explain:
+      en: "könnte leaves everything open, dürfte says probably, and müsste draws a conclusion from what one knows. The last sentence has a Partizip II and haben after wird, so the guess is about something that is over."
+      ru: "könnte оставляет всё открытым, dürfte значит «скорее всего», а müsste — вывод из того, что известно: «по идее, должна». В последнем предложении после wird стоят Partizip II и haben, поэтому это догадка о прошлом."
+      uk: "könnte лишає все відкритим, dürfte означає «найімовірніше», а müsste — висновок із того, що відомо: «має бути». В останньому реченні після wird стоять Partizip II і haben, тому це здогад про минуле."
+      de: "könnte lässt alles offen, dürfte sagt wahrscheinlich, und müsste zieht einen Schluss aus dem, was man weiß. Im letzten Satz stehen Partizip II und haben nach wird, die Vermutung betrifft also etwas, was vorbei ist."
+
+  - id: schreiben-platz-frueher-und-bald
+    outcomes: [veraenderung-beschreiben]
+    type: write
+    instruction:
+      en: "Write the text yourself; the list shows what it needs."
+      ru: "Напишите текст сами; список показывает, что в нём должно быть."
+      uk: "Напишіть текст самі; список показує, що в ньому має бути."
+      de: "Schreib den Text selbst; die Liste zeigt, was hineingehört."
+    prompt:
+      en: "Your sports club is putting a page about its old clubhouse on its website. These are your notes. Forty years ago: a farm with cows. 1998: bought and converted by the members. Today: training six days a week, but the roof is leaking. Next summer: a new roof. Not certain: a café on the terrace."
+      ru: "Ваш спортивный клуб готовит для сайта страницу о старом здании клуба. Вот ваши заметки. Сорок лет назад: ферма с коровами. 1998: члены клуба купили её и перестроили. Сейчас: тренировки шесть дней в неделю, но крыша протекает. Следующее лето: новая крыша. Пока неясно: кафе на террасе."
+      uk: "Ваш спортивний клуб готує для сайту сторінку про стару будівлю клубу. Ось ваші нотатки. Сорок років тому: ферма з коровами. 1998: члени клубу купили її й перебудували. Тепер: тренування шість днів на тиждень, але дах протікає. Наступне літо: новий дах. Ще не відомо: кафе на терасі."
+      de: "Dein Sportverein stellt sein altes Vereinshaus auf der Webseite vor. Das sind deine Notizen. Vor vierzig Jahren: Bauernhof mit Kühen. 1998: von den Mitgliedern gekauft und umgebaut. Heute: sechs Tage in der Woche Training, aber das Dach ist undicht. Nächsten Sommer: ein neues Dach. Noch offen: ein Café auf der Terrasse."
+    goal:
+      en: "Readers know what the house used to be, what became of it and what is coming."
+      ru: "Читатели знают, что было в этом здании раньше, чем оно стало и что будет дальше."
+      uk: "Читачі знають, що було в цій будівлі раніше, чим вона стала і що буде далі."
+      de: "Die Leser wissen, was das Haus früher war, was daraus geworden ist und was noch kommt."
+    requirements:
+      - en: "Say what used to be there: Vor … Jahren … / Damals …"
+        ru: "Напишите, что там было раньше: Vor … Jahren … / Damals …"
+        uk: "Напишіть, що там було раніше: Vor … Jahren … / Damals …"
+        de: "Schreib, was früher dort war: Vor … Jahren … / Damals …"
+      - en: "Say what became of it: Aus … wurde … / Seither …"
+        ru: "Напишите, чем оно стало: Aus … wurde … / Seither …"
+        uk: "Напишіть, чим воно стало: Aus … wurde … / Seither …"
+        de: "Schreib, was daraus geworden ist: Aus … wurde … / Seither …"
+      - en: "Say what is planned and what is not certain yet: … wird … / vielleicht / möglicherweise"
+        ru: "Напишите, что запланировано, а что ещё неясно: … wird … / vielleicht / möglicherweise"
+        uk: "Напишіть, що заплановано, а що ще не відомо: … wird … / vielleicht / möglicherweise"
+        de: "Schreib, was geplant ist und was noch nicht sicher ist: … wird … / vielleicht / möglicherweise"
+    min_words: 50
+    model_answer: "Da, wo wir heute trainieren, standen vor vierzig Jahren noch Kühe. 1998 kauften unsere Mitglieder den alten Bauernhof, und im Laufe eines Jahres wurde aus dem Stall eine Sporthalle. Seither ist hier an sechs Tagen in der Woche etwas los. Nur das Dach ist inzwischen undicht geworden. Nächsten Sommer wird es endlich erneuert. Möglicherweise bekommt die Terrasse später auch ein kleines Café, aber das ist noch offen."
+    model_translation:
+      en: "Forty years ago there were still cows standing where we train today. In 1998 our members bought the old farm, and in the course of a year the cowshed became a sports hall. Since then there has been something going on here six days a week. Only the roof has started leaking by now. Next summer it will finally be replaced. The terrace may also get a small café later, but that is still open."
+      ru: "Там, где мы сегодня тренируемся, сорок лет назад ещё стояли коровы. В 1998 году члены клуба купили старую ферму, и в течение года коровник превратился в спортивный зал. С тех пор здесь шесть дней в неделю что-то происходит. Вот только крыша стала протекать. Следующим летом её наконец обновят. Возможно, позже на террасе появится и маленькое кафе, но это ещё не решено."
+      uk: "Там, де ми сьогодні тренуємося, сорок років тому ще стояли корови. 1998 року члени клубу купили стару ферму, і впродовж року корівник перетворився на спортивну залу. Відтоді тут шість днів на тиждень щось відбувається. От тільки дах почав протікати. Наступного літа його нарешті оновлять. Можливо, пізніше на терасі з'явиться й маленьке кафе, але це ще не вирішено."
+    explain:
+      en: "The model gives each part of the story its own form: standen for the past, seither with the present for what still holds, wird … erneuert for the plan. möglicherweise together with das ist noch offen keeps the café from sounding like a promise."
+      ru: "В образце у каждой части истории своя форма: standen — о прошлом, seither с настоящим временем — о том, что продолжается, wird … erneuert — о плане. А благодаря möglicherweise и das ist noch offen кафе не выглядит обещанием."
+      uk: "У зразку кожна частина історії має свою форму: standen — про минуле, seither із теперішнім часом — про те, що триває, wird … erneuert — про план. А завдяки möglicherweise і das ist noch offen кафе не звучить як обіцянка."
+      de: "Im Muster hat jeder Teil der Geschichte seine eigene Form: standen für früher, seither mit Präsens für das, was noch gilt, wird … erneuert für den Plan. möglicherweise und das ist noch offen zeigen, dass das Café kein Versprechen ist."

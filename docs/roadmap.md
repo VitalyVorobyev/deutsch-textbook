@@ -43,10 +43,7 @@ row of them, and each leaves `main` complete. A finished step is deleted here; `
    structure does not (`bun run progress:audit --profile vitaly`, the `translate` score and the
    *readable competences at ≥80%* lines). Next: sessions that
    lean toward production where selection is already safe.
-3. **The rest of the B2 path**, one unit per pull request
-   ([`curriculum/b1-b2.md`](curriculum/b1-b2.md), CON-11), with a monologue and a discussion of
-   three among their recordings.
-4. **Exam practice** at B1 and B2 with original sets (CON-5).
+3. **Exam practice** at B1 and B2 with original sets (CON-5).
 
 ### Next
 

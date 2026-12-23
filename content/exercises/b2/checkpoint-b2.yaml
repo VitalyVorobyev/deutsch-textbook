@@ -1,0 +1,839 @@
+role: checkpoint
+title:
+  en: "Checkpoint B2 — the whole level in one test"
+  ru: "Контрольный тест B2 — весь уровень в одном тесте"
+  uk: "Контрольний тест B2 — весь рівень в одному тесті"
+  de: "Kontrollpunkt B2 — das ganze Niveau in einem Test"
+
+# The cumulative B2 test. It SAMPLES the level rather than re-teaching it: 33 tasks, of which
+# 29 have a focus tag. Every one of the thirteen B2 topics is reached by at least one item, and
+# the tags reach 29 of the 35 rows of `data/grammar-inventory.yaml` that are at B2 in
+# reception or in production.
+#
+# The six rows that no task tests, with the reason:
+#   negation-negationswoerter     close to the tasks on weder … noch and ohne dass
+#   relativsatz-generalisierend   close to the genitive relative clause, which is here
+#   mittelfeld-angaben-fokus      more than one order is correct, so a key would refuse good German
+#   konzessive-zusammenhaenge     obwohl is a gap in the contrast task, but trotz is not tested
+#   relativsatz-wo-wohin-woher    the choice follows from the verb and is practised in its topic
+#   vermutung-futur-adverbien     a reason decides only between the ends of the scale; the learner
+#                                 weighs a forecast in the letter, and nothing scores that
+# Speaking is not tested at all: outcomes of spoken production that are reached here are reached
+# by typing. The letter at the end has no focus and is not scored either.
+#
+# Re-derive both figures — the tags here against the `focus:` lists of the level's rows:
+#   bun -e 'const {parse}=await import("yaml");const fs=await import("node:fs");
+#     const P=parse(fs.readFileSync("data/grammar-inventory.yaml","utf8")).points;
+#     const d=parse(fs.readFileSync("content/exercises/b2/checkpoint-b2.yaml","utf8"));
+#     const t=new Set(d.items.filter(i=>i.focus).map(i=>i.focus));
+#     const p=P.filter(x=>Object.values(x.level??{}).includes("B2"));
+#     console.log(p.filter(x=>(x.focus??[]).some(f=>t.has(f))).length+"/"+p.length)'
+# `bun scripts/grammar-coverage.ts B2` deliberately does NOT count this file, because testing a
+# structure is not teaching it.
+#
+# What a checkpoint is and is not: attempts here are ordinary evidence and they do count toward a
+# competence's coverage, but the set is never training — it is in no topic's `exercises`, it is
+# reachable only from /checkpoint/b2 once the B2 path is done, and finishing it is not a claim
+# that the learner speaks B2 German. The one `write` task at the end is recorded as practice and
+# never as verified mastery, because the app cannot score free production.
+#
+# No item re-presents a sentence from a B2 article, practice set or probe. A checkpoint that does
+# that measures recognition of that sentence rather than the competence behind it.
+items:
+  # --- Hören ---
+
+  - id: hoeren-kantine-geruecht
+    outcomes: [weitergegebenes-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "Two colleagues talk about the canteen. Listen for what Frau Berg said, then choose the answer."
+      ru: "Двое коллег говорят о столовой. Послушайте, что сказала фрау Берг, и выберите ответ."
+      uk: "Двоє колег говорять про їдальню. Послухайте, що сказала пані Берг, і виберіть відповідь."
+      de: "Zwei Kollegen sprechen über die Kantine. Hör darauf, was Frau Berg gesagt hat, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mitarbeiterin", text: "Sag mal, stimmt es, dass die Kantine schließt?" }
+        - { speaker: "Kollege", text: "Das erzählt jedenfalls der Fahrer. Sie soll sogar schon im Mai zumachen, und zwar für immer." }
+        - { speaker: "Mitarbeiterin", text: "Oh nein. Und was sagt Frau Berg dazu?" }
+        - { speaker: "Kollege", text: "Die habe ich vorhin gefragt. Sie sagt, das sei Unsinn. Die Küche werde im Mai renoviert, zwei Wochen lang. Danach gehe es ganz normal weiter, und teurer werde das Essen auch nicht." }
+        - { speaker: "Mitarbeiterin", text: "Na gut. Zwei Wochen lang kann ich mir auch Brote mitbringen." }
+    recording: ls-checkpoint-b2-01
+    question: "Was passiert laut Frau Berg im Mai?"
+    options:
+      - "Die Kantine macht für immer zu."
+      - "Das Essen wird teurer."
+      - "Die Küche wird renoviert."
+    correct: 2
+    translation:
+      en: "What is happening in May, according to Frau Berg?"
+      ru: "Что, по словам фрау Берг, будет в мае?"
+      uk: "Що, за словами пані Берг, буде в травні?"
+    explain:
+      en: "„Sie soll im Mai zumachen“ is only what the driver tells people. Frau Berg's own words are in the Konjunktiv I: die Küche werde renoviert, danach gehe es normal weiter. She also says that the food is not getting dearer."
+      ru: "„Sie soll im Mai zumachen“ — это лишь слух, который пересказывает водитель. Слова самой фрау Берг переданы в Konjunktiv I: die Küche werde renoviert, danach gehe es normal weiter. Она говорит и о том, что еда не подорожает."
+      uk: "„Sie soll im Mai zumachen“ — це лише чутка, яку переказує водій. Слова самої пані Берг передано в Konjunktiv I: die Küche werde renoviert, danach gehe es normal weiter. Вона каже й про те, що їжа не подорожчає."
+      de: "„Sie soll im Mai zumachen“ ist nur das Gerücht des Fahrers. Was Frau Berg selbst gesagt hat, steht im Konjunktiv I: die Küche werde renoviert, danach gehe es normal weiter. Auch teurer werde das Essen nicht."
+
+  - id: hoeren-klapprad-urteil
+    outcomes: [kauf-und-urteil-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A man has bought a folding bike. Listen for what annoys him most, then choose the answer."
+      ru: "Мужчина купил складной велосипед. Послушайте, что раздражает его больше всего, и выберите ответ."
+      uk: "Чоловік купив складаний велосипед. Послухайте, що дратує його найбільше, і виберіть відповідь."
+      de: "Ein Mann hat ein Klapprad gekauft. Hör darauf, was ihn am meisten ärgert, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Und, wie ist dein neues Klapprad?" }
+        - { speaker: "Mann", text: "Schön, oder? Es ist schwerer, als ich dachte, aber damit kann ich leben. Was mich wirklich ärgert: Es lässt sich nicht so schnell zusammenklappen, wie es in der Anzeige stand." }
+        - { speaker: "Frau", text: "Wie lange brauchst du denn?" }
+        - { speaker: "Mann", text: "Fünf Minuten! Heute Morgen hätte ich fast den Zug verpasst." }
+        - { speaker: "Frau", text: "Dann schick es doch zurück." }
+        - { speaker: "Mann", text: "Nein, nein. Für den Preis finde ich kein besseres. Ich gehe eben früher aus dem Haus." }
+    recording: ls-checkpoint-b2-02
+    question: "Was stört den Mann an dem Rad am meisten?"
+    options:
+      - "Es war zu teuer."
+      - "Man braucht zu lange, bis es klein ist."
+      - "Es ist zu schwer."
+    correct: 1
+    translation:
+      en: "What bothers the man most about the bike?"
+      ru: "Что больше всего не устраивает мужчину в велосипеде?"
+      uk: "Що найбільше не влаштовує чоловіка у велосипеді?"
+    explain:
+      en: "„Was mich wirklich ärgert“ introduces the main point: the bike does not fold up as fast as the advert said. It is heavier than he thought, but he says „damit kann ich leben“. The price is his reason for keeping it."
+      ru: "Главное вводят слова „Was mich wirklich ärgert“: велосипед складывается не так быстро, как обещала реклама. Он тяжелее, чем мужчина думал, но об этом сказано „damit kann ich leben“. А цена — как раз причина его оставить."
+      uk: "Головне вводять слова „Was mich wirklich ärgert“: велосипед складається не так швидко, як обіцяла реклама. Він важчий, ніж чоловік думав, але про це сказано „damit kann ich leben“. А ціна — саме причина його залишити."
+      de: "„Was mich wirklich ärgert“ leitet die Hauptsache ein: Das Rad lässt sich nicht so schnell zusammenklappen, wie die Anzeige sagt. Schwerer als gedacht ist es auch, aber „damit kann ich leben“. Der Preis ist gerade der Grund, es zu behalten."
+
+  - id: hoeren-autofahrt-sohn
+    outcomes: [gefuehlsbericht-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A woman talks about a drive with her son. Listen for the reason he was so quiet, then choose the answer."
+      ru: "Женщина рассказывает о поездке на машине с сыном. Послушайте, почему он молчал, и выберите ответ."
+      uk: "Жінка розповідає про поїздку машиною із сином. Послухайте, чому він мовчав, і виберіть відповідь."
+      de: "Eine Frau erzählt von einer Autofahrt mit ihrem Sohn. Hör darauf, warum er so still war, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Gestern bin ich nach zwanzig Jahren zum ersten Mal wieder Auto gefahren. Alle dachten, ich hätte Angst vor der Autobahn. Dabei ging das ganz gut." }
+        - { speaker: "Frau", text: "Schlimm war etwas anderes. Mein Sohn saß neben mir und sagte kein Wort. Er sah aus dem Fenster, als wäre er enttäuscht von mir." }
+        - { speaker: "Frau", text: "Erst zu Hause hat er es mir erzählt: Er hatte Kopfschmerzen und wollte mich nicht stören. Hätte ich ihn bloß gleich gefragt!" }
+    recording: ls-checkpoint-b2-03
+    question: "Warum hat der Sohn während der Fahrt nichts gesagt?"
+    options:
+      - "Er hatte Kopfschmerzen."
+      - "Er war von seiner Mutter enttäuscht."
+      - "Er hatte Angst auf der Autobahn."
+    correct: 0
+    translation:
+      en: "Why did the son say nothing during the drive?"
+      ru: "Почему сын молчал всю дорогу?"
+      uk: "Чому син мовчав усю дорогу?"
+    explain:
+      en: "She only learnt it at home: „Er hatte Kopfschmerzen und wollte mich nicht stören.“ „als wäre er enttäuscht von mir“ was her impression in the car. The motorway is what other people thought she would be afraid of."
+      ru: "Она узнала это только дома: „Er hatte Kopfschmerzen und wollte mich nicht stören.“ „als wäre er enttäuscht von mir“ — это лишь то, что ей показалось в машине. А автобаны, как думали другие, должна была бояться она сама."
+      uk: "Вона дізналася про це лише вдома: „Er hatte Kopfschmerzen und wollte mich nicht stören.“ „als wäre er enttäuscht von mir“ — це лише те, що їй здалося в машині. А автобану, як думали інші, мала боятися вона сама."
+      de: "Das hat sie erst zu Hause erfahren: „Er hatte Kopfschmerzen und wollte mich nicht stören.“ „als wäre er enttäuscht von mir“ war nur ihr Eindruck im Auto. Und Angst vor der Autobahn haben die anderen bei ihr selbst vermutet."
+
+  - id: diktat-aufzug-pruefen
+    outcomes: [was-getan-werden-muss-verstehen]
+    type: listen
+    focus: passiv-modal-nebensatz
+    instruction:
+      en: "Listen and type what you hear."
+      ru: "Прослушайте и напишите, что вы слышите."
+      uk: "Прослухайте й напишіть, що ви чуєте."
+      de: "Hör zu und schreib, was du hörst."
+    text: "Auf dem Zettel steht, dass der Aufzug noch einmal geprüft werden muss."
+    translation:
+      en: "The note says that the lift has to be checked once more."
+      ru: "На листке написано, что лифт нужно проверить ещё раз."
+      uk: "На папірці написано, що ліфт треба перевірити ще раз."
+    explain:
+      en: "After dass the verbs stand at the end, and the modal verb comes last: geprüft werden muss. In a main clause it would be: Der Aufzug muss noch einmal geprüft werden."
+      ru: "После dass глаголы стоят в конце, и последним идёт модальный: geprüft werden muss. В главном предложении было бы: Der Aufzug muss noch einmal geprüft werden."
+      uk: "Після dass дієслова стоять у кінці, і останнім іде модальне: geprüft werden muss. У головному реченні було б: Der Aufzug muss noch einmal geprüft werden."
+      de: "Nach dass stehen die Verben am Ende, und das Modalverb kommt als letztes: geprüft werden muss. Im Hauptsatz hieße es: Der Aufzug muss noch einmal geprüft werden."
+
+  # --- Texte und Berichte ---
+
+  - id: luecke-flughafen-erklaerung
+    outcomes: [aeusserung-wiedergeben]
+    type: cloze
+    focus: konjunktiv1-form
+    instruction:
+      en: "A newspaper passes on what a spokeswoman said. Fill in the verbs in the Konjunktiv I."
+      ru: "Газета передаёт слова пресс-секретаря. Впишите глаголы в Konjunktiv I."
+      uk: "Газета передає слова прессекретарки. Впишіть дієслова в Konjunktiv I."
+      de: "Eine Zeitung gibt wieder, was eine Sprecherin gesagt hat. Ergänze die Verben im Konjunktiv I."
+    text: "Die Sprecherin des Flughafens erklärte, der Schnee {{sei}} (sein) kein Problem mehr. Man {{habe}} (haben) alle Bahnen geräumt, und niemand {{müsse}} (müssen) länger warten."
+    translation:
+      en: "The airport's spokeswoman said that the snow was no longer a problem. All the runways had been cleared, and nobody had to wait any longer."
+      ru: "Пресс-секретарь аэропорта заявила, что снег больше не проблема. Все полосы расчищены, и ждать больше никому не нужно."
+      uk: "Прессекретарка аеропорту заявила, що сніг більше не проблема. Усі смуги розчищено, і чекати більше нікому не треба."
+    explain:
+      en: "The Konjunktiv I shows in every sentence that these are the spokeswoman's words. It is built on the infinitive: müss-en gives müsse, hab-en gives habe. Only sei has no ending."
+      ru: "Konjunktiv I в каждом предложении показывает, что это слова пресс-секретаря. Он образуется от инфинитива: müss-en — müsse, hab-en — habe. Только у sei нет окончания."
+      uk: "Konjunktiv I у кожному реченні показує, що це слова прессекретарки. Він утворюється від інфінітива: müss-en — müsse, hab-en — habe. Лише в sei немає закінчення."
+      de: "Der Konjunktiv I zeigt in jedem Satz, dass es die Worte der Sprecherin sind. Er wird vom Infinitiv gebildet: müss-en – müsse, hab-en – habe. Nur sei hat keine Endung."
+
+  - id: uebersetzen-baecker-lotto
+    outcomes: [aeusserung-wiedergeben]
+    type: translate
+    focus: sollen-hoerensagen
+    instruction:
+      en: "You pass on a rumour. Use sollen; take der Bäcker and im Lotto gewinnen."
+      ru: "Вы пересказываете слух. Используйте sollen; возьмите der Bäcker и im Lotto gewinnen."
+      uk: "Ви переказуєте чутку. Ужийте sollen; візьміть der Bäcker і im Lotto gewinnen."
+      de: "Du erzählst ein Gerücht weiter. Nimm sollen, dazu der Bäcker und im Lotto gewinnen."
+    prompt_en: "The baker is said to have won the lottery."
+    prompt_ru: "Говорят, пекарь выиграл в лотерею."
+    prompt_uk: "Кажуть, пекар виграв у лотерею."
+    answer: "Der Bäcker soll im Lotto gewonnen haben."
+    accept:
+      - "Im Lotto soll der Bäcker gewonnen haben."
+    key_tokens: ["soll", "gewonnen", "haben"]
+    explain:
+      en: "The rumour is told now, so soll is in the present. The win is over, and that is shown by gewonnen haben at the end. Der Bäcker sollte … gewinnen would mean that he was supposed to win."
+      ru: "Слух рассказывают сейчас, поэтому soll стоит в настоящем времени. А то, что выигрыш уже был, показывает gewonnen haben в конце. Der Bäcker sollte … gewinnen значило бы, что он должен был выиграть."
+      uk: "Чутку розповідають зараз, тому soll стоїть у теперішньому часі. А те, що виграш уже був, показує gewonnen haben у кінці. Der Bäcker sollte … gewinnen означало б, що він мав виграти."
+      de: "Das Gerücht erzählt man jetzt, deshalb steht soll im Präsens. Dass der Gewinn schon vorbei ist, zeigt gewonnen haben am Ende. Der Bäcker sollte … gewinnen hieße: Es war so geplant."
+
+  - id: luecke-heizkosten-verweis
+    outcomes: [wissen-abgleichen]
+    type: cloze
+    focus: textverweis
+    instruction:
+      en: "Fill in dabei, nämlich and sie, each once. A capital letter shows where a sentence begins."
+      ru: "Впишите dabei, nämlich и sie, каждое один раз. В начале предложения пишите с большой буквы."
+      uk: "Впишіть dabei, nämlich і sie, кожне один раз. На початку речення пишіть із великої літери."
+      de: "Ergänze dabei, nämlich und sie, jedes Wort einmal. Am Satzanfang schreibst du groß."
+    text: "Gestern kam die Rechnung für die Heizung. {{Sie}} ist höher als letztes Jahr. {{Dabei}} war ich den halben Winter gar nicht zu Hause. Ich habe {{nämlich}} zwei Monate in Spanien gearbeitet."
+    translation:
+      en: "The heating bill came yesterday. It is higher than last year. And yet I wasn't even at home for half the winter. You see, I worked in Spain for two months."
+      ru: "Вчера пришёл счёт за отопление. Он больше, чем в прошлом году. А ведь я ползимы даже не был дома: я два месяца работал в Испании."
+      uk: "Учора прийшов рахунок за опалення. Він більший, ніж торік. А я ж пів зими навіть не був удома: я два місяці працював в Іспанії."
+    explain:
+      en: "die Rechnung is feminine, so sie. dabei brings in a fact that does not fit what was said before. nämlich gives the reason afterwards and never stands in position 1."
+      ru: "die Rechnung — женского рода, поэтому sie, хотя счёт по-русски «он». dabei вводит факт, который не вяжется со сказанным. nämlich называет причину уже после сказанного и никогда не стоит на первом месте."
+      uk: "die Rechnung — жіночого роду, тому sie, хоча рахунок українською «він». dabei вводить факт, який не в'яжеться зі сказаним. nämlich пояснює причину вже після сказаного й ніколи не стоїть на першому місці."
+      de: "die Rechnung ist feminin, also sie. dabei bringt eine Tatsache, die nicht zum Satz davor passt. nämlich nennt den Grund nachträglich und steht nie auf Position 1."
+
+  - id: mc-stadtplan-partizip
+    outcomes: [verdichtete-saetze-lesen]
+    type: mc
+    focus: partizip-erweitert
+    instruction:
+      en: "Read the sentence carefully, then choose the answer."
+      ru: "Внимательно прочитайте предложение и выберите ответ."
+      uk: "Уважно прочитайте речення й виберіть відповідь."
+      de: "Lies den Satz genau und wähl dann die Antwort."
+    prompt: "In der Lokalzeitung steht: „Der von drei Schülerinnen für Rollstuhlfahrer gezeichnete Stadtplan ist ab heute kostenlos erhältlich.“ Was ist richtig?"
+    options:
+      - "Rollstuhlfahrer haben einen Plan für drei Schülerinnen gezeichnet."
+      - "Drei Schülerinnen haben einen Plan für Rollstuhlfahrer gezeichnet."
+      - "Drei Schülerinnen im Rollstuhl haben einen Plan bekommen."
+    correct: 1
+    translation:
+      en: "The local paper says: „Der von drei Schülerinnen für Rollstuhlfahrer gezeichnete Stadtplan ist ab heute kostenlos erhältlich.“ What is correct?"
+      ru: "В местной газете написано: „Der von drei Schülerinnen für Rollstuhlfahrer gezeichnete Stadtplan ist ab heute kostenlos erhältlich.“ Что верно?"
+      uk: "У місцевій газеті написано: „Der von drei Schülerinnen für Rollstuhlfahrer gezeichnete Stadtplan ist ab heute kostenlos erhältlich.“ Що правильно?"
+    explain:
+      en: "Read der … Stadtplan first, then what stands between them. von names the people who did it, für the people it is meant for. As a relative clause: der Stadtplan, der von drei Schülerinnen gezeichnet wurde."
+      ru: "Сначала прочитайте der … Stadtplan, а потом то, что стоит между ними. von указывает, кто это сделал, für — для кого. Придаточным это было бы так: der Stadtplan, der von drei Schülerinnen gezeichnet wurde."
+      uk: "Спершу прочитайте der … Stadtplan, а потім те, що стоїть між ними. von вказує, хто це зробив, für — для кого. Підрядним це було б так: der Stadtplan, der von drei Schülerinnen gezeichnet wurde."
+      de: "Lies zuerst der … Stadtplan und dann, was dazwischensteht. von nennt die Personen, die es gemacht haben, für die Personen, für die es gedacht ist. Als Relativsatz: der Stadtplan, der von drei Schülerinnen gezeichnet wurde."
+
+  # --- Menschen und Gefühle ---
+
+  - id: luecke-geburtstag-opa
+    outcomes: [beziehung-beschreiben]
+    type: cloze
+    focus: adjektiv-nach-mengenwort
+    instruction:
+      en: "Fill in the adjectives with the right ending."
+      ru: "Впишите прилагательные с нужным окончанием."
+      uk: "Впишіть прикметники з потрібним закінченням."
+      de: "Ergänze die Adjektive mit der richtigen Endung."
+    text: "Mein Opa wird neunzig. Alle {{erwachsenen}} (erwachsen) Enkel reisen an, und mehrere {{alte}} (alt) Freunde halten eine Rede. Nur einige {{entfernte}} (entfernt) Verwandte können nicht kommen."
+    translation:
+      en: "My grandpa is turning ninety. All his grown-up grandchildren are coming, and several old friends are giving a speech. Only a few distant relatives can't come."
+      ru: "Моему дедушке исполняется девяносто. Приедут все взрослые внуки, а несколько старых друзей произнесут речь. Только некоторые дальние родственники приехать не смогут."
+      uk: "Моєму дідусеві виповнюється дев'яносто. Приїдуть усі дорослі онуки, а кілька давніх друзів виголосять промову. Лише деякі далекі родичі приїхати не зможуть."
+    explain:
+      en: "alle is an article word, so the adjective has -en, as after die. mehrere and einige are like adjectives themselves, and the next adjective has the same ending: mehrere alte, einige entfernte."
+      ru: "alle ведёт себя как артикль, поэтому у прилагательного -en, как после die. mehrere и einige сами похожи на прилагательные, и у следующего прилагательного такое же окончание: mehrere alte, einige entfernte."
+      uk: "alle поводиться як артикль, тому в прикметника -en, як після die. mehrere й einige самі схожі на прикметники, і в наступного прикметника таке саме закінчення: mehrere alte, einige entfernte."
+      de: "alle ist ein Artikelwort, deshalb hat das Adjektiv -en, wie nach die. mehrere und einige sind selbst wie Adjektive, und das nächste Adjektiv hat dieselbe Endung: mehrere alte, einige entfernte."
+
+  - id: luecke-schultag-praeposition
+    outcomes: [gefuehle-ausdruecken]
+    type: cloze
+    focus: nomen-praeposition
+    instruction:
+      en: "Fill in the preposition that goes with the noun."
+      ru: "Впишите предлог, который употребляется с этим существительным."
+      uk: "Впишіть прийменник, який уживається з цим іменником."
+      de: "Ergänze die Präposition, die zum Nomen gehört."
+    text: "Die Erinnerung {{an}} seinen ersten Schultag macht ihn noch heute nervös. Er hat deshalb viel Verständnis {{für}} seine Tochter und ihre Angst {{vor}} der neuen Klasse."
+    translation:
+      en: "The memory of his first day at school still makes him nervous today. That is why he has a lot of understanding for his daughter and her fear of the new class."
+      ru: "Воспоминание о первом дне в школе до сих пор его волнует. Поэтому он хорошо понимает дочь и её страх перед новым классом."
+      uk: "Спогад про перший день у школі досі його хвилює. Тому він добре розуміє доньку і її страх перед новим класом."
+    explain:
+      en: "die Erinnerung an + accusative, das Verständnis für + accusative, die Angst vor + dative. English \"of\" does not help here: it stands for an once and for vor once."
+      ru: "die Erinnerung an + винительный падеж, das Verständnis für + винительный падеж, die Angst vor + дательный падеж. С русским совпадает только «страх перед», остальное нужно запомнить вместе с существительным."
+      uk: "die Erinnerung an + знахідний відмінок, das Verständnis für + знахідний відмінок, die Angst vor + давальний відмінок. З українською збігається лише «страх перед», решту треба запам'ятати разом з іменником."
+      de: "die Erinnerung an + Akkusativ, das Verständnis für + Akkusativ, die Angst vor + Dativ. Die Präposition lernst du am besten gleich mit dem Nomen."
+
+  - id: mc-doch-nachricht
+    outcomes: [gefuehle-ausdruecken]
+    type: mc
+    focus: modalpartikel
+    instruction:
+      en: "What do you say?"
+      ru: "Что вы скажете?"
+      uk: "Що ви скажете?"
+      de: "Was sagst du?"
+    prompt: "Ein Freund fragt dich, wann der Film anfängt. Du hast ihm vor einer Stunde alles geschickt und bist etwas ungeduldig."
+    options:
+      - "Die Uhrzeit steht wohl in meiner Nachricht."
+      - "Die Uhrzeit steht doch in meiner Nachricht!"
+      - "Steht die Uhrzeit eigentlich in meiner Nachricht?"
+    correct: 1
+    translation:
+      en: "A friend asks you when the film starts. You sent him everything an hour ago and are a little impatient."
+      ru: "Друг спрашивает вас, когда начинается фильм. Вы всё отправили ему час назад, и вопрос вас немного раздражает."
+      uk: "Друг питає вас, коли починається фільм. Ви все надіслали йому годину тому, і запитання вас трохи дратує."
+    explain:
+      en: "doch reminds the listener of something he should know and sounds slightly reproachful. wohl would mean that you are only guessing, and a question with eigentlich that you do not remember yourself."
+      ru: "doch напоминает о том, что собеседник должен знать, и звучит с лёгким упрёком: «время же есть в моём сообщении». wohl значило бы, что вы только предполагаете, а вопрос с eigentlich — что вы сами не помните."
+      uk: "doch нагадує про те, що співрозмовник має знати, і звучить із легким докором: «час же є в моєму повідомленні». wohl означало б, що ви лише припускаєте, а запитання з eigentlich — що ви самі не пам'ятаєте."
+      de: "doch erinnert an etwas, was der andere wissen müsste, und klingt ein bisschen vorwurfsvoll. Mit wohl würdest du nur vermuten, und mit eigentlich weißt du es selbst nicht mehr."
+
+  - id: uebersetzen-zimmer-als-ob
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: translate
+    focus: als-ob-irreal
+    instruction:
+      en: "Use als ob and the Konjunktiv II. Take das Zimmer, aussehen, hier, niemand and schlafen."
+      ru: "Используйте als ob и Konjunktiv II. Возьмите das Zimmer, aussehen, hier, niemand и schlafen."
+      uk: "Ужийте als ob і Konjunktiv II. Візьміть das Zimmer, aussehen, hier, niemand і schlafen."
+      de: "Nimm als ob und den Konjunktiv II, dazu das Zimmer, aussehen, hier, niemand und schlafen."
+    prompt_en: "The room looks as if nobody had slept here."
+    prompt_ru: "Комната выглядит так, будто здесь никто не спал."
+    prompt_uk: "Кімната має такий вигляд, ніби тут ніхто не спав."
+    answer: "Das Zimmer sieht aus, als ob hier niemand geschlafen hätte."
+    accept:
+      - "Das Zimmer sieht so aus, als ob hier niemand geschlafen hätte."
+      - "Das Zimmer sieht aus, als ob niemand hier geschlafen hätte."
+      - "Das Zimmer sieht so aus, als ob niemand hier geschlafen hätte."
+      - "Das Zimmer sieht aus, als hätte hier niemand geschlafen."
+      - "Das Zimmer sieht aus, als hätte niemand hier geschlafen."
+      - "Das Zimmer sieht so aus, als hätte hier niemand geschlafen."
+      - "Das Zimmer sieht aus, als wenn hier niemand geschlafen hätte."
+      - "Das Zimmer sieht so aus, als wenn hier niemand geschlafen hätte."
+      - "Das Zimmer sieht so aus, als hätte niemand hier geschlafen."
+      - "Das Zimmer sieht aus, als wenn niemand hier geschlafen hätte."
+      - "Das Zimmer sieht so aus, als wenn niemand hier geschlafen hätte."
+    key_tokens: ["geschlafen", "hätte"]
+    explain:
+      en: "The night is over, so the past form: geschlafen hätte, although sieht … aus is in the present. After als ob the verb is at the end. With als alone it stands straight after it: als hätte hier niemand geschlafen."
+      ru: "Ночь уже прошла, поэтому форма прошедшего: geschlafen hätte, хотя sieht … aus стоит в настоящем. После als ob глагол в конце. Если сказать только als, он идёт сразу за ним: als hätte hier niemand geschlafen."
+      uk: "Ніч уже минула, тому форма минулого: geschlafen hätte, хоча sieht … aus стоїть у теперішньому. Після als ob дієслово в кінці. Якщо сказати лише als, воно йде одразу за ним: als hätte hier niemand geschlafen."
+      de: "Die Nacht ist vorbei, deshalb die Vergangenheit: geschlafen hätte, auch wenn sieht … aus im Präsens steht. Nach als ob steht das Verb am Ende. Mit als allein steht es direkt danach: als hätte hier niemand geschlafen."
+
+  - id: luecke-konzert-verpasst
+    outcomes: [erlebnis-gefuehl-erzaehlen]
+    type: cloze
+    focus: konjunktiv2-vergangenheit
+    instruction:
+      en: "It is too late for that now. Fill in haben or sein in the Konjunktiv II, and verpassen in the right form."
+      ru: "Теперь уже поздно. Впишите haben или sein в Konjunktiv II, а verpassen — в нужной форме."
+      uk: "Тепер уже пізно. Впишіть haben або sein у Konjunktiv II, а verpassen — у потрібній формі."
+      de: "Jetzt ist es zu spät. Ergänze haben oder sein im Konjunktiv II und verpassen in der richtigen Form."
+    text: "Wenn ich eine halbe Stunde früher losgefahren {{wäre}}, {{hätte}} ich den Anfang des Konzerts nicht {{verpasst}}."
+    translation:
+      en: "If I had left half an hour earlier, I wouldn't have missed the beginning of the concert."
+      ru: "Если бы я выехал на полчаса раньше, я бы не пропустил начало концерта."
+      uk: "Якби я виїхав на пів години раніше, я б не пропустив початок концерту."
+    explain:
+      en: "Both halves are about something that did not happen, so both have the Konjunktiv II with a participle. losfahren forms it with sein, verpassen with haben. würde is not used for the past: ich würde … verpasst is wrong."
+      ru: "Обе части говорят о том, чего не было, поэтому в обеих Konjunktiv II с причастием. losfahren образует его с sein, verpassen — с haben. «Бы» здесь не переводится как würde: в прошедшем времени стоит hätte или wäre с причастием."
+      uk: "Обидві частини говорять про те, чого не було, тому в обох Konjunktiv II із дієприкметником. losfahren утворює його із sein, verpassen — із haben. «Би» тут не перекладається як würde: у минулому стоїть hätte або wäre з дієприкметником."
+      de: "Beide Teile sprechen von etwas, was nicht passiert ist, deshalb steht zweimal der Konjunktiv II mit Partizip. losfahren bildet ihn mit sein, verpassen mit haben. Für die Vergangenheit nimmt man nicht würde: ich würde … verpasst ist falsch."
+
+  # --- Gesundheit, Verein, Haus ---
+
+  - id: uebersetzen-nebel-koeln
+    outcomes: [ursachen-folgen-erklaeren]
+    type: translate
+    focus: kausal-nominal
+    instruction:
+      en: "An announcement on a plane. Use wegen with the genitive; take der Nebel, dicht, wir, landen and Köln."
+      ru: "Объявление в самолёте. Используйте wegen с родительным падежом; возьмите der Nebel, dicht, wir, landen и Köln."
+      uk: "Оголошення в літаку. Ужийте wegen із родовим відмінком; візьміть der Nebel, dicht, wir, landen і Köln."
+      de: "Eine Durchsage im Flugzeug. Nimm wegen mit dem Genitiv, dazu der Nebel, dicht, wir, landen und Köln."
+    prompt_en: "Because of the thick fog we are landing in Cologne."
+    prompt_ru: "Из-за густого тумана мы приземлимся в Кёльне."
+    prompt_uk: "Через густий туман ми приземлимося в Кельні."
+    answer: "Wegen des dichten Nebels landen wir in Köln."
+    accept:
+      - "Wir landen wegen des dichten Nebels in Köln."
+      - "Wegen dichten Nebels landen wir in Köln."
+      - "Wir landen wegen dichten Nebels in Köln."
+      - "Wegen des dichten Nebels werden wir in Köln landen."
+      - "Wir werden wegen des dichten Nebels in Köln landen."
+      - "Wir landen in Köln wegen des dichten Nebels."
+      - "Wir landen in Köln wegen dichten Nebels."
+    key_tokens: ["Wegen", "des", "dichten", "Nebels"]
+    explain:
+      en: "wegen is followed by the genitive in writing: des dichten Nebels, with -en on the adjective and -s on the noun. As a clause it would be: weil der Nebel so dicht ist."
+      ru: "На письме и в официальной речи после wegen стоит родительный падеж: des dichten Nebels, у прилагательного -en, у существительного -s. Придаточным это было бы так: weil der Nebel so dicht ist."
+      uk: "На письмі й в офіційному мовленні після wegen стоїть родовий відмінок: des dichten Nebels, у прикметника -en, в іменника -s. Підрядним це було б так: weil der Nebel so dicht ist."
+      de: "Nach wegen steht in Texten und Durchsagen der Genitiv: des dichten Nebels, mit -en am Adjektiv und -s am Nomen. Als Nebensatz: weil der Nebel so dicht ist."
+
+  - id: satz-je-mehr-leute
+    outcomes: [rat-geben]
+    type: order
+    focus: je-desto-nomen
+    instruction:
+      en: "Put the words into the right order. The sentence begins with Je."
+      ru: "Составьте предложение из этих слов. Оно начинается с Je."
+      uk: "Складіть речення із цих слів. Воно починається з Je."
+      de: "Bring die Wörter in die richtige Reihenfolge. Der Satz beginnt mit Je."
+    words: ["Je", "mehr", "Leute", "im Zug", "sitzen,", "desto", "weniger", "Plätze", "sind", "frei", "."]
+    translation:
+      en: "The more people are sitting on the train, the fewer seats are free."
+      ru: "Чем больше людей сидит в поезде, тем меньше свободных мест."
+      uk: "Що більше людей сидить у потязі, то менше вільних місць."
+    explain:
+      en: "The noun stays with its quantity word: mehr Leute, weniger Plätze. After je the verb is at the end, and after desto weniger Plätze it follows at once: sind."
+      ru: "Существительное стоит рядом со словом, которое показывает количество: mehr Leute, weniger Plätze. В части с je глагол в конце, а после desto weniger Plätze он идёт сразу: sind."
+      uk: "Іменник стоїть поруч зі словом, яке показує кількість: mehr Leute, weniger Plätze. У частині з je дієслово в кінці, а після desto weniger Plätze воно йде одразу: sind."
+      de: "Das Nomen bleibt bei seinem Mengenwort: mehr Leute, weniger Plätze. Nach je steht das Verb am Ende, und nach desto weniger Plätze folgt es sofort: sind."
+
+  - id: mc-vereinsbuero-zustand
+    outcomes: [projekt-vorstellen]
+    type: mc
+    focus: zustandspassiv
+    instruction:
+      en: "Which sentence describes what you see?"
+      ru: "Какое предложение описывает то, что вы видите?"
+      uk: "Яке речення описує те, що ви бачите?"
+      de: "Welcher Satz beschreibt, was du siehst?"
+    prompt: "Um 17 Uhr hat der letzte Mitarbeiter das Büro des Vereins verlassen. Du stehst um 18 Uhr vor der Tür, und niemand ist mehr da."
+    options:
+      - "Die Tür wird abgeschlossen."
+      - "Die Tür hat abgeschlossen."
+      - "Die Tür ist abgeschlossen."
+    correct: 2
+    translation:
+      en: "At 5 p.m. the last member of staff left the club's office. You are standing at the door at 6 p.m., and nobody is there any more."
+      ru: "В 17 часов последний сотрудник ушёл из офиса клуба. Вы стоите у двери в 18 часов, и там уже никого нет."
+      uk: "О 17-й останній працівник пішов з офісу клубу. Ви стоїте біля дверей о 18-й, і там уже нікого немає."
+    explain:
+      en: "At six nobody is locking the door any more; you see the result: ist abgeschlossen. wird abgeschlossen would describe the moment when somebody turns the key."
+      ru: "В шесть часов дверь уже никто не запирает, вы видите результат: ist abgeschlossen. wird abgeschlossen описывало бы момент, когда кто-то поворачивает ключ."
+      uk: "О шостій двері вже ніхто не замикає, ви бачите результат: ist abgeschlossen. wird abgeschlossen описувало б момент, коли хтось повертає ключ."
+      de: "Um sechs schließt niemand mehr ab, du siehst das Ergebnis: ist abgeschlossen. wird abgeschlossen beschreibt den Moment, in dem jemand den Schlüssel dreht."
+
+  - id: luecke-pflanzen-relativ
+    outcomes: [beteiligung-zusammenfassen]
+    type: cloze
+    focus: relativ-genitiv
+    instruction:
+      en: "Fill in dessen or deren."
+      ru: "Впишите dessen или deren."
+      uk: "Впишіть dessen або deren."
+      de: "Ergänze dessen oder deren."
+    text: "Die Schule sucht Familien, {{deren}} Kinder gern im Schulgarten arbeiten. Frau Roth, {{deren}} Idee das war, kocht für alle Suppe. Ihr Mann, {{dessen}} Auto groß genug ist, holt die Pflanzen ab."
+    translation:
+      en: "The school is looking for families whose children like working in the school garden. Frau Roth, whose idea it was, is making soup for everybody. Her husband, whose car is big enough, is collecting the plants."
+      ru: "Школа ищет семьи, чьи дети любят работать в школьном саду. Фрау Рот, которой принадлежит эта идея, сварит на всех суп. Её муж, у которого достаточно большая машина, заберёт растения."
+      uk: "Школа шукає родини, чиї діти люблять працювати в шкільному саду. Пані Рот, якій належить ця ідея, зварить на всіх суп. Її чоловік, у якого досить велика машина, забере рослини."
+    explain:
+      en: "Look back to the noun before the comma: Familien is plural and Frau Roth feminine, so deren; Mann is masculine, so dessen. Idee, Kinder and Auto do not change the choice, and they have no article."
+      ru: "Смотрите на слово перед запятой: Familien — множественное число, Frau Roth — женский род, поэтому deren; Mann — мужской, поэтому dessen. Слова Kinder, Idee и Auto на выбор не влияют, и артикля у них нет."
+      uk: "Дивіться на слово перед комою: Familien — множина, Frau Roth — жіночий рід, тому deren; Mann — чоловічий, тому dessen. Слова Kinder, Idee й Auto на вибір не впливають, і артикля в них немає."
+      de: "Schau auf das Nomen vor dem Komma: Familien ist Plural, Frau Roth feminin, also deren; Mann ist maskulin, also dessen. Kinder, Idee und Auto ändern daran nichts und haben keinen Artikel."
+
+  - id: luecke-keller-folgen
+    outcomes: [ursachen-folgen-erklaeren]
+    type: cloze
+    focus: konsekutiv-nominal
+    instruction:
+      en: "Fill in folglich, infolge and sodass, each once. A capital letter shows where a sentence begins."
+      ru: "Впишите folglich, infolge и sodass, каждое один раз. В начале предложения пишите с большой буквы."
+      uk: "Впишіть folglich, infolge і sodass, кожне один раз. На початку речення пишіть із великої літери."
+      de: "Ergänze folglich, infolge und sodass, jedes Wort einmal. Am Satzanfang schreibst du groß."
+    text: "{{Infolge}} des heftigen Gewitters stand der Keller unter Wasser. Das Wasser stieg schnell, {{sodass|so dass}} niemand mehr die Fahrräder holen konnte. Auch der Strom fiel aus. {{Folglich}} blieb die Heizung kalt."
+    translation:
+      en: "As a result of the violent thunderstorm the cellar was under water. The water rose quickly, so nobody could get the bicycles out any more. The power failed too. Consequently the heating stayed cold."
+      ru: "Из-за сильной грозы подвал затопило. Вода быстро поднималась, так что забрать велосипеды уже никто не мог. Отключилось и электричество. Поэтому батареи остались холодными."
+      uk: "Через сильну грозу підвал затопило. Вода швидко піднімалася, тож забрати велосипеди вже ніхто не міг. Зникла й електрика. Тому батареї лишилися холодними."
+    explain:
+      en: "The place in the sentence decides. infolge stands before a noun in the genitive: des heftigen Gewitters. sodass begins a clause with the verb at the end: holen konnte. folglich stands in a main clause, and the verb follows at once: blieb."
+      ru: "Решает место в предложении. infolge стоит перед существительным в родительном падеже: des heftigen Gewitters. sodass вводит придаточное с глаголом в конце: holen konnte. folglich стоит в главном предложении, и глагол идёт сразу за ним: blieb."
+      uk: "Вирішує місце в реченні. infolge стоїть перед іменником у родовому відмінку: des heftigen Gewitters. sodass вводить підрядне з дієсловом у кінці: holen konnte. folglich стоїть у головному реченні, і дієслово йде одразу за ним: blieb."
+      de: "Der Platz im Satz entscheidet. infolge steht vor einem Nomen im Genitiv: des heftigen Gewitters. sodass leitet einen Nebensatz ein, das Verb steht am Ende: holen konnte. folglich steht im Hauptsatz, und das Verb folgt sofort: blieb."
+
+  # --- Technik, Kauf, Arbeit ---
+
+  - id: luecke-gebrauchter-laptop
+    outcomes: [vor-und-nachteile-abwaegen]
+    type: cloze
+    focus: sowohl-weder-einerseits
+    instruction:
+      en: "Fill in the two pairs that fit; one pair is left over: als auch, andererseits, einerseits, noch, sowohl, weder."
+      ru: "Впишите две подходящие пары, одна пара лишняя: als auch, andererseits, einerseits, noch, sowohl, weder."
+      uk: "Впишіть дві пари, які підходять; одна пара зайва: als auch, andererseits, einerseits, noch, sowohl, weder."
+      de: "Ergänze die zwei Paare, die passen; ein Paar bleibt übrig: als auch, andererseits, einerseits, noch, sowohl, weder."
+    text: "Der gebrauchte Laptop ist {{weder}} schnell {{noch}} schön, dafür kostet er fast nichts. {{Einerseits}} muss ich gerade sparen, {{andererseits}} will ich mich nicht jeden Tag über das Gerät ärgern."
+    translation:
+      en: "The used laptop is neither fast nor nice to look at, but it costs next to nothing. On the one hand I have to save money at the moment, on the other hand I don't want to be annoyed by it every day."
+      ru: "Подержанный ноутбук не быстрый и не красивый, зато почти ничего не стоит. С одной стороны, мне сейчас нужно экономить, с другой — не хочется каждый день злиться на него."
+      uk: "Уживаний ноутбук не швидкий і не гарний, зате майже нічого не коштує. З одного боку, мені зараз треба заощаджувати, з іншого — не хочеться щодня на нього злитися."
+    explain:
+      en: "weder … noch says no to both qualities, and the low price is what makes up for them; sowohl … als auch would praise the laptop. einerseits … andererseits sets a reason for against a reason against. Both words stand in position 1 here, so the verb follows: muss ich, will ich."
+      ru: "weder … noch отрицает оба качества, второе отрицание не нужно; низкая цена это и возмещает. С sowohl … als auch ноутбук бы хвалили. einerseits … andererseits ставит рядом довод «за» и довод «против». Оба слова здесь на первом месте, поэтому дальше сразу глагол: muss ich, will ich."
+      uk: "weder … noch заперечує обидві якості, друге заперечення не потрібне; низька ціна це й компенсує. Із sowohl … als auch ноутбук би хвалили. einerseits … andererseits ставить поруч довід «за» і довід «проти». Обидва слова тут на першому місці, тому далі одразу дієслово: muss ich, will ich."
+      de: "weder … noch verneint beide Eigenschaften, dafür ist der Preis niedrig. Mit sowohl … als auch würde man den Laptop loben. einerseits … andererseits stellt einen Grund dafür und einen dagegen nebeneinander. Beide Wörter stehen hier auf Position 1, deshalb folgt das Verb: muss ich, will ich."
+
+  - id: luecke-lampe-anleitung
+    outcomes: [vorgaben-verstehen]
+    type: cloze
+    focus: passiversatz
+    instruction:
+      en: "From the instructions for a lamp. The brackets show what each sentence means. Fill in the missing parts without man, können, müssen or werden."
+      ru: "Из инструкции к лампе. В скобках сказано, что значит каждое предложение. Впишите недостающие части без man, können, müssen и werden."
+      uk: "З інструкції до лампи. У дужках сказано, що означає кожне речення. Впишіть пропущені частини без man, können, müssen і werden."
+      de: "Aus der Anleitung für eine Lampe. Die Klammer sagt, was der Satz bedeutet. Ergänze, was fehlt, ohne man, können, müssen und werden."
+    text: "Die Lampe {{lässt}} sich an jeder Decke befestigen (man kann sie befestigen). Der Schirm ist {{abwaschbar}} (man kann ihn abwaschen; ein Adjektiv). Vor der Reinigung ist der Stecker {{zu}} ziehen (man muss ihn ziehen)."
+    translation:
+      en: "The lamp can be fixed to any ceiling. The shade is washable. The plug must be pulled out before cleaning."
+      ru: "Лампу можно закрепить на любом потолке. Абажур моющийся. Перед чисткой нужно вынуть вилку из розетки."
+      uk: "Лампу можна закріпити на будь-якій стелі. Абажур можна мити. Перед чищенням треба витягти вилку з розетки."
+    explain:
+      en: "sich lassen + infinitive and an adjective in -bar say what is possible. sein + zu + infinitive says here what has to be done. All three replace a passive with a modal verb."
+      ru: "sich lassen + инфинитив и прилагательное на -bar говорят о том, что возможно. sein + zu + инфинитив говорит здесь о том, что необходимо сделать. Все три варианта заменяют пассив с модальным глаголом."
+      uk: "sich lassen + інфінітив і прикметник на -bar говорять про те, що можливо. sein + zu + інфінітив говорить тут про те, що необхідно зробити. Усі три варіанти замінюють пасив із модальним дієсловом."
+      de: "sich lassen + Infinitiv und ein Adjektiv auf -bar sagen, was möglich ist. sein + zu + Infinitiv sagt hier, was man tun muss. Alle drei ersetzen ein Passiv mit Modalverb."
+
+  - id: uebersetzen-hersteller-umtausch
+    outcomes: [gegenstand-beschreiben-beurteilen]
+    type: translate
+    focus: infinitivsatz-dass
+    instruction:
+      en: "Take möchten, der Hersteller, die Batterie and umtauschen, in the present."
+      ru: "Возьмите möchten, der Hersteller, die Batterie и umtauschen, всё в настоящем времени."
+      uk: "Візьміть möchten, der Hersteller, die Batterie й umtauschen, усе в теперішньому часі."
+      de: "Nimm möchten, der Hersteller, die Batterie und umtauschen im Präsens."
+    prompt_en: "I would like the manufacturer to exchange the battery."
+    prompt_ru: "Я хочу, чтобы производитель обменял аккумулятор."
+    prompt_uk: "Я хочу, щоб виробник обміняв акумулятор."
+    answer: "Ich möchte, dass der Hersteller die Batterie umtauscht."
+    accept:
+      - "Ich möchte, dass der Hersteller mir die Batterie umtauscht."
+      - "Ich möchte, dass mir der Hersteller die Batterie umtauscht."
+    key_tokens: ["dass", "umtauscht"]
+    explain:
+      en: "I want it, and the manufacturer does it: two different people, so a clause with dass. möchten cannot have the other person as an object, so an infinitive with zu is not possible here."
+      ru: "Хочу я, а меняет производитель: лица разные, поэтому придаточное с dass. Другой человек не может быть дополнением при möchten, поэтому инфинитив с zu здесь невозможен."
+      uk: "Хочу я, а міняє виробник: особи різні, тому підрядне з dass. Інша особа не може бути додатком при möchten, тому інфінітив із zu тут неможливий."
+      de: "Ich möchte es, aber der Hersteller tauscht um: zwei verschiedene Personen, also ein Satz mit dass. Bei möchten kann die andere Person kein Objekt sein, deshalb ist hier kein Infinitiv mit zu möglich."
+
+  - id: uebersetzen-licht-ohne-dass
+    outcomes: [gegenstand-beschreiben-beurteilen]
+    type: translate
+    focus: ohne-statt-dass
+    instruction:
+      en: "Describe a lamp. Use ohne dass; take das Licht, ausgehen, jemand and den Schalter drücken."
+      ru: "Опишите лампу. Используйте ohne dass; возьмите das Licht, ausgehen, jemand и den Schalter drücken."
+      uk: "Опишіть лампу. Ужийте ohne dass; візьміть das Licht, ausgehen, jemand і den Schalter drücken."
+      de: "Beschreib eine Lampe. Nimm ohne dass, dazu das Licht, ausgehen, jemand und den Schalter drücken."
+    prompt_en: "The light goes out without anyone pressing the switch."
+    prompt_ru: "Свет гаснет, хотя никто не нажимает на выключатель."
+    prompt_uk: "Світло гасне, хоча ніхто не натискає на вимикач."
+    answer: "Das Licht geht aus, ohne dass jemand den Schalter drückt."
+    accept:
+      - "Ohne dass jemand den Schalter drückt, geht das Licht aus."
+      - "Das Licht geht aus, ohne dass jemand auf den Schalter drückt."
+      - "Ohne dass jemand auf den Schalter drückt, geht das Licht aus."
+      - "Das Licht geht aus, ohne dass jemand den Schalter gedrückt hat."
+      - "Das Licht geht aus, ohne dass jemand auf den Schalter gedrückt hat."
+      - "Ohne dass jemand den Schalter gedrückt hat, geht das Licht aus."
+      - "Ohne dass jemand auf den Schalter gedrückt hat, geht das Licht aus."
+    key_tokens: ["ohne", "dass", "jemand", "drückt"]
+    explain:
+      en: "The light goes out, somebody else would press the switch: two subjects, so ohne dass and not ohne … zu. ohne already contains the negative, so it is jemand, not niemand."
+      ru: "Гаснет свет, а нажимает кто-то другой: подлежащие разные, поэтому ohne dass, а не ohne … zu. Отрицание уже есть в ohne, поэтому дальше jemand, а не niemand."
+      uk: "Гасне світло, а натискає хтось інший: підмети різні, тому ohne dass, а не ohne … zu. Заперечення вже є в ohne, тому далі jemand, а не niemand."
+      de: "Das Licht geht aus, drücken würde jemand anders: zwei Subjekte, also ohne dass und nicht ohne … zu. ohne ist schon negativ, deshalb steht jemand und nicht niemand."
+
+  - id: uebersetzen-loehne-indem
+    outcomes: [arbeitsbedingungen-beschreiben]
+    type: translate
+    focus: modalsatz-indem
+    instruction:
+      en: "Use indem. Take die Firma, neue Mitarbeiter, gewinnen, höhere Löhne and zahlen."
+      ru: "Используйте indem. Возьмите die Firma, neue Mitarbeiter, gewinnen, höhere Löhne и zahlen."
+      uk: "Ужийте indem. Візьміть die Firma, neue Mitarbeiter, gewinnen, höhere Löhne і zahlen."
+      de: "Nimm indem, dazu die Firma, neue Mitarbeiter, gewinnen, höhere Löhne und zahlen."
+    prompt_en: "The company attracts new staff by paying higher wages."
+    prompt_ru: "Фирма привлекает новых сотрудников тем, что платит более высокие зарплаты."
+    prompt_uk: "Фірма приваблює нових працівників тим, що платить вищі зарплати."
+    answer: "Die Firma gewinnt neue Mitarbeiter, indem sie höhere Löhne zahlt."
+    accept:
+      - "Indem die Firma höhere Löhne zahlt, gewinnt sie neue Mitarbeiter."
+      - "Indem sie höhere Löhne zahlt, gewinnt die Firma neue Mitarbeiter."
+      - "Neue Mitarbeiter gewinnt die Firma, indem sie höhere Löhne zahlt."
+    key_tokens: ["indem", "zahlt"]
+    explain:
+      en: "indem opens the clause that says how, and the verb is at the end. There is no dass after indem. With dadurch it would be: Die Firma gewinnt dadurch neue Mitarbeiter, dass sie …"
+      ru: "indem вводит придаточное, которое отвечает на вопрос «каким образом», глагол в конце. dass после indem не ставится. С dadurch было бы: Die Firma gewinnt dadurch neue Mitarbeiter, dass sie …"
+      uk: "indem вводить підрядне, яке відповідає на запитання «яким чином», дієслово в кінці. dass після indem не ставиться. З dadurch було б: Die Firma gewinnt dadurch neue Mitarbeiter, dass sie …"
+      de: "indem leitet den Nebensatz ein, der sagt, wie man etwas erreicht, und das Verb steht am Ende. Nach indem steht kein dass. Mit dadurch: Die Firma gewinnt dadurch neue Mitarbeiter, dass sie …"
+
+  - id: luecke-kollegin-kasse
+    outcomes: [arbeitsbedingungen-beschreiben]
+    type: cloze
+    focus: adjektiv-praeposition
+    instruction:
+      en: "Fill in the preposition that goes with the adjective."
+      ru: "Впишите предлог, который употребляется с прилагательным."
+      uk: "Впишіть прийменник, який уживається з прикметником."
+      de: "Ergänze die Präposition, die zum Adjektiv gehört."
+    text: "Unsere neue Kollegin ist {{für}} die Kasse zuständig. {{An}} die frühen Schichten ist sie schon gewöhnt, und {{mit}} unserem Programm war sie nach zwei Tagen vertraut."
+    translation:
+      en: "Our new colleague is responsible for the till. She is already used to the early shifts, and she was familiar with our software after two days."
+      ru: "Наша новая коллега отвечает за кассу. К ранним сменам она уже привыкла, а с нашей программой освоилась за два дня."
+      uk: "Наша нова колега відповідає за касу. До ранніх змін вона вже звикла, а з нашою програмою освоїлася за два дні."
+    explain:
+      en: "The adjective comes at the end, but it decides the preposition at the beginning: zuständig für, gewöhnt an + accusative, vertraut mit + dative. gewöhnt zu, after English \"used to\", does not exist."
+      ru: "Прилагательное стоит в конце, но предлог в начале зависит от него: zuständig für, gewöhnt an + винительный падеж, vertraut mit + дательный падеж. По-русски «привыкла к», а по-немецки gewöhnt an."
+      uk: "Прикметник стоїть у кінці, але прийменник на початку залежить від нього: zuständig für, gewöhnt an + знахідний відмінок, vertraut mit + давальний відмінок. Українською «звикла до», а німецькою gewöhnt an."
+      de: "Das Adjektiv steht am Ende, bestimmt aber die Präposition am Anfang: zuständig für, gewöhnt an + Akkusativ, vertraut mit + Dativ."
+
+  - id: luecke-parkordnung-amtlich
+    outcomes: [offizielle-nachricht-schreiben]
+    type: cloze
+    focus: nomen-verb-amtlich
+    instruction:
+      en: "A notice to all staff. Fill in bringen, setzen and treten in the right form."
+      ru: "Сообщение для всех сотрудников. Впишите bringen, setzen и treten в нужной форме."
+      uk: "Повідомлення для всіх працівників. Впишіть bringen, setzen і treten у потрібній формі."
+      de: "Eine Mitteilung an alle Mitarbeiter. Ergänze bringen, setzen und treten in der richtigen Form."
+    text: "Die neue Parkordnung {{tritt}} am 1. März in Kraft. Alle Abteilungen wurden gestern davon in Kenntnis {{gesetzt}}. Ihre Kritik können Sie bis Freitag schriftlich zum Ausdruck {{bringen}}."
+    translation:
+      en: "The new parking rules come into force on 1 March. All departments were informed of this yesterday. You can express your criticism in writing by Friday."
+      ru: "Новые правила парковки вступают в силу 1 марта. Все отделы были вчера поставлены об этом в известность. Свои замечания вы можете высказать в письменном виде до пятницы."
+      uk: "Нові правила паркування набувають чинності 1 березня. Усі відділи вчора поставлено про це до відома. Свої зауваження ви можете висловити письмово до п'ятниці."
+    explain:
+      en: "Each noun has its own verb: in Kraft treten, in Kenntnis setzen, zum Ausdruck bringen. Say it simply and it is gelten, informieren, sagen. In the second sentence there is a passive, so gesetzt."
+      ru: "У каждого существительного свой глагол: in Kraft treten, in Kenntnis setzen, zum Ausdruck bringen. Проще это gelten, informieren, sagen. Во втором предложении пассив, поэтому gesetzt."
+      uk: "У кожного іменника своє дієслово: in Kraft treten, in Kenntnis setzen, zum Ausdruck bringen. Простіше це gelten, informieren, sagen. У другому реченні пасив, тому gesetzt."
+      de: "Jedes Nomen hat sein festes Verb: in Kraft treten, in Kenntnis setzen, zum Ausdruck bringen. Einfach gesagt: gelten, informieren, sagen. Im zweiten Satz steht das Passiv, deshalb gesetzt."
+
+  # --- Kultur, Reise, Zukunft ---
+
+  - id: luecke-cafe-burg
+    outcomes: [ort-werk-vorstellen]
+    type: cloze
+    focus: temporal-konjunktion
+    instruction:
+      en: "Fill in three of these four words: bis, ehe, sobald, solange."
+      ru: "Впишите три из этих четырёх слов: bis, ehe, sobald, solange."
+      uk: "Впишіть три із цих чотирьох слів: bis, ehe, sobald, solange."
+      de: "Ergänze drei von diesen vier Wörtern: bis, ehe, sobald, solange."
+    text: "{{Solange}} die Burg noch geschlossen ist, sitzen wir hier im Café. Warte bitte, {{bis}} der Kellner die Rechnung bringt. {{Sobald}} das Tor aufgeht, gehen wir hinein."
+    translation:
+      en: "As long as the castle is still closed, we'll sit here in the café. Please wait until the waiter brings the bill. As soon as the gate opens, we'll go in."
+      ru: "Пока крепость ещё закрыта, посидим здесь в кафе. Подожди, пожалуйста, пока официант принесёт счёт. Как только откроются ворота, мы войдём."
+      uk: "Поки фортеця ще зачинена, посидимо тут у кафе. Зачекай, будь ласка, поки офіціант принесе рахунок. Щойно відчиниться брама, ми зайдемо."
+    explain:
+      en: "The castle is closed and they sit in the café for equally long: solange. The waiter ends the waiting: bis. They go in straight after the gate opens: sobald."
+      ru: "Крепость закрыта столько же времени, сколько они сидят в кафе: solange. Приход официанта заканчивает ожидание: bis. По-русски и там, и там «пока». А sobald — это «как только»."
+      uk: "Фортеця зачинена стільки часу, скільки вони сидять у кафе: solange. Прихід офіціанта закінчує чекання: bis. Українською і там, і там «поки». А sobald — це «щойно»."
+      de: "Die Burg ist so lange zu, wie sie im Café sitzen: solange. Der Kellner beendet das Warten: bis. Hineingehen wollen sie direkt nach dem Öffnen: sobald."
+
+  - id: luecke-stadion-bruder
+    outcomes: [zwei-sichtweisen-vergleichen]
+    type: cloze
+    focus: adversativ-gegensatz
+    instruction:
+      en: "Fill in dagegen, obwohl and während, each once."
+      ru: "Впишите dagegen, obwohl и während, каждое один раз."
+      uk: "Впишіть dagegen, obwohl і während, кожне один раз."
+      de: "Ergänze dagegen, obwohl und während, jedes Wort einmal."
+    text: "{{Während}} mein Bruder laut und gesellig ist, bin ich eher still. Er geht jeden Samstag ins Stadion, ich {{dagegen}} lese lieber ein Buch. {{Obwohl}} mich Fußball langweilt, gehe ich morgen mit."
+    translation:
+      en: "While my brother is loud and sociable, I am rather quiet. He goes to the stadium every Saturday, whereas I prefer to read a book. Although football bores me, I'm going with him tomorrow."
+      ru: "Мой брат шумный и общительный, а я скорее тихий. Он каждую субботу ходит на стадион, а я предпочитаю читать. Хотя футбол наводит на меня скуку, завтра я пойду с ним."
+      uk: "Мій брат гучний і товариський, а я радше тихий. Він щосуботи ходить на стадіон, а я волію читати. Хоча футбол наганяє на мене нудьгу, завтра я піду з ним."
+    explain:
+      en: "während and dagegen only set two people side by side. In the last sentence there is an obstacle: he is bored by football and goes all the same, so obwohl. während sends the verb to the end, dagegen stands inside a main clause."
+      ru: "während и dagegen просто сопоставляют двух людей, как русское «а». В последнем предложении есть препятствие: футбол скучен, но он всё-таки идёт, поэтому obwohl. При während глагол в конце, а dagegen стоит внутри главного предложения."
+      uk: "während і dagegen просто зіставляють двох людей, як українське «а». В останньому реченні є перешкода: футбол нудний, але він усе-таки йде, тому obwohl. При während дієслово в кінці, а dagegen стоїть усередині головного речення."
+      de: "während und dagegen stellen nur zwei Personen nebeneinander. Im letzten Satz gibt es ein Hindernis: Fußball langweilt ihn, und er geht trotzdem mit, also obwohl. Bei während steht das Verb am Ende, dagegen steht im Hauptsatz."
+
+  - id: luecke-nachtticket-bedingung
+    outcomes: [reiseplan-bedingungen]
+    type: cloze
+    focus: konditional-formen
+    instruction:
+      en: "Fill in andernfalls, es sei denn and sofern, each once."
+      ru: "Впишите andernfalls, es sei denn и sofern, каждое один раз."
+      uk: "Впишіть andernfalls, es sei denn і sofern, кожне один раз."
+      de: "Ergänze andernfalls, es sei denn und sofern, jeden Ausdruck einmal."
+    text: "{{Sofern}} der Preis nicht steigt, nehmen wir den Nachtzug. Wir fahren am Freitag, {{es sei denn}}, alle Betten sind schon ausgebucht. Bitte antwortet bis morgen, {{andernfalls}} buche ich allein."
+    translation:
+      en: "Provided the price doesn't go up, we'll take the night train. We're going on Friday unless all the berths are already booked. Please answer by tomorrow, otherwise I'll book on my own."
+      ru: "Если цена не вырастет, поедем ночным поездом. Едем в пятницу, если только все спальные места уже не разобрали. Ответьте, пожалуйста, до завтра, иначе я забронирую сам."
+      uk: "Якщо ціна не зросте, поїдемо нічним потягом. Їдемо в п'ятницю, хіба що всі спальні місця вже розібрали. Дайте, будь ласка, відповідь до завтра, інакше я забронюю сам."
+    explain:
+      en: "sofern names what is needed first. es sei denn names the one case in which the plan fails, and here a main clause follows, with no extra nicht: alle Betten sind schon ausgebucht. andernfalls says what happens if nobody answers."
+      ru: "sofern называет необходимое условие. es sei denn называет единственный случай, когда план сорвётся, и здесь за ним идёт главное предложение, лишнее nicht не нужно: alle Betten sind schon ausgebucht. andernfalls говорит, что будет, если ответа не придёт."
+      uk: "sofern називає потрібну умову. es sei denn називає єдиний випадок, коли план зірветься, і тут за ним іде головне речення, зайве nicht не потрібне: alle Betten sind schon ausgebucht. andernfalls каже, що буде, якщо відповіді не надійде."
+      de: "sofern nennt, was da sein muss. es sei denn nennt den einen Fall, in dem der Plan nicht klappt, danach steht hier ein Hauptsatz, und zwar ohne ein zusätzliches nicht: alle Betten sind schon ausgebucht. andernfalls sagt, was ohne Antwort passiert."
+
+  - id: uebersetzen-worauf-wartet
+    outcomes: [reiseplan-bedingungen]
+    type: translate
+    focus: wo-da-satz
+    instruction:
+      en: "Use one word that begins with wo-. Take wissen, der Fahrer and warten."
+      ru: "Используйте одно слово, которое начинается с wo-. Возьмите wissen, der Fahrer и warten."
+      uk: "Ужийте одне слово, яке починається з wo-. Візьміть wissen, der Fahrer і warten."
+      de: "Nimm ein Wort, das mit wo- beginnt, dazu wissen, der Fahrer und warten."
+    prompt_en: "I don't know what the driver is waiting for."
+    prompt_ru: "Я не знаю, чего ждёт водитель."
+    prompt_uk: "Я не знаю, на що чекає водій."
+    answer: "Ich weiß nicht, worauf der Fahrer wartet."
+    accept:
+      - "Worauf der Fahrer wartet, weiß ich nicht."
+    key_tokens: ["worauf", "wartet"]
+    explain:
+      en: "warten needs auf, and a question about a thing makes one word of it: worauf. The question is inside another sentence, so the verb is at the end: worauf der Fahrer wartet."
+      ru: "warten употребляется с auf, и в вопросе о предмете получается одно слово: worauf. По-русски «ждать чего», без предлога. Вопрос стоит внутри другого предложения, поэтому глагол в конце: worauf der Fahrer wartet."
+      uk: "warten уживається з auf, і в запитанні про предмет виходить одне слово: worauf. Запитання стоїть усередині іншого речення, тому дієслово в кінці: worauf der Fahrer wartet."
+      de: "Zu warten gehört auf, und bei der Frage nach einer Sache wird daraus ein Wort: worauf. Die Frage steht in einem anderen Satz, deshalb kommt das Verb ans Ende: worauf der Fahrer wartet."
+
+  - id: luecke-buchhandlung-seither
+    outcomes: [veraenderung-beschreiben]
+    type: cloze
+    focus: temporal-angabe
+    instruction:
+      en: "Fill in three of these four words: damals, demnächst, innerhalb, seither."
+      ru: "Впишите три из этих четырёх слов: damals, demnächst, innerhalb, seither."
+      uk: "Впишіть три із цих чотирьох слів: damals, demnächst, innerhalb, seither."
+      de: "Ergänze drei von diesen vier Wörtern: damals, demnächst, innerhalb, seither."
+    text: "Vor fünf Jahren ist die Buchhandlung ausgezogen. {{Seither}} bleibt hier kein Geschäft lange. Der letzte Laden musste {{innerhalb}} weniger Monate wieder schließen. Aber {{demnächst}} soll ein Friseur einziehen."
+    translation:
+      en: "Five years ago the bookshop moved out. Since then no business has stayed here for long. The last shop had to close again within a few months. But a hairdresser is supposed to be moving in soon."
+      ru: "Пять лет назад книжный магазин съехал. С тех пор ни одно заведение здесь надолго не задерживается. Последний магазин закрылся всего через несколько месяцев. Но скоро сюда должна въехать парикмахерская."
+      uk: "П'ять років тому книгарня виїхала. Відтоді жоден заклад тут надовго не затримується. Остання крамниця закрилася лише за кілька місяців. Але незабаром сюди має в'їхати перукарня."
+    explain:
+      en: "The move is the starting point, and the sentence is in the present, so seither. innerhalb is followed by the genitive weniger Monate. The hairdresser is still to come: demnächst."
+      ru: "Точка отсчёта — отъезд книжного, а глагол стоит в настоящем времени, поэтому seither. После innerhalb идёт родительный падеж: weniger Monate. Парикмахерская ещё только появится: demnächst."
+      uk: "Точка відліку — від'їзд книгарні, а дієслово стоїть у теперішньому часі, тому seither. Після innerhalb іде родовий відмінок: weniger Monate. Перукарня ще тільки з'явиться: demnächst."
+      de: "Der Auszug ist der Anfang, und das Verb steht im Präsens, also seither. Nach innerhalb steht der Genitiv weniger Monate. Der Friseur kommt erst noch: demnächst."
+
+  - id: luecke-roman-werden
+    outcomes: [veraenderung-beschreiben]
+    type: cloze
+    focus: werden-funktion
+    instruction:
+      en: "Fill in geworden, worden and werden, each once."
+      ru: "Впишите geworden, worden и werden, каждое один раз."
+      uk: "Впишіть geworden, worden і werden, кожне один раз."
+      de: "Ergänze geworden, worden und werden, jedes Wort einmal."
+    text: "Aus ihrem Hobby ist ein Beruf {{geworden}}. Ihr Roman ist schon in zwölf Sprachen übersetzt {{worden}}. Im Herbst soll sogar ein Film gedreht {{werden}}."
+    translation:
+      en: "Her hobby has become a job. Her novel has already been translated into twelve languages. A film is even supposed to be made in autumn."
+      ru: "Её хобби превратилось в профессию. Её роман уже перевели на двенадцать языков. Осенью по нему должны даже снять фильм."
+      uk: "Її хобі перетворилося на професію. Її роман уже переклали дванадцятьма мовами. Восени за ним мають навіть зняти фільм."
+    explain:
+      en: "A hobby has changed into a job: geworden. The novel did not translate anything, it was translated: übersetzt worden. After the modal verb soll the infinitive stands at the end: gedreht werden."
+      ru: "Хобби превратилось в профессию: geworden. Роман сам ничего не переводил, его перевели: übersetzt worden. После модального soll в конце стоит инфинитив: gedreht werden."
+      uk: "Хобі перетворилося на професію: geworden. Роман сам нічого не перекладав, його переклали: übersetzt worden. Після модального soll у кінці стоїть інфінітив: gedreht werden."
+      de: "Ein Hobby hat sich in einen Beruf verwandelt: geworden. Der Roman hat nichts übersetzt, er ist übersetzt worden. Nach dem Modalverb soll steht am Ende der Infinitiv: gedreht werden."
+
+  - id: mc-hallenbad-duerfte
+    outcomes: [zukunftstext-verstehen]
+    type: mc
+    focus: vermutung-modal
+    instruction:
+      en: "Read the news item to the end, then choose the answer."
+      ru: "Дочитайте новость до конца и выберите ответ."
+      uk: "Дочитайте новину до кінця й виберіть відповідь."
+      de: "Lies die Nachricht bis zum Ende und wähl dann die Antwort."
+    prompt: "In der Zeitung steht: „Das Hallenbad bleibt geschlossen. Bei der letzten Prüfung wurden Schäden am Dach entdeckt. Zunächst war die Stadt davon ausgegangen, dass sie sich bis zum Herbst beheben lassen, doch damit rechnet inzwischen niemand mehr. Die Reparatur dürfte bis zum Frühjahr dauern. Die Schulen können so lange das Bad im Nachbarort benutzen, ohne dass ihnen dafür Kosten entstehen.“ Was ist richtig?"
+    options:
+      - "Das Bad öffnet wahrscheinlich erst im Frühjahr wieder."
+      - "Die Schäden am Dach sind im Herbst behoben."
+      - "Die Schulen müssen für das andere Bad bezahlen."
+    correct: 0
+    translation:
+      en: "The newspaper says: „Das Hallenbad bleibt geschlossen. Bei der letzten Prüfung wurden Schäden am Dach entdeckt. Zunächst war die Stadt davon ausgegangen, dass sie sich bis zum Herbst beheben lassen, doch damit rechnet inzwischen niemand mehr. Die Reparatur dürfte bis zum Frühjahr dauern. Die Schulen können so lange das Bad im Nachbarort benutzen, ohne dass ihnen dafür Kosten entstehen.“ What is correct?"
+      ru: "В газете написано: „Das Hallenbad bleibt geschlossen. Bei der letzten Prüfung wurden Schäden am Dach entdeckt. Zunächst war die Stadt davon ausgegangen, dass sie sich bis zum Herbst beheben lassen, doch damit rechnet inzwischen niemand mehr. Die Reparatur dürfte bis zum Frühjahr dauern. Die Schulen können so lange das Bad im Nachbarort benutzen, ohne dass ihnen dafür Kosten entstehen.“ Что верно?"
+      uk: "У газеті написано: „Das Hallenbad bleibt geschlossen. Bei der letzten Prüfung wurden Schäden am Dach entdeckt. Zunächst war die Stadt davon ausgegangen, dass sie sich bis zum Herbst beheben lassen, doch damit rechnet inzwischen niemand mehr. Die Reparatur dürfte bis zum Frühjahr dauern. Die Schulen können so lange das Bad im Nachbarort benutzen, ohne dass ihnen dafür Kosten entstehen.“ Що правильно?"
+    explain:
+      en: "Die Reparatur dürfte bis zum Frühjahr dauern is a guess: probably until spring. Autumn was only the town's first plan, and nobody expects that any more. ohne dass ihnen dafür Kosten entstehen means that the schools pay nothing."
+      ru: "Die Reparatur dürfte bis zum Frühjahr dauern — это предположение: «скорее всего, до весны». Осень была лишь первым планом города, на неё уже никто не рассчитывает. ohne dass ihnen dafür Kosten entstehen значит, что школы ничего не платят."
+      uk: "Die Reparatur dürfte bis zum Frühjahr dauern — це припущення: «найімовірніше, до весни». Осінь була лише першим планом міста, на неї вже ніхто не розраховує. ohne dass ihnen dafür Kosten entstehen означає, що школи нічого не платять."
+      de: "Die Reparatur dürfte bis zum Frühjahr dauern ist eine Vermutung: wahrscheinlich bis zum Frühjahr. Der Herbst war nur der erste Plan der Stadt, damit rechnet niemand mehr. ohne dass ihnen dafür Kosten entstehen heißt: Die Schulen bezahlen nichts."
+
+  # --- Schreiben ---
+
+  - id: schreiben-fortbildung-freitag
+    outcomes: [offizielle-nachricht-schreiben]
+    type: write
+    instruction:
+      en: "Write the message yourself; the list shows what belongs in it."
+      ru: "Напишите сообщение сами; список показывает, что в нём должно быть."
+      uk: "Напишіть повідомлення самі; список показує, що в ньому має бути."
+      de: "Schreib die Nachricht selbst; die Liste zeigt, was hineingehört."
+    prompt:
+      en: "You work in a hotel. Your manager, Frau Winter, has registered you for a training course on Thursday and Friday next week. You can only come on Thursday. Write her a message."
+      ru: "Вы работаете в гостинице. Ваша начальница, фрау Винтер, записала вас на курс повышения квалификации в четверг и пятницу на следующей неделе. Вы можете прийти только в четверг. Напишите ей сообщение."
+      uk: "Ви працюєте в готелі. Ваша керівниця, пані Вінтер, записала вас на курс підвищення кваліфікації в четвер і п'ятницю наступного тижня. Ви можете прийти лише в четвер. Напишіть їй повідомлення."
+      de: "Du arbeitest in einem Hotel. Deine Chefin, Frau Winter, hat dich für eine Fortbildung am Donnerstag und Freitag nächster Woche angemeldet. Du kannst nur am Donnerstag. Schreib ihr eine Nachricht."
+    goal:
+      en: "Frau Winter knows why Friday is not possible, what you suggest and what she has to decide."
+      ru: "Фрау Винтер знает, почему пятница не подходит, что вы предлагаете и что ей нужно решить."
+      uk: "Пані Вінтер знає, чому п'ятниця не підходить, що ви пропонуєте і що їй треба вирішити."
+      de: "Frau Winter weiß, warum der Freitag nicht geht, was du vorschlägst und was sie entscheiden muss."
+    requirements:
+      - en: "Say why you are writing, and thank her for registering you."
+        ru: "Напишите, по какому поводу вы пишете, и поблагодарите за запись на курс."
+        uk: "Напишіть, з якого приводу ви пишете, і подякуйте за запис на курс."
+        de: "Sag, warum du schreibst, und bedank dich für die Anmeldung."
+      - en: "Explain why you cannot come on Friday, with a reason in one of the forms you know: weil …, wegen …, nämlich."
+        ru: "Объясните, почему вы не можете прийти в пятницу. Причину назовите любым знакомым способом: weil …, wegen …, nämlich."
+        uk: "Поясніть, чому ви не можете прийти в п'ятницю. Причину назвіть будь-яким знайомим способом: weil …, wegen …, nämlich."
+        de: "Erklär, warum du am Freitag nicht kannst, und nenn den Grund in einer Form, die du kennst: weil …, wegen …, nämlich."
+      - en: "Suggest a solution and say what has to be sorted out."
+        ru: "Предложите решение и скажите, что для этого нужно уладить."
+        uk: "Запропонуйте рішення і скажіть, що для цього треба владнати."
+        de: "Schlag eine Lösung vor und sag, was dafür geklärt werden muss."
+      - en: "Say what will probably happen if your suggestion is not possible, and close politely."
+        ru: "Напишите, что, скорее всего, будет, если ваш вариант не подойдёт, и вежливо закончите письмо."
+        uk: "Напишіть, що, найімовірніше, буде, якщо ваш варіант не підійде, і ввічливо завершіть листа."
+        de: "Sag, was wahrscheinlich passiert, wenn dein Vorschlag nicht möglich ist, und schließ höflich."
+    min_words: 100
+    model_answer: "Sehr geehrte Frau Winter,\n\nvielen Dank, dass Sie mich für den Kurs „Umgang mit schwierigen Gästen“ angemeldet haben. Ich freue mich sehr darauf. Leider kann ich am Freitag nicht kommen, weil meine Mutter operiert wird. Ich muss sie ins Krankenhaus bringen und am Abend wieder abholen.\n\nIch möchte den Kurs trotzdem gern machen. Wäre es möglich, dass ich nur am Donnerstag teilnehme und den zweiten Teil im Frühjahr nachhole? Laut Programm wird der Kurs im April wiederholt. Es müsste nur geklärt werden, ob die Kosten dann noch einmal bezahlt werden müssen.\n\nSollte das nicht gehen, nimmt vermutlich Herr Yildiz meinen Platz. Er hat mir gesagt, dass er sich ebenfalls für das Thema interessiert.\n\nIch bitte Sie um Verständnis und um eine kurze Antwort.\n\nMit freundlichen Grüßen\nNina Sommer"
+    model_translation:
+      en: "Dear Ms Winter,\n\nThank you very much for registering me for the course “Dealing with difficult guests”. I am looking forward to it very much. Unfortunately I can't come on Friday because my mother is having an operation. I have to take her to hospital and collect her again in the evening.\n\nI would still like to do the course. Would it be possible for me to attend on Thursday only and to make up the second part in spring? According to the programme the course will be repeated in April. We would only have to find out whether the costs have to be paid again.\n\nIf that is not possible, Mr Yildiz will presumably take my place. He told me that he is interested in the subject too.\n\nI hope for your understanding and would be grateful for a short reply.\n\nYours sincerely,\nNina Sommer"
+      ru: "Уважаемая госпожа Винтер!\n\nБольшое спасибо, что записали меня на курс «Как общаться с трудными гостями». Я его очень жду. К сожалению, в пятницу я прийти не смогу, потому что моей маме делают операцию. Мне нужно отвезти её в больницу, а вечером забрать.\n\nМне всё-таки очень хочется пройти этот курс. Можно ли мне прийти только в четверг, а вторую часть пройти весной? По программе курс повторят в апреле. Нужно только выяснить, придётся ли платить за него ещё раз.\n\nЕсли это невозможно, моё место, скорее всего, займёт господин Йылдыз. Он сказал, что эта тема ему тоже интересна.\n\nНадеюсь на ваше понимание и буду благодарна за короткий ответ.\n\nС уважением,\nНина Зоммер"
+      uk: "Шановна пані Вінтер!\n\nДуже дякую, що записали мене на курс «Як спілкуватися зі складними гостями». Я дуже на нього чекаю. На жаль, у п'ятницю я прийти не зможу, бо моїй мамі роблять операцію. Мені треба відвезти її до лікарні, а ввечері забрати.\n\nМені все-таки дуже хочеться пройти цей курс. Чи можна мені прийти лише в четвер, а другу частину пройти навесні? За програмою курс повторять у квітні. Треба тільки з'ясувати, чи доведеться платити за нього ще раз.\n\nЯкщо це неможливо, моє місце, найімовірніше, займе пан Їлдиз. Він сказав, що ця тема йому теж цікава.\n\nСподіваюся на ваше розуміння і буду вдячна за коротку відповідь.\n\nЗ повагою\nНіна Зоммер"
+    explain:
+      en: "The model stays polite without apologising many times. The question with wäre es möglich leaves the decision to Frau Winter, and Laut Programm shows that Nina has already found out about April. vermutlich marks the last point as a guess, because Frau Winter decides about the place."
+      ru: "Образец остаётся вежливым без многократных извинений. Вопрос с wäre es möglich оставляет решение за фрау Винтер, а Laut Programm показывает, что про апрель Нина уже всё узнала. vermutlich говорит, что последнее — лишь предположение: место распределяет фрау Винтер."
+      uk: "Зразок лишається ввічливим без багаторазових вибачень. Запитання з wäre es möglich залишає рішення за пані Вінтер, а Laut Programm показує, що про квітень Ніна вже все з'ясувала. vermutlich каже, що останнє — лише припущення: місце розподіляє пані Вінтер."
+      de: "Der Mustertext bleibt höflich, ohne sich mehrmals zu entschuldigen. Die Frage mit wäre es möglich lässt Frau Winter die Entscheidung, und Laut Programm zeigt, dass Nina sich über April schon informiert hat. vermutlich macht aus dem letzten Punkt eine Vermutung, denn über den Platz entscheidet Frau Winter."

@@ -1,0 +1,128 @@
+# Delayed probe family 6 of 6, for the topic's listening outcome — ONE competence: hearing,
+# cold and with no transcript, which of several changes a speaker is certain of and which he or
+# she only guesses. Three parallel audio-comprehension variants, each on its own recording,
+# served in authoring order across the 2/7/21 delays.
+#
+# Each variant is a monologue on something invented (a village shop, a railway line, a firm),
+# spoken by one walk-on voice, never the cast. Each one names several things that may come, in
+# different degrees of certainty, and the question asks for one degree. The questions differ
+# (certain, probable, only a feeling), so the answer cannot be learnt as a position.
+#
+# Untagged, like the listening items of the task set: following a forecast by ear is
+# comprehension, and no registered tag names a mishearing.
+#
+# Content fresh against the task set and the practice union: no courtyard, no garden, and none
+# of the forecasts is made anywhere else in the topic.
+#
+# arming: the three detail items of the task set. The gist item is left out: saying what a
+# conversation is about is not following it to a forecast.
+topic: wandel-zukunft
+role: probe
+title:
+  en: "Delayed check — what is certain, and what is only a guess?"
+  ru: "Отложенная проверка — что известно точно, а что лишь предположение?"
+  uk: "Відкладена перевірка — що відомо точно, а що лише припущення?"
+  de: "Späte Kontrolle — was ist sicher, und was wird nur vermutet?"
+arming:
+  - b2/wandel-zukunft-aufgabe::aufgabe-wann-fertig
+  - b2/wandel-zukunft-aufgabe::aufgabe-strasse-vor-vierzig-jahren
+  - b2/wandel-zukunft-aufgabe::aufgabe-was-ist-fuer-timo-sicher
+items:
+  - id: variant-a
+    outcomes: [veraenderungsgespraech-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A man talks about his village. Listen for what he is certain of, then choose the answer."
+      ru: "Мужчина рассказывает о своей деревне. Послушайте, в чём он уверен, и выберите ответ."
+      uk: "Чоловік розповідає про своє село. Послухайте, у чому він упевнений, і виберіть відповідь."
+      de: "Ein Mann erzählt von seinem Dorf. Hör darauf, wobei er sich sicher ist, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "In unserem Dorf hat vor zwei Jahren der letzte Laden zugemacht. Seither steht das Haus leer." }
+        - { speaker: "Mann", text: "Mein Nachbar erzählt jedem, dass da eine Kneipe reinkommt. Na ja. Er kennt jemanden, der jemanden kennt. Das glaube ich erst, wenn ich dort mein erstes Bier trinke." }
+        - { speaker: "Mann", text: "Aber eine Arztpraxis kommt, und zwar ganz sicher. Im März zieht die Ärztin ein, gestern hat sie sich schon vorgestellt." }
+        - { speaker: "Mann", text: "Und vielleicht fährt irgendwann auch abends wieder ein Bus. Man wird ja noch träumen dürfen." }
+    recording: ls-probe-wandel-zukunft-hoeren-01
+    question: "Womit kann das Dorf nach Meinung des Mannes fest rechnen?"
+    options:
+      - "mit einer Kneipe"
+      - "mit einem neuen Laden"
+      - "mit einer Arztpraxis"
+      - "mit einem Bus am Abend"
+    correct: 2
+    translation:
+      en: "What can the village count on, in the man's opinion?"
+      ru: "На что деревня, по мнению мужчины, может твёрдо рассчитывать?"
+      uk: "На що село, на думку чоловіка, може твердо розраховувати?"
+    explain:
+      en: "„Aber eine Arztpraxis kommt, und zwar ganz sicher.“ The doctor has already introduced herself. The pub is only the neighbour's story, and he does not believe it. The shop has closed, and the evening bus is a dream: vielleicht, irgendwann."
+      ru: "„Aber eine Arztpraxis kommt, und zwar ganz sicher.“ Врач уже приходила знакомиться. О баре рассказывает сосед, и мужчина ему не верит. Магазин закрылся, а вечерний автобус — только мечта: vielleicht, irgendwann."
+      uk: "„Aber eine Arztpraxis kommt, und zwar ganz sicher.“ Лікарка вже приходила знайомитися. Про бар розповідає сусід, і чоловік йому не вірить. Крамниця закрилася, а вечірній автобус — лише мрія: vielleicht, irgendwann."
+      de: "„Aber eine Arztpraxis kommt, und zwar ganz sicher.“ Die Ärztin hat sich schon vorgestellt. Die Kneipe ist nur eine Geschichte des Nachbarn, und die glaubt er nicht. Der Laden hat zugemacht, und der Bus am Abend ist ein Traum: vielleicht, irgendwann."
+
+  - id: variant-b
+    outcomes: [veraenderungsgespraech-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A woman talks about an old railway line. Listen for what she expects to happen to the station, then choose the answer."
+      ru: "Женщина рассказывает о старой железной дороге. Послушайте, что, по её мнению, будет с вокзалом, и выберите ответ."
+      uk: "Жінка розповідає про стару залізницю. Послухайте, що, на її думку, буде з вокзалом, і виберіть відповідь."
+      de: "Eine Frau erzählt von einer alten Bahnlinie. Hör darauf, was sie für den Bahnhof erwartet, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Hinter unserem Haus liegt eine alte Bahnlinie. Seit dreißig Jahren fährt dort kein Zug mehr." }
+        - { speaker: "Frau", text: "Im Sommer wird endlich ein Radweg daraus, die Arbeiten haben letzte Woche angefangen. Darauf freue ich mich sehr." }
+        - { speaker: "Frau", text: "Und der alte Bahnhof? Die Gemeinde hätte dort gern ein Restaurant. Das wird wohl nichts, sie sucht schon seit Jahren jemanden, der das machen will." }
+        - { speaker: "Frau", text: "Vermutlich wird der Bahnhof nächstes Jahr abgerissen. Schade! Der Wartesaal war früher einmal richtig schön." }
+    recording: ls-probe-wandel-zukunft-hoeren-02
+    question: "Was passiert nach Meinung der Frau wahrscheinlich mit dem alten Bahnhof?"
+    options:
+      - "Er wird abgerissen."
+      - "Er wird ein Restaurant."
+      - "Er wird Teil des Radwegs."
+      - "Er wird renoviert, damit dort wieder Züge halten."
+    correct: 0
+    translation:
+      en: "What will probably happen to the old station, in the woman's opinion?"
+      ru: "Что, по мнению женщины, скорее всего, будет со старым вокзалом?"
+      uk: "Що, на думку жінки, найімовірніше, буде зі старим вокзалом?"
+    explain:
+      en: "„Vermutlich wird der Bahnhof nächstes Jahr abgerissen.“ The restaurant is what the local council would like, but she says: „Das wird wohl nichts.“ The cycle path is certain, only it takes the place of the railway line, not of the station."
+      ru: "„Vermutlich wird der Bahnhof nächstes Jahr abgerissen.“ Ресторана хотели бы местные власти, но она говорит: „Das wird wohl nichts.“ Велодорожка будет точно, но на месте железной дороги, а не вокзала."
+      uk: "„Vermutlich wird der Bahnhof nächstes Jahr abgerissen.“ Ресторану хотіла б місцева влада, але вона каже: „Das wird wohl nichts.“ Велодоріжка буде точно, але на місці залізниці, а не вокзалу."
+      de: "„Vermutlich wird der Bahnhof nächstes Jahr abgerissen.“ Ein Restaurant wünscht sich die Gemeinde, aber die Frau sagt: „Das wird wohl nichts.“ Der Radweg ist sicher, er kommt aber auf die Bahnlinie und nicht an die Stelle des Bahnhofs."
+
+  - id: variant-c
+    outcomes: [veraenderungsgespraech-verstehen]
+    type: audio-comprehension
+    instruction:
+      en: "A colleague talks about changes in his firm. Listen for what is only his own feeling, then choose the answer."
+      ru: "Коллега рассказывает о переменах в фирме. Послушайте, что из этого лишь его ощущение, и выберите ответ."
+      uk: "Колега розповідає про зміни у фірмі. Послухайте, що з цього лише його відчуття, і виберіть відповідь."
+      de: "Ein Kollege erzählt von Veränderungen in seiner Firma. Hör darauf, was nur sein eigenes Gefühl ist, und wähl dann die Antwort."
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Kollege", text: "Digitalisierung, das heißt bei uns in der Firma: Ab Januar gibt es kein Papier mehr, nicht mal für den Urlaubsantrag. Das ist beschlossen." }
+        - { speaker: "Kollege", text: "Manche Kollegen haben Angst, dass sie uns dann nicht mehr brauchen. Das halte ich für falsch. Unsere Arbeit wird anders, aber bestimmt nicht weniger." }
+        - { speaker: "Kollege", text: "Was ich mir aber vorstellen kann: dass die Firma unser großes Büro aufgibt. Die Hälfte der Tische steht ja seit Monaten leer." }
+        - { speaker: "Kollege", text: "Gesagt hat das keiner. Das ist nur so ein Gefühl von mir." }
+    recording: ls-probe-wandel-zukunft-hoeren-03
+    question: "Was vermutet der Kollege nur?"
+    options:
+      - "Ab Januar gibt es in der Firma kein Papier mehr."
+      - "Die Firma braucht bald keine Mitarbeiter mehr."
+      - "Im Büro werden neue Tische aufgestellt."
+      - "Die Firma wird das große Büro aufgeben."
+    correct: 3
+    translation:
+      en: "What is only a guess of the colleague's?"
+      ru: "Что коллега лишь предполагает?"
+      uk: "Що колега лише припускає?"
+    explain:
+      en: "„Was ich mir aber vorstellen kann: dass die Firma unser großes Büro aufgibt … Das ist nur so ein Gefühl von mir.“ The end of paper has been decided. That nobody will be needed is what other colleagues fear, and he thinks it is wrong."
+      ru: "„Was ich mir aber vorstellen kann: dass die Firma unser großes Büro aufgibt … Das ist nur so ein Gefühl von mir.“ Отказ от бумаги уже решён. А того, что сотрудники станут не нужны, боятся другие, сам он считает это неверным."
+      uk: "„Was ich mir aber vorstellen kann: dass die Firma unser großes Büro aufgibt … Das ist nur so ein Gefühl von mir.“ Відмову від паперу вже вирішено. А того, що працівники стануть непотрібні, бояться інші, сам він вважає це хибним."
+      de: "„Was ich mir aber vorstellen kann: dass die Firma unser großes Büro aufgibt … Das ist nur so ein Gefühl von mir.“ Dass es kein Papier mehr gibt, ist beschlossen. Dass man die Mitarbeiter nicht mehr braucht, fürchten andere, und er hält es für falsch."

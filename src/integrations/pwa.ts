@@ -39,7 +39,7 @@ export function webManifest(base: string) {
   return {
     name: 'Deutsch-Atlas',
     short_name: 'Deutsch-Atlas',
-    description: 'Ein interaktives Lehrbuch für Deutsch — A1 bis B1, B2 im Aufbau.',
+    description: 'Ein interaktives Lehrbuch für Deutsch — A1 bis B2.',
     lang: 'de',
     start_url: base,
     scope: base,

@@ -1065,6 +1065,23 @@ units:
         item_types: [audio-comprehension]
         questions: 4
         context_sound: "kleiner Vereinsraum am Abend, leises Raumgeräusch"
+  # The longest dialogue of the B2 path so far, 374 words, so the window reaches 200 seconds.
+  - unit: wandel-zukunft
+    level: B2
+    artifacts:
+      - id: ls-wandel-zukunft-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Ein Samstag im Frühling, Frau Kern und Timo sitzen im Hof neben dem Gerüst. Das Haus bekommt neue Fenster; die Verwaltung sagt Ende April, Timo rechnet eher mit Mai. Frau Kern erzählt, wie es vor vierzig Jahren war, als sie einzog: Kohle im Hof, Eis an den Fenstern, auf der Straße kaum Autos, aber viele Geschäfte. Sobald das Gerüst weg ist, werden sechs Hochbeete gebaut; dass die Tomaten etwas werden, glaubt sie nicht, dafür ist es zu dunkel. Timo weiß von einem Kunden, dass im Herbst Bäume in die Straße kommen, das ist sicher; dass dort einmal keine Autos mehr fahren, hält er nur für möglich, sie gar nicht. Früher hielt sie Herrn Hansen für einen Fahrraddieb, heute kocht sie ihm samstags Kaffee. Im Sommer kommt ihre Tochter"
+        outcomes: [veraenderungsgespraech-verstehen]
+        required_vocabulary: [Gerüst, Fenster, April, Mai, vierzig, Kohle, Eis, Fahrraddach, Straße, Schuster, Fischladen, Wurst, Hochbeete, Tomaten, dunkel, Salat, Herbst, Bäume, sicher, vielleicht, Busse, Schatten, Sommer, Tochter]
+        grammar_target: "werden in drei Verwendungen (jetzt wird der Hof grün · werden hier sechs Hochbeete gebaut · Die wird den Hof nicht wiedererkennen); aus etwas werden (Aus den Tomaten wohl nicht); da, wo (Da, wo jetzt das Fahrraddach ist, lag die Kohle); dürfte als Vermutung, nur zum Verstehen (Das dürfte eher Mai werden)"
+        duration_seconds: { min: 140, max: 200 }
+        speakers: { min: 2, max: 2 }
+        register: "umgangssprachlich, höflich; beide sagen Sie"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "Innenhof am milden Frühlingsvormittag, ein paar Spatzen, ferne Straße"
 collections:
   # The A2 Hören practice sets. One recording per script: Teil 1 and Teil 3 ask one question each,
   # Teil 2 and Teil 4 ask five about one conversation. The duration window is the script's word
@@ -2810,3 +2827,95 @@ collections:
         item_types: [audio-comprehension]
         questions: 1
         context_sound: "ruhiges Treppenhaus, leicht hallend"
+  # One speaker each; the three scripts have 78, 72 and 81 words.
+  - collection: probe-wandel-zukunft-hoeren
+    level: B2
+    artifacts:
+      - id: ls-probe-wandel-zukunft-hoeren-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Ein Mann erzählt von dem Laden in seinem Dorf, der vor zwei Jahren zugemacht hat und seither leer steht. Sein Nachbar erzählt von einer Kneipe, das glaubt er nicht. Eine Arztpraxis kommt ganz sicher, die Ärztin zieht im März ein. Auf einen Bus am Abend hofft er nur"
+        outcomes: [veraenderungsgespraech-verstehen]
+        required_vocabulary: [Dorf, Laden, zugemacht, leer, Nachbar, Kneipe, Arztpraxis, März, Ärztin, Bus, abends]
+        grammar_target: "Zeitangaben (vor zwei Jahren · seither); Grade der Sicherheit (ganz sicher · vielleicht irgendwann)"
+        duration_seconds: { min: 25, max: 55 }
+        speakers: { min: 1, max: 1 }
+        register: "umgangssprachlich, neutral"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhige Dorfstraße am Nachmittag, leichter Wind"
+      - id: ls-probe-wandel-zukunft-hoeren-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Eine Frau erzählt von der alten Bahnlinie hinter ihrem Haus: Seit dreißig Jahren fährt kein Zug mehr, im Sommer wird die Strecke zum Radweg. Für den alten Bahnhof wünscht sich die Gemeinde ein Restaurant, aber daran glaubt die Frau nicht; sie rechnet damit, dass er abgerissen wird"
+        outcomes: [veraenderungsgespraech-verstehen]
+        required_vocabulary: [Bahnlinie, dreißig, Zug, Sommer, Radweg, Bahnhof, Gemeinde, Restaurant, abgerissen, nächstes Jahr]
+        grammar_target: "aus etwas wird etwas (Im Sommer wird endlich ein Radweg daraus · Das wird wohl nichts); werden + Partizip II mit vermutlich (Vermutlich wird der Bahnhof nächstes Jahr abgerissen)"
+        duration_seconds: { min: 25, max: 55 }
+        speakers: { min: 1, max: 1 }
+        register: "umgangssprachlich, neutral"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiger Garten am Ortsrand, leichter Wind"
+      - id: ls-probe-wandel-zukunft-hoeren-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Ein Kollege erzählt von der Digitalisierung in seiner Firma. Dass es ab Januar kein Papier mehr gibt, ist beschlossen. Dass man die Mitarbeiter danach nicht mehr braucht, wie einige fürchten, hält er für falsch. Dass die Firma das große Büro aufgibt, kann er sich vorstellen, aber das ist nur sein Gefühl"
+        outcomes: [veraenderungsgespraech-verstehen]
+        required_vocabulary: [Firma, Digitalisierung, Januar, Papier, beschlossen, Kollegen, brauchen, Büro, Tische, leer, Gefühl]
+        grammar_target: "Grade der Sicherheit (bestimmt nicht weniger · Das ist nur so ein Gefühl von mir); werden als Vollverb (Unsere Arbeit wird anders)"
+        duration_seconds: { min: 25, max: 55 }
+        speakers: { min: 1, max: 1 }
+        register: "umgangssprachlich, neutral"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges, halb leeres Büro, leises Raumgeräusch"
+  # Three short pieces, 60 to 75 words, one or two speakers.
+  - collection: checkpoint-b2
+    level: B2
+    artifacts:
+      - id: ls-checkpoint-b2-01
+        serves: [hoeren-kantine-geruecht]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Kollegen sprechen über die Kantine. Der Fahrer erzählt, sie solle im Mai zumachen. Frau Berg hat gesagt, das stimme nicht: Die Küche werde zwei Wochen renoviert, danach gehe es weiter, und das Essen werde nicht teurer"
+        outcomes: [weitergegebenes-verstehen]
+        required_vocabulary: [Kantine, Fahrer, zumachen, Mai, Frau Berg, Küche, renoviert, zwei Wochen, teurer, Brote]
+        grammar_target: "sollen zur Weitergabe eines Gerüchts (Sie soll sogar schon im Mai zumachen); Konjunktiv I (Die Küche werde im Mai renoviert · Danach gehe es ganz normal weiter)"
+        duration_seconds: { min: 28, max: 55 }
+        speakers: { min: 2, max: 2 }
+        register: "umgangssprachlich, kollegial"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiger Büroflur, leises Raumgeräusch"
+      - id: ls-checkpoint-b2-02
+        serves: [hoeren-klapprad-urteil]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Ein Mann erzählt einer Bekannten von seinem neuen Klapprad. Es ist schön, aber schwerer als gedacht; am meisten ärgert ihn, dass es sich nicht so schnell zusammenklappen lässt, wie die Anzeige versprochen hat. Zurückschicken will er es nicht, denn für den Preis findet er kein besseres"
+        outcomes: [kauf-und-urteil-verstehen]
+        required_vocabulary: [Klapprad, schwerer, ärgert, zusammenklappen, Anzeige, Zug, schick, Preis, früher]
+        grammar_target: "sich lassen + Infinitiv (Es lässt sich nicht so schnell zusammenklappen); Vergleich mit Nebensatz (schwerer, als ich dachte)"
+        duration_seconds: { min: 28, max: 55 }
+        speakers: { min: 2, max: 2 }
+        register: "umgangssprachlich, du"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiger Bahnsteig am frühen Morgen, leichter Wind"
+      - id: ls-checkpoint-b2-03
+        serves: [hoeren-autofahrt-sohn]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Eine Frau ist nach zwanzig Jahren wieder Auto gefahren. Alle dachten, sie hätte Angst vor der Autobahn, aber das ging gut. Schlimm war, dass ihr Sohn schwieg, als wäre er enttäuscht. Erst zu Hause hat er gesagt, dass er Kopfschmerzen hatte und sie nicht stören wollte"
+        outcomes: [gefuehlsbericht-verstehen]
+        required_vocabulary: [zwanzig Jahren, Auto, Autobahn, Angst, Sohn, enttäuscht, Kopfschmerzen, stören, gefragt]
+        grammar_target: "irrealer Vergleich (als wäre er enttäuscht von mir); irrealer Wunsch in der Vergangenheit (Hätte ich ihn bloß gleich gefragt!)"
+        duration_seconds: { min: 25, max: 50 }
+        speakers: { min: 1, max: 1 }
+        register: "umgangssprachlich, neutral"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: "ruhiges Wohnzimmer am Abend, leises Raumgeräusch"
