@@ -301,6 +301,22 @@ def test_the_parts_of_a_long_line_are_one_take_with_a_pause_between_them(
     assert abs(samples[2399 : 2400 + pause + 1]).max() == 0.0
 
 
+def test_the_parts_of_a_line_are_brought_to_one_level() -> None:
+    np = pytest.importorskip("numpy")
+    from listening_studio.generative.qwen_designed import match_levels, speech_level
+
+    loud = np.full(2400, 0.4, dtype=np.float32)
+    quiet = np.concatenate([np.zeros(960), np.full(1440, 0.2)]).astype(np.float32)
+    matched = match_levels([loud, quiet], 24000)
+    first, second = (speech_level(take, 24000) for take in matched)
+    assert first == pytest.approx(second, rel=1e-4)
+    assert 0.2 < first < 0.4
+    assert all(take.dtype == np.float32 and np.abs(take).max() <= 0.99 for take in matched)
+    peaky = np.full(2400, 0.05, dtype=np.float32)
+    peaky[0] = 0.9
+    assert np.abs(match_levels([loud, peaky], 24000)[1]).max() <= 0.99
+
+
 # -- the render ---------------------------------------------------------------
 
 

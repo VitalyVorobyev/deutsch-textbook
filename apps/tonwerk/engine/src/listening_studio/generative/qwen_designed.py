@@ -111,6 +111,36 @@ def take_texts(text: str) -> list[str]:
     return parts
 
 
+def speech_level(take: Any, rate: int) -> float:
+    """The RMS of a take's speech: of its 20 ms frames within 25 dB of the loudest one."""
+
+    import numpy as np
+
+    size = rate // 50
+    frames = take[: len(take) // size * size].reshape(-1, size).astype(np.float64)
+    power = (frames**2).mean(axis=1)
+    return float(np.sqrt(power[power > power.max() * 10**-2.5].mean())) if power.any() else 0.0
+
+
+def match_levels(takes: list[Any], rate: int) -> list[Any]:
+    """The parts of one line at one loudness, that of all of them together, without clipping.
+
+    Two takes of one voice can differ by several decibels, which a listener hears as the speaker
+    stepping back in the middle of a line.
+    """
+
+    import numpy as np
+
+    levels = [speech_level(take, rate) for take in takes]
+    if not all(levels):
+        return takes
+    target = speech_level(np.concatenate(takes), rate)
+    return [
+        take * take.dtype.type(min(target / level, 0.99 / float(np.abs(take).max())))
+        for take, level in zip(takes, levels)
+    ]
+
+
 class QwenDesignedClone:
     """Cloned speech from a designed synthetic reference held in app data."""
 
@@ -193,7 +223,7 @@ class QwenDesignedClone:
             fade = np.linspace(0.0, 1.0, int(rate * JOIN_FADE_S), dtype=audio.dtype)
             pause = np.zeros(int(rate * SENTENCE_PAUSE_S), dtype=audio.dtype)
             joined: list[Any] = []
-            for index, take in enumerate(takes):
+            for index, take in enumerate(match_levels(takes, rate)):
                 take = take.copy()
                 if index:
                     take[: len(fade)] *= fade
