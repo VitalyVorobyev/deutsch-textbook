@@ -23,11 +23,12 @@ from __future__ import annotations
 import json
 import subprocess
 import tempfile
+from functools import partial
 from pathlib import Path
 from typing import Any, Callable, Mapping
 
 from ..domain import QAReport
-from ..qa import check_units
+from ..qa import Window, check_units
 from ..scene.model import AmbienceEntry, Scene, SfxEntry
 from ..dsp.chains import clamp
 from ..soundscape import (
@@ -49,6 +50,10 @@ RUNTIME_MISSING = "runtime-missing"
 
 Transcriber = Callable[[Path], str]
 
+#: How far a window of the second look at the finished file reaches into the pauses around its
+#: line. It stops at the neighbouring line, however short the pause.
+WINDOW_MARGIN_MS = 250
+
 
 def _slice(source: Path, target: Path, start_ms: int, end_ms: int) -> None:
     """One utterance cut out of the QA derivative, at the QA format.
@@ -67,6 +72,26 @@ def _slice(source: Path, target: Path, start_ms: int, end_ms: int) -> None:
         ],
         check=True,
     )
+
+
+def _finished_windows(
+    finished: Path, timing: list[dict[str, Any]], work: Path, transcribe_fn: Transcriber
+) -> dict[str, Window]:
+    """Each line's own stretch of the published encode, transcribed on its own."""
+
+    rows = sorted(timing, key=lambda row: int(row["start_ms"]))
+    heard: dict[str, Window] = {}
+    for index, row in enumerate(rows):
+        start = int(row["start_ms"]) - WINDOW_MARGIN_MS
+        start = max(start, int(rows[index - 1]["end_ms"]) if index else 0)
+        end = int(row["end_ms"]) + WINDOW_MARGIN_MS
+        if index + 1 < len(rows):
+            end = min(end, int(rows[index + 1]["start_ms"]))
+        unit_id = str(row["utterance_id"])
+        target = work / f"window-{unit_id}.wav"
+        _slice(finished, target, start, end)
+        heard[unit_id] = (transcribe_fn(target), start, end)
+    return heard
 
 
 def scene_soundscape(scene: Scene, render: Mapping[str, Any], directory: Path) -> SoundscapeReport:
@@ -200,12 +225,21 @@ def scene_qa(
             slices[str(row["utterance_id"])] = target
         transcripts = {unit_id: transcribe_fn(path) for unit_id, path in slices.items()}
         full_transcript = transcribe_fn(qa_wav)
+        finished = directory / "publish.mp3"
+        # A second look needs the finished file and a cue for every line of the script; without
+        # them the whole-file transcript decides alone.
+        cued = finished.exists() and {str(row["utterance_id"]) for row in timing} == {
+            utterance.id for utterance in scene.script
+        }
         report: QAReport = check_units(
             expected,
             transcripts,
             vocabulary=scene.brief.vocabulary if scene.brief else (),
             grammar_target=scene.brief.grammar_target if scene.brief else None,
             full_transcript=full_transcript,
+            windows=partial(_finished_windows, finished, timing, work, transcribe_fn)
+            if cued
+            else None,
         )
         identity = _speaker_section(scene, slices, embedding_backend, speaker_qa)
 
@@ -216,7 +250,9 @@ def scene_qa(
         "passed": report.passed and not soundscape.bed_missing,
         "scene_sha256": render.get("scene_sha256"),
         "variant": render.get("variant"),
-        "transcripts": report.model_dump(mode="json"),
+        "transcripts": report.model_dump(
+            mode="json", exclude={"windowed"} if report.windowed is None else None
+        ),
         "speaker_qa": identity,
         "soundscape": soundscape.model_dump(mode="json"),
         "timing": timing,

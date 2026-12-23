@@ -8,9 +8,9 @@ registration's best-effort reference transcript all use.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Mapping, Sequence
+from typing import Callable, Mapping, Sequence
 
-from .domain import LineQA, QAReport, normalized_words, word_error_rate
+from .domain import LineQA, QAReport, WindowQA, normalized_words, word_error_rate
 from .generative.locks import locked_snapshot
 
 #: A line may mishear this fraction of its words, or one word, whichever is more forgiving. The
@@ -25,6 +25,45 @@ FULL_WER_LIMIT = 0.08
 #: Negation and numbers, plus whatever the brief declared as its own vocabulary.
 ALWAYS_PROTECTED = {"nicht", "nichts", "nie", "kein", "keine", "keinen"}
 
+#: What one window of the finished file gave: the transcript, and where the window starts and ends.
+Window = tuple[str, int, int]
+
+
+def words_only_left_out(expected: str, heard: str) -> bool:
+    """Whether `heard` is `expected` with words missing: nothing added, changed or reordered."""
+
+    rest = iter(normalized_words(expected))
+    return all(word in rest for word in normalized_words(heard))
+
+
+def check_line(unit_id: str, want: str, actual: str, protected: set[str]) -> LineQA:
+    """The threshold one line is held to."""
+
+    wer = word_error_rate(want, actual)
+    actual_words = set(normalized_words(actual))
+    # The word boundary is the ASR's guess here as in `word_error_rate`: a take said from
+    # `so dass` came back `sodass`, and one said from `sodass` came back `so dass`. When the
+    # two sequences are the same letters, no protected word can be missing from the speech.
+    same_letters = "".join(normalized_words(want)) == "".join(normalized_words(actual))
+    missing = sorted(
+        word
+        for word in protected
+        if word in normalized_words(want) and word not in actual_words and not same_letters
+    )
+    passed = (
+        bool(actual.strip())
+        and (wer <= LINE_WER_LIMIT or len(normalized_words(want)) * wer <= 1)
+        and not missing
+    )
+    return LineQA(
+        line_id=unit_id,
+        expected=want,
+        transcript=actual,
+        wer=wer,
+        passed=passed,
+        missing_protected=missing,
+    )
+
 
 def check_units(
     expected: Sequence[tuple[str, str]],
@@ -33,10 +72,17 @@ def check_units(
     vocabulary: Sequence[str] = (),
     grammar_target: str | None = None,
     full_transcript: str | None = None,
+    windows: Callable[[], Mapping[str, Window]] | None = None,
 ) -> QAReport:
     """Score one transcript per unit of speech, plus one for the whole recording.
 
     A "unit" is one utterance of a scene: its id and the text it was asked to say.
+
+    Whisper sometimes returns only the first of two near-identical sentences for a whole file.
+    So when every line has passed and the whole-file transcript is the script with words left
+    out, `windows` is asked to hear the finished file again one line at a time, and the
+    whole-file check passes only if every window passes. A word added or changed in the
+    whole-file transcript fails without that second look.
     """
 
     lines: list[LineQA] = []
@@ -49,36 +95,12 @@ def check_units(
         protected.update(normalized_words(grammar_target))
     for unit_id, want in expected:
         actual = transcripts.get(unit_id, "")
-        wer = word_error_rate(want, actual)
-        actual_words = set(normalized_words(actual))
-        # The word boundary is the ASR's guess here as in `word_error_rate`: a take said from
-        # `so dass` came back `sodass`, and one said from `sodass` came back `so dass`. When the
-        # two sequences are the same letters, no protected word can be missing from the speech.
-        same_letters = "".join(normalized_words(want)) == "".join(normalized_words(actual))
-        if not same_letters:
+        line = check_line(unit_id, want, actual, protected)
+        if "".join(normalized_words(want)) != "".join(normalized_words(actual)):
             in_differing_lines.update(normalized_words(want))
-        unit_protected = sorted(
-            word
-            for word in protected
-            if word in normalized_words(want) and word not in actual_words and not same_letters
-        )
-        passed = (
-            bool(actual.strip())
-            and (wer <= LINE_WER_LIMIT or len(normalized_words(want)) * wer <= 1)
-            and not unit_protected
-        )
-        if not passed:
+        if not line.passed:
             failures.append(f"{unit_id}: transcription mismatch")
-        lines.append(
-            LineQA(
-                line_id=unit_id,
-                expected=want,
-                transcript=actual,
-                wer=wer,
-                passed=passed,
-                missing_protected=unit_protected,
-            )
-        )
+        lines.append(line)
     expected_full = " ".join(want for _, want in expected)
     protected.update(
         word
@@ -98,13 +120,39 @@ def check_units(
     )
     if missing_full:
         failures.append("full audio is missing protected tokens: " + ", ".join(missing_full))
+    warnings: list[str] = []
+    windowed: list[WindowQA] | None = None
+    if (
+        failures
+        and windows is not None
+        and lines
+        and all(line.passed for line in lines)
+        and words_only_left_out(expected_full, actual_full)
+    ):
+        heard = windows()
+        windowed = []
+        for unit_id, want in expected:
+            transcript, start_ms, end_ms = heard.get(unit_id, ("", 0, 0))
+            # `protected` now also holds the numbers and negations the whole-file check guards.
+            line = check_line(unit_id, want, transcript, protected)
+            windowed.append(WindowQA(**line.model_dump(), start_ms=start_ms, end_ms=end_ms))
+        unheard = [window.line_id for window in windowed if not window.passed]
+        if unheard:
+            failures += [f"{unit_id}: not heard in the finished file" for unit_id in unheard]
+        else:
+            warnings.append(
+                "the whole-file transcript left words out "
+                f"({'; '.join(failures)}); every line was heard again in the finished file"
+            )
+            failures = []
     return QAReport(
         full_transcript=actual_full,
         full_wer=full_wer,
         lines=lines,
         failures=failures,
-        warnings=[],
+        warnings=warnings,
         passed=not failures,
+        windowed=windowed,
     )
 
 
