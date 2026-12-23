@@ -155,9 +155,11 @@ ledger stays the approval source of truth, and a pass never writes an `owner-rev
 
 | Level | Topics | Pass |
 | --- | ---: | --- |
-| A1 | 12 | complete |
+| A1 | 13 | complete |
 | A2 | 25 | complete |
 | B1 | 20 | complete |
+
+The B2 units were each reviewed independently before shipping.
 
 An empty derived findings queue is never the stop condition: the A1 and A2 waves each found
 material defects that no instrument could see. **Five or more sets on one topic** is a review

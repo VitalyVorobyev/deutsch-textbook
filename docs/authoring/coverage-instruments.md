@@ -59,7 +59,7 @@ nobody thought of is absent from both and the figure reads 100% anyway. This ins
 list against published standards.
 
 ```
-bun scripts/structures.ts A1 A2 B2 [--unclaimed-only] [--beyond]
+bun scripts/structures.ts <A1|A2|B1|B2> [--unclaimed-only] [--beyond]
 ```
 
 `data/strukturenlisten/<source-id>.yaml` holds one file per **source document** — structure labels
@@ -109,8 +109,8 @@ the report prints each level's median and every row is read against it.
 `tests/grammar-depth.test.ts` ratchets today's measured medians and tail counts, which may only
 improve; a failure means practice was removed or a tag was added without practice to pay for it.
 
-Today, median teaching items per confusion **A1 14 · A2 9 · B1 9**, production **9 · 6 · 7**; tags
-at ≤3 items 4 · 1 · 0, tags in a single file 4 · 2 · 0; no inventory structure lacks a delayed
+Today, median teaching items per confusion **A1 14 · A2 9 · B1 9**, production **10 · 6 · 7**; tags
+at ≤3 items 4 · 1 · 0, tags in a single file 4 · 1 · 0; no inventory structure lacks a delayed
 probe. **Breadth work can pay depth debt**: choose a new topic's focus tags from `--thin` rather
 than from its vocabulary.
 
@@ -139,16 +139,7 @@ of the three that survives a light inflection fold is **ahead of the learner**. 
 stripped here while `taughtSurface()` strips only `<En>`/`<Ru>`. The detailed report lists the
 distinct ahead tokens per section — the words to gloss, move into the deck, or cut.
 
-Level medians (`bun scripts/comprehensibility.ts --rank`):
-
-| level | ahead/100 (article+reading) | mean words/sentence | Nebensatz/sentence | max terminology/100 |
-| --- | ---: | ---: | ---: | ---: |
-| A1 | 6.9 | 7.4 | 0.01 | 3.26 |
-| A2 | 5.6 | 8.4 | 0.11 | 5.24 |
-| B1 | 3.8 | 11.2 | 0.28 | 4.76 |
-
-Sentence length and subordination rise across the levels and load does not, which is the shape a
-spine should have; A1 reads highest because the first topics have almost no prior surface.
+Level medians: `bun scripts/comprehensibility.ts --rank`.
 
 **What the numbers cannot support.** The method is generous — it under-reports load rather than
 inventing it — and four false-positive classes are known, none worth chasing until the ranking is

@@ -19,10 +19,10 @@ Counts are `bun run muster:coverage`.
 
 | Suggested | Stands | Where |
 | --- | --- | --- |
-| Verb forms | shipped | Formen cards: 193 verbs, Präsens, Präteritum and Perfekt typed part by part |
-| Article and plural | shipped | word cards grade the article; Formen cards for 955 nouns |
-| Rektion | shipped to B1 | 129 Muster entries; every A1–B1 word that governs a preposition has one (113 of 135 with B2, which has no entries yet) |
-| Redemittel | shipped | 55 entries, one or more for each of the 41 DTZ Handlungen |
+| Verb forms | shipped | Formen cards: verbs, Präsens, Präteritum and Perfekt typed part by part |
+| Article and plural | shipped | word cards grade the article; Formen cards for nouns |
+| Rektion | shipped to B1 | Muster entries; every A1–B1 word that governs a preposition has one, and most B2 words do not yet |
+| Redemittel | shipped | Muster entries, one or more for each of the 41 DTZ Handlungen |
 | Kollokationen | shipped | 113 entries; no outside list exists to divide by, so growth is authoring judgement |
 | Prepositions, declension, word order | shipped as exercises; cards decided | items carry the confusion's focus tag, and mixed training serves the weak tags first (`src/lib/weakness.ts`); endings and prepositions are Muster kinds ([ADR 0034](../adrs/0034-endings-and-prepositions-are-muster-kinds.md)), and word order is trained by Umformung |
 | Sentence transformation | shipped | Umformung cards: 27 entries, the clause after the connector typed ([ADR 0033](../adrs/0033-a-sentence-transformation-is-a-muster-kind.md)) |

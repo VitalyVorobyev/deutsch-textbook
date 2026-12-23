@@ -7,7 +7,7 @@ The desktop shell and the learner store. The format and the ID rule are in the [
   and reported on `/konto` (`legacy_webkit_container`, `src-tauri/src/main.rs`); what the
   learner should do about it is undecided, and merging two histories must never be automatic.
 - **P30-1 · A card grade rewrites the whole `cards` blob** (~784 KB), because progress lives under
-  six keys. Per-record keys would touch every read path, the snapshot format and sync — worth it
+  nine keys. Per-record keys would touch every read path, the snapshot format and sync — worth it
   only if measured write latency says so.
 - **P30-2 · `scheduleAutoSync()` fires once per queued waiter, not once per commit.** The debounce
   absorbs it; move the call to the batch boundary.

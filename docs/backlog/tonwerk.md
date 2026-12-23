@@ -92,3 +92,8 @@ character records
 - **TON-14 · Hörprobe shows only recordings with two or more speakers**, so an audio guide or an
   announcement is never offered to the owner's ear. First step: drop the condition and check that the
   view works with one voice.
+- **TON-15 · Very short recordings miss the loudness target.** The render normalises in one pass
+  (`LOUDNORM` in `graph/nodes.py`, target −19 LUFS), and a clip of a few seconds gives that filter too
+  little to measure: the recordings `ls-aussprache-*` came out between −14.9 and −19.6 LUFS (integrated
+  loudness of each published file, `ffmpeg -af ebur128`). First step: measure first and apply one fixed
+  gain in a second pass, for new renders only; then render the short files again.

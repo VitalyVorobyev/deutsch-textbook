@@ -81,7 +81,7 @@ describe('inventory anchors', () => {
   /**
    * B2's Themen denominator is the Goethe-Zertifikat B2 handbook's § 4.3, its fourteen numbered
    * themes. The size is pinned because the source is fixed: an entry added or lost is a
-   * transcription change, never a coverage one. No floor yet — no B2 topic exists to claim one.
+   * transcription change, never a coverage one.
    */
   /**
    * B2's structural sources are three course syllabi: the grammar labels of the Goethe-Institut's

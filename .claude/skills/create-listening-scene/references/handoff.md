@@ -8,7 +8,7 @@ Report:
 - source hashes, roles, gains and placement reasons;
 - dry/final WER, lowest within-character similarity, highest cross-character similarity and ambience RMS;
 - short clips requiring manual attention;
-- explicit statement that human approval and publication remain pending.
+- explicit statement of whether the scene was published, and that no person has approved it.
 
 Do not describe automatic QA as proof of pronunciation, naturalness, identity or consent.
 

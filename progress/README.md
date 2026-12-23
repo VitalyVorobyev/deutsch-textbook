@@ -5,14 +5,14 @@ data and **stay local**: `.gitignore` tracks only this README and the synthetic 
 `bun run progress:pull` fetches the newest cloud snapshot into the same layout:
 `progress/<profile>/<date>.json` (e.g. `progress/vitaly/2026-07-10.json`). The folder name is
 the slug of the name the learner gave at first run — there is no default profile. A snapshot
-contains exercise `attempts`, FSRS `cards`, the daily
+contains, among other things, exercise `attempts`, FSRS `cards`, the daily
 `sessions` log, and per-topic completion (`topics`: `readAt` + a manual `learned`/`reopened`
-override). Current snapshots are `version: 4`; import tolerates v1/v2/v3/v4. Version 4 adds the
-profile-scoped learning goal; older snapshots remain valid and read with no goal.
+override). Import reads every earlier snapshot
+version (`src/lib/snapshot-schema.ts`).
 
 ## How snapshots get here
 
-- On the site's **Fortschritt** page, **Export** writes the active profile's snapshot to
+- On the site's **Konto** page, **Export** writes the active profile's snapshot to
   `progress/<profile>/<date>.json`. While `bun run dev` is running this happens directly,
   via a dev-only `POST /__progress/<profile>` middleware (`src/integrations/progress-writer.ts`);
   a built/preview site has no such endpoint, so Export falls back to a file download that you
