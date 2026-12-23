@@ -30,7 +30,7 @@ describe('content graph', () => {
     expect(graph.sets.size).toBe(755);
     expect(graph.readings.size).toBe(105);
     expect(graph.vocab.size).toBe(143);
-    expect(graph.listening.size).toBe(219);
+    expect(graph.listening.size).toBe(235);
     expect(graph.documents.size).toBe(27);
     expect(graph.discovery.size).toBe(16);
     expect(graph.wortfelder.size).toBe(2);
@@ -121,7 +121,7 @@ describe('content graph', () => {
       drill: 31,
       einstufung: 3,
       entdecken: 26,
-      hoertext: 220,
+      hoertext: 235,
       'lesetext-extensiv': 23,
       'lesetext-intensiv': 82,
       'lid-lektion': 12,
@@ -135,7 +135,7 @@ describe('content graph', () => {
       wortnetz: 10,
       wortschatz: 143,
     });
-    expect(graph.elements.length).toBe(1386);
+    expect(graph.elements.length).toBe(1401);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
@@ -146,12 +146,12 @@ describe('content graph', () => {
       byStage.set(element.stage, (byStage.get(element.stage) ?? 0) + 1);
     for (const stage of byStage.keys()) expect(LESSON_STAGES).toContain(stage);
 
-    expect(byStage.get('transfer')).toBe(296);
-    expect(byStage.get('geruest')).toBe(87);
-    expect(byStage.get('nachpruefung')).toBe(201);
+    expect(byStage.get('transfer')).toBe(324);
+    expect(byStage.get('geruest')).toBe(92);
+    expect(byStage.get('nachpruefung')).toBe(225);
 
     const teaching = graph.elements.filter((element) => element.activity);
-    expect(teaching).toHaveLength(409);
+    expect(teaching).toHaveLength(434);
     expect(
       Object.fromEntries(
         LEARNING_ACTIVITIES.map((activity) => [
@@ -159,7 +159,7 @@ describe('content graph', () => {
           teaching.filter((element) => element.activity === activity).length,
         ]),
       ),
-    ).toEqual({ core: 66, extension: 28, application: 79, task: 205, remediation: 31 });
+    ).toEqual({ core: 71, extension: 28, application: 84, task: 220, remediation: 31 });
     expect(
       [...graph.topics.keys()].filter(
         (topic) =>
@@ -187,7 +187,7 @@ describe('content graph', () => {
     // of words behind that topic (CLAUDE.md). The count is here so a stray `vocab:` entry shows up.
     const unowned = [...graph.vocab.keys()].filter((id) => !graph.deckOwners.has(id));
     expect(unowned.length).toBe(82);
-    expect(graph.deckOwners.size).toBe(56);
+    expect(graph.deckOwners.size).toBe(61);
   });
 
   test('memoisation returns the same object, and can be bypassed', () => {
