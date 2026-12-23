@@ -169,6 +169,7 @@ describe('the corpus', () => {
   const root = join(import.meta.dir, '..');
   const load = <T>(pattern: string) =>
     [...new Bun.Glob(pattern).scanSync(root)]
+      .map((file) => file.replaceAll('\\', '/')) // Windows; ids are cut out of the path below
       .sort()
       .map((file) => ({ file, data: YAML.parse(readFileSync(join(root, file), 'utf8')) as T }));
   const decks = load<{ id: string; level: Level; entries: VocabEntry[] }>(

@@ -227,7 +227,8 @@ function validateWith<S extends z.ZodType>(
   return result.data;
 }
 
-const rel = (f: string) => relative(ROOT, f);
+// Forward slashes on every platform, so a problem names the same file on Windows as elsewhere.
+const rel = (f: string) => relative(ROOT, f).split(sep).join('/');
 
 // ---------------------------------------------------------------------------
 // Load everything

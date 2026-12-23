@@ -11,7 +11,8 @@ touch no version. A release happens only when the owner calls it.
 1. **Choose the version.** Use semver on the learner-visible change. If an untagged version
    heading already sits under `[Unreleased]`, fold it into the new one as well
    (`git tag --sort=-v:refname | head` shows what is actually tagged).
-2. **On a release branch:**
+2. **On a branch named `release-X.Y.Z`** (the name makes CI run the tests on Windows too, as the
+   release workflow will):
    - Rename `## [Unreleased]` to `## [X.Y.Z] — YYYY-MM-DD`, and open a fresh empty
      `## [Unreleased]` above it.
    - Merge duplicate `### Changed` / `### Fixed` subsections inside the new heading.
