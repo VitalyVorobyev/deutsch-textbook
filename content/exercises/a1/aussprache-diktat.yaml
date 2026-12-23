@@ -1,0 +1,127 @@
+topic: aussprache
+role: practice
+stage: transfer
+activity: task
+skill: hoeren
+title_de: "Diktat — Hören und richtig schreiben"
+title: { en: "Dictation — hear it and spell it", ru: "Диктант — услышать и правильно написать", uk: "Диктант — почути й правильно написати" }
+items:
+  - id: diktat-tuer-offen
+    outcomes: [aussprache-schreiben]
+    type: listen
+    focus: aussprache-vokale
+    focus_evidence:
+      retained: ["\\btür\\b.*\\bschon\\b.*\\boffen\\b"]
+      failed: ["\\btur\\b", "\\btier\\b", "\\bschön\\b", "\\bofen\\b"]
+    instruction: { en: "Listen and type what you hear.", ru: "Прослушайте и напишите, что вы слышите.", uk: "Прослухайте й напишіть, що ви чуєте." }
+    text: "Die Tür ist schon offen."
+    translation: { en: "The door is already open.", ru: "Дверь уже открыта.", uk: "Двері вже відчинені." }
+    explain:
+      en: "Tür has ü, schon has o. The o in offen is short, so you write two f."
+      ru: "В Tür — ü, в schon — o. В offen звук o краткий, поэтому пишутся две f."
+      uk: "У Tür — ü, у schon — o. В offen звук o короткий, тому пишемо дві f."
+
+  - id: diktat-toechter-broetchen
+    outcomes: [aussprache-schreiben]
+    type: listen
+    focus: aussprache-vokale
+    focus_evidence:
+      retained: ["\\btöchter\\b.*\\bbrötchen\\b"]
+      failed: ["\\btochter\\b", "\\bbrotchen\\b"]
+    instruction: { en: "Listen and type what you hear.", ru: "Прослушайте и напишите, что вы слышите.", uk: "Прослухайте й напишіть, що ви чуєте." }
+    text: "Meine Töchter kaufen heute Brötchen."
+    translation: { en: "My daughters are buying rolls today.", ru: "Мои дочери покупают сегодня булочки.", uk: "Мої дочки купують сьогодні булочки." }
+    explain:
+      en: "Both words have ö, short in Töchter and long in Brötchen. The verb kaufen also tells you that there are several daughters."
+      ru: "В обоих словах ö: в Töchter краткое, в Brötchen долгое. На нескольких дочерей указывает и глагол kaufen."
+      uk: "В обох словах ö: у Töchter коротке, у Brötchen довге. На кількох дочок вказує й дієслово kaufen."
+
+  - id: diktat-eis-heiss
+    outcomes: [aussprache-schreiben]
+    type: listen
+    focus: aussprache-konsonanten
+    focus_evidence:
+      retained: ["\\beis\\b.*\\bhei(ß|ss)$"]
+      failed: ["^das heis\\b", "\\bnicht eis\\b"]
+    instruction: { en: "Listen and type what you hear.", ru: "Прослушайте и напишите, что вы слышите.", uk: "Прослухайте й напишіть, що ви чуєте." }
+    text: "Das Eis ist nicht heiß."
+    translation: { en: "The ice cream is not hot.", ru: "Мороженое не горячее.", uk: "Морозиво не гаряче." }
+    explain:
+      en: "You hear a breath only before heiß. Heiß and Eis end with the same sound. In heiße Suppe the s stays sharp, so you write ß. Eis with one s has to be learnt."
+      ru: "Выдох слышен только перед heiß. На конце heiß и Eis слышен один и тот же звук. В heiße Suppe он остаётся глухим, поэтому пишется ß. Eis с одним s нужно запомнить."
+      uk: "Видих чути лише перед heiß. Наприкінці heiß і Eis чути той самий звук. У heiße Suppe він лишається глухим, тому пишемо ß. Eis з одним s треба запам'ятати."
+
+  - id: diktat-lehrer-fenster
+    outcomes: [aussprache-schreiben]
+    type: listen
+    focus: aussprache-vokale
+    focus_evidence:
+      retained: ["\\blehrer\\b.*\\bfenster\\b"]
+      failed: ["\\blehra\\b", "\\blehre\\b", "\\bfensta\\b", "\\bfenste\\b"]
+    instruction: { en: "Listen and type what you hear.", ru: "Прослушайте и напишите, что вы слышите.", uk: "Прослухайте й напишіть, що ви чуєте." }
+    text: "Der Lehrer sitzt am Fenster."
+    translation: { en: "The teacher is sitting at the window.", ru: "Учитель сидит у окна.", uk: "Учитель сидить біля вікна." }
+    explain:
+      en: "At the end of Lehrer and Fenster you hear a short a-like sound. It is written -er."
+      ru: "На конце Lehrer и Fenster слышен короткий звук, похожий на «а». Пишется -er."
+      uk: "Наприкінці Lehrer і Fenster чути короткий звук, схожий на «а». Пишеться -er."
+
+  - id: diktat-zug-abend
+    outcomes: [aussprache-schreiben]
+    type: listen
+    focus: aussprache-konsonanten
+    focus_evidence:
+      retained: ["\\bzug\\b.*\\babend\\b"]
+      failed: ["\\bzuk\\b", "\\bsug\\b", "\\babent\\b"]
+    instruction: { en: "Listen and type what you hear.", ru: "Прослушайте и напишите, что вы слышите.", uk: "Прослухайте й напишіть, що ви чуєте." }
+    text: "Der Zug kommt heute Abend."
+    translation: { en: "The train is coming this evening.", ru: "Поезд придёт сегодня вечером.", uk: "Потяг прибуде сьогодні ввечері." }
+    explain:
+      en: "Zug begins with ts, written z. It ends with a k sound, written g. Abend ends with a t sound, written d."
+      ru: "Zug начинается со звука «ц», на письме z. На конце слышно «к», а пишется g. На конце Abend слышно «т», а пишется d."
+      uk: "Zug починається зі звука «ц», на письмі z. Наприкінці чути «к», а пишеться g. Наприкінці Abend чути «т», а пишеться d."
+
+  - id: diktat-moechtest-milch
+    outcomes: [aussprache-schreiben]
+    type: listen
+    focus: aussprache-konsonanten
+    focus_evidence:
+      retained: ["\\bauch\\b.*\\bmilch\\b"]
+      failed: ["\\bausch\\b", "\\bmilsch\\b", "\\bmöschtest\\b"]
+    instruction: { en: "Listen and type what you hear.", ru: "Прослушайте и напишите, что вы слышите.", uk: "Прослухайте й напишіть, що ви чуєте." }
+    text: "Möchtest du auch Milch?"
+    translation: { en: "Would you like milk too?", ru: "Ты тоже хочешь молока?", uk: "Ти теж хочеш молока?" }
+    explain:
+      en: "Three words have ch. In möchtest and Milch the sound is at the front of the mouth, in auch it is at the back. The spelling is the same."
+      ru: "В трёх словах есть ch. В möchtest и Milch звук мягкий, в auch — твёрдый. Пишутся они одинаково."
+      uk: "У трьох словах є ch. У möchtest і Milch звук м'який, в auch — твердий. Пишуться вони однаково."
+
+  - id: diktat-spielen-stadt
+    outcomes: [aussprache-schreiben]
+    type: listen
+    focus: aussprache-konsonanten
+    focus_evidence:
+      retained: ["\\bspielen\\b.*\\bstadt\\b"]
+      failed: ["\\bschpielen\\b", "\\bschtadt\\b"]
+    instruction: { en: "Listen and type what you hear.", ru: "Прослушайте и напишите, что вы слышите.", uk: "Прослухайте й напишіть, що ви чуєте." }
+    text: "Wir spielen heute in der Stadt."
+    translation: { en: "We are playing in the city today.", ru: "Сегодня мы играем в городе.", uk: "Сьогодні ми граємо в місті." }
+    explain:
+      en: "You hear sch at the beginning of spielen and Stadt, but you write only s. Stadt has a short a."
+      ru: "В начале spielen и Stadt слышно «ш», но пишется только s. В Stadt краткое a."
+      uk: "На початку spielen і Stadt чути «ш», але пишеться лише s. У Stadt коротке a."
+
+  - id: diktat-uebung-zeitung
+    outcomes: [aussprache-schreiben]
+    type: listen
+    focus: aussprache-konsonanten
+    focus_evidence:
+      retained: ["übung\\b.*\\bzeitung\\b.*\\blang\\b"]
+      failed: ["übunk\\b", "\\bzeitunk\\b", "\\blank\\b"]
+    instruction: { en: "Listen and type what you hear.", ru: "Прослушайте и напишите, что вы слышите.", uk: "Прослухайте й напишіть, що ви чуєте." }
+    text: "Die Übung in der Zeitung ist lang."
+    translation: { en: "The exercise in the newspaper is long.", ru: "Упражнение в газете длинное.", uk: "Вправа в газеті довга." }
+    explain:
+      en: "Übung, Zeitung and lang end with ng. It is one sound through the nose, with no k after it. In Bank and trinken you do hear a k, and it is written there."
+      ru: "Übung, Zeitung и lang заканчиваются на ng. Это один носовой звук, и «к» после него нет. В Bank и trinken «к» слышно, и там пишется k."
+      uk: "Übung, Zeitung і lang закінчуються на ng. Це один носовий звук, і «к» після нього немає. У Bank і trinken «к» чути, і там пишемо k."

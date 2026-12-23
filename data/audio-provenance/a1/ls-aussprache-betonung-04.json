@@ -1,0 +1,766 @@
+{
+  "claims": {
+    "consent_sha256": [],
+    "model_license_is_training_data_provenance": false,
+    "reference_audio_used": true,
+    "voice_cloning_used": false
+  },
+  "cleared_by": "automatic-qa",
+  "contextual_sources": [],
+  "created_at": "2026-12-23T03:06:12.219578+00:00",
+  "dependency_lock_sha256": "dd773583725f2485a0ebe172f6ec3bf3d1879619c55f0f4e8dc58cb56948d316",
+  "dry_audio_sha256": "8efdf5b42b7d517d810f9454a78bb29a7028e6e3fa10454e68566911c8816f14",
+  "generation_brief": {
+    "status": "not-retained"
+  },
+  "id": "ls-aussprache-betonung-04",
+  "kind": "dialogue",
+  "level": "A1",
+  "master_audio_sha256": "8efdf5b42b7d517d810f9454a78bb29a7028e6e3fa10454e68566911c8816f14",
+  "model_lock_sha256": "6036a81fc798178d1cd183975d55ea469cf6b5f6db7fcbd5d768444230e2ba70",
+  "models": {
+    "qwen_tts_designed": {
+      "adapter_code": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "capability": "voice-clone",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "purpose": "the roster's speech: every character clones its designed synthetic reference, stored in app data by digest; it refuses a reference that is not there",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "training_data_provenance": "vendor-documented; not independently verified. Like the 0.6B Base, the licence says nothing about whose voices it was trained on."
+    },
+    "stable_audio_sfx": {
+      "adapter_code": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+      "files": [
+        "MLX/dit_sm-sfx_f16.npz",
+        "MLX/same_s_decoder_f32.npz",
+        "MLX/same_s_encoder_f32.npz",
+        "MLX/t5gemma_f16.npz",
+        "LICENSE.md",
+        "LICENSE_GEMMA.md",
+        "NOTICE",
+        "README.md"
+      ],
+      "id": "stabilityai/stable-audio-3-optimized",
+      "license": "Stability AI Community License",
+      "license_condition": "Free for research, non-commercial and limited commercial use; the licence terminates for a licensee generating more than USD $1,000,000 in annual revenue, who must then obtain an enterprise licence from Stability AI. Commercial users must register at https://stability.ai/community-license. The bundled T5Gemma text encoder is redistributed under the Gemma Terms of Use (LICENSE_GEMMA.md).",
+      "original_id": "stabilityai/stable-audio-3-small-sfx",
+      "original_revision": "ae12755283df9d62ca39a9b050a39a0b607b8c20",
+      "purpose": "context sound and ambience for scene renders; never speech",
+      "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+      "training_data_provenance": "vendor-documented, not independently verified: Stability's model card states 1,278,902 recordings — 806,284 licensed from AudioSparx and 472,618 from Freesound under CC0, CC-BY or CC-Sampling+, with music screened by a content-detection service and identified copyrighted material removed. That is Stability's claim about their corpus; nothing in this repository checks it."
+    }
+  },
+  "published_audio_bitrate": "128k",
+  "published_audio_sha256": "0c0b6969c178b4ffe6ef41997728df894c774677bda5ccf6d8ad725c1b1db07a",
+  "qa": {
+    "passed": true,
+    "scene_sha256": "6b4e450d510cf8b988306799207bed184981e9637c2832106927465a71fefcd1",
+    "soundscape": {
+      "bed_count": 0,
+      "beds": [],
+      "configured_coverage_ratio": 0.0,
+      "configured_gain_max_db": null,
+      "configured_gain_min_db": null,
+      "continuous_ambience": false,
+      "event_count": 0,
+      "measured_ambience_rms_dbfs": null,
+      "version": 2,
+      "warnings": [
+        "no continuous environment bed; the scene falls silent between events"
+      ]
+    },
+    "speaker_qa": {
+      "characters": [
+        {
+          "line_count": 1,
+          "measured_lines": 1,
+          "minimum_similarity": null,
+          "pitch_max_hz": 132.24043715846994,
+          "pitch_min_hz": 132.24043715846994,
+          "pitch_spread_hz": null,
+          "speaker": "Frau"
+        },
+        {
+          "line_count": 1,
+          "measured_lines": 1,
+          "minimum_similarity": null,
+          "pitch_max_hz": 126.98412698412699,
+          "pitch_min_hz": 126.98412698412699,
+          "pitch_spread_hz": null,
+          "speaker": "Mann"
+        }
+      ],
+      "different_characters": [
+        {
+          "similarity": 0.45643597747552855,
+          "speakers": [
+            "Frau",
+            "Mann"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "line_id": "line-1",
+          "manual_review": true,
+          "reason": "only one measurable line for this character",
+          "similarity_to_character": null,
+          "speaker": "Frau"
+        },
+        {
+          "line_id": "line-2",
+          "manual_review": true,
+          "reason": "only one measurable line for this character",
+          "similarity_to_character": null,
+          "speaker": "Mann"
+        }
+      ],
+      "model_id": "microsoft/wavlm-base-plus-sv",
+      "model_revision": "1ca8d40afff4d98a4356cf2b1a2000f9ba645649",
+      "threshold": null,
+      "threshold_status": "uncalibrated-warning-only",
+      "warnings": [
+        "Frau: fewer than two measurable lines; identity is manual-only",
+        "Mann: fewer than two measurable lines; identity is manual-only"
+      ]
+    },
+    "timing": [
+      {
+        "end_ms": 2317,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 5367,
+        "start_ms": 3117,
+        "utterance_id": "line-2"
+      }
+    ],
+    "transcripts": {
+      "created_at": "2026-12-23T03:06:03.985721+00:00",
+      "failures": [],
+      "full_transcript": "Paul kommt am Montag.",
+      "full_wer": 0.5,
+      "lines": [
+        {
+          "expected": "Paul kommt am Montag.",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Paul kommt am Montag.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Paul kommt am Montag.",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Paul kommt am Montag.",
+          "wer": 0.0
+        }
+      ],
+      "passed": true,
+      "warnings": [
+        "the whole-file transcript left words out (full WER 50.0% exceeds 8%); every line was heard again in the finished file"
+      ],
+      "windowed": [
+        {
+          "end_ms": 2567,
+          "expected": "Paul kommt am Montag.",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "start_ms": 0,
+          "transcript": "Paul kommt am Montag.",
+          "wer": 0.0
+        },
+        {
+          "end_ms": 5617,
+          "expected": "Paul kommt am Montag.",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "start_ms": 2867,
+          "transcript": "Paul kommt am Montag.",
+          "wer": 0.0
+        }
+      ]
+    },
+    "variant": "natural"
+  },
+  "render": {
+    "acoustics": {
+      "deltas": {
+        "ambience_gain_db": 0.0,
+        "distance": 1.0,
+        "overlap_ms": 0,
+        "pace": 1.0,
+        "wet": 0.0
+      },
+      "ir_assets": {},
+      "level": "A1",
+      "level_pace": 1.085,
+      "preset": null,
+      "preset_version": null,
+      "profiles_version": null,
+      "room": null,
+      "room_version": null,
+      "variant": "natural",
+      "wet": 0.0
+    },
+    "artifacts": [
+      {
+        "kind": "stem",
+        "path": "stems/line-1.wav",
+        "sha256": "d0bdfaddf6bcf4d5186542bf1254034f55ac1d3afefabedb97259fc5c8ed070d"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-2.wav",
+        "sha256": "f281ce1cede49bf445b72a82ffbcbb21605b8edbbee8857defed8980c2c056c8"
+      },
+      {
+        "kind": "master",
+        "path": "master.wav",
+        "sha256": "8efdf5b42b7d517d810f9454a78bb29a7028e6e3fa10454e68566911c8816f14"
+      },
+      {
+        "kind": "dry",
+        "path": "dry.wav",
+        "sha256": "8efdf5b42b7d517d810f9454a78bb29a7028e6e3fa10454e68566911c8816f14"
+      },
+      {
+        "kind": "qa",
+        "path": "qa.wav",
+        "sha256": "1d3b902d85a62fc953c1b1302af4d831f6c6a9ad79a5a4becd0a93ac6ea6dccc"
+      },
+      {
+        "kind": "publish",
+        "path": "publish.mp3",
+        "sha256": "0c0b6969c178b4ffe6ef41997728df894c774677bda5ccf6d8ad725c1b1db07a"
+      }
+    ],
+    "assets": {
+      "0c0b6969c178b4ffe6ef41997728df894c774677bda5ccf6d8ad725c1b1db07a": {
+        "encoding": "publish",
+        "file": "0c0b6969c178b4ffe6ef41997728df894c774677bda5ccf6d8ad725c1b1db07a.mp3",
+        "kind": "encode",
+        "source": "8efdf5b42b7d517d810f9454a78bb29a7028e6e3fa10454e68566911c8816f14"
+      },
+      "1d3b902d85a62fc953c1b1302af4d831f6c6a9ad79a5a4becd0a93ac6ea6dccc": {
+        "encoding": "qa",
+        "file": "1d3b902d85a62fc953c1b1302af4d831f6c6a9ad79a5a4becd0a93ac6ea6dccc.wav",
+        "kind": "encode",
+        "source": "8efdf5b42b7d517d810f9454a78bb29a7028e6e3fa10454e68566911c8816f14"
+      },
+      "85d87c8d811e874838c3ddfe945a83b262859f7704539ff5f9d470e411ec0b99": {
+        "file": "85d87c8d811e874838c3ddfe945a83b262859f7704539ff5f9d470e411ec0b99.wav",
+        "impl_version": 1,
+        "inputs": [
+          "d181f72f1eb0a6e7f6cdda8f1119e70956cc3f24fbd08d65a5ec707de8885fe4"
+        ],
+        "kind": "pace",
+        "node_hash": "6d4f02a9172985e012936a233e6d0f5dea385300c898bcba1c70f8da222824a5",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.87885,
+          "rate": 48000
+        },
+        "utterance_id": "line-2"
+      },
+      "8946390e794b735c5ea46eb3d8625f1181a0e51e5fed07a5fc336961b684e818": {
+        "file": "8946390e794b735c5ea46eb3d8625f1181a0e51e5fed07a5fc336961b684e818.wav",
+        "impl_version": 1,
+        "inputs": [
+          "b1bd4db70de3e2c57edaac59955735d82f3eb14911c8b37205859fd6e6e00081"
+        ],
+        "kind": "pace",
+        "node_hash": "e76a0e8bcf23c1cc9abf13c427006fb7cf88552bcd9001032d671ea357716ef2",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.85715,
+          "rate": 48000
+        },
+        "utterance_id": "line-1"
+      },
+      "8efdf5b42b7d517d810f9454a78bb29a7028e6e3fa10454e68566911c8816f14": {
+        "file": "8efdf5b42b7d517d810f9454a78bb29a7028e6e3fa10454e68566911c8816f14.wav",
+        "impl_version": 1,
+        "inputs": [
+          "f62d743e45e69a196672c0af8ca271c732509a276c3c34c02a28e4c4bef705c3"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "bf4070b6e444ae9976b3c86074482c8ce55ff32ade9f4c08e75b91daf40a0cb7",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      },
+      "b1bd4db70de3e2c57edaac59955735d82f3eb14911c8b37205859fd6e6e00081": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "b1bd4db70de3e2c57edaac59955735d82f3eb14911c8b37205859fd6e6e00081.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "a31072bc33c1ce54bc2dcbc2f32750be533dcb448473e484595c5f44d0b42f70",
+        "seed": 200
+      },
+      "d0bdfaddf6bcf4d5186542bf1254034f55ac1d3afefabedb97259fc5c8ed070d": {
+        "file": "d0bdfaddf6bcf4d5186542bf1254034f55ac1d3afefabedb97259fc5c8ed070d.wav",
+        "impl_version": 1,
+        "inputs": [
+          "8946390e794b735c5ea46eb3d8625f1181a0e51e5fed07a5fc336961b684e818"
+        ],
+        "kind": "track",
+        "node_hash": "4646deb3224fb8d85aa5845d0b98662779223e0f36c0fc2476b0d1dd7297f4bd",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "d181f72f1eb0a6e7f6cdda8f1119e70956cc3f24fbd08d65a5ec707de8885fe4": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "d181f72f1eb0a6e7f6cdda8f1119e70956cc3f24fbd08d65a5ec707de8885fe4.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "5f8a7f7c24a770e2d2d4599a2b42ddc381f9b7153889fa2a43f94c34d3b12c9e",
+        "seed": 205
+      },
+      "f281ce1cede49bf445b72a82ffbcbb21605b8edbbee8857defed8980c2c056c8": {
+        "file": "f281ce1cede49bf445b72a82ffbcbb21605b8edbbee8857defed8980c2c056c8.wav",
+        "impl_version": 1,
+        "inputs": [
+          "85d87c8d811e874838c3ddfe945a83b262859f7704539ff5f9d470e411ec0b99"
+        ],
+        "kind": "track",
+        "node_hash": "5867b199e1c6e81fe7f0e61b11ac69e597a82788f8e626fe2d6c20c66b77e918",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 3117,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "f62d743e45e69a196672c0af8ca271c732509a276c3c34c02a28e4c4bef705c3": {
+        "file": "f62d743e45e69a196672c0af8ca271c732509a276c3c34c02a28e4c4bef705c3.wav",
+        "impl_version": 2,
+        "inputs": [
+          "d0bdfaddf6bcf4d5186542bf1254034f55ac1d3afefabedb97259fc5c8ed070d",
+          "f281ce1cede49bf445b72a82ffbcbb21605b8edbbee8857defed8980c2c056c8"
+        ],
+        "kind": "mix",
+        "node_hash": "cd8ceadfb16e0c34a5694d157606113a76c0d0d976e946334bb3856247087ce3",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-2"
+            }
+          ],
+          "rate": 48000
+        }
+      }
+    },
+    "created_at": "2026-12-23T03:05:55.578588+00:00",
+    "duration_ms": 5367,
+    "engines": {
+      "qwen_tts_designed": {
+        "name": "qwen_tts_designed",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "stable_audio_sfx": {
+        "name": "stable_audio_sfx",
+        "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513"
+      }
+    },
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "nodes": [
+      {
+        "asset": "b1bd4db70de3e2c57edaac59955735d82f3eb14911c8b37205859fd6e6e00081",
+        "cached": true,
+        "hash": "ff6f189499e5674f3736b9050cdbcf6781b638820e71a3178ab664c0e16589d0",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 200,
+            "style": null,
+            "text": "Paul kommt am Montag.",
+            "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "8946390e794b735c5ea46eb3d8625f1181a0e51e5fed07a5fc336961b684e818",
+        "cached": false,
+        "hash": "e76a0e8bcf23c1cc9abf13c427006fb7cf88552bcd9001032d671ea357716ef2",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.85715,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "d181f72f1eb0a6e7f6cdda8f1119e70956cc3f24fbd08d65a5ec707de8885fe4",
+        "cached": true,
+        "hash": "c4c59caabc703ec85a78fe44c555ccadfc790932c36ae52299587f30f6157b7d",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 205,
+            "style": null,
+            "text": "Paul kommt am Montag.",
+            "voice": "49c47ea7faf227329b242a9b45974315cf1417d23cb8c7d1b53b7fd41cd9efaa"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "85d87c8d811e874838c3ddfe945a83b262859f7704539ff5f9d470e411ec0b99",
+        "cached": false,
+        "hash": "6d4f02a9172985e012936a233e6d0f5dea385300c898bcba1c70f8da222824a5",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.87885,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "d0bdfaddf6bcf4d5186542bf1254034f55ac1d3afefabedb97259fc5c8ed070d",
+        "cached": false,
+        "hash": "4646deb3224fb8d85aa5845d0b98662779223e0f36c0fc2476b0d1dd7297f4bd",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "f281ce1cede49bf445b72a82ffbcbb21605b8edbbee8857defed8980c2c056c8",
+        "cached": false,
+        "hash": "5867b199e1c6e81fe7f0e61b11ac69e597a82788f8e626fe2d6c20c66b77e918",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 3117,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "f62d743e45e69a196672c0af8ca271c732509a276c3c34c02a28e4c4bef705c3",
+        "cached": false,
+        "hash": "cd8ceadfb16e0c34a5694d157606113a76c0d0d976e946334bb3856247087ce3",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-2"
+            }
+          ],
+          "rate": 48000
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "8efdf5b42b7d517d810f9454a78bb29a7028e6e3fa10454e68566911c8816f14",
+        "cached": false,
+        "hash": "bf4070b6e444ae9976b3c86074482c8ce55ff32ade9f4c08e75b91daf40a0cb7",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "1d3b902d85a62fc953c1b1302af4d831f6c6a9ad79a5a4becd0a93ac6ea6dccc",
+        "cached": true,
+        "hash": "80ae9af6d4ccb2fc4858eed85cafd3bdd0212aa7f137d161cfae195df4a99964",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "encoding": "qa",
+          "rate": 16000,
+          "suffix": ".wav"
+        },
+        "type": "encode"
+      },
+      {
+        "asset": "0c0b6969c178b4ffe6ef41997728df894c774677bda5ccf6d8ad725c1b1db07a",
+        "cached": true,
+        "hash": "e15957cbd897d4148dad4098c99197dfcecff73f79e9badebe0a4c3f89450c6e",
+        "impl_version": 1,
+        "params": {
+          "bitrate": "128k",
+          "channels": 2,
+          "codec": "libmp3lame",
+          "encoding": "publish",
+          "rate": 48000,
+          "suffix": ".mp3"
+        },
+        "type": "encode"
+      }
+    ],
+    "nodes_cached": 4,
+    "nodes_evaluated": 6,
+    "timeline": [
+      {
+        "end_ms": 2317,
+        "entry_id": "line-1",
+        "start_ms": 0,
+        "type": "speech"
+      },
+      {
+        "end_ms": 5367,
+        "entry_id": "line-2",
+        "start_ms": 3117,
+        "type": "speech"
+      }
+    ],
+    "timing": [
+      {
+        "end_ms": 2317,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 5367,
+        "start_ms": 3117,
+        "utterance_id": "line-2"
+      }
+    ],
+    "variant": "natural"
+  },
+  "scene": {
+    "acoustics": {
+      "lead_in_ms": 0,
+      "room": null,
+      "room_overrides": null
+    },
+    "authoring": "generated",
+    "brief": {
+      "duration_seconds": [
+        3,
+        9
+      ],
+      "grammar_target": "Aussprache",
+      "level": "A1",
+      "outcomes": [
+        "aussprache-betonung"
+      ],
+      "scenario": "Zwei Stimmen, ein Satz, zwei Betonungen: Paul oder Montag",
+      "topic": "aussprache",
+      "vocabulary": [
+        "Paul",
+        "Montag"
+      ]
+    },
+    "cast": [
+      {
+        "character": {
+          "id": "klara",
+          "version": 2
+        },
+        "role": "Frau",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 200,
+          "style": null,
+          "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7",
+          "voice_ref": null
+        }
+      },
+      {
+        "character": {
+          "id": "paul",
+          "version": 2
+        },
+        "role": "Mann",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 205,
+          "style": null,
+          "voice": "49c47ea7faf227329b242a9b45974315cf1417d23cb8c7d1b53b7fd41cd9efaa",
+          "voice_ref": null
+        }
+      }
+    ],
+    "generation_prompt": null,
+    "kind": "dialogue",
+    "narration": null,
+    "schema_version": 1,
+    "script": [
+      {
+        "display_text": "Paul kommt am Montag.",
+        "id": "line-1",
+        "pace": 0.79,
+        "pause_after_ms": 800,
+        "pronunciation_overrides": [],
+        "role": "Frau",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Paul kommt am Montag.",
+        "id": "line-2",
+        "pace": 0.81,
+        "pause_after_ms": 800,
+        "pronunciation_overrides": [],
+        "role": "Mann",
+        "seed_override": null,
+        "synthesis_text": null
+      }
+    ],
+    "slug": "ls-aussprache-betonung-04",
+    "timeline": [
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-1"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-2"
+      }
+    ],
+    "title": {
+      "en": "When is Paul coming?",
+      "ru": "Когда придёт Пауль?",
+      "uk": "Коли прийде Пауль?"
+    },
+    "variants": [
+      {
+        "id": "natural",
+        "overrides": {},
+        "preset": null
+      }
+    ]
+  },
+  "scene_revision": 2,
+  "scene_sha256": "6b4e450d510cf8b988306799207bed184981e9637c2832106927465a71fefcd1",
+  "script_sha256": "ed93240cc13b4384cb0f790e21f9e3f5bb67ef65f5b29afbddce1c1305aeb2a5",
+  "version": 2,
+  "voices": [
+    {
+      "character": "klara",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A woman in her mid-forties speaking clear standard German. Focused, firm, medium-low voice; polite and efficient, brisk steady pace, businesslike without coldness.",
+      "reference_sha256": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7",
+      "role": "Frau",
+      "seed": 200,
+      "synthetic": true,
+      "version": 2
+    },
+    {
+      "character": "paul",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A man in his early forties speaking clear standard German. Open, warm, reassuring medium voice; calm and gentle pace without sounding artificially soft.",
+      "reference_sha256": "49c47ea7faf227329b242a9b45974315cf1417d23cb8c7d1b53b7fd41cd9efaa",
+      "role": "Mann",
+      "seed": 205,
+      "synthetic": true,
+      "version": 2
+    }
+  ]
+}

@@ -14,6 +14,9 @@ Use existing tags whenever possible; add a new one only for a genuinely new conf
 
 | Tag | Confusion it names |
 | --- | --- |
+| `aussprache-vokale` | which vowel a word has, by ear or in spelling: long or short (*Hüte – Hütte*, and the double consonant that shows it), rounded or not (*spielen – spülen*, *schon – schön*), *ei* or *ie* (*Wein – Wien*), final *-e* or *-er* (*Fische – Fischer*). Not for a missing umlaut that is a plural or verb form: that is the tag of the form |
+| `aussprache-konsonanten` | letter and sound of a consonant: *ch* after *i* or after *a*, *ch* or *sch* (*Kirche – Kirsche*), the breath *h* or no *h* (*heiß – Eis*), *z, s, v, w, sp, st*, and *b, d, g* that sound like *p, t, k* at the end (*Hund*) |
+| `wortbetonung` | which syllable of a word has the main stress: separable prefixes yes, *be-, ge-, er-, ver-* never, the first word of a compound, international words one by one (*Student, Auto*). Not for the strongest word of a sentence, which has no tag |
 | `verbzweit` | conjugated verb must stay in position 2 (inversion after fronted element, W-questions) |
 | `verb-endungen` | present-tense person endings, incl. stem changes (du sprichst) and sein/haben forms |
 | `kopula-sein` | dropping sein like Russian drops «быть» (❌ Ich müde) |

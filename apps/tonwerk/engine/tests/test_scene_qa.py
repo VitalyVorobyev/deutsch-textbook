@@ -7,8 +7,10 @@ slices are cut, which thresholds apply, and that a skipped speaker check says so
 
 from __future__ import annotations
 
+import subprocess
 from pathlib import Path
 
+import numpy as np
 import pytest
 import soundfile as sf
 
@@ -63,7 +65,9 @@ def test_the_slices_come_out_of_the_mix_at_the_qa_format(rendered) -> None:  # t
     def transcribe(path: Path) -> str:
         info = sf.info(str(path))
         seen.append((info.samplerate, info.channels, round(info.duration * 1000)))
-        return scene.utterance(path.stem).spoken_text() if path.name != "qa.wav" else ""
+        if path.name == "qa.wav":
+            return " ".join(utterance.spoken_text() for utterance in scene.script)
+        return scene.utterance(path.stem).spoken_text()
 
     scene_qa(scene, result.directory, transcribe_fn=transcribe, speaker_qa=False)
     slices = seen[: len(scene.script)]
@@ -88,6 +92,121 @@ def test_a_missing_protected_word_fails_the_take(rendered) -> None:  # type: ign
     assert report["passed"] is False
     line = next(row for row in report["transcripts"]["lines"] if row["line_id"] == "line-1")
     assert line["missing_protected"] == ["kaffee"]
+
+
+# -- the second look at the finished file ---------------------------------------
+
+
+def hearing(scene, whole):  # type: ignore[no-untyped-def]
+    """A transcriber whose whole-file transcript is `whole`. A line slice or a window that holds
+    sound gives its line; a silent one gives nothing. `heard` records the files it was given."""
+
+    spoken = {utterance.id: utterance.spoken_text() for utterance in scene.script}
+    heard: list[str] = []
+
+    def transcribe(path: Path) -> str:
+        heard.append(path.name)
+        if path.name == "qa.wav":
+            return whole
+        samples, _ = sf.read(str(path))
+        return spoken[path.stem.removeprefix("window-")] if np.abs(samples).max() > 1e-3 else ""
+
+    return transcribe, heard
+
+
+def without(scene, unit_id: str) -> str:  # type: ignore[no-untyped-def]
+    return " ".join(u.spoken_text() for u in scene.script if u.id != unit_id)
+
+
+def test_a_sentence_the_whole_file_pass_drops_is_looked_for_line_by_line(rendered) -> None:  # type: ignore[no-untyped-def]
+    scene, result = rendered
+    transcribe, _ = hearing(scene, without(scene, "line-2"))
+    report = scene_qa(scene, result.directory, transcribe_fn=transcribe, speaker_qa=False)
+    transcripts = report["transcripts"]
+    assert report["passed"] is True and transcripts["failures"] == []
+    assert transcripts["full_wer"] > 0.08, "the whole-file figure stays as it was measured"
+    assert "heard again in the finished file" in transcripts["warnings"][0]
+    windows = transcripts["windowed"]
+    assert [row["line_id"] for row in windows] == ["line-1", "line-2", "line-3"]
+    assert [row["transcript"] for row in windows] == [u.spoken_text() for u in scene.script]
+    cues = result.timing
+    for index, window in enumerate(windows):
+        assert window["start_ms"] <= cues[index].start_ms
+        assert window["end_ms"] >= cues[index].end_ms
+        assert index == 0 or window["start_ms"] >= cues[index - 1].end_ms
+        assert index == 2 or window["end_ms"] <= cues[index + 1].start_ms
+
+
+def test_a_line_that_is_silent_in_the_finished_file_fails(rendered) -> None:  # type: ignore[no-untyped-def]
+    """The line slices come out of `qa.wav` and pass; only the finished file has lost the line."""
+
+    scene, result = rendered
+    finished = result.directory / "publish.mp3"
+    row = result.timing[1]
+    muted = result.directory / "muted.mp3"
+    span = f"between(t,{(row.start_ms - 400) / 1000},{(row.end_ms + 400) / 1000})"
+    mute = f"volume=0:enable='{span}'"
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(finished), "-af", mute, str(muted)], check=True
+    )
+    muted.replace(finished)
+    transcribe, _ = hearing(scene, without(scene, "line-2"))
+    report = scene_qa(scene, result.directory, transcribe_fn=transcribe, speaker_qa=False)
+    assert report["passed"] is False
+    assert all(line["passed"] for line in report["transcripts"]["lines"])
+    assert "line-2: not heard in the finished file" in report["transcripts"]["failures"]
+    assert [row["passed"] for row in report["transcripts"]["windowed"]] == [True, False, True]
+
+
+@pytest.mark.parametrize("wrong", ["changed", "added"])
+def test_a_changed_or_added_word_fails_without_a_second_look(rendered, wrong: str) -> None:  # type: ignore[no-untyped-def]
+    scene, result = rendered
+    words = " ".join(u.spoken_text() for u in scene.script).split()
+    if wrong == "changed":
+        words[-3:] = ["ganz", "andere", "Wörter"]
+    else:
+        words += ["und", "noch", "viel", "mehr"]
+    transcribe, heard = hearing(scene, " ".join(words))
+    report = scene_qa(scene, result.directory, transcribe_fn=transcribe, speaker_qa=False)
+    assert report["passed"] is False
+    assert "windowed" not in report["transcripts"]
+    assert not any(name.startswith("window-") for name in heard)
+
+
+def test_without_a_finished_file_the_whole_file_pass_decides(rendered) -> None:  # type: ignore[no-untyped-def]
+    scene, result = rendered
+    (result.directory / "publish.mp3").unlink()
+    transcribe, _ = hearing(scene, without(scene, "line-2"))
+    report = scene_qa(scene, result.directory, transcribe_fn=transcribe, speaker_qa=False)
+    assert report["passed"] is False and "windowed" not in report["transcripts"]
+
+
+def test_an_empty_whole_file_transcript_is_not_replaced_by_the_lines(rendered) -> None:  # type: ignore[no-untyped-def]
+    """Hearing nothing in the whole file is every word left out, not a transcript never made."""
+
+    alone = check_units([("a", "Guten Tag")], {"a": "Guten Tag"}, full_transcript="")
+    assert alone.passed is False and alone.full_transcript == ""
+
+    scene, result = rendered
+    transcribe, _ = hearing(scene, "")
+    report = scene_qa(scene, result.directory, transcribe_fn=transcribe, speaker_qa=False)
+    assert report["passed"] is True
+    assert [row["passed"] for row in report["transcripts"]["windowed"]] == [True, True, True]
+
+
+def test_a_number_dropped_from_a_window_fails_the_second_look() -> None:
+    """One word short of a long line passes the line threshold; a number is still not optional."""
+
+    want = "Wir treffen uns morgen früh um 9 Uhr am alten Bahnhof in der Stadt."
+    short = want.replace(" 9", "")
+    report = check_units(
+        [("a", want)],
+        {"a": want},
+        full_transcript="Wir treffen uns morgen früh.",
+        windows=lambda: {"a": (short, 0, 1)},
+    )
+    assert report.passed is False and report.windowed is not None
+    assert report.windowed[0].missing_protected == ["9"]
 
 
 def test_the_soundscape_counts_beds_and_events_off_the_scene(rendered) -> None:  # type: ignore[no-untyped-def]

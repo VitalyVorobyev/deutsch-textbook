@@ -1,0 +1,42 @@
+topic: aussprache
+role: pretest
+items:
+  - id: pre-verstehen
+    outcomes: [aussprache-betonung]
+    type: mc
+    instruction:
+      en: "Guess. You have not learnt this yet, and a wrong guess helps you to remember the answer."
+      ru: "Угадывайте. Вы этого ещё не проходили, и даже неверная догадка поможет запомнить ответ."
+      uk: "Вгадуйте. Ви цього ще не проходили, і навіть хибний здогад допоможе запам'ятати відповідь."
+    prompt: "Welche Silbe ist in „verstehen“ betont?"
+    options: ["VER-ste-hen", "ver-STE-hen", "ver-ste-HEN"]
+    correct: 1
+    translation: { en: "Which syllable is stressed in verstehen (to understand)?", ru: "Какой слог ударный в слове verstehen («понимать»)?", uk: "Який склад наголошений у слові verstehen («розуміти»)?" }
+    explain:
+      en: "The prefix ver- is never stressed, so the next syllable is strong: ver-STE-hen."
+      ru: "Приставка ver- никогда не бывает ударной, поэтому ударный следующий слог: ver-STE-hen."
+      uk: "Префікс ver- ніколи не буває наголошеним, тому наголошений наступний склад: ver-STE-hen."
+  - id: pre-bett
+    outcomes: [aussprache-schrift-laut]
+    type: cloze
+    instruction:
+      en: "Guess: is the vowel in Bett (bed) long or short? Write lang (long) or kurz (short)."
+      ru: "Угадайте: гласный в слове Bett («кровать») долгий или краткий? Напишите lang (долгий) или kurz (краткий)."
+      uk: "Вгадайте: голосний у слові Bett («ліжко») довгий чи короткий? Напишіть lang (довгий) або kurz (короткий)."
+    text: "Das e in „Bett“ ist {{kurz}}."
+    translation: { en: "The e in Bett is …", ru: "Звук e в слове Bett …", uk: "Звук e у слові Bett …" }
+    explain:
+      en: "It is short. The double t shows it."
+      ru: "Краткий. Это показывает двойное t."
+      uk: "Короткий. Це показує подвоєне t."
+  - id: pre-vater
+    outcomes: [aussprache-schrift-laut]
+    type: mc
+    prompt: "Vater: Das V klingt wie …"
+    options: ["das W in „Wasser“", "das B in „Bett“", "das F in „Foto“"]
+    correct: 2
+    translation: { en: "The V in Vater (father) sounds like …", ru: "V в слове Vater («отец») звучит как …", uk: "V у слові Vater («батько») звучить як …" }
+    explain:
+      en: "In German words v sounds like f: Vater, vier."
+      ru: "В немецких словах v читается как «ф»: Vater, vier."
+      uk: "У німецьких словах v читається як «ф»: Vater, vier."

@@ -1,0 +1,766 @@
+{
+  "claims": {
+    "consent_sha256": [],
+    "model_license_is_training_data_provenance": false,
+    "reference_audio_used": true,
+    "voice_cloning_used": false
+  },
+  "cleared_by": "automatic-qa",
+  "contextual_sources": [],
+  "created_at": "2026-12-23T04:06:20.512910+00:00",
+  "dependency_lock_sha256": "dd773583725f2485a0ebe172f6ec3bf3d1879619c55f0f4e8dc58cb56948d316",
+  "dry_audio_sha256": "ce451bedeb0f458cd390a989f2244ddc91262755cacbb02d3c2edbce3fd1d002",
+  "generation_brief": {
+    "status": "not-retained"
+  },
+  "id": "ls-aussprache-09",
+  "kind": "dialogue",
+  "level": "A1",
+  "master_audio_sha256": "ce451bedeb0f458cd390a989f2244ddc91262755cacbb02d3c2edbce3fd1d002",
+  "model_lock_sha256": "6036a81fc798178d1cd183975d55ea469cf6b5f6db7fcbd5d768444230e2ba70",
+  "models": {
+    "qwen_tts_designed": {
+      "adapter_code": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "capability": "voice-clone",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "purpose": "the roster's speech: every character clones its designed synthetic reference, stored in app data by digest; it refuses a reference that is not there",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "training_data_provenance": "vendor-documented; not independently verified. Like the 0.6B Base, the licence says nothing about whose voices it was trained on."
+    },
+    "stable_audio_sfx": {
+      "adapter_code": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+      "files": [
+        "MLX/dit_sm-sfx_f16.npz",
+        "MLX/same_s_decoder_f32.npz",
+        "MLX/same_s_encoder_f32.npz",
+        "MLX/t5gemma_f16.npz",
+        "LICENSE.md",
+        "LICENSE_GEMMA.md",
+        "NOTICE",
+        "README.md"
+      ],
+      "id": "stabilityai/stable-audio-3-optimized",
+      "license": "Stability AI Community License",
+      "license_condition": "Free for research, non-commercial and limited commercial use; the licence terminates for a licensee generating more than USD $1,000,000 in annual revenue, who must then obtain an enterprise licence from Stability AI. Commercial users must register at https://stability.ai/community-license. The bundled T5Gemma text encoder is redistributed under the Gemma Terms of Use (LICENSE_GEMMA.md).",
+      "original_id": "stabilityai/stable-audio-3-small-sfx",
+      "original_revision": "ae12755283df9d62ca39a9b050a39a0b607b8c20",
+      "purpose": "context sound and ambience for scene renders; never speech",
+      "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+      "training_data_provenance": "vendor-documented, not independently verified: Stability's model card states 1,278,902 recordings — 806,284 licensed from AudioSparx and 472,618 from Freesound under CC0, CC-BY or CC-Sampling+, with music screened by a content-detection service and identified copyrighted material removed. That is Stability's claim about their corpus; nothing in this repository checks it."
+    }
+  },
+  "published_audio_bitrate": "128k",
+  "published_audio_sha256": "e4f7099a5ee8a925bbe72602c93e448a0c8dfe0ae4da7ccddbc229d7d19d94fd",
+  "qa": {
+    "passed": true,
+    "scene_sha256": "036d319e4db414497bcf4d5306de9f1602a794e85b3df2c52cf51c98390dac2c",
+    "soundscape": {
+      "bed_count": 0,
+      "beds": [],
+      "configured_coverage_ratio": 0.0,
+      "configured_gain_max_db": null,
+      "configured_gain_min_db": null,
+      "continuous_ambience": false,
+      "event_count": 0,
+      "measured_ambience_rms_dbfs": null,
+      "version": 2,
+      "warnings": [
+        "no continuous environment bed; the scene falls silent between events"
+      ]
+    },
+    "speaker_qa": {
+      "characters": [
+        {
+          "line_count": 1,
+          "measured_lines": 1,
+          "minimum_similarity": null,
+          "pitch_max_hz": 181.84166343794396,
+          "pitch_min_hz": 181.84166343794396,
+          "pitch_spread_hz": null,
+          "speaker": "Frau"
+        },
+        {
+          "line_count": 1,
+          "measured_lines": 1,
+          "minimum_similarity": null,
+          "pitch_max_hz": 90.9090909090909,
+          "pitch_min_hz": 90.9090909090909,
+          "pitch_spread_hz": null,
+          "speaker": "Mann"
+        }
+      ],
+      "different_characters": [
+        {
+          "similarity": 0.23452139971092395,
+          "speakers": [
+            "Frau",
+            "Mann"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "line_id": "line-1",
+          "manual_review": true,
+          "reason": "only one measurable line for this character",
+          "similarity_to_character": null,
+          "speaker": "Mann"
+        },
+        {
+          "line_id": "line-2",
+          "manual_review": true,
+          "reason": "only one measurable line for this character",
+          "similarity_to_character": null,
+          "speaker": "Frau"
+        }
+      ],
+      "model_id": "microsoft/wavlm-base-plus-sv",
+      "model_revision": "1ca8d40afff4d98a4356cf2b1a2000f9ba645649",
+      "threshold": null,
+      "threshold_status": "uncalibrated-warning-only",
+      "warnings": [
+        "Frau: fewer than two measurable lines; identity is manual-only",
+        "Mann: fewer than two measurable lines; identity is manual-only"
+      ]
+    },
+    "timing": [
+      {
+        "end_ms": 2441,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 5469,
+        "start_ms": 3241,
+        "utterance_id": "line-2"
+      }
+    ],
+    "transcripts": {
+      "created_at": "2026-12-23T04:06:12.396629+00:00",
+      "failures": [],
+      "full_transcript": "Die Kirche ist sehr klein.",
+      "full_wer": 0.5,
+      "lines": [
+        {
+          "expected": "Die Kirsche ist sehr klein.",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Die Kirsche ist sehr klein.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Die Kirche ist sehr klein.",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Die Kirche ist sehr klein.",
+          "wer": 0.0
+        }
+      ],
+      "passed": true,
+      "warnings": [
+        "the whole-file transcript left words out (full WER 50.0% exceeds 8%); every line was heard again in the finished file"
+      ],
+      "windowed": [
+        {
+          "end_ms": 2691,
+          "expected": "Die Kirsche ist sehr klein.",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "start_ms": 0,
+          "transcript": "Die Kirsche ist sehr klein.",
+          "wer": 0.0
+        },
+        {
+          "end_ms": 5719,
+          "expected": "Die Kirche ist sehr klein.",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "start_ms": 2991,
+          "transcript": "Die Kirche ist sehr klein.",
+          "wer": 0.0
+        }
+      ]
+    },
+    "variant": "natural"
+  },
+  "render": {
+    "acoustics": {
+      "deltas": {
+        "ambience_gain_db": 0.0,
+        "distance": 1.0,
+        "overlap_ms": 0,
+        "pace": 1.0,
+        "wet": 0.0
+      },
+      "ir_assets": {},
+      "level": "A1",
+      "level_pace": 1.085,
+      "preset": null,
+      "preset_version": null,
+      "profiles_version": null,
+      "room": null,
+      "room_version": null,
+      "variant": "natural",
+      "wet": 0.0
+    },
+    "artifacts": [
+      {
+        "kind": "stem",
+        "path": "stems/line-1.wav",
+        "sha256": "611416052ea6bd5971abfaae124cedda3d7d6b56150caf605ed856d633feb4c1"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-2.wav",
+        "sha256": "8cc51077fe5bc374ac27506165413b9208fb0365900391396b2e6e9dcbb4cc17"
+      },
+      {
+        "kind": "master",
+        "path": "master.wav",
+        "sha256": "ce451bedeb0f458cd390a989f2244ddc91262755cacbb02d3c2edbce3fd1d002"
+      },
+      {
+        "kind": "dry",
+        "path": "dry.wav",
+        "sha256": "ce451bedeb0f458cd390a989f2244ddc91262755cacbb02d3c2edbce3fd1d002"
+      },
+      {
+        "kind": "qa",
+        "path": "qa.wav",
+        "sha256": "f128c1fa594eae87689f29c2738a510b08dab4efec9c8554fdb43532f8e8b743"
+      },
+      {
+        "kind": "publish",
+        "path": "publish.mp3",
+        "sha256": "e4f7099a5ee8a925bbe72602c93e448a0c8dfe0ae4da7ccddbc229d7d19d94fd"
+      }
+    ],
+    "assets": {
+      "2dd92126226688e4bcb06f700d8f436123f86dbf8b44e39b397e5e371b7cf7b9": {
+        "file": "2dd92126226688e4bcb06f700d8f436123f86dbf8b44e39b397e5e371b7cf7b9.wav",
+        "impl_version": 1,
+        "inputs": [
+          "ca6fad8b1244ed062ffae697fcb9f196f2eebbd9a1f9e3576577137359e2b518"
+        ],
+        "kind": "pace",
+        "node_hash": "450fb0cad49218ba5364d651dd964627a28f5fe32d070ff4a1b1c56148d7e257",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.85715,
+          "rate": 48000
+        },
+        "utterance_id": "line-2"
+      },
+      "36ed8b5989605adb8a3a0a06acb9214d15cba0b75b4f668056d30f7ab21fd54b": {
+        "file": "36ed8b5989605adb8a3a0a06acb9214d15cba0b75b4f668056d30f7ab21fd54b.wav",
+        "impl_version": 1,
+        "inputs": [
+          "ab32395caff8163c7a26c8d7ac40cbdf3582343a24e506a16ece03d00091c1ed"
+        ],
+        "kind": "pace",
+        "node_hash": "9d1de0527eb689e16031795b040240988f30cf1705c71dcddb082cc283d8371a",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.87885,
+          "rate": 48000
+        },
+        "utterance_id": "line-1"
+      },
+      "611416052ea6bd5971abfaae124cedda3d7d6b56150caf605ed856d633feb4c1": {
+        "file": "611416052ea6bd5971abfaae124cedda3d7d6b56150caf605ed856d633feb4c1.wav",
+        "impl_version": 1,
+        "inputs": [
+          "36ed8b5989605adb8a3a0a06acb9214d15cba0b75b4f668056d30f7ab21fd54b"
+        ],
+        "kind": "track",
+        "node_hash": "46c87f08dad5f44a51930e11357e995944138166f5b722f81f894961d1bd6fe5",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "64ed019123c36773fb731602454b7a1c51dbeb7524b5ffbeaf510fb102dc6d65": {
+        "file": "64ed019123c36773fb731602454b7a1c51dbeb7524b5ffbeaf510fb102dc6d65.wav",
+        "impl_version": 2,
+        "inputs": [
+          "611416052ea6bd5971abfaae124cedda3d7d6b56150caf605ed856d633feb4c1",
+          "8cc51077fe5bc374ac27506165413b9208fb0365900391396b2e6e9dcbb4cc17"
+        ],
+        "kind": "mix",
+        "node_hash": "1cf4d4f0bb67cdace78285836a4a8dd1874459c5742997b6e084be623e937f24",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-2"
+            }
+          ],
+          "rate": 48000
+        }
+      },
+      "8cc51077fe5bc374ac27506165413b9208fb0365900391396b2e6e9dcbb4cc17": {
+        "file": "8cc51077fe5bc374ac27506165413b9208fb0365900391396b2e6e9dcbb4cc17.wav",
+        "impl_version": 1,
+        "inputs": [
+          "2dd92126226688e4bcb06f700d8f436123f86dbf8b44e39b397e5e371b7cf7b9"
+        ],
+        "kind": "track",
+        "node_hash": "0f5bed5e4883400bf7ee4610d4409115b51fbfc4a8aadff7f9ce9f88dc67a0b1",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 3241,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "ab32395caff8163c7a26c8d7ac40cbdf3582343a24e506a16ece03d00091c1ed": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "ab32395caff8163c7a26c8d7ac40cbdf3582343a24e506a16ece03d00091c1ed.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "9b99d65e5777ffe64224b90bd9eb3b29766e1a42ad0f132685b0d51d84deb8be",
+        "seed": 205
+      },
+      "ca6fad8b1244ed062ffae697fcb9f196f2eebbd9a1f9e3576577137359e2b518": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "ca6fad8b1244ed062ffae697fcb9f196f2eebbd9a1f9e3576577137359e2b518.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "4dcf2d6adc45f0087bb214b9a1d10fa9e71285292ec1790eff8f10f950101781",
+        "seed": 200
+      },
+      "ce451bedeb0f458cd390a989f2244ddc91262755cacbb02d3c2edbce3fd1d002": {
+        "file": "ce451bedeb0f458cd390a989f2244ddc91262755cacbb02d3c2edbce3fd1d002.wav",
+        "impl_version": 1,
+        "inputs": [
+          "64ed019123c36773fb731602454b7a1c51dbeb7524b5ffbeaf510fb102dc6d65"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "480d77a8ffdcced97ef31d932221fda8557cede8da7b181a4e556f283a640a23",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      },
+      "e4f7099a5ee8a925bbe72602c93e448a0c8dfe0ae4da7ccddbc229d7d19d94fd": {
+        "encoding": "publish",
+        "file": "e4f7099a5ee8a925bbe72602c93e448a0c8dfe0ae4da7ccddbc229d7d19d94fd.mp3",
+        "kind": "encode",
+        "source": "ce451bedeb0f458cd390a989f2244ddc91262755cacbb02d3c2edbce3fd1d002"
+      },
+      "f128c1fa594eae87689f29c2738a510b08dab4efec9c8554fdb43532f8e8b743": {
+        "encoding": "qa",
+        "file": "f128c1fa594eae87689f29c2738a510b08dab4efec9c8554fdb43532f8e8b743.wav",
+        "kind": "encode",
+        "source": "ce451bedeb0f458cd390a989f2244ddc91262755cacbb02d3c2edbce3fd1d002"
+      }
+    },
+    "created_at": "2026-12-23T04:06:03.833775+00:00",
+    "duration_ms": 5469,
+    "engines": {
+      "qwen_tts_designed": {
+        "name": "qwen_tts_designed",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "stable_audio_sfx": {
+        "name": "stable_audio_sfx",
+        "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513"
+      }
+    },
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "nodes": [
+      {
+        "asset": "ab32395caff8163c7a26c8d7ac40cbdf3582343a24e506a16ece03d00091c1ed",
+        "cached": true,
+        "hash": "f0577271c4be481acc9e78c9b278d1c623d8bb5efe710e5a037f637924afb154",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 205,
+            "style": null,
+            "text": "Die Kirsche ist sehr klein.",
+            "voice": "49c47ea7faf227329b242a9b45974315cf1417d23cb8c7d1b53b7fd41cd9efaa"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "36ed8b5989605adb8a3a0a06acb9214d15cba0b75b4f668056d30f7ab21fd54b",
+        "cached": false,
+        "hash": "9d1de0527eb689e16031795b040240988f30cf1705c71dcddb082cc283d8371a",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.87885,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "ca6fad8b1244ed062ffae697fcb9f196f2eebbd9a1f9e3576577137359e2b518",
+        "cached": true,
+        "hash": "933e8792c9f7b79b873ce954428f8f7337e07d4b8aba6629026fa894870e492d",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 200,
+            "style": null,
+            "text": "Die Kirche ist sehr klein.",
+            "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "2dd92126226688e4bcb06f700d8f436123f86dbf8b44e39b397e5e371b7cf7b9",
+        "cached": false,
+        "hash": "450fb0cad49218ba5364d651dd964627a28f5fe32d070ff4a1b1c56148d7e257",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.85715,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "611416052ea6bd5971abfaae124cedda3d7d6b56150caf605ed856d633feb4c1",
+        "cached": false,
+        "hash": "46c87f08dad5f44a51930e11357e995944138166f5b722f81f894961d1bd6fe5",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "8cc51077fe5bc374ac27506165413b9208fb0365900391396b2e6e9dcbb4cc17",
+        "cached": false,
+        "hash": "0f5bed5e4883400bf7ee4610d4409115b51fbfc4a8aadff7f9ce9f88dc67a0b1",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 3241,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "64ed019123c36773fb731602454b7a1c51dbeb7524b5ffbeaf510fb102dc6d65",
+        "cached": false,
+        "hash": "1cf4d4f0bb67cdace78285836a4a8dd1874459c5742997b6e084be623e937f24",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-2"
+            }
+          ],
+          "rate": 48000
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "ce451bedeb0f458cd390a989f2244ddc91262755cacbb02d3c2edbce3fd1d002",
+        "cached": false,
+        "hash": "480d77a8ffdcced97ef31d932221fda8557cede8da7b181a4e556f283a640a23",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "f128c1fa594eae87689f29c2738a510b08dab4efec9c8554fdb43532f8e8b743",
+        "cached": true,
+        "hash": "57acefe2847060589e6b307ae868ff21b940f8d051fc1bc4e2546041402b0bb8",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "encoding": "qa",
+          "rate": 16000,
+          "suffix": ".wav"
+        },
+        "type": "encode"
+      },
+      {
+        "asset": "e4f7099a5ee8a925bbe72602c93e448a0c8dfe0ae4da7ccddbc229d7d19d94fd",
+        "cached": true,
+        "hash": "2a5d484adbe3341d83a7715c5877733c3a2d86eb74864f72e7d18b2257cfc39f",
+        "impl_version": 1,
+        "params": {
+          "bitrate": "128k",
+          "channels": 2,
+          "codec": "libmp3lame",
+          "encoding": "publish",
+          "rate": 48000,
+          "suffix": ".mp3"
+        },
+        "type": "encode"
+      }
+    ],
+    "nodes_cached": 4,
+    "nodes_evaluated": 6,
+    "timeline": [
+      {
+        "end_ms": 2441,
+        "entry_id": "line-1",
+        "start_ms": 0,
+        "type": "speech"
+      },
+      {
+        "end_ms": 5469,
+        "entry_id": "line-2",
+        "start_ms": 3241,
+        "type": "speech"
+      }
+    ],
+    "timing": [
+      {
+        "end_ms": 2441,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 5469,
+        "start_ms": 3241,
+        "utterance_id": "line-2"
+      }
+    ],
+    "variant": "natural"
+  },
+  "scene": {
+    "acoustics": {
+      "lead_in_ms": 0,
+      "room": null,
+      "room_overrides": null
+    },
+    "authoring": "generated",
+    "brief": {
+      "duration_seconds": [
+        3,
+        9
+      ],
+      "grammar_target": "Aussprache",
+      "level": "A1",
+      "outcomes": [
+        "aussprache-laute-hoeren"
+      ],
+      "scenario": "Zwei Stimmen, ein Satz: kirche kirsche",
+      "topic": "aussprache",
+      "vocabulary": [
+        "Kirsche",
+        "Kirche"
+      ]
+    },
+    "cast": [
+      {
+        "character": {
+          "id": "klara",
+          "version": 2
+        },
+        "role": "Frau",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 200,
+          "style": null,
+          "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7",
+          "voice_ref": null
+        }
+      },
+      {
+        "character": {
+          "id": "paul",
+          "version": 2
+        },
+        "role": "Mann",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 205,
+          "style": null,
+          "voice": "49c47ea7faf227329b242a9b45974315cf1417d23cb8c7d1b53b7fd41cd9efaa",
+          "voice_ref": null
+        }
+      }
+    ],
+    "generation_prompt": null,
+    "kind": "dialogue",
+    "narration": null,
+    "schema_version": 1,
+    "script": [
+      {
+        "display_text": "Die Kirsche ist sehr klein.",
+        "id": "line-1",
+        "pace": 0.81,
+        "pause_after_ms": 800,
+        "pronunciation_overrides": [],
+        "role": "Mann",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Die Kirche ist sehr klein.",
+        "id": "line-2",
+        "pace": 0.79,
+        "pause_after_ms": 800,
+        "pronunciation_overrides": [],
+        "role": "Frau",
+        "seed_override": null,
+        "synthesis_text": null
+      }
+    ],
+    "slug": "ls-aussprache-09",
+    "timeline": [
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-1"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-2"
+      }
+    ],
+    "title": {
+      "en": "Very small",
+      "ru": "Очень маленькая",
+      "uk": "Дуже маленька"
+    },
+    "variants": [
+      {
+        "id": "natural",
+        "overrides": {},
+        "preset": null
+      }
+    ]
+  },
+  "scene_revision": 27,
+  "scene_sha256": "036d319e4db414497bcf4d5306de9f1602a794e85b3df2c52cf51c98390dac2c",
+  "script_sha256": "cfc3ce3d1f295177332779d8026c56280046a03b12196fc9114bb221ab2f96f0",
+  "version": 2,
+  "voices": [
+    {
+      "character": "klara",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A woman in her mid-forties speaking clear standard German. Focused, firm, medium-low voice; polite and efficient, brisk steady pace, businesslike without coldness.",
+      "reference_sha256": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7",
+      "role": "Frau",
+      "seed": 200,
+      "synthetic": true,
+      "version": 2
+    },
+    {
+      "character": "paul",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A man in his early forties speaking clear standard German. Open, warm, reassuring medium voice; calm and gentle pace without sounding artificially soft.",
+      "reference_sha256": "49c47ea7faf227329b242a9b45974315cf1417d23cb8c7d1b53b7fd41cd9efaa",
+      "role": "Mann",
+      "seed": 205,
+      "synthetic": true,
+      "version": 2
+    }
+  ]
+}

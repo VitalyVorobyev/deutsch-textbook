@@ -1,0 +1,361 @@
+topic: aussprache
+role: practice
+stage: geruest
+activity: core
+title_de: "Grundübung — Laute hören und lesen"
+title: { en: "Core — hearing and reading the sounds", ru: "Основа — слышать и читать звуки", uk: "Основа — чути й читати звуки" }
+items:
+  - id: hoeren-huete-huette
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-vokale
+    instruction:
+      en: "You hear the sentence twice. die Hüte are hats, die Hütte is a cabin. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Die Hüte — шляпы, die Hütte — хижина. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Die Hüte — капелюхи, die Hütte — хатинка. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Wie findest du die Hütte?" }
+        - { speaker: "Frau", text: "Wie findest du die Hüte?" }
+    recording: ls-aussprache-02
+    question: "„Wie findest du die …?“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal Hüte", "zweimal Hütte", "Hütte – Hüte", "Hüte – Hütte"]
+    correct: 2
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "First Hütte, the cabin, then Hüte, the hats. The ü in Hütte is short, and the double t in the spelling shows it. The ü in Hüte is long."
+      ru: "Сначала Hütte, хижина, потом Hüte, шляпы. В Hütte звук ü краткий, на письме это показывает двойное t. В Hüte он долгий."
+      uk: "Спочатку Hütte, хатинка, потім Hüte, капелюхи. У Hütte звук ü короткий, на письмі це показує подвоєне t. У Hüte він довгий."
+
+  - id: hoeren-beet-bett
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-vokale
+    instruction:
+      en: "You hear the sentence twice. das Beet is a flower bed, das Bett is a bed. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Das Beet — грядка или клумба, das Bett — кровать. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Das Beet — грядка чи клумба, das Bett — ліжко. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Das Bett ist zu klein." }
+        - { speaker: "Mann", text: "Das Bett ist zu klein." }
+    recording: ls-aussprache-03
+    question: "„Das … ist zu klein.“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal Bett", "zweimal Beet", "Beet – Bett", "Bett – Beet"]
+    correct: 0
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "You hear Bett twice. The e in Bett is short and open. In Beet it is long, and your lips are spread wider."
+      ru: "Оба раза звучит Bett. В нём звук e краткий и открытый. В Beet он долгий и ближе к «и»."
+      uk: "Обидва рази звучить Bett. У ньому звук e короткий і відкритий. У Beet він довгий і ближчий до «і»."
+
+  - id: tabelle-lang-kurz
+    outcomes: [aussprache-schrift-laut]
+    type: table
+    target_mode: reading
+    focus: aussprache-vokale
+    title: "Lang oder kurz?"
+    instruction:
+      en: "Is the vowel in brackets long or short? Look at the spelling and write lang or kurz."
+      ru: "Гласный в скобках долгий или краткий? Посмотрите на написание и напишите lang или kurz."
+      uk: "Голосний у дужках довгий чи короткий? Подивіться на написання й напишіть lang або kurz."
+    columns: [Vokal]
+    rows:
+      - label: "wohnen (o)"
+        cells: [{ answer: lang }]
+      - label: "der Platz (a)"
+        cells: [{ answer: kurz }]
+      - label: "der Name (a)"
+        cells: [{ answer: lang }]
+      - label: "kommen (o)"
+        cells: [{ answer: kurz }]
+      - label: "der Tee (ee)"
+        cells: [{ answer: lang }]
+      - label: "zurück (ü)"
+        cells: [{ answer: kurz }]
+    explain:
+      en: "A vowel is short before a double consonant, ck or tz: kommen, zurück, Platz. It is long before h (wohnen), when it is doubled (Tee), and before one consonant with another vowel after it (Name)."
+      ru: "Гласный краткий перед двойным согласным, ck и tz: kommen, zurück, Platz. Он долгий перед h (wohnen), при удвоении (Tee) и перед одним согласным, за которым снова идёт гласный (Name)."
+      uk: "Голосний короткий перед подвоєним приголосним, ck і tz: kommen, zurück, Platz. Він довгий перед h (wohnen), при подвоєнні (Tee) і перед одним приголосним, за яким знову йде голосний (Name)."
+
+  - id: hoeren-schon-schoen
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-vokale
+    instruction:
+      en: "You hear the sentence twice. schon warm is already warm, schön warm is nice and warm. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Schon warm — уже тепло, schön warm — приятно тепло. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Schon warm — вже тепло, schön warm — приємно тепло. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Heute ist es schon warm." }
+        - { speaker: "Mann", text: "Heute ist es schön warm." }
+    recording: ls-aussprache-04
+    question: "„Heute ist es … warm.“ Was hören Sie zuerst, was danach?"
+    options: ["schon – schön", "zweimal schon", "zweimal schön", "schön – schon"]
+    correct: 0
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "First schon, it is already warm, then schön, the warmth is pleasant. For o the tongue is at the back of the mouth, for ö it is at the front."
+      ru: "Сначала schon: уже тепло. Потом schön: тепло приятно. Для o язык сзади, для ö — впереди, почти как для «и», а губы округлены."
+      uk: "Спочатку schon: вже тепло. Потім schön: тепло приємне. Для o язик ззаду, для ö — спереду, майже як для «і», а губи округлені."
+
+  - id: hoeren-spielen-spuelen
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-vokale
+    instruction:
+      en: "You hear the sentence twice. spielen is to play, spülen is to wash the dishes. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Spielen — играть, spülen — мыть посуду. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Spielen — гратися, spülen — мити посуд. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Die Kinder spielen in der Küche." }
+        - { speaker: "Frau", text: "Die Kinder spülen in der Küche." }
+    recording: ls-aussprache-05
+    question: "„Die Kinder … in der Küche.“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal spielen", "zweimal spülen", "spülen – spielen", "spielen – spülen"]
+    correct: 3
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "First the children play, then they wash the dishes: spielen, spülen. The tongue does the same for both vowels. For ü the lips are round, and the sound is darker."
+      ru: "Сначала дети играют, потом моют посуду: spielen, spülen. Язык в обоих словах стоит одинаково. Для ü губы округлены, и звук темнее."
+      uk: "Спочатку діти граються, потім миють посуд: spielen, spülen. Язик в обох словах стоїть однаково. Для ü губи округлені, і звук темніший."
+
+  - id: hoeren-kennen-koennen
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-vokale
+    instruction:
+      en: "You hear the sentence twice. Kennen Sie das? asks whether you know it, Können Sie das? whether you can do it. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Kennen Sie das? — вам это знакомо? Können Sie das? — вы это умеете? Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Kennen Sie das? — вам це знайоме? Können Sie das? — ви це вмієте? Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Können Sie das?" }
+        - { speaker: "Frau", text: "Können Sie das?" }
+    recording: ls-aussprache-06
+    question: "„… Sie das?“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal Kennen", "Kennen – Können", "zweimal Können", "Können – Kennen"]
+    correct: 2
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "You hear Können twice: can you do it? Short ö is short open e with rounded lips. In kennen the lips are not rounded."
+      ru: "Оба раза звучит Können: умеете ли вы это? Краткое ö — это краткое открытое e с округлёнными губами. В kennen губы не округлены."
+      uk: "Обидва рази звучить Können: чи вмієте ви це? Коротке ö — це коротке відкрите e з округленими губами. У kennen губи не округлені."
+
+  - id: hoeren-wein-wien
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-vokale
+    instruction:
+      en: "You hear the sentence twice. Wein is wine, Wien is the city of Vienna. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Wein — вино, Wien — Вена. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Wein — вино, Wien — Відень. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Ich mag Wien." }
+        - { speaker: "Mann", text: "Ich mag Wein." }
+    recording: ls-aussprache-07
+    question: "„Ich mag …“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal Wein", "Wien – Wein", "zweimal Wien", "Wein – Wien"]
+    correct: 1
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "First Wien, then Wein: Vienna, then wine. The letters ie are one long vowel, as in vier. The letters ei sound as in mein."
+      ru: "Сначала Wien, потом Wein: Вена, а затем вино. Буквы ie — это одно долгое «и», как в vier. Буквы ei читаются «ай», как в mein."
+      uk: "Спочатку Wien, потім Wein: Відень, а тоді вино. Літери ie — це одне довге «і», як у vier. Літери ei читаються «ай», як у mein."
+
+  - id: tabelle-ei-ie
+    outcomes: [aussprache-schreiben]
+    type: table
+    focus: aussprache-vokale
+    title: "ei oder ie?"
+    instruction:
+      en: "Which letters are missing, ei or ie? Say the words aloud first."
+      ru: "Каких букв не хватает, ei или ie? Сначала произнесите слова вслух."
+      uk: "Яких літер бракує, ei чи ie? Спочатку вимовте слова вголос."
+    columns: [Es fehlt …]
+    rows:
+      - label: "dr__ Brüder"
+        cells: [{ answer: ei }]
+      - label: "am D__nstag"
+        cells: [{ answer: ie }]
+      - label: "m__ne Adresse"
+        cells: [{ answer: ei }]
+      - label: "v__le Fragen"
+        cells: [{ answer: ie }]
+      - label: "Ich h__ße Jan."
+        cells: [{ answer: ei }]
+    explain:
+      en: "In drei, meine and heiße you hear the vowel of my: ei. In Dienstag and viele you hear a long ee: ie."
+      ru: "В drei, meine и heiße слышно «ай», это ei. В Dienstag и viele слышно долгое «и», это ie."
+      uk: "У drei, meine та heiße чути «ай», це ei. У Dienstag та viele чути довге «і», це ie."
+
+  - id: hoeren-fische-fischer
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-vokale
+    instruction:
+      en: "You hear the sentence twice. die Fische are fish, die Fischer are fishermen. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Die Fische — рыбы, die Fischer — рыбаки. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Die Fische — риби, die Fischer — рибалки. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Siehst du die Fischer?" }
+        - { speaker: "Mann", text: "Siehst du die Fischer?" }
+    recording: ls-aussprache-08
+    question: "„Siehst du die …?“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal Fische", "Fische – Fischer", "Fischer – Fische", "zweimal Fischer"]
+    correct: 3
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "You hear Fischer, the fishermen, twice. The ending -er is one sound, close to a short a, and you hear no r. The ending -e in Fische is weaker and neutral."
+      ru: "Оба раза звучит Fischer, рыбаки. Окончание -er — один звук, похожий на краткое «а», а r не слышно. Окончание -e в Fische слабее и неяснее."
+      uk: "Обидва рази звучить Fischer, рибалки. Закінчення -er — один звук, схожий на коротке «а», а r не чути. Закінчення -e у Fische слабше й менш виразне."
+
+  - id: hoeren-kirche-kirsche
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-konsonanten
+    instruction:
+      en: "You hear the sentence twice. die Kirche is a church, die Kirsche is a cherry. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Die Kirche — церковь, die Kirsche — вишня. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Die Kirche — церква, die Kirsche — вишня. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Die Kirsche ist sehr klein." }
+        - { speaker: "Frau", text: "Die Kirche ist sehr klein." }
+    recording: ls-aussprache-09
+    question: "„Die … ist sehr klein.“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal Kirche", "zweimal Kirsche", "Kirsche – Kirche", "Kirche – Kirsche"]
+    correct: 2
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "First Kirsche, the cherry, then Kirche, the church. Sch is the sound of English sh. The ch in Kirche is lighter and thinner, like the beginning of huge."
+      ru: "Сначала Kirsche, вишня, потом Kirche, церковь. Sch звучит как «ш». Ch в Kirche мягче и тоньше, как «х» в слове «химия»."
+      uk: "Спочатку Kirsche, вишня, потім Kirche, церква. Sch звучить як «ш». Ch у Kirche м'якший і тонший, як «х» у слові «хімія»."
+
+  - id: tabelle-ich-ach
+    outcomes: [aussprache-schrift-laut]
+    type: table
+    target_mode: reading
+    focus: aussprache-konsonanten
+    title: "ch wie in „ich“ oder wie in „ach“?"
+    instruction:
+      en: "How does ch sound in each word? Write ich for the front sound or ach for the back sound."
+      ru: "Как звучит ch в каждом слове? Напишите ich, если звук мягкий, или ach, если твёрдый."
+      uk: "Як звучить ch у кожному слові? Напишіть ich, якщо звук м'який, або ach, якщо твердий."
+    columns: [ch wie in …]
+    rows:
+      - label: die Küche
+        cells: [{ answer: ich }]
+      - label: der Kuchen
+        cells: [{ answer: ach }]
+      - label: rechts
+        cells: [{ answer: ich }]
+      - label: die Nacht
+        cells: [{ answer: ach }]
+      - label: manchmal
+        cells: [{ answer: ich }]
+      - label: brauchen
+        cells: [{ answer: ach }]
+    explain:
+      en: "Look at the letter before ch. After a, o, u and au the sound is at the back: Nacht, Kuchen, brauchen. After every other vowel and after a consonant it is at the front: Küche, rechts, manchmal."
+      ru: "Смотрите на букву перед ch. После a, o, u и au звук твёрдый: Nacht, Kuchen, brauchen. После остальных гласных и после согласных он мягкий: Küche, rechts, manchmal."
+      uk: "Дивіться на літеру перед ch. Після a, o, u та au звук твердий: Nacht, Kuchen, brauchen. Після решти голосних і після приголосних він м'який: Küche, rechts, manchmal."
+
+  - id: hoeren-heiss-eis
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-konsonanten
+    instruction:
+      en: "You hear the sentence twice. heiß is hot, das Eis is ice or ice cream. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Heiß — горячий, das Eis — лёд или мороженое. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Heiß — гарячий, das Eis — лід або морозиво. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Ist das Eis?" }
+        - { speaker: "Frau", text: "Ist das heiß?" }
+    recording: ls-aussprache-10
+    question: "„Ist das …?“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal heiß", "Eis – heiß", "zweimal Eis", "heiß – Eis"]
+    correct: 1
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "First Eis, ice, then heiß, hot. Only the h is different: a short breath before the vowel. Eis starts with the vowel itself, after a tiny pause."
+      ru: "Сначала Eis, лёд, потом heiß, горячий. Разница только в h: перед гласным слышен короткий выдох. Eis начинается сразу с гласного, после крошечной паузы."
+      uk: "Спочатку Eis, лід, потім heiß, гарячий. Різниця лише в h: перед голосним чути короткий видих. Eis починається одразу з голосного, після крихітної паузи."
+
+  - id: mc-h-hoerbar
+    outcomes: [aussprache-schrift-laut]
+    type: mc
+    target_mode: reading
+    focus: aussprache-konsonanten
+    prompt: "In welchem Wort hört man das h?"
+    options: ["gehen", "Uhr", "abholen", "wohnen"]
+    correct: 2
+    translation: { en: "In which word do you hear the h?", ru: "В каком слове слышно h?", uk: "У якому слові чути h?" }
+    explain:
+      en: "Abholen is ab + holen: h begins the word holen, and you hear the breath. In gehen, Uhr and wohnen the h stands after a vowel inside a simple word. There it is silent and shows that the vowel is long."
+      ru: "Abholen — это ab + holen: h начинает корень, и выдох слышен. В gehen, Uhr и wohnen буква h стоит после гласного внутри корня. Там она не читается и показывает долготу."
+      uk: "Abholen — це ab + holen: h починає корінь, і видих чути. У gehen, Uhr та wohnen літера h стоїть після голосного всередині кореня. Там вона не читається й показує довготу."
+
+  - id: tabelle-harte-endung
+    outcomes: [aussprache-schrift-laut]
+    type: table
+    target_mode: reading
+    focus: aussprache-konsonanten
+    title: "Welchen Laut hört man?"
+    instruction:
+      en: "What do you hear for the letter in brackets? Write one letter: b, p, d, t, g or k."
+      ru: "Что слышно на месте буквы в скобках? Напишите одну букву: b, p, d, t, g или k."
+      uk: "Що чути на місці літери в дужках? Напишіть одну літеру: b, p, d, t, g або k."
+    columns: [Laut]
+    rows:
+      - label: "der Zug (g)"
+        cells: [{ answer: k }]
+      - label: "die Züge (g)"
+        cells: [{ answer: g }]
+      - label: "der Freund (d)"
+        cells: [{ answer: t }]
+      - label: "die Freunde (d)"
+        cells: [{ answer: d }]
+      - label: "gelb (b)"
+        cells: [{ answer: p }]
+    explain:
+      en: "At the end of a word g, d, b sound like k, t, p: Zug, Freund, gelb. When a vowel follows, as in Züge and Freunde, the soft sound is back."
+      ru: "На конце слова g, d, b звучат как k, t, p: Zug, Freund, gelb. Если дальше идёт гласный, как в Züge и Freunde, согласный снова звонкий."
+      uk: "Наприкінці слова g, d, b звучать як k, t, p: Zug, Freund, gelb. Якщо далі йде голосний, як у Züge та Freunde, приголосний знову дзвінкий."
+
+  - id: mc-laut-f
+    outcomes: [aussprache-schrift-laut]
+    type: mc
+    target_mode: reading
+    focus: aussprache-konsonanten
+    prompt: "Welches Wort beginnt mit dem Laut f?"
+    options: ["Wasser", "Vase", "Woche", "Vogel"]
+    correct: 3
+    translation: { en: "Which word begins with the sound f?", ru: "Какое слово начинается со звука «ф»?", uk: "Яке слово починається зі звука «ф»?" }
+    explain:
+      en: "In German words v sounds like f: Vogel, Vater, vier. Vase is an international word, and its v sounds like English v. The letter w always has this v sound: Wasser, Woche."
+      ru: "В немецких словах v читается как «ф»: Vogel, Vater, vier. Vase — международное слово, там звучит «в». Буква w всегда читается как «в»: Wasser, Woche."
+      uk: "У німецьких словах v читається як «ф»: Vogel, Vater, vier. Vase — міжнародне слово, там звучить «в». Літера w завжди читається як «в»: Wasser, Woche."

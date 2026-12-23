@@ -15,6 +15,21 @@ units:
         register: "neutral-formell, sehr klar"
         item_types: [audio-comprehension]
         context_sound: "kurzer Telefon-Verbindungston"
+  - unit: aussprache
+    level: A1
+    artifacts:
+      - id: ls-aussprache-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Telefongespräch: ein Mann hört Tochter statt Töchter und Wein statt Wien"
+        outcomes: [aussprache-laute-hoeren]
+        required_vocabulary: [Töchter, Tochter, Wien, Wein]
+        duration_seconds: { min: 25, max: 45 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, klar"
+        item_types: [audio-comprehension]
+        questions: 3
+        context_sound: null
   - unit: praesens-wortstellung
     level: A1
     artifacts:
@@ -1864,6 +1879,210 @@ collections:
         duration_seconds: { min: 13, max: 21 }
         speakers: { min: 2, max: 2 }
         register: "informell, sehr klar"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+  # Pronunciation pairs. A woman and a man each say the same short sentence, and only one sound or
+  # one stressed syllable decides which word was said. One recording per item, so that the learner
+  # hears both lines again, singly and slowly, straight after the answer.
+  - collection: aussprache
+    level: A1
+    artifacts:
+      - id: ls-aussprache-02
+        serves: [hoeren-huete-huette]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Stimmen, ein Satz: huete huette"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-03
+        serves: [hoeren-beet-bett]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Stimmen, ein Satz: beet bett"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-04
+        serves: [hoeren-schon-schoen]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Stimmen, ein Satz: schon schoen"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-05
+        serves: [hoeren-spielen-spuelen]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Stimmen, ein Satz: spielen spuelen"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-06
+        serves: [hoeren-kennen-koennen]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Stimmen, ein Satz: kennen koennen"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-07
+        serves: [hoeren-wein-wien]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Stimmen, ein Satz: wein wien"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-08
+        serves: [hoeren-fische-fischer]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Stimmen, ein Satz: fische fischer"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-09
+        serves: [hoeren-kirche-kirsche]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Stimmen, ein Satz: kirche kirsche"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-10
+        serves: [hoeren-heiss-eis]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Stimmen, ein Satz: heiss eis"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+  - collection: aussprache-betonung
+    level: A1
+    artifacts:
+      - id: ls-aussprache-betonung-01
+        serves: [hoeren-information]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Frage und Antwort: Information"
+        outcomes: [aussprache-betonung]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-betonung-02
+        serves: [hoeren-wiederholen]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Kurs: betonte Silbe in wiederholen"
+        outcomes: [aussprache-betonung]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-betonung-03
+        serves: [hoeren-telefonnummer]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Schalter: betonte Silbe in Telefonnummer"
+        outcomes: [aussprache-betonung]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-aussprache-betonung-04
+        serves: [hoeren-satzakzent]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Zwei Stimmen, ein Satz, zwei Betonungen: Paul oder Montag"
+        outcomes: [aussprache-betonung]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+  - collection: probe-aussprache
+    level: A1
+    artifacts:
+      - id: ls-probe-aussprache-01
+        serves: [variant-a]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Lautpaar Biene und Bühne"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-probe-aussprache-02
+        serves: [variant-b]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Lautpaar lesen und lösen"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
+        item_types: [audio-comprehension]
+        questions: 1
+        context_sound: null
+      - id: ls-probe-aussprache-03
+        serves: [variant-c]
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Lautpaar Ziege und Züge"
+        outcomes: [aussprache-laute-hoeren]
+        duration_seconds: { min: 3, max: 9 }
+        speakers: { min: 2, max: 2 }
+        register: "einzelne Sätze, klar, normales Tempo"
         item_types: [audio-comprehension]
         questions: 1
         context_sound: null

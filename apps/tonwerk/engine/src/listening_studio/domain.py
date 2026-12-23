@@ -78,6 +78,13 @@ class LineQA(BaseModel):
     missing_protected: list[str] = Field(default_factory=list)
 
 
+class WindowQA(LineQA):
+    """One line heard again in the finished file, between `start_ms` and `end_ms`."""
+
+    start_ms: int
+    end_ms: int
+
+
 class QAReport(BaseModel):
     created_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
     full_transcript: str
@@ -86,6 +93,9 @@ class QAReport(BaseModel):
     failures: list[str]
     warnings: list[str]
     passed: bool
+    #: Set only when the whole-file transcript left words out and the finished file was heard
+    #: again line by line: what each window gave. Those results decided the whole-file check.
+    windowed: list[WindowQA] | None = None
 
 
 WORD = re.compile(r"[\wäöüßÄÖÜ]+", re.UNICODE)

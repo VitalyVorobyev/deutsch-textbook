@@ -1,0 +1,82 @@
+topic: aussprache
+role: probe
+title: { en: "Probe — similar vowels", ru: "Проверка — похожие гласные", uk: "Перевірка — схожі голосні" }
+
+# One competence, three pairs: telling ie/ü or e/ö apart when only the lips differ. The pairs are
+# not the ones in the practice set, and the frame fits both words each time.
+arming:
+  - a1/aussprache::hoeren-spielen-spuelen
+  - a1/aussprache::hoeren-schon-schoen
+  - a1/aussprache::hoeren-kennen-koennen
+items:
+  - id: variant-a
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-vokale
+    instruction:
+      en: "You hear the sentence twice. die Biene is a bee, die Bühne is a stage. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Die Biene — пчела, die Bühne — сцена. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Die Biene — бджола, die Bühne — сцена. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Die Bühne ist sehr klein." }
+        - { speaker: "Frau", text: "Die Biene ist sehr klein." }
+    recording: ls-probe-aussprache-01
+    question: "„Die … ist sehr klein.“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal Biene", "zweimal Bühne", "Biene – Bühne", "Bühne – Biene"]
+    correct: 3
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "First Bühne, the stage, then Biene, the bee. The tongue is in the same place for ie and ü. The rounded lips make the difference."
+      ru: "Сначала Bühne, сцена, потом Biene, пчела. Для ie и ü язык стоит одинаково. Разница в губах: для ü они округлены."
+      uk: "Спочатку Bühne, сцена, потім Biene, бджола. Для ie та ü язик стоїть однаково. Різниця в губах: для ü вони округлені."
+
+  - id: variant-b
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-vokale
+    instruction:
+      en: "You hear the sentence twice. die Aufgabe lesen is to read the task, die Aufgabe lösen is to solve it. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Die Aufgabe lesen — прочитать задание, die Aufgabe lösen — решить его. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Die Aufgabe lesen — прочитати завдання, die Aufgabe lösen — розв'язати його. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Frau", text: "Lösen Sie bitte die Aufgabe!" }
+        - { speaker: "Mann", text: "Lesen Sie bitte die Aufgabe!" }
+    recording: ls-probe-aussprache-02
+    question: "„… Sie bitte die Aufgabe!“ Was hören Sie zuerst, was danach?"
+    options: ["Lösen – Lesen", "zweimal Lesen", "zweimal Lösen", "Lesen – Lösen"]
+    correct: 0
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "First you are asked to solve the task (lösen), then to read it (lesen). Long ö is long e with rounded lips."
+      ru: "Сначала просят решить задание (lösen), потом прочитать его (lesen). Долгое ö — это долгое e с округлёнными губами."
+      uk: "Спочатку просять розв'язати завдання (lösen), потім прочитати його (lesen). Довге ö — це довге e з округленими губами."
+
+  - id: variant-c
+    outcomes: [aussprache-laute-hoeren]
+    type: audio-comprehension
+    focus: aussprache-vokale
+    instruction:
+      en: "You hear the sentence twice. die Ziege is a goat, die Züge are trains. Which word comes first, which second?"
+      ru: "Предложение звучит два раза. Die Ziege — коза, die Züge — поезда. Какое слово звучит первым, какое вторым?"
+      uk: "Речення звучить двічі. Die Ziege — коза, die Züge — потяги. Яке слово звучить першим, яке другим?"
+    source:
+      kind: tts
+      turns:
+        - { speaker: "Mann", text: "Siehst du die Züge?" }
+        - { speaker: "Frau", text: "Siehst du die Züge?" }
+    recording: ls-probe-aussprache-03
+    question: "„Siehst du die …?“ Was hören Sie zuerst, was danach?"
+    options: ["zweimal Ziege", "zweimal Züge", "Ziege – Züge", "Züge – Ziege"]
+    correct: 1
+    translation: { en: "What do you hear first, and what after that?", ru: "Что звучит сначала, а что потом?", uk: "Що звучить спочатку, а що потім?" }
+    max_replays: 5
+    explain:
+      en: "You hear Züge, the trains, twice. Ie and ü are long here, so only the lips tell the words apart: for ü they are round."
+      ru: "Оба раза звучит Züge, поезда. И ie, и ü здесь долгие, слова различаются только положением губ: для ü они округлены."
+      uk: "Обидва рази звучить Züge, потяги. І ie, і ü тут довгі, слова різняться лише положенням губ: для ü вони округлені."

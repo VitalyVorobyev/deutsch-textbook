@@ -1,0 +1,81 @@
+topic: aussprache
+role: probe
+title: { en: "Probe — consonants at the end of a word", ru: "Проверка — согласные на конце слова", uk: "Перевірка — приголосні наприкінці слова" }
+
+# One competence: b, d, g at the end of a word sound like p, t, k, and the soft sound returns in a
+# longer form. Each variant has three final consonants and one longer form, in a different order.
+arming:
+  - a1/aussprache::tabelle-harte-endung
+  - a1/aussprache-produktion::tabelle-endbuchstabe
+items:
+  - id: variant-a
+    outcomes: [aussprache-schrift-laut]
+    type: table
+    target_mode: reading
+    focus: aussprache-konsonanten
+    instruction:
+      en: "What do you hear for the letter in brackets? Write one letter: b, p, d, t, g or k."
+      ru: "Что слышно на месте буквы в скобках? Напишите одну букву: b, p, d, t, g или k."
+      uk: "Що чути на місці літери в дужках? Напишіть одну літеру: b, p, d, t, g або k."
+    columns: [Laut]
+    rows:
+      - label: "der Berg (g)"
+        cells: [{ answer: k }]
+      - label: "die Berge (g)"
+        cells: [{ answer: g }]
+      - label: "das Kleid (d)"
+        cells: [{ answer: t }]
+      - label: "das Verb (b)"
+        cells: [{ answer: p }]
+    explain:
+      en: "At the end of a word b, d, g sound like p, t, k: Berg, Kleid, Verb. In Berge a vowel follows, so the soft sound stays."
+      ru: "На конце слова b, d, g звучат как p, t, k: Berg, Kleid, Verb. В Berge дальше идёт гласный, поэтому согласный звонкий."
+      uk: "Наприкінці слова b, d, g звучать як p, t, k: Berg, Kleid, Verb. У Berge далі йде голосний, тому приголосний дзвінкий."
+
+  - id: variant-b
+    outcomes: [aussprache-schrift-laut]
+    type: table
+    target_mode: reading
+    focus: aussprache-konsonanten
+    instruction:
+      en: "What do you hear for the letter in brackets? Write one letter: b, p, d, t, g or k."
+      ru: "Что слышно на месте буквы в скобках? Напишите одну букву: b, p, d, t, g или k."
+      uk: "Що чути на місці літери в дужках? Напишіть одну літеру: b, p, d, t, g або k."
+    columns: [Laut]
+    rows:
+      - label: "lieb (b)"
+        cells: [{ answer: p }]
+      - label: "die Wege (g)"
+        cells: [{ answer: g }]
+      - label: "der Weg (g)"
+        cells: [{ answer: k }]
+      - label: "das Land (d)"
+        cells: [{ answer: t }]
+    explain:
+      en: "At the end of a word b, d, g sound like p, t, k: lieb, Weg, Land. In Wege a vowel follows, so the soft sound stays."
+      ru: "На конце слова b, d, g звучат как p, t, k: lieb, Weg, Land. В Wege дальше идёт гласный, поэтому согласный звонкий."
+      uk: "Наприкінці слова b, d, g звучать як p, t, k: lieb, Weg, Land. У Wege далі йде голосний, тому приголосний дзвінкий."
+
+  - id: variant-c
+    outcomes: [aussprache-schrift-laut]
+    type: table
+    target_mode: reading
+    focus: aussprache-konsonanten
+    instruction:
+      en: "What do you hear for the letter in brackets? Write one letter: b, p, d, t, g or k."
+      ru: "Что слышно на месте буквы в скобках? Напишите одну букву: b, p, d, t, g или k."
+      uk: "Що чути на місці літери в дужках? Напишіть одну літеру: b, p, d, t, g або k."
+    columns: [Laut]
+    rows:
+      - label: "das Bild (d)"
+        cells: [{ answer: t }]
+      - label: "der Urlaub (b)"
+        cells: [{ answer: p }]
+      - label: "die Bilder (d)"
+        cells: [{ answer: d }]
+      - label: "der Flug (g)"
+        cells: [{ answer: k }]
+    explain:
+      en: "At the end of a word b, d, g sound like p, t, k: Bild, Urlaub, Flug. In Bilder a vowel follows, so the soft sound stays."
+      ru: "На конце слова b, d, g звучат как p, t, k: Bild, Urlaub, Flug. В Bilder дальше идёт гласный, поэтому согласный звонкий."
+      uk: "Наприкінці слова b, d, g звучать як p, t, k: Bild, Urlaub, Flug. У Bilder далі йде голосний, тому приголосний дзвінкий."

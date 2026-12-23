@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **New A1 topic *Aussprache*:** long and short vowels (*Hüte – Hütte*), *ü* and *ö*, *ich* and *ach*,
+  the hard end of *Tag*, and which syllable is stressed. Listen to pairs of words, write what you hear,
+  and speak; the A1 placement test now asks about sounds too.
+
 - **Exam practice for the Goethe-Zertifikat B1 and B2.** One complete original set each: Lesen, Hören,
   Schreiben and Sprechen with the exam's parts, times and number of tasks, an explanation for every
   answer and model texts. *Prüfung* now has a page for B2: modules, times and points.

@@ -140,7 +140,7 @@ describe('the shipped A1 placement test, end to end', () => {
   test('abandoning the test places only the topics that were finished', () => {
     // Completeness is asked per TOPIC, not per set — so stopping partway through is not
     // all-or-nothing. The first two items are the whole of erste-schritte, so that topic
-    // is genuinely decided and does place; the third opens praesens-wortstellung without
+    // is genuinely decided and does place; the third opens aussprache without
     // finishing it, and a topic with an unanswered item can never place however well the
     // answered ones went.
     const partial = take(p).slice(0, 3);
@@ -148,7 +148,7 @@ describe('the shipped A1 placement test, end to end', () => {
     const placed = summary.topics.filter((r) => r.placed).map((r) => r.topicId);
     expect(placed).toEqual(['erste-schritte']);
 
-    const started = summary.topics.find((r) => r.topicId === 'praesens-wortstellung')!;
+    const started = summary.topics.find((r) => r.topicId === 'aussprache')!;
     expect(started.answered).toBe(1);
     expect(started.answered).toBeLessThan(started.items);
     expect(started.placed).toBe(false);

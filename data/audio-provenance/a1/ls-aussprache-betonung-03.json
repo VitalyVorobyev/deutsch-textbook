@@ -1,0 +1,741 @@
+{
+  "claims": {
+    "consent_sha256": [],
+    "model_license_is_training_data_provenance": false,
+    "reference_audio_used": true,
+    "voice_cloning_used": false
+  },
+  "cleared_by": "automatic-qa",
+  "contextual_sources": [],
+  "created_at": "2026-12-23T02:58:11.799117+00:00",
+  "dependency_lock_sha256": "dd773583725f2485a0ebe172f6ec3bf3d1879619c55f0f4e8dc58cb56948d316",
+  "dry_audio_sha256": "6f43e993683a38cd2f6bd049abf5c49c1e7d91c5651f0c8d5750510b73bf1f5a",
+  "generation_brief": {
+    "status": "not-retained"
+  },
+  "id": "ls-aussprache-betonung-03",
+  "kind": "dialogue",
+  "level": "A1",
+  "master_audio_sha256": "6f43e993683a38cd2f6bd049abf5c49c1e7d91c5651f0c8d5750510b73bf1f5a",
+  "model_lock_sha256": "6036a81fc798178d1cd183975d55ea469cf6b5f6db7fcbd5d768444230e2ba70",
+  "models": {
+    "qwen_tts_designed": {
+      "adapter_code": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "capability": "voice-clone",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "purpose": "the roster's speech: every character clones its designed synthetic reference, stored in app data by digest; it refuses a reference that is not there",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "training_data_provenance": "vendor-documented; not independently verified. Like the 0.6B Base, the licence says nothing about whose voices it was trained on."
+    },
+    "stable_audio_sfx": {
+      "adapter_code": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+      "files": [
+        "MLX/dit_sm-sfx_f16.npz",
+        "MLX/same_s_decoder_f32.npz",
+        "MLX/same_s_encoder_f32.npz",
+        "MLX/t5gemma_f16.npz",
+        "LICENSE.md",
+        "LICENSE_GEMMA.md",
+        "NOTICE",
+        "README.md"
+      ],
+      "id": "stabilityai/stable-audio-3-optimized",
+      "license": "Stability AI Community License",
+      "license_condition": "Free for research, non-commercial and limited commercial use; the licence terminates for a licensee generating more than USD $1,000,000 in annual revenue, who must then obtain an enterprise licence from Stability AI. Commercial users must register at https://stability.ai/community-license. The bundled T5Gemma text encoder is redistributed under the Gemma Terms of Use (LICENSE_GEMMA.md).",
+      "original_id": "stabilityai/stable-audio-3-small-sfx",
+      "original_revision": "ae12755283df9d62ca39a9b050a39a0b607b8c20",
+      "purpose": "context sound and ambience for scene renders; never speech",
+      "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+      "training_data_provenance": "vendor-documented, not independently verified: Stability's model card states 1,278,902 recordings — 806,284 licensed from AudioSparx and 472,618 from Freesound under CC0, CC-BY or CC-Sampling+, with music screened by a content-detection service and identified copyrighted material removed. That is Stability's claim about their corpus; nothing in this repository checks it."
+    }
+  },
+  "published_audio_bitrate": "128k",
+  "published_audio_sha256": "9069a93f4fb18f85be45110bda6bfcf1932ef56bb3bc065bd01a5437ca07488c",
+  "qa": {
+    "passed": true,
+    "scene_sha256": "48ceb1593862192cdb3c44c40ffdd214b53ad19dc38b0fb47ef8a995fe2f2ca7",
+    "soundscape": {
+      "bed_count": 0,
+      "beds": [],
+      "configured_coverage_ratio": 0.0,
+      "configured_gain_max_db": null,
+      "configured_gain_min_db": null,
+      "continuous_ambience": false,
+      "event_count": 0,
+      "measured_ambience_rms_dbfs": null,
+      "version": 2,
+      "warnings": [
+        "no continuous environment bed; the scene falls silent between events"
+      ]
+    },
+    "speaker_qa": {
+      "characters": [
+        {
+          "line_count": 1,
+          "measured_lines": 1,
+          "minimum_similarity": null,
+          "pitch_max_hz": 166.66666666666666,
+          "pitch_min_hz": 166.66666666666666,
+          "pitch_spread_hz": null,
+          "speaker": "Frau"
+        },
+        {
+          "line_count": 1,
+          "measured_lines": 1,
+          "minimum_similarity": null,
+          "pitch_max_hz": 115.99684791174153,
+          "pitch_min_hz": 115.99684791174153,
+          "pitch_spread_hz": null,
+          "speaker": "Mann"
+        }
+      ],
+      "different_characters": [
+        {
+          "similarity": 0.569822551224725,
+          "speakers": [
+            "Frau",
+            "Mann"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "line_id": "line-1",
+          "manual_review": true,
+          "reason": "only one measurable line for this character",
+          "similarity_to_character": null,
+          "speaker": "Frau"
+        },
+        {
+          "line_id": "line-2",
+          "manual_review": true,
+          "reason": "only one measurable line for this character",
+          "similarity_to_character": null,
+          "speaker": "Mann"
+        }
+      ],
+      "model_id": "microsoft/wavlm-base-plus-sv",
+      "model_revision": "1ca8d40afff4d98a4356cf2b1a2000f9ba645649",
+      "threshold": null,
+      "threshold_status": "uncalibrated-warning-only",
+      "warnings": [
+        "Frau: fewer than two measurable lines; identity is manual-only",
+        "Mann: fewer than two measurable lines; identity is manual-only"
+      ]
+    },
+    "timing": [
+      {
+        "end_ms": 2593,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 7211,
+        "start_ms": 3393,
+        "utterance_id": "line-2"
+      }
+    ],
+    "transcripts": {
+      "created_at": "2026-12-23T02:58:03.602333+00:00",
+      "failures": [],
+      "full_transcript": "Wie ist Ihre Telefonnummer, bitte? Meine Telefonnummer? Einen Moment, bitte.",
+      "full_wer": 0.0,
+      "lines": [
+        {
+          "expected": "Wie ist Ihre Telefonnummer, bitte?",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Wie ist Ihre Telefonnummer bitte?",
+          "wer": 0.0
+        },
+        {
+          "expected": "Meine Telefonnummer? Einen Moment, bitte.",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Meine Telefonnummer? Einen Moment, bitte.",
+          "wer": 0.0
+        }
+      ],
+      "passed": true,
+      "warnings": []
+    },
+    "variant": "natural"
+  },
+  "render": {
+    "acoustics": {
+      "deltas": {
+        "ambience_gain_db": 0.0,
+        "distance": 1.0,
+        "overlap_ms": 0,
+        "pace": 1.0,
+        "wet": 0.0
+      },
+      "ir_assets": {},
+      "level": "A1",
+      "level_pace": 1.085,
+      "preset": null,
+      "preset_version": null,
+      "profiles_version": null,
+      "room": null,
+      "room_version": null,
+      "variant": "natural",
+      "wet": 0.0
+    },
+    "artifacts": [
+      {
+        "kind": "stem",
+        "path": "stems/line-1.wav",
+        "sha256": "8828008b84e837fc516069162112adbe79e6e0dedde95571817f9a5d23a45c88"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-2.wav",
+        "sha256": "d490a69c087c8dbf83f4ced68ee155b003089e9ab570d07ac1a6747b5e4086f4"
+      },
+      {
+        "kind": "master",
+        "path": "master.wav",
+        "sha256": "6f43e993683a38cd2f6bd049abf5c49c1e7d91c5651f0c8d5750510b73bf1f5a"
+      },
+      {
+        "kind": "dry",
+        "path": "dry.wav",
+        "sha256": "6f43e993683a38cd2f6bd049abf5c49c1e7d91c5651f0c8d5750510b73bf1f5a"
+      },
+      {
+        "kind": "qa",
+        "path": "qa.wav",
+        "sha256": "e293332b6bc4c5d5e72256e2bb85aa23ad19b09bc26c72bf697ded15d86e4449"
+      },
+      {
+        "kind": "publish",
+        "path": "publish.mp3",
+        "sha256": "9069a93f4fb18f85be45110bda6bfcf1932ef56bb3bc065bd01a5437ca07488c"
+      }
+    ],
+    "assets": {
+      "035b076c5e96525bf67035d757a0e816c0fa85a351bad80157b4d9befb11deb8": {
+        "file": "035b076c5e96525bf67035d757a0e816c0fa85a351bad80157b4d9befb11deb8.wav",
+        "impl_version": 1,
+        "inputs": [
+          "b327c55808ce445cc1894939619ceeb35ace6c1c9bb297c493a43a3909a01203"
+        ],
+        "kind": "pace",
+        "node_hash": "68a976719f400993873a71216a85e0eb39c970a9c16c1f3299990757dd58a35d",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.77035,
+          "rate": 48000
+        },
+        "utterance_id": "line-2"
+      },
+      "67f05e523d0371c8d4eace89f98d236cf31107bf1ef6ce244969545c7c535711": {
+        "file": "67f05e523d0371c8d4eace89f98d236cf31107bf1ef6ce244969545c7c535711.wav",
+        "impl_version": 2,
+        "inputs": [
+          "8828008b84e837fc516069162112adbe79e6e0dedde95571817f9a5d23a45c88",
+          "d490a69c087c8dbf83f4ced68ee155b003089e9ab570d07ac1a6747b5e4086f4"
+        ],
+        "kind": "mix",
+        "node_hash": "b56fd9b3dc76cbfcb7cbbb8d7b6c87cb7bc6d910e6a358a6b2f8b2f6229e69d7",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-2"
+            }
+          ],
+          "rate": 48000
+        }
+      },
+      "6f43e993683a38cd2f6bd049abf5c49c1e7d91c5651f0c8d5750510b73bf1f5a": {
+        "file": "6f43e993683a38cd2f6bd049abf5c49c1e7d91c5651f0c8d5750510b73bf1f5a.wav",
+        "impl_version": 1,
+        "inputs": [
+          "67f05e523d0371c8d4eace89f98d236cf31107bf1ef6ce244969545c7c535711"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "e91b0cc32f97a6b93b04c277225073667ff4eabc8392d49fb9eedf6013f29875",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      },
+      "8828008b84e837fc516069162112adbe79e6e0dedde95571817f9a5d23a45c88": {
+        "file": "8828008b84e837fc516069162112adbe79e6e0dedde95571817f9a5d23a45c88.wav",
+        "impl_version": 1,
+        "inputs": [
+          "8b1a9daeb20b393a12dbf7481abcfeb1423a256460e34a617ee47588c394dc41"
+        ],
+        "kind": "track",
+        "node_hash": "787c271bc772447a3e1feaf828e4eeb63a9b6ef2df199ac94d5bd736dafda1c7",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "8b1a9daeb20b393a12dbf7481abcfeb1423a256460e34a617ee47588c394dc41": {
+        "file": "8b1a9daeb20b393a12dbf7481abcfeb1423a256460e34a617ee47588c394dc41.wav",
+        "impl_version": 1,
+        "inputs": [
+          "9f973fd08eb3fa55af09e86e9a763449e9c5dbf2484a5fd5c450c7e0b97dd11d"
+        ],
+        "kind": "pace",
+        "node_hash": "d96dce58d77266fab61f534f6fdd7e1a65489f88fd0ab9b2f78be1e95d0f85f4",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.8897,
+          "rate": 48000
+        },
+        "utterance_id": "line-1"
+      },
+      "9069a93f4fb18f85be45110bda6bfcf1932ef56bb3bc065bd01a5437ca07488c": {
+        "encoding": "publish",
+        "file": "9069a93f4fb18f85be45110bda6bfcf1932ef56bb3bc065bd01a5437ca07488c.mp3",
+        "kind": "encode",
+        "source": "6f43e993683a38cd2f6bd049abf5c49c1e7d91c5651f0c8d5750510b73bf1f5a"
+      },
+      "9f973fd08eb3fa55af09e86e9a763449e9c5dbf2484a5fd5c450c7e0b97dd11d": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "9f973fd08eb3fa55af09e86e9a763449e9c5dbf2484a5fd5c450c7e0b97dd11d.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "9b656575ef18aab6c8d992ea1749addc7a6601fffdda144d54ae2d2977f88ebf",
+        "seed": 115
+      },
+      "b327c55808ce445cc1894939619ceeb35ace6c1c9bb297c493a43a3909a01203": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "b327c55808ce445cc1894939619ceeb35ace6c1c9bb297c493a43a3909a01203.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "56a6e97b8696373b1c548eaa1e60645f0ba399cfad25ed49dbbd1da9517ef3ad",
+        "seed": 125
+      },
+      "d490a69c087c8dbf83f4ced68ee155b003089e9ab570d07ac1a6747b5e4086f4": {
+        "file": "d490a69c087c8dbf83f4ced68ee155b003089e9ab570d07ac1a6747b5e4086f4.wav",
+        "impl_version": 1,
+        "inputs": [
+          "035b076c5e96525bf67035d757a0e816c0fa85a351bad80157b4d9befb11deb8"
+        ],
+        "kind": "track",
+        "node_hash": "4405375f6f5406399f5feae3707de4b2f19a660d19cfa033c3ade8bce6109a76",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 3393,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "e293332b6bc4c5d5e72256e2bb85aa23ad19b09bc26c72bf697ded15d86e4449": {
+        "encoding": "qa",
+        "file": "e293332b6bc4c5d5e72256e2bb85aa23ad19b09bc26c72bf697ded15d86e4449.wav",
+        "kind": "encode",
+        "source": "6f43e993683a38cd2f6bd049abf5c49c1e7d91c5651f0c8d5750510b73bf1f5a"
+      }
+    },
+    "created_at": "2026-12-23T02:57:53.642278+00:00",
+    "duration_ms": 7211,
+    "engines": {
+      "qwen_tts_designed": {
+        "name": "qwen_tts_designed",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "stable_audio_sfx": {
+        "name": "stable_audio_sfx",
+        "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513"
+      }
+    },
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "nodes": [
+      {
+        "asset": "9f973fd08eb3fa55af09e86e9a763449e9c5dbf2484a5fd5c450c7e0b97dd11d",
+        "cached": false,
+        "hash": "4d6dad2098442ef8d817e273bd3f3f60530a50ca6dcb2f2aefe5d876cf730802",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 115,
+            "style": null,
+            "text": "Wie ist Ihre Telefonnummer, bitte?",
+            "voice": "3f334fc3f4967499600e5562063e90b70ada28030683be8ad1a50c6225a66334"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "8b1a9daeb20b393a12dbf7481abcfeb1423a256460e34a617ee47588c394dc41",
+        "cached": false,
+        "hash": "d96dce58d77266fab61f534f6fdd7e1a65489f88fd0ab9b2f78be1e95d0f85f4",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.8897,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "b327c55808ce445cc1894939619ceeb35ace6c1c9bb297c493a43a3909a01203",
+        "cached": false,
+        "hash": "7d4ff4f34fd2e7a2195b2205e6a6e7d821000b3d32abc2d2a9cfd817ce28319a",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 125,
+            "style": null,
+            "text": "Meine Telefonnummer? Einen Moment, bitte.",
+            "voice": "a7c3406bff36718379299eb41a7a94663c028a0019d56ebb137745ed25d45288"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "035b076c5e96525bf67035d757a0e816c0fa85a351bad80157b4d9befb11deb8",
+        "cached": false,
+        "hash": "68a976719f400993873a71216a85e0eb39c970a9c16c1f3299990757dd58a35d",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.77035,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "8828008b84e837fc516069162112adbe79e6e0dedde95571817f9a5d23a45c88",
+        "cached": false,
+        "hash": "787c271bc772447a3e1feaf828e4eeb63a9b6ef2df199ac94d5bd736dafda1c7",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "d490a69c087c8dbf83f4ced68ee155b003089e9ab570d07ac1a6747b5e4086f4",
+        "cached": false,
+        "hash": "4405375f6f5406399f5feae3707de4b2f19a660d19cfa033c3ade8bce6109a76",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 3393,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "67f05e523d0371c8d4eace89f98d236cf31107bf1ef6ce244969545c7c535711",
+        "cached": false,
+        "hash": "b56fd9b3dc76cbfcb7cbbb8d7b6c87cb7bc6d910e6a358a6b2f8b2f6229e69d7",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-2"
+            }
+          ],
+          "rate": 48000
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "6f43e993683a38cd2f6bd049abf5c49c1e7d91c5651f0c8d5750510b73bf1f5a",
+        "cached": false,
+        "hash": "e91b0cc32f97a6b93b04c277225073667ff4eabc8392d49fb9eedf6013f29875",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "e293332b6bc4c5d5e72256e2bb85aa23ad19b09bc26c72bf697ded15d86e4449",
+        "cached": false,
+        "hash": "077c3956ccd92cd92806f2ce8ab1fa62014dbdc858d86fea79940d56577f96b7",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "encoding": "qa",
+          "rate": 16000,
+          "suffix": ".wav"
+        },
+        "type": "encode"
+      },
+      {
+        "asset": "9069a93f4fb18f85be45110bda6bfcf1932ef56bb3bc065bd01a5437ca07488c",
+        "cached": false,
+        "hash": "42ef380b6309673dffd1dcb8f884758654a6e816131a70b89bb7104fc51ac533",
+        "impl_version": 1,
+        "params": {
+          "bitrate": "128k",
+          "channels": 2,
+          "codec": "libmp3lame",
+          "encoding": "publish",
+          "rate": 48000,
+          "suffix": ".mp3"
+        },
+        "type": "encode"
+      }
+    ],
+    "nodes_cached": 0,
+    "nodes_evaluated": 10,
+    "timeline": [
+      {
+        "end_ms": 2593,
+        "entry_id": "line-1",
+        "start_ms": 0,
+        "type": "speech"
+      },
+      {
+        "end_ms": 7211,
+        "entry_id": "line-2",
+        "start_ms": 3393,
+        "type": "speech"
+      }
+    ],
+    "timing": [
+      {
+        "end_ms": 2593,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 7211,
+        "start_ms": 3393,
+        "utterance_id": "line-2"
+      }
+    ],
+    "variant": "natural"
+  },
+  "scene": {
+    "acoustics": {
+      "lead_in_ms": 0,
+      "room": null,
+      "room_overrides": null
+    },
+    "authoring": "generated",
+    "brief": {
+      "duration_seconds": [
+        3,
+        9
+      ],
+      "grammar_target": "Aussprache",
+      "level": "A1",
+      "outcomes": [
+        "aussprache-betonung"
+      ],
+      "scenario": "Schalter: betonte Silbe in Telefonnummer",
+      "topic": "aussprache",
+      "vocabulary": [
+        "Telefonnummer"
+      ]
+    },
+    "cast": [
+      {
+        "character": {
+          "id": "so-yeon-park",
+          "version": 2
+        },
+        "role": "Frau",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 115,
+          "style": null,
+          "voice": "3f334fc3f4967499600e5562063e90b70ada28030683be8ad1a50c6225a66334",
+          "voice_ref": null
+        }
+      },
+      {
+        "character": {
+          "id": "david",
+          "version": 2
+        },
+        "role": "Mann",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 125,
+          "style": null,
+          "voice": "a7c3406bff36718379299eb41a7a94663c028a0019d56ebb137745ed25d45288",
+          "voice_ref": null
+        }
+      }
+    ],
+    "generation_prompt": null,
+    "kind": "dialogue",
+    "narration": null,
+    "schema_version": 1,
+    "script": [
+      {
+        "display_text": "Wie ist Ihre Telefonnummer, bitte?",
+        "id": "line-1",
+        "pace": 0.82,
+        "pause_after_ms": 800,
+        "pronunciation_overrides": [],
+        "role": "Frau",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Meine Telefonnummer? Einen Moment, bitte.",
+        "id": "line-2",
+        "pace": 0.71,
+        "pause_after_ms": 800,
+        "pronunciation_overrides": [],
+        "role": "Mann",
+        "seed_override": null,
+        "synthesis_text": null
+      }
+    ],
+    "slug": "ls-aussprache-betonung-03",
+    "timeline": [
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-1"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-2"
+      }
+    ],
+    "title": {
+      "en": "A phone number",
+      "ru": "Номер телефона",
+      "uk": "Номер телефону"
+    },
+    "variants": [
+      {
+        "id": "natural",
+        "overrides": {},
+        "preset": null
+      }
+    ]
+  },
+  "scene_revision": 2,
+  "scene_sha256": "48ceb1593862192cdb3c44c40ffdd214b53ad19dc38b0fb47ef8a995fe2f2ca7",
+  "script_sha256": "7a09faf53893a0a188a8c278f3d0bbb93385259794b8eb7e4d668526c80bd457",
+  "version": 2,
+  "voices": [
+    {
+      "character": "so-yeon-park",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A woman in her late thirties speaking clear standard German. Patient, encouraging, medium voice; articulates every phrase cleanly at a moderate pace, warm without sounding slow.",
+      "reference_sha256": "3f334fc3f4967499600e5562063e90b70ada28030683be8ad1a50c6225a66334",
+      "role": "Frau",
+      "seed": 115,
+      "synthetic": true,
+      "version": 2
+    },
+    {
+      "character": "david",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A man in his late thirties speaking clear standard German. Grounded, medium-low voice; calm, matter-of-fact and friendly, steady pace, no exaggerated authority.",
+      "reference_sha256": "a7c3406bff36718379299eb41a7a94663c028a0019d56ebb137745ed25d45288",
+      "role": "Mann",
+      "seed": 125,
+      "synthetic": true,
+      "version": 2
+    }
+  ]
+}
