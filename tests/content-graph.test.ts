@@ -26,18 +26,18 @@ describe('content graph', () => {
     // A note means a file did not match its schema. `bun run validate` is the gate; this asserts
     // the graph agrees with it, because the graph deliberately does not throw on a bad file.
     expect(graph.notes).toEqual([]);
-    expect(graph.topics.size).toBe(66);
-    expect(graph.sets.size).toBe(693);
-    expect(graph.readings.size).toBe(100);
-    expect(graph.vocab.size).toBe(138);
-    expect(graph.listening.size).toBe(197);
-    expect(graph.documents.size).toBe(17);
+    expect(graph.topics.size).toBe(71);
+    expect(graph.sets.size).toBe(755);
+    expect(graph.readings.size).toBe(105);
+    expect(graph.vocab.size).toBe(143);
+    expect(graph.listening.size).toBe(219);
+    expect(graph.documents.size).toBe(27);
     expect(graph.discovery.size).toBe(16);
     expect(graph.wortfelder.size).toBe(2);
     expect(graph.wortnetze.size).toBe(10);
     expect(graph.muster.size).toBe(6);
-    expect(graph.units.length).toBe(66);
-    expect(graph.outcomes.size).toBe(260);
+    expect(graph.units.length).toBe(71);
+    expect(graph.outcomes.size).toBe(281);
     // The source-led A2 slices that close the DTZ tail are inventory rows of their own, not
     // aliases on broader existing structures.
     expect(graph.inventory.length).toBe(145);
@@ -115,27 +115,27 @@ describe('content graph', () => {
     for (const element of graph.elements)
       counts.set(element.kind, (counts.get(element.kind) ?? 0) + 1);
     expect(Object.fromEntries([...counts].sort())).toEqual({
-      artikel: 70,
+      artikel: 71,
       checkpoint: 4,
       dokument: 27,
       drill: 31,
       einstufung: 3,
       entdecken: 26,
-      hoertext: 197,
+      hoertext: 220,
       'lesetext-extensiv': 23,
-      'lesetext-intensiv': 77,
+      'lesetext-intensiv': 82,
       'lid-lektion': 12,
       muster: 6,
-      praxis: 378,
-      pretest: 66,
-      probe: 198,
-      pruefungspraxis: 12,
-      referenz: 9,
+      praxis: 403,
+      pretest: 71,
+      probe: 221,
+      pruefungspraxis: 20,
+      referenz: 11,
       wortfeld: 2,
       wortnetz: 10,
-      wortschatz: 138,
+      wortschatz: 143,
     });
-    expect(graph.elements.length).toBe(1274);
+    expect(graph.elements.length).toBe(1386);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });

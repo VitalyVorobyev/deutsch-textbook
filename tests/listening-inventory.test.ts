@@ -11,8 +11,8 @@ describe('listening production inventory', () => {
   // asked for any.
   test('covers every live Atlas unit exactly once', () => {
     const rows = inventory(import.meta.dir + '/..').filter((row) => row.unit);
-    expect(rows).toHaveLength(66);
-    expect(new Set(rows.map((row) => row.unit)).size).toBe(66);
+    expect(rows).toHaveLength(71);
+    expect(new Set(rows.map((row) => row.unit)).size).toBe(71);
     expect(rows.filter((row) => row.wave === 1)).toHaveLength(12);
   });
 
