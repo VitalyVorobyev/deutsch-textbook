@@ -1,0 +1,742 @@
+{
+  "claims": {
+    "consent_sha256": [],
+    "model_license_is_training_data_provenance": false,
+    "reference_audio_used": true,
+    "voice_cloning_used": false
+  },
+  "cleared_by": "automatic-qa",
+  "contextual_sources": [],
+  "created_at": "2026-12-23T03:43:22.101159+00:00",
+  "dependency_lock_sha256": "dd773583725f2485a0ebe172f6ec3bf3d1879619c55f0f4e8dc58cb56948d316",
+  "dry_audio_sha256": "fba3ae44476bcb0131eae3239897b414deee37e5b98309c6f3e5a43ead7a0c18",
+  "generation_brief": {
+    "status": "not-retained"
+  },
+  "id": "ls-aussprache-05",
+  "kind": "dialogue",
+  "level": "A1",
+  "master_audio_sha256": "fba3ae44476bcb0131eae3239897b414deee37e5b98309c6f3e5a43ead7a0c18",
+  "model_lock_sha256": "6036a81fc798178d1cd183975d55ea469cf6b5f6db7fcbd5d768444230e2ba70",
+  "models": {
+    "qwen_tts_designed": {
+      "adapter_code": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "capability": "voice-clone",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "purpose": "the roster's speech: every character clones its designed synthetic reference, stored in app data by digest; it refuses a reference that is not there",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "training_data_provenance": "vendor-documented; not independently verified. Like the 0.6B Base, the licence says nothing about whose voices it was trained on."
+    },
+    "stable_audio_sfx": {
+      "adapter_code": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+      "files": [
+        "MLX/dit_sm-sfx_f16.npz",
+        "MLX/same_s_decoder_f32.npz",
+        "MLX/same_s_encoder_f32.npz",
+        "MLX/t5gemma_f16.npz",
+        "LICENSE.md",
+        "LICENSE_GEMMA.md",
+        "NOTICE",
+        "README.md"
+      ],
+      "id": "stabilityai/stable-audio-3-optimized",
+      "license": "Stability AI Community License",
+      "license_condition": "Free for research, non-commercial and limited commercial use; the licence terminates for a licensee generating more than USD $1,000,000 in annual revenue, who must then obtain an enterprise licence from Stability AI. Commercial users must register at https://stability.ai/community-license. The bundled T5Gemma text encoder is redistributed under the Gemma Terms of Use (LICENSE_GEMMA.md).",
+      "original_id": "stabilityai/stable-audio-3-small-sfx",
+      "original_revision": "ae12755283df9d62ca39a9b050a39a0b607b8c20",
+      "purpose": "context sound and ambience for scene renders; never speech",
+      "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+      "training_data_provenance": "vendor-documented, not independently verified: Stability's model card states 1,278,902 recordings — 806,284 licensed from AudioSparx and 472,618 from Freesound under CC0, CC-BY or CC-Sampling+, with music screened by a content-detection service and identified copyrighted material removed. That is Stability's claim about their corpus; nothing in this repository checks it."
+    }
+  },
+  "published_audio_bitrate": "128k",
+  "published_audio_sha256": "ad0c2ec162867f4374d0d42fe8b29a83e9b29e37594b7d1f06a38ef5797a7c4c",
+  "qa": {
+    "passed": true,
+    "scene_sha256": "1981a857bdd1e4b0aa917226148435e51da37cea79bd8c27388a373c6b8d63c1",
+    "soundscape": {
+      "bed_count": 0,
+      "beds": [],
+      "configured_coverage_ratio": 0.0,
+      "configured_gain_max_db": null,
+      "configured_gain_min_db": null,
+      "continuous_ambience": false,
+      "event_count": 0,
+      "measured_ambience_rms_dbfs": null,
+      "version": 2,
+      "warnings": [
+        "no continuous environment bed; the scene falls silent between events"
+      ]
+    },
+    "speaker_qa": {
+      "characters": [
+        {
+          "line_count": 1,
+          "measured_lines": 1,
+          "minimum_similarity": null,
+          "pitch_max_hz": 145.45454545454547,
+          "pitch_min_hz": 145.45454545454547,
+          "pitch_spread_hz": null,
+          "speaker": "Frau"
+        },
+        {
+          "line_count": 1,
+          "measured_lines": 1,
+          "minimum_similarity": null,
+          "pitch_max_hz": 102.56410256410257,
+          "pitch_min_hz": 102.56410256410257,
+          "pitch_spread_hz": null,
+          "speaker": "Mann"
+        }
+      ],
+      "different_characters": [
+        {
+          "similarity": 0.28050257268043094,
+          "speakers": [
+            "Frau",
+            "Mann"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "line_id": "line-1",
+          "manual_review": true,
+          "reason": "only one measurable line for this character",
+          "similarity_to_character": null,
+          "speaker": "Mann"
+        },
+        {
+          "line_id": "line-2",
+          "manual_review": true,
+          "reason": "only one measurable line for this character",
+          "similarity_to_character": null,
+          "speaker": "Frau"
+        }
+      ],
+      "model_id": "microsoft/wavlm-base-plus-sv",
+      "model_revision": "1ca8d40afff4d98a4356cf2b1a2000f9ba645649",
+      "threshold": null,
+      "threshold_status": "uncalibrated-warning-only",
+      "warnings": [
+        "Frau: fewer than two measurable lines; identity is manual-only",
+        "Mann: fewer than two measurable lines; identity is manual-only"
+      ]
+    },
+    "timing": [
+      {
+        "end_ms": 1975,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 5178,
+        "start_ms": 2775,
+        "utterance_id": "line-2"
+      }
+    ],
+    "transcripts": {
+      "created_at": "2026-12-23T03:43:12.816029+00:00",
+      "failures": [],
+      "full_transcript": "Die Kinder spielen in der Küche. Die Kinder spülen in der Küche.",
+      "full_wer": 0.0,
+      "lines": [
+        {
+          "expected": "Die Kinder spielen in der Küche.",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Die Kinder spielen in der Küche.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Die Kinder spülen in der Küche!",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Die Kinder spülen in der Küche.",
+          "wer": 0.0
+        }
+      ],
+      "passed": true,
+      "warnings": []
+    },
+    "variant": "natural"
+  },
+  "render": {
+    "acoustics": {
+      "deltas": {
+        "ambience_gain_db": 0.0,
+        "distance": 1.0,
+        "overlap_ms": 0,
+        "pace": 1.0,
+        "wet": 0.0
+      },
+      "ir_assets": {},
+      "level": "A1",
+      "level_pace": 1.085,
+      "preset": null,
+      "preset_version": null,
+      "profiles_version": null,
+      "room": null,
+      "room_version": null,
+      "variant": "natural",
+      "wet": 0.0
+    },
+    "artifacts": [
+      {
+        "kind": "stem",
+        "path": "stems/line-1.wav",
+        "sha256": "b2d66b8820ea013b53ff4a9788b6ef2bc479fc31d5f035e01ee690e50f208562"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-2.wav",
+        "sha256": "01ca6dbc2d19865dbe1c99a144d410cb7c7faa76169c0b5a256868b7f859456a"
+      },
+      {
+        "kind": "master",
+        "path": "master.wav",
+        "sha256": "fba3ae44476bcb0131eae3239897b414deee37e5b98309c6f3e5a43ead7a0c18"
+      },
+      {
+        "kind": "dry",
+        "path": "dry.wav",
+        "sha256": "fba3ae44476bcb0131eae3239897b414deee37e5b98309c6f3e5a43ead7a0c18"
+      },
+      {
+        "kind": "qa",
+        "path": "qa.wav",
+        "sha256": "feae4e2e283756a42a1d926483a426cbf895b55cb1f2ec7a21ab4a4dfacf0ded"
+      },
+      {
+        "kind": "publish",
+        "path": "publish.mp3",
+        "sha256": "ad0c2ec162867f4374d0d42fe8b29a83e9b29e37594b7d1f06a38ef5797a7c4c"
+      }
+    ],
+    "assets": {
+      "01ca6dbc2d19865dbe1c99a144d410cb7c7faa76169c0b5a256868b7f859456a": {
+        "file": "01ca6dbc2d19865dbe1c99a144d410cb7c7faa76169c0b5a256868b7f859456a.wav",
+        "impl_version": 1,
+        "inputs": [
+          "023d146f1687553a087f62e1f148fa0473716da07dfab1f2274d9fc97f3d3e8d"
+        ],
+        "kind": "track",
+        "node_hash": "648ed26182152722104ca3e8e45c791bd0ee878e52b6bc0950002d96903afc48",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 2775,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "023d146f1687553a087f62e1f148fa0473716da07dfab1f2274d9fc97f3d3e8d": {
+        "file": "023d146f1687553a087f62e1f148fa0473716da07dfab1f2274d9fc97f3d3e8d.wav",
+        "impl_version": 1,
+        "inputs": [
+          "fa37a53e2698947c6b0f0f6342b5148985a61a853ffbb70918fe590a8665e05c"
+        ],
+        "kind": "pace",
+        "node_hash": "2f3a50fcd99252ab9dcef352aecba8e38dbcca31fb6008a5dd4fd218b93e575a",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.85715,
+          "rate": 48000
+        },
+        "utterance_id": "line-2"
+      },
+      "44fc5187cc939c8c5598fe94e0996859d49eaecd410038c627a0e42d8d7c0454": {
+        "file": "44fc5187cc939c8c5598fe94e0996859d49eaecd410038c627a0e42d8d7c0454.wav",
+        "impl_version": 2,
+        "inputs": [
+          "b2d66b8820ea013b53ff4a9788b6ef2bc479fc31d5f035e01ee690e50f208562",
+          "01ca6dbc2d19865dbe1c99a144d410cb7c7faa76169c0b5a256868b7f859456a"
+        ],
+        "kind": "mix",
+        "node_hash": "320266996a2daace8febf787a0848ebe3e2e63c5406142a73d52853d283c6fd0",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-2"
+            }
+          ],
+          "rate": 48000
+        }
+      },
+      "609560b7d6d4f68df070bf59ba86f48e9ea592e638a130517869c414f41410c9": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "609560b7d6d4f68df070bf59ba86f48e9ea592e638a130517869c414f41410c9.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "98b17352799a40fc922fb43c70466c1243eb2207f725f9004f5b8c515afbbc63",
+        "seed": 135
+      },
+      "7e63344707589735cb6694b2747a3fe2ecd34eb341446ef5aac98374f3a17f33": {
+        "file": "7e63344707589735cb6694b2747a3fe2ecd34eb341446ef5aac98374f3a17f33.wav",
+        "impl_version": 1,
+        "inputs": [
+          "609560b7d6d4f68df070bf59ba86f48e9ea592e638a130517869c414f41410c9"
+        ],
+        "kind": "pace",
+        "node_hash": "846717a63a7abad4305a55c19d5c692097138f5a19d6f5188db11ac5e11dc9ea",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.7595,
+          "rate": 48000
+        },
+        "utterance_id": "line-1"
+      },
+      "ad0c2ec162867f4374d0d42fe8b29a83e9b29e37594b7d1f06a38ef5797a7c4c": {
+        "encoding": "publish",
+        "file": "ad0c2ec162867f4374d0d42fe8b29a83e9b29e37594b7d1f06a38ef5797a7c4c.mp3",
+        "kind": "encode",
+        "source": "fba3ae44476bcb0131eae3239897b414deee37e5b98309c6f3e5a43ead7a0c18"
+      },
+      "b2d66b8820ea013b53ff4a9788b6ef2bc479fc31d5f035e01ee690e50f208562": {
+        "file": "b2d66b8820ea013b53ff4a9788b6ef2bc479fc31d5f035e01ee690e50f208562.wav",
+        "impl_version": 1,
+        "inputs": [
+          "7e63344707589735cb6694b2747a3fe2ecd34eb341446ef5aac98374f3a17f33"
+        ],
+        "kind": "track",
+        "node_hash": "c3c8262d3b12afccace58e0510e6938b3ef4f63e6e4670203fc38c8e94c52f27",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "fa37a53e2698947c6b0f0f6342b5148985a61a853ffbb70918fe590a8665e05c": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "fa37a53e2698947c6b0f0f6342b5148985a61a853ffbb70918fe590a8665e05c.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "c0c37ffcdca02d1f53e972088fc3bb84e037648a58f86b69c6b3c1340396f5f9",
+        "seed": 200
+      },
+      "fba3ae44476bcb0131eae3239897b414deee37e5b98309c6f3e5a43ead7a0c18": {
+        "file": "fba3ae44476bcb0131eae3239897b414deee37e5b98309c6f3e5a43ead7a0c18.wav",
+        "impl_version": 1,
+        "inputs": [
+          "44fc5187cc939c8c5598fe94e0996859d49eaecd410038c627a0e42d8d7c0454"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "4b3ff2484e17170686fbc6a83c1c9ef37602d92f356a204f050b5b4d249e5b83",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      },
+      "feae4e2e283756a42a1d926483a426cbf895b55cb1f2ec7a21ab4a4dfacf0ded": {
+        "encoding": "qa",
+        "file": "feae4e2e283756a42a1d926483a426cbf895b55cb1f2ec7a21ab4a4dfacf0ded.wav",
+        "kind": "encode",
+        "source": "fba3ae44476bcb0131eae3239897b414deee37e5b98309c6f3e5a43ead7a0c18"
+      }
+    },
+    "created_at": "2026-12-23T03:43:02.995544+00:00",
+    "duration_ms": 5178,
+    "engines": {
+      "qwen_tts_designed": {
+        "name": "qwen_tts_designed",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "stable_audio_sfx": {
+        "name": "stable_audio_sfx",
+        "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513"
+      }
+    },
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "nodes": [
+      {
+        "asset": "609560b7d6d4f68df070bf59ba86f48e9ea592e638a130517869c414f41410c9",
+        "cached": true,
+        "hash": "5d87135073d64970aca486974c37244b8ddcec82ec7a0657038a0accb4b9b160",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 135,
+            "style": null,
+            "text": "Die Kinder spielen in der Küche.",
+            "voice": "5b960d62fd41252688b9e5ac87c5e620ac31b7adc523126a7f207fbbf2d5510b"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "7e63344707589735cb6694b2747a3fe2ecd34eb341446ef5aac98374f3a17f33",
+        "cached": true,
+        "hash": "846717a63a7abad4305a55c19d5c692097138f5a19d6f5188db11ac5e11dc9ea",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.7595,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "fa37a53e2698947c6b0f0f6342b5148985a61a853ffbb70918fe590a8665e05c",
+        "cached": true,
+        "hash": "30fecfe360c00aaa020debc9e337d76ed0487e462feef2e4fd8ea14321fbf28a",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 200,
+            "style": null,
+            "text": "Die Kinder spülen in der Küche!",
+            "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "023d146f1687553a087f62e1f148fa0473716da07dfab1f2274d9fc97f3d3e8d",
+        "cached": true,
+        "hash": "2f3a50fcd99252ab9dcef352aecba8e38dbcca31fb6008a5dd4fd218b93e575a",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.85715,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "b2d66b8820ea013b53ff4a9788b6ef2bc479fc31d5f035e01ee690e50f208562",
+        "cached": true,
+        "hash": "c3c8262d3b12afccace58e0510e6938b3ef4f63e6e4670203fc38c8e94c52f27",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "01ca6dbc2d19865dbe1c99a144d410cb7c7faa76169c0b5a256868b7f859456a",
+        "cached": true,
+        "hash": "648ed26182152722104ca3e8e45c791bd0ee878e52b6bc0950002d96903afc48",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 2775,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "44fc5187cc939c8c5598fe94e0996859d49eaecd410038c627a0e42d8d7c0454",
+        "cached": true,
+        "hash": "320266996a2daace8febf787a0848ebe3e2e63c5406142a73d52853d283c6fd0",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-2"
+            }
+          ],
+          "rate": 48000
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "fba3ae44476bcb0131eae3239897b414deee37e5b98309c6f3e5a43ead7a0c18",
+        "cached": true,
+        "hash": "4b3ff2484e17170686fbc6a83c1c9ef37602d92f356a204f050b5b4d249e5b83",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "feae4e2e283756a42a1d926483a426cbf895b55cb1f2ec7a21ab4a4dfacf0ded",
+        "cached": true,
+        "hash": "4e87b4961cb40dce02b9548a6196b782e8153549c7011b3814baf173ec283f16",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "encoding": "qa",
+          "rate": 16000,
+          "suffix": ".wav"
+        },
+        "type": "encode"
+      },
+      {
+        "asset": "ad0c2ec162867f4374d0d42fe8b29a83e9b29e37594b7d1f06a38ef5797a7c4c",
+        "cached": true,
+        "hash": "1d6dedf66ea0436a18b1328e7820b3b251e2a28a4a70410bfddfab8c9d328086",
+        "impl_version": 1,
+        "params": {
+          "bitrate": "128k",
+          "channels": 2,
+          "codec": "libmp3lame",
+          "encoding": "publish",
+          "rate": 48000,
+          "suffix": ".mp3"
+        },
+        "type": "encode"
+      }
+    ],
+    "nodes_cached": 10,
+    "nodes_evaluated": 0,
+    "timeline": [
+      {
+        "end_ms": 1975,
+        "entry_id": "line-1",
+        "start_ms": 0,
+        "type": "speech"
+      },
+      {
+        "end_ms": 5178,
+        "entry_id": "line-2",
+        "start_ms": 2775,
+        "type": "speech"
+      }
+    ],
+    "timing": [
+      {
+        "end_ms": 1975,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 5178,
+        "start_ms": 2775,
+        "utterance_id": "line-2"
+      }
+    ],
+    "variant": "natural"
+  },
+  "scene": {
+    "acoustics": {
+      "lead_in_ms": 0,
+      "room": null,
+      "room_overrides": null
+    },
+    "authoring": "generated",
+    "brief": {
+      "duration_seconds": [
+        3,
+        9
+      ],
+      "grammar_target": "Aussprache",
+      "level": "A1",
+      "outcomes": [
+        "aussprache-laute-hoeren"
+      ],
+      "scenario": "Zwei Stimmen, ein Satz: spielen spuelen",
+      "topic": "aussprache",
+      "vocabulary": [
+        "spülen",
+        "spielen"
+      ]
+    },
+    "cast": [
+      {
+        "character": {
+          "id": "klara",
+          "version": 2
+        },
+        "role": "Frau",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 200,
+          "style": null,
+          "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7",
+          "voice_ref": null
+        }
+      },
+      {
+        "character": {
+          "id": "amir",
+          "version": 2
+        },
+        "role": "Mann",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 135,
+          "style": null,
+          "voice": "5b960d62fd41252688b9e5ac87c5e620ac31b7adc523126a7f207fbbf2d5510b",
+          "voice_ref": null
+        }
+      }
+    ],
+    "generation_prompt": null,
+    "kind": "dialogue",
+    "narration": null,
+    "schema_version": 1,
+    "script": [
+      {
+        "display_text": "Die Kinder spielen in der Küche.",
+        "id": "line-1",
+        "pace": 0.7,
+        "pause_after_ms": 800,
+        "pronunciation_overrides": [],
+        "role": "Mann",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Die Kinder spülen in der Küche.",
+        "id": "line-2",
+        "pace": 0.79,
+        "pause_after_ms": 800,
+        "pronunciation_overrides": [],
+        "role": "Frau",
+        "seed_override": null,
+        "synthesis_text": "Die Kinder spülen in der Küche!"
+      }
+    ],
+    "slug": "ls-aussprache-05",
+    "timeline": [
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-1"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-2"
+      }
+    ],
+    "title": {
+      "en": "In the kitchen",
+      "ru": "На кухне",
+      "uk": "На кухні"
+    },
+    "variants": [
+      {
+        "id": "natural",
+        "overrides": {},
+        "preset": null
+      }
+    ]
+  },
+  "scene_revision": 3,
+  "scene_sha256": "1981a857bdd1e4b0aa917226148435e51da37cea79bd8c27388a373c6b8d63c1",
+  "script_sha256": "0c90e81db1ab6c1078816e038ae211e93d04f8c8c9fc1959b70aab1609f827aa",
+  "version": 2,
+  "voices": [
+    {
+      "character": "klara",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A woman in her mid-forties speaking clear standard German. Focused, firm, medium-low voice; polite and efficient, brisk steady pace, businesslike without coldness.",
+      "reference_sha256": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7",
+      "role": "Frau",
+      "seed": 200,
+      "synthetic": true,
+      "version": 2
+    },
+    {
+      "character": "amir",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A man in his early twenties speaking clear standard German. Curious, energetic, medium voice with natural enthusiasm; lively but never rushed.",
+      "reference_sha256": "5b960d62fd41252688b9e5ac87c5e620ac31b7adc523126a7f207fbbf2d5510b",
+      "role": "Mann",
+      "seed": 135,
+      "synthetic": true,
+      "version": 2
+    }
+  ]
+}
