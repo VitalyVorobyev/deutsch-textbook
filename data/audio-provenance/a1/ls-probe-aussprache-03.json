@@ -1,0 +1,765 @@
+{
+  "claims": {
+    "consent_sha256": [],
+    "model_license_is_training_data_provenance": false,
+    "reference_audio_used": true,
+    "voice_cloning_used": false
+  },
+  "cleared_by": "automatic-qa",
+  "contextual_sources": [],
+  "created_at": "2026-12-23T03:07:58.337067+00:00",
+  "dependency_lock_sha256": "dd773583725f2485a0ebe172f6ec3bf3d1879619c55f0f4e8dc58cb56948d316",
+  "dry_audio_sha256": "ee59f4de82095b3e2261e9aa437e147ee7dc7259887dc7d982cb961e02866a80",
+  "generation_brief": {
+    "status": "not-retained"
+  },
+  "id": "ls-probe-aussprache-03",
+  "kind": "dialogue",
+  "level": "A1",
+  "master_audio_sha256": "ee59f4de82095b3e2261e9aa437e147ee7dc7259887dc7d982cb961e02866a80",
+  "model_lock_sha256": "6036a81fc798178d1cd183975d55ea469cf6b5f6db7fcbd5d768444230e2ba70",
+  "models": {
+    "qwen_tts_designed": {
+      "adapter_code": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "capability": "voice-clone",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "purpose": "the roster's speech: every character clones its designed synthetic reference, stored in app data by digest; it refuses a reference that is not there",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "training_data_provenance": "vendor-documented; not independently verified. Like the 0.6B Base, the licence says nothing about whose voices it was trained on."
+    },
+    "stable_audio_sfx": {
+      "adapter_code": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+      "files": [
+        "MLX/dit_sm-sfx_f16.npz",
+        "MLX/same_s_decoder_f32.npz",
+        "MLX/same_s_encoder_f32.npz",
+        "MLX/t5gemma_f16.npz",
+        "LICENSE.md",
+        "LICENSE_GEMMA.md",
+        "NOTICE",
+        "README.md"
+      ],
+      "id": "stabilityai/stable-audio-3-optimized",
+      "license": "Stability AI Community License",
+      "license_condition": "Free for research, non-commercial and limited commercial use; the licence terminates for a licensee generating more than USD $1,000,000 in annual revenue, who must then obtain an enterprise licence from Stability AI. Commercial users must register at https://stability.ai/community-license. The bundled T5Gemma text encoder is redistributed under the Gemma Terms of Use (LICENSE_GEMMA.md).",
+      "original_id": "stabilityai/stable-audio-3-small-sfx",
+      "original_revision": "ae12755283df9d62ca39a9b050a39a0b607b8c20",
+      "purpose": "context sound and ambience for scene renders; never speech",
+      "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+      "training_data_provenance": "vendor-documented, not independently verified: Stability's model card states 1,278,902 recordings — 806,284 licensed from AudioSparx and 472,618 from Freesound under CC0, CC-BY or CC-Sampling+, with music screened by a content-detection service and identified copyrighted material removed. That is Stability's claim about their corpus; nothing in this repository checks it."
+    }
+  },
+  "published_audio_bitrate": "128k",
+  "published_audio_sha256": "5343ac2377b11f975d22e5279e489ca582638e556e5f540675822eb423522b74",
+  "qa": {
+    "passed": true,
+    "scene_sha256": "f9c6f5092d36bf497417c7d25c7777e38313c880538df3914a5c2a3e95f793be",
+    "soundscape": {
+      "bed_count": 0,
+      "beds": [],
+      "configured_coverage_ratio": 0.0,
+      "configured_gain_max_db": null,
+      "configured_gain_min_db": null,
+      "continuous_ambience": false,
+      "event_count": 0,
+      "measured_ambience_rms_dbfs": null,
+      "version": 2,
+      "warnings": [
+        "no continuous environment bed; the scene falls silent between events"
+      ]
+    },
+    "speaker_qa": {
+      "characters": [
+        {
+          "line_count": 1,
+          "measured_lines": 1,
+          "minimum_similarity": null,
+          "pitch_max_hz": 172.04301075268816,
+          "pitch_min_hz": 172.04301075268816,
+          "pitch_spread_hz": null,
+          "speaker": "Frau"
+        },
+        {
+          "line_count": 1,
+          "measured_lines": 1,
+          "minimum_similarity": null,
+          "pitch_max_hz": 117.6470588235294,
+          "pitch_min_hz": 117.6470588235294,
+          "pitch_spread_hz": null,
+          "speaker": "Mann"
+        }
+      ],
+      "different_characters": [
+        {
+          "similarity": 0.29415594093149894,
+          "speakers": [
+            "Frau",
+            "Mann"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "line_id": "line-1",
+          "manual_review": true,
+          "reason": "only one measurable line for this character",
+          "similarity_to_character": null,
+          "speaker": "Mann"
+        },
+        {
+          "line_id": "line-2",
+          "manual_review": true,
+          "reason": "only one measurable line for this character",
+          "similarity_to_character": null,
+          "speaker": "Frau"
+        }
+      ],
+      "model_id": "microsoft/wavlm-base-plus-sv",
+      "model_revision": "1ca8d40afff4d98a4356cf2b1a2000f9ba645649",
+      "threshold": null,
+      "threshold_status": "uncalibrated-warning-only",
+      "warnings": [
+        "Frau: fewer than two measurable lines; identity is manual-only",
+        "Mann: fewer than two measurable lines; identity is manual-only"
+      ]
+    },
+    "timing": [
+      {
+        "end_ms": 1558,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 3452,
+        "start_ms": 2358,
+        "utterance_id": "line-2"
+      }
+    ],
+    "transcripts": {
+      "created_at": "2026-12-23T03:07:50.964032+00:00",
+      "failures": [],
+      "full_transcript": "Siehst du die Züge?",
+      "full_wer": 0.5,
+      "lines": [
+        {
+          "expected": "Siehst du die Züge?",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Siehst du die Züge?",
+          "wer": 0.0
+        },
+        {
+          "expected": "Siehst du die Züge?",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Siehst du die Züge?",
+          "wer": 0.0
+        }
+      ],
+      "passed": true,
+      "warnings": [
+        "the whole-file transcript left words out (full WER 50.0% exceeds 8%); every line was heard again in the finished file"
+      ],
+      "windowed": [
+        {
+          "end_ms": 1808,
+          "expected": "Siehst du die Züge?",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "start_ms": 0,
+          "transcript": "Siehst du die Züge?",
+          "wer": 0.0
+        },
+        {
+          "end_ms": 3702,
+          "expected": "Siehst du die Züge?",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "start_ms": 2108,
+          "transcript": "Siehst du die Züge?",
+          "wer": 0.0
+        }
+      ]
+    },
+    "variant": "natural"
+  },
+  "render": {
+    "acoustics": {
+      "deltas": {
+        "ambience_gain_db": 0.0,
+        "distance": 1.0,
+        "overlap_ms": 0,
+        "pace": 1.0,
+        "wet": 0.0
+      },
+      "ir_assets": {},
+      "level": "A1",
+      "level_pace": 1.085,
+      "preset": null,
+      "preset_version": null,
+      "profiles_version": null,
+      "room": null,
+      "room_version": null,
+      "variant": "natural",
+      "wet": 0.0
+    },
+    "artifacts": [
+      {
+        "kind": "stem",
+        "path": "stems/line-1.wav",
+        "sha256": "e6fe33e491c1233abe6a499f8b74c6ff07c649445a175646332fbff505f4daf7"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-2.wav",
+        "sha256": "31e337ce3c590c6a496cdc2dd3ab8deffa3bbb3dbdbc21e4b1fae33816916770"
+      },
+      {
+        "kind": "master",
+        "path": "master.wav",
+        "sha256": "ee59f4de82095b3e2261e9aa437e147ee7dc7259887dc7d982cb961e02866a80"
+      },
+      {
+        "kind": "dry",
+        "path": "dry.wav",
+        "sha256": "ee59f4de82095b3e2261e9aa437e147ee7dc7259887dc7d982cb961e02866a80"
+      },
+      {
+        "kind": "qa",
+        "path": "qa.wav",
+        "sha256": "df1b304c29aba2c0b5e20f08684c9c1f4a0a212f19180c6d66ee6088ae89c7bf"
+      },
+      {
+        "kind": "publish",
+        "path": "publish.mp3",
+        "sha256": "5343ac2377b11f975d22e5279e489ca582638e556e5f540675822eb423522b74"
+      }
+    ],
+    "assets": {
+      "19de08dd27685f67539ae55e31ae7916237a6c7124987e90fa5625dedfd6f932": {
+        "file": "19de08dd27685f67539ae55e31ae7916237a6c7124987e90fa5625dedfd6f932.wav",
+        "impl_version": 2,
+        "inputs": [
+          "e6fe33e491c1233abe6a499f8b74c6ff07c649445a175646332fbff505f4daf7",
+          "31e337ce3c590c6a496cdc2dd3ab8deffa3bbb3dbdbc21e4b1fae33816916770"
+        ],
+        "kind": "mix",
+        "node_hash": "b207b2e1702971aaeeb1117467e07a5c651e8d085ae41934e74cd1918c5cf018",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-2"
+            }
+          ],
+          "rate": 48000
+        }
+      },
+      "22be12f528cf4b459df31eb64be51ee6a330850ec3df69186ab774ba03411475": {
+        "file": "22be12f528cf4b459df31eb64be51ee6a330850ec3df69186ab774ba03411475.wav",
+        "impl_version": 1,
+        "inputs": [
+          "5619ca01918ff2b3869869a1c9ab0c522b21d0320ee325291b0b337b9ad4c0f0"
+        ],
+        "kind": "pace",
+        "node_hash": "20c6f8d4b849869527a3457cf89a937be247e7f6de28c0a590d49c062d659cc4",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.7595,
+          "rate": 48000
+        },
+        "utterance_id": "line-1"
+      },
+      "30515e1332ed950aea98c63cf6429a06cba67a26a72ad17ce36d614917510f54": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "30515e1332ed950aea98c63cf6429a06cba67a26a72ad17ce36d614917510f54.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "a85bbb1a61fa733e6931193c6e9cfb127e47020e68944e94b76c1d4054750822",
+        "seed": 200
+      },
+      "31e337ce3c590c6a496cdc2dd3ab8deffa3bbb3dbdbc21e4b1fae33816916770": {
+        "file": "31e337ce3c590c6a496cdc2dd3ab8deffa3bbb3dbdbc21e4b1fae33816916770.wav",
+        "impl_version": 1,
+        "inputs": [
+          "ebb55498d507a0539d26f7963355cd29ff01be6d7e15fc668c454d422d4a3ae8"
+        ],
+        "kind": "track",
+        "node_hash": "0253abb07e82596e18fec02ec6fe92abf1b5fa8638985fe628d0e643386253a2",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 2358,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "5343ac2377b11f975d22e5279e489ca582638e556e5f540675822eb423522b74": {
+        "encoding": "publish",
+        "file": "5343ac2377b11f975d22e5279e489ca582638e556e5f540675822eb423522b74.mp3",
+        "kind": "encode",
+        "source": "ee59f4de82095b3e2261e9aa437e147ee7dc7259887dc7d982cb961e02866a80"
+      },
+      "5619ca01918ff2b3869869a1c9ab0c522b21d0320ee325291b0b337b9ad4c0f0": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "5619ca01918ff2b3869869a1c9ab0c522b21d0320ee325291b0b337b9ad4c0f0.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "893ee2afabe3953bab2ed4481192db528d11c499e7c01246ddd2945142875d81",
+        "seed": 135
+      },
+      "df1b304c29aba2c0b5e20f08684c9c1f4a0a212f19180c6d66ee6088ae89c7bf": {
+        "encoding": "qa",
+        "file": "df1b304c29aba2c0b5e20f08684c9c1f4a0a212f19180c6d66ee6088ae89c7bf.wav",
+        "kind": "encode",
+        "source": "ee59f4de82095b3e2261e9aa437e147ee7dc7259887dc7d982cb961e02866a80"
+      },
+      "e6fe33e491c1233abe6a499f8b74c6ff07c649445a175646332fbff505f4daf7": {
+        "file": "e6fe33e491c1233abe6a499f8b74c6ff07c649445a175646332fbff505f4daf7.wav",
+        "impl_version": 1,
+        "inputs": [
+          "22be12f528cf4b459df31eb64be51ee6a330850ec3df69186ab774ba03411475"
+        ],
+        "kind": "track",
+        "node_hash": "042a3750cee9a543f79c1abc634914d22c991a59c91f7ac7a8021ba7aa6da570",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "ebb55498d507a0539d26f7963355cd29ff01be6d7e15fc668c454d422d4a3ae8": {
+        "file": "ebb55498d507a0539d26f7963355cd29ff01be6d7e15fc668c454d422d4a3ae8.wav",
+        "impl_version": 1,
+        "inputs": [
+          "30515e1332ed950aea98c63cf6429a06cba67a26a72ad17ce36d614917510f54"
+        ],
+        "kind": "pace",
+        "node_hash": "ff6c492d156c56fcd4542c74a158f746379ed3151c3f237afbcb061d57ba2273",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.85715,
+          "rate": 48000
+        },
+        "utterance_id": "line-2"
+      },
+      "ee59f4de82095b3e2261e9aa437e147ee7dc7259887dc7d982cb961e02866a80": {
+        "file": "ee59f4de82095b3e2261e9aa437e147ee7dc7259887dc7d982cb961e02866a80.wav",
+        "impl_version": 1,
+        "inputs": [
+          "19de08dd27685f67539ae55e31ae7916237a6c7124987e90fa5625dedfd6f932"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "a4efe2039ba561e436b2e5aaaa4bb8f328234186a25e4f94d9f1f71bcbb7dd6d",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      }
+    },
+    "created_at": "2026-12-23T03:07:41.733860+00:00",
+    "duration_ms": 3452,
+    "engines": {
+      "qwen_tts_designed": {
+        "name": "qwen_tts_designed",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "stable_audio_sfx": {
+        "name": "stable_audio_sfx",
+        "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513"
+      }
+    },
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "nodes": [
+      {
+        "asset": "5619ca01918ff2b3869869a1c9ab0c522b21d0320ee325291b0b337b9ad4c0f0",
+        "cached": true,
+        "hash": "82f77dd02efc1aebd271949d7a97d86abb84c332e5a4514c41e7f7637ba4400b",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 135,
+            "style": null,
+            "text": "Siehst du die Züge?",
+            "voice": "5b960d62fd41252688b9e5ac87c5e620ac31b7adc523126a7f207fbbf2d5510b"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "22be12f528cf4b459df31eb64be51ee6a330850ec3df69186ab774ba03411475",
+        "cached": false,
+        "hash": "20c6f8d4b849869527a3457cf89a937be247e7f6de28c0a590d49c062d659cc4",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.7595,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "30515e1332ed950aea98c63cf6429a06cba67a26a72ad17ce36d614917510f54",
+        "cached": true,
+        "hash": "f1186b5ed5b18909e152dc18c80dbea69801cabbbf13efc36a60196925423d11",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 200,
+            "style": null,
+            "text": "Siehst du die Züge?",
+            "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "ebb55498d507a0539d26f7963355cd29ff01be6d7e15fc668c454d422d4a3ae8",
+        "cached": false,
+        "hash": "ff6c492d156c56fcd4542c74a158f746379ed3151c3f237afbcb061d57ba2273",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.85715,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "e6fe33e491c1233abe6a499f8b74c6ff07c649445a175646332fbff505f4daf7",
+        "cached": false,
+        "hash": "042a3750cee9a543f79c1abc634914d22c991a59c91f7ac7a8021ba7aa6da570",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "31e337ce3c590c6a496cdc2dd3ab8deffa3bbb3dbdbc21e4b1fae33816916770",
+        "cached": false,
+        "hash": "0253abb07e82596e18fec02ec6fe92abf1b5fa8638985fe628d0e643386253a2",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 2358,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "19de08dd27685f67539ae55e31ae7916237a6c7124987e90fa5625dedfd6f932",
+        "cached": false,
+        "hash": "b207b2e1702971aaeeb1117467e07a5c651e8d085ae41934e74cd1918c5cf018",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "stem_id": "line-2"
+            }
+          ],
+          "rate": 48000
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "ee59f4de82095b3e2261e9aa437e147ee7dc7259887dc7d982cb961e02866a80",
+        "cached": false,
+        "hash": "a4efe2039ba561e436b2e5aaaa4bb8f328234186a25e4f94d9f1f71bcbb7dd6d",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "df1b304c29aba2c0b5e20f08684c9c1f4a0a212f19180c6d66ee6088ae89c7bf",
+        "cached": true,
+        "hash": "b80355166e53757ea81df8db62e13b5e16621ba080a8b7cc82812312c2e74273",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "encoding": "qa",
+          "rate": 16000,
+          "suffix": ".wav"
+        },
+        "type": "encode"
+      },
+      {
+        "asset": "5343ac2377b11f975d22e5279e489ca582638e556e5f540675822eb423522b74",
+        "cached": true,
+        "hash": "2cab416516ffba73b2daa8f3f9f44f592cc2d00455c943be9199dfd385b51bda",
+        "impl_version": 1,
+        "params": {
+          "bitrate": "128k",
+          "channels": 2,
+          "codec": "libmp3lame",
+          "encoding": "publish",
+          "rate": 48000,
+          "suffix": ".mp3"
+        },
+        "type": "encode"
+      }
+    ],
+    "nodes_cached": 4,
+    "nodes_evaluated": 6,
+    "timeline": [
+      {
+        "end_ms": 1558,
+        "entry_id": "line-1",
+        "start_ms": 0,
+        "type": "speech"
+      },
+      {
+        "end_ms": 3452,
+        "entry_id": "line-2",
+        "start_ms": 2358,
+        "type": "speech"
+      }
+    ],
+    "timing": [
+      {
+        "end_ms": 1558,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 3452,
+        "start_ms": 2358,
+        "utterance_id": "line-2"
+      }
+    ],
+    "variant": "natural"
+  },
+  "scene": {
+    "acoustics": {
+      "lead_in_ms": 0,
+      "room": null,
+      "room_overrides": null
+    },
+    "authoring": "generated",
+    "brief": {
+      "duration_seconds": [
+        3,
+        9
+      ],
+      "grammar_target": "Aussprache",
+      "level": "A1",
+      "outcomes": [
+        "aussprache-laute-hoeren"
+      ],
+      "scenario": "Lautpaar Ziege und Züge",
+      "topic": "aussprache",
+      "vocabulary": [
+        "Züge"
+      ]
+    },
+    "cast": [
+      {
+        "character": {
+          "id": "klara",
+          "version": 2
+        },
+        "role": "Frau",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 200,
+          "style": null,
+          "voice": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7",
+          "voice_ref": null
+        }
+      },
+      {
+        "character": {
+          "id": "amir",
+          "version": 2
+        },
+        "role": "Mann",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 135,
+          "style": null,
+          "voice": "5b960d62fd41252688b9e5ac87c5e620ac31b7adc523126a7f207fbbf2d5510b",
+          "voice_ref": null
+        }
+      }
+    ],
+    "generation_prompt": null,
+    "kind": "dialogue",
+    "narration": null,
+    "schema_version": 1,
+    "script": [
+      {
+        "display_text": "Siehst du die Züge?",
+        "id": "line-1",
+        "pace": 0.7,
+        "pause_after_ms": 800,
+        "pronunciation_overrides": [],
+        "role": "Mann",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Siehst du die Züge?",
+        "id": "line-2",
+        "pace": 0.79,
+        "pause_after_ms": 800,
+        "pronunciation_overrides": [],
+        "role": "Frau",
+        "seed_override": null,
+        "synthesis_text": null
+      }
+    ],
+    "slug": "ls-probe-aussprache-03",
+    "timeline": [
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-1"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-2"
+      }
+    ],
+    "title": {
+      "en": "Look over there",
+      "ru": "Посмотри туда",
+      "uk": "Поглянь туди"
+    },
+    "variants": [
+      {
+        "id": "natural",
+        "overrides": {},
+        "preset": null
+      }
+    ]
+  },
+  "scene_revision": 2,
+  "scene_sha256": "f9c6f5092d36bf497417c7d25c7777e38313c880538df3914a5c2a3e95f793be",
+  "script_sha256": "28328d2c57e4a55975de95369b41183a910262897d9c97849e33a50f76e93d44",
+  "version": 2,
+  "voices": [
+    {
+      "character": "klara",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A woman in her mid-forties speaking clear standard German. Focused, firm, medium-low voice; polite and efficient, brisk steady pace, businesslike without coldness.",
+      "reference_sha256": "6b8c22132a5e8e7c32ce1ebe37ed945982c6d378431442aaf1f78e0f788fbca7",
+      "role": "Frau",
+      "seed": 200,
+      "synthetic": true,
+      "version": 2
+    },
+    {
+      "character": "amir",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A man in his early twenties speaking clear standard German. Curious, energetic, medium voice with natural enthusiasm; lively but never rushed.",
+      "reference_sha256": "5b960d62fd41252688b9e5ac87c5e620ac31b7adc523126a7f207fbbf2d5510b",
+      "role": "Mann",
+      "seed": 135,
+      "synthetic": true,
+      "version": 2
+    }
+  ]
+}
