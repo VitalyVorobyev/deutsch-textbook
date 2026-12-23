@@ -1,0 +1,1608 @@
+{
+  "claims": {
+    "consent_sha256": [],
+    "model_license_is_training_data_provenance": false,
+    "reference_audio_used": true,
+    "voice_cloning_used": false
+  },
+  "cleared_by": "automatic-qa",
+  "contextual_sources": [],
+  "created_at": "2026-12-23T00:46:30.631567+00:00",
+  "dependency_lock_sha256": "dd773583725f2485a0ebe172f6ec3bf3d1879619c55f0f4e8dc58cb56948d316",
+  "dry_audio_sha256": "caeafb8932104f4cd8cd58bea08799c8bfa9728fb54258cc16663ebf54573376",
+  "generation_brief": {
+    "status": "not-retained"
+  },
+  "id": "ls-pruefung-b1-1-hoeren-06",
+  "kind": "dialogue",
+  "level": "B1",
+  "master_audio_sha256": "caeafb8932104f4cd8cd58bea08799c8bfa9728fb54258cc16663ebf54573376",
+  "model_lock_sha256": "6036a81fc798178d1cd183975d55ea469cf6b5f6db7fcbd5d768444230e2ba70",
+  "models": {
+    "qwen_tts_designed": {
+      "adapter_code": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "capability": "voice-clone",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "purpose": "the roster's speech: every character clones its designed synthetic reference, stored in app data by digest; it refuses a reference that is not there",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "training_data_provenance": "vendor-documented; not independently verified. Like the 0.6B Base, the licence says nothing about whose voices it was trained on."
+    },
+    "stable_audio_sfx": {
+      "adapter_code": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+      "files": [
+        "MLX/dit_sm-sfx_f16.npz",
+        "MLX/same_s_decoder_f32.npz",
+        "MLX/same_s_encoder_f32.npz",
+        "MLX/t5gemma_f16.npz",
+        "LICENSE.md",
+        "LICENSE_GEMMA.md",
+        "NOTICE",
+        "README.md"
+      ],
+      "id": "stabilityai/stable-audio-3-optimized",
+      "license": "Stability AI Community License",
+      "license_condition": "Free for research, non-commercial and limited commercial use; the licence terminates for a licensee generating more than USD $1,000,000 in annual revenue, who must then obtain an enterprise licence from Stability AI. Commercial users must register at https://stability.ai/community-license. The bundled T5Gemma text encoder is redistributed under the Gemma Terms of Use (LICENSE_GEMMA.md).",
+      "original_id": "stabilityai/stable-audio-3-small-sfx",
+      "original_revision": "ae12755283df9d62ca39a9b050a39a0b607b8c20",
+      "purpose": "context sound and ambience for scene renders; never speech",
+      "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+      "training_data_provenance": "vendor-documented, not independently verified: Stability's model card states 1,278,902 recordings — 806,284 licensed from AudioSparx and 472,618 from Freesound under CC0, CC-BY or CC-Sampling+, with music screened by a content-detection service and identified copyrighted material removed. That is Stability's claim about their corpus; nothing in this repository checks it."
+    }
+  },
+  "published_audio_bitrate": "128k",
+  "published_audio_sha256": "778bafe4be1468221ecc0ea9095ffb75adef214b44c0856718f772c532834ec4",
+  "qa": {
+    "passed": true,
+    "scene_sha256": "ecc6541d9cefe1a100410fd3d4313c1369ea93122eead8e6878df9fd39ee3eef",
+    "soundscape": {
+      "bed_count": 0,
+      "beds": [],
+      "configured_coverage_ratio": 0.0,
+      "configured_gain_max_db": null,
+      "configured_gain_min_db": null,
+      "continuous_ambience": false,
+      "event_count": 0,
+      "measured_ambience_rms_dbfs": null,
+      "version": 2,
+      "warnings": [
+        "no continuous environment bed; the scene falls silent between events"
+      ]
+    },
+    "speaker_qa": {
+      "characters": [
+        {
+          "line_count": 7,
+          "measured_lines": 7,
+          "minimum_similarity": 0.9884894104749626,
+          "pitch_max_hz": 118.51851851851852,
+          "pitch_min_hz": 95.80838323353294,
+          "pitch_spread_hz": 22.710135284985583,
+          "speaker": "Mitarbeiter"
+        }
+      ],
+      "different_characters": [],
+      "lines": [
+        {
+          "line_id": "line-1",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9970970502003684,
+          "speaker": "Mitarbeiter"
+        },
+        {
+          "line_id": "line-2",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9966800010011365,
+          "speaker": "Mitarbeiter"
+        },
+        {
+          "line_id": "line-3",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9952803926639131,
+          "speaker": "Mitarbeiter"
+        },
+        {
+          "line_id": "line-4",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9971829935263263,
+          "speaker": "Mitarbeiter"
+        },
+        {
+          "line_id": "line-5",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.994196420576809,
+          "speaker": "Mitarbeiter"
+        },
+        {
+          "line_id": "line-6",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9958153172915131,
+          "speaker": "Mitarbeiter"
+        },
+        {
+          "line_id": "line-7",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9884894104749626,
+          "speaker": "Mitarbeiter"
+        }
+      ],
+      "model_id": "microsoft/wavlm-base-plus-sv",
+      "model_revision": "1ca8d40afff4d98a4356cf2b1a2000f9ba645649",
+      "threshold": null,
+      "threshold_status": "uncalibrated-warning-only",
+      "warnings": []
+    },
+    "timing": [
+      {
+        "end_ms": 12405,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 37000,
+        "start_ms": 13005,
+        "utterance_id": "line-2"
+      },
+      {
+        "end_ms": 61056,
+        "start_ms": 37600,
+        "utterance_id": "line-3"
+      },
+      {
+        "end_ms": 85121,
+        "start_ms": 61656,
+        "utterance_id": "line-4"
+      },
+      {
+        "end_ms": 116223,
+        "start_ms": 85721,
+        "utterance_id": "line-5"
+      },
+      {
+        "end_ms": 138611,
+        "start_ms": 116823,
+        "utterance_id": "line-6"
+      },
+      {
+        "end_ms": 149715,
+        "start_ms": 139211,
+        "utterance_id": "line-7"
+      }
+    ],
+    "transcripts": {
+      "created_at": "2026-12-23T00:45:55.884673+00:00",
+      "failures": [],
+      "full_transcript": "Guten Tag und herzlich willkommen im Fundbüro. Mein Name ist Lorenz, ich arbeite hier seit 22 Jahren. Heute zeige ich Ihnen, was mit den Dingen passiert, die andere Leute verlieren. Wir stehen hier am Schalter. Jeden Tag bringen uns die Leute ungefähr 40 Dinge. Als ich angefangen habe, waren das vor allem Regenschirme. Heute sind Schirme so billig, dass sie kaum noch jemand abgibt. Viele Besucher denken jetzt natürlich an Handys. Davon bekommen wir auch wirklich viele. Aber auf Platz 1 stehen die Schlüssel. So, kommen Sie bitte mit ins Lager. Vorsicht, es ist ein bisschen eng. Jedes Ding bekommt eine Nummer und wird in den Computer eingetragen. Dann wartet es hier ein halbes Jahr. Ganz früher war es sogar ein ganzes Jahr, aber dafür reicht unser Platz nicht mehr. Nur Ausweise bleiben nicht hier. Die schicken wir schon nach einer Woche weiter ans Amt. Leider holt nur jeder Dritte seine Sachen wieder ab. Und warum? Am Preis liegt es nicht, das kostet bei uns nur 5 Euro. Und wer kommt, der kann seine Tasche oder sein Handy auch fast immer genau beschreiben. Nein, die meisten kommen gar nicht erst. Sie glauben einfach nicht, dass jemand ihre Sachen gefunden und abgegeben hat. Das finde ich wirklich schade. Hier in diesem Schrank sind meine besonderen Stücke. Ja, das sind falsche Zähne, da lachen immer alle. Die bekommen wir aber jeden Monat, das ist für uns ganz normal. Eine Geige hatten wir auch schon. Der Musiker stand noch am selben Abend vor der Tür, ganz blass. Aber sehen Sie das Hochzeitskleid dort? Es lag in einem Taxi, ganz neu, und kein Mensch hat jemals danach gefragt. Das verstehe ich bis heute nicht. Und was passiert mit den Dingen, die niemand abholt? Kleidung geben wir an soziale Organisationen. Alles andere wird verkauft. Früher haben wir das zweimal im Jahr unten im Hof gemacht mit Musik und Würstchen. Das war immer ein richtiges Fest. Seit drei Jahren läuft der Verkauf leider nur noch im Internet. So, das war unsere kleine Führung. und wenn Ihnen selbst etwas fehlt, der Schalter ist noch bis 18 Uhr geöffnet. Fragen Sie ruhig.",
+      "full_wer": 0.0,
+      "lines": [
+        {
+          "expected": "Guten Tag und herzlich willkommen im Fundbüro! Mein Name ist Lorenz, ich arbeite hier seit zweiundzwanzig Jahren. Heute zeige ich Ihnen, was mit den Dingen passiert, die andere Leute verlieren.",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Guten Tag und herzlich willkommen im Fundbüro. Mein Name ist Lorenz, ich arbeite hier seit 22 Jahren. Heute zeige ich Ihnen, was mit den Dingen passiert, die andere Leute verlieren.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Wir stehen hier am Schalter. Jeden Tag bringen uns die Leute ungefähr vierzig Dinge. Als ich angefangen habe, waren das vor allem Regenschirme. Heute sind Schirme so billig, dass sie kaum noch jemand abgibt. Viele Besucher denken jetzt natürlich an Handys. Davon bekommen wir auch wirklich viele. Aber auf Platz eins stehen die Schlüssel.",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Wir stehen hier am Schalter. Jeden Tag bringen uns die Leute ungefähr 40 Dinge. Als ich angefangen habe, waren das vor allem Regenschirme. Heute sind Schirme so billig, dass sie kaum noch jemand abgibt. Viele Besucher denken jetzt natürlich an Handys. Davon bekommen wir auch wirklich viele. Aber auf Platz 1 stehen die Schlüssel.",
+          "wer": 0.0
+        },
+        {
+          "expected": "So, kommen Sie bitte mit ins Lager. Vorsicht, es ist ein bisschen eng! Jedes Ding bekommt eine Nummer und wird in den Computer eingetragen. Dann wartet es hier ein halbes Jahr. Ganz früher war es sogar ein ganzes Jahr, aber dafür reicht unser Platz nicht mehr. Nur Ausweise bleiben nicht hier, die schicken wir schon nach einer Woche weiter ans Amt.",
+          "line_id": "line-3",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "So, kommen Sie bitte mit ins Lager. Vorsicht, es ist ein bisschen eng. Jedes Ding bekommt eine Nummer und wird in den Computer eingetragen. Dann wartet es hier ein halbes Jahr. Ganz früher war es sogar ein ganzes Jahr, aber dafür reicht unser Platz nicht mehr. Nur Ausweise bleiben nicht hier, die schicken wir schon nach einer Woche weiter ans Amt.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Leider holt nur jeder Dritte seine Sachen wieder ab. Und warum? Am Preis liegt es nicht, das kostet bei uns nur fünf Euro. Und wer kommt, der kann seine Tasche oder sein Handy auch fast immer genau beschreiben. Nein, die meisten kommen gar nicht erst! Sie glauben einfach nicht, dass jemand ihre Sachen gefunden und abgegeben hat. Das finde ich wirklich schade.",
+          "line_id": "line-4",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Leider holt nur jeder Dritte seine Sachen wieder ab. Und warum? Am Preis liegt es nicht, das kostet bei uns nur 5 Euro. Und wer kommt, der kann seine Tasche oder sein Handy auch fast immer genau beschreiben. Nein, die meisten kommen gar nicht erst. Sie glauben einfach nicht, dass jemand ihre Sachen gefunden und abgegeben hat. Das finde ich wirklich schade.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Hier in diesem Schrank sind meine besonderen Stücke. Ja, das sind falsche Zähne, da lachen immer alle. Die bekommen wir aber jeden Monat, das ist für uns ganz normal. Eine Geige hatten wir auch schon. Der Musiker stand noch am selben Abend vor der Tür, ganz blass. Aber sehen Sie das Hochzeitskleid dort? Es lag in einem Taxi, ganz neu, und kein Mensch hat jemals danach gefragt. Das verstehe ich bis heute nicht.",
+          "line_id": "line-5",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Hier in diesem Schrank sind meine besonderen Stücke. Ja, das sind falsche Zähne, da lachen immer alle. Die bekommen wir aber jeden Monat, das ist für uns ganz normal. Eine Geige hatten wir auch schon. Der Musiker stand noch am selben Abend vor der Tür, ganz blass. Aber sehen Sie das Hochzeitskleid dort? Es lag in einem Taxi, ganz neu, und kein Mensch hat jemals danach gefragt. Das verstehe ich bis heute nicht.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Und was passiert mit den Dingen, die niemand abholt? Kleidung geben wir an soziale Organisationen. Alles andere wird verkauft. Früher haben wir das zweimal im Jahr unten im Hof gemacht, mit Musik und Würstchen. Das war immer ein richtiges Fest! Seit drei Jahren läuft der Verkauf leider nur noch im Internet.",
+          "line_id": "line-6",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Und was passiert mit den Dingen, die niemand abholt? Kleidung geben wir an soziale Organisationen. Alles andere wird verkauft. Früher haben wir das zweimal im Jahr unten im Hof gemacht mit Musik und Würstchen. Das war immer ein richtiges Fest. Seit drei Jahren läuft der Verkauf leider nur noch im Internet.",
+          "wer": 0.0
+        },
+        {
+          "expected": "So, das war unsere kleine Führung. Und wenn Ihnen selbst etwas fehlt: Der Schalter ist noch bis achtzehn Uhr geöffnet. Fragen Sie ruhig!",
+          "line_id": "line-7",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "So, das war unsere kleine Führung. Und wenn Ihnen selbst etwas fehlt, der Schalter ist noch bis 18 Uhr geöffnet. Fragen Sie ruhig.",
+          "wer": 0.0
+        }
+      ],
+      "passed": true,
+      "warnings": []
+    },
+    "variant": "natural"
+  },
+  "render": {
+    "acoustics": {
+      "deltas": {
+        "ambience_gain_db": 0.0,
+        "distance": 1.0,
+        "overlap_ms": 0,
+        "pace": 1.0,
+        "wet": 0.0
+      },
+      "ir_assets": {
+        "studio": "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6"
+      },
+      "level": "B1",
+      "level_pace": 1.0,
+      "preset": null,
+      "preset_version": null,
+      "profiles_version": 1,
+      "room": "studio",
+      "room_version": 1,
+      "variant": "natural",
+      "wet": 0.04
+    },
+    "artifacts": [
+      {
+        "kind": "stem",
+        "path": "stems/line-1.wav",
+        "sha256": "724ceeac2b0b25eb9b0bd6bd4b04e8fa15c0fdd5714d194de0a9cc6b7a0a642e"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-2.wav",
+        "sha256": "13527b8e3f349d035f84056dec57e0b99babd91e39a793f7f608cd2b5f152449"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-3.wav",
+        "sha256": "c6dcb6c156ceaf498a15d45d39486b9aa2831d27c4ad68c72820886b2a4b86aa"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-4.wav",
+        "sha256": "0112c53b77fee3802a3cb7f32d1f96b1f56989a8a2bcf546eae9d67581dcffde"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-5.wav",
+        "sha256": "efbf4d48f7d32384c7d261c1178107fbf72a0d0a0e5d306aca8f949f0e7dd2ed"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-6.wav",
+        "sha256": "f51f0f83580543abb82a7acf084b90a2e2d4239f083ec0a1ec5c6f532183e8ca"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-7.wav",
+        "sha256": "9bad40d6575974d87f1f6af3e19f1a9a7cf8f32768ea1ced4521db485d03594e"
+      },
+      {
+        "kind": "master",
+        "path": "master.wav",
+        "sha256": "caeafb8932104f4cd8cd58bea08799c8bfa9728fb54258cc16663ebf54573376"
+      },
+      {
+        "kind": "dry",
+        "path": "dry.wav",
+        "sha256": "caeafb8932104f4cd8cd58bea08799c8bfa9728fb54258cc16663ebf54573376"
+      },
+      {
+        "kind": "qa",
+        "path": "qa.wav",
+        "sha256": "5e7cc908c3651464a6e475235dccc51184f066cd5254f1691a9bbae94dd2da49"
+      },
+      {
+        "kind": "publish",
+        "path": "publish.mp3",
+        "sha256": "778bafe4be1468221ecc0ea9095ffb75adef214b44c0856718f772c532834ec4"
+      }
+    ],
+    "assets": {
+      "0112c53b77fee3802a3cb7f32d1f96b1f56989a8a2bcf546eae9d67581dcffde": {
+        "file": "0112c53b77fee3802a3cb7f32d1f96b1f56989a8a2bcf546eae9d67581dcffde.wav",
+        "impl_version": 1,
+        "inputs": [
+          "6b991707882ec3f474179d9f3013e94063d86e3e5b2cd10fb9ed825f568e8cb4"
+        ],
+        "kind": "track",
+        "node_hash": "3318bf266275158f89bf421806ddafaa81a2de9cee2e807bacafbbcaa27ed969",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 61656,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "03cd5075864fd52f2e9184f6ca1aa3e5cd887c5b3c1c8acca71c30edea01c358": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "03cd5075864fd52f2e9184f6ca1aa3e5cd887c5b3c1c8acca71c30edea01c358.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "e174bf547b1ea9d991f403af60f2c37a35da4d9020791dbe5258f08d491d7de3",
+        "seed": 140
+      },
+      "0cdc25c0450400f688adfd9848ac7eb891dd3747c84a94aab9d1e613e78ca143": {
+        "file": "0cdc25c0450400f688adfd9848ac7eb891dd3747c84a94aab9d1e613e78ca143.wav",
+        "impl_version": 1,
+        "inputs": [
+          "03cd5075864fd52f2e9184f6ca1aa3e5cd887c5b3c1c8acca71c30edea01c358"
+        ],
+        "kind": "pace",
+        "node_hash": "c1f2dd31f50c5d2e08a5d596a59442d80d46d4ba58e7790b7663edf24e3a81ed",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "utterance_id": "line-1"
+      },
+      "13527b8e3f349d035f84056dec57e0b99babd91e39a793f7f608cd2b5f152449": {
+        "file": "13527b8e3f349d035f84056dec57e0b99babd91e39a793f7f608cd2b5f152449.wav",
+        "impl_version": 1,
+        "inputs": [
+          "25b414f9c5d5ab98296e12593bce66ea57644bf36b0f3460c9b0a55a576e99d2"
+        ],
+        "kind": "track",
+        "node_hash": "d1e8512591f8b1e842222048fc4aeb99854beefd56f8d02962719c1d6e34d533",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 13005,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "25b414f9c5d5ab98296e12593bce66ea57644bf36b0f3460c9b0a55a576e99d2": {
+        "file": "25b414f9c5d5ab98296e12593bce66ea57644bf36b0f3460c9b0a55a576e99d2.wav",
+        "impl_version": 1,
+        "inputs": [
+          "cefaaf60ca0b98fd8c448914fc958b69ede4b7d81489ba9cc78b73b009eaebdc"
+        ],
+        "kind": "pace",
+        "node_hash": "0c6be0392472620c1e38db707b2185537309784193e0e49742a415466929b62e",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "utterance_id": "line-2"
+      },
+      "265fd0dcdff8a1c32fffa5ee8ea05c34b375b201e4172b46891b7a1a2d30f0f0": {
+        "file": "265fd0dcdff8a1c32fffa5ee8ea05c34b375b201e4172b46891b7a1a2d30f0f0.wav",
+        "impl_version": 2,
+        "inputs": [
+          "724ceeac2b0b25eb9b0bd6bd4b04e8fa15c0fdd5714d194de0a9cc6b7a0a642e",
+          "13527b8e3f349d035f84056dec57e0b99babd91e39a793f7f608cd2b5f152449",
+          "c6dcb6c156ceaf498a15d45d39486b9aa2831d27c4ad68c72820886b2a4b86aa",
+          "0112c53b77fee3802a3cb7f32d1f96b1f56989a8a2bcf546eae9d67581dcffde",
+          "efbf4d48f7d32384c7d261c1178107fbf72a0d0a0e5d306aca8f949f0e7dd2ed",
+          "f51f0f83580543abb82a7acf084b90a2e2d4239f083ec0a1ec5c6f532183e8ca",
+          "9bad40d6575974d87f1f6af3e19f1a9a7cf8f32768ea1ced4521db485d03594e",
+          "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6"
+        ],
+        "kind": "mix",
+        "node_hash": "be9deea5028bc2f22a323509896808fc1f32ee4551e2cc387df920ebc0126dc4",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-4"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-5"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-6"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-7"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "studio",
+            "ir": "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6",
+            "tail_ms": 254,
+            "version": 1,
+            "wet": 0.04
+          }
+        }
+      },
+      "2da4c7d9ee72afe8e58c79f68f1da202292330be8792e58e8c98d499f1f9270c": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "2da4c7d9ee72afe8e58c79f68f1da202292330be8792e58e8c98d499f1f9270c.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "761e35dbcfe1fa135a81e08987299cf61bfb8957cbfe1c9052bc5b9024b888b5",
+        "seed": 140
+      },
+      "32e14952ecc55544bf409d5374cb9b380f79736c2f518762cf8fde7f4a485956": {
+        "file": "32e14952ecc55544bf409d5374cb9b380f79736c2f518762cf8fde7f4a485956.wav",
+        "impl_version": 1,
+        "inputs": [
+          "52dfb0fbc75e249f0f2a62c48853fddffa5a219a299f3a00aa81c53042b41400"
+        ],
+        "kind": "pace",
+        "node_hash": "71e8dccfa42bdd67ae03426a6b801bb79bcaabe15879bd29af5788c364e700fa",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "utterance_id": "line-3"
+      },
+      "3df43358a94c7f09a95494ee0faa3e31cc75ee9292c877c3d8ef110e7731d366": {
+        "file": "3df43358a94c7f09a95494ee0faa3e31cc75ee9292c877c3d8ef110e7731d366.wav",
+        "impl_version": 1,
+        "inputs": [
+          "4493ab139e090e44fe8fe7105aa41d0308728310a57cded861502d78653e310a"
+        ],
+        "kind": "pace",
+        "node_hash": "9bc28d035722cb38755bcc6d68962b7b82a1287eb2e9f32c2bbb07bd86d6ca20",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "utterance_id": "line-5"
+      },
+      "4493ab139e090e44fe8fe7105aa41d0308728310a57cded861502d78653e310a": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "4493ab139e090e44fe8fe7105aa41d0308728310a57cded861502d78653e310a.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "bff2c21d79915a263ccd4e002f2994970f502c9b6402623e3fab14c493542159",
+        "seed": 140
+      },
+      "52dfb0fbc75e249f0f2a62c48853fddffa5a219a299f3a00aa81c53042b41400": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "52dfb0fbc75e249f0f2a62c48853fddffa5a219a299f3a00aa81c53042b41400.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "15af84a23387d83beebe3207fbd9408d18609c0a4d5055d2f185c98c3fc4d44b",
+        "seed": 140
+      },
+      "59b61656b059adb09ca2f712306c74d360ba9610b8d50a16e72be4f0815481be": {
+        "file": "59b61656b059adb09ca2f712306c74d360ba9610b8d50a16e72be4f0815481be.wav",
+        "impl_version": 1,
+        "inputs": [
+          "a344d8944f205e24d54c064a299683f7910fed80b080fdab743ae7f74bd7d205"
+        ],
+        "kind": "pace",
+        "node_hash": "579c20018e25ca08fb23105f48631aaf5b705192a29a470d1e7aea62ca3dc01b",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "utterance_id": "line-7"
+      },
+      "5e7cc908c3651464a6e475235dccc51184f066cd5254f1691a9bbae94dd2da49": {
+        "encoding": "qa",
+        "file": "5e7cc908c3651464a6e475235dccc51184f066cd5254f1691a9bbae94dd2da49.wav",
+        "kind": "encode",
+        "source": "caeafb8932104f4cd8cd58bea08799c8bfa9728fb54258cc16663ebf54573376"
+      },
+      "6b991707882ec3f474179d9f3013e94063d86e3e5b2cd10fb9ed825f568e8cb4": {
+        "file": "6b991707882ec3f474179d9f3013e94063d86e3e5b2cd10fb9ed825f568e8cb4.wav",
+        "impl_version": 1,
+        "inputs": [
+          "bb479dc7c2231602e6cfc85e3bb213da22d3bfce2958b8da1b8e2a091efb2ed6"
+        ],
+        "kind": "pace",
+        "node_hash": "4e714e7ccf625c2a47bb48f780328eeb26f5bdf8b64c6c49138e30e323dc6db5",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "utterance_id": "line-4"
+      },
+      "724ceeac2b0b25eb9b0bd6bd4b04e8fa15c0fdd5714d194de0a9cc6b7a0a642e": {
+        "file": "724ceeac2b0b25eb9b0bd6bd4b04e8fa15c0fdd5714d194de0a9cc6b7a0a642e.wav",
+        "impl_version": 1,
+        "inputs": [
+          "0cdc25c0450400f688adfd9848ac7eb891dd3747c84a94aab9d1e613e78ca143"
+        ],
+        "kind": "track",
+        "node_hash": "b724996f890b4f62322dd1b86e3791bbcc06611713c6bfe5f0eb070e2c639cf5",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "778bafe4be1468221ecc0ea9095ffb75adef214b44c0856718f772c532834ec4": {
+        "encoding": "publish",
+        "file": "778bafe4be1468221ecc0ea9095ffb75adef214b44c0856718f772c532834ec4.mp3",
+        "kind": "encode",
+        "source": "caeafb8932104f4cd8cd58bea08799c8bfa9728fb54258cc16663ebf54573376"
+      },
+      "9bad40d6575974d87f1f6af3e19f1a9a7cf8f32768ea1ced4521db485d03594e": {
+        "file": "9bad40d6575974d87f1f6af3e19f1a9a7cf8f32768ea1ced4521db485d03594e.wav",
+        "impl_version": 1,
+        "inputs": [
+          "59b61656b059adb09ca2f712306c74d360ba9610b8d50a16e72be4f0815481be"
+        ],
+        "kind": "track",
+        "node_hash": "3891a94b1ecb272482a7875b5f6e75eef46776341ba9403b1b476d70cfe54e62",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 139211,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "a344d8944f205e24d54c064a299683f7910fed80b080fdab743ae7f74bd7d205": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "a344d8944f205e24d54c064a299683f7910fed80b080fdab743ae7f74bd7d205.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "09270063c73ee5b451e8ca4c6377666c4ff9467853c1e06c436cb61fd9d50e17",
+        "seed": 140
+      },
+      "bb479dc7c2231602e6cfc85e3bb213da22d3bfce2958b8da1b8e2a091efb2ed6": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "bb479dc7c2231602e6cfc85e3bb213da22d3bfce2958b8da1b8e2a091efb2ed6.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "b681e1e211273304029c31d95a0b5a17d01a44bdf58341b2e7573024d1e6d34c",
+        "seed": 140
+      },
+      "c6dcb6c156ceaf498a15d45d39486b9aa2831d27c4ad68c72820886b2a4b86aa": {
+        "file": "c6dcb6c156ceaf498a15d45d39486b9aa2831d27c4ad68c72820886b2a4b86aa.wav",
+        "impl_version": 1,
+        "inputs": [
+          "32e14952ecc55544bf409d5374cb9b380f79736c2f518762cf8fde7f4a485956"
+        ],
+        "kind": "track",
+        "node_hash": "fef1744822569e66c2bdb1d70829faa9c92dfdd3cf2aca645aeb0272ac656c71",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 37600,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "c6ea35d0137d3bd816e4e495b6092fe141a51e37c46eb84d06cc3ead5eac14a7": {
+        "file": "c6ea35d0137d3bd816e4e495b6092fe141a51e37c46eb84d06cc3ead5eac14a7.wav",
+        "impl_version": 1,
+        "inputs": [
+          "2da4c7d9ee72afe8e58c79f68f1da202292330be8792e58e8c98d499f1f9270c"
+        ],
+        "kind": "pace",
+        "node_hash": "af08781b867d0e836d5c7ca68ee87a1615c5a88a3f13b89d9f452936e14e43f3",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "utterance_id": "line-6"
+      },
+      "caeafb8932104f4cd8cd58bea08799c8bfa9728fb54258cc16663ebf54573376": {
+        "file": "caeafb8932104f4cd8cd58bea08799c8bfa9728fb54258cc16663ebf54573376.wav",
+        "impl_version": 1,
+        "inputs": [
+          "265fd0dcdff8a1c32fffa5ee8ea05c34b375b201e4172b46891b7a1a2d30f0f0"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "ae7ea2e3f4dd7d4fbc9b80cd93336771550de88f4444c948b78885efa196a09f",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      },
+      "cefaaf60ca0b98fd8c448914fc958b69ede4b7d81489ba9cc78b73b009eaebdc": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "cefaaf60ca0b98fd8c448914fc958b69ede4b7d81489ba9cc78b73b009eaebdc.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "44e42550b49237135cd1b20ea2e4378b7adddf8791ac820ecd99cfa83fcf9a39",
+        "seed": 140
+      },
+      "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6": {
+        "channels": 1,
+        "energy": 1.0,
+        "file": "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6.wav",
+        "generator": "listening_studio.dsp.ir.synthesize_ir",
+        "ir_impl_version": 1,
+        "kind": "impulse-response",
+        "normalisation": "unit-energy",
+        "params": {
+          "decay_s": 0.25,
+          "early_reflections": 3,
+          "lowpass_hz": 9000.0,
+          "pre_delay_ms": 4,
+          "seed": 1101
+        },
+        "rate": 48000,
+        "subtype": "PCM_24"
+      },
+      "efbf4d48f7d32384c7d261c1178107fbf72a0d0a0e5d306aca8f949f0e7dd2ed": {
+        "file": "efbf4d48f7d32384c7d261c1178107fbf72a0d0a0e5d306aca8f949f0e7dd2ed.wav",
+        "impl_version": 1,
+        "inputs": [
+          "3df43358a94c7f09a95494ee0faa3e31cc75ee9292c877c3d8ef110e7731d366"
+        ],
+        "kind": "track",
+        "node_hash": "b60f086f5c4c8fddc13e55a2d1e6a75ddd1322f37fa6e19a0f0f7b93c9101e58",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 85721,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "f51f0f83580543abb82a7acf084b90a2e2d4239f083ec0a1ec5c6f532183e8ca": {
+        "file": "f51f0f83580543abb82a7acf084b90a2e2d4239f083ec0a1ec5c6f532183e8ca.wav",
+        "impl_version": 1,
+        "inputs": [
+          "c6ea35d0137d3bd816e4e495b6092fe141a51e37c46eb84d06cc3ead5eac14a7"
+        ],
+        "kind": "track",
+        "node_hash": "3eb6e9cae67484d28a60e0dc723e69f2f81c377963b609dd122b7712a8a47e4d",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 116823,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      }
+    },
+    "created_at": "2026-12-23T00:45:29.123826+00:00",
+    "duration_ms": 149715,
+    "engines": {
+      "qwen_tts_designed": {
+        "name": "qwen_tts_designed",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "stable_audio_sfx": {
+        "name": "stable_audio_sfx",
+        "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513"
+      }
+    },
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "nodes": [
+      {
+        "asset": "03cd5075864fd52f2e9184f6ca1aa3e5cd887c5b3c1c8acca71c30edea01c358",
+        "cached": false,
+        "hash": "4fc37305bc90c79190c7fa7113ec2db9252e0992623e59d2b571f8c6cba8c5df",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 140,
+            "style": null,
+            "text": "Guten Tag und herzlich willkommen im Fundbüro! Mein Name ist Lorenz, ich arbeite hier seit zweiundzwanzig Jahren. Heute zeige ich Ihnen, was mit den Dingen passiert, die andere Leute verlieren.",
+            "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "0cdc25c0450400f688adfd9848ac7eb891dd3747c84a94aab9d1e613e78ca143",
+        "cached": false,
+        "hash": "c1f2dd31f50c5d2e08a5d596a59442d80d46d4ba58e7790b7663edf24e3a81ed",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "cefaaf60ca0b98fd8c448914fc958b69ede4b7d81489ba9cc78b73b009eaebdc",
+        "cached": false,
+        "hash": "53ae4367287a7af52c05495771c4f774355ea69136f55bd7b182ee61e20a64e3",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 140,
+            "style": null,
+            "text": "Wir stehen hier am Schalter. Jeden Tag bringen uns die Leute ungefähr vierzig Dinge. Als ich angefangen habe, waren das vor allem Regenschirme. Heute sind Schirme so billig, dass sie kaum noch jemand abgibt. Viele Besucher denken jetzt natürlich an Handys. Davon bekommen wir auch wirklich viele. Aber auf Platz eins stehen die Schlüssel.",
+            "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "25b414f9c5d5ab98296e12593bce66ea57644bf36b0f3460c9b0a55a576e99d2",
+        "cached": false,
+        "hash": "0c6be0392472620c1e38db707b2185537309784193e0e49742a415466929b62e",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "52dfb0fbc75e249f0f2a62c48853fddffa5a219a299f3a00aa81c53042b41400",
+        "cached": false,
+        "hash": "6a8256f4d117634e6d099140ee9cc4206b48aa989ea97eba60dab39402daebad",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 140,
+            "style": null,
+            "text": "So, kommen Sie bitte mit ins Lager. Vorsicht, es ist ein bisschen eng! Jedes Ding bekommt eine Nummer und wird in den Computer eingetragen. Dann wartet es hier ein halbes Jahr. Ganz früher war es sogar ein ganzes Jahr, aber dafür reicht unser Platz nicht mehr. Nur Ausweise bleiben nicht hier, die schicken wir schon nach einer Woche weiter ans Amt.",
+            "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "32e14952ecc55544bf409d5374cb9b380f79736c2f518762cf8fde7f4a485956",
+        "cached": false,
+        "hash": "71e8dccfa42bdd67ae03426a6b801bb79bcaabe15879bd29af5788c364e700fa",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "bb479dc7c2231602e6cfc85e3bb213da22d3bfce2958b8da1b8e2a091efb2ed6",
+        "cached": false,
+        "hash": "45ee6ac2b78562c63ad63654848e4fc944c6443c7a516b08e6000d9e26b4dba0",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 140,
+            "style": null,
+            "text": "Leider holt nur jeder Dritte seine Sachen wieder ab. Und warum? Am Preis liegt es nicht, das kostet bei uns nur fünf Euro. Und wer kommt, der kann seine Tasche oder sein Handy auch fast immer genau beschreiben. Nein, die meisten kommen gar nicht erst! Sie glauben einfach nicht, dass jemand ihre Sachen gefunden und abgegeben hat. Das finde ich wirklich schade.",
+            "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "6b991707882ec3f474179d9f3013e94063d86e3e5b2cd10fb9ed825f568e8cb4",
+        "cached": false,
+        "hash": "4e714e7ccf625c2a47bb48f780328eeb26f5bdf8b64c6c49138e30e323dc6db5",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "4493ab139e090e44fe8fe7105aa41d0308728310a57cded861502d78653e310a",
+        "cached": false,
+        "hash": "1114030813207e3e0d4546fdb233b050db52a3829d2547161c9dcfe350acdd7c",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 140,
+            "style": null,
+            "text": "Hier in diesem Schrank sind meine besonderen Stücke. Ja, das sind falsche Zähne, da lachen immer alle. Die bekommen wir aber jeden Monat, das ist für uns ganz normal. Eine Geige hatten wir auch schon. Der Musiker stand noch am selben Abend vor der Tür, ganz blass. Aber sehen Sie das Hochzeitskleid dort? Es lag in einem Taxi, ganz neu, und kein Mensch hat jemals danach gefragt. Das verstehe ich bis heute nicht.",
+            "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "3df43358a94c7f09a95494ee0faa3e31cc75ee9292c877c3d8ef110e7731d366",
+        "cached": false,
+        "hash": "9bc28d035722cb38755bcc6d68962b7b82a1287eb2e9f32c2bbb07bd86d6ca20",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "2da4c7d9ee72afe8e58c79f68f1da202292330be8792e58e8c98d499f1f9270c",
+        "cached": false,
+        "hash": "b412fa513d716dbf60699550a407d6c5b7938538a5706ce8cd7696d933cc327b",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 140,
+            "style": null,
+            "text": "Und was passiert mit den Dingen, die niemand abholt? Kleidung geben wir an soziale Organisationen. Alles andere wird verkauft. Früher haben wir das zweimal im Jahr unten im Hof gemacht, mit Musik und Würstchen. Das war immer ein richtiges Fest! Seit drei Jahren läuft der Verkauf leider nur noch im Internet.",
+            "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "c6ea35d0137d3bd816e4e495b6092fe141a51e37c46eb84d06cc3ead5eac14a7",
+        "cached": false,
+        "hash": "af08781b867d0e836d5c7ca68ee87a1615c5a88a3f13b89d9f452936e14e43f3",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "a344d8944f205e24d54c064a299683f7910fed80b080fdab743ae7f74bd7d205",
+        "cached": false,
+        "hash": "e91b7b53b25f848ed10e857b20d00dce8d969458f2401ab8bd130f501f6484cd",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 140,
+            "style": null,
+            "text": "So, das war unsere kleine Führung. Und wenn Ihnen selbst etwas fehlt: Der Schalter ist noch bis achtzehn Uhr geöffnet. Fragen Sie ruhig!",
+            "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "59b61656b059adb09ca2f712306c74d360ba9610b8d50a16e72be4f0815481be",
+        "cached": false,
+        "hash": "579c20018e25ca08fb23105f48631aaf5b705192a29a470d1e7aea62ca3dc01b",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.76,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6",
+        "cached": true,
+        "hash": "e0bf0366e9dbfced2e725932d588bb35635585193efcd4e6c1e2f22378c9172b",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "ir": {
+            "decay_s": 0.25,
+            "early_reflections": 3,
+            "lowpass_hz": 9000.0,
+            "pre_delay_ms": 4,
+            "seed": 1101
+          },
+          "rate": 48000,
+          "room": "studio",
+          "room_version": 1
+        },
+        "type": "ir"
+      },
+      {
+        "asset": "724ceeac2b0b25eb9b0bd6bd4b04e8fa15c0fdd5714d194de0a9cc6b7a0a642e",
+        "cached": false,
+        "hash": "b724996f890b4f62322dd1b86e3791bbcc06611713c6bfe5f0eb070e2c639cf5",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "13527b8e3f349d035f84056dec57e0b99babd91e39a793f7f608cd2b5f152449",
+        "cached": false,
+        "hash": "d1e8512591f8b1e842222048fc4aeb99854beefd56f8d02962719c1d6e34d533",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 13005,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "c6dcb6c156ceaf498a15d45d39486b9aa2831d27c4ad68c72820886b2a4b86aa",
+        "cached": false,
+        "hash": "fef1744822569e66c2bdb1d70829faa9c92dfdd3cf2aca645aeb0272ac656c71",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 37600,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "0112c53b77fee3802a3cb7f32d1f96b1f56989a8a2bcf546eae9d67581dcffde",
+        "cached": false,
+        "hash": "3318bf266275158f89bf421806ddafaa81a2de9cee2e807bacafbbcaa27ed969",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 61656,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "efbf4d48f7d32384c7d261c1178107fbf72a0d0a0e5d306aca8f949f0e7dd2ed",
+        "cached": false,
+        "hash": "b60f086f5c4c8fddc13e55a2d1e6a75ddd1322f37fa6e19a0f0f7b93c9101e58",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 85721,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "f51f0f83580543abb82a7acf084b90a2e2d4239f083ec0a1ec5c6f532183e8ca",
+        "cached": false,
+        "hash": "3eb6e9cae67484d28a60e0dc723e69f2f81c377963b609dd122b7712a8a47e4d",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 116823,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "9bad40d6575974d87f1f6af3e19f1a9a7cf8f32768ea1ced4521db485d03594e",
+        "cached": false,
+        "hash": "3891a94b1ecb272482a7875b5f6e75eef46776341ba9403b1b476d70cfe54e62",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 139211,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "265fd0dcdff8a1c32fffa5ee8ea05c34b375b201e4172b46891b7a1a2d30f0f0",
+        "cached": false,
+        "hash": "be9deea5028bc2f22a323509896808fc1f32ee4551e2cc387df920ebc0126dc4",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-4"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-5"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-6"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-7"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "studio",
+            "ir": "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6",
+            "tail_ms": 254,
+            "version": 1,
+            "wet": 0.04
+          }
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "caeafb8932104f4cd8cd58bea08799c8bfa9728fb54258cc16663ebf54573376",
+        "cached": false,
+        "hash": "ae7ea2e3f4dd7d4fbc9b80cd93336771550de88f4444c948b78885efa196a09f",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "5e7cc908c3651464a6e475235dccc51184f066cd5254f1691a9bbae94dd2da49",
+        "cached": false,
+        "hash": "6964567c2e50ac51f286b760865faad5977a49ae5f6d4f77597e5c373450b11e",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "encoding": "qa",
+          "rate": 16000,
+          "suffix": ".wav"
+        },
+        "type": "encode"
+      },
+      {
+        "asset": "778bafe4be1468221ecc0ea9095ffb75adef214b44c0856718f772c532834ec4",
+        "cached": false,
+        "hash": "b71d30df7b75eb499bcb9ec90b2dbac11adaeaa3ecfcbcbdb658b73c4d9253e9",
+        "impl_version": 1,
+        "params": {
+          "bitrate": "128k",
+          "channels": 2,
+          "codec": "libmp3lame",
+          "encoding": "publish",
+          "rate": 48000,
+          "suffix": ".mp3"
+        },
+        "type": "encode"
+      }
+    ],
+    "nodes_cached": 1,
+    "nodes_evaluated": 25,
+    "timeline": [
+      {
+        "end_ms": 12405,
+        "entry_id": "line-1",
+        "start_ms": 0,
+        "type": "speech"
+      },
+      {
+        "end_ms": 37000,
+        "entry_id": "line-2",
+        "start_ms": 13005,
+        "type": "speech"
+      },
+      {
+        "end_ms": 61056,
+        "entry_id": "line-3",
+        "start_ms": 37600,
+        "type": "speech"
+      },
+      {
+        "end_ms": 85121,
+        "entry_id": "line-4",
+        "start_ms": 61656,
+        "type": "speech"
+      },
+      {
+        "end_ms": 116223,
+        "entry_id": "line-5",
+        "start_ms": 85721,
+        "type": "speech"
+      },
+      {
+        "end_ms": 138611,
+        "entry_id": "line-6",
+        "start_ms": 116823,
+        "type": "speech"
+      },
+      {
+        "end_ms": 149715,
+        "entry_id": "line-7",
+        "start_ms": 139211,
+        "type": "speech"
+      }
+    ],
+    "timing": [
+      {
+        "end_ms": 12405,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 37000,
+        "start_ms": 13005,
+        "utterance_id": "line-2"
+      },
+      {
+        "end_ms": 61056,
+        "start_ms": 37600,
+        "utterance_id": "line-3"
+      },
+      {
+        "end_ms": 85121,
+        "start_ms": 61656,
+        "utterance_id": "line-4"
+      },
+      {
+        "end_ms": 116223,
+        "start_ms": 85721,
+        "utterance_id": "line-5"
+      },
+      {
+        "end_ms": 138611,
+        "start_ms": 116823,
+        "utterance_id": "line-6"
+      },
+      {
+        "end_ms": 149715,
+        "start_ms": 139211,
+        "utterance_id": "line-7"
+      }
+    ],
+    "variant": "natural"
+  },
+  "scene": {
+    "acoustics": {
+      "lead_in_ms": 0,
+      "room": "studio",
+      "room_overrides": null
+    },
+    "authoring": "generated",
+    "brief": {
+      "duration_seconds": [
+        148,
+        236
+      ],
+      "grammar_target": "Passiv (wird in den Computer eingetragen, werden verkauft); Relativsätze (die Dinge, die niemand abholt); weil- und dass-Sätze",
+      "level": "B1",
+      "outcomes": [
+        "interview-verstehen"
+      ],
+      "scenario": "Führung durch das Fundbüro einer Stadt: Ein Mitarbeiter zeigt, was mit verlorenen Dingen passiert",
+      "topic": "pruefung-b1-1-hoeren",
+      "vocabulary": [
+        "Fundbüro",
+        "Regenschirme",
+        "Handys",
+        "Schlüssel",
+        "halbes Jahr",
+        "ganzes Jahr",
+        "fünf Euro",
+        "Zähne",
+        "Geige",
+        "Hochzeitskleid",
+        "Taxi",
+        "Internet",
+        "Hof",
+        "Kleidung"
+      ]
+    },
+    "cast": [
+      {
+        "character": {
+          "id": "herr-wu",
+          "version": 2
+        },
+        "role": "Mitarbeiter",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 140,
+          "style": null,
+          "voice": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066",
+          "voice_ref": null
+        }
+      }
+    ],
+    "generation_prompt": null,
+    "kind": "dialogue",
+    "narration": null,
+    "schema_version": 1,
+    "script": [
+      {
+        "display_text": "Guten Tag und herzlich willkommen im Fundbüro! Mein Name ist Lorenz, ich arbeite hier seit zweiundzwanzig Jahren. Heute zeige ich Ihnen, was mit den Dingen passiert, die andere Leute verlieren.",
+        "id": "line-1",
+        "pace": 0.76,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Mitarbeiter",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Wir stehen hier am Schalter. Jeden Tag bringen uns die Leute ungefähr vierzig Dinge. Als ich angefangen habe, waren das vor allem Regenschirme. Heute sind Schirme so billig, dass sie kaum noch jemand abgibt. Viele Besucher denken jetzt natürlich an Handys. Davon bekommen wir auch wirklich viele. Aber auf Platz eins stehen die Schlüssel.",
+        "id": "line-2",
+        "pace": 0.76,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Mitarbeiter",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "So, kommen Sie bitte mit ins Lager. Vorsicht, es ist ein bisschen eng! Jedes Ding bekommt eine Nummer und wird in den Computer eingetragen. Dann wartet es hier ein halbes Jahr. Ganz früher war es sogar ein ganzes Jahr, aber dafür reicht unser Platz nicht mehr. Nur Ausweise bleiben nicht hier, die schicken wir schon nach einer Woche weiter ans Amt.",
+        "id": "line-3",
+        "pace": 0.76,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Mitarbeiter",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Leider holt nur jeder Dritte seine Sachen wieder ab. Und warum? Am Preis liegt es nicht, das kostet bei uns nur fünf Euro. Und wer kommt, der kann seine Tasche oder sein Handy auch fast immer genau beschreiben. Nein, die meisten kommen gar nicht erst! Sie glauben einfach nicht, dass jemand ihre Sachen gefunden und abgegeben hat. Das finde ich wirklich schade.",
+        "id": "line-4",
+        "pace": 0.76,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Mitarbeiter",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Hier in diesem Schrank sind meine besonderen Stücke. Ja, das sind falsche Zähne, da lachen immer alle. Die bekommen wir aber jeden Monat, das ist für uns ganz normal. Eine Geige hatten wir auch schon. Der Musiker stand noch am selben Abend vor der Tür, ganz blass. Aber sehen Sie das Hochzeitskleid dort? Es lag in einem Taxi, ganz neu, und kein Mensch hat jemals danach gefragt. Das verstehe ich bis heute nicht.",
+        "id": "line-5",
+        "pace": 0.76,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Mitarbeiter",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Und was passiert mit den Dingen, die niemand abholt? Kleidung geben wir an soziale Organisationen. Alles andere wird verkauft. Früher haben wir das zweimal im Jahr unten im Hof gemacht, mit Musik und Würstchen. Das war immer ein richtiges Fest! Seit drei Jahren läuft der Verkauf leider nur noch im Internet.",
+        "id": "line-6",
+        "pace": 0.76,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Mitarbeiter",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "So, das war unsere kleine Führung. Und wenn Ihnen selbst etwas fehlt: Der Schalter ist noch bis achtzehn Uhr geöffnet. Fragen Sie ruhig!",
+        "id": "line-7",
+        "pace": 0.76,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Mitarbeiter",
+        "seed_override": null,
+        "synthesis_text": null
+      }
+    ],
+    "slug": "ls-pruefung-b1-1-hoeren-06",
+    "timeline": [
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-1"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-2"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-3"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-4"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-5"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-6"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-7"
+      }
+    ],
+    "title": {
+      "en": "At the lost property office",
+      "ru": "В бюро находок",
+      "uk": "У бюро знахідок"
+    },
+    "variants": [
+      {
+        "id": "natural",
+        "overrides": {},
+        "preset": null
+      }
+    ]
+  },
+  "scene_revision": 1,
+  "scene_sha256": "ecc6541d9cefe1a100410fd3d4313c1369ea93122eead8e6878df9fd39ee3eef",
+  "script_sha256": "2ba71dcd2bed35f33eacf810424b35917fb896e68bf8e32d06a4d444f33415ab",
+  "version": 2,
+  "voices": [
+    {
+      "character": "herr-wu",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A man in his late sixties speaking clear standard German. Calm, slightly gravelly low voice; patient and reliable with a dry, understated friendliness; unhurried.",
+      "reference_sha256": "3ecc00e3c928c807f4c88b436ddcaf251a3b96946b2355555b637631fec17066",
+      "role": "Mitarbeiter",
+      "seed": 140,
+      "synthetic": true,
+      "version": 2
+    }
+  ]
+}
