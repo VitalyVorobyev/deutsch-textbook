@@ -39,6 +39,27 @@ jobs:
       - name: Page weight
         run: bun scripts/page-weight.ts
 
+  # The release workflow validates and tests on Windows as well, and it runs only after the tag, when
+  # a failure already costs the Windows installer. So a release pull request does it first.
+  windows:
+    if: startsWith(github.head_ref, 'release-')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Validate content
+        run: bun run validate
+
+      - name: Test
+        run: bun test
+
   # Tonwerk's UI has its own tsconfig and a vitest suite that `bun test tests/` never reaches.
   tonwerk:
     runs-on: ubuntu-latest

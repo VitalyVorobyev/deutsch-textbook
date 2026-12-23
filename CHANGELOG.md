@@ -11,6 +11,8 @@ GitHub Release notes.
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-23
+
 ### Added
 
 - **B2 is complete: six new units and a checkpoint.** All thirteen units are now published, each with
@@ -173,7 +175,8 @@ GitHub Release notes.
 
 - **Security: a sign-in link can no longer send you to another website.**
 
-- The Windows installer builds again: two checks that failed only on Windows are corrected.
+- The Windows installer builds again. Version 0.7.0 had none, because some checks failed only on
+  Windows; every release is now tested there first.
 
 ## [0.7.0] — 2026-12-19
 
@@ -1746,6 +1749,7 @@ The A1 release. Version 0.1.0 shipped the desktop shell; almost the entire cours
 - FSRS flashcards with typed production, Lautschrift (IPA) and tap-to-hear audio.
 - Progress snapshots: export, and a non-destructive merge on import.
 
+[0.8.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.8.0
 [0.7.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.7.0
 [0.4.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.4.0
 [0.3.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.3.0
