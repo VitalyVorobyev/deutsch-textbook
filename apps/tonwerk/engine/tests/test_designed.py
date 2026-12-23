@@ -181,7 +181,7 @@ class StubModel:
         import numpy as np
 
         self.clones.append(kwargs)
-        return [np.zeros(2400, dtype=np.float32)], 24000
+        return [np.full(2400, 0.5, dtype=np.float32)], 24000
 
 
 def test_the_engine_clones_the_reference_with_its_transcript_and_the_token_cap(
@@ -216,6 +216,105 @@ def test_the_engine_clones_the_reference_with_its_transcript_and_the_token_cap(
     ]
     assert [call["max_new_tokens"] for call in stub.clones] == [MAX_NEW_TOKENS] * 2 == [240, 240]
     assert asset.provenance["model_revision"] == QwenDesignedClone.revision
+
+
+# -- a long line --------------------------------------------------------------
+
+
+def test_a_long_line_is_cut_at_sentence_ends_only() -> None:
+    from listening_studio.generative.qwen_designed import sentences
+
+    assert sentences("Kommt er? Ja! Gut … Bis dann.") == ["Kommt er?", "Ja!", "Gut …", "Bis dann."]
+    for whole in (
+        "Das gilt z. B. Montag und am 3. Mai in der Goethestr. Nord.",
+        "Sie rief: „Halt! Nicht weiter.“ und lief los.",
+        'Er sagte "Nein. Nie." und ging.',
+        "Auf dem Schild steht »Zu. Kommen Sie morgen.« in Rot.",
+    ):
+        assert sentences(whole) == [whole]
+    assert sentences("Er rief: „Halt!“ Dann ging er.") == ["Er rief: „Halt!“", "Dann ging er."]
+
+
+def test_a_line_longer_than_a_take_is_packed_into_whole_sentences() -> None:
+    from listening_studio.generative.qwen_designed import PART_CHARS, TAKE_CHARS, take_texts
+
+    line = "Das ist ein Satz der Durchsage am Bahnhof. " * 12
+    parts = take_texts(line.strip())
+    assert [part.count("Das") for part in parts] == [5, 5, 2]
+    assert all(len(part) <= PART_CHARS for part in parts)
+    assert " ".join(parts) == line.strip()
+    fits = ("Kommt der Bus? " * 18)[:TAKE_CHARS]
+    assert take_texts(fits) == [fits]
+    with pytest.raises(ValueError, match="does not fit in one take"):
+        take_texts("Ja. " + "und dann " * 40 + "weiter.")
+
+
+def stub_engine(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[StubModel, Any]:
+    pytest.importorskip("torch")
+    qwen_tts = pytest.importorskip("qwen_tts")
+    from listening_studio.generative import qwen_designed
+
+    stub = StubModel()
+    monkeypatch.setattr(
+        qwen_tts.Qwen3TTSModel, "from_pretrained", staticmethod(lambda path, **_kwargs: stub)
+    )
+    monkeypatch.setattr(qwen_designed, "locked_snapshot", lambda model_id, revision: model_id)
+    store_designed(tmp_path, AUDIO, DIGEST, record())
+    return stub, QwenDesignedClone(resolve_designed(tmp_path, [DIGEST]))
+
+
+def test_a_line_that_fits_one_take_is_written_as_the_model_spoke_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    stub, engine = stub_engine(tmp_path, monkeypatch)
+    sf = pytest.importorskip("soundfile")
+    import numpy as np
+
+    # 261 characters: as long as the longest line published as one take.
+    text = ("Der Zug nach Bremen fährt heute von Gleis neun ab. " * 6)[:261]
+    request = SpeechRequest(text=text, voice=DIGEST, seed=7)
+    asset = engine.generate(request, tmp_path / "t.wav")
+
+    assert [call["text"] for call in stub.clones] == [text]
+    sf.write(tmp_path / "raw.wav", np.full(2400, 0.5, dtype=np.float32), 24000)
+    assert (tmp_path / "t.wav").read_bytes() == (tmp_path / "raw.wav").read_bytes()
+    assert asset.provenance["request_sha256"] == request.sha256()
+
+
+def test_the_parts_of_a_long_line_are_one_take_with_a_pause_between_them(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    stub, engine = stub_engine(tmp_path, monkeypatch)
+    sf = pytest.importorskip("soundfile")
+    from listening_studio.generative.qwen_designed import SENTENCE_PAUSE_S, take_texts
+
+    text = " ".join(["Der Zug nach Bremen fährt heute von Gleis neun ab."] * 8)
+    engine.generate(SpeechRequest(text=text, voice=DIGEST, seed=7), tmp_path / "t.wav")
+
+    parts = take_texts(text)
+    assert len(parts) == 2
+    assert [call["text"] for call in stub.clones] == parts
+    samples, rate = sf.read(tmp_path / "t.wav")
+    pause = int(rate * SENTENCE_PAUSE_S)
+    assert len(samples) == 2400 * 2 + pause
+    assert samples[1200] == samples[-1200] == 0.5
+    assert abs(samples[2399 : 2400 + pause + 1]).max() == 0.0
+
+
+def test_the_parts_of_a_line_are_brought_to_one_level() -> None:
+    np = pytest.importorskip("numpy")
+    from listening_studio.generative.qwen_designed import match_levels, speech_level
+
+    loud = np.full(2400, 0.4, dtype=np.float32)
+    quiet = np.concatenate([np.zeros(960), np.full(1440, 0.2)]).astype(np.float32)
+    matched = match_levels([loud, quiet], 24000)
+    first, second = (speech_level(take, 24000) for take in matched)
+    assert first == pytest.approx(second, rel=1e-4)
+    assert 0.2 < first < 0.4
+    assert all(take.dtype == np.float32 and np.abs(take).max() <= 0.99 for take in matched)
+    peaky = np.full(2400, 0.05, dtype=np.float32)
+    peaky[0] = 0.9
+    assert np.abs(match_levels([loud, peaky], 24000)[1]).max() <= 0.99
 
 
 # -- the render ---------------------------------------------------------------

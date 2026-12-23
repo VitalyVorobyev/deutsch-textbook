@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { listeningCollectionArtifactSchema } from '@da/schema';
 import { deriveStatus, inventory } from '../scripts/listening-inventory';
 
 describe('listening production inventory', () => {
@@ -15,16 +16,38 @@ describe('listening production inventory', () => {
     expect(rows.filter((row) => row.wave === 1)).toHaveLength(12);
   });
 
-  // One recording per script of the three A2 Hören sets: twelve each, because Teil 2 and Teil 4
-  // ask five questions about one conversation.
+  // One recording per script: twelve for each A2 set, because Teil 2 and Teil 4 ask five questions
+  // about one conversation, and eight for the B1 and the B2 set, whose longer Teile are one recording each.
   test('plans the exam sets as collections, apart from the units', () => {
     const collected = inventory(import.meta.dir + '/..').filter((row) => row.collection);
     expect(collected.every((row) => row.unit === null)).toBe(true);
     const rows = collected.filter((row) => row.collection!.startsWith('pruefung-'));
-    expect(rows).toHaveLength(36);
+    expect(rows).toHaveLength(52);
     expect(
       Object.values(Object.groupBy(rows, (row) => row.collection!)).map((g) => g!.length),
-    ).toEqual([12, 12, 12]);
+    ).toEqual([12, 12, 12, 8, 8]);
+  });
+
+  test('only an exam recording asks more than six questions, and at most eight', () => {
+    const accepts = (questions: number, purpose: string): boolean =>
+      listeningCollectionArtifactSchema.safeParse({
+        id: 'ls-pruefung-b1-9-hoeren-01',
+        serves: ['teil4-meinung'],
+        wave: 2,
+        purpose,
+        scenario: 'Eine Diskussion im Radio',
+        outcomes: ['diskussion-folgen'],
+        duration_seconds: { min: 60, max: 90 },
+        speakers: { min: 1, max: 3 },
+        register: 'neutral',
+        item_types: ['audio-comprehension'],
+        questions,
+        context_sound: null,
+      }).success;
+    expect(accepts(6, 'listening-outcome')).toBe(true);
+    expect(accepts(7, 'listening-outcome')).toBe(false);
+    expect(accepts(8, 'exam-practice')).toBe(true);
+    expect(accepts(9, 'exam-practice')).toBe(false);
   });
 
   test('derives editorial state without a second mutable status field', () => {
@@ -83,7 +106,7 @@ describe('listening production inventory', () => {
 
   test('the A2 Hören recordings are published', () => {
     const rows = inventory(import.meta.dir + '/..').filter((row) =>
-      row.collection?.startsWith('pruefung-'),
+      row.collection?.startsWith('pruefung-a2-'),
     );
     expect(rows.filter((row) => row.status === 'published')).toHaveLength(36);
   });

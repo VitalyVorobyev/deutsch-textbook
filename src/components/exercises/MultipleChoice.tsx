@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { z } from 'zod';
 import type { mcItemSchema } from '@da/schema';
-import { shuffle } from '../../lib/shuffle';
+import { optionOrder } from '../../lib/option-order';
 import { ActionRow, Feedback, Instruction, Translation, type ItemProps } from './shared';
 
 type McItem = z.infer<typeof mcItemSchema>;
@@ -13,9 +13,13 @@ export function MultipleChoice({
   locked,
   onNext,
   nextLabel,
-}: ItemProps<McItem>) {
+  optionsAsPrinted,
+}: ItemProps<McItem> & { optionsAsPrinted?: boolean }) {
   const [chosen, setChosen] = useState<number | null>(null);
-  const order = useMemo(() => shuffle(item.options.map((_, i) => i)), [item]);
+  const order = useMemo(
+    () => optionOrder(item.options, optionsAsPrinted),
+    [item, optionsAsPrinted],
+  );
 
   function choose(idx: number) {
     if (locked || chosen !== null) return;

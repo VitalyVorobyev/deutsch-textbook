@@ -346,21 +346,70 @@ function fill(file: string, opts: { force: boolean; check: boolean }): void {
 
 // --- main -------------------------------------------------------------------
 
-const args = import.meta.main ? process.argv.slice(2) : null;
-if (args === null) {
-  // imported for normalize()/ipaFor() — don't touch the corpus
-} else if (args.includes('--calibrate')) {
-  calibrate();
-} else {
-  const only = args[args.indexOf('--only') + 1];
+const USAGE = `Fill missing \`ipa\` in the vocabulary decks with espeak-ng. Review what it writes.
+
+Usage:
+  bun run gen:ipa [--check] [--force] [--only <deck>]
+  bun run gen:ipa --calibrate
+
+  --check        Print what would be filled. Writes nothing.
+  --force        Regenerate every entry. Discards corrections made by hand.
+  --only <deck>  One deck, by file name without .yaml.
+  --calibrate    Print raw, normalized and target forms. Writes nothing.
+  --help         Show this message.`;
+
+interface Options {
+  check: boolean;
+  force: boolean;
+  calibrate: boolean;
+  help: boolean;
+  only?: string;
+}
+
+/** Throws on anything it does not know: a mistyped --check must not become a run that writes. */
+function parseArgs(argv: string[]): Options {
+  const options: Options = { check: false, force: false, calibrate: false, help: false };
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i]!;
+    if (arg === '--check') options.check = true;
+    else if (arg === '--force') options.force = true;
+    else if (arg === '--calibrate') options.calibrate = true;
+    else if (arg === '--help' || arg === '-h') options.help = true;
+    else if (arg === '--only') {
+      const deck = argv[++i];
+      if (!deck || deck.startsWith('-')) throw new Error('--only needs the name of a deck');
+      options.only = deck;
+    } else throw new Error(`unknown argument ${arg}`);
+  }
+  return options;
+}
+
+function main(argv: string[]): void {
+  let options: Options;
+  try {
+    options = parseArgs(argv);
+  } catch (error) {
+    console.error(`gen:ipa: ${(error as Error).message}\n\n${USAGE}`);
+    process.exit(1);
+  }
+  if (options.help) {
+    console.log(USAGE);
+    return;
+  }
+  if (options.calibrate) {
+    calibrate();
+    return;
+  }
   const files = readdirSync(VOCAB)
     .filter((f) => f.endsWith('.yaml'))
-    .filter((f) => !args.includes('--only') || f === `${only}.yaml`)
+    .filter((f) => !options.only || f === `${options.only}.yaml`)
     .map((f) => join(VOCAB, f));
   if (files.length === 0) {
     console.error('no vocab files matched');
     process.exit(1);
   }
-  for (const f of files)
-    fill(f, { force: args.includes('--force'), check: args.includes('--check') });
+  for (const f of files) fill(f, options);
 }
+
+// Imported for normalize()/ipaFor(), the module does not touch the corpus.
+if (import.meta.main) main(process.argv.slice(2));

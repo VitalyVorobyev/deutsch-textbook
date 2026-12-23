@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { z } from 'zod';
 import type { audioComprehensionItemSchema } from '@da/schema';
 import type { RecordingScript } from '../../lib/audio';
-import { shuffle } from '../../lib/shuffle';
+import { optionOrder } from '../../lib/option-order';
 import { ActionRow, Feedback, Instruction, Translation, type ItemProps } from './shared';
 import { RecordingPlayer, type PlayBudget } from './RecordingPlayer';
 import { SpeakerFace } from './SpeakerFace';
@@ -33,6 +33,8 @@ interface Props extends ItemProps<AudioItem> {
    * run is still to be answered from this recording, since the transcript would answer it.
    */
   revealOnAnswer?: boolean;
+  /** the set prints these options as one list for several items (`sharesOptions`) */
+  optionsAsPrinted?: boolean;
 }
 
 /** The script an item plays: its own `source`, or the set recording it was handed. */
@@ -58,9 +60,13 @@ export function AudioComprehension(props: Props) {
     sharedRecording,
     budget,
     revealOnAnswer = true,
+    optionsAsPrinted,
   } = props;
   const [chosen, setChosen] = useState<number | null>(null);
-  const order = useMemo(() => shuffle(item.options.map((_, i) => i)), [item]);
+  const order = useMemo(
+    () => optionOrder(item.options, optionsAsPrinted),
+    [item, optionsAsPrinted],
+  );
   // A "Wer sagt das?" item shows the portrait beside each cast member it offers (ADR 0016). Every
   // option gets the same disc, and a face fills one before the answer only when every option has
   // one: a lone faceless option would stand out, and here the odd one out is often the answer.

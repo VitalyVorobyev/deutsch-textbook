@@ -13,6 +13,10 @@ GitHub Release notes.
 
 ### Added
 
+- **Exam practice for the Goethe-Zertifikat B1 and B2.** One complete original set each: Lesen, Hören,
+  Schreiben and Sprechen with the exam's parts, times and number of tasks, an explanation for every
+  answer and model texts. *Prüfung* now has a page for B2: modules, times and points.
+
 - **New B2 unit *Wandel & Zukunft*:** say what a place was, is and will be (*aus der Fabrik wurde eine
   Schule*), and how sure you are of a forecast. Frau Kern tells Timo what the street looked like forty
   years ago; with a forum post and a talk at exam length. All thirteen B2 units are now published.
@@ -112,6 +116,9 @@ GitHub Release notes.
 
 - **Another round of B1 answers that were wrongly refused is accepted**, for example *Die Beamtin sagt,
   dass ich die Anzeige online machen solle*. Where a task changed, earlier results no longer count.
+
+- **Long texts in the exam practice are real text**, not pictures: they wrap on a phone and grow with
+  your font size. *Richtig/Falsch* and lettered answers stay in their printed order.
 
 - **German explanations of the B1 and B2 exercises are written in simple, direct German**, and
   a few rules that were too strict have been corrected; for example, after *etwas* both *was* and

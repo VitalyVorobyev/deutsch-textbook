@@ -18,12 +18,13 @@ never silently summed with it**. Sprechen, a Gruppenprüfung nothing solo can gr
 task cards with the examiner pages behind a disclosure — no sheet, no history. A set holding all
 three written modules also offers them as one sitting (Hören → Lesen → Schreiben, no scores
 between modules). It sits beside — and does not replace — the committed,
-repeatable practice sets (original Goethe-*style* items authored for this course, A1 and A2),
+repeatable practice sets (original Goethe-*style* items authored for this course, A1 to B2),
 which share its page.
 
 What is committed: the manifest contract and scoring arithmetic (`src/lib/exam-sim.ts`), the
 ingestion script below, and the trainer page itself —
-`/pruefung/<level>` for A1, A2 and B1 (`GOETHE_EXAMS`, `src/lib/pruefung.ts`), each with the
+`/pruefung/<level>` for A1 to B2 (`GOETHE_EXAMS`, `src/lib/pruefung.ts`; a level with an `aufbau`
+there also shows what its exam consists of, from goethe.de's public rules), each with the
 simulator island filtered to its own level. The island fetches the manifest at runtime and renders
 the absence state when no build-local set of that level exists; the hub at `/pruefung` counts each
 level's sets on the device the same way. While a module runs, the island sets `data-exam-run` on

@@ -1,0 +1,2504 @@
+{
+  "claims": {
+    "consent_sha256": [],
+    "model_license_is_training_data_provenance": false,
+    "reference_audio_used": true,
+    "voice_cloning_used": false
+  },
+  "cleared_by": "automatic-qa",
+  "contextual_sources": [],
+  "created_at": "2026-12-23T02:04:07.332668+00:00",
+  "dependency_lock_sha256": "dd773583725f2485a0ebe172f6ec3bf3d1879619c55f0f4e8dc58cb56948d316",
+  "dry_audio_sha256": "9bdd1df7bf74742885136cd256afeb5ff642dedc359a1927233b3f03d0f1fadb",
+  "generation_brief": {
+    "status": "not-retained"
+  },
+  "id": "ls-pruefung-b2-1-hoeren-08",
+  "kind": "dialogue",
+  "level": "B2",
+  "master_audio_sha256": "9b9223a67a550b28b8b4ec565d76190fa13d2ce507aedaea267716f3b1beec56",
+  "model_lock_sha256": "6036a81fc798178d1cd183975d55ea469cf6b5f6db7fcbd5d768444230e2ba70",
+  "models": {
+    "qwen_tts_designed": {
+      "adapter_code": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "capability": "voice-clone",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "purpose": "the roster's speech: every character clones its designed synthetic reference, stored in app data by digest; it refuses a reference that is not there",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "training_data_provenance": "vendor-documented; not independently verified. Like the 0.6B Base, the licence says nothing about whose voices it was trained on."
+    },
+    "stable_audio_sfx": {
+      "adapter_code": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+      "files": [
+        "MLX/dit_sm-sfx_f16.npz",
+        "MLX/same_s_decoder_f32.npz",
+        "MLX/same_s_encoder_f32.npz",
+        "MLX/t5gemma_f16.npz",
+        "LICENSE.md",
+        "LICENSE_GEMMA.md",
+        "NOTICE",
+        "README.md"
+      ],
+      "id": "stabilityai/stable-audio-3-optimized",
+      "license": "Stability AI Community License",
+      "license_condition": "Free for research, non-commercial and limited commercial use; the licence terminates for a licensee generating more than USD $1,000,000 in annual revenue, who must then obtain an enterprise licence from Stability AI. Commercial users must register at https://stability.ai/community-license. The bundled T5Gemma text encoder is redistributed under the Gemma Terms of Use (LICENSE_GEMMA.md).",
+      "original_id": "stabilityai/stable-audio-3-small-sfx",
+      "original_revision": "ae12755283df9d62ca39a9b050a39a0b607b8c20",
+      "purpose": "context sound and ambience for scene renders; never speech",
+      "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+      "training_data_provenance": "vendor-documented, not independently verified: Stability's model card states 1,278,902 recordings — 806,284 licensed from AudioSparx and 472,618 from Freesound under CC0, CC-BY or CC-Sampling+, with music screened by a content-detection service and identified copyrighted material removed. That is Stability's claim about their corpus; nothing in this repository checks it."
+    }
+  },
+  "published_audio_bitrate": "128k",
+  "published_audio_sha256": "4604396772e4240b8e002e3ddb7e5950f8b005c078125f3f61b318533d0b9094",
+  "qa": {
+    "passed": true,
+    "scene_sha256": "fed6fb862d049592564c125a950bebf3f27df068ee9038523e2165d9b1479d0e",
+    "soundscape": {
+      "bed_count": 1,
+      "beds": [
+        {
+          "entry_id": "ambience-1",
+          "expected_db": -48.9,
+          "measured_rms_dbfs": -46.5,
+          "missing": false
+        }
+      ],
+      "configured_coverage_ratio": 1.0,
+      "configured_gain_max_db": -30.0,
+      "configured_gain_min_db": -30.0,
+      "continuous_ambience": true,
+      "event_count": 0,
+      "measured_ambience_rms_dbfs": -46.43134492875771,
+      "version": 2,
+      "warnings": []
+    },
+    "speaker_qa": {
+      "characters": [
+        {
+          "line_count": 10,
+          "measured_lines": 10,
+          "minimum_similarity": 0.9899285940561765,
+          "pitch_max_hz": 119.40298507462687,
+          "pitch_min_hz": 98.76543209876543,
+          "pitch_spread_hz": 20.63755297586144,
+          "speaker": "Sprecher"
+        }
+      ],
+      "different_characters": [],
+      "lines": [
+        {
+          "line_id": "line-1",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9900761687176781,
+          "speaker": "Sprecher"
+        },
+        {
+          "line_id": "line-2",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9952488969005437,
+          "speaker": "Sprecher"
+        },
+        {
+          "line_id": "line-3",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9963841472463738,
+          "speaker": "Sprecher"
+        },
+        {
+          "line_id": "line-4",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9973275706870184,
+          "speaker": "Sprecher"
+        },
+        {
+          "line_id": "line-5",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9959800484515977,
+          "speaker": "Sprecher"
+        },
+        {
+          "line_id": "line-6",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9923580841183026,
+          "speaker": "Sprecher"
+        },
+        {
+          "line_id": "line-7",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.997249299879315,
+          "speaker": "Sprecher"
+        },
+        {
+          "line_id": "line-8",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9919672127360584,
+          "speaker": "Sprecher"
+        },
+        {
+          "line_id": "line-9",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9899285940561765,
+          "speaker": "Sprecher"
+        },
+        {
+          "line_id": "line-10",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9961438675653638,
+          "speaker": "Sprecher"
+        }
+      ],
+      "model_id": "microsoft/wavlm-base-plus-sv",
+      "model_revision": "1ca8d40afff4d98a4356cf2b1a2000f9ba645649",
+      "threshold": null,
+      "threshold_status": "uncalibrated-warning-only",
+      "warnings": []
+    },
+    "timing": [
+      {
+        "end_ms": 15612,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 39928,
+        "start_ms": 16212,
+        "utterance_id": "line-2"
+      },
+      {
+        "end_ms": 55491,
+        "start_ms": 40528,
+        "utterance_id": "line-3"
+      },
+      {
+        "end_ms": 84472,
+        "start_ms": 56091,
+        "utterance_id": "line-4"
+      },
+      {
+        "end_ms": 106827,
+        "start_ms": 85072,
+        "utterance_id": "line-5"
+      },
+      {
+        "end_ms": 131326,
+        "start_ms": 107427,
+        "utterance_id": "line-6"
+      },
+      {
+        "end_ms": 162085,
+        "start_ms": 131926,
+        "utterance_id": "line-7"
+      },
+      {
+        "end_ms": 189754,
+        "start_ms": 162685,
+        "utterance_id": "line-8"
+      },
+      {
+        "end_ms": 207445,
+        "start_ms": 190354,
+        "utterance_id": "line-9"
+      },
+      {
+        "end_ms": 229158,
+        "start_ms": 208045,
+        "utterance_id": "line-10"
+      }
+    ],
+    "transcripts": {
+      "created_at": "2026-12-23T02:03:42.162765+00:00",
+      "failures": [],
+      "full_transcript": "Guten Abend, meine Damen und Herren, und willkommen im Museum. Bevor wir nachher zusammen durch die Ausstellung gehen, möchte ich Ihnen eine Geschichte erzählen, die Sie fast alle am Handgelenk tragen. Es geht um die Frage, warum es bei uns überall gleich spät ist. Das klingt selbstverständlich, ist es aber nicht. Noch vor 150 Jahren hatte fast jede Stadt ihre eigene Zeit. Zwölf Uhr war es dann, wenn die Sonne am höchsten stand. Und weil sie im Osten früher aufgeht, war in Berlin schon Mittag, wenn in Köln noch fast eine halbe Stunde fehlte. Falsch gingen diese Uhren nicht. Sie gingen für ihren Ort genau richtig. Gestört hat das lange niemanden. Wer mit der Kutsche von Köln nach Berlin wollte, saß mehrere Tage auf der Straße. Ob er am Ende seine Uhr um ein paar Minuten verstellen musste, das war ihm wirklich gleichgültig. Dann kam die Eisenbahn und mit ihr kam der Ärger. Mancher Reisende hat seinen Zug verpasst, obwohl er pünktlich war, nur eben nach der Uhr zu Hause. Darüber hat man sich natürlich beschwert. Für die Bahn selbst war aber etwas anderes entscheidend. Wenn zwei Züge auf demselben Gleis fahren sollen, dann darf man sich nicht um fünf Minuten irren. Sonst stehen sie sich irgendwann gegenüber und das ist noch der bessere Fall. Deshalb bekamen die Bahnen intern eine einheitliche Zeit. In Preußen war das die Zeit von Berlin. Dem Publikum hat man das allerdings nicht zugemutet. Für die Fahrgäste galt weiter die Zeit ihrer Stadt und die Angestellten rechneten den ganzen Tag hin und her. Ich hätte diesen Beruf nicht haben wollen. Besonders bunt war es am Bodensee. Wer dort mit dem Schiff einmal um den See fuhr, kam durch fünf Länder, nämlich Baden, Württemberg, Bayern, Österreich und die Schweiz, und jedes hatte seine eigene Zeit. Die Schiffe waren deswegen nicht unpünktlicher als heute, aber fragen Sie mich nicht, wie man damals einen Fahrplan gelesen hat. Lösen konnte man das nur gemeinsam. 1884 einigten sich viele Staaten in Washington auf Greenwich bei London als Ausgangspunkt für die Zeit der Welt. In Deutschland dauerte es dann noch einmal neun Jahre. Einer, der im Parlament dafür kämpfte, war übrigens der alte General Moldke. An die Reisenden dachte er dabei weniger. Er wollte, dass Soldaten im Ernstfall schnell und nach einem einzigen Plan transportiert werden können. Am 1. April 1893 war es dann soweit. Seitdem richtet sich unsere Zeit nach einer Linie, die ganz im Osten durch Görlitz läuft. Dort steht die Sonne, zumindest im Winter, ungefähr dann am höchsten, wenn die Uhr zwölf zeigt. In Köln muss man darauf eine gute halbe Stunde warten. So gesehen lebt fast ganz Deutschland nach der Uhr von Görlitz und die wenigsten wissen es. Und heute? Heute streiten wir über die Sommerzeit. Auch die ist älter, als viele denken, es gab sie schon im ersten Weltkrieg, weil man am Abend Licht und damit Kohle sparen wollte. Ob das je viel gebracht hat, darüber können Sie nachher gern mit mir diskutieren. Mir ist etwas anderes wichtiger. Wir tun immer so, als käme die Uhrzeit aus der Natur, wie das Wetter. Aber das stimmt eben nicht. Sie ist eine Verabredung und sie funktioniert nur, weil sich alle daran halten. So und jetzt schauen wir uns an, womit alles angefangen hat. Folgen Sie mir bitte in den ersten Raum.",
+      "full_wer": 0.005319148936170213,
+      "lines": [
+        {
+          "expected": "Guten Abend, meine Damen und Herren, und willkommen im Museum. Bevor wir nachher zusammen durch die Ausstellung gehen, möchte ich Ihnen eine Geschichte erzählen, die Sie fast alle am Handgelenk tragen. Es geht um die Frage, warum es bei uns überall gleich spät ist.",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Guten Abend meine Damen und Herren und willkommen im Museum. Bevor wir nachher zusammen durch die Ausstellung gehen, möchte ich Ihnen eine Geschichte erzählen, die Sie fast alle am Handgelenk tragen. Es geht um die Frage, warum es bei uns überall gleich spät ist.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Das klingt selbstverständlich, ist es aber nicht. Noch vor hundertfünfzig Jahren hatte fast jede Stadt ihre eigene Zeit. Zwölf Uhr war es dann, wenn die Sonne am höchsten stand. Und weil sie im Osten früher aufgeht, war in Berlin schon Mittag, wenn in Köln noch fast eine halbe Stunde fehlte. Falsch gingen diese Uhren nicht. Sie gingen für ihren Ort genau richtig.",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Das klingt selbstverständlich, ist es aber nicht. Noch vor 150 Jahren hatte fast jede Stadt ihre eigene Zeit. 12 Uhr war es dann, wenn die Sonne am höchsten stand. Und weil sie im Osten früher aufgeht, war in Berlin schon Mittag, wenn in Köln noch fast eine halbe Stunde fehlte. Falsch gingen diese Uhren nicht. Sie gingen für ihren Ort genau richtig.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Gestört hat das lange niemanden. Wer mit der Kutsche von Köln nach Berlin wollte, saß mehrere Tage auf der Straße. Ob er am Ende seine Uhr um ein paar Minuten verstellen musste, das war ihm wirklich gleichgültig.",
+          "line_id": "line-3",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Gestört hat das lange niemanden. Wer mit der Kutsche von Köln nach Berlin wollte, saß mehrere Tage auf der Straße. Ob er am Ende seine Uhr um ein paar Minuten verstellen musste, das war ihm wirklich gleichgültig.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Dann kam die Eisenbahn, und mit ihr kam der Ärger. Mancher Reisende hat seinen Zug verpasst, obwohl er pünktlich war, nur eben nach der Uhr zu Hause. Darüber hat man sich natürlich beschwert. Für die Bahn selbst war aber etwas anderes entscheidend: Wenn zwei Züge auf demselben Gleis fahren sollen, dann darf man sich nicht um fünf Minuten irren. Sonst stehen sie sich irgendwann gegenüber, und das ist noch der bessere Fall.",
+          "line_id": "line-4",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Dann kam die Eisenbahn und mit ihr kam der Ärger. Mancher Reisende hat seinen Zug verpasst, obwohl er pünktlich war, nur eben nach der Uhr zu Hause. Darüber hat man sich natürlich beschwert. Für die Bahn selbst war aber etwas anderes entscheidend. Wenn zwei Züge auf demselben Gleis fahren sollen, dann darf man sich nicht um fünf Minuten irren. Sonst stehen sie sich irgendwann gegenüber und das ist noch der bessere Fall.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Deshalb bekamen die Bahnen intern eine einheitliche Zeit, in Preußen war das die Zeit von Berlin. Dem Publikum hat man das allerdings nicht zugemutet. Für die Fahrgäste galt weiter die Zeit ihrer Stadt, und die Angestellten rechneten den ganzen Tag hin und her. Ich hätte diesen Beruf nicht haben wollen.",
+          "line_id": "line-5",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Deshalb bekamen die Bahnen intern eine einheitliche Zeit. In Preußen war das die Zeit von Berlin. Dem Publikum hat man das allerdings nicht zugemutet. Für die Fahrgäste galt weiter die Zeit ihrer Stadt und die Angestellten rechneten den ganzen Tag hin und her. Ich hätte diesen Beruf nicht haben wollen.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Besonders bunt war es am Bodensee. Wer dort mit dem Schiff einmal um den See fuhr, kam durch fünf Länder, nämlich Baden, Württemberg, Bayern, Österreich und die Schweiz, und jedes hatte seine eigene Zeit. Die Schiffe waren deswegen nicht unpünktlicher als heute. Aber fragen Sie mich nicht, wie man damals einen Fahrplan gelesen hat.",
+          "line_id": "line-6",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Besonders bunt war es am Bodensee. Wer dort mit dem Schiff einmal um den See fuhr, kam durch fünf Länder, nämlich Baden, Württemberg, Bayern, Österreich und die Schweiz und jedes hatte seine eigene Zeit. Die Schiffe waren deswegen nicht unpünktlicher als heute, aber fragen Sie mich nicht, wie man damals einen Fahrplan gelesen hat.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Lösen konnte man das nur gemeinsam. Achtzehnhundertvierundachtzig einigten sich viele Staaten in Washington auf Greenwich bei London als Ausgangspunkt für die Zeit der Welt. In Deutschland dauerte es dann noch einmal neun Jahre. Einer, der im Parlament dafür kämpfte, war übrigens der alte General Moltke. An die Reisenden dachte er dabei weniger. Er wollte, dass Soldaten im Ernstfall schnell und nach einem einzigen Plan transportiert werden können.",
+          "line_id": "line-7",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Lösen konnte man das nur gemeinsam. 1884 einigten sich viele Staaten in Washington auf Greenwich bei London als Ausgangspunkt für die Zeit der Welt. In Deutschland dauerte es dann noch einmal neun Jahre. Einer, der im Parlament dafür kämpfte, war übrigens der alte General Moltke. An die Reisenden dachte er dabei weniger. Er wollte, dass Soldaten im Ernstfall schnell und nach einem einzigen Plan transportiert werden können.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Am ersten April achtzehnhundertdreiundneunzig war es dann so weit. Seitdem richtet sich unsere Zeit nach einer Linie, die ganz im Osten durch Görlitz läuft. Dort steht die Sonne, zumindest im Winter, ungefähr dann am höchsten, wenn die Uhr zwölf zeigt. In Köln muss man darauf eine gute halbe Stunde warten. So gesehen lebt fast ganz Deutschland nach der Uhr von Görlitz, und die wenigsten wissen es.",
+          "line_id": "line-8",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Am 1. April 1893 war es dann soweit. Seitdem richtet sich unsere Zeit nach einer Linie, die ganz im Osten durch Görlitz läuft. Dort steht die Sonne, zumindest im Winter, ungefähr dann am höchsten, wenn die Uhr zwölf zeigt. In Köln muss man darauf eine gute halbe Stunde warten. So gesehen lebt fast ganz Deutschland nach der Uhr von Görlitz. Und die wenigsten wissen es.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Und heute? Heute streiten wir über die Sommerzeit. Auch die ist älter, als viele denken, es gab sie schon im Ersten Weltkrieg, weil man am Abend Licht und damit Kohle sparen wollte. Ob das je viel gebracht hat, darüber können Sie nachher gern mit mir diskutieren.",
+          "line_id": "line-9",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Und heute? Heute streiten wir über die Sommerzeit. Auch die ist älter, als viele denken, es gab sie schon im Ersten Weltkrieg, weil man am Abend Licht und damit Kohle sparen wollte. Ob das je viel gebracht hat, darüber können Sie nachher gern mit mir diskutieren.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Mir ist etwas anderes wichtiger. Wir tun immer so, als käme die Uhrzeit aus der Natur, wie das Wetter. Aber das stimmt eben nicht. Sie ist eine Verabredung, und sie funktioniert nur, weil sich alle daran halten. So, und jetzt schauen wir uns an, womit alles angefangen hat. Folgen Sie mir bitte in den ersten Raum.",
+          "line_id": "line-10",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Mir ist etwas anderes wichtiger. Wir tun immer so, als käme die Uhrzeit aus der Natur, wie das Wetter. Aber das stimmt eben nicht. Sie ist eine Verabredung und sie funktioniert nur, weil sich alle daran halten. So, und jetzt schauen wir uns an, womit alles angefangen hat. Folgen Sie mir bitte in den ersten Raum.",
+          "wer": 0.0
+        }
+      ],
+      "passed": true,
+      "warnings": []
+    },
+    "variant": "natural"
+  },
+  "render": {
+    "acoustics": {
+      "deltas": {
+        "ambience_gain_db": 0.0,
+        "distance": 1.0,
+        "overlap_ms": 0,
+        "pace": 1.0,
+        "wet": 0.0
+      },
+      "ir_assets": {
+        "small-room": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed"
+      },
+      "level": "B2",
+      "level_pace": 1.0,
+      "preset": null,
+      "preset_version": null,
+      "profiles_version": 1,
+      "room": "small-room",
+      "room_version": 1,
+      "variant": "natural",
+      "wet": 0.12
+    },
+    "artifacts": [
+      {
+        "kind": "stem",
+        "path": "stems/ambience-1.wav",
+        "sha256": "339ae125db26057f5a1cbb8207d680aba5db4383d6e3b6d279489b40e05224d0"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-1.wav",
+        "sha256": "f5802ed007501ed8b1efda4a436a885b4f6c9523eaa4476a29bde349bd3d5b36"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-2.wav",
+        "sha256": "66778ca5792f40e6bab6466d4e147e4fa1e1681003c951006d08cea1ad3d9c0c"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-3.wav",
+        "sha256": "0e76b2d22a8c1f058f8def7528e829d254e8f63a0b07e7a6c04e6bc49ea434f8"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-4.wav",
+        "sha256": "1a365b5b9ee5d7a16c10a8c01b51a98ff48224c0f10cdd4a9f271843e6f75ae4"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-5.wav",
+        "sha256": "960c24c2ef3f298687434b65cbe573b01917757fc27f0d9a6541cb9a22b0e2b5"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-6.wav",
+        "sha256": "e807fa35935c253001697580346d837ff8b9aa704f99dffd67aeaa0df801d469"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-7.wav",
+        "sha256": "94e6c4addd9de85c744a8d044257a032c6ee00866aee1b620054ab6740a6bc66"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-8.wav",
+        "sha256": "a57b50621a75467fd1d3fb59edb3467dfb2e6d061f2dc2cef39c4b55cd6311ce"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-9.wav",
+        "sha256": "8cdd4ceb57092582289365cee8950a5faa40b4e490a4502dda144317abfe9d4c"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-10.wav",
+        "sha256": "92dea1cbe81fe3843b5b18efcca527800946519a3a2e3692a59732d9b67e23c6"
+      },
+      {
+        "kind": "master",
+        "path": "master.wav",
+        "sha256": "9b9223a67a550b28b8b4ec565d76190fa13d2ce507aedaea267716f3b1beec56"
+      },
+      {
+        "kind": "dry",
+        "path": "dry.wav",
+        "sha256": "9bdd1df7bf74742885136cd256afeb5ff642dedc359a1927233b3f03d0f1fadb"
+      },
+      {
+        "kind": "qa",
+        "path": "qa.wav",
+        "sha256": "f143be841f380d79fc2ac4e606d0de4e155c41b94967956f303c4ba63c1db1e6"
+      },
+      {
+        "kind": "publish",
+        "path": "publish.mp3",
+        "sha256": "4604396772e4240b8e002e3ddb7e5950f8b005c078125f3f61b318533d0b9094"
+      }
+    ],
+    "assets": {
+      "09f0d299e8de9d8288068aec9d7010cc7902b4919007b947159c4fbd5ed25604": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "09f0d299e8de9d8288068aec9d7010cc7902b4919007b947159c4fbd5ed25604.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "8b0b5bf75de12583a097e4c29eb20cb207704807011a2ef254cc3c1e81c6a55f",
+        "seed": 130
+      },
+      "0d0c51778535b9cc76001145f721130900345f9698ea45a7f85f0906263369be": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "0d0c51778535b9cc76001145f721130900345f9698ea45a7f85f0906263369be.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "c187b334b6e15ee0ef2adddfed2ce84e2fb64738e056570ab2307e99559e88ea",
+        "seed": 130
+      },
+      "0e3af5cf7471448c7db8275246fdc70e5c20495fc5aa0126929e324864794af2": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "0e3af5cf7471448c7db8275246fdc70e5c20495fc5aa0126929e324864794af2.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "d859c1e763529c8948b08bc9f33ad07e722a18f093635cce5090dd0c47cbcbdc",
+        "seed": 130
+      },
+      "0e76b2d22a8c1f058f8def7528e829d254e8f63a0b07e7a6c04e6bc49ea434f8": {
+        "file": "0e76b2d22a8c1f058f8def7528e829d254e8f63a0b07e7a6c04e6bc49ea434f8.wav",
+        "impl_version": 1,
+        "inputs": [
+          "8575bf8b36e25d25c002c0cbb39e57361a7b9301f06514e749ed7cf1af3a0656"
+        ],
+        "kind": "track",
+        "node_hash": "6d4ae223d838032878a4ef519d18cdd686a3e226a61ff69d764c64cfd7207a03",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 40528,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "0f8706d5a22ab71e4cc2223d171078522c9ce4c5dc3e8ced91d10bdb3759046e": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "0f8706d5a22ab71e4cc2223d171078522c9ce4c5dc3e8ced91d10bdb3759046e.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "a3e7b2c5ce88a5a973f41d2f1646588c121f9d73c7bc5b5460477088eb2fe61e",
+        "seed": 130
+      },
+      "1a365b5b9ee5d7a16c10a8c01b51a98ff48224c0f10cdd4a9f271843e6f75ae4": {
+        "file": "1a365b5b9ee5d7a16c10a8c01b51a98ff48224c0f10cdd4a9f271843e6f75ae4.wav",
+        "impl_version": 1,
+        "inputs": [
+          "907916c6dc12563d2f2b9ae8b36e44f5babc8799a04c82c96bcaa95088a29e6e"
+        ],
+        "kind": "track",
+        "node_hash": "28bb81953ea149bf88b09502b4632f914e5b41feb63ae44a504f414e5039be06",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 56091,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "339ae125db26057f5a1cbb8207d680aba5db4383d6e3b6d279489b40e05224d0": {
+        "file": "339ae125db26057f5a1cbb8207d680aba5db4383d6e3b6d279489b40e05224d0.wav",
+        "impl_version": 1,
+        "inputs": [
+          "55e4eda928260788d7625679a7efe42fd8908729476b7fa6645e31332f5e45c9",
+          "5dee2c61032fb72ba7d178bc15fe444896ea42ae9489e618969ad44048e36400"
+        ],
+        "kind": "track",
+        "node_hash": "b7a485cf50728ee9783d9ca662c966774702c7418bb7b248029fbb5af05d0fba",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": -30.0,
+          "level": "dialogue",
+          "loop": true,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": 229158
+        }
+      },
+      "37c14eb698e29d5585b81fef9fe4400c85dbe467bd49fdf4ba4d72e43d068f60": {
+        "file": "37c14eb698e29d5585b81fef9fe4400c85dbe467bd49fdf4ba4d72e43d068f60.wav",
+        "impl_version": 2,
+        "inputs": [
+          "339ae125db26057f5a1cbb8207d680aba5db4383d6e3b6d279489b40e05224d0",
+          "f5802ed007501ed8b1efda4a436a885b4f6c9523eaa4476a29bde349bd3d5b36",
+          "66778ca5792f40e6bab6466d4e147e4fa1e1681003c951006d08cea1ad3d9c0c",
+          "0e76b2d22a8c1f058f8def7528e829d254e8f63a0b07e7a6c04e6bc49ea434f8",
+          "1a365b5b9ee5d7a16c10a8c01b51a98ff48224c0f10cdd4a9f271843e6f75ae4",
+          "960c24c2ef3f298687434b65cbe573b01917757fc27f0d9a6541cb9a22b0e2b5",
+          "e807fa35935c253001697580346d837ff8b9aa704f99dffd67aeaa0df801d469",
+          "94e6c4addd9de85c744a8d044257a032c6ee00866aee1b620054ab6740a6bc66",
+          "a57b50621a75467fd1d3fb59edb3467dfb2e6d061f2dc2cef39c4b55cd6311ce",
+          "8cdd4ceb57092582289365cee8950a5faa40b4e490a4502dda144317abfe9d4c",
+          "92dea1cbe81fe3843b5b18efcca527800946519a3a2e3692a59732d9b67e23c6",
+          "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed"
+        ],
+        "kind": "mix",
+        "node_hash": "e32ee3fba3a6afdcd97f3632cb023cc5cf68edc4361c14b83b0aba89b61d23cd",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "ambience",
+              "fade_in_ms": 600,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 900,
+              "fade_out_start_ms": 228258,
+              "send_db": null,
+              "stem_id": "ambience-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-4"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-5"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-6"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-7"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-8"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-9"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-10"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "small-room",
+            "ir": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed",
+            "tail_ms": 458,
+            "version": 1,
+            "wet": 0.12
+          }
+        }
+      },
+      "4604396772e4240b8e002e3ddb7e5950f8b005c078125f3f61b318533d0b9094": {
+        "encoding": "publish",
+        "file": "4604396772e4240b8e002e3ddb7e5950f8b005c078125f3f61b318533d0b9094.mp3",
+        "kind": "encode",
+        "source": "9b9223a67a550b28b8b4ec565d76190fa13d2ce507aedaea267716f3b1beec56"
+      },
+      "4fde8901c48b43c289d5d75f08bbb52a289f4ec2669f836a35c3a2942ceecf39": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "4fde8901c48b43c289d5d75f08bbb52a289f4ec2669f836a35c3a2942ceecf39.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "da4ae0d8ebe0656c25ea63073829d7d07ed22f524bd3b0a8d58bac3bd48a8e1a",
+        "seed": 130
+      },
+      "55e4eda928260788d7625679a7efe42fd8908729476b7fa6645e31332f5e45c9": {
+        "adapter_code_revision": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+        "engine": "stable_audio_sfx",
+        "file": "55e4eda928260788d7625679a7efe42fd8908729476b7fa6645e31332f5e45c9.wav",
+        "kind": "generated-sound",
+        "license": "Stability AI Community License",
+        "model_id": "stabilityai/stable-audio-3-optimized",
+        "model_revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+        "params": {
+          "apg": 1.0,
+          "cfg": 1.0,
+          "dit_dtype": "fp16",
+          "init_noise_level": 1.0,
+          "steps": 8
+        },
+        "request": {
+          "duration_seconds": 45.0,
+          "negative_prompt": null,
+          "params": {},
+          "prompt": "Small museum lecture room, soft room tone, no voices, no applause, no music",
+          "seed": 6708
+        },
+        "request_sha256": "250f1e1310f9a29b0769212e6a1eaa93e96f9e79ffe6bfd8769e6de95cdb2c55",
+        "seed": 6708
+      },
+      "580fe1b8e094521bc821c0512e3e55d03d1d2ce62422ccdf70bf862ed034f6da": {
+        "file": "580fe1b8e094521bc821c0512e3e55d03d1d2ce62422ccdf70bf862ed034f6da.wav",
+        "impl_version": 1,
+        "inputs": [
+          "cd8beb1cd221564cd65255566ccb7c3360990ee618aaf8b8f47625aa6945fdf5"
+        ],
+        "kind": "pace",
+        "node_hash": "c226915c3ebbfa432f0b2bdd7644e30f8dd6115c3a7fb0a3c516bcc3af7ff04a",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-1"
+      },
+      "59368e2ca0f04e2b619655bc456a8d48f1d3f26420f5aa6b71a8f46135625b98": {
+        "file": "59368e2ca0f04e2b619655bc456a8d48f1d3f26420f5aa6b71a8f46135625b98.wav",
+        "impl_version": 1,
+        "inputs": [
+          "0e3af5cf7471448c7db8275246fdc70e5c20495fc5aa0126929e324864794af2"
+        ],
+        "kind": "pace",
+        "node_hash": "f1424b2dd55f02d9dc64a256d119eccfffdec5708872ad19499fe7ff47e9e7ff",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-6"
+      },
+      "5dee2c61032fb72ba7d178bc15fe444896ea42ae9489e618969ad44048e36400": {
+        "file": "5dee2c61032fb72ba7d178bc15fe444896ea42ae9489e618969ad44048e36400.wav",
+        "impl_version": 2,
+        "inputs": [
+          "f5802ed007501ed8b1efda4a436a885b4f6c9523eaa4476a29bde349bd3d5b36",
+          "66778ca5792f40e6bab6466d4e147e4fa1e1681003c951006d08cea1ad3d9c0c",
+          "0e76b2d22a8c1f058f8def7528e829d254e8f63a0b07e7a6c04e6bc49ea434f8",
+          "1a365b5b9ee5d7a16c10a8c01b51a98ff48224c0f10cdd4a9f271843e6f75ae4",
+          "960c24c2ef3f298687434b65cbe573b01917757fc27f0d9a6541cb9a22b0e2b5",
+          "e807fa35935c253001697580346d837ff8b9aa704f99dffd67aeaa0df801d469",
+          "94e6c4addd9de85c744a8d044257a032c6ee00866aee1b620054ab6740a6bc66",
+          "a57b50621a75467fd1d3fb59edb3467dfb2e6d061f2dc2cef39c4b55cd6311ce",
+          "8cdd4ceb57092582289365cee8950a5faa40b4e490a4502dda144317abfe9d4c",
+          "92dea1cbe81fe3843b5b18efcca527800946519a3a2e3692a59732d9b67e23c6",
+          "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed"
+        ],
+        "kind": "mix",
+        "node_hash": "98101a7310b9756869f8936e63c412322f3d382f92a738885273c832883680e8",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-4"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-5"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-6"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-7"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-8"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-9"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-10"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "small-room",
+            "ir": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed",
+            "tail_ms": 458,
+            "version": 1,
+            "wet": 0.12
+          }
+        }
+      },
+      "66778ca5792f40e6bab6466d4e147e4fa1e1681003c951006d08cea1ad3d9c0c": {
+        "file": "66778ca5792f40e6bab6466d4e147e4fa1e1681003c951006d08cea1ad3d9c0c.wav",
+        "impl_version": 1,
+        "inputs": [
+          "68a41ab81ad980c4b37f7894bde0cff5f819a2f86d5025f3c03abf04ea6d7d9b"
+        ],
+        "kind": "track",
+        "node_hash": "520caf19ab6610c98edd7c7ceb1bcb00429aa524e9a8b8c15bef42ca7526744a",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 16212,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "68a41ab81ad980c4b37f7894bde0cff5f819a2f86d5025f3c03abf04ea6d7d9b": {
+        "file": "68a41ab81ad980c4b37f7894bde0cff5f819a2f86d5025f3c03abf04ea6d7d9b.wav",
+        "impl_version": 1,
+        "inputs": [
+          "714b7d9bc78c452bf6e5183920017ffce81a81511d77c3dc54670a51e26d07e3"
+        ],
+        "kind": "pace",
+        "node_hash": "1b4bea07c1eb0e7e80fb343046ba3f5a751e4df8a6bbb7b3aa5c0e998a5f31da",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-2"
+      },
+      "7013bcc8417c2b7764daa3be90b3de6f8f7fbe8c690e82ac877d536f66c7e9ff": {
+        "file": "7013bcc8417c2b7764daa3be90b3de6f8f7fbe8c690e82ac877d536f66c7e9ff.wav",
+        "impl_version": 1,
+        "inputs": [
+          "853e62c5c9a1b1b108df160509be069eb455315aca263e023e385db7d82ca923"
+        ],
+        "kind": "pace",
+        "node_hash": "228ababf92964a009f5f15ac4e4a6cfc94f396d88f8703371e88dd8b47a4f27d",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-7"
+      },
+      "711ad2a6bdc1d069dbffc61555a8699ffeb3e97d5ea0aa3d17edbe47f11f5ffd": {
+        "file": "711ad2a6bdc1d069dbffc61555a8699ffeb3e97d5ea0aa3d17edbe47f11f5ffd.wav",
+        "impl_version": 1,
+        "inputs": [
+          "a0d5522dd15f75be62057518258d65a97017e04330051f04b1c64927675d74a2"
+        ],
+        "kind": "pace",
+        "node_hash": "f38d2b940b9e45098b668f518f00cf0e22fb1ca2fb036ee2fc3d889efc27126b",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-9"
+      },
+      "714b7d9bc78c452bf6e5183920017ffce81a81511d77c3dc54670a51e26d07e3": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "714b7d9bc78c452bf6e5183920017ffce81a81511d77c3dc54670a51e26d07e3.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "fc4f93776ecd3ee3f0d077d05be29b1f44393fa613b6f5c3ebbe48075bf29001",
+        "seed": 130
+      },
+      "7cf817bd5e35948f349b4cae58fd7f37c400f07e8071ed79f2528248acf1caf0": {
+        "file": "7cf817bd5e35948f349b4cae58fd7f37c400f07e8071ed79f2528248acf1caf0.wav",
+        "impl_version": 1,
+        "inputs": [
+          "09f0d299e8de9d8288068aec9d7010cc7902b4919007b947159c4fbd5ed25604"
+        ],
+        "kind": "pace",
+        "node_hash": "562bbc260d7b5639d1411305fd007abd046fc67dba84a7a88db85306c7a32d58",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-10"
+      },
+      "853e62c5c9a1b1b108df160509be069eb455315aca263e023e385db7d82ca923": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "853e62c5c9a1b1b108df160509be069eb455315aca263e023e385db7d82ca923.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "4986be237417acf07a9879063a345e1ddc8ee9dcabc6906d0457f5eb9a17cecf",
+        "seed": 130
+      },
+      "8575bf8b36e25d25c002c0cbb39e57361a7b9301f06514e749ed7cf1af3a0656": {
+        "file": "8575bf8b36e25d25c002c0cbb39e57361a7b9301f06514e749ed7cf1af3a0656.wav",
+        "impl_version": 1,
+        "inputs": [
+          "4fde8901c48b43c289d5d75f08bbb52a289f4ec2669f836a35c3a2942ceecf39"
+        ],
+        "kind": "pace",
+        "node_hash": "3ab658d54cdbdf954f587f2843c9af0c29f15eb24956820ec183cb9fa6f1c0cc",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-3"
+      },
+      "8cdd4ceb57092582289365cee8950a5faa40b4e490a4502dda144317abfe9d4c": {
+        "file": "8cdd4ceb57092582289365cee8950a5faa40b4e490a4502dda144317abfe9d4c.wav",
+        "impl_version": 1,
+        "inputs": [
+          "711ad2a6bdc1d069dbffc61555a8699ffeb3e97d5ea0aa3d17edbe47f11f5ffd"
+        ],
+        "kind": "track",
+        "node_hash": "0cbf5ba6bf714ff86eee1c45e68ca484fb2431d671279e5bdca9a48567af4634",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 190354,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "907916c6dc12563d2f2b9ae8b36e44f5babc8799a04c82c96bcaa95088a29e6e": {
+        "file": "907916c6dc12563d2f2b9ae8b36e44f5babc8799a04c82c96bcaa95088a29e6e.wav",
+        "impl_version": 1,
+        "inputs": [
+          "cf37831bb3d2c89a9220e89a7829cbaadaf98f085176cbe4872cca8a41c7adaf"
+        ],
+        "kind": "pace",
+        "node_hash": "1a4ea4431f853098a141e1bd044b45da3386f60f1a3c7ac276a0cc47e5c25d11",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-4"
+      },
+      "92dea1cbe81fe3843b5b18efcca527800946519a3a2e3692a59732d9b67e23c6": {
+        "file": "92dea1cbe81fe3843b5b18efcca527800946519a3a2e3692a59732d9b67e23c6.wav",
+        "impl_version": 1,
+        "inputs": [
+          "7cf817bd5e35948f349b4cae58fd7f37c400f07e8071ed79f2528248acf1caf0"
+        ],
+        "kind": "track",
+        "node_hash": "ed459deacb613ca106f335a589cfddafda630c4802050fe3d3088baa27a068a7",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 208045,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "94e6c4addd9de85c744a8d044257a032c6ee00866aee1b620054ab6740a6bc66": {
+        "file": "94e6c4addd9de85c744a8d044257a032c6ee00866aee1b620054ab6740a6bc66.wav",
+        "impl_version": 1,
+        "inputs": [
+          "7013bcc8417c2b7764daa3be90b3de6f8f7fbe8c690e82ac877d536f66c7e9ff"
+        ],
+        "kind": "track",
+        "node_hash": "5e88657e702dc358c17b0cb27d7a57159cd8c7c808f6558c34c9f26506b0c2eb",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 131926,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "960c24c2ef3f298687434b65cbe573b01917757fc27f0d9a6541cb9a22b0e2b5": {
+        "file": "960c24c2ef3f298687434b65cbe573b01917757fc27f0d9a6541cb9a22b0e2b5.wav",
+        "impl_version": 1,
+        "inputs": [
+          "d0d2ed63c4ee1e5f83969e23c8dec67160108364f04e051e72c0d6898d005230"
+        ],
+        "kind": "track",
+        "node_hash": "a5e1623b3caf15093479357aba89a8d9b22fe93a94b51e0389b85fee8cb3f57e",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 85072,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "9b9223a67a550b28b8b4ec565d76190fa13d2ce507aedaea267716f3b1beec56": {
+        "file": "9b9223a67a550b28b8b4ec565d76190fa13d2ce507aedaea267716f3b1beec56.wav",
+        "impl_version": 1,
+        "inputs": [
+          "37c14eb698e29d5585b81fef9fe4400c85dbe467bd49fdf4ba4d72e43d068f60"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "02efb52424db0d30f160baae3410704a183fc43f535a0246bed6ef92ef00ba76",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      },
+      "9bdd1df7bf74742885136cd256afeb5ff642dedc359a1927233b3f03d0f1fadb": {
+        "file": "9bdd1df7bf74742885136cd256afeb5ff642dedc359a1927233b3f03d0f1fadb.wav",
+        "impl_version": 1,
+        "inputs": [
+          "5dee2c61032fb72ba7d178bc15fe444896ea42ae9489e618969ad44048e36400"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "34e0b9f769a99f60997970bce8306b0fb4df38c3ebc4315a914288e6a3609ee5",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      },
+      "a0d5522dd15f75be62057518258d65a97017e04330051f04b1c64927675d74a2": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "a0d5522dd15f75be62057518258d65a97017e04330051f04b1c64927675d74a2.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "a4ef8932bbc2e7a2229f7131f27b65945a6598ef9dc7fb45863d23598caaf140",
+        "seed": 130
+      },
+      "a57b50621a75467fd1d3fb59edb3467dfb2e6d061f2dc2cef39c4b55cd6311ce": {
+        "file": "a57b50621a75467fd1d3fb59edb3467dfb2e6d061f2dc2cef39c4b55cd6311ce.wav",
+        "impl_version": 1,
+        "inputs": [
+          "fb90546cd961d5884bc290532353fdde7a1ce96d768b19ab83e5197109306113"
+        ],
+        "kind": "track",
+        "node_hash": "4b0c78b6eb6eba4bcdc5b3e534583f524ecffd39d8a1ea6539cd8bfe2c11d973",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 162685,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed": {
+        "channels": 1,
+        "energy": 1.0,
+        "file": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed.wav",
+        "generator": "listening_studio.dsp.ir.synthesize_ir",
+        "ir_impl_version": 1,
+        "kind": "impulse-response",
+        "normalisation": "unit-energy",
+        "params": {
+          "decay_s": 0.45,
+          "early_reflections": 6,
+          "lowpass_hz": 6500.0,
+          "pre_delay_ms": 8,
+          "seed": 1102
+        },
+        "rate": 48000,
+        "subtype": "PCM_24"
+      },
+      "cd8beb1cd221564cd65255566ccb7c3360990ee618aaf8b8f47625aa6945fdf5": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "cd8beb1cd221564cd65255566ccb7c3360990ee618aaf8b8f47625aa6945fdf5.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "94d2e62514139ae28d36934c1202914752beea89cfa1f5fd80387a2b5b662806",
+        "seed": 130
+      },
+      "cf37831bb3d2c89a9220e89a7829cbaadaf98f085176cbe4872cca8a41c7adaf": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "cf37831bb3d2c89a9220e89a7829cbaadaf98f085176cbe4872cca8a41c7adaf.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "61e54c95f33d1ac91b487d4c7a5f3f9e1fd3db79b67066f0af663f28a71c2a20",
+        "seed": 130
+      },
+      "d0d2ed63c4ee1e5f83969e23c8dec67160108364f04e051e72c0d6898d005230": {
+        "file": "d0d2ed63c4ee1e5f83969e23c8dec67160108364f04e051e72c0d6898d005230.wav",
+        "impl_version": 1,
+        "inputs": [
+          "0f8706d5a22ab71e4cc2223d171078522c9ce4c5dc3e8ced91d10bdb3759046e"
+        ],
+        "kind": "pace",
+        "node_hash": "11f43f76c072784a76b6c784ab92f840f06b00e342d8c18d1b276ece8fd1cc5b",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-5"
+      },
+      "e807fa35935c253001697580346d837ff8b9aa704f99dffd67aeaa0df801d469": {
+        "file": "e807fa35935c253001697580346d837ff8b9aa704f99dffd67aeaa0df801d469.wav",
+        "impl_version": 1,
+        "inputs": [
+          "59368e2ca0f04e2b619655bc456a8d48f1d3f26420f5aa6b71a8f46135625b98"
+        ],
+        "kind": "track",
+        "node_hash": "e551e1c929b9907a070479ea6319f26aab8f9758461f2b2ac49c9ed5e3fe7e52",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 107427,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "f143be841f380d79fc2ac4e606d0de4e155c41b94967956f303c4ba63c1db1e6": {
+        "encoding": "qa",
+        "file": "f143be841f380d79fc2ac4e606d0de4e155c41b94967956f303c4ba63c1db1e6.wav",
+        "kind": "encode",
+        "source": "9b9223a67a550b28b8b4ec565d76190fa13d2ce507aedaea267716f3b1beec56"
+      },
+      "f5802ed007501ed8b1efda4a436a885b4f6c9523eaa4476a29bde349bd3d5b36": {
+        "file": "f5802ed007501ed8b1efda4a436a885b4f6c9523eaa4476a29bde349bd3d5b36.wav",
+        "impl_version": 1,
+        "inputs": [
+          "580fe1b8e094521bc821c0512e3e55d03d1d2ce62422ccdf70bf862ed034f6da"
+        ],
+        "kind": "track",
+        "node_hash": "ff964f06eea6b7c10d95cc31488ba4ddc7c04bc128051e4e7426ebbbaf7dc45a",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "fb90546cd961d5884bc290532353fdde7a1ce96d768b19ab83e5197109306113": {
+        "file": "fb90546cd961d5884bc290532353fdde7a1ce96d768b19ab83e5197109306113.wav",
+        "impl_version": 1,
+        "inputs": [
+          "0d0c51778535b9cc76001145f721130900345f9698ea45a7f85f0906263369be"
+        ],
+        "kind": "pace",
+        "node_hash": "05c3fd000a153c3cf335db56ef03f39bdce91468b2eaa511b2dcaab475b12e3e",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "utterance_id": "line-8"
+      }
+    },
+    "created_at": "2026-12-23T02:03:16.296292+00:00",
+    "duration_ms": 229158,
+    "engines": {
+      "qwen_tts_designed": {
+        "name": "qwen_tts_designed",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "stable_audio_sfx": {
+        "name": "stable_audio_sfx",
+        "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513"
+      }
+    },
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "nodes": [
+      {
+        "asset": "cd8beb1cd221564cd65255566ccb7c3360990ee618aaf8b8f47625aa6945fdf5",
+        "cached": true,
+        "hash": "4d4e40bbce6ad1eb8628063ea1990301cfc685e215975cbaaa14ea486ae3286a",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 130,
+            "style": null,
+            "text": "Guten Abend, meine Damen und Herren, und willkommen im Museum. Bevor wir nachher zusammen durch die Ausstellung gehen, möchte ich Ihnen eine Geschichte erzählen, die Sie fast alle am Handgelenk tragen. Es geht um die Frage, warum es bei uns überall gleich spät ist.",
+            "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "580fe1b8e094521bc821c0512e3e55d03d1d2ce62422ccdf70bf862ed034f6da",
+        "cached": true,
+        "hash": "c226915c3ebbfa432f0b2bdd7644e30f8dd6115c3a7fb0a3c516bcc3af7ff04a",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "714b7d9bc78c452bf6e5183920017ffce81a81511d77c3dc54670a51e26d07e3",
+        "cached": true,
+        "hash": "a78c09920d5ac643bbde7de0c0db378a1b0074122ba2ebc324fb2096f6ec4c63",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 130,
+            "style": null,
+            "text": "Das klingt selbstverständlich, ist es aber nicht. Noch vor hundertfünfzig Jahren hatte fast jede Stadt ihre eigene Zeit. Zwölf Uhr war es dann, wenn die Sonne am höchsten stand. Und weil sie im Osten früher aufgeht, war in Berlin schon Mittag, wenn in Köln noch fast eine halbe Stunde fehlte. Falsch gingen diese Uhren nicht. Sie gingen für ihren Ort genau richtig.",
+            "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "68a41ab81ad980c4b37f7894bde0cff5f819a2f86d5025f3c03abf04ea6d7d9b",
+        "cached": true,
+        "hash": "1b4bea07c1eb0e7e80fb343046ba3f5a751e4df8a6bbb7b3aa5c0e998a5f31da",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "4fde8901c48b43c289d5d75f08bbb52a289f4ec2669f836a35c3a2942ceecf39",
+        "cached": true,
+        "hash": "7da7eb1776bbea58fa58a758342cf477d09a51f62fee9640a3021fe79a91ae95",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 130,
+            "style": null,
+            "text": "Gestört hat das lange niemanden. Wer mit der Kutsche von Köln nach Berlin wollte, saß mehrere Tage auf der Straße. Ob er am Ende seine Uhr um ein paar Minuten verstellen musste, das war ihm wirklich gleichgültig.",
+            "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "8575bf8b36e25d25c002c0cbb39e57361a7b9301f06514e749ed7cf1af3a0656",
+        "cached": true,
+        "hash": "3ab658d54cdbdf954f587f2843c9af0c29f15eb24956820ec183cb9fa6f1c0cc",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "cf37831bb3d2c89a9220e89a7829cbaadaf98f085176cbe4872cca8a41c7adaf",
+        "cached": true,
+        "hash": "b8bd21d4de2f91d74dde7b0b6b5d7e54bb95b5fe9171d2e0d46a0d905bdc54b7",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 130,
+            "style": null,
+            "text": "Dann kam die Eisenbahn, und mit ihr kam der Ärger. Mancher Reisende hat seinen Zug verpasst, obwohl er pünktlich war, nur eben nach der Uhr zu Hause. Darüber hat man sich natürlich beschwert. Für die Bahn selbst war aber etwas anderes entscheidend: Wenn zwei Züge auf demselben Gleis fahren sollen, dann darf man sich nicht um fünf Minuten irren. Sonst stehen sie sich irgendwann gegenüber, und das ist noch der bessere Fall.",
+            "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "907916c6dc12563d2f2b9ae8b36e44f5babc8799a04c82c96bcaa95088a29e6e",
+        "cached": true,
+        "hash": "1a4ea4431f853098a141e1bd044b45da3386f60f1a3c7ac276a0cc47e5c25d11",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "0f8706d5a22ab71e4cc2223d171078522c9ce4c5dc3e8ced91d10bdb3759046e",
+        "cached": true,
+        "hash": "8f2f4e99904d3ec84344506238b8a41b63ed70a2a2e2f3ad883f0a34d7fe447d",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 130,
+            "style": null,
+            "text": "Deshalb bekamen die Bahnen intern eine einheitliche Zeit, in Preußen war das die Zeit von Berlin. Dem Publikum hat man das allerdings nicht zugemutet. Für die Fahrgäste galt weiter die Zeit ihrer Stadt, und die Angestellten rechneten den ganzen Tag hin und her. Ich hätte diesen Beruf nicht haben wollen.",
+            "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "d0d2ed63c4ee1e5f83969e23c8dec67160108364f04e051e72c0d6898d005230",
+        "cached": true,
+        "hash": "11f43f76c072784a76b6c784ab92f840f06b00e342d8c18d1b276ece8fd1cc5b",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "0e3af5cf7471448c7db8275246fdc70e5c20495fc5aa0126929e324864794af2",
+        "cached": true,
+        "hash": "0636cbbe807f6605f0bcc3fa75ed406f88dd718aa9828acd2f3737f5603bd5e2",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 130,
+            "style": null,
+            "text": "Besonders bunt war es am Bodensee. Wer dort mit dem Schiff einmal um den See fuhr, kam durch fünf Länder, nämlich Baden, Württemberg, Bayern, Österreich und die Schweiz, und jedes hatte seine eigene Zeit. Die Schiffe waren deswegen nicht unpünktlicher als heute. Aber fragen Sie mich nicht, wie man damals einen Fahrplan gelesen hat.",
+            "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "59368e2ca0f04e2b619655bc456a8d48f1d3f26420f5aa6b71a8f46135625b98",
+        "cached": true,
+        "hash": "f1424b2dd55f02d9dc64a256d119eccfffdec5708872ad19499fe7ff47e9e7ff",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "853e62c5c9a1b1b108df160509be069eb455315aca263e023e385db7d82ca923",
+        "cached": true,
+        "hash": "981781fc57bf0582883e5817eb8cd04416b1e9298471f63c11c3e6a90c3ab743",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 130,
+            "style": null,
+            "text": "Lösen konnte man das nur gemeinsam. Achtzehnhundertvierundachtzig einigten sich viele Staaten in Washington auf Greenwich bei London als Ausgangspunkt für die Zeit der Welt. In Deutschland dauerte es dann noch einmal neun Jahre. Einer, der im Parlament dafür kämpfte, war übrigens der alte General Moltke. An die Reisenden dachte er dabei weniger. Er wollte, dass Soldaten im Ernstfall schnell und nach einem einzigen Plan transportiert werden können.",
+            "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "7013bcc8417c2b7764daa3be90b3de6f8f7fbe8c690e82ac877d536f66c7e9ff",
+        "cached": true,
+        "hash": "228ababf92964a009f5f15ac4e4a6cfc94f396d88f8703371e88dd8b47a4f27d",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "0d0c51778535b9cc76001145f721130900345f9698ea45a7f85f0906263369be",
+        "cached": true,
+        "hash": "d123b85892c768b437532622ee25ef7123e0ca3399d29b11254101df894961f4",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 130,
+            "style": null,
+            "text": "Am ersten April achtzehnhundertdreiundneunzig war es dann so weit. Seitdem richtet sich unsere Zeit nach einer Linie, die ganz im Osten durch Görlitz läuft. Dort steht die Sonne, zumindest im Winter, ungefähr dann am höchsten, wenn die Uhr zwölf zeigt. In Köln muss man darauf eine gute halbe Stunde warten. So gesehen lebt fast ganz Deutschland nach der Uhr von Görlitz, und die wenigsten wissen es.",
+            "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "fb90546cd961d5884bc290532353fdde7a1ce96d768b19ab83e5197109306113",
+        "cached": true,
+        "hash": "05c3fd000a153c3cf335db56ef03f39bdce91468b2eaa511b2dcaab475b12e3e",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "a0d5522dd15f75be62057518258d65a97017e04330051f04b1c64927675d74a2",
+        "cached": false,
+        "hash": "1aaf7e896bebfa0fa2a37506f3b06e5ad0a9deab581df5294f0d486deea59289",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 130,
+            "style": null,
+            "text": "Und heute? Heute streiten wir über die Sommerzeit. Auch die ist älter, als viele denken, es gab sie schon im Ersten Weltkrieg, weil man am Abend Licht und damit Kohle sparen wollte. Ob das je viel gebracht hat, darüber können Sie nachher gern mit mir diskutieren.",
+            "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "711ad2a6bdc1d069dbffc61555a8699ffeb3e97d5ea0aa3d17edbe47f11f5ffd",
+        "cached": false,
+        "hash": "f38d2b940b9e45098b668f518f00cf0e22fb1ca2fb036ee2fc3d889efc27126b",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "09f0d299e8de9d8288068aec9d7010cc7902b4919007b947159c4fbd5ed25604",
+        "cached": false,
+        "hash": "e489e466a47309310c4a27a90667e19765dfc788966c4e8393c173547d46fa56",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 130,
+            "style": null,
+            "text": "Mir ist etwas anderes wichtiger. Wir tun immer so, als käme die Uhrzeit aus der Natur, wie das Wetter. Aber das stimmt eben nicht. Sie ist eine Verabredung, und sie funktioniert nur, weil sich alle daran halten. So, und jetzt schauen wir uns an, womit alles angefangen hat. Folgen Sie mir bitte in den ersten Raum.",
+            "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "7cf817bd5e35948f349b4cae58fd7f37c400f07e8071ed79f2528248acf1caf0",
+        "cached": false,
+        "hash": "562bbc260d7b5639d1411305fd007abd046fc67dba84a7a88db85306c7a32d58",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.86,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "55e4eda928260788d7625679a7efe42fd8908729476b7fa6645e31332f5e45c9",
+        "cached": false,
+        "hash": "12cb523d1004ba44de7e936a842ecb02d41c8a0a39a2b9010e987c17b5f881bd",
+        "impl_version": 1,
+        "params": {
+          "engine": "stable_audio_sfx",
+          "engine_revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+          "request": {
+            "duration_seconds": 45.0,
+            "negative_prompt": null,
+            "params": {},
+            "prompt": "Small museum lecture room, soft room tone, no voices, no applause, no music",
+            "seed": 6708
+          }
+        },
+        "type": "sound-gen"
+      },
+      {
+        "asset": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed",
+        "cached": true,
+        "hash": "ffd102902ac4774587da4918177de2cc79ba5d39cbb1a5ac5e310654eea67472",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "ir": {
+            "decay_s": 0.45,
+            "early_reflections": 6,
+            "lowpass_hz": 6500.0,
+            "pre_delay_ms": 8,
+            "seed": 1102
+          },
+          "rate": 48000,
+          "room": "small-room",
+          "room_version": 1
+        },
+        "type": "ir"
+      },
+      {
+        "asset": "f5802ed007501ed8b1efda4a436a885b4f6c9523eaa4476a29bde349bd3d5b36",
+        "cached": false,
+        "hash": "ff964f06eea6b7c10d95cc31488ba4ddc7c04bc128051e4e7426ebbbaf7dc45a",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "66778ca5792f40e6bab6466d4e147e4fa1e1681003c951006d08cea1ad3d9c0c",
+        "cached": false,
+        "hash": "520caf19ab6610c98edd7c7ceb1bcb00429aa524e9a8b8c15bef42ca7526744a",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 16212,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "0e76b2d22a8c1f058f8def7528e829d254e8f63a0b07e7a6c04e6bc49ea434f8",
+        "cached": false,
+        "hash": "6d4ae223d838032878a4ef519d18cdd686a3e226a61ff69d764c64cfd7207a03",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 40528,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "1a365b5b9ee5d7a16c10a8c01b51a98ff48224c0f10cdd4a9f271843e6f75ae4",
+        "cached": false,
+        "hash": "28bb81953ea149bf88b09502b4632f914e5b41feb63ae44a504f414e5039be06",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 56091,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "960c24c2ef3f298687434b65cbe573b01917757fc27f0d9a6541cb9a22b0e2b5",
+        "cached": false,
+        "hash": "a5e1623b3caf15093479357aba89a8d9b22fe93a94b51e0389b85fee8cb3f57e",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 85072,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "e807fa35935c253001697580346d837ff8b9aa704f99dffd67aeaa0df801d469",
+        "cached": false,
+        "hash": "e551e1c929b9907a070479ea6319f26aab8f9758461f2b2ac49c9ed5e3fe7e52",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 107427,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "94e6c4addd9de85c744a8d044257a032c6ee00866aee1b620054ab6740a6bc66",
+        "cached": false,
+        "hash": "5e88657e702dc358c17b0cb27d7a57159cd8c7c808f6558c34c9f26506b0c2eb",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 131926,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "a57b50621a75467fd1d3fb59edb3467dfb2e6d061f2dc2cef39c4b55cd6311ce",
+        "cached": false,
+        "hash": "4b0c78b6eb6eba4bcdc5b3e534583f524ecffd39d8a1ea6539cd8bfe2c11d973",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 162685,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "8cdd4ceb57092582289365cee8950a5faa40b4e490a4502dda144317abfe9d4c",
+        "cached": false,
+        "hash": "0cbf5ba6bf714ff86eee1c45e68ca484fb2431d671279e5bdca9a48567af4634",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 190354,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "92dea1cbe81fe3843b5b18efcca527800946519a3a2e3692a59732d9b67e23c6",
+        "cached": false,
+        "hash": "ed459deacb613ca106f335a589cfddafda630c4802050fe3d3088baa27a068a7",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 208045,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "5dee2c61032fb72ba7d178bc15fe444896ea42ae9489e618969ad44048e36400",
+        "cached": false,
+        "hash": "98101a7310b9756869f8936e63c412322f3d382f92a738885273c832883680e8",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-4"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-5"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-6"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-7"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-8"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-9"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-10"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "small-room",
+            "ir": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed",
+            "tail_ms": 458,
+            "version": 1,
+            "wet": 0.12
+          }
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "339ae125db26057f5a1cbb8207d680aba5db4383d6e3b6d279489b40e05224d0",
+        "cached": false,
+        "hash": "b7a485cf50728ee9783d9ca662c966774702c7418bb7b248029fbb5af05d0fba",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": -30.0,
+          "level": "dialogue",
+          "loop": true,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": 229158
+        },
+        "type": "track"
+      },
+      {
+        "asset": "37c14eb698e29d5585b81fef9fe4400c85dbe467bd49fdf4ba4d72e43d068f60",
+        "cached": false,
+        "hash": "e32ee3fba3a6afdcd97f3632cb023cc5cf68edc4361c14b83b0aba89b61d23cd",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "ambience",
+              "fade_in_ms": 600,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 900,
+              "fade_out_start_ms": 228258,
+              "send_db": null,
+              "stem_id": "ambience-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-4"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-5"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-6"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-7"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-8"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-9"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-10"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "small-room",
+            "ir": "c26caad3420643b799e33e9f58324566ec037979a77a73441bc30276ca5c80ed",
+            "tail_ms": 458,
+            "version": 1,
+            "wet": 0.12
+          }
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "9b9223a67a550b28b8b4ec565d76190fa13d2ce507aedaea267716f3b1beec56",
+        "cached": false,
+        "hash": "02efb52424db0d30f160baae3410704a183fc43f535a0246bed6ef92ef00ba76",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "9bdd1df7bf74742885136cd256afeb5ff642dedc359a1927233b3f03d0f1fadb",
+        "cached": false,
+        "hash": "34e0b9f769a99f60997970bce8306b0fb4df38c3ebc4315a914288e6a3609ee5",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "f143be841f380d79fc2ac4e606d0de4e155c41b94967956f303c4ba63c1db1e6",
+        "cached": false,
+        "hash": "5ff9fad01ef2fe9f5713978da6f78249b69f73046cc85d310875c66db9479891",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "encoding": "qa",
+          "rate": 16000,
+          "suffix": ".wav"
+        },
+        "type": "encode"
+      },
+      {
+        "asset": "4604396772e4240b8e002e3ddb7e5950f8b005c078125f3f61b318533d0b9094",
+        "cached": false,
+        "hash": "bc16cbd015f229bdab8ce47e8a18dc0c5722a03a5837f61ba74f59b43d0b561b",
+        "impl_version": 1,
+        "params": {
+          "bitrate": "128k",
+          "channels": 2,
+          "codec": "libmp3lame",
+          "encoding": "publish",
+          "rate": 48000,
+          "suffix": ".mp3"
+        },
+        "type": "encode"
+      }
+    ],
+    "nodes_cached": 17,
+    "nodes_evaluated": 22,
+    "timeline": [
+      {
+        "end_ms": 229158,
+        "entry_id": "ambience-1",
+        "start_ms": 0,
+        "type": "ambience"
+      },
+      {
+        "end_ms": 15612,
+        "entry_id": "line-1",
+        "start_ms": 0,
+        "type": "speech"
+      },
+      {
+        "end_ms": 39928,
+        "entry_id": "line-2",
+        "start_ms": 16212,
+        "type": "speech"
+      },
+      {
+        "end_ms": 55491,
+        "entry_id": "line-3",
+        "start_ms": 40528,
+        "type": "speech"
+      },
+      {
+        "end_ms": 84472,
+        "entry_id": "line-4",
+        "start_ms": 56091,
+        "type": "speech"
+      },
+      {
+        "end_ms": 106827,
+        "entry_id": "line-5",
+        "start_ms": 85072,
+        "type": "speech"
+      },
+      {
+        "end_ms": 131326,
+        "entry_id": "line-6",
+        "start_ms": 107427,
+        "type": "speech"
+      },
+      {
+        "end_ms": 162085,
+        "entry_id": "line-7",
+        "start_ms": 131926,
+        "type": "speech"
+      },
+      {
+        "end_ms": 189754,
+        "entry_id": "line-8",
+        "start_ms": 162685,
+        "type": "speech"
+      },
+      {
+        "end_ms": 207445,
+        "entry_id": "line-9",
+        "start_ms": 190354,
+        "type": "speech"
+      },
+      {
+        "end_ms": 229158,
+        "entry_id": "line-10",
+        "start_ms": 208045,
+        "type": "speech"
+      }
+    ],
+    "timing": [
+      {
+        "end_ms": 15612,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 39928,
+        "start_ms": 16212,
+        "utterance_id": "line-2"
+      },
+      {
+        "end_ms": 55491,
+        "start_ms": 40528,
+        "utterance_id": "line-3"
+      },
+      {
+        "end_ms": 84472,
+        "start_ms": 56091,
+        "utterance_id": "line-4"
+      },
+      {
+        "end_ms": 106827,
+        "start_ms": 85072,
+        "utterance_id": "line-5"
+      },
+      {
+        "end_ms": 131326,
+        "start_ms": 107427,
+        "utterance_id": "line-6"
+      },
+      {
+        "end_ms": 162085,
+        "start_ms": 131926,
+        "utterance_id": "line-7"
+      },
+      {
+        "end_ms": 189754,
+        "start_ms": 162685,
+        "utterance_id": "line-8"
+      },
+      {
+        "end_ms": 207445,
+        "start_ms": 190354,
+        "utterance_id": "line-9"
+      },
+      {
+        "end_ms": 229158,
+        "start_ms": 208045,
+        "utterance_id": "line-10"
+      }
+    ],
+    "variant": "natural"
+  },
+  "scene": {
+    "acoustics": {
+      "lead_in_ms": 0,
+      "room": "small-room",
+      "room_overrides": null
+    },
+    "authoring": "generated",
+    "brief": {
+      "duration_seconds": [
+        230,
+        370
+      ],
+      "grammar_target": null,
+      "level": "B2",
+      "outcomes": [
+        "interview-verstehen"
+      ],
+      "scenario": "Vortrag im Museum: Wie die Eisenbahn unsere Uhren verändert hat",
+      "topic": "pruefung-b2-1-hoeren",
+      "vocabulary": [
+        "Sonne",
+        "Kutsche",
+        "Gleis",
+        "Berlin",
+        "Bodensee",
+        "Moltke",
+        "Görlitz",
+        "Verabredung"
+      ]
+    },
+    "cast": [
+      {
+        "character": {
+          "id": "emil-wagner",
+          "version": 2
+        },
+        "role": "Sprecher",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 130,
+          "style": null,
+          "voice": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1",
+          "voice_ref": null
+        }
+      }
+    ],
+    "generation_prompt": null,
+    "kind": "dialogue",
+    "narration": null,
+    "schema_version": 1,
+    "script": [
+      {
+        "display_text": "Guten Abend, meine Damen und Herren, und willkommen im Museum. Bevor wir nachher zusammen durch die Ausstellung gehen, möchte ich Ihnen eine Geschichte erzählen, die Sie fast alle am Handgelenk tragen. Es geht um die Frage, warum es bei uns überall gleich spät ist.",
+        "id": "line-1",
+        "pace": 0.86,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Sprecher",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Das klingt selbstverständlich, ist es aber nicht. Noch vor hundertfünfzig Jahren hatte fast jede Stadt ihre eigene Zeit. Zwölf Uhr war es dann, wenn die Sonne am höchsten stand. Und weil sie im Osten früher aufgeht, war in Berlin schon Mittag, wenn in Köln noch fast eine halbe Stunde fehlte. Falsch gingen diese Uhren nicht. Sie gingen für ihren Ort genau richtig.",
+        "id": "line-2",
+        "pace": 0.86,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Sprecher",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Gestört hat das lange niemanden. Wer mit der Kutsche von Köln nach Berlin wollte, saß mehrere Tage auf der Straße. Ob er am Ende seine Uhr um ein paar Minuten verstellen musste, das war ihm wirklich gleichgültig.",
+        "id": "line-3",
+        "pace": 0.86,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Sprecher",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Dann kam die Eisenbahn, und mit ihr kam der Ärger. Mancher Reisende hat seinen Zug verpasst, obwohl er pünktlich war, nur eben nach der Uhr zu Hause. Darüber hat man sich natürlich beschwert. Für die Bahn selbst war aber etwas anderes entscheidend: Wenn zwei Züge auf demselben Gleis fahren sollen, dann darf man sich nicht um fünf Minuten irren. Sonst stehen sie sich irgendwann gegenüber, und das ist noch der bessere Fall.",
+        "id": "line-4",
+        "pace": 0.86,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Sprecher",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Deshalb bekamen die Bahnen intern eine einheitliche Zeit, in Preußen war das die Zeit von Berlin. Dem Publikum hat man das allerdings nicht zugemutet. Für die Fahrgäste galt weiter die Zeit ihrer Stadt, und die Angestellten rechneten den ganzen Tag hin und her. Ich hätte diesen Beruf nicht haben wollen.",
+        "id": "line-5",
+        "pace": 0.86,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Sprecher",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Besonders bunt war es am Bodensee. Wer dort mit dem Schiff einmal um den See fuhr, kam durch fünf Länder, nämlich Baden, Württemberg, Bayern, Österreich und die Schweiz, und jedes hatte seine eigene Zeit. Die Schiffe waren deswegen nicht unpünktlicher als heute. Aber fragen Sie mich nicht, wie man damals einen Fahrplan gelesen hat.",
+        "id": "line-6",
+        "pace": 0.86,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Sprecher",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Lösen konnte man das nur gemeinsam. Achtzehnhundertvierundachtzig einigten sich viele Staaten in Washington auf Greenwich bei London als Ausgangspunkt für die Zeit der Welt. In Deutschland dauerte es dann noch einmal neun Jahre. Einer, der im Parlament dafür kämpfte, war übrigens der alte General Moltke. An die Reisenden dachte er dabei weniger. Er wollte, dass Soldaten im Ernstfall schnell und nach einem einzigen Plan transportiert werden können.",
+        "id": "line-7",
+        "pace": 0.86,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Sprecher",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Am ersten April achtzehnhundertdreiundneunzig war es dann so weit. Seitdem richtet sich unsere Zeit nach einer Linie, die ganz im Osten durch Görlitz läuft. Dort steht die Sonne, zumindest im Winter, ungefähr dann am höchsten, wenn die Uhr zwölf zeigt. In Köln muss man darauf eine gute halbe Stunde warten. So gesehen lebt fast ganz Deutschland nach der Uhr von Görlitz, und die wenigsten wissen es.",
+        "id": "line-8",
+        "pace": 0.86,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Sprecher",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Und heute? Heute streiten wir über die Sommerzeit. Auch die ist älter, als viele denken, es gab sie schon im Ersten Weltkrieg, weil man am Abend Licht und damit Kohle sparen wollte. Ob das je viel gebracht hat, darüber können Sie nachher gern mit mir diskutieren.",
+        "id": "line-9",
+        "pace": 0.86,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Sprecher",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Mir ist etwas anderes wichtiger. Wir tun immer so, als käme die Uhrzeit aus der Natur, wie das Wetter. Aber das stimmt eben nicht. Sie ist eine Verabredung, und sie funktioniert nur, weil sich alle daran halten. So, und jetzt schauen wir uns an, womit alles angefangen hat. Folgen Sie mir bitte in den ersten Raum.",
+        "id": "line-10",
+        "pace": 0.86,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Sprecher",
+        "seed_override": null,
+        "synthesis_text": null
+      }
+    ],
+    "slug": "ls-pruefung-b2-1-hoeren-08",
+    "timeline": [
+      {
+        "duck_db": 0.0,
+        "end_ms": null,
+        "fade_in_ms": 600,
+        "fade_out_ms": 900,
+        "gain_db": -30.0,
+        "sound": {
+          "duration_seconds": 45.0,
+          "negative_prompt": null,
+          "params": {},
+          "prompt": "Small museum lecture room, soft room tone, no voices, no applause, no music",
+          "seed": 6708
+        },
+        "start_ms": 0,
+        "type": "ambience"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-1"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-2"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-3"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-4"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-5"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-6"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-7"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-8"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-9"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-10"
+      }
+    ],
+    "title": {
+      "en": "How the railway set our clocks",
+      "ru": "Как железная дорога изменила часы",
+      "uk": "Як залізниця змінила годинники"
+    },
+    "variants": [
+      {
+        "id": "natural",
+        "overrides": {},
+        "preset": null
+      }
+    ]
+  },
+  "scene_revision": 1,
+  "scene_sha256": "fed6fb862d049592564c125a950bebf3f27df068ee9038523e2165d9b1479d0e",
+  "script_sha256": "8dc6ea5b9ec9941d6d0a3fa468aad38f77c3a6e01385fae635976975c407b058",
+  "version": 2,
+  "voices": [
+    {
+      "character": "emil-wagner",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A man in his mid-sixties speaking clear standard German. Low, measured, slightly resonant voice; deliberate pace, composed and courteous, informative rather than stern.",
+      "reference_sha256": "0e51762a2d2c64810931bc5d3eba344d39697a159f034c82707ffad9bd6f22a1",
+      "role": "Sprecher",
+      "seed": 130,
+      "synthetic": true,
+      "version": 2
+    }
+  ]
+}

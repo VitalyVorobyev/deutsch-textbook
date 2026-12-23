@@ -328,6 +328,26 @@ export const STRINGS = {
     ru: 'Бытовой документ',
     uk: 'Побутовий документ',
   },
+  // One per `genre` of a document; `article` is any running text, a blog or a forum too.
+  'document.genre.notice': { de: 'Aushang', en: 'Notice', ru: 'Информация', uk: 'Інформація' },
+  'document.genre.timetable': { de: 'Fahrplan', en: 'Timetable', ru: 'Расписание', uk: 'Розклад' },
+  'document.genre.form': { de: 'Formular', en: 'Form', ru: 'Бланк', uk: 'Бланк' },
+  'document.genre.listing': {
+    de: 'Anzeige',
+    en: 'Advertisement',
+    ru: 'Объявление',
+    uk: 'Оголошення',
+  },
+  'document.genre.letter': {
+    de: 'Brief oder E-Mail',
+    en: 'Letter or e-mail',
+    ru: 'Письмо',
+    uk: 'Лист',
+  },
+  'document.genre.receipt': { de: 'Kassenbon', en: 'Receipt', ru: 'Чек', uk: 'Чек' },
+  'document.genre.map': { de: 'Plan', en: 'Map', ru: 'План или карта', uk: 'План або карта' },
+  'document.genre.chat': { de: 'Chat', en: 'Chat', ru: 'Чат', uk: 'Чат' },
+  'document.genre.article': { de: 'Text', en: 'Text', ru: 'Текст', uk: 'Текст' },
 
   // Schreib-Assistent panel.
   'assist.reenable': {

@@ -1,0 +1,927 @@
+{
+  "claims": {
+    "consent_sha256": [],
+    "model_license_is_training_data_provenance": false,
+    "reference_audio_used": true,
+    "voice_cloning_used": false
+  },
+  "cleared_by": "automatic-qa",
+  "contextual_sources": [],
+  "created_at": "2026-12-23T00:30:53.052830+00:00",
+  "dependency_lock_sha256": "dd773583725f2485a0ebe172f6ec3bf3d1879619c55f0f4e8dc58cb56948d316",
+  "dry_audio_sha256": "e7400652337db9f2db936bdd37d3f8935feabce228c527aa42e440488703886a",
+  "generation_brief": {
+    "status": "not-retained"
+  },
+  "id": "ls-pruefung-b1-1-hoeren-05",
+  "kind": "dialogue",
+  "level": "B1",
+  "master_audio_sha256": "e7400652337db9f2db936bdd37d3f8935feabce228c527aa42e440488703886a",
+  "model_lock_sha256": "6036a81fc798178d1cd183975d55ea469cf6b5f6db7fcbd5d768444230e2ba70",
+  "models": {
+    "qwen_tts_designed": {
+      "adapter_code": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "capability": "voice-clone",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "purpose": "the roster's speech: every character clones its designed synthetic reference, stored in app data by digest; it refuses a reference that is not there",
+      "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+      "training_data_provenance": "vendor-documented; not independently verified. Like the 0.6B Base, the licence says nothing about whose voices it was trained on."
+    },
+    "stable_audio_sfx": {
+      "adapter_code": "Stability-AI/stable-audio-3@a0b57f5483c4588f827f3552b7d5c6ca2a9687be",
+      "files": [
+        "MLX/dit_sm-sfx_f16.npz",
+        "MLX/same_s_decoder_f32.npz",
+        "MLX/same_s_encoder_f32.npz",
+        "MLX/t5gemma_f16.npz",
+        "LICENSE.md",
+        "LICENSE_GEMMA.md",
+        "NOTICE",
+        "README.md"
+      ],
+      "id": "stabilityai/stable-audio-3-optimized",
+      "license": "Stability AI Community License",
+      "license_condition": "Free for research, non-commercial and limited commercial use; the licence terminates for a licensee generating more than USD $1,000,000 in annual revenue, who must then obtain an enterprise licence from Stability AI. Commercial users must register at https://stability.ai/community-license. The bundled T5Gemma text encoder is redistributed under the Gemma Terms of Use (LICENSE_GEMMA.md).",
+      "original_id": "stabilityai/stable-audio-3-small-sfx",
+      "original_revision": "ae12755283df9d62ca39a9b050a39a0b607b8c20",
+      "purpose": "context sound and ambience for scene renders; never speech",
+      "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513",
+      "training_data_provenance": "vendor-documented, not independently verified: Stability's model card states 1,278,902 recordings — 806,284 licensed from AudioSparx and 472,618 from Freesound under CC0, CC-BY or CC-Sampling+, with music screened by a content-detection service and identified copyrighted material removed. That is Stability's claim about their corpus; nothing in this repository checks it."
+    }
+  },
+  "published_audio_bitrate": "128k",
+  "published_audio_sha256": "7f5d9aadb9da5353a25cc97bbdc19b5b138536023780bad800b68f2000553af7",
+  "qa": {
+    "passed": true,
+    "scene_sha256": "43318c3736954eb14458f63d502c71f210f65dedacb22a62639ef44398eabb20",
+    "soundscape": {
+      "bed_count": 0,
+      "beds": [],
+      "configured_coverage_ratio": 0.0,
+      "configured_gain_max_db": null,
+      "configured_gain_min_db": null,
+      "continuous_ambience": false,
+      "event_count": 0,
+      "measured_ambience_rms_dbfs": null,
+      "version": 2,
+      "warnings": [
+        "no continuous environment bed; the scene falls silent between events"
+      ]
+    },
+    "speaker_qa": {
+      "characters": [
+        {
+          "line_count": 3,
+          "measured_lines": 3,
+          "minimum_similarity": 0.9914751866504691,
+          "pitch_max_hz": 156.86274509803923,
+          "pitch_min_hz": 149.53271028037383,
+          "pitch_spread_hz": 7.330034817665393,
+          "speaker": "Radio"
+        }
+      ],
+      "different_characters": [],
+      "lines": [
+        {
+          "line_id": "line-1",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9937347654741483,
+          "speaker": "Radio"
+        },
+        {
+          "line_id": "line-2",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9944157864944175,
+          "speaker": "Radio"
+        },
+        {
+          "line_id": "line-3",
+          "manual_review": false,
+          "reason": null,
+          "similarity_to_character": 0.9914751866504691,
+          "speaker": "Radio"
+        }
+      ],
+      "model_id": "microsoft/wavlm-base-plus-sv",
+      "model_revision": "1ca8d40afff4d98a4356cf2b1a2000f9ba645649",
+      "threshold": null,
+      "threshold_status": "uncalibrated-warning-only",
+      "warnings": []
+    },
+    "timing": [
+      {
+        "end_ms": 14459,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 28703,
+        "start_ms": 15059,
+        "utterance_id": "line-2"
+      },
+      {
+        "end_ms": 36115,
+        "start_ms": 29303,
+        "utterance_id": "line-3"
+      }
+    ],
+    "transcripts": {
+      "created_at": "2026-12-23T00:30:39.262664+00:00",
+      "failures": [],
+      "full_transcript": "Und nun eine wichtige Information für alle, die einen Wasserkocher der Firma Tavello haben. Bei einigen Geräten wird der Griff so heiß, dass man sich die Hand verbrennen kann. Das Problem haben nur Wasserkocher, die zwischen März und Juni verkauft wurden. Bitte benutzen Sie diese Geräte auf keinen Fall weiter. Bringen Sie den Wasserkocher in ein Geschäft, das Tavello verkauft. Dort bekommen Sie Ihr Geld zurück, und zwar auch ohne Kassenzettel. Schicken Sie die Geräte aber bitte nicht mit der Post an die Firma. Alle Informationen finden Sie auch im Internet.",
+      "full_wer": 0.0,
+      "lines": [
+        {
+          "expected": "Und nun eine wichtige Information für alle, die einen Wasserkocher der Firma Tavello haben. Bei einigen Geräten wird der Griff so heiß, dass man sich die Hand verbrennen kann. Das Problem haben nur Wasserkocher, die zwischen März und Juni verkauft wurden.",
+          "line_id": "line-1",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Und nun eine wichtige Information für alle, die einen Wasserkocher der Firma Tavello haben. Bei einigen Geräten wird der Griff so heiß, dass man sich die Hand verbrennen kann. Das Problem haben nur Wasserkocher, die zwischen März und Juni verkauft wurden.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Bitte benutzen Sie diese Geräte auf keinen Fall weiter! Bringen Sie den Wasserkocher in ein Geschäft, das Tavello verkauft. Dort bekommen Sie Ihr Geld zurück, und zwar auch ohne Kassenzettel.",
+          "line_id": "line-2",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Bitte benutzen Sie diese Geräte auf keinen Fall weiter. Bringen Sie den Wasserkocher in ein Geschäft, das Tavello verkauft. Dort bekommen Sie Ihr Geld zurück, und zwar auch ohne Kassenzettel.",
+          "wer": 0.0
+        },
+        {
+          "expected": "Schicken Sie die Geräte aber bitte nicht mit der Post an die Firma. Alle Informationen finden Sie auch im Internet.",
+          "line_id": "line-3",
+          "missing_protected": [],
+          "passed": true,
+          "transcript": "Schicken Sie die Geräte aber bitte nicht mit der Post an die Firma. Alle Informationen finden Sie auch im Internet.",
+          "wer": 0.0
+        }
+      ],
+      "passed": true,
+      "warnings": []
+    },
+    "variant": "natural"
+  },
+  "render": {
+    "acoustics": {
+      "deltas": {
+        "ambience_gain_db": 0.0,
+        "distance": 1.0,
+        "overlap_ms": 0,
+        "pace": 1.0,
+        "wet": 0.0
+      },
+      "ir_assets": {
+        "studio": "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6"
+      },
+      "level": "B1",
+      "level_pace": 1.0,
+      "preset": null,
+      "preset_version": null,
+      "profiles_version": 1,
+      "room": "studio",
+      "room_version": 1,
+      "variant": "natural",
+      "wet": 0.04
+    },
+    "artifacts": [
+      {
+        "kind": "stem",
+        "path": "stems/line-1.wav",
+        "sha256": "895e844c6cd7d9fae8ca683d7e3626d3e56f2443586646ded7e72c9dac55d036"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-2.wav",
+        "sha256": "8260bed698763ebaf573589caa966568bad7bbbf97504260045799bc1f251b6a"
+      },
+      {
+        "kind": "stem",
+        "path": "stems/line-3.wav",
+        "sha256": "bffc1c7165eec692b45b87a4a95076d1424ba495871b4d1d828d5e5f4aa346e2"
+      },
+      {
+        "kind": "master",
+        "path": "master.wav",
+        "sha256": "e7400652337db9f2db936bdd37d3f8935feabce228c527aa42e440488703886a"
+      },
+      {
+        "kind": "dry",
+        "path": "dry.wav",
+        "sha256": "e7400652337db9f2db936bdd37d3f8935feabce228c527aa42e440488703886a"
+      },
+      {
+        "kind": "qa",
+        "path": "qa.wav",
+        "sha256": "9d68e6310719b0ad95ae754009f8a13e62afab16bb0193b1b79d3d9738577f3e"
+      },
+      {
+        "kind": "publish",
+        "path": "publish.mp3",
+        "sha256": "7f5d9aadb9da5353a25cc97bbdc19b5b138536023780bad800b68f2000553af7"
+      }
+    ],
+    "assets": {
+      "0a7a38bcc1d0df883aa52e8fc69877c641bfb15f76388c5d2f6c3be30aeb87db": {
+        "file": "0a7a38bcc1d0df883aa52e8fc69877c641bfb15f76388c5d2f6c3be30aeb87db.wav",
+        "impl_version": 1,
+        "inputs": [
+          "de51b002776709d3f6afffd54a0794d1fc2b1c4310eb200acf9cea3535ff7845"
+        ],
+        "kind": "pace",
+        "node_hash": "0858de39858131973a8bb0d5134270b0d666a5a88e1ddd1c66b9cbaaee832dcd",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.89,
+          "rate": 48000
+        },
+        "utterance_id": "line-1"
+      },
+      "36940d9fe544432d78e9233347b2401efc297bf6310db8870d2b4d40cbd924df": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "36940d9fe544432d78e9233347b2401efc297bf6310db8870d2b4d40cbd924df.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "fb3f5fb3b81763d24d1459e2498edce5009d01a1db8053fbe3dd3fce2ecf144d",
+        "seed": 115
+      },
+      "5637964bca6b75bc910d75552dcfb714e91c23bc858e46d6738df7e510f59eae": {
+        "file": "5637964bca6b75bc910d75552dcfb714e91c23bc858e46d6738df7e510f59eae.wav",
+        "impl_version": 2,
+        "inputs": [
+          "895e844c6cd7d9fae8ca683d7e3626d3e56f2443586646ded7e72c9dac55d036",
+          "8260bed698763ebaf573589caa966568bad7bbbf97504260045799bc1f251b6a",
+          "bffc1c7165eec692b45b87a4a95076d1424ba495871b4d1d828d5e5f4aa346e2",
+          "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6"
+        ],
+        "kind": "mix",
+        "node_hash": "0f3e6dc733ebaa2cdb1a022e1dfc065a25954d468c58d9c0c6473c947a83235f",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "studio",
+            "ir": "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6",
+            "tail_ms": 254,
+            "version": 1,
+            "wet": 0.04
+          }
+        }
+      },
+      "7f5d9aadb9da5353a25cc97bbdc19b5b138536023780bad800b68f2000553af7": {
+        "encoding": "publish",
+        "file": "7f5d9aadb9da5353a25cc97bbdc19b5b138536023780bad800b68f2000553af7.mp3",
+        "kind": "encode",
+        "source": "e7400652337db9f2db936bdd37d3f8935feabce228c527aa42e440488703886a"
+      },
+      "80eda0b50a6e96a0ee9e70e36b76681a7259a8481172b9ca34622deaeaff25ca": {
+        "file": "80eda0b50a6e96a0ee9e70e36b76681a7259a8481172b9ca34622deaeaff25ca.wav",
+        "impl_version": 1,
+        "inputs": [
+          "36940d9fe544432d78e9233347b2401efc297bf6310db8870d2b4d40cbd924df"
+        ],
+        "kind": "pace",
+        "node_hash": "2f46467c0c3e04e70e0a5a260092e91a355d9bf58578287affb5b61d077ce512",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.89,
+          "rate": 48000
+        },
+        "utterance_id": "line-2"
+      },
+      "816ba32bd5b2f6188549d7a22ba1521d88e06658e8e7748f56002f3d2bb7e5f5": {
+        "file": "816ba32bd5b2f6188549d7a22ba1521d88e06658e8e7748f56002f3d2bb7e5f5.wav",
+        "impl_version": 1,
+        "inputs": [
+          "917c89d7dcc665287bc4fbc8df103755bd355ad45e078809cfb49cd9b0e4d8f6"
+        ],
+        "kind": "pace",
+        "node_hash": "fd14008abb9cce54ce122ee4254649ba2f4b3a5ba5a53d4b1f182d52029273e5",
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.89,
+          "rate": 48000
+        },
+        "utterance_id": "line-3"
+      },
+      "8260bed698763ebaf573589caa966568bad7bbbf97504260045799bc1f251b6a": {
+        "file": "8260bed698763ebaf573589caa966568bad7bbbf97504260045799bc1f251b6a.wav",
+        "impl_version": 1,
+        "inputs": [
+          "80eda0b50a6e96a0ee9e70e36b76681a7259a8481172b9ca34622deaeaff25ca"
+        ],
+        "kind": "track",
+        "node_hash": "bc475888187b8a8f10e340c3d6931784c8546b82701320a485bc156f37d6c008",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 15059,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "895e844c6cd7d9fae8ca683d7e3626d3e56f2443586646ded7e72c9dac55d036": {
+        "file": "895e844c6cd7d9fae8ca683d7e3626d3e56f2443586646ded7e72c9dac55d036.wav",
+        "impl_version": 1,
+        "inputs": [
+          "0a7a38bcc1d0df883aa52e8fc69877c641bfb15f76388c5d2f6c3be30aeb87db"
+        ],
+        "kind": "track",
+        "node_hash": "f001b023d353d14943074ff3963d92328a06f25384dc7d797bc616119fe06cb2",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "917c89d7dcc665287bc4fbc8df103755bd355ad45e078809cfb49cd9b0e4d8f6": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "917c89d7dcc665287bc4fbc8df103755bd355ad45e078809cfb49cd9b0e4d8f6.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "507093ee55910d7937b9af78c72025ce4de75ee3bd115e87f0d5e4ab76c71123",
+        "seed": 115
+      },
+      "9d68e6310719b0ad95ae754009f8a13e62afab16bb0193b1b79d3d9738577f3e": {
+        "encoding": "qa",
+        "file": "9d68e6310719b0ad95ae754009f8a13e62afab16bb0193b1b79d3d9738577f3e.wav",
+        "kind": "encode",
+        "source": "e7400652337db9f2db936bdd37d3f8935feabce228c527aa42e440488703886a"
+      },
+      "bffc1c7165eec692b45b87a4a95076d1424ba495871b4d1d828d5e5f4aa346e2": {
+        "file": "bffc1c7165eec692b45b87a4a95076d1424ba495871b4d1d828d5e5f4aa346e2.wav",
+        "impl_version": 1,
+        "inputs": [
+          "816ba32bd5b2f6188549d7a22ba1521d88e06658e8e7748f56002f3d2bb7e5f5"
+        ],
+        "kind": "track",
+        "node_hash": "373b243d939a373f3837e6f40890bcee371c33b3ad65f1b1b185fedd0c73ac3a",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 29303,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        }
+      },
+      "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6": {
+        "channels": 1,
+        "energy": 1.0,
+        "file": "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6.wav",
+        "generator": "listening_studio.dsp.ir.synthesize_ir",
+        "ir_impl_version": 1,
+        "kind": "impulse-response",
+        "normalisation": "unit-energy",
+        "params": {
+          "decay_s": 0.25,
+          "early_reflections": 3,
+          "lowpass_hz": 9000.0,
+          "pre_delay_ms": 4,
+          "seed": 1101
+        },
+        "rate": 48000,
+        "subtype": "PCM_24"
+      },
+      "de51b002776709d3f6afffd54a0794d1fc2b1c4310eb200acf9cea3535ff7845": {
+        "adapter_code_revision": "QwenLM/Qwen3-TTS@022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "engine": "qwen_tts_designed",
+        "file": "de51b002776709d3f6afffd54a0794d1fc2b1c4310eb200acf9cea3535ff7845.wav",
+        "kind": "speech-take",
+        "license": "Apache-2.0",
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "params": {},
+        "request_sha256": "423f7cc3dae4bf9f4c2ca350855e8bac3fac401ca7c14deb4bba31cd840863b2",
+        "seed": 115
+      },
+      "e7400652337db9f2db936bdd37d3f8935feabce228c527aa42e440488703886a": {
+        "file": "e7400652337db9f2db936bdd37d3f8935feabce228c527aa42e440488703886a.wav",
+        "impl_version": 1,
+        "inputs": [
+          "5637964bca6b75bc910d75552dcfb714e91c23bc858e46d6738df7e510f59eae"
+        ],
+        "kind": "loudnorm",
+        "node_hash": "1ae47edd26e22f7c5d73716e04fc0e3accd421082c14c4e1a62ade3fa4a308b6",
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        }
+      }
+    },
+    "created_at": "2026-12-23T00:30:28.508019+00:00",
+    "duration_ms": 36115,
+    "engines": {
+      "qwen_tts_designed": {
+        "name": "qwen_tts_designed",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "stable_audio_sfx": {
+        "name": "stable_audio_sfx",
+        "revision": "2204d5086475bd5b7e6e2bd720772dd8e8160513"
+      }
+    },
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "nodes": [
+      {
+        "asset": "de51b002776709d3f6afffd54a0794d1fc2b1c4310eb200acf9cea3535ff7845",
+        "cached": false,
+        "hash": "926ca61aa014b7b94f4d715be195010a0494c2c279d1200f53af7c7a352f6bab",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 115,
+            "style": null,
+            "text": "Und nun eine wichtige Information für alle, die einen Wasserkocher der Firma Tavello haben. Bei einigen Geräten wird der Griff so heiß, dass man sich die Hand verbrennen kann. Das Problem haben nur Wasserkocher, die zwischen März und Juni verkauft wurden.",
+            "voice": "3f334fc3f4967499600e5562063e90b70ada28030683be8ad1a50c6225a66334"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "0a7a38bcc1d0df883aa52e8fc69877c641bfb15f76388c5d2f6c3be30aeb87db",
+        "cached": false,
+        "hash": "0858de39858131973a8bb0d5134270b0d666a5a88e1ddd1c66b9cbaaee832dcd",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.89,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "36940d9fe544432d78e9233347b2401efc297bf6310db8870d2b4d40cbd924df",
+        "cached": false,
+        "hash": "1331a99b420e29ec7eb64d7cdb7248494f862b248f96ff36e98a41c04dc23b5a",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 115,
+            "style": null,
+            "text": "Bitte benutzen Sie diese Geräte auf keinen Fall weiter! Bringen Sie den Wasserkocher in ein Geschäft, das Tavello verkauft. Dort bekommen Sie Ihr Geld zurück, und zwar auch ohne Kassenzettel.",
+            "voice": "3f334fc3f4967499600e5562063e90b70ada28030683be8ad1a50c6225a66334"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "80eda0b50a6e96a0ee9e70e36b76681a7259a8481172b9ca34622deaeaff25ca",
+        "cached": false,
+        "hash": "2f46467c0c3e04e70e0a5a260092e91a355d9bf58578287affb5b61d077ce512",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.89,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "917c89d7dcc665287bc4fbc8df103755bd355ad45e078809cfb49cd9b0e4d8f6",
+        "cached": false,
+        "hash": "e4e5d3c2f2deaefef229eb9ace6bd0818fb88a870ab7d161f6b97cfdf8a60a38",
+        "impl_version": 1,
+        "params": {
+          "engine": "qwen_tts_designed",
+          "engine_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+          "request": {
+            "language": "German",
+            "params": {},
+            "seed": 115,
+            "style": null,
+            "text": "Schicken Sie die Geräte aber bitte nicht mit der Post an die Firma. Alle Informationen finden Sie auch im Internet.",
+            "voice": "3f334fc3f4967499600e5562063e90b70ada28030683be8ad1a50c6225a66334"
+          }
+        },
+        "type": "synth"
+      },
+      {
+        "asset": "816ba32bd5b2f6188549d7a22ba1521d88e06658e8e7748f56002f3d2bb7e5f5",
+        "cached": false,
+        "hash": "fd14008abb9cce54ce122ee4254649ba2f4b3a5ba5a53d4b1f182d52029273e5",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "pace": 0.89,
+          "rate": 48000
+        },
+        "type": "pace"
+      },
+      {
+        "asset": "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6",
+        "cached": true,
+        "hash": "e0bf0366e9dbfced2e725932d588bb35635585193efcd4e6c1e2f22378c9172b",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s24le",
+          "ir": {
+            "decay_s": 0.25,
+            "early_reflections": 3,
+            "lowpass_hz": 9000.0,
+            "pre_delay_ms": 4,
+            "seed": 1101
+          },
+          "rate": 48000,
+          "room": "studio",
+          "room_version": 1
+        },
+        "type": "ir"
+      },
+      {
+        "asset": "895e844c6cd7d9fae8ca683d7e3626d3e56f2443586646ded7e72c9dac55d036",
+        "cached": false,
+        "hash": "f001b023d353d14943074ff3963d92328a06f25384dc7d797bc616119fe06cb2",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 0,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "8260bed698763ebaf573589caa966568bad7bbbf97504260045799bc1f251b6a",
+        "cached": false,
+        "hash": "bc475888187b8a8f10e340c3d6931784c8546b82701320a485bc156f37d6c008",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 15059,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "bffc1c7165eec692b45b87a4a95076d1424ba495871b4d1d828d5e5f4aa346e2",
+        "cached": false,
+        "hash": "373b243d939a373f3837e6f40890bcee371c33b3ad65f1b1b185fedd0c73ac3a",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "delay_ms": 29303,
+          "gain_db": 0.0,
+          "loop": false,
+          "pan": 0.0,
+          "rate": 48000,
+          "window_ms": null
+        },
+        "type": "track"
+      },
+      {
+        "asset": "5637964bca6b75bc910d75552dcfb714e91c23bc858e46d6738df7e510f59eae",
+        "cached": false,
+        "hash": "0f3e6dc733ebaa2cdb1a022e1dfc065a25954d468c58d9c0c6473c947a83235f",
+        "impl_version": 2,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "inputs": [
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-1"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-2"
+            },
+            {
+              "bus": "dialogue",
+              "fade_in_ms": 0,
+              "fade_in_start_ms": 0,
+              "fade_out_ms": 0,
+              "fade_out_start_ms": 0,
+              "send_db": 0.0,
+              "stem_id": "line-3"
+            }
+          ],
+          "rate": 48000,
+          "room": {
+            "id": "studio",
+            "ir": "d0a6754169784bda0337617eac4a4467fe28cac3375463ef084d7b85ce0044a6",
+            "tail_ms": 254,
+            "version": 1,
+            "wet": 0.04
+          }
+        },
+        "type": "mix"
+      },
+      {
+        "asset": "e7400652337db9f2db936bdd37d3f8935feabce228c527aa42e440488703886a",
+        "cached": false,
+        "hash": "1ae47edd26e22f7c5d73716e04fc0e3accd421082c14c4e1a62ade3fa4a308b6",
+        "impl_version": 1,
+        "params": {
+          "channels": 2,
+          "codec": "pcm_s24le",
+          "filter": "loudnorm=I=-19:TP=-1.5:LRA=7",
+          "rate": 48000
+        },
+        "type": "loudnorm"
+      },
+      {
+        "asset": "9d68e6310719b0ad95ae754009f8a13e62afab16bb0193b1b79d3d9738577f3e",
+        "cached": false,
+        "hash": "a7a474f70eeb86bf940748039e78e4f8d868bc452241b1d2896e127f798b06bb",
+        "impl_version": 1,
+        "params": {
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "encoding": "qa",
+          "rate": 16000,
+          "suffix": ".wav"
+        },
+        "type": "encode"
+      },
+      {
+        "asset": "7f5d9aadb9da5353a25cc97bbdc19b5b138536023780bad800b68f2000553af7",
+        "cached": false,
+        "hash": "694a1038a1d99df29e27e643444b702695a834c8c17befd6aca406bc5c828379",
+        "impl_version": 1,
+        "params": {
+          "bitrate": "128k",
+          "channels": 2,
+          "codec": "libmp3lame",
+          "encoding": "publish",
+          "rate": 48000,
+          "suffix": ".mp3"
+        },
+        "type": "encode"
+      }
+    ],
+    "nodes_cached": 1,
+    "nodes_evaluated": 13,
+    "timeline": [
+      {
+        "end_ms": 14459,
+        "entry_id": "line-1",
+        "start_ms": 0,
+        "type": "speech"
+      },
+      {
+        "end_ms": 28703,
+        "entry_id": "line-2",
+        "start_ms": 15059,
+        "type": "speech"
+      },
+      {
+        "end_ms": 36115,
+        "entry_id": "line-3",
+        "start_ms": 29303,
+        "type": "speech"
+      }
+    ],
+    "timing": [
+      {
+        "end_ms": 14459,
+        "start_ms": 0,
+        "utterance_id": "line-1"
+      },
+      {
+        "end_ms": 28703,
+        "start_ms": 15059,
+        "utterance_id": "line-2"
+      },
+      {
+        "end_ms": 36115,
+        "start_ms": 29303,
+        "utterance_id": "line-3"
+      }
+    ],
+    "variant": "natural"
+  },
+  "scene": {
+    "acoustics": {
+      "lead_in_ms": 0,
+      "room": "studio",
+      "room_overrides": null
+    },
+    "authoring": "generated",
+    "brief": {
+      "duration_seconds": [
+        38,
+        61
+      ],
+      "grammar_target": "so … dass; Passiv Präteritum (verkauft wurden); Imperativ mit Sie; Relativsatz (ein Geschäft, das Tavello verkauft)",
+      "level": "B1",
+      "outcomes": [
+        "durchsage-verstehen"
+      ],
+      "scenario": "Verbraucherhinweis im Radio: Eine Firma ruft einen Wasserkocher zurück",
+      "topic": "pruefung-b1-1-hoeren",
+      "vocabulary": [
+        "Tavello",
+        "Wasserkocher",
+        "heiß",
+        "März",
+        "Juni",
+        "Geschäft",
+        "Geld",
+        "Kassenzettel",
+        "Post"
+      ]
+    },
+    "cast": [
+      {
+        "character": {
+          "id": "so-yeon-park",
+          "version": 2
+        },
+        "role": "Radio",
+        "voice": {
+          "engine": "qwen_tts_designed",
+          "seed": 115,
+          "style": null,
+          "voice": "3f334fc3f4967499600e5562063e90b70ada28030683be8ad1a50c6225a66334",
+          "voice_ref": null
+        }
+      }
+    ],
+    "generation_prompt": null,
+    "kind": "dialogue",
+    "narration": null,
+    "schema_version": 1,
+    "script": [
+      {
+        "display_text": "Und nun eine wichtige Information für alle, die einen Wasserkocher der Firma Tavello haben. Bei einigen Geräten wird der Griff so heiß, dass man sich die Hand verbrennen kann. Das Problem haben nur Wasserkocher, die zwischen März und Juni verkauft wurden.",
+        "id": "line-1",
+        "pace": 0.89,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Radio",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Bitte benutzen Sie diese Geräte auf keinen Fall weiter! Bringen Sie den Wasserkocher in ein Geschäft, das Tavello verkauft. Dort bekommen Sie Ihr Geld zurück, und zwar auch ohne Kassenzettel.",
+        "id": "line-2",
+        "pace": 0.89,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Radio",
+        "seed_override": null,
+        "synthesis_text": null
+      },
+      {
+        "display_text": "Schicken Sie die Geräte aber bitte nicht mit der Post an die Firma. Alle Informationen finden Sie auch im Internet.",
+        "id": "line-3",
+        "pace": 0.89,
+        "pause_after_ms": 600,
+        "pronunciation_overrides": [],
+        "role": "Radio",
+        "seed_override": null,
+        "synthesis_text": null
+      }
+    ],
+    "slug": "ls-pruefung-b1-1-hoeren-05",
+    "timeline": [
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-1"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-2"
+      },
+      {
+        "at_ms": null,
+        "effects": null,
+        "gain_db": 0.0,
+        "placement": null,
+        "type": "speech",
+        "utterance_id": "line-3"
+      }
+    ],
+    "title": {
+      "en": "A dangerous kettle",
+      "ru": "Опасный чайник",
+      "uk": "Небезпечний чайник"
+    },
+    "variants": [
+      {
+        "id": "natural",
+        "overrides": {},
+        "preset": null
+      }
+    ]
+  },
+  "scene_revision": 1,
+  "scene_sha256": "43318c3736954eb14458f63d502c71f210f65dedacb22a62639ef44398eabb20",
+  "script_sha256": "d2b568e9957043c338c41562418b887611d2f9c3cede760ae41cd8d1b0dc3af1",
+  "version": 2,
+  "voices": [
+    {
+      "character": "so-yeon-park",
+      "clone_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3"
+      },
+      "design_model": {
+        "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+      },
+      "instruct": "A woman in her late thirties speaking clear standard German. Patient, encouraging, medium voice; articulates every phrase cleanly at a moderate pace, warm without sounding slow.",
+      "reference_sha256": "3f334fc3f4967499600e5562063e90b70ada28030683be8ad1a50c6225a66334",
+      "role": "Radio",
+      "seed": 115,
+      "synthetic": true,
+      "version": 2
+    }
+  ]
+}

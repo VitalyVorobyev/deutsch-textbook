@@ -2,7 +2,14 @@ import { describe, expect, test } from 'bun:test';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { modulAnker, praxisSet, teile, uebungssaetze } from '../src/lib/exam-practice';
+import {
+  modulAnker,
+  MODUL_REIHENFOLGE,
+  praxisSet,
+  teile,
+  uebungssaetze,
+} from '../src/lib/exam-practice';
+import { GOETHE_EXAMS } from '../src/lib/pruefung';
 
 /**
  * The level page arranges the course's exam-format sets by Übungssatz, Modul and Teil, all read
@@ -64,5 +71,19 @@ describe('Teile from item ids', () => {
 
   test('the fragment names the set without its level directory', () => {
     expect(modulAnker('a2/pruefung-a2-3-lesen')).toBe('uebung-pruefung-a2-3-lesen');
+  });
+});
+
+describe('the levels with an exam page', () => {
+  // The page and the hub's card come from this list, so a set of an unlisted level is unreachable.
+  test('A1 to B2, whether or not a level has practice sets yet', () => {
+    expect(GOETHE_EXAMS.map((exam) => exam.level)).toEqual(['a1', 'a2', 'b1', 'b2']);
+  });
+
+  test('a level that describes its exam describes all four modules in exam order', () => {
+    const described = GOETHE_EXAMS.filter((exam) => exam.aufbau);
+    expect(described.map((exam) => exam.level)).toContain('b2');
+    for (const exam of described)
+      expect(exam.aufbau!.map((part) => part.modul)).toEqual([...MODUL_REIHENFOLGE]);
   });
 });

@@ -1,0 +1,600 @@
+role: exam-practice
+title_de: "Übungssatz 1 · Hören"
+title: { en: "Goethe-style practice set 1 — Listening", ru: "Пробный комплект 1 в формате Goethe — аудирование", uk: "Пробний комплект 1 у форматі Goethe — аудіювання", de: "Übungssatz 1 im Goethe-Format — Hören" }
+# The exam's four Teile and thirty items: five short texts heard once, each with richtig/falsch and
+# one a/b/c question (10); a radio interview heard twice (6); a discussion heard once, who says it
+# (6); a talk heard twice (8). The play budget belongs to the recording: the items of one recording
+# share its script and carry the same max_replays.
+items:
+  # --- Teil 1: fünf kurze Texte, je zwei Aufgaben, einmal ---
+  - id: teil1-ausflug-rf
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [weitergegebenes-verstehen]
+    instruction: &t1rf
+      en: "Teil 1 · Read both tasks for the recording first. Is the statement richtig or falsch? In the exam you hear each of the five recordings once."
+      ru: "Teil 1 · Сначала прочитайте оба задания к записи. Высказывание richtig или falsch? На экзамене каждая из пяти записей звучит один раз."
+      uk: "Teil 1 · Спершу прочитайте обидва завдання до запису. Висловлювання richtig чи falsch? На іспиті кожен із п'яти записів звучить один раз."
+      de: "Teil 1 · Lies zuerst beide Aufgaben zu der Aufnahme. Ist die Aussage richtig oder falsch? In der Prüfung hörst du jede der fünf Aufnahmen einmal."
+    source: &ausflug
+      kind: tts
+      turns:
+        - { speaker: Mitarbeiter, text: "Sag mal, stimmt das? Der Ausflug am Freitag soll nicht stattfinden?" }
+        - { speaker: Mitarbeiterin, text: "Doch, doch, der findet statt. Nur nicht auf dem Schiff. Bei dem Wind, der da kommen soll, fährt der Kapitän nicht raus." }
+        - { speaker: Mitarbeiter, text: "Ach, schade. Auf das Schiff hatte ich mich am meisten gefreut." }
+        - { speaker: Mitarbeiterin, text: "Ja, ich auch. Dann hieß es erst, wir gehen ins Museum. Aber für fünfunddreißig Leute kriegst du so kurzfristig keine Führung. Jetzt zeigen sie uns die alte Schokoladenfabrik, und danach essen wir dort." }
+        - { speaker: Mitarbeiter, text: "Na, damit kann ich leben. Und wir treffen uns trotzdem um neun am Hafen?" }
+        - { speaker: Mitarbeiterin, text: "Um neun, ja, aber am Bahnhof. Die Fabrik liegt ziemlich weit draußen, da fährt man zwanzig Minuten mit dem Zug. Und zieh dir was Warmes an, in den Kellern dort sind es nur zwölf Grad." }
+        - { speaker: Mitarbeiter, text: "Gut, dass ich gefragt habe." }
+    recording: ls-pruefung-b2-1-hoeren-01
+    question: "Die Kollegen treffen sich am Freitag am Hafen."
+    options: &rf ["richtig", "falsch"]
+    correct: 1
+    max_replays: 1
+    explain:
+      en: "The harbour was the meeting point while the boat trip was still planned. Now it is: Um neun, ja, aber am Bahnhof."
+      ru: "В порту собирались встретиться, пока планировалась прогулка на теплоходе. Теперь иначе: Um neun, ja, aber am Bahnhof."
+      uk: "У порту мали зустрітися, поки планувалася прогулянка теплоходом. Тепер інакше: Um neun, ja, aber am Bahnhof."
+      de: "Der Hafen war der Treffpunkt, als noch die Fahrt mit dem Schiff geplant war. Jetzt gilt: Um neun, ja, aber am Bahnhof."
+  - id: teil1-ausflug-wahl
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [weitergegebenes-verstehen]
+    instruction: &t1w
+      en: "Teil 1 · Which answer is right? It is the second task for the same recording, which in the exam is heard once."
+      ru: "Teil 1 · Какой ответ правильный? Это второе задание к той же записи, на экзамене она звучит один раз."
+      uk: "Teil 1 · Яка відповідь правильна? Це друге завдання до того самого запису, на іспиті він звучить один раз."
+      de: "Teil 1 · Welche Antwort ist richtig? Das ist die zweite Aufgabe zu derselben Aufnahme, die du in der Prüfung einmal hörst."
+    source: *ausflug
+    recording: ls-pruefung-b2-1-hoeren-01
+    question: "Was machen die Kollegen am Freitag?"
+    options: ["Sie fahren mit einem Schiff.", "Sie besichtigen eine Fabrik.", "Sie bekommen eine Führung im Museum."]
+    correct: 1
+    max_replays: 1
+    explain:
+      en: "Jetzt zeigen sie uns die alte Schokoladenfabrik — jetzt marks the plan that holds now. The boat was the first plan and the museum the second; there was no guided tour to be had for thirty-five people."
+      ru: "Jetzt zeigen sie uns die alte Schokoladenfabrik: jetzt вводит план, который действует сейчас. Теплоход был первым планом, музей вторым, но экскурсию на тридцать пять человек найти не удалось."
+      uk: "Jetzt zeigen sie uns die alte Schokoladenfabrik: jetzt вводить план, який діє зараз. Теплохід був першим планом, музей другим, але екскурсію на тридцять п'ять людей знайти не вдалося."
+      de: "Jetzt zeigen sie uns die alte Schokoladenfabrik: Mit jetzt kommt der Plan, der wirklich gilt. Das Schiff war der erste Plan, das Museum der zweite, aber für fünfunddreißig Leute gab es dort keine Führung."
+  - id: teil1-fundbuero-rf
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [was-getan-werden-muss-verstehen]
+    instruction: *t1rf
+    source: &fundbuero
+      kind: tts
+      turns:
+        - { speaker: Mitarbeiterin, text: "Fundbüro der Verkehrsbetriebe, guten Tag." }
+        - { speaker: Kunde, text: "Guten Tag. Ich habe gestern Abend meinen Rucksack in der Straßenbahn vergessen, in der Linie vier. Ein blauer, schon ziemlich alt." }
+        - { speaker: Mitarbeiterin, text: "Gestern Abend … Da muss ich Sie enttäuschen. Die Sachen von gestern kommen erst morgen Mittag zu uns." }
+        - { speaker: Kunde, text: "Ach so. Dann rufe ich morgen noch mal an?" }
+        - { speaker: Mitarbeiterin, text: "Das können Sie sich sparen. Füllen Sie lieber gleich das Formular auf unserer Internetseite aus, dann bekommen Sie eine Nachricht, sobald etwas da ist. Was war denn drin?" }
+        - { speaker: Kunde, text: "Meine Sportsachen, na ja, die sind nicht so wichtig. Aber auch der Schlüssel von meinem Büro. Den muss ich am Freitag zurückgeben, weil ich in der Firma aufhöre." }
+        - { speaker: Mitarbeiterin, text: "Dann schreiben Sie das mit dem Schlüssel unbedingt dazu. Und zum Abholen bringen Sie bitte einen Ausweis mit und acht Euro in bar. Karten nehmen wir leider nicht." }
+    recording: ls-pruefung-b2-1-hoeren-02
+    question: "Dem Mann geht es vor allem um den Schlüssel."
+    options: *rf
+    correct: 0
+    max_replays: 1
+    explain:
+      en: "He says his sports things are nicht so wichtig, but he has to give the office key back on Friday because he is leaving the firm."
+      ru: "О спортивных вещах он говорит nicht so wichtig, а вот ключ от офиса нужно вернуть в пятницу, потому что он увольняется."
+      uk: "Про спортивні речі він каже nicht so wichtig, а от ключ від офісу треба повернути в п'ятницю, бо він звільняється."
+      de: "Die Sportsachen sind nicht so wichtig, sagt er. Den Schlüssel vom Büro aber muss er am Freitag zurückgeben, weil er in der Firma aufhört."
+  - id: teil1-fundbuero-wahl
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [was-getan-werden-muss-verstehen]
+    instruction: *t1w
+    source: *fundbuero
+    recording: ls-pruefung-b2-1-hoeren-02
+    question: "Was soll der Mann als Nächstes tun?"
+    options: ["morgen noch einmal anrufen", "mit einem Ausweis vorbeikommen", "im Internet ein Formular ausfüllen"]
+    correct: 2
+    max_replays: 1
+    explain:
+      en: "Füllen Sie lieber gleich das Formular … aus. Calling again is his own idea, and she turns it down with das können Sie sich sparen. He needs the identity card only later, to collect the rucksack."
+      ru: "Füllen Sie lieber gleich das Formular … aus. Позвонить ещё раз предлагает он сам, а она отвечает das können Sie sich sparen — «это ни к чему». Паспорт понадобится позже, когда он придёт за рюкзаком."
+      uk: "Füllen Sie lieber gleich das Formular … aus. Зателефонувати ще раз пропонує він сам, а вона відповідає das können Sie sich sparen — «це зайве». Паспорт знадобиться пізніше, коли він прийде по рюкзак."
+      de: "Füllen Sie lieber gleich das Formular … aus, sagt sie. Noch einmal anzurufen ist seine eigene Idee, und sie lehnt sie ab: Das können Sie sich sparen. Den Ausweis braucht er erst später zum Abholen."
+  - id: teil1-dampfzug-rf
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [was-getan-werden-muss-verstehen]
+    instruction: *t1rf
+    source: &dampfzug
+      kind: tts
+      turns:
+        - { speaker: Radio, text: "Und noch ein Tipp für alle, die am Wochenende nicht wissen, wohin mit dem Besuch: Zwischen Altenfels und Moosbruck fährt wieder der Dampfzug!" }
+        - { speaker: Radio, text: "Zwölf Jahre lang ging auf der Strecke nichts mehr, weil die Brücke kaputt war und niemand die Reparatur bezahlen wollte. Dass es jetzt geklappt hat, haben wir einem Verein zu verdanken. Der hat das Geld gesammelt und an den Wochenenden auch noch selbst geschraubt. Die Stadt hat sich, sagen wir mal, mit guten Worten beteiligt." }
+        - { speaker: Radio, text: "Die Züge fahren samstags und sonntags, um elf und um fünfzehn Uhr. Reservieren kann man nicht, Karten gibt es nur im Zug, und beim ersten Mal standen die Leute bis auf die Straße. Seien Sie also lieber eine halbe Stunde vorher da." }
+        - { speaker: Radio, text: "Und lassen Sie das weiße Hemd zu Hause. In den offenen Wagen bekommen Sie vom Rauch garantiert etwas ab." }
+    recording: ls-pruefung-b2-1-hoeren-03
+    question: "Die Stadt hat die Reparatur der Brücke bezahlt."
+    options: *rf
+    correct: 1
+    max_replays: 1
+    explain:
+      en: "A club collected the money. The town took part mit guten Worten, with kind words, and that is the presenter's ironic way of saying that it paid nothing."
+      ru: "Деньги собрал клуб. Город участвовал mit guten Worten, добрыми словами: так ведущий с иронией говорит, что денег город не дал."
+      uk: "Гроші зібрав клуб. Місто взяло участь mit guten Worten, добрими словами: так ведучий з іронією каже, що грошей місто не дало."
+      de: "Das Geld hat ein Verein gesammelt. Die Stadt hat sich mit guten Worten beteiligt: So sagt der Sprecher ironisch, dass sie nichts bezahlt hat."
+  - id: teil1-dampfzug-wahl
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [was-getan-werden-muss-verstehen]
+    instruction: *t1w
+    source: *dampfzug
+    recording: ls-pruefung-b2-1-hoeren-03
+    question: "Was rät der Sprecher den Fahrgästen?"
+    options: ["früh genug da zu sein", "einen Platz zu reservieren", "die Karten vorher zu kaufen"]
+    correct: 0
+    max_replays: 1
+    explain:
+      en: "Seien Sie also lieber eine halbe Stunde vorher da. You cannot reserve at all, and tickets are sold only on the train, so nobody can buy one beforehand."
+      ru: "Seien Sie also lieber eine halbe Stunde vorher da. Забронировать место вообще нельзя, а билеты продают только в поезде, так что купить их заранее не получится."
+      uk: "Seien Sie also lieber eine halbe Stunde vorher da. Забронювати місце взагалі не можна, а квитки продають лише в потязі, тож купити їх заздалегідь не вийде."
+      de: "Seien Sie also lieber eine halbe Stunde vorher da. Reservieren kann man gar nicht, und Karten gibt es nur im Zug, also auch nicht vorher."
+  - id: teil1-chor-rf
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [abwaegung-verstehen]
+    instruction: *t1rf
+    source: &chor
+      kind: tts
+      turns:
+        - { speaker: Mann, text: "Du singst doch neuerdings im Chor, oder? Meine Frau überlegt auch, ob sie da mal hingeht." }
+        - { speaker: Frau, text: "Ja, seit September. Eigentlich wollte ich nur meine Schwester begleiten, allein hätte ich mich nie getraut. Und jetzt hat sie nach drei Wochen wieder aufgehört, und ich bin immer noch da." }
+        - { speaker: Mann, text: "Muss man da Noten lesen können? Das kann meine Frau nämlich nicht." }
+        - { speaker: Frau, text: "Ich auch nicht, das merkt keiner. Es gibt Aufnahmen für zu Hause, da singe ich beim Bügeln mit. Das macht sogar Spaß. Nein, was mich wirklich stört: Im Dezember haben wir jedes Wochenende ein Konzert. Davon hat mir vorher niemand was gesagt!" }
+        - { speaker: Mann, text: "Oh. Da ist sie meistens bei ihrer Mutter." }
+        - { speaker: Frau, text: "Dann soll sie doch im Januar anfangen. Da kommt sowieso ein neues Programm, und alle fangen bei null an." }
+    recording: ls-pruefung-b2-1-hoeren-04
+    question: "Die Frau ist durch ihre Schwester zum Chor gekommen."
+    options: *rf
+    correct: 0
+    max_replays: 1
+    explain:
+      en: "She only wanted to go along with her sister and would never have dared to go alone. That the sister has since left the choir does not change how it began."
+      ru: "Она хотела только составить компанию сестре, одна бы не решилась. То, что сестра потом ушла из хора, не меняет того, с чего всё началось."
+      uk: "Вона хотіла лише скласти компанію сестрі, сама б не наважилася. Те, що сестра потім пішла з хору, не змінює того, з чого все почалося."
+      de: "Sie wollte nur ihre Schwester begleiten, allein hätte sie sich nie getraut. Dass die Schwester inzwischen aufgehört hat, ändert daran nichts."
+  - id: teil1-chor-wahl
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [abwaegung-verstehen]
+    instruction: *t1w
+    source: *chor
+    recording: ls-pruefung-b2-1-hoeren-04
+    question: "Was gefällt der Frau am Chor nicht?"
+    options: ["dass man Noten lesen können muss", "dass es im Dezember so viele Auftritte gibt", "dass man auch zu Hause üben muss"]
+    correct: 1
+    max_replays: 1
+    explain:
+      en: "Was mich wirklich stört: a concert every weekend in December. She cannot read music herself and nobody notices, and she enjoys singing at home while ironing."
+      ru: "Was mich wirklich stört: в декабре концерты каждые выходные. Ноты она и сама читать не умеет, никто этого не замечает, а петь дома за глажкой ей даже нравится."
+      uk: "Was mich wirklich stört: у грудні концерти кожні вихідні. Нот вона й сама не читає, ніхто цього не помічає, а співати вдома за прасуванням їй навіть подобається."
+      de: "Was mich wirklich stört, sagt sie, und meint die Konzerte an jedem Wochenende im Dezember. Noten kann sie selbst nicht lesen, und das Üben beim Bügeln macht ihr sogar Spaß."
+  - id: teil1-ferienhof-rf
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [was-getan-werden-muss-verstehen]
+    instruction: *t1rf
+    source: &ferienhof
+      kind: tts
+      turns:
+        - { speaker: Vermieterin, text: "Guten Tag, Frau Albrecht, hier ist Sanders vom Ferienhof. Sie kommen ja am Samstag zu uns, und da wollte ich Ihnen schnell noch etwas sagen. Nein, keine Sorge, Ihre Wohnung ist frei, und der See ist auch noch da." }
+        - { speaker: Vermieterin, text: "Es geht um die Straße. Zwischen der Kirche und unserem Hof wird seit Montag gebaut, und das Navi schickt Sie genau dort hinein. Fahren Sie also bitte nicht durchs Dorf, sondern bleiben Sie auf der Landstraße, bis rechts eine Gärtnerei kommt, und biegen Sie erst dahinter ab. Das sind drei Kilometer mehr, aber dafür stehen Sie nicht." }
+        - { speaker: Vermieterin, text: "Ach ja, und Sie hatten nach Fahrrädern gefragt. Vier Stück habe ich Ihnen reserviert, die kosten nichts. Von den zwei Kindersitzen habe ich allerdings nur noch einen, der andere ist kaputt. Den zweiten müssten Sie also mitbringen." }
+        - { speaker: Vermieterin, text: "Zurückrufen brauchen Sie nicht. Gute Fahrt!" }
+    recording: ls-pruefung-b2-1-hoeren-05
+    question: "Frau Sanders ruft an, weil es ein Problem mit der Ferienwohnung gibt."
+    options: *rf
+    correct: 1
+    max_replays: 1
+    explain:
+      en: "She says at once that the flat is free: keine Sorge, Ihre Wohnung ist frei. She is calling because of the road works between the church and the farm."
+      ru: "Она сразу говорит, что с квартирой всё в порядке: keine Sorge, Ihre Wohnung ist frei. Звонит она из-за дорожных работ между церковью и её усадьбой."
+      uk: "Вона одразу каже, що з квартирою все гаразд: keine Sorge, Ihre Wohnung ist frei. Телефонує вона через дорожні роботи між церквою та її садибою."
+      de: "Sie sagt gleich: Keine Sorge, Ihre Wohnung ist frei. Der Grund für den Anruf ist die Baustelle zwischen der Kirche und dem Hof."
+  - id: teil1-ferienhof-wahl
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [was-getan-werden-muss-verstehen]
+    instruction: *t1w
+    source: *ferienhof
+    recording: ls-pruefung-b2-1-hoeren-05
+    question: "Was soll Frau Albrecht mitbringen?"
+    options: ["einen Kindersitz", "zwei Kindersitze", "eigene Fahrräder"]
+    correct: 0
+    max_replays: 1
+    explain:
+      en: "Two child seats are needed and Frau Sanders has only one that works, so the second must come with the guests. The four bicycles are already reserved."
+      ru: "Нужно два детских сиденья, исправно только одно, поэтому второе гости должны взять с собой. Четыре велосипеда уже отложены для них."
+      uk: "Потрібно два дитячі крісла, справне лише одне, тож друге гості мають узяти з собою. Чотири велосипеди для них уже відкладено."
+      de: "Gebraucht werden zwei Kindersitze, aber nur einer ist noch in Ordnung, also müssen die Gäste den zweiten mitbringen. Die vier Fahrräder sind schon reserviert."
+
+  # --- Teil 2: Interview im Radio, zweimal ---
+  - id: teil2-stadt
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: &t2
+      en: "Teil 2 · Read all six tasks first. You hear a radio interview with the biologist Vera Seidel about foxes in the city. Which answer is right? In the exam you hear the interview twice."
+      ru: "Teil 2 · Сначала прочитайте все шесть заданий. Вы услышите радиоинтервью с биологом Верой Зайдель о лисах в городе. Какой ответ правильный? На экзамене интервью звучит дважды."
+      uk: "Teil 2 · Спершу прочитайте всі шість завдань. Ви почуєте радіоінтерв'ю з біологинею Верою Зайдель про лисиць у місті. Яка відповідь правильна? На іспиті інтерв'ю звучить двічі."
+      de: "Teil 2 · Lies zuerst alle sechs Aufgaben. Du hörst im Radio ein Interview mit der Biologin Vera Seidel über Füchse in der Stadt. Welche Antwort ist richtig? In der Prüfung hörst du das Interview zweimal."
+    source: &fuechse
+      kind: tts
+      turns:
+        - { speaker: Moderator, text: "Heute geht es um Nachbarn, die keine Miete zahlen. Immer mehr Hörer schreiben uns, dass ihnen morgens auf dem Weg zur Bahn ein Fuchs begegnet ist. Bei mir im Studio ist die Biologin Vera Seidel. Frau Seidel, was suchen die Tiere eigentlich bei uns?" }
+        - { speaker: Gast, text: "Guten Morgen! Ich würde die Frage gern umdrehen: Warum sollten sie nicht hier sein? Für einen Fuchs ist die Stadt ein guter Ort. Es gibt Gärten, Friedhöfe, den Stadtpark, und gejagt wird er hier normalerweise auch nicht. Viele glauben ja, die Tiere würden aus dem Wald zu uns fliehen, weil es dort zu eng wird. Aber so ist es nicht. Die meisten Stadtfüchse sind in der Stadt geboren, genau wie ihre Eltern." }
+        - { speaker: Moderator, text: "Und wovon leben sie? Von unserem Müll, nehme ich an." }
+        - { speaker: Gast, text: "Das denkt jeder, der morgens einen aufgerissenen Müllsack sieht. Und klar, so ein Fuchs nimmt auch mal ein Stück Pizza mit. Aber er frisst eben alles, was gerade leicht zu haben ist: Mäuse, Regenwürmer, im Herbst das Obst unter den Bäumen. Er ist da überhaupt nicht wählerisch. Und die Müllsäcke, das waren oft die Krähen." }
+        - { speaker: Moderator, text: "Viele Menschen bekommen Angst, wenn so ein Tier am Vormittag vor ihnen steht und einfach nicht wegläuft. Meine Großmutter hätte gesagt: Vorsicht, der hat Tollwut." }
+        - { speaker: Gast, text: "Und Ihre Großmutter hätte damals auch recht gehabt! Aber die Tollwut bei Füchsen ist in Deutschland seit vielen Jahren verschwunden, weil man die Tiere geimpft hat. Man hat den Impfstoff einfach im Futter versteckt und im Wald ausgelegt. Wenn heute einer stehen bleibt und schaut, dann hat er in den meisten Fällen nur eines gelernt, nämlich dass Fußgänger ihm nichts tun." }
+        - { speaker: Moderator, text: "Dann darf ich ihm ja auch etwas hinstellen. Eine Hörerin schreibt, bei ihr gibt es jeden Abend ein Schälchen Katzenfutter." }
+        - { speaker: Gast, text: "Oh nein, bitte nicht. Ich verstehe ja, dass man das schön findet. Und schaden wird ihm das Katzenfutter wahrscheinlich nicht. Aber wissen Sie, was dann passiert? Erst sitzt er auf der Terrasse, irgendwann in der Küche, und am Ende ruft genau der Mensch, der ihn gefüttert hat, bei der Stadt an und will, dass man ihn wegbringt. Ein bisschen Abstand ist für beide Seiten besser." }
+        - { speaker: Moderator, text: "Kann man das denn machen, einen Fuchs wegbringen?" }
+        - { speaker: Gast, text: "Man kann, aber es bringt nichts. Ein gutes Revier bleibt nicht lange leer, da zieht einfach der nächste ein. Wer Hühner oder Kaninchen hat, sollte lieber einmal ein Wochenende in den Stall investieren. Und bitte auch an den Boden denken! Füchse können nämlich hervorragend graben." }
+        - { speaker: Moderator, text: "Zum Schluss müssen wir noch über Schuhe reden. Bei einem Kollegen verschwinden welche von der Terrasse, und zwar immer nur der linke. Hat er einen Fuchs oder einen seltsamen Nachbarn?" }
+        - { speaker: Gast, text: "Ich tippe auf den Fuchs. Vor allem die jungen tragen gern Sachen weg, auf denen man gut herumkauen kann, Schuhe, Bälle, Handschuhe. Mit Hunger hat das nichts zu tun, und für den Bau brauchen sie es auch nicht. Die werfen das in die Luft und fangen es wieder, wie junge Hunde. Dass es immer der linke ist, also, das halte ich für Zufall." }
+        - { speaker: Moderator, text: "Und wann sehe ich so etwas mal selbst?" }
+        - { speaker: Gast, text: "Im Mai, ganz früh am Morgen. Dann sind die Kleinen zum ersten Mal draußen, und die Eltern haben so viel zu tun, dass sie auch bei Tageslicht unterwegs sind. Stehen bleiben, leise sein, genießen." }
+    recording: ls-pruefung-b2-1-hoeren-06
+    question: "Warum leben nach Meinung der Biologin Füchse in der Stadt?"
+    options: ["Im Wald ist für sie nicht mehr genug Platz.", "Sie sind vor den Jägern in die Stadt geflohen.", "Sie haben hier gute Bedingungen."]
+    correct: 2
+    max_replays: 2
+    explain:
+      en: "Für einen Fuchs ist die Stadt ein guter Ort, with gardens, green spaces and no hunting. That the animals flee from a crowded forest is what many people believe, and she says so ist es nicht: most were born in the city."
+      ru: "Für einen Fuchs ist die Stadt ein guter Ort: парки, сады, никакой охоты. Что звери бегут из тесного леса, думают многие, но она возражает: so ist es nicht, большинство лис родились в городе."
+      uk: "Für einen Fuchs ist die Stadt ein guter Ort: парки, сади, жодного полювання. Що звірі тікають із тісного лісу, думає багато хто, але вона заперечує: so ist es nicht, більшість лисиць народилися в місті."
+      de: "Für einen Fuchs ist die Stadt ein guter Ort, sagt sie, mit Gärten, Friedhöfen und ohne Jagd. Dass die Tiere aus dem engen Wald fliehen, glauben viele, aber so ist es nicht: Die meisten sind in der Stadt geboren."
+  - id: teil2-nahrung
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t2
+    source: *fuechse
+    recording: ls-pruefung-b2-1-hoeren-06
+    question: "Was sagt sie darüber, was Stadtfüchse fressen?"
+    options: ["Sie leben hauptsächlich vom Müll.", "Sie nehmen, was sie ohne Mühe bekommen.", "Sie finden im Herbst kaum etwas."]
+    correct: 1
+    max_replays: 2
+    explain:
+      en: "Er frisst eben alles, was gerade leicht zu haben ist. The rubbish is what the presenter and most people suppose, and she says the torn bags were often the crows. Autumn is when fruit lies under the trees."
+      ru: "Er frisst eben alles, was gerade leicht zu haben ist. Про мусор думает ведущий, как и большинство, а мешки, по её словам, часто рвут вороны. Осенью, наоборот, под деревьями лежат фрукты."
+      uk: "Er frisst eben alles, was gerade leicht zu haben ist. Про сміття думає ведучий, як і більшість, а мішки, за її словами, часто рвуть ворони. Восени, навпаки, під деревами лежать фрукти."
+      de: "Er frisst alles, was gerade leicht zu haben ist. An den Müll denken der Moderator und die meisten Leute, aber die Säcke reißen oft die Krähen auf. Und im Herbst liegt Obst unter den Bäumen."
+  - id: teil2-stehen-bleiben
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t2
+    source: *fuechse
+    recording: ls-pruefung-b2-1-hoeren-06
+    question: "Was sagt sie über die Angst vor der Tollwut?"
+    options: ["Früher war sie begründet, heute nicht mehr.", "Sie war schon immer übertrieben.", "Sie ist auch heute noch berechtigt."]
+    correct: 0
+    max_replays: 2
+    explain:
+      en: "She agrees with the grandmother, but only for that time: Ihre Großmutter hätte damals auch recht gehabt! After that comes Aber: rabies among foxes in Germany disappeared many years ago, because the animals were vaccinated."
+      ru: "С бабушкой она согласна, но только для того времени: Ihre Großmutter hätte damals auch recht gehabt! Дальше следует Aber: у лис в Германии бешенства давно нет, потому что животных вакцинировали."
+      uk: "Із бабусею вона погоджується, але лише щодо того часу: Ihre Großmutter hätte damals auch recht gehabt! Далі йде Aber: у лисиць у Німеччині сказу давно немає, бо тварин вакцинували."
+      de: "Der Großmutter gibt sie recht, aber nur für damals: Ihre Großmutter hätte damals auch recht gehabt! Dann kommt das Aber: Bei Füchsen in Deutschland ist die Tollwut seit vielen Jahren verschwunden, weil man die Tiere geimpft hat."
+  - id: teil2-fuettern
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t2
+    source: *fuechse
+    recording: ls-pruefung-b2-1-hoeren-06
+    question: "Warum soll man Füchse nicht füttern?"
+    options: ["Katzenfutter macht sie krank.", "Sie suchen dann selbst kein Futter mehr.", "Sie kommen den Menschen dann zu nahe."]
+    correct: 2
+    max_replays: 2
+    explain:
+      en: "First the fox sits on the terrace, then in the kitchen, and in the end people want him taken away. The cat food itself will probably not harm him, she says."
+      ru: "Сначала лис сидит на террасе, потом на кухне, а в конце концов люди требуют его убрать. Сам кошачий корм ему, по её словам, скорее всего, не повредит."
+      uk: "Спершу лис сидить на терасі, потім на кухні, а зрештою люди вимагають його забрати. Сам котячий корм йому, за її словами, найімовірніше, не зашкодить."
+      de: "Erst sitzt der Fuchs auf der Terrasse, irgendwann in der Küche, und am Ende soll man ihn wegbringen. Das Katzenfutter selbst schadet ihm wahrscheinlich nicht, sagt sie."
+  - id: teil2-stall
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t2
+    source: *fuechse
+    recording: ls-pruefung-b2-1-hoeren-06
+    question: "Was empfiehlt sie Leuten, die Hühner oder Kaninchen halten?"
+    options: ["den Fuchs in ein anderes Revier bringen zu lassen", "den Stall auch nach unten zu sichern", "den Stall jedes Wochenende zu kontrollieren"]
+    correct: 1
+    max_replays: 2
+    explain:
+      en: "Bitte auch an den Boden denken, she says, because foxes are very good at digging. The work takes one weekend (einmal ein Wochenende), not every weekend. Taking the fox away is no use: the next one moves in."
+      ru: "Bitte auch an den Boden denken, говорит она: лисы отлично копают. На это нужны одни выходные (einmal ein Wochenende), а не каждые. Увозить лиса бесполезно: на его место придёт следующий."
+      uk: "Bitte auch an den Boden denken, каже вона: лисиці чудово копають. На це потрібні одні вихідні (einmal ein Wochenende), а не кожні. Вивозити лиса марно: на його місце прийде наступний."
+      de: "Bitte auch an den Boden denken, sagt sie, denn Füchse können hervorragend graben. Die Arbeit macht man einmal an einem Wochenende, nicht jede Woche. Den Fuchs wegzubringen hilft nicht, weil dann der nächste kommt."
+  - id: teil2-schuhe
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t2
+    source: *fuechse
+    recording: ls-pruefung-b2-1-hoeren-06
+    question: "Dass immer nur der linke Schuh verschwindet, …"
+    options: ["hat für sie nichts zu bedeuten.", "spricht für sie gegen einen Fuchs.", "kennt sie auch von jungen Hunden."]
+    correct: 0
+    max_replays: 2
+    explain:
+      en: "About the left shoe she says das halte ich für Zufall. She does suspect the fox (Ich tippe auf den Fuchs), and the young dogs are her comparison for the way foxes throw things and catch them again."
+      ru: "О левом ботинке она говорит: das halte ich für Zufall, то есть считает это случайностью. Подозревает она как раз лису (Ich tippe auf den Fuchs), а со щенками сравнивает то, как лисы подбрасывают вещи и ловят их."
+      uk: "Про лівий черевик вона каже: das halte ich für Zufall, тобто вважає це випадковістю. Підозрює вона саме лисицю (Ich tippe auf den Fuchs), а з цуценятами порівнює те, як лисиці підкидають речі й ловлять їх."
+      de: "Über den linken Schuh sagt sie: Das halte ich für Zufall. Sie hat durchaus den Fuchs in Verdacht (Ich tippe auf den Fuchs). Mit jungen Hunden vergleicht sie nur, wie er die Sachen in die Luft wirft und wieder fängt."
+
+  # --- Teil 3: Diskussion im Radio, einmal; wer sagt das? ---
+  - id: teil3-teurer
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: &t3
+      en: "Teil 3 · Read the six statements first. In a radio programme the presenter talks with the shop assistant Sandra Janke and the customer Florian Brandes about shopping on Sundays. Who says it? In the exam you hear the discussion once."
+      ru: "Teil 3 · Сначала прочитайте шесть высказываний. В радиопередаче ведущий говорит с продавщицей Зандрой Янке и покупателем Флорианом Брандесом о магазинах по воскресеньям. Кто это говорит? На экзамене дискуссия звучит один раз."
+      uk: "Teil 3 · Спершу прочитайте шість висловлювань. У радіопередачі ведучий говорить із продавчинею Зандрою Янке та покупцем Флоріаном Брандесом про крамниці в неділю. Хто це каже? На іспиті дискусія звучить один раз."
+      de: "Teil 3 · Lies zuerst die sechs Aussagen. Im Radio spricht der Moderator mit der Verkäuferin Sandra Janke und dem Kunden Florian Brandes über das Einkaufen am Sonntag. Wer sagt das? In der Prüfung hörst du die Diskussion einmal."
+    source: &sonntag
+      kind: tts
+      turns:
+        - { speaker: Moderator, text: "Willkommen zu unserer Runde! Sonntagvormittag, der Kühlschrank ist leer, und der Supermarkt hat zu. Soll das so bleiben? Darüber spreche ich mit Sandra Janke, die seit achtzehn Jahren in einem Modehaus arbeitet, und mit Florian Brandes, Krankenpfleger und, wie er selbst sagt, ein Kunde, der nie rechtzeitig einkauft. Herr Brandes, sind sechs Tage nicht genug?" }
+        - { speaker: Kunde, text: "Theoretisch schon. Praktisch arbeite ich im Schichtdienst. Und wenn ich am Samstag nach dem Spätdienst aus der Klinik komme, ist alles zu. Dann stehe ich am Sonntag mit der halben Stadt im Laden am Bahnhof und bezahle für ein Stück Butter fast das Doppelte." }
+        - { speaker: Verkäuferin, text: "Das tut mir wirklich leid für Sie. Aber wissen Sie, was mich an der ganzen Diskussion stört? Dass immer nur vom Kunden aus gedacht wird. Bei uns im Team haben fast alle Familie. Der Sonntag ist der einzige Tag, an dem mein Sohn keine Schule hat und ich keine Arbeit. Da hilft mir auch ein freier Mittwoch nichts." }
+        - { speaker: Moderator, text: "Sie würden für den Sonntag aber mehr Geld bekommen. Ist das kein Argument?" }
+        - { speaker: Verkäuferin, text: "Beim Stadtfest, einmal im Jahr, da machen wir das ja, und da melden sich auch genug Leute. Aber wenn es normal wird, fragt keiner mehr, wer möchte. Dann steht es im Plan, fertig." }
+        - { speaker: Kunde, text: "Bei mir steht es auch im Plan. Pfleger, Busfahrer, Kellner, die Leute hier beim Radio, wir arbeiten doch alle sonntags. Ich verstehe einfach nicht, warum man da ausgerechnet beim Handel so vorsichtig ist." }
+        - { speaker: Moderator, text: "Die Leute beim Radio, ja. Meine Frau hat heute auch ohne mich gefrühstückt. Frau Janke?" }
+        - { speaker: Verkäuferin, text: "Na, weil ein Kranker nicht bis Montag warten kann, eine Hose aber schon! Und noch etwas: Die Leute haben doch nicht mehr Geld in der Tasche, nur weil ein Tag dazukommt. Was sie am Sonntag ausgeben, das fehlt uns am Dienstag. Aber Licht, Heizung und Personal, das kostet an sieben Tagen eben mehr als an sechs." }
+        - { speaker: Kunde, text: "Gut, das sehe ich ein. Ich will ja auch gar kein Einkaufszentrum, das am Sonntag bis abends auf hat. Mir würden vier Stunden reichen, nur Lebensmittel, und immer ein anderer Laden im Viertel, so wie bei den Apotheken." }
+        - { speaker: Moderator, text: "Oh, das ist interessant. Frau Janke, könnten Sie damit leben?" }
+        - { speaker: Verkäuferin, text: "Hm. Da müsste man die Kollegen im Supermarkt fragen, ich verkaufe ja Mäntel. Aber … wenn es wirklich freiwillig wäre? Dann vielleicht." }
+        - { speaker: Moderator, text: "Also, ehrlich gesagt, ich hatte mich heute auf einen richtigen Streit eingestellt. Und jetzt sitzen Sie hier und sind sich fast einig!" }
+        - { speaker: Kunde, text: "Na ja, fast. Ich finde ja weiterhin, dass sich etwas ändern muss, und Frau Janke nicht." }
+        - { speaker: Verkäuferin, text: "So kann man das sagen." }
+        - { speaker: Moderator, text: "Bleibt die Frage, was wir verlieren, wenn gar kein Tag mehr still ist. Ich bin in einem Dorf groß geworden, und da waren die Sonntage furchtbar, da war einfach nichts los. Aber wissen Sie was? Heute denke ich richtig gern daran zurück." }
+        - { speaker: Kunde, text: "Von mir aus darf der Sonntag ja langweilig bleiben. Nur eben nicht hungrig." }
+        - { speaker: Moderator, text: "Und mit diesem Satz gehen wir in die Musik. Vielen Dank Ihnen beiden!" }
+    recording: ls-pruefung-b2-1-hoeren-07
+    question: "„Einkaufen kann man auch heute schon am Sonntag, nur kostet es mehr.“ Wer sagt das?"
+    options: &wer ["der Moderator", "die Verkäuferin", "der Kunde"]
+    correct: 2
+    max_replays: 1
+    explain:
+      en: "On Sundays the customer goes to the shop at the station and pays almost double for butter. The shop assistant also speaks of higher costs on Sundays, but she means the costs of the shops."
+      ru: "По воскресеньям покупатель ходит в магазин на вокзале и платит за масло почти вдвое больше. Продавщица тоже говорит о расходах в воскресенье, но имеет в виду расходы самих магазинов."
+      uk: "У неділю покупець ходить до крамниці на вокзалі й платить за масло майже вдвічі більше. Продавчиня теж говорить про витрати в неділю, але має на увазі витрати самих крамниць."
+      de: "Der Kunde geht sonntags in den Laden am Bahnhof und bezahlt für Butter fast das Doppelte. Auch die Verkäuferin spricht von Kosten am Sonntag, sie meint aber die Kosten der Geschäfte."
+  - id: teil3-ersatz
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t3
+    source: *sonntag
+    recording: ls-pruefung-b2-1-hoeren-07
+    question: "„Freie Zeit unter der Woche ist kein Ersatz für den Sonntag.“ Wer sagt das?"
+    options: *wer
+    correct: 1
+    max_replays: 1
+    explain:
+      en: "Da hilft mir auch ein freier Mittwoch nichts, says the shop assistant, because on Wednesday her son is at school. The presenter also mentions his family's Sunday, but he compares it with no other day."
+      ru: "Da hilft mir auch ein freier Mittwoch nichts, говорит продавщица: в среду её сын в школе. Ведущий тоже упоминает воскресенье в своей семье, но с другим днём его не сравнивает."
+      uk: "Da hilft mir auch ein freier Mittwoch nichts, каже продавчиня: у середу її син у школі. Ведучий теж згадує неділю у своїй родині, але з іншим днем її не порівнює."
+      de: "Da hilft mir auch ein freier Mittwoch nichts, sagt die Verkäuferin, denn am Mittwoch ist ihr Sohn in der Schule. Auch der Moderator ist heute nicht bei seiner Familie, aber er vergleicht den Sonntag mit keinem anderen Tag."
+  - id: teil3-branche
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t3
+    source: *sonntag
+    recording: ls-pruefung-b2-1-hoeren-07
+    question: "„Es leuchtet mir nicht ein, dass eine Branche besser geschützt wird als andere.“ Wer sagt das?"
+    options: *wer
+    correct: 2
+    max_replays: 1
+    explain:
+      en: "The customer lists others who work on Sundays and does not understand why people are so careful ausgerechnet beim Handel. The presenter only confirms that he is working today too, and the shop assistant defends the difference."
+      ru: "Покупатель перечисляет тех, кто работает по воскресеньям, и не понимает, почему ausgerechnet beim Handel так осторожничают. Ведущий лишь подтверждает, что и сам сегодня работает, а продавщица это различие защищает."
+      uk: "Покупець перелічує тих, хто працює в неділю, і не розуміє, чому ausgerechnet beim Handel так обережні. Ведучий лише підтверджує, що й сам сьогодні працює, а продавчиня цю різницю захищає."
+      de: "Der Kunde zählt auf, wer alles sonntags arbeitet, und versteht nicht, warum man ausgerechnet beim Handel so vorsichtig ist. Der Moderator sagt nur, dass auch er heute arbeitet, und die Verkäuferin findet den Unterschied richtig."
+  - id: teil3-umsatz
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t3
+    source: *sonntag
+    recording: ls-pruefung-b2-1-hoeren-07
+    question: "„Durch einen zusätzlichen Verkaufstag steigt der Gewinn der Geschäfte nicht.“ Wer sagt das?"
+    options: *wer
+    correct: 1
+    max_replays: 1
+    explain:
+      en: "What people spend on Sunday das fehlt uns am Dienstag, says the shop assistant. The customer accepts this argument (das sehe ich ein), but he does not bring it up."
+      ru: "То, что люди потратят в воскресенье, das fehlt uns am Dienstag, говорит продавщица. Покупатель с этим доводом соглашается (das sehe ich ein), но сам его не приводит."
+      uk: "Те, що люди витратять у неділю, das fehlt uns am Dienstag, каже продавчиня. Покупець із цим аргументом погоджується (das sehe ich ein), але сам його не наводить."
+      de: "Was die Leute am Sonntag ausgeben, das fehlt uns am Dienstag, sagt die Verkäuferin. Der Kunde stimmt diesem Argument zu (das sehe ich ein), aber es kommt nicht von ihm."
+  - id: teil3-einig
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t3
+    source: *sonntag
+    recording: ls-pruefung-b2-1-hoeren-07
+    question: "„Ich habe erwartet, dass die Meinungen weiter auseinandergehen.“ Wer sagt das?"
+    options: *wer
+    correct: 0
+    max_replays: 1
+    explain:
+      en: "The presenter was ready for a real quarrel, and now the two are fast einig. The customer answers that they still differ, but he does not say what he had expected."
+      ru: "Ведущий готовился к настоящему спору, а гости почти согласны друг с другом. Покупатель отвечает, что разногласия остались, но о своих ожиданиях он не говорит."
+      uk: "Ведучий готувався до справжньої суперечки, а гості майже згодні одне з одним. Покупець відповідає, що розбіжності лишилися, але про свої очікування він не говорить."
+      de: "Der Moderator hatte sich auf einen richtigen Streit eingestellt, und nun sind die beiden sich fast einig. Der Kunde sagt zwar, dass ein Unterschied bleibt, aber nicht, was er erwartet hat."
+  - id: teil3-kindheit
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [diskussion-folgen]
+    instruction: *t3
+    source: *sonntag
+    recording: ls-pruefung-b2-1-hoeren-07
+    question: "„Erst im Rückblick finde ich die langweiligen Sonntage schön.“ Wer sagt das?"
+    options: *wer
+    correct: 0
+    max_replays: 1
+    explain:
+      en: "The presenter grew up in a village where nothing went on, and today he likes to think back to it. The customer uses the word langweilig as well, but he is talking about the future, not about memories."
+      ru: "Ведущий вырос в деревне, где по воскресеньям ничего не происходило, а сегодня вспоминает об этом с удовольствием. Слово langweilig произносит и покупатель, но он говорит о будущем, а не о воспоминаниях."
+      uk: "Ведучий виріс в селі, де в неділю нічого не відбувалося, а сьогодні згадує про це із задоволенням. Слово langweilig вимовляє і покупець, але він говорить про майбутнє, а не про спогади."
+      de: "Der Moderator ist in einem Dorf groß geworden, in dem sonntags nichts los war, und denkt heute gern daran zurück. Auch der Kunde sagt langweilig, er spricht aber davon, wie es bleiben darf, nicht von Erinnerungen."
+
+  # --- Teil 4: Vortrag, zweimal ---
+  - id: teil4-sonne
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: &t4
+      en: "Teil 4 · Read all eight tasks first. You hear a short talk in a museum: how the railway changed our clocks. Which answer is right? In the exam you hear the talk twice."
+      ru: "Teil 4 · Сначала прочитайте все восемь заданий. Вы услышите короткий доклад в музее о том, как железная дорога изменила наши часы. Какой ответ правильный? На экзамене доклад звучит дважды."
+      uk: "Teil 4 · Спершу прочитайте всі вісім завдань. Ви почуєте коротку доповідь у музеї про те, як залізниця змінила наші годинники. Яка відповідь правильна? На іспиті доповідь звучить двічі."
+      de: "Teil 4 · Lies zuerst alle acht Aufgaben. Du hörst in einem Museum einen kurzen Vortrag darüber, wie die Eisenbahn unsere Uhren verändert hat. Welche Antwort ist richtig? In der Prüfung hörst du den Vortrag zweimal."
+    source: &uhren
+      kind: tts
+      turns:
+        - { speaker: Sprecher, text: "Guten Abend, meine Damen und Herren, und willkommen im Museum. Bevor wir nachher zusammen durch die Ausstellung gehen, möchte ich Ihnen eine Geschichte erzählen, die Sie fast alle am Handgelenk tragen. Es geht um die Frage, warum es bei uns überall gleich spät ist." }
+        - { speaker: Sprecher, text: "Das klingt selbstverständlich, ist es aber nicht. Noch vor hundertfünfzig Jahren hatte fast jede Stadt ihre eigene Zeit. Zwölf Uhr war es dann, wenn die Sonne am höchsten stand. Und weil sie im Osten früher aufgeht, war in Berlin schon Mittag, wenn in Köln noch fast eine halbe Stunde fehlte. Falsch gingen diese Uhren nicht. Sie gingen für ihren Ort genau richtig." }
+        - { speaker: Sprecher, text: "Gestört hat das lange niemanden. Wer mit der Kutsche von Köln nach Berlin wollte, saß mehrere Tage auf der Straße. Ob er am Ende seine Uhr um ein paar Minuten verstellen musste, das war ihm wirklich gleichgültig." }
+        - { speaker: Sprecher, text: "Dann kam die Eisenbahn, und mit ihr kam der Ärger. Mancher Reisende hat seinen Zug verpasst, obwohl er pünktlich war, nur eben nach der Uhr zu Hause. Darüber hat man sich natürlich beschwert. Für die Bahn selbst war aber etwas anderes entscheidend: Wenn zwei Züge auf demselben Gleis fahren sollen, dann darf man sich nicht um fünf Minuten irren. Sonst stehen sie sich irgendwann gegenüber, und das ist noch der bessere Fall." }
+        - { speaker: Sprecher, text: "Deshalb bekamen die Bahnen intern eine einheitliche Zeit, in Preußen war das die Zeit von Berlin. Dem Publikum hat man das allerdings nicht zugemutet. Für die Fahrgäste galt weiter die Zeit ihrer Stadt, und die Angestellten rechneten den ganzen Tag hin und her. Ich hätte diesen Beruf nicht haben wollen." }
+        - { speaker: Sprecher, text: "Besonders bunt war es am Bodensee. Wer dort mit dem Schiff einmal um den See fuhr, kam durch fünf Länder, nämlich Baden, Württemberg, Bayern, Österreich und die Schweiz, und jedes hatte seine eigene Zeit. Die Schiffe waren deswegen nicht unpünktlicher als heute. Aber fragen Sie mich nicht, wie man damals einen Fahrplan gelesen hat." }
+        - { speaker: Sprecher, text: "Lösen konnte man das nur gemeinsam. Achtzehnhundertvierundachtzig einigten sich viele Staaten in Washington auf Greenwich bei London als Ausgangspunkt für die Zeit der Welt. In Deutschland dauerte es dann noch einmal neun Jahre. Einer, der im Parlament dafür kämpfte, war übrigens der alte General Moltke. An die Reisenden dachte er dabei weniger. Er wollte, dass Soldaten im Ernstfall schnell und nach einem einzigen Plan transportiert werden können." }
+        - { speaker: Sprecher, text: "Am ersten April achtzehnhundertdreiundneunzig war es dann so weit. Seitdem richtet sich unsere Zeit nach einer Linie, die ganz im Osten durch Görlitz läuft. Dort steht die Sonne, zumindest im Winter, ungefähr dann am höchsten, wenn die Uhr zwölf zeigt. In Köln muss man darauf eine gute halbe Stunde warten. So gesehen lebt fast ganz Deutschland nach der Uhr von Görlitz, und die wenigsten wissen es." }
+        - { speaker: Sprecher, text: "Und heute? Heute streiten wir über die Sommerzeit. Auch die ist älter, als viele denken, es gab sie schon im Ersten Weltkrieg, weil man am Abend Licht und damit Kohle sparen wollte. Ob das je viel gebracht hat, darüber können Sie nachher gern mit mir diskutieren." }
+        - { speaker: Sprecher, text: "Mir ist etwas anderes wichtiger. Wir tun immer so, als käme die Uhrzeit aus der Natur, wie das Wetter. Aber das stimmt eben nicht. Sie ist eine Verabredung, und sie funktioniert nur, weil sich alle daran halten. So, und jetzt schauen wir uns an, womit alles angefangen hat. Folgen Sie mir bitte in den ersten Raum." }
+    recording: ls-pruefung-b2-1-hoeren-08
+    question: "Warum war es früher nicht in allen Städten gleich spät?"
+    options: ["Man richtete sich überall nach der Sonne am Ort.", "Die Uhren gingen damals noch nicht genau.", "Die Städte wollten unabhängig voneinander sein."]
+    correct: 0
+    max_replays: 2
+    explain:
+      en: "It was twelve when the sun stood highest, and that happens earlier in Berlin than in Cologne. The clocks were not wrong: they went für ihren Ort genau richtig."
+      ru: "Двенадцать часов наступало, когда солнце стояло выше всего, а в Берлине это бывает раньше, чем в Кёльне. Часы не ошибались: они шли für ihren Ort genau richtig."
+      uk: "Дванадцята наставала, коли сонце стояло найвище, а в Берліні це буває раніше, ніж у Кельні. Годинники не помилялися: вони йшли für ihren Ort genau richtig."
+      de: "Zwölf Uhr war es, wenn die Sonne am höchsten stand, und das ist in Berlin früher der Fall als in Köln. Die Uhren gingen nicht falsch, sondern für ihren Ort genau richtig."
+  - id: teil4-kutsche
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t4
+    source: *uhren
+    recording: ls-pruefung-b2-1-hoeren-08
+    question: "Warum störten die verschiedenen Zeiten Reisende mit der Kutsche nicht?"
+    options: ["Sie mussten ihre Uhr nie verstellen.", "Bei so langen Reisen waren ein paar Minuten egal.", "Sie fuhren nur selten in andere Städte."]
+    correct: 1
+    max_replays: 2
+    explain:
+      en: "The journey took several days, so a few minutes at the end were gleichgültig. They did have to change their watches; they simply did not mind. How often people travelled is not mentioned."
+      ru: "Дорога занимала несколько дней, и несколько минут в конце были gleichgültig. Переводить часы приходилось, просто это никого не волновало. О том, как часто люди ездили, речи нет."
+      uk: "Дорога тривала кілька днів, і кілька хвилин наприкінці були gleichgültig. Переводити годинник доводилося, просто це нікого не хвилювало. Про те, як часто люди їздили, не йдеться."
+      de: "Die Reise dauerte mehrere Tage, da waren ein paar Minuten am Ende gleichgültig. Verstellen musste man die Uhr schon, es war den Leuten nur nicht wichtig. Wie oft sie reisten, sagt der Redner nicht."
+  - id: teil4-gleis
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t4
+    source: *uhren
+    recording: ls-pruefung-b2-1-hoeren-08
+    question: "Warum brauchte die Bahn vor allem eine einheitliche Zeit?"
+    options: ["Die Fahrgäste hatten sich beschwert.", "Sie wollte schneller fahren als vorher.", "Sonst wäre der Verkehr zu gefährlich gewesen."]
+    correct: 2
+    max_replays: 2
+    explain:
+      en: "If two trains share a track, a mistake of five minutes can make them meet head-on. Passengers did complain, but the speaker goes on: für die Bahn selbst war aber etwas anderes entscheidend."
+      ru: "Если два поезда идут по одному пути, из-за ошибки в пять минут они могут оказаться друг против друга. Пассажиры действительно жаловались, но докладчик продолжает: für die Bahn selbst war aber etwas anderes entscheidend."
+      uk: "Якщо два потяги йдуть однією колією, через помилку в п'ять хвилин вони можуть опинитися один навпроти одного. Пасажири справді скаржилися, але доповідач веде далі: für die Bahn selbst war aber etwas anderes entscheidend."
+      de: "Wenn zwei Züge auf demselben Gleis fahren, können sie sich bei fünf Minuten Unterschied plötzlich gegenüberstehen. Beschwerden gab es auch, aber für die Bahn war etwas anderes entscheidend."
+  - id: teil4-zwei-zeiten
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t4
+    source: *uhren
+    recording: ls-pruefung-b2-1-hoeren-08
+    question: "Wie war es danach bei der preußischen Bahn?"
+    options: ["Die Fahrgäste mussten sich nach der Berliner Zeit richten.", "Für Personal und Fahrgäste galten verschiedene Zeiten.", "Jeder Bahnhof legte seine Zeit selbst fest."]
+    correct: 1
+    max_replays: 2
+    explain:
+      en: "Intern the railway used Berlin time, but for the passengers the time of their own town still held, and the staff had to convert all day. The public was not asked to change: dem Publikum hat man das nicht zugemutet."
+      ru: "Intern железная дорога жила по берлинскому времени, а для пассажиров по-прежнему действовало время их города, и служащие весь день пересчитывали. От публики перемен не потребовали: dem Publikum hat man das nicht zugemutet."
+      uk: "Intern залізниця жила за берлінським часом, а для пасажирів і далі діяв час їхнього міста, тож службовці цілий день перераховували. Від публіки змін не вимагали: dem Publikum hat man das nicht zugemutet."
+      de: "Intern galt die Berliner Zeit, für die Fahrgäste aber weiter die Zeit ihrer Stadt, und die Angestellten mussten ständig umrechnen. Dem Publikum hat man die neue Zeit nicht zugemutet, also nicht von ihm verlangt."
+  - id: teil4-bodensee
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t4
+    source: *uhren
+    recording: ls-pruefung-b2-1-hoeren-08
+    question: "Wofür ist der Bodensee ein Beispiel?"
+    options: ["für viele verschiedene Zeiten auf engem Raum", "für Schiffe, die ständig zu spät kamen", "für eine frühe gemeinsame Lösung"]
+    correct: 0
+    max_replays: 2
+    explain:
+      en: "Five states lie around the lake and each had its own time. The ships were no less punctual than today, he says, and the common solution comes only in the next part of the talk."
+      ru: "Вокруг озера пять государств, и у каждого было своё время. Пароходы, по его словам, опаздывали не чаще, чем сейчас, а об общем решении он говорит только в следующей части доклада."
+      uk: "Навколо озера п'ять держав, і кожна мала свій час. Пароплави, за його словами, запізнювалися не частіше, ніж тепер, а про спільне рішення він говорить лише в наступній частині доповіді."
+      de: "Rund um den See lagen fünf Länder, und jedes hatte seine eigene Zeit. Die Schiffe waren nicht unpünktlicher als heute, und von der gemeinsamen Lösung spricht der Redner erst danach."
+  - id: teil4-moltke
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t4
+    source: *uhren
+    recording: ls-pruefung-b2-1-hoeren-08
+    question: "Warum war Moltke für eine einheitliche Zeit?"
+    options: ["Er wollte das Reisen einfacher machen.", "Er hatte in Washington darüber verhandelt.", "Er dachte an militärische Transporte."]
+    correct: 2
+    max_replays: 2
+    explain:
+      en: "He wanted soldiers to be moved quickly according to one single plan; an die Reisenden dachte er dabei weniger. He spoke in the German parliament; Washington is where many states had come to an agreement in 1884."
+      ru: "Он хотел, чтобы солдат можно было быстро перевозить по единому плану; an die Reisenden dachte er dabei weniger. Выступал он в немецком парламенте, а в Вашингтоне многие страны договорились ещё в 1884 году."
+      uk: "Він хотів, щоб солдатів можна було швидко перевозити за єдиним планом; an die Reisenden dachte er dabei weniger. Виступав він у німецькому парламенті, а у Вашингтоні багато країн домовилися ще 1884 року."
+      de: "Er wollte, dass man Soldaten schnell und nach einem einzigen Plan transportieren kann; an die Reisenden dachte er weniger. Er sprach im deutschen Parlament. In Washington hatten sich die Staaten schon vorher geeinigt."
+  - id: teil4-goerlitz
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t4
+    source: *uhren
+    recording: ls-pruefung-b2-1-hoeren-08
+    question: "Was ist an Görlitz besonders?"
+    options: ["Dort wurde die neue Zeit zuerst eingeführt.", "Dort passen Uhr und Sonne im Winter fast zusammen.", "Dort steht die Sonne später am höchsten als in Köln."]
+    correct: 1
+    max_replays: 2
+    explain:
+      en: "The line that sets our time runs through Görlitz, so in winter the sun stands highest there at about twelve. Cologne is the one that has to wait half an hour longer. The speaker does not say that the new time began in Görlitz."
+      ru: "Линия, по которой определяют наше время, проходит через Гёрлиц, поэтому зимой солнце там стоит выше всего примерно в двенадцать. На полчаса дольше ждать приходится как раз Кёльну. А о том, что новое время ввели сначала в Гёрлице, докладчик не говорит."
+      uk: "Лінія, за якою визначають наш час, проходить через Герліц, тому взимку сонце там стоїть найвище приблизно о дванадцятій. На пів години довше чекати доводиться саме Кельну. А про те, що новий час запровадили спершу в Герліці, доповідач не каже."
+      de: "Die Linie, nach der sich unsere Zeit richtet, läuft durch Görlitz. Deshalb steht die Sonne dort im Winter ungefähr um zwölf am höchsten. Eine halbe Stunde länger warten muss man in Köln, nicht in Görlitz."
+  - id: teil4-verabredung
+    type: audio-comprehension
+    target_mode: listening
+    outcomes: [interview-verstehen]
+    instruction: *t4
+    source: *uhren
+    recording: ls-pruefung-b2-1-hoeren-08
+    question: "Was ist dem Redner am Schluss wichtig?"
+    options: ["dass die Uhrzeit von Menschen vereinbart wurde", "dass die Sommerzeit wenig Energie spart", "dass man sich wieder mehr nach der Natur richtet"]
+    correct: 0
+    max_replays: 2
+    explain:
+      en: "He calls clock time eine Verabredung, an agreement that works because everybody keeps to it. He leaves the summer time for later (mir ist etwas anderes wichtiger), and that time comes from nature is exactly what he denies."
+      ru: "Он называет время на часах eine Verabredung, договорённостью, которая действует, потому что её соблюдают все. Летнее время он оставляет на потом (mir ist etwas anderes wichtiger), а то, что время дано природой, он как раз отрицает."
+      uk: "Він називає час на годиннику eine Verabredung, домовленістю, яка діє, бо її дотримуються всі. Літній час він лишає на потім (mir ist etwas anderes wichtiger), а те, що час даний природою, він якраз заперечує."
+      de: "Die Uhrzeit ist eine Verabredung, sagt er, und sie funktioniert nur, weil sich alle daran halten. Über die Sommerzeit will er später reden, denn ihm ist etwas anderes wichtiger. Und dass die Uhrzeit aus der Natur kommt, stimmt für ihn eben nicht."

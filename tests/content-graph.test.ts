@@ -27,11 +27,11 @@ describe('content graph', () => {
     // the graph agrees with it, because the graph deliberately does not throw on a bad file.
     expect(graph.notes).toEqual([]);
     expect(graph.topics.size).toBe(70);
-    expect(graph.sets.size).toBe(737);
+    expect(graph.sets.size).toBe(745);
     expect(graph.readings.size).toBe(104);
     expect(graph.vocab.size).toBe(142);
-    expect(graph.listening.size).toBe(203);
-    expect(graph.documents.size).toBe(17);
+    expect(graph.listening.size).toBe(219);
+    expect(graph.documents.size).toBe(27);
     expect(graph.discovery.size).toBe(16);
     expect(graph.wortfelder.size).toBe(2);
     expect(graph.wortnetze.size).toBe(10);
@@ -117,11 +117,11 @@ describe('content graph', () => {
     expect(Object.fromEntries([...counts].sort())).toEqual({
       artikel: 70,
       checkpoint: 4,
-      dokument: 17,
+      dokument: 27,
       drill: 31,
       einstufung: 3,
       entdecken: 26,
-      hoertext: 203,
+      hoertext: 219,
       'lesetext-extensiv': 23,
       'lesetext-intensiv': 81,
       'lid-lektion': 12,
@@ -129,13 +129,13 @@ describe('content graph', () => {
       praxis: 397,
       pretest: 70,
       probe: 218,
-      pruefungspraxis: 12,
+      pruefungspraxis: 20,
       referenz: 11,
       wortfeld: 2,
       wortnetz: 10,
       wortschatz: 142,
     });
-    expect(graph.elements.length).toBe(1338);
+    expect(graph.elements.length).toBe(1372);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
@@ -146,7 +146,7 @@ describe('content graph', () => {
       byStage.set(element.stage, (byStage.get(element.stage) ?? 0) + 1);
     for (const stage of byStage.keys()) expect(LESSON_STAGES).toContain(stage);
 
-    expect(byStage.get('transfer')).toBe(312);
+    expect(byStage.get('transfer')).toBe(320);
     expect(byStage.get('geruest')).toBe(90);
     expect(byStage.get('nachpruefung')).toBe(222);
 

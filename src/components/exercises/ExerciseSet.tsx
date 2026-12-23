@@ -27,7 +27,8 @@ import { RecordingPlayer, usePlayBudgets, type PlayBudget } from './RecordingPla
 import { ACTION_BUTTON, type ItemResult } from './shared';
 import { focusForAttempt, responseModeForItem } from '../../lib/evidence';
 import { isLastOnRecording, recordingKeyOf } from '../../lib/recording-run';
-import DocumentStimulus from './DocumentStimulus';
+import { sharesOptions } from '../../lib/option-order';
+import DocumentStimulus, { stimulusGrid } from './DocumentStimulus';
 import ReportMistake from '../ReportMistake';
 import { itemReportId } from '../../lib/reports';
 import type { Teil } from '../../lib/exam-practice';
@@ -152,6 +153,8 @@ interface ItemProps {
   budget?: PlayBudget;
   /** false while a later question in the run is answered from the same recording */
   revealOnAnswer?: boolean;
+  /** the set prints the item's options as one list for several items (`sharesOptions`) */
+  optionsAsPrinted?: boolean;
 }
 
 /**
@@ -228,12 +231,13 @@ function ItemBody({
   sharedRecording,
   budget,
   revealOnAnswer,
+  optionsAsPrinted,
   // explicit return type so a forgotten case fails the type check
 }: ItemProps): ReactElement {
   const props = { lang, onResult, locked, onNext, nextLabel };
   switch (item.type) {
     case 'mc':
-      return <MultipleChoice item={item} {...props} />;
+      return <MultipleChoice item={item} optionsAsPrinted={optionsAsPrinted} {...props} />;
     case 'cloze':
       return <Cloze item={item} {...props} />;
     case 'match':
@@ -260,6 +264,7 @@ function ItemBody({
           sharedRecording={sharedRecording}
           budget={budget}
           revealOnAnswer={revealOnAnswer}
+          optionsAsPrinted={optionsAsPrinted}
           {...props}
         />
       );
@@ -567,7 +572,7 @@ export default function ExerciseSet({
         <div
           className={
             (activeDocument || recordingPanel) && !readingFirst
-              ? 'grid gap-5 lg:grid-cols-[minmax(18rem,0.85fr)_1.15fr]'
+              ? stimulusGrid(recordingPanel ? undefined : activeDocument)
               : ''
           }
         >
@@ -577,7 +582,7 @@ export default function ExerciseSet({
             // Once the last answer reveals the transcript, a single column puts the panel under
             // the item, so its verdict is not pushed below the dialogue.
             <div
-              className={`min-w-0 lg:sticky lg:top-4 lg:self-start ${
+              className={`min-w-0 lg:sticky lg:top-20 lg:self-start ${
                 recordingPanel && allAnswered ? 'order-last lg:order-none' : ''
               }`}
             >
@@ -600,6 +605,7 @@ export default function ExerciseSet({
               sharedRecording={sharedRecording !== undefined}
               budget={budgets.budgetFor(recordingKeys[index] ?? null)}
               revealOnAnswer={isLastOnRecording(recordingKeys, index)}
+              optionsAsPrinted={sharesOptions(set, item)}
             />
           )}
         </div>

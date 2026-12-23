@@ -1,0 +1,464 @@
+role: exam-practice
+title_de: "Übungssatz 1 · Lesen"
+title: { en: "Goethe-style practice set 1 — Reading", ru: "Пробный комплект 1 в формате Goethe — чтение", uk: "Пробний комплект 1 у форматі Goethe — читання", de: "Übungssatz 1 im Goethe-Format — Lesen" }
+# The exam's five Teile and thirty items in 65 minutes: who says it (9), sentences for the gaps of
+# an article (6 of 8), an article (6), opinions for headings (6), headings for rules (3). An item's
+# place in the file is its number in the exam, and the gaps of Teil 2 carry those numbers.
+items:
+  # --- Teil 1: Forum, vier Personen, neun Aussagen (18 Minuten) ---
+  - id: teil1-pflicht-freude
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-forum
+    instruction: &t1
+      en: "Teil 1 · Four people write in a forum about animals in the city. Which person does the statement fit? Each person can be chosen more than once. The exam suggests 18 minutes for all nine statements."
+      ru: "Teil 1 · Четыре человека пишут на форуме о животных в городе. К кому подходит высказывание? Каждого можно выбрать несколько раз. На экзамене на все девять высказываний советуют тратить 18 минут."
+      uk: "Teil 1 · Четверо людей пишуть на форумі про тварин у місті. Кого стосується висловлювання? Кожного можна обрати кілька разів. На іспиті на всі дев'ять висловлювань радять витрачати 18 хвилин."
+      de: "Teil 1 · Vier Personen schreiben in einem Forum über Tiere in der Stadt. Auf wen trifft die Aussage zu? Jede Person kann mehrmals gewählt werden. In der Prüfung sind für alle neun Aussagen 18 Minuten vorgesehen."
+    prompt: "Wer hat an einer Aufgabe Gefallen gefunden, die eigentlich andere übernehmen sollten?"
+    options: &personen ["Karsten", "Ewa", "Jannis", "Regine"]
+    correct: 0
+    explain:
+      en: "Karsten's daughters stopped walking the dog after six weeks, so he does it, and today he would not give that hour up (diese Stunde nicht mehr hergeben). Ewa also walks dogs, but she chose that herself."
+      ru: "Дочери Карстена через шесть недель перестали гулять с собакой, теперь это делает он и уже не хочет отказываться от этого часа (diese Stunde nicht mehr hergeben). Эва тоже выгуливает собак, но так решила она сама."
+      uk: "Доньки Карстена за шість тижнів перестали вигулювати собаку, тож тепер це робить він і вже не хоче відмовлятися від цієї години (diese Stunde nicht mehr hergeben). Ева теж вигулює собак, але так вирішила вона сама."
+      de: "Karstens Töchter gehen seit Langem nicht mehr mit dem Hund, also macht er es, und er möchte diese Stunde nicht mehr hergeben. Auch Ewa führt Hunde aus, aber das hat sie selbst so entschieden."
+  - id: teil1-angebot
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-forum
+    instruction: *t1
+    prompt: "Wem ist es nicht leichtgefallen, ein Angebot abzulehnen?"
+    options: *personen
+    correct: 1
+    explain:
+      en: "A colleague wanted to give Ewa her cat, and she said no schweren Herzens, with a heavy heart. Regine turned down advice, not an animal, and nothing in her post says that this was hard."
+      ru: "Коллега хотела отдать Эве свою кошку, и та отказалась schweren Herzens, скрепя сердце. Регина отклонила чужой совет, а не животное, и о том, что ей это далось трудно, она не пишет."
+      uk: "Колега хотіла віддати Еві свою кішку, і та відмовилася schweren Herzens, з важким серцем. Регіна відхилила пораду, а не тварину, і не пише, що це було їй важко."
+      de: "Eine Kollegin wollte Ewa ihre Katze geben, und sie hat schweren Herzens Nein gesagt. Regine hat einen Rat abgelehnt, kein Tier, und dass ihr das schwerfiel, schreibt sie nicht."
+  - id: teil1-rechte
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-forum
+    instruction: *t1
+    prompt: "Wer musste sich erst erkundigen, was rechtlich gilt?"
+    options: *personen
+    correct: 2
+    explain:
+      en: "Jannis asked the tenants' association (Mieterverein) and learned that a general ban in the lease is not valid. Regine mentions the dog tax and the lack of a meadow, but she did not have to ask anyone about the law."
+      ru: "Яннис обратился в союз квартиросъёмщиков (Mieterverein) и узнал, что общий запрет в договоре недействителен. Регина упоминает налог и нехватку лугов, но ни о чём узнавать ей не пришлось."
+      uk: "Янніс звернувся до спілки орендарів (Mieterverein) і дізнався, що загальна заборона в договорі недійсна. Регіна згадує податок і брак лук, але з'ясовувати їй нічого не довелося."
+      de: "Jannis hat sich beim Mieterverein beraten lassen und erfahren, dass ein generelles Verbot nicht gültig ist. Regine erwähnt die Hundesteuer, musste sich aber nach nichts erkundigen."
+  - id: teil1-eigenes-alter
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-forum
+    instruction: *t1
+    prompt: "Wer hat bei der Wahl des Tieres an die eigene Zukunft gedacht?"
+    options: *personen
+    correct: 3
+    explain:
+      en: "Regine took an old dog on purpose: with a young one she would have to go out in ice and snow at the age of 83. Karsten thought ahead too, but about bills and hair, not about which dog to choose."
+      ru: "Регина сознательно взяла старую собаку: с молодой ей пришлось бы в 83 года выходить в снег и гололёд. Карстен тоже думал наперёд, но о счетах и шерсти, а не о том, какую собаку выбрать."
+      uk: "Регіна свідомо взяла стару собаку: з молодою їй довелося б у 83 роки виходити в сніг і ожеледицю. Карстен теж думав наперед, але про рахунки й шерсть, а не про те, яку собаку обрати."
+      de: "Regine hat absichtlich einen alten Hund genommen: Mit einem jungen müsste sie mit 83 bei Eis und Schnee hinaus. Karsten hat zwar auch vorausgedacht, aber an Rechnungen und Haare, nicht an die Wahl des Hundes."
+  - id: teil1-bekannte
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-forum
+    instruction: *t1
+    prompt: "Wer kennt durch das Tier heute mehr Leute in der Nachbarschaft als früher?"
+    options: *personen
+    correct: 0
+    explain:
+      en: "Karsten used to know only the postman and now greets twenty people on his way to work. Regine was told that a dog would bring her among people, but she does not say that it happened."
+      ru: "Раньше Карстен знал только почтальона, а теперь по дороге на работу здоровается с двадцатью людьми. Регине обещали, что с собакой она будет чаще среди людей, но случилось ли это, она не пишет."
+      uk: "Раніше Карстен знав лише листоношу, а тепер дорогою на роботу вітається з двадцятьма людьми. Регіні обіцяли, що із собакою вона частіше буде серед людей, але чи так сталося, вона не пише."
+      de: "Karsten kannte früher nur den Postboten, heute grüßt er zwanzig Leute. Regine hat man gesagt, dass sie mit einem Hund unter Leute kommt, aber dass es so war, schreibt sie nicht."
+  - id: teil1-kritik
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-forum
+    instruction: *t1
+    prompt: "Wer findet, dass für das Geld der Tierhalter zu wenig getan wird?"
+    options: *personen
+    correct: 3
+    explain:
+      en: "Regine pays the dog tax but has no meadow where dogs may run free, and she finds that annoying. Jannis writes about money too, but his problem is the cost of the vet."
+      ru: "Регина платит налог на собаку, а луга, где собакам можно бегать без поводка, в районе нет, и это её раздражает. Яннис тоже пишет о деньгах, но у него дело в расходах на ветеринара."
+      uk: "Регіна платить податок на собаку, а луки, де собакам можна бігати без повідця, у районі немає, і це її дратує. Янніс теж пише про гроші, але йдеться йому про витрати на ветеринара."
+      de: "Regine zahlt Hundesteuer, aber im Viertel gibt es keine Wiese, auf der Hunde frei laufen dürfen. Auch Jannis schreibt über Geld, bei ihm geht es aber um die Kosten beim Tierarzt."
+  - id: teil1-urlaub
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-forum
+    instruction: *t1
+    prompt: "Wer kann nur verreisen, wenn eine andere Person Zeit hat?"
+    options: *personen
+    correct: 2
+    explain:
+      en: "Jannis plans his holidays by his neighbour's calendar, because without her he could not leave the city. Ewa writes about others who look after animals, but those are the animals in the shelter."
+      ru: "Яннис планирует отпуск по календарю соседки: без неё он не смог бы уехать из города. Эва тоже пишет, что о животных заботятся другие, но это животные из приюта."
+      uk: "Янніс планує відпустку за календарем сусідки: без неї він не зміг би поїхати з міста. Ева теж пише, що про тварин піклуються інші, але це тварини з притулку."
+      de: "Jannis plant seinen Urlaub nach dem Kalender der Nachbarin, denn ohne sie käme er nicht aus der Stadt. Auch bei Ewa kümmern sich andere um Tiere, aber das sind die Hunde im Tierheim."
+  - id: teil1-ohne-verantwortung
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-forum
+    instruction: *t1
+    prompt: "Wer verbringt Zeit mit Tieren, ohne die ganze Verantwortung zu tragen?"
+    options: *personen
+    correct: 1
+    explain:
+      en: "Twice a month Ewa walks dogs from the shelter and knows that others look after them afterwards. The other three all have an animal of their own at home."
+      ru: "Два раза в месяц Эва выгуливает собак из приюта и знает, что потом о них позаботятся другие. У остальных троих животное живёт дома."
+      uk: "Двічі на місяць Ева вигулює собак із притулку й знає, що потім про них подбають інші. У решти трьох тварина живе вдома."
+      de: "Ewa führt zweimal im Monat Hunde aus dem Tierheim aus und weiß, dass sich danach andere um sie kümmern. Die drei anderen haben ein eigenes Tier zu Hause."
+  - id: teil1-kosten
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-forum
+    instruction: *t1
+    prompt: "Wer hat nicht damit gerechnet, wie teuer ein Tier werden kann?"
+    options: *personen
+    correct: 2
+    explain:
+      en: "Jannis completely underestimated the costs (völlig unterschätzt), and his parents had to lend him 900 euros. Karsten thought of the vet's bills before the dog came, so they were no surprise to him."
+      ru: "Яннис сильно недооценил расходы (völlig unterschätzt), и 900 евро ему одолжили родители. Карстен думал о счетах от ветеринара ещё до того, как взяли собаку, так что для него это не неожиданность."
+      uk: "Янніс дуже недооцінив витрати (völlig unterschätzt), і 900 євро йому позичили батьки. Карстен думав про рахунки від ветеринара ще до появи собаки, тож для нього це не несподіванка."
+      de: "Jannis hat die Kosten völlig unterschätzt, und seine Eltern mussten ihm Geld leihen. Karsten hat schon vorher an die Tierarztrechnungen gedacht, für ihn waren sie keine Überraschung."
+
+  # --- Teil 2: Zeitschriftenartikel, sechs Lücken, acht Sätze (12 Minuten) ---
+  - id: teil2-luecke-10
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-dorfladen
+    instruction: &t2
+      en: "Teil 2 · Read the article. Which sentence fits the gap? Each sentence fits only once, and two of the eight fit nowhere. The exam suggests 12 minutes for the six gaps."
+      ru: "Teil 2 · Прочитайте статью. Какое предложение подходит к пропуску? Каждое подходит только один раз, а два из восьми не подходят никуда. На экзамене на шесть пропусков советуют тратить 12 минут."
+      uk: "Teil 2 · Прочитайте статтю. Яке речення пасує до пропуску? Кожне пасує лише один раз, а два з восьми не пасують нікуди. На іспиті на шість пропусків радять витрачати 12 хвилин."
+      de: "Teil 2 · Lies den Artikel. Welcher Satz passt in die Lücke? Jeder Satz passt nur einmal, und zwei der acht Sätze passen nirgends. In der Prüfung sind für die sechs Lücken 12 Minuten vorgesehen."
+    prompt: "Lücke 10: Für Familien mit zwei Autos war das lästig. ___ Einige von ihnen ließen sich von den Nachbarn versorgen, …"
+    options: &saetze
+      - "Nach langer Suche übernahm schließlich seine Tochter das Geschäft."
+      - "Für einen Umbau durch Fachfirmen reichte es trotzdem nicht."
+      - "Für die Älteren ohne Führerschein war es ein ernstes Problem."
+      - "Statt das Geld auszuzahlen, richteten die Mitglieder davon eine Ecke neben dem Eingang ein."
+      - "Nachmittags bleibt der Laden deshalb geschlossen."
+      - "Gefunden hat er niemanden, nicht einmal in der eigenen Familie."
+      - "Am Nachmittag und am Abend kommt der Laden ohne sie aus."
+      - "Genau so machten es nun auch die Obernhainer: Sie gründeten eine Genossenschaft."
+    correct: 2
+    explain:
+      en: "The next sentence begins with Einige von ihnen, so the gap must name a group of people who need help: the older ones without a driving licence. Für Familien … lästig and Für die Älteren … ein ernstes Problem are set against each other."
+      ru: "Следующее предложение начинается с Einige von ihnen, значит, в пропуске названа группа людей, которым нужна помощь: пожилые без водительских прав. Für Familien … lästig и Für die Älteren … ein ernstes Problem противопоставлены друг другу."
+      uk: "Наступне речення починається з Einige von ihnen, отже, у пропуску названо групу людей, яким потрібна допомога: літні мешканці без водійських прав. Für Familien … lästig і Für die Älteren … ein ernstes Problem протиставлені одне одному."
+      de: "Der nächste Satz beginnt mit Einige von ihnen. Also muss die Lücke eine Gruppe nennen, die Hilfe braucht: die Älteren ohne Führerschein. Für sie ist ein ernstes Problem, was für Familien mit zwei Autos nur lästig ist."
+  - id: teil2-luecke-11
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-dorfladen
+    instruction: *t2
+    prompt: "Lücke 11: Der Besitzer hatte jahrelang jemanden gesucht, der das Geschäft übernehmen würde. ___ Als er mit 71 Jahren zum letzten Mal die Tür abschloss, …"
+    options: *saetze
+    correct: 5
+    explain:
+      en: "Gefunden answers gesucht, and he is still the one who locks the door at 71. That is why the daughter cannot have taken over the shop, although the sentence with übernahm looks like a natural continuation."
+      ru: "Gefunden отвечает на gesucht, и в 71 год дверь по-прежнему запирает он сам. Поэтому дочь взять магазин не могла, хотя предложение с übernahm кажется естественным продолжением."
+      uk: "Gefunden відповідає на gesucht, і в 71 рік двері й далі замикає він сам. Тому донька перебрати крамницю не могла, хоча речення з übernahm здається природним продовженням."
+      de: "Gefunden antwortet auf gesucht, und mit 71 schließt er die Tür immer noch selbst ab. Die Tochter kann das Geschäft also nicht übernommen haben, auch wenn übernahm gut zu übernehmen zu passen scheint."
+  - id: teil2-luecke-12
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-dorfladen
+    instruction: *t2
+    prompt: "Lücke 12: Eine Lehrerin hatte gelesen, dass in anderen Dörfern die Bewohner selbst zu Besitzern geworden waren. ___ Wer mitmachen wollte, kaufte mindestens einen Anteil für 150 Euro; …"
+    options: *saetze
+    correct: 7
+    explain:
+      en: "Genau so points back to the other villages, and the shares for 150 euros in the next sentence only make sense once the cooperative (Genossenschaft) has been founded."
+      ru: "Genau so отсылает к другим деревням, а паи по 150 евро в следующем предложении понятны только после того, как основан кооператив (Genossenschaft)."
+      uk: "Genau so відсилає до інших сіл, а паї по 150 євро в наступному реченні зрозумілі лише після того, як засновано кооператив (Genossenschaft)."
+      de: "Genau so verweist auf die anderen Dörfer. Und die Anteile für 150 Euro versteht man erst, wenn vorher von der Genossenschaft die Rede war."
+  - id: teil2-luecke-13
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-dorfladen
+    instruction: *t2
+    prompt: "Lücke 13: … und es waren fast 60.000 Euro zusammengekommen. Das klingt nach viel. ___ Deshalb wurde an den Wochenenden selbst gearbeitet: …"
+    options: *saetze
+    correct: 1
+    explain:
+      en: "Between klingt nach viel and Deshalb wurde … selbst gearbeitet stands the reason: the money was not enough for professional firms. Trotzdem marks the contrast with viel."
+      ru: "Между klingt nach viel и Deshalb wurde … selbst gearbeitet должна стоять причина: на профессиональные фирмы денег не хватило. Trotzdem показывает противоречие с viel."
+      uk: "Між klingt nach viel і Deshalb wurde … selbst gearbeitet має стояти причина: на професійні фірми грошей не вистачило. Trotzdem показує суперечність із viel."
+      de: "Zwischen klingt nach viel und Deshalb wurde … selbst gearbeitet fehlt der Grund: Für Fachfirmen reichte das Geld nicht. Trotzdem drückt den Gegensatz zu viel aus."
+  - id: teil2-luecke-14
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-dorfladen
+    instruction: *t2
+    prompt: "Lücke 14: Zwei Frauen aus dem Dorf sind fest angestellt, sie arbeiten abwechselnd am Vormittag. ___ Dann öffnet man die Tür mit einer Karte, …"
+    options: *saetze
+    correct: 6
+    explain:
+      en: "Ohne sie refers to the two women, and Dann to the time without staff, when customers let themselves in with a card. If the shop were closed in the afternoon, nobody could open the door at that time (dann)."
+      ru: "Ohne sie относится к двум женщинам, а Dann — ко времени без персонала, когда покупатели открывают дверь картой. Если бы после обеда магазин был закрыт, в это время (dann) никто не мог бы открыть дверь."
+      uk: "Ohne sie стосується двох жінок, а Dann — часу без персоналу, коли покупці відчиняють двері карткою. Якби крамниця по обіді була зачинена, у цей час (dann) ніхто не міг би відчинити двері."
+      de: "Ohne sie bezieht sich auf die zwei Frauen und Dann auf die Zeit ohne Personal, in der man mit einer Karte hineinkommt. Wäre der Laden nachmittags geschlossen, könnte dann niemand die Tür öffnen."
+  - id: teil2-luecke-15
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-dorfladen
+    instruction: *t2
+    prompt: "Lücke 15: Im ersten Jahr machte die Genossenschaft Verlust, im zweiten blieben 1.800 Euro übrig. ___ Dort stehen jetzt drei Tische, …"
+    options: *saetze
+    correct: 3
+    explain:
+      en: "Dort needs a place, and only this sentence names one: the corner beside the entrance. Das Geld takes up the 1,800 euros. Fachfirmen also has to do with money, but it gives no place for the tables."
+      ru: "Для Dort нужно место, и его называет только это предложение: уголок у входа. Das Geld — это те самые 1800 евро. В предложении о Fachfirmen тоже говорится о деньгах, но места для столов в нём нет."
+      uk: "Для Dort потрібне місце, і його називає лише це речення: куточок біля входу. Das Geld — це ті самі 1800 євро. У реченні про Fachfirmen теж ідеться про гроші, але місця для столів у ньому немає."
+      de: "Dort braucht einen Ort, und nur dieser Satz nennt einen: die Ecke neben dem Eingang. Das Geld sind die 1.800 Euro. Auch der Satz mit den Fachfirmen handelt von Geld, aber einen Platz für Tische nennt er nicht."
+
+  # --- Teil 3: Zeitungsartikel, drei Möglichkeiten (12 Minuten) ---
+  - id: teil3-zweimal
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-wegewart
+    instruction: &t3
+      en: "Teil 3 · Read the newspaper article. Which answer is right? The questions follow the order of the text. The exam suggests 12 minutes for the six questions."
+      ru: "Teil 3 · Прочитайте газетную статью. Какой ответ правильный? Вопросы идут в том же порядке, что и текст. На экзамене на шесть вопросов советуют тратить 12 минут."
+      uk: "Teil 3 · Прочитайте газетну статтю. Яка відповідь правильна? Запитання йдуть у тому самому порядку, що й текст. На іспиті на шість запитань радять витрачати 12 хвилин."
+      de: "Teil 3 · Lies den Zeitungsartikel. Welche Antwort ist richtig? Die Fragen folgen der Reihenfolge des Textes. In der Prüfung sind für die sechs Fragen 12 Minuten vorgesehen."
+    prompt: "Thiele geht jeden Weg zweimal im Jahr, weil …"
+    options: ["er ihn bei jedem Wetter kennen will.", "die Zeichen aus beiden Richtungen sichtbar sein müssen.", "48 Kilometer an einem Tag nicht zu schaffen sind."]
+    correct: 1
+    explain:
+      en: "He walks einmal in jede Richtung, because a sign may be easy to see from below and hidden behind a branch from above. Bad weather is a test of the signs for him, not the reason for the second walk."
+      ru: "Он проходит путь einmal in jede Richtung: знак, хорошо видный снизу, сверху может оказаться за веткой. Плохая погода для него — проверка знаков, но не причина идти второй раз."
+      uk: "Він проходить шлях einmal in jede Richtung: знак, який добре видно знизу, згори може опинитися за гілкою. Погана погода для нього — перевірка знаків, а не причина йти вдруге."
+      de: "Er geht einmal in jede Richtung, denn ein Zeichen kann von unten gut zu sehen sein und von oben hinter einem Ast verschwinden. Am schlechten Wetter merkt er, ob ein Zeichen gut ist, aber deshalb geht er nicht zweimal."
+  - id: teil3-aerger
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-wegewart
+    instruction: *t3
+    prompt: "Was stört Thiele an seinem Ehrenamt am meisten?"
+    options: ["dass er für die Arbeit nicht bezahlt wird", "dass sich der Staat nicht um die Wege kümmert", "dass viele seine Aufgabe für reines Vergnügen halten"]
+    correct: 2
+    explain:
+      en: "Not being paid bothers him weniger als the idea that his work is a pleasant walk with a pot of paint. The state is mentioned only because many hikers wrongly think that it paints the signs."
+      ru: "Отсутствие оплаты беспокоит его weniger als представление, будто его работа — приятная прогулка с банкой краски. Государство упомянуто лишь потому, что многие ошибочно считают знаки его делом."
+      uk: "Брак оплати турбує його weniger als уявлення, ніби його робота — приємна прогулянка з банкою фарби. Державу згадано лише тому, що багато хто помилково вважає знаки її справою."
+      de: "Dass er kein Geld bekommt, stört ihn weniger als die Vorstellung, seine Arbeit sei ein gemütlicher Spaziergang mit Farbtopf. Der Staat kommt nur vor, weil viele Wanderer glauben, er sei für die Zeichen zuständig."
+  - id: teil3-erster-weg
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-wegewart
+    instruction: *t3
+    prompt: "Was hat Thiele bei seinem ersten Weg falsch gemacht?"
+    options: ["Er hat zu viele Zeichen gemalt.", "Er hat die Zeichen hinter den Kreuzungen vergessen.", "Er hat alte Zeichen mit der Drahtbürste entfernt."]
+    correct: 0
+    explain:
+      en: "Vor lauter Eifer he painted almost every second tree and then had to remove half of the signs. The wire brush was the consequence of the mistake, and the rule about crossings comes from the course before it."
+      ru: "Vor lauter Eifer он разрисовал почти каждое второе дерево и потом половину знаков счищал. Проволочная щётка — следствие ошибки, а правило о перекрёстках он узнал раньше, на курсе."
+      uk: "Vor lauter Eifer він розмалював майже кожне друге дерево і потім половину знаків зчищав. Дротяна щітка — наслідок помилки, а правило про перехрестя він дізнався раніше, на курсі."
+      de: "Vor lauter Eifer hat er fast jeden zweiten Baum bemalt und musste die Hälfte wieder entfernen. Die Drahtbürste war die Folge des Fehlers, und die Regel für Kreuzungen kannte er schon aus dem Kurs."
+  - id: teil3-technik
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-wegewart
+    instruction: *t3
+    prompt: "Wie denkt Thiele über das Handy beim Wandern?"
+    options: ["Er hält es im Wald für überflüssig.", "Er nutzt es selbst, sieht aber auch Nachteile.", "Er glaubt, dass es die Zeichen bald ersetzen wird."]
+    correct: 1
+    explain:
+      en: "He uses an app himself to report damage, but he has met people with a flat battery in the dark and people who hardly notice what they walk past. That the phone could replace the signs is other people's question, not his opinion."
+      ru: "Он сам сообщает о повреждениях через приложение, но встречал людей с разряженным телефоном в темноте и тех, кто почти не замечает, мимо чего идёт. О том, не заменит ли телефон знаки, спрашивают другие, сам он так не считает."
+      uk: "Він сам повідомляє про пошкодження через застосунок, але зустрічав людей із розрядженим телефоном у темряві й тих, хто майже не помічає, повз що йде. Чи не замінить телефон знаки, питають інші, сам він так не вважає."
+      de: "Er meldet Schäden selbst mit einer App. Aber er hat auch Leute mit leerem Akku im Dunkeln getroffen und Leute, die kaum merken, woran sie vorbeigehen. Ob das Handy die Zeichen ersetzt, fragen andere; er selbst glaubt das nicht."
+  - id: teil3-verein
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-wegewart
+    instruction: *t3
+    prompt: "Welches Problem hat der Verein?"
+    options: ["Er hat immer weniger Mitglieder.", "Junge Leute melden sich dort nicht.", "Kaum ein Mitglied betreut noch Wege."]
+    correct: 2
+    explain:
+      en: "Of 340 members only eleven still look after the paths. The number of members has been the same for years, and four young people did get in touch in spring, even if only one stayed."
+      ru: "Из 340 членов клуба за маршрутами следят только одиннадцать. Число членов уже много лет не меняется, а весной обратились четверо молодых людей, хотя осталась лишь одна студентка."
+      uk: "Із 340 членів клубу за маршрутами доглядають лише одинадцятеро. Кількість членів уже багато років не змінюється, а навесні звернулися четверо молодих людей, хоч залишилася тільки одна студентка."
+      de: "Von 340 Mitgliedern kümmern sich nur elf um die Wege. Die Zahl der Mitglieder bleibt seit Jahren gleich, und im Frühjahr haben sich vier junge Leute gemeldet, auch wenn nur eine geblieben ist."
+  - id: teil3-aenderung
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-wegewart
+    instruction: *t3
+    prompt: "Was meint Thiele zur Idee, die Gebiete zu teilen?"
+    options: ["Er ist dafür, damit es auch später noch Helfer gibt.", "Er ist dagegen, weil er sein Gebiet behalten möchte.", "Er macht mit, hätte aber lieber alles beim Alten gelassen."]
+    correct: 0
+    explain:
+      en: "He was the first to agree, and he gives his reason: better ten people with a small part each than one with everything and nobody after him. It was the club that used to refuse such small parts, not he."
+      ru: "Он согласился первым и объясняет почему: пусть лучше у десяти человек будет по небольшому участку, чем у одного всё, а после него никого. От маленьких участков раньше отказывался клуб, а не он."
+      uk: "Він погодився першим і пояснює чому: краще хай десятеро людей матимуть по невеликій ділянці, ніж один матиме все, а після нього нікого. Від малих ділянок раніше відмовлявся клуб, а не він."
+      de: "Er hat als Erster zugestimmt und nennt den Grund: lieber zehn Leute mit je einem kleinen Stück als einer mit allem und nach ihm keiner mehr. Kleine Stücke hat früher der Verein abgelehnt, nicht er."
+
+  # --- Teil 4: acht Äußerungen, sechs Überschriften; a ist das Beispiel, eine bleibt übrig (12 Minuten) ---
+  - id: teil4-durchsetzen
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-meinungen
+    instruction: &t4
+      en: "Teil 4 · Readers answer the question whether private fireworks on New Year's Eve should be banned. Which statement does the heading fit? Statement a is the example, and one statement is left over. The exam suggests 12 minutes for the six headings."
+      ru: "Teil 4 · Читатели отвечают на вопрос, нужно ли запретить частный фейерверк в новогоднюю ночь. К какому высказыванию подходит заголовок? Высказывание a — пример, одно высказывание останется лишним. На экзамене на шесть заголовков советуют тратить 12 минут."
+      uk: "Teil 4 · Читачі відповідають на запитання, чи треба заборонити приватні феєрверки в новорічну ніч. До якого висловлювання пасує заголовок? Висловлювання a — приклад, одне висловлювання залишиться зайвим. На іспиті на шість заголовків радять витрачати 12 хвилин."
+      de: "Teil 4 · Leser antworten auf die Frage, ob privates Feuerwerk an Silvester verboten werden soll. Zu welcher Äußerung passt die Überschrift? Äußerung a ist das Beispiel, eine Äußerung bleibt übrig. In der Prüfung sind für die sechs Überschriften 12 Minuten vorgesehen."
+    prompt: "„Verbieten kann man viel, durchsetzen wenig“"
+    options: &aeusserungen ["Äußerung b", "Äußerung c", "Äußerung d", "Äußerung e", "Äußerung f", "Äußerung g", "Äußerung h"]
+    correct: 4
+    explain:
+      en: "In f there already is a ban, but at midnight there are bangs as always, and two patrol cars cannot control a whole town centre. In c the writer is against rules as such; whether they work is not her subject."
+      ru: "В f запрет уже есть, но в полночь грохочет как всегда, а две патрульные машины не могут следить за всем центром. Гизела (c) против самих правил, а о том, соблюдают ли их, она не говорит."
+      uk: "У f заборона вже є, але опівночі гримить, як завжди, а дві патрульні машини не можуть стежити за всім центром. Гізела (c) проти самих правил, а про те, чи їх дотримуються, вона не говорить."
+      de: "Bei f gibt es schon ein Verbot, aber um Mitternacht knallt es wie immer, und zwei Streifenwagen reichen nicht für die Innenstadt. In c geht es gegen Regeln überhaupt, nicht darum, ob man sie kontrollieren kann."
+  - id: teil4-gemeinsam
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-meinungen
+    instruction: *t4
+    prompt: "„Lieber einmal zusammen als jeder für sich“"
+    options: *aeusserungen
+    correct: 0
+    explain:
+      en: "Tarek, in b, wants what he knows from another town: everyone meets by the river and experts light the rockets. In h people would also do something together, but there the point is to spend the money on something else."
+      ru: "Тарек (b) хочет того же, что видел в другом городке: все встречаются у реки, а ракеты запускают специалисты. В h люди тоже действовали бы вместе, но там речь о том, чтобы потратить деньги на другое."
+      uk: "Тарек (b) хоче того самого, що бачив в іншому містечку: усі зустрічаються біля річки, а ракети запускають фахівці. У h люди теж діяли б разом, але там ідеться про те, щоб витратити гроші на інше."
+      de: "Tarek (b) wünscht sich, was er aus einem anderen Ort kennt: Alle treffen sich am Fluss, und Fachleute zünden die Raketen. Auch in h würden die Leute etwas gemeinsam tun, aber da geht es darum, das Geld anders auszugeben."
+  - id: teil4-selbst-entscheiden
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-meinungen
+    instruction: *t4
+    prompt: "„Das kann jeder selbst entscheiden“"
+    options: *aeusserungen
+    correct: 1
+    explain:
+      en: "Gisela, in c, does not like the noise herself, but adults know what they are doing, and the state need not look after everything. In e and h the writers do not want a ban either, but each of them demands or suggests something."
+      ru: "Гизела (c) сама не любит шум, но считает, что взрослые знают, что делают, а государство не должно заботиться обо всём. Авторы e и h тоже не хотят запрета, но каждый из них чего-то требует или что-то предлагает."
+      uk: "Гізела (c) сама не любить шуму, але вважає, що дорослі знають, що роблять, а держава не має дбати про все. Автори e та h теж не хочуть заборони, але кожен із них чогось вимагає або щось пропонує."
+      de: "Gisela (c) mag den Lärm selbst nicht, aber Erwachsene wissen, was sie tun, und der Staat muss sich nicht um alles kümmern. Auch in e und h will niemand ein Verbot, dort wird aber etwas verlangt oder vorgeschlagen."
+  - id: teil4-spende
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-meinungen
+    instruction: *t4
+    prompt: "„Damit könnte man Sinnvolleres anfangen“"
+    options: *aeusserungen
+    correct: 6
+    explain:
+      en: "In h 300 euros turn into smoke while a family in the same house cannot afford a washing machine; the writer would rather put the money into a shared fund. In g money matters too, but that writer lives on the sales."
+      ru: "В h 300 евро превращаются в дым, а семья в том же доме не может купить стиральную машину; автор лучше сложил бы эти деньги в общую кассу. В g тоже важны деньги, но хозяйка магазина на этой продаже зарабатывает."
+      uk: "У h 300 євро перетворюються на дим, а родина в тому самому будинку не може купити пральну машину; автор краще склав би ці гроші в спільну касу. У g гроші теж важливі, але власниця крамниці на цьому продажу заробляє."
+      de: "In h werden 300 Euro zu Rauch, während sich eine Familie im selben Haus keine Waschmaschine leisten kann. Der Schreiber würde das Geld lieber in eine gemeinsame Kasse legen. Auch in g geht es um Geld, aber die Ladenbesitzerin verdient am Verkauf."
+  - id: teil4-helfer
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-meinungen
+    instruction: *t4
+    prompt: "„Eine Nachtschicht, die sich vermeiden ließe“"
+    options: *aeusserungen
+    correct: 2
+    explain:
+      en: "Milan, in d, is a nurse and treats burnt hands and injured eyes from midnight to four; das alles müsste nicht sein. The police in f are on duty that night too, but that text asks for no less work, only for rules that are kept."
+      ru: "Милан (d) — медбрат, с полуночи до четырёх к нему привозят людей с ожогами рук и травмами глаз; das alles müsste nicht sein. В f той же ночью дежурит полиция, но автор пишет о правилах, которые никто не соблюдает, а не о лишней работе."
+      uk: "Мілан (d) — медбрат, від півночі до четвертої до них привозять людей з опіками рук і травмами очей; das alles müsste nicht sein. У f тієї ж ночі чергує поліція, але автор пише про правила, яких ніхто не дотримується, а не про зайву роботу."
+      de: "Milan (d) ist Krankenpfleger und versorgt zwischen Mitternacht und vier Uhr verbrannte Hände und verletzte Augen. Das alles müsste nicht sein, schreibt er. Auch in f ist jemand im Dienst, die Polizei, aber dort geht es um eine Regel, die nicht funktioniert."
+  - id: teil4-aufraeumen
+    type: mc
+    target_mode: reading
+    outcomes: [bericht-verstehen]
+    stimulus: b2/pruefung-b2-1-meinungen
+    instruction: *t4
+    prompt: "„Erst knallen, dann kehren“"
+    options: *aeusserungen
+    correct: 3
+    explain:
+      en: "Nadine, in e, would allow fireworks if everyone came out with a broom (Besen) the next morning; kehren means to sweep. All the others write about the night itself or about money, not about what is left lying around."
+      ru: "Надин (e) согласна на фейерверк, если наутро каждый выйдет с метлой (Besen); kehren значит «подметать». Остальные пишут о самой ночи или о деньгах, а не о том, что остаётся лежать на земле."
+      uk: "Надін (e) згодна на феєрверки, якщо вранці кожен вийде з мітлою (Besen); kehren означає «підмітати». Решта пишуть про саму ніч або про гроші, а не про те, що лишається лежати на землі."
+      de: "Nadine (e) hat nichts gegen Feuerwerk, wenn am nächsten Morgen alle mit Besen und Eimer kommen; kehren heißt, mit dem Besen sauber zu machen. Die anderen schreiben über die Nacht selbst oder über Geld, nicht über den Müll."
+
+  # --- Teil 5: Hallenordnung, drei Paragrafen, acht Überschriften; eine ist das Beispiel (6 Minuten) ---
+  - id: teil5-paragraf-2
+    type: mc
+    target_mode: reading
+    outcomes: [pflichten-verstehen]
+    stimulus: b2/pruefung-b2-1-hallenordnung
+    instruction: &t5
+      en: "Teil 5 · You want to go to a climbing hall and read its rules. Which heading from the table of contents fits the paragraph? Four headings are not needed. The heading Geltungsbereich belongs to § 1, the example. The exam suggests 6 minutes for the three paragraphs."
+      ru: "Teil 5 · Вы собираетесь на скалодром и читаете его правила. Какой заголовок из оглавления подходит к параграфу? Четыре заголовка лишние. Заголовок Geltungsbereich относится к § 1, это пример. На экзамене на три параграфа советуют тратить 6 минут."
+      uk: "Teil 5 · Ви збираєтеся на скеледром і читаєте його правила. Який заголовок зі змісту пасує до параграфа? Чотири заголовки зайві. Заголовок Geltungsbereich стосується § 1, це приклад. На іспиті на три параграфи радять витрачати 6 хвилин."
+      de: "Teil 5 · Du willst in eine Kletterhalle gehen und liest die Hallenordnung. Welche Überschrift aus dem Inhaltsverzeichnis passt zu dem Paragrafen? Vier Überschriften werden nicht gebraucht. Die Überschrift Geltungsbereich gehört zu § 1, dem Beispiel. In der Prüfung sind für die drei Paragrafen 6 Minuten vorgesehen."
+    prompt: "Welche Überschrift passt zu § 2?"
+    options: &ueberschriften ["Eintrittspreise und Erstattung", "Folgen von Regelverstößen", "Ausleihe von Material", "Klettern von Minderjährigen", "Haftung bei Unfällen", "Aufbewahrung persönlicher Gegenstände", "Anmeldung von Gruppen"]
+    correct: 3
+    explain:
+      en: "The whole paragraph is about visitors under 18: under 14 only with an adult, from 14 with a declaration from the parents. Groups appear only in the last sentence, and it says how many adults must come along, not how to register."
+      ru: "Весь параграф о посетителях младше 18: до 14 лет только со взрослым, с 14 — с заявлением родителей. Группы появляются лишь в последнем предложении, и речь там о числе сопровождающих, а не о записи."
+      uk: "Увесь параграф про відвідувачів, молодших за 18: до 14 років лише з дорослим, від 14 — із заявою батьків. Групи з'являються тільки в останньому реченні, і йдеться там про кількість супровідників, а не про запис."
+      de: "Der ganze Paragraf handelt von Gästen unter 18: bis 13 nur mit einer erwachsenen Begleitperson, ab 14 mit einer Erklärung der Eltern. Gruppen kommen erst im letzten Satz vor, und dort geht es um Aufsichtspersonen, nicht um die Anmeldung."
+  - id: teil5-paragraf-3
+    type: mc
+    target_mode: reading
+    outcomes: [pflichten-verstehen]
+    stimulus: b2/pruefung-b2-1-hallenordnung
+    instruction: *t5
+    prompt: "Welche Überschrift passt zu § 3?"
+    options: *ueberschriften
+    correct: 5
+    explain:
+      en: "Bags, jackets and shoes have to be locked away, and what is left behind is kept for four weeks. A lock can be borrowed, but it is only for the locker and not climbing equipment. Haftet nicht refers to lost things, not to accidents."
+      ru: "Сумки, куртки и обувь нужно запирать в шкафу, а забытое хранят четыре недели. Замок можно взять под залог, но он нужен для шкафа, это не снаряжение. Haftet nicht относится к пропавшим вещам, а не к несчастным случаям."
+      uk: "Сумки, куртки й взуття треба замикати в шафі, а забуте зберігають чотири тижні. Замок можна взяти під заставу, але він потрібен для шафи, це не спорядження. Haftet nicht стосується зниклих речей, а не нещасних випадків."
+      de: "Taschen, Jacken und Schuhe muss man einschließen, und was liegen bleibt, wird vier Wochen aufgehoben. Leihen kann man nur das Schloss für den Schrank, kein Material zum Klettern. Haftet nicht bezieht sich auf verlorene Dinge, nicht auf Unfälle."
+  - id: teil5-paragraf-4
+    type: mc
+    target_mode: reading
+    outcomes: [pflichten-verstehen]
+    stimulus: b2/pruefung-b2-1-hallenordnung
+    instruction: *t5
+    prompt: "Welche Überschrift passt zu § 4?"
+    options: *ueberschriften
+    correct: 1
+    explain:
+      en: "Whoever endangers others or ignores the staff has to leave, and after repeated cases may be kept out for up to twelve months. The money that is not paid back is one of these consequences; the paragraph names no prices."
+      ru: "Кто подвергает опасности других или не слушает персонал, должен уйти, а при повторении ему могут запретить вход на срок до двенадцати месяцев. Невозврат денег — одно из этих последствий, цен в параграфе нет."
+      uk: "Хто наражає на небезпеку інших або не слухає персонал, мусить піти, а в разі повторення йому можуть заборонити вхід на строк до дванадцяти місяців. Неповернення грошей — один із цих наслідків, цін у параграфі немає."
+      de: "Wer andere gefährdet oder nicht auf das Personal hört, muss gehen und darf, wenn es wieder vorkommt, bis zu zwölf Monate nicht kommen. Dass man kein Geld zurückbekommt, ist nur eine dieser Folgen; Preise nennt der Paragraf nicht."
