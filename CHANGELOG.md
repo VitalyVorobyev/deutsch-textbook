@@ -144,7 +144,8 @@ GitHub Release notes.
 - **A diagram for *ein paar*, *wenige* and *wenig*** in *Einkaufen & Reklamation*: start from the
   noun — pieces or an amount — then choose by what you want to say.
 
-- **Small things:** German words in explanations are in italics instead of between asterisks; on
+- **Small things:** two A2 recordings, a house rule and an order in a restaurant, are now spoken at
+  the A2 pace; German words in explanations are in italics instead of between asterisks; on
   phones the light/dark switch is in the menu; in the profile menu, the note on how new cards add to
   later reviews is behind a **?** next to *Neue Karten pro Tag*.
 

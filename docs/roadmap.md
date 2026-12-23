@@ -37,7 +37,7 @@ still read, and a miss still opens revision work.
 The work is done by the team in [`team.md`](team.md). Each step below is one pull request or a short
 row of them, and each leaves `main` complete. A finished step is deleted here; `git log` keeps it.
 
-### Now: repair, then complete
+### Now
 
 1. **Production.** Selection and recognition hold; building a German sentence around a taught
    structure does not (`bun run progress:audit --profile vitaly`, the `translate` score and the
