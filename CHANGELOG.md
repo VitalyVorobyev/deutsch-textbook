@@ -11,6 +11,10 @@ GitHub Release notes.
 
 ## [Unreleased]
 
+### Changed
+
+- Security updates of the libraries behind the desktop apps.
+
 ## [0.8.0] — 2026-12-23
 
 ### Added
