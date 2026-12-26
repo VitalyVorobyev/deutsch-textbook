@@ -283,6 +283,7 @@ export async function ship(
           ? `#${number} is open already; its title and body stay as they are.`
           : `Opened #${number}.`,
       );
+      ops.log(`Waiting for the checks on ${head}.`);
       const problems = pullRequestGateProblems(await waitForCi(ops, number, head));
       if (problems.length) throw new Stop(`#${number} is not merged: ${problems.join('; ')}.`);
 
@@ -385,7 +386,7 @@ export function deleteBranch(git: Git, branch: string, head: string): void {
   git('push', `--force-with-lease=${target}:${head}`, 'origin', `:${target}`);
 }
 
-function realOps(): ShipOps {
+export function realOps(): ShipOps {
   const root = join(import.meta.dir, '..');
   const git = gitIn(root);
   const checkout = dirname(git('rev-parse', '--path-format=absolute', '--git-common-dir'));
