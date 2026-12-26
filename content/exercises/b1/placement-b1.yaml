@@ -127,6 +127,28 @@ items:
     key_tokens: ["der", "Wohnung"]
     explain: { en: 'The Genitiv answers wessen? and comes after the noun it belongs to: die Lage der neuen Wohnung. The feminine article is der, and the noun itself does not change. Masculine and neuter nouns have an ending: des Hauses.', ru: 'Genitiv стоит после того слова, к которому относится: die Lage der neuen Wohnung. Артикль женского рода — der, само существительное не меняется. У слов мужского и среднего рода появляется окончание: des Hauses. В разговоре говорят и die Lage von der neuen Wohnung.', uk: 'Genitiv стоїть після того слова, якого стосується: die Lage der neuen Wohnung. Артикль жіночого роду — der, сам іменник не змінюється. У слів чоловічого та середнього роду з''являється закінчення: des Hauses. У розмові кажуть і die Lage von der neuen Wohnung.', de: "Der Genitiv antwortet auf die Frage „Wessen?“ und steht nach dem Nomen, zu dem er gehört: „die Lage der neuen Wohnung“. Bei femininen Nomen heißt der Artikel „der“, und das Nomen ändert sich nicht. Maskuline und neutrale Nomen haben eine Endung: „des Hauses“." }
 
+  # --- vorsilben-bedeutung ---
+  - id: vorsilben-termin-absagen
+    outcomes: [vorsilben-waehlen]
+    type: translate
+    focus: vorsilbe-bedeutung
+    instruction: { en: "Use sagen with a prefix.", ru: "Используйте sagen с приставкой.", uk: "Використайте sagen із префіксом.", de: "Verwende „sagen“ mit einer Vorsilbe." }
+    prompt_en: "Unfortunately I have to cancel the appointment."
+    prompt_ru: "К сожалению, мне нужно отменить встречу."
+    prompt_uk: "На жаль, мені треба скасувати зустріч."
+    answer: "Leider muss ich den Termin absagen."
+    accept: ["Ich muss den Termin leider absagen.", "Ich muss leider den Termin absagen.", "Den Termin muss ich leider absagen.", "Leider muss ich das Treffen absagen.", "Ich muss das Treffen leider absagen.", "Ich muss leider das Treffen absagen.", "Leider muss ich die Verabredung absagen.", "Ich muss die Verabredung leider absagen.", "Ich muss leider die Verabredung absagen.", "Das Treffen muss ich leider absagen.", "Die Verabredung muss ich leider absagen."]
+    key_tokens: ["absagen"]
+    explain: { en: 'To call off something that was planned is absagen. Zusagen is the opposite: you say that you will come. After muss the verb stays in one piece.', ru: 'Отменить запланированное — absagen. Zusagen — наоборот, подтвердить, что вы придёте. После muss глагол не разделяется.', uk: 'Скасувати заплановане — absagen. Zusagen — навпаки, підтвердити, що ви прийдете. Після muss дієслово не розділяється.', de: "Etwas Geplantes soll nicht stattfinden: „absagen“. „Zusagen“ ist das Gegenteil, man sagt Ja. Nach „muss“ bleibt das Verb zusammen." }
+
+  - id: vorsilben-wasser-abdrehen
+    outcomes: [vorsilben-erschliessen]
+    type: cloze
+    focus: vorsilbe-bedeutung
+    instruction: { en: "Work out abdrehen and complete the second sentence so that both mean the same.", ru: "Догадайтесь, что значит abdrehen, и дополните второе предложение, чтобы смысл был тот же.", uk: "Здогадайтеся, що означає abdrehen, і доповніть друге речення, щоб зміст був той самий.", de: "Erschließ „abdrehen“ und ergänze den zweiten Satz. Beide Sätze sollen dasselbe bedeuten." }
+    text: "„Drehen Sie nach dem Duschen bitte das Wasser ab.“ Das heißt: Machen Sie das Wasser wieder {{aus|zu}}."
+    explain: { en: 'You turn the tap until no more water comes. With machen that is ausmachen, and zumachen is said as well. Drehen is "to turn", and after a shower only one direction makes sense.', ru: 'Кран поворачивают, пока вода не перестанет течь. С machen это ausmachen, говорят и zumachen. Drehen — «крутить, поворачивать», а после душа смысл имеет только одно направление.', uk: 'Кран крутять, поки вода не перестане текти. З machen це ausmachen, кажуть і zumachen. Drehen — «крутити, повертати», а після душу сенс має лише один напрямок.', de: "Man dreht, bis kein Wasser mehr kommt. Mit „machen“ sagt man „ausmachen“ oder auch „zumachen“. Nach dem Duschen ergibt nur das einen Sinn." }
+
   # --- gesundheit-wohlbefinden ---
   - id: gesundheit-reflexiv-uebersetzen
     outcomes: [gewohnheiten-beschreiben]

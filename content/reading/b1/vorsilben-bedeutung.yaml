@@ -1,0 +1,88 @@
+# An intensive reading whose unknown verbs are all prefix verbs over known bases: ausräumen,
+# aufbauen, zuklappen, einsetzen, nachgeben. They are left without a gloss, because working
+# them out is the task; the glosses help with the other words. Each question can be settled
+# from the sentence around the verb, and one of them only by dropping the first guess.
+topic: vorsilben-bedeutung
+kind: intensive
+title_de: "Eine Lampe vom Flohmarkt"
+text:
+  - >-
+    Letzten Sommer räumte ich endlich meinen Keller aus. Am Abend war er leer,
+    und im Flur standen acht Kisten. Für den
+    [[Müll::rubbish::мусор::сміття]] waren die Sachen
+    [[zu schade::too good (to throw away)::слишком хороши (чтобы выбросить)::надто гарні (щоб викинути)]],
+    also meldete ich mich für den
+    [[Flohmarkt::flea market::блошиный рынок::блошиний ринок]] am Rathaus an.
+    Um sechs Uhr morgens war ich da. Neben mir bauten zwei Studenten schon
+    ihren Tisch auf.
+  - >-
+    Eine ältere Frau nahm eine kleine Lampe in die Hand und sah sie lange an.
+    „[[Geht::(here) works::(здесь) работает::(тут) працює]] die noch?“ Das wusste
+    ich leider nicht, denn ich hatte keine Batterien
+    [[dabei::with me::с собой::із собою]]. Sie stellte die Lampe wieder hin und
+    ging weiter.
+  - >-
+    Gegen Mittag klappte ich meine Kisten schon zu, da stand die Frau plötzlich
+    wieder vor mir. Sie hatte im Supermarkt Batterien gekauft, setzte sie ein und
+    [[drückte::pressed::нажала::натиснула]] auf den Knopf: Es wurde hell. „Fünf
+    Euro“, sagte sie. Ich [[wollte::(here) was asking::(здесь) просил::(тут) просив]]
+    eigentlich acht. Aber sie war
+    [[extra::specially::специально::спеціально]] noch einmal gekommen, und so gab
+    ich nach. Jetzt steht die Lampe bei ihr in der Küche.
+questions:
+  - id: frage-keller
+    outcomes: [vorsilben-erschliessen]
+    type: mc
+    prompt: "Was machte die Person im Sommer mit dem Keller?"
+    options:
+      - "Sie stellte dort alles ordentlich ins Regal."
+      - "Sie holte dort alle Sachen heraus."
+      - "Sie brachte acht Kisten in den Keller."
+    correct: 1
+    translation:
+      en: "What did the person do with the cellar in summer?"
+      ru: "Что рассказчик сделал летом с подвалом?"
+      uk: "Що оповідач зробив улітку з підвалом?"
+    explain:
+      en: "Ausräumen is not aufräumen. With aus the things come out, and the next sentence confirms it: the cellar was empty and the boxes were in the hall. After aufräumen the things would still be there, only tidy."
+      ru: "Ausräumen — не то же самое, что aufräumen. С aus вещи оказываются снаружи, и следующее предложение это подтверждает: подвал пустой, коробки стоят в коридоре. После aufräumen вещи остались бы на месте, просто в порядке."
+      uk: "Ausräumen — не те саме, що aufräumen. З aus речі опиняються зовні, і наступне речення це підтверджує: підвал порожній, коробки стоять у коридорі. Після aufräumen речі лишилися б на місці, просто в порядку."
+      de: "„Ausräumen“ ist nicht „aufräumen“. Mit „aus“ kommen die Sachen heraus, und der nächste Satz bestätigt das: Der Keller war leer, und die Kisten standen im Flur. Nach dem Aufräumen wären die Sachen noch da, nur ordentlich."
+
+  - id: frage-mittag
+    outcomes: [vorsilben-erschliessen]
+    type: mc
+    prompt: "Was wollte die Person gegen Mittag gerade tun?"
+    options:
+      - "noch mehr Sachen auf den Tisch stellen"
+      - "im Supermarkt etwas zu essen kaufen"
+      - "mit dem Verkaufen aufhören"
+    correct: 2
+    translation:
+      en: "What was the person about to do around midday?"
+      ru: "Что рассказчик как раз собирался сделать около полудня?"
+      uk: "Що оповідач саме збирався зробити близько полудня?"
+    explain:
+      en: "Zu means \"shut\", as in zumachen: the lids of the boxes go down. Somebody who shuts the boxes at a flea market does not want to sell any more. It was the woman who had been to the supermarket."
+      ru: "Zu здесь «закрыто», как в zumachen: рассказчик закрывает коробки. Кто на блошином рынке закрывает коробки, тот продавать больше не собирается. А в супермаркете была женщина."
+      uk: "Zu тут «закрито», як у zumachen: оповідач закриває коробки. Хто на блошиному ринку закриває коробки, той продавати більше не збирається. А в супермаркеті була жінка."
+      de: "„Zu“ heißt hier „geschlossen“, wie bei „zumachen“. Wer auf dem Flohmarkt seine Kisten schließt, will nichts mehr verkaufen. Im Supermarkt war die Frau, nicht die Person, die erzählt."
+
+  - id: frage-preis
+    outcomes: [vorsilben-erschliessen]
+    type: mc
+    prompt: "Die Person „gab nach“. Was bedeutet das hier?"
+    options:
+      - "Sie verkaufte die Lampe für fünf Euro."
+      - "Sie gab der Frau die Lampe erst später."
+      - "Sie bekam am Ende doch acht Euro."
+    correct: 0
+    translation:
+      en: "The person „gab nach“. What does that mean here?"
+      ru: "Рассказчик „gab nach“. Что это здесь значит?"
+      uk: "Оповідач „gab nach“. Що це тут означає?"
+    explain:
+      en: "The parts suggest \"to give afterwards\", but the sentence is about the price: she says five, he wanted eight, but she had come back specially, and now the lamp is in her kitchen. Nachgeben means \"to give in\". This is a verb to look up and learn as a whole."
+      ru: "Части подсказывают «дать потом», но речь о цене: она говорит «пять», он хотел восемь, но она специально пришла ещё раз, и теперь лампа стоит у неё на кухне. Nachgeben — «уступить». Такой глагол стоит посмотреть в словаре и выучить целиком."
+      uk: "Частини підказують «дати потім», але йдеться про ціну: вона каже «п'ять», він хотів вісім, але вона спеціально прийшла ще раз, і тепер лампа стоїть у неї на кухні. Nachgeben — «поступитися». Таке дієслово варто подивитися в словнику й вивчити цілком."
+      de: "Die Teile klingen wie „danach geben“. Es geht aber um den Preis: Die Frau sagt fünf, die Person wollte acht. Aber die Frau ist extra noch einmal gekommen, und jetzt steht die Lampe in ihrer Küche. „Nachgeben“ heißt: am Ende doch Ja sagen. Dieses Verb lernst du als ganzes Wort."

@@ -157,7 +157,7 @@ ledger stays the approval source of truth, and a pass never writes an `owner-rev
 | --- | ---: | --- |
 | A1 | 13 | complete |
 | A2 | 25 | complete |
-| B1 | 20 | complete |
+| B1 | 21 | complete |
 
 The B2 units were each reviewed independently before shipping.
 

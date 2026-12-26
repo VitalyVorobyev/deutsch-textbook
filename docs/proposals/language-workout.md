@@ -65,4 +65,8 @@ Counts are `bun run muster:coverage`.
 - **Statistics per skill.** *Fortschritt* counts vocabulary cards and leaves pattern cards out
   (`src/pages/progress.astro`); only `progress:audit` reports them. Whether a line per pattern kind
   helps the learner decide anything is unproven.
-- **Word formation as cards.** Deferred until a unit's evidence shows derived forms failing.
+- **Word formation as cards.** Deferred until a unit's evidence shows derived forms failing. For
+  separable prefixes the evidence is the production probe of the B1 topic `vorsilben-bedeutung`
+  (`probe-vorsilben-bedeutung`), asked 2, 7 and 21 days after the topic work. If two of the three
+  answers fail, the next step is an ADR for a Muster kind that asks for the prefix; if they hold,
+  the topic and the Wortnetz notes on the cards are enough.
