@@ -7,7 +7,7 @@ import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { getCurriculum } from '@da/content/curriculum';
-import { contractedB2Units } from '@da/content/unit-contract';
+import { b2UnitsBeyondContract, contractedB2Units } from '@da/content/unit-contract';
 
 const about = readFileSync(join(import.meta.dir, '../src/pages/about.astro'), 'utf8');
 const cards = about.match(/<article[\s\S]*?<\/article>/g)!;
@@ -15,8 +15,8 @@ const card = cards.find((text) => /<h3[^>]*>\s*B2 —/.test(text));
 const { units, nodes } = getCurriculum();
 const live = units.filter((unit) => unit.level === 'B2').map((unit) => unit.id);
 
-test('every B2 unit the contract names is published, and no other', () => {
-  const planned = contractedB2Units().map((unit) => unit.id);
+test('every B2 unit the contract document names is published, and no other', () => {
+  const planned = [...contractedB2Units(), ...b2UnitsBeyondContract()].map((unit) => unit.id);
   expect(new Set(planned).size).toBe(planned.length);
   expect([...live].sort()).toEqual([...planned].sort());
 });

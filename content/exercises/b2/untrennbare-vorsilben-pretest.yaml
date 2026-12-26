@@ -1,0 +1,67 @@
+# Pretest: three guesses before the article, one per competence of the topic — the meaning of an
+# unknown ver- verb, the construction of a be- verb, the noun that belongs to a verb. Diagnostic
+# generation only: untagged, never weakness evidence.
+topic: untrennbare-vorsilben
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — dreimal raten"
+items:
+  - id: pre-mc-verwaehlt
+    outcomes: [praefixverb-erschliessen]
+    type: mc
+    prompt: "Am Telefon: „Entschuldigung, ich habe mich verwählt.“ Was ist passiert?"
+    options:
+      - "Die Person hat dieselbe Nummer noch einmal gewählt."
+      - "Die Person hat die falsche Nummer gewählt."
+      - "Die Person hat zu früh aufgelegt."
+    correct: 1
+    translation:
+      en: "On the phone: „Entschuldigung, ich habe mich verwählt.“ What happened?"
+      ru: "По телефону: „Entschuldigung, ich habe mich verwählt.“ Что произошло?"
+      uk: "Телефоном: „Entschuldigung, ich habe mich verwählt.“ Що сталося?"
+    explain:
+      en: "Eine Nummer wählen is \"to dial a number\". Ver- together with sich often says that something went wrong: a wrong number. The apology points the same way."
+      ru: "Eine Nummer wählen — «набирать номер». Ver- вместе с sich часто говорит, что что-то пошло не так: номер набран неверно. На это указывает и извинение."
+      uk: "Eine Nummer wählen — «набирати номер». Ver- разом із sich часто каже, що щось пішло не так: номер набрано неправильно. На це вказує і вибачення."
+      de: "Man wählt eine Nummer. Ver- zusammen mit sich zeigt oft, dass etwas falsch war: die falsche Nummer. Dazu passt auch die Entschuldigung."
+
+  - id: pre-cloze-besprechen
+    outcomes: [untrennbare-verben-verwenden]
+    type: cloze
+    instruction:
+      en: "Which article is missing after besprechen? Compare the two sentences."
+      ru: "Какого артикля не хватает при besprechen? Сравните два предложения."
+      uk: "Якого артикля бракує при besprechen? Порівняйте два речення."
+      de: "Welcher Artikel fehlt bei besprechen? Vergleich die beiden Sätze."
+    text: "Wir sprechen morgen über den neuen Kollegen und über das Fest. Können wir {{das|dieses|unser}} Fest nicht schon heute besprechen?"
+    translation:
+      en: "Tomorrow we are going to talk about the new colleague and about the party. Can't we discuss the party today?"
+      ru: "Завтра мы поговорим о новом коллеге и о празднике. Нельзя ли обсудить праздник уже сегодня?"
+      uk: "Завтра ми поговоримо про нового колегу і про свято. Чи не можна обговорити свято вже сьогодні?"
+    explain:
+      en: "Sprechen needs über, besprechen does not: das Fest besprechen. Be- often makes a direct object in the accusative."
+      ru: "При sprechen нужен предлог über, при besprechen — нет: das Fest besprechen. С be- часто появляется прямое дополнение в винительном падеже."
+      uk: "При sprechen потрібен прийменник über, при besprechen — ні: das Fest besprechen. З be- часто з'являється прямий додаток у знахідному відмінку."
+      de: "Bei sprechen steht über, bei besprechen nicht: das Fest besprechen. Verben mit be- haben oft ein Akkusativobjekt."
+
+  - id: pre-cloze-erlebnis
+    outcomes: [nomen-zum-verb-bilden]
+    type: cloze
+    instruction:
+      en: "Which noun belongs to the verb in brackets?"
+      ru: "Какое существительное относится к глаголу в скобках?"
+      uk: "Який іменник належить до дієслова в дужках?"
+      de: "Welches Nomen gehört zu dem Verb in der Klammer?"
+    text: "Der Flug im Ballon war ein tolles {{Erlebnis}} (erleben)."
+    translation:
+      en: "The balloon flight was a great experience."
+      ru: "Полёт на воздушном шаре был потрясающим впечатлением."
+      uk: "Політ на повітряній кулі був чудовим враженням."
+    explain:
+      en: "Not every verb makes its noun with -ung. The noun for erleben is das Erlebnis, something special that you have experienced."
+      ru: "Не каждый глагол образует существительное с -ung. К erleben относится das Erlebnis — «яркое событие, впечатление»."
+      uk: "Не кожне дієслово утворює іменник з -ung. До erleben належить das Erlebnis — «яскрава подія, враження»."
+      de: "Nicht jedes Verb hat ein Nomen mit -ung. Zu erleben gehört das Erlebnis: etwas Besonderes, was man erlebt hat."

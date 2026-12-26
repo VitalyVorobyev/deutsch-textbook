@@ -13,8 +13,23 @@ export interface ContractedUnit {
   title_de: string;
 }
 
+const readContract = (root: string) => readFileSync(join(root, 'docs/curriculum/b1-b2.md'), 'utf8');
+
+/**
+ * The B2 topics that are on the path without a number, read off the entries of the section
+ * "Beyond the contract" (`**\`untrennbare-vorsilben\` — Untrennbare Vorsilben.**`).
+ */
+export function b2UnitsBeyondContract(root = repoRoot()): ContractedUnit[] {
+  const section = /^### Beyond the contract\n([\s\S]*?)(?=^### )/m.exec(readContract(root))?.[1];
+  if (!section) throw new Error('docs/curriculum/b1-b2.md: no section "Beyond the contract"');
+  return [...section.matchAll(/^\*\*`([a-z0-9-]+)` — (.+?)\.\*\*/gm)].map(([, id, title]) => ({
+    id: id!,
+    title_de: title!,
+  }));
+}
+
 export function contractedB2Units(root = repoRoot()): ContractedUnit[] {
-  const contract = readFileSync(join(root, 'docs/curriculum/b1-b2.md'), 'utf8');
+  const contract = readContract(root);
   const headings = [...contract.matchAll(/^### B2\.(\d+)(.*)$/gm)];
   return headings.map(([line, number, rest], i) => {
     const unit = /^ · `([a-z0-9-]+)` — (.+)$/.exec(rest!);
