@@ -40,7 +40,7 @@ afterAll(() => {
   getLearningGoal.mockImplementation(real.getLearningGoal as never);
 });
 
-let NextTopic: ComponentType<{ spine: string[]; nodes: TopicNode[] }>;
+let NextTopic: ComponentType<{ spine: string[]; nodes: TopicNode[]; showOpen?: boolean }>;
 
 beforeAll(async () => {
   ({ default: NextTopic } = await import('../src/components/today/NextTopic'));
@@ -85,6 +85,48 @@ describe('NextTopic and the learning goal', () => {
   test('with a goal it suggests the first open topic on the goal route', async () => {
     getLearningGoal.mockImplementation(() => Promise.resolve({ topicId: 'ziel', setAt: 1 }));
     render(<NextTopic spine={spine} nodes={nodes} />);
+    expect(await screen.findByText('Grammatik')).toBeTruthy();
+    expect(screen.queryByText('Basis')).toBeNull();
+  });
+});
+
+describe('NextTopic and the first open topic', () => {
+  // "Basis" is worked through (its core set is done) and not mastered: one answer on one day.
+  const worked = nodes.map((node) =>
+    node.id === 'basis'
+      ? {
+          ...node,
+          exerciseSets: ['a1/basis'],
+          primaryPractice: { setId: 'a1/basis', itemIds: ['one'] },
+        }
+      : node,
+  );
+  const answered = [
+    { id: 'x', setId: 'a1/basis', itemId: 'one', type: 'cloze', correct: true, ts: 1 },
+  ] as unknown as store.Attempt[];
+
+  afterEach(() => {
+    getAttempts.mockImplementation(() => Promise.resolve([]));
+  });
+
+  test('names an unmastered topic behind the suggestion, with what it still lacks', async () => {
+    getAttempts.mockImplementation(() => Promise.resolve(answered));
+    render(<NextTopic spine={spine} nodes={worked} showOpen />);
+    expect(await screen.findByText('Grammatik')).toBeTruthy();
+    const open = screen.getByText('Basis').closest('a')!;
+    expect(open.textContent).toContain('A1');
+    expect(open.textContent).toContain('1/5');
+    expect(open.textContent).toContain('1/2');
+  });
+
+  test('says nothing twice when the suggestion is the first open topic', async () => {
+    render(<NextTopic spine={spine} nodes={worked} showOpen />);
+    expect(await screen.findAllByText('Basis')).toHaveLength(1);
+  });
+
+  test('stays off where it is not asked for', async () => {
+    getAttempts.mockImplementation(() => Promise.resolve(answered));
+    render(<NextTopic spine={spine} nodes={worked} />);
     expect(await screen.findByText('Grammatik')).toBeTruthy();
     expect(screen.queryByText('Basis')).toBeNull();
   });

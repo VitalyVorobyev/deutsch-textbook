@@ -64,7 +64,7 @@ export default function HeuteIsland({
     probes: <ProbeBacklog families={families} spine={spine} nodes={nodes} doors={doors} />,
     words: <DueBadge decks={decks} variant="full" gate={gate} />,
     patterns: <DueBadge patterns={patterns} variant="full" gate={gate} />,
-    next: <NextTopic spine={spine} nodes={nodes} checkpoints={checkpoints} />,
+    next: <NextTopic spine={spine} nodes={nodes} checkpoints={checkpoints} showOpen />,
     reading: <ZumLesen pieces={pieces} spine={spine} nodes={nodes} doors={doors} />,
   };
   return (
