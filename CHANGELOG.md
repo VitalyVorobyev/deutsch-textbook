@@ -15,9 +15,16 @@ GitHub Release notes.
 
 - Heute names the first topic you have not mastered yet, with what is still missing for
   “Mastered”, beside the suggested next topic.
+- Twelve new word networks under Referenz: the families of *stellen, geben, halten, machen, ziehen*
+  and *kommen*, and what the prefixes *auf-, ab-, an-, aus-, ein-* and *um-* often mean, each with
+  verbs that do not fit.
 
 ### Changed
 
+- When you miss a verb like *abnehmen* or *aufgeben*, its card now shows how it is connected with
+  *nehmen* or *geben*. A label in your language says whether the meaning is clear from the parts,
+  there is a memory aid, or the word has to be learned as a whole.
+- The word networks page lists prefixes, families and similar meanings separately.
 - Security updates of the libraries behind the desktop apps.
 - Tooling only: checking, shipping and recounting the course now run from three commands. Nothing
   changes for learners.
