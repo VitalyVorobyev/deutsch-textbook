@@ -1,0 +1,338 @@
+# Core practice for the meaning of the separable prefixes. The prefix gaps print the verb and
+# the situation, and the translation says which meaning is asked for: what the learner decides
+# is the prefix. The two sentences that ask only for word order or for her-/hin- carry the
+# tags of those confusions and serve the deepens edges.
+topic: vorsilben-bedeutung
+role: practice
+stage: geruest
+activity: core
+title:
+  en: "Practice — choose the prefix, guess the verb"
+  ru: "Практика — выбрать приставку, догадаться о значении глагола"
+  uk: "Практика — дібрати префікс, здогадатися про значення дієслова"
+  de: "Übung — die Vorsilbe wählen, das Verb erschließen"
+items:
+  - id: paare-machen
+    outcomes: [vorsilben-erschliessen]
+    type: match
+    focus: vorsilbe-bedeutung
+    instruction:
+      en: "Five times machen, five meanings. Match each expression with the verb that means the same."
+      ru: "Пять раз machen, пять значений. Соедините каждое выражение с глаголом, который значит то же самое."
+      uk: "П'ять разів machen, п'ять значень. Доберіть до кожного виразу дієслово з тим самим значенням."
+      de: "Fünfmal „machen“, fünf Bedeutungen. Ordne jedem Ausdruck das Verb zu, das dasselbe bedeutet."
+    pairs:
+      - left: "eine Dose aufmachen"
+        right: "öffnen"
+      - left: "eine Schublade zumachen"
+        right: "schließen"
+      - left: "die Heizung anmachen"
+        right: "einschalten"
+      - left: "einen Treffpunkt ausmachen"
+        right: "vereinbaren"
+      - left: "ein Pflaster abmachen"
+        right: "entfernen"
+    explain:
+      en: "Auf is \"open\", zu is \"shut\", an means that a device is on, and ab removes something that was stuck on. With ausmachen look at the noun. A lamp can be turned off, but a meeting point cannot, so here it means \"to agree on\"."
+      ru: "Auf — «открыто», zu — «закрыто», an — прибор работает, ab — что-то отклеили или сняли. А с ausmachen смотрите на существительное. Лампу можно выключить, а место встречи — нет, значит, здесь это «договориться»."
+      uk: "Auf — «відчинено, відкрито», zu — «зачинено», an — прилад працює, ab — щось відклеїли або зняли. А з ausmachen дивіться на іменник. Лампу можна вимкнути, а місце зустрічі — ні, отже, тут це «домовитися»."
+      de: "„Auf“ heißt offen, „zu“ geschlossen, „an“ heißt: Das Gerät läuft. Mit „ab“ kommt etwas weg, was fest war. Bei „ausmachen“ hilft das Objekt: Eine Lampe kann man ausschalten, einen Treffpunkt nicht. Hier bedeutet es „vereinbaren“."
+
+  - id: uebersetzen-zurueckgeben
+    outcomes: [vorsilben-waehlen]
+    type: translate
+    focus: trennbar-wortstellung
+    instruction:
+      en: "Translate into German. Use zurückgeben."
+      ru: "Переведите на немецкий. Используйте zurückgeben."
+      uk: "Перекладіть німецькою. Використайте zurückgeben."
+      de: "Übersetze. Verwende „zurückgeben“."
+    prompt_en: "I'll give you the money back on Friday. (to a friend)"
+    prompt_ru: "Я верну тебе деньги в пятницу."
+    prompt_uk: "Я поверну тобі гроші в п'ятницю."
+    answer: "Ich gebe dir das Geld am Freitag zurück."
+    accept:
+      - "Ich gebe dir am Freitag das Geld zurück."
+      - "Am Freitag gebe ich dir das Geld zurück."
+      - "Das Geld gebe ich dir am Freitag zurück."
+      - "Ich werde dir das Geld am Freitag zurückgeben."
+      - "Ich werde dir am Freitag das Geld zurückgeben."
+      - "Am Freitag werde ich dir das Geld zurückgeben."
+    key_tokens: ["gebe", "zurück", "zurückgeben"]
+    explain:
+      en: "The verb is one word in the dictionary, but in this sentence it splits: gebe stands in position 2 and zurück at the very end, after the day. English keeps \"give back\" closer together."
+      ru: "В словаре это одно слово, а в предложении глагол разделяется: gebe стоит на втором месте, zurück — в самом конце, после дня недели. Русская приставка от глагола не отделяется, поэтому о zurück легко забыть."
+      uk: "У словнику це одне слово, а в реченні дієслово розділяється: gebe стоїть на другому місці, zurück — у самому кінці, після дня тижня. Український префікс від дієслова не відокремлюється, тому про zurück легко забути."
+      de: "Im Wörterbuch ist es ein Wort, im Hauptsatz sind es zwei Teile: „gebe“ steht auf Position 2, „zurück“ ganz am Ende, auch nach dem Tag."
+
+  - id: luecke-radio-fenster
+    outcomes: [vorsilben-waehlen]
+    type: cloze
+    focus: vorsilbe-bedeutung
+    instruction:
+      en: "Add the two prefixes."
+      ru: "Впишите две приставки."
+      uk: "Впишіть два префікси."
+      de: "Ergänze die beiden Vorsilben."
+    text: "Hier ist es heiß und laut. Mach bitte das Radio {{aus}} und das Fenster {{auf}}!"
+    translation:
+      en: "It's hot and loud in here. Please turn the radio off and open the window!"
+      ru: "Здесь жарко и шумно. Выключи, пожалуйста, радио и открой окно!"
+      uk: "Тут спекотно й галасно. Вимкни, будь ласка, радіо і відчини вікно!"
+    explain:
+      en: "A device that stops running is aus, a window that opens is auf. The opposites would be das Radio anmachen and das Fenster zumachen. English says \"off\" for the radio, but das Radio abmachen would mean removing it from the place where it is fixed."
+      ru: "Прибор перестаёт работать — aus, окно открывается — auf. Противоположное: das Radio anmachen и das Fenster zumachen. Для «выключить» приставка ab не подходит: das Radio abmachen значило бы снять радио с крепления."
+      uk: "Прилад перестає працювати — aus, вікно відчиняється — auf. Протилежне: das Radio anmachen і das Fenster zumachen. Для «вимкнути» префікс ab не підходить: das Radio abmachen означало б зняти радіо з кріплення."
+      de: "Ein Gerät läuft nicht mehr: „ausmachen“. Ein Fenster ist danach offen: „aufmachen“. Die Gegenteile heißen „das Radio anmachen“ und „das Fenster zumachen“. „Das Radio abmachen“ hieße, es von der Wand zu nehmen."
+
+  - id: luecke-lebensmittel
+    outcomes: [vorsilben-waehlen]
+    type: cloze
+    focus: vorsilbe-bedeutung
+    instruction:
+      en: "Add the prefix."
+      ru: "Впишите приставку."
+      uk: "Впишіть префікс."
+      de: "Ergänze die Vorsilbe."
+    text: "Seit das Baby da ist, geben wir im Monat fast 600 Euro für Lebensmittel {{aus}}."
+    translation:
+      en: "Since the baby arrived, we have been spending almost 600 euros a month on food."
+      ru: "С тех пор как родился ребёнок, мы тратим на продукты почти 600 евро в месяц."
+      uk: "Відколи народилася дитина, ми витрачаємо на продукти майже 600 євро на місяць."
+    explain:
+      en: "Ausgeben is \"to spend\": the money goes out of your pocket. Abgeben is different. You hand something in or leave it with somebody, for example a key."
+      ru: "Ausgeben — «тратить»: деньги уходят из кошелька. Abgeben — другое: вы что-то сдаёте или отдаёте кому-то, например ключ."
+      uk: "Ausgeben — «витрачати»: гроші йдуть із гаманця. Abgeben — інше: ви щось здаєте або віддаєте комусь, наприклад ключ."
+      de: "Wer Geld ausgibt, bezahlt etwas: Das Geld geht aus der Tasche heraus. „Abgeben“ bedeutet etwas anderes: Man bringt eine Sache zu einer Person, zum Beispiel einen Schlüssel."
+
+  - id: luecke-eltern-ausziehen
+    outcomes: [vorsilben-waehlen]
+    type: cloze
+    focus: vorsilbe-bedeutung
+    instruction:
+      en: "Add the prefix."
+      ru: "Впишите приставку."
+      uk: "Впишіть префікс."
+      de: "Ergänze die Vorsilbe."
+    text: "Wann ziehst du endlich bei deinen Eltern {{aus}}? Du bist doch schon dreißig!"
+    translation:
+      en: "When are you finally going to move out of your parents' place? You're thirty already!"
+      ru: "Когда ты наконец съедешь от родителей? Тебе ведь уже тридцать!"
+      uk: "Коли ти нарешті з'їдеш від батьків? Тобі ж уже тридцять!"
+    explain:
+      en: "Whoever leaves a flat for good zieht aus, and whoever moves into one zieht ein. With a coat, ausziehen means \"to take off\". The person and the place in the sentence show you which verb it is."
+      ru: "Кто съезжает с квартиры, тот zieht aus, а кто въезжает — zieht ein. С пальто ausziehen значит «снять». Какое значение имеется в виду, видно по предложению: bei deinen Eltern — это место, где живут."
+      uk: "Хто виїжджає з квартири, той zieht aus, а хто в'їжджає — zieht ein. З пальтом ausziehen означає «зняти». Яке значення мається на увазі, видно з речення: bei deinen Eltern — це місце, де живуть."
+      de: "Wer eine Wohnung für immer verlässt, zieht aus. Wer neu hineinkommt, zieht ein. Bei einem Mantel bedeutet „ausziehen“ etwas anderes. „Bei deinen Eltern“ zeigt dir hier, dass es um eine Wohnung geht."
+
+  - id: luecke-auto-abstellen
+    outcomes: [vorsilben-waehlen]
+    type: cloze
+    focus: vorsilbe-bedeutung
+    instruction:
+      en: "Add the prefix."
+      ru: "Впишите приставку."
+      uk: "Впишіть префікс."
+      de: "Ergänze die Vorsilbe."
+    text: "In der Innenstadt finde ich nie einen Platz. Deshalb stelle ich das Auto immer hinter dem Supermarkt {{ab}}."
+    translation:
+      en: "I never find a space in the city centre. That's why I always park the car behind the supermarket."
+      ru: "В центре я никогда не нахожу места. Поэтому я всегда ставлю машину за супермаркетом."
+      uk: "У центрі я ніколи не знаходжу місця. Тому я завжди ставлю машину за супермаркетом."
+    explain:
+      en: "Abstellen means to put something down somewhere and leave it there: a car, a bike, a heavy bag. Anstellen would mean \"to employ\" or \"to switch on\", and neither fits a car behind a supermarket."
+      ru: "Abstellen — поставить что-то и оставить там: машину, велосипед, тяжёлую сумку. Anstellen — это «принять на работу» или «включить», к машине за супермаркетом ни то, ни другое не подходит."
+      uk: "Abstellen — поставити щось і залишити там: машину, велосипед, важку сумку. Anstellen — це «взяти на роботу» або «увімкнути», до машини за супермаркетом ні те, ні те не підходить."
+      de: "Man stellt etwas ab, wenn man es an einen Ort stellt und dort lässt: ein Auto, ein Fahrrad, eine schwere Tasche. „Anstellen“ heißt „jemandem Arbeit geben“ oder „einschalten“. Beides passt hier nicht."
+
+  - id: luecke-nummer-aufschreiben
+    outcomes: [vorsilben-waehlen]
+    type: cloze
+    focus: vorsilbe-bedeutung
+    instruction:
+      en: "Add the prefix."
+      ru: "Впишите приставку."
+      uk: "Впишіть префікс."
+      de: "Ergänze die Vorsilbe."
+    text: "Sag mir bitte noch mal deine Nummer. Ich schreibe sie mir {{auf}}, sonst vergesse ich sie."
+    translation:
+      en: "Please tell me your number again. I'll write it down, otherwise I'll forget it."
+      ru: "Скажи, пожалуйста, ещё раз свой номер. Я его запишу, а то забуду."
+      uk: "Скажи, будь ласка, ще раз свій номер. Я його запишу, бо забуду."
+    explain:
+      en: "English writes something \"down\", German writes it auf: the number goes onto paper. Abschreiben exists too, but it means copying something that is already written. Here you only hear the number."
+      ru: "По-русски «**за**писать», по-немецки auf: номер попадает на бумагу. Abschreiben тоже есть, но это «списать, переписать» уже написанное. Здесь вы номер только слышите."
+      uk: "Українською «**за**писати», німецькою auf: номер потрапляє на папір. Abschreiben теж є, але це «списати, переписати» вже написане. Тут ви номер лише чуєте."
+      de: "Was man hört und nicht vergessen will, schreibt man auf: Es kommt auf Papier. „Abschreiben“ passt nur, wenn der Text schon irgendwo steht und du ihn kopierst."
+
+  - id: luecke-name-einfallen
+    outcomes: [vorsilben-waehlen]
+    type: cloze
+    focus: vorsilbe-bedeutung
+    instruction:
+      en: "Add the prefix."
+      ru: "Впишите приставку."
+      uk: "Впишіть префікс."
+      de: "Ergänze die Vorsilbe."
+    text: "Wie heißt der neue Trainer noch mal? Sein Name fällt mir gerade nicht {{ein}}."
+    translation:
+      en: "What's the new coach called again? I can't think of his name right now."
+      ru: "Как там зовут нового тренера? Не могу сейчас вспомнить его имя."
+      uk: "Як там звати нового тренера? Не можу зараз згадати його ім'я."
+    explain:
+      en: "Etwas fällt mir ein means that it comes into my head. You cannot build this from fallen alone, so learn the whole expression with mir. Etwas fällt mir auf means \"I notice something\"."
+      ru: "Etwas fällt mir ein — что-то приходит мне в голову. Из одного fallen это не выведешь, поэтому учите выражение целиком, вместе с mir. Etwas fällt mir auf значит «я что-то замечаю»."
+      uk: "Etwas fällt mir ein — щось спадає мені на думку. З самого fallen цього не виведеш, тому вчіть вираз цілком, разом із mir. Etwas fällt mir auf означає «я щось помічаю»."
+      de: "„Etwas fällt mir ein“ heißt: Plötzlich ist es in meinem Kopf. Aus „fallen“ allein rätst du das nicht, also lerne den ganzen Ausdruck mit „mir“. „Etwas fällt mir auf“ bedeutet „ich bemerke etwas“."
+
+  - id: wahl-ganzes-verb
+    outcomes: [vorsilben-erschliessen]
+    type: mc
+    focus: vorsilbe-bedeutung
+    prompt: "Bei welchem Verb helfen dir die beiden Teile nicht? Dieses Verb musst du als ganzes Wort lernen."
+    options:
+      - "wegfahren"
+      - "zurückbringen"
+      - "aufpassen"
+      - "mitspielen"
+    correct: 2
+    translation:
+      en: "With which verb do the two parts not help you? You have to learn this verb as a whole word."
+      ru: "При каком глаголе две части не помогают? Этот глагол нужно выучить целиком."
+      uk: "При якому дієслові дві частини не допомагають? Це дієслово треба вивчити цілком."
+    explain:
+      en: "Passen is \"to fit\" and auf is \"on\", but aufpassen means \"to pay attention\" or \"to look after\". The other three say exactly what their parts say: drive away, bring back, play along."
+      ru: "Passen — «подходить», auf — «на», а aufpassen значит «быть внимательным» или «присматривать». Остальные три понятны из частей: уехать, принести обратно, играть вместе с другими."
+      uk: "Passen — «пасувати, підходити», auf — «на», а aufpassen означає «бути уважним» або «доглядати». Решта три зрозумілі з частин: поїхати геть, принести назад, грати разом з іншими."
+      de: "„Passen“ sagt man zum Beispiel über eine Hose in der richtigen Größe. „Aufpassen“ heißt aber „genau hinsehen und vorsichtig sein“. Die anderen Verben verstehst du aus den Teilen: weg, zurück und zusammen mit anderen."
+
+  - id: wahl-aufbrechen
+    outcomes: [vorsilben-erschliessen]
+    type: mc
+    focus: vorsilbe-bedeutung
+    prompt: "„Morgen müssen wir früh aufbrechen, sonst verpassen wir die Fähre.“ Was müssen wir morgen früh tun?"
+    options:
+      - "eine Tür mit Kraft öffnen"
+      - "uns auf den Weg machen"
+      - "etwas Wichtiges reparieren"
+    correct: 1
+    translation:
+      en: "“We have to aufbrechen early tomorrow, otherwise we'll miss the ferry.” What do we have to do early tomorrow?"
+      ru: "«Завтра нам нужно рано aufbrechen, а то мы опоздаем на паром». Что нам нужно сделать завтра рано?"
+      uk: "«Завтра нам треба рано aufbrechen, бо запізнимося на пором». Що нам треба зробити завтра рано?"
+    explain:
+      en: "Brechen + auf suggests \"to break open\", and aufbrechen can mean that, with a door or a lock as its object. Here there is no object, and the ferry will not wait. The guess fails, and the sentence points to the second meaning: \"to set off\"."
+      ru: "Brechen + auf подсказывает «взломать», и aufbrechen действительно бывает таким, если есть дополнение: дверь или замок. Здесь дополнения нет, зато есть паром, который ждать не будет. Догадка не подходит, и предложение подводит ко второму значению: «отправиться в путь»."
+      uk: "Brechen + auf підказує «зламати, відчинити силою», і aufbrechen справді таке буває, якщо є додаток: двері або замок. Тут додатка немає, зате є пором, який чекати не буде. Здогад не підходить, і речення веде до другого значення: «вирушити в дорогу»."
+      de: "Die Teile sagen „mit Kraft öffnen“, und mit einem Objekt gibt es diese Bedeutung: „eine Tür aufbrechen“. Hier fehlt ein Objekt, und die Fähre wartet nicht. Die erste Idee passt also nicht. „Aufbrechen“ heißt hier „losgehen oder losfahren“."
+
+  - id: luecke-woerterbuch
+    outcomes: [vorsilben-erschliessen]
+    type: cloze
+    instruction:
+      en: "Which verb do you look up? Write the infinitive."
+      ru: "Какой глагол вы ищете в словаре? Напишите инфинитив."
+      uk: "Яке дієслово ви шукаєте в словнику? Напишіть інфінітив."
+      de: "Welches Verb schlägst du nach? Schreib den Infinitiv."
+    text: "„Erst nach einer Stunde gab der Fahrer seinen Fehler zu.“ Im Wörterbuch suchst du das Verb {{zugeben}}."
+    translation:
+      en: "“Only after an hour did the driver admit his mistake.” In the dictionary you look for the verb …"
+      ru: "«Только через час водитель признал свою ошибку». В словаре вы ищете глагол …"
+      uk: "«Лише за годину водій визнав свою помилку». У словнику ви шукаєте дієслово …"
+    explain:
+      en: "The last word of the sentence is zu, and it belongs to gab. Gab is the Präteritum of geben, so the verb is zugeben, \"to admit\". You find it under z."
+      ru: "Последнее слово в предложении — zu, и относится оно к gab. Gab — это Präteritum от geben, значит, глагол — zugeben, «признать». Он стоит на букву z."
+      uk: "Останнє слово в реченні — zu, і належить воно до gab. Gab — це Präteritum від geben, отже, дієслово — zugeben, «визнати». Воно стоїть на літеру z."
+      de: "Das letzte Wort im Satz ist „zu“, und es gehört zu „gab“. „Gab“ ist das Präteritum von „geben“. Das Verb heißt also „zugeben“ und steht unter Z. Es bedeutet: sagen, dass man etwas falsch gemacht hat."
+
+  - id: luecke-handy-abschalten
+    outcomes: [vorsilben-erschliessen]
+    type: cloze
+    focus: vorsilbe-bedeutung
+    instruction:
+      en: "Work out abschalten and complete the second sentence so that both mean the same."
+      ru: "Догадайтесь, что значит abschalten, и дополните второе предложение, чтобы смысл был тот же."
+      uk: "Здогадайтеся, що означає abschalten, і доповніть друге речення, щоб зміст був той самий."
+      de: "Erschließ „abschalten“ und ergänze den zweiten Satz. Beide Sätze sollen dasselbe bedeuten."
+    text: "„Vor der Prüfung schaltete sie ihr Handy ab.“ Das heißt: Sie machte das Handy {{aus}}."
+    explain:
+      en: "You know einschalten, \"to turn on\". Abschalten is its opposite, and before an exam that makes sense. With machen, \"to turn off\" needs a different prefix: ausmachen. So one meaning can have different prefixes with different verbs."
+      ru: "Вы знаете einschalten — «включить». Abschalten — противоположное, и перед экзаменом это логично. Но с machen для «выключить» нужна другая приставка: ausmachen. Одно и то же значение у разных глаголов передают разные приставки."
+      uk: "Ви знаєте einschalten — «увімкнути». Abschalten — протилежне, і перед іспитом це логічно. Але з machen для «вимкнути» потрібен інший префікс: ausmachen. Те саме значення в різних дієсловах передають різні префікси."
+      de: "„Einschalten“ kennst du, „abschalten“ ist das Gegenteil, und vor einer Prüfung ist das logisch. Bei „machen“ brauchst du für dieselbe Bedeutung eine andere Vorsilbe: „ausmachen“."
+
+  - id: uebersetzen-kurs-ausfallen
+    outcomes: [vorsilben-waehlen]
+    type: translate
+    focus: vorsilbe-bedeutung
+    focus_evidence:
+      failed: ["^(?=.*(?:fällt|fallen))(?!.*(?<!\\p{L})aus(?:fallen)?(?!\\p{L}))"]
+      retained: ["(?<!\\p{L})aus(?:fallen)?(?!\\p{L})"]
+    instruction:
+      en: "Translate into German. Use fallen with a prefix."
+      ru: "Переведите на немецкий. Используйте fallen с приставкой."
+      uk: "Перекладіть німецькою. Використайте fallen із префіксом."
+      de: "Übersetze. Verwende „fallen“ mit einer Vorsilbe."
+    prompt_en: "The German course is cancelled tomorrow."
+    prompt_ru: "Завтра курса немецкого не будет."
+    prompt_uk: "Завтра курсу німецької не буде."
+    answer: "Der Deutschkurs fällt morgen aus."
+    accept:
+      - "Morgen fällt der Deutschkurs aus."
+      - "Der Deutschunterricht fällt morgen aus."
+      - "Morgen fällt der Deutschunterricht aus."
+      - "Der Deutschkurs wird morgen ausfallen."
+      - "Morgen wird der Deutschkurs ausfallen."
+    key_tokens: ["aus", "ausfallen"]
+    explain:
+      en: "Ausfallen says that something planned does not take place: a course, a train, a concert. Absagen is close in meaning, but a person does it: Die Lehrerin sagt den Kurs ab. With fallen the course itself is the subject."
+      ru: "Ausfallen говорят, когда запланированное не состоится: курс, поезд, концерт. Absagen близко по смыслу, но это делает человек: Die Lehrerin sagt den Kurs ab. С fallen подлежащее — сам курс."
+      uk: "Ausfallen кажуть, коли заплановане не відбудеться: курс, потяг, концерт. Absagen близьке за змістом, але це робить людина: Die Lehrerin sagt den Kurs ab. З fallen підмет — сам курс."
+      de: "Etwas fällt aus, wenn es geplant war und nicht stattfindet: ein Kurs, ein Zug, ein Konzert. „Absagen“ ist ähnlich, aber das tut eine Person: „Die Lehrerin sagt den Kurs ab.“"
+
+  - id: uebersetzen-angebot-annehmen
+    outcomes: [vorsilben-waehlen]
+    type: translate
+    focus: vorsilbe-bedeutung
+    focus_evidence:
+      failed: ["^(?=.*nimmt)(?!.*(?<!\\p{L})an(?!\\p{L}))"]
+      retained: ["(?<!\\p{L})an(?!\\p{L})"]
+    instruction:
+      en: "Translate into German. Use nehmen with a prefix."
+      ru: "Переведите на немецкий. Используйте nehmen с приставкой."
+      uk: "Перекладіть німецькою. Використайте nehmen із префіксом."
+      de: "Übersetze. Verwende „nehmen“ mit einer Vorsilbe."
+    prompt_en: "She is accepting the offer."
+    prompt_ru: "Она принимает это предложение."
+    prompt_uk: "Вона приймає цю пропозицію."
+    answer: "Sie nimmt das Angebot an."
+    accept:
+      - "Sie nimmt dieses Angebot an."
+      - "Das Angebot nimmt sie an."
+      - "Dieses Angebot nimmt sie an."
+    key_tokens: ["an"]
+    explain:
+      en: "Annehmen is \"to accept\": you take what somebody holds out to you. Sie nimmt das Angebot ab is not possible here. The opposite is ablehnen, with a different verb."
+      ru: "«**При**нять» — annehmen: приставка an здесь похожа на «при-», а nehmen — это «брать». С ab получилось бы «снять», и к предложению это не подходит. Отказаться от предложения — ablehnen, глагол уже другой."
+      uk: "«**При**йняти» — annehmen: префікс an тут схожий на «при-», а nehmen — це «брати». З ab вийшло б «зняти», і до пропозиції це не підходить. Відмовитися від пропозиції — ablehnen, дієслово вже інше."
+      de: "Ein Angebot annehmen heißt „Ja sagen“. „Abnehmen“ passt zu einem Bild an der Wand, nicht zu einem Angebot. Das Gegenteil heißt „ablehnen“ und hat ein anderes Verb."
+
+  - id: luecke-herunterkommen
+    outcomes: [vorsilben-waehlen]
+    type: cloze
+    focus: richtungsadverb-her-hin
+    instruction:
+      en: "Where is the speaker? Add the long form with her- or hin- (direction: down)."
+      ru: "Где стоит говорящий? Впишите полную форму с her- или hin- (направление: вниз)."
+      uk: "Де стоїть мовець? Впишіть повну форму з her- або hin- (напрямок: униз)."
+      de: "Wo ist die Person, die spricht? Ergänze die lange Form mit „her-“ oder „hin-“ (Richtung: nach unten)."
+    text: "„Ich bin schon unten im Keller. Komm bitte {{herunter}} und hilf mir!“"
+    translation:
+      en: "“I'm already down in the cellar. Please come down and help me!”"
+      ru: "«Я уже внизу, в подвале. Спустись, пожалуйста, и помоги мне!»"
+      uk: "«Я вже внизу, у підвалі. Спустися, будь ласка, і допоможи мені!»"
+    explain:
+      en: "The speaker is in the cellar and the other person is to come to her or him, so the form begins with her-: herunter. Somebody at the top of the stairs would say: Geh bitte hinunter."
+      ru: "Говорящий сам в подвале, и другой человек должен прийти к нему, поэтому her-: herunter. Тот, кто стоит наверху лестницы, сказал бы: Geh bitte hinunter."
+      uk: "Мовець сам у підвалі, і інша людина має прийти до нього, тому her-: herunter. Той, хто стоїть нагорі сходів, сказав би: Geh bitte hinunter."
+      de: "Die Person ist selbst im Keller, und du sollst zu ihr kommen. Deshalb „her-“: „herunter“. Wer oben an der Treppe steht, sagt: „Geh bitte hinunter.“"

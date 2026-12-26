@@ -1,0 +1,76 @@
+# Delayed probe family: ONE competence — working out a prefix verb from its base, its prefix
+# and the sentence. austrinken, einsammeln and zudecken stand nowhere else in the topic: not
+# in the article, the reading, the practice sets or the pretest. A variant that repeated a
+# verb of the topic would measure memory.
+# Every distractor keeps the base verb's scene and misreads the prefix.
+topic: vorsilben-bedeutung
+role: probe
+title:
+  en: "Delayed check — working out a new verb"
+  ru: "Отложенная проверка — догадаться о значении нового глагола"
+  uk: "Відкладена перевірка — здогадатися про значення нового дієслова"
+  de: "Kontrolle mit Abstand — ein neues Verb erschließen"
+arming:
+  - b1/vorsilben-bedeutung::wahl-aufbrechen
+  - b1/vorsilben-bedeutung::luecke-handy-abschalten
+  - b1/vorsilben-bedeutung-produktion::wahl-einspringen
+items:
+  - id: variant-a
+    outcomes: [vorsilben-erschliessen]
+    type: mc
+    focus: vorsilbe-bedeutung
+    prompt: "„Trink bitte deinen Tee aus, wir müssen gehen!“ Was soll die Person tun?"
+    options:
+      - "Sie soll den Tee draußen trinken."
+      - "Sie soll den Tee stehen lassen."
+      - "Sie soll trinken, bis die Tasse leer ist."
+    correct: 2
+    translation:
+      en: "“Trink bitte deinen Tee aus, we have to go!” What is the person supposed to do?"
+      ru: "«Trink bitte deinen Tee aus, нам пора идти!» Что должен сделать этот человек?"
+      uk: "«Trink bitte deinen Tee aus, нам час іти!» Що має зробити ця людина?"
+    explain:
+      en: "Aus can also mean \"to the end\", as in ausfüllen: afterwards nothing is left in the cup. \"Outside\" would be draußen, and nobody has to leave the tea."
+      ru: "Aus бывает и «до конца», как в ausfüllen: после этого в чашке ничего не остаётся. «Допить» по-русски с «до-», так что приставки не совпадают. «На улице» — это draußen."
+      uk: "Aus буває й «до кінця», як у ausfüllen: після цього в чашці нічого не лишається. «Допити» українською з «до-», тож префікси не збігаються. «Надворі» — це draußen."
+      de: "„Aus“ kann auch „bis zum Ende“ bedeuten, wie bei „ausfüllen“. Danach ist nichts mehr in der Tasse. „Draußen“ ist ein Ort und hat mit dieser Vorsilbe nichts zu tun."
+
+  - id: variant-b
+    outcomes: [vorsilben-erschliessen]
+    type: mc
+    focus: vorsilbe-bedeutung
+    prompt: "„Vor dem Test sammelt die Lehrerin alle Handys ein.“ Was macht die Lehrerin?"
+    options:
+      - "Sie lässt sich alle Handys geben."
+      - "Sie gibt allen ihr Handy zurück."
+      - "Sie schaltet alle Handys ein."
+    correct: 0
+    translation:
+      en: "“Before the test the teacher sammelt alle Handys ein.” What does the teacher do?"
+      ru: "«Перед тестом учительница sammelt alle Handys ein». Что делает учительница?"
+      uk: "«Перед тестом учителька sammelt alle Handys ein». Що робить учителька?"
+    explain:
+      en: "Sammeln is \"to collect\", and ein points inwards: all the phones end up with the teacher. The prefix has nothing to do with einschalten here, because the verb is sammeln."
+      ru: "Sammeln — «собирать», а ein показывает внутрь: все телефоны оказываются у учительницы. С einschalten это не связано: глагол здесь sammeln."
+      uk: "Sammeln — «збирати», а ein показує всередину: усі телефони опиняються в учительки. З einschalten це не пов'язано: дієслово тут sammeln."
+      de: "„Sammeln“ kennst du, und „ein“ zeigt nach innen: Am Ende hat die Lehrerin alle Handys bei sich. Mit „einschalten“ hat das nichts zu tun, denn das Verb ist „sammeln“."
+
+  - id: variant-c
+    outcomes: [vorsilben-erschliessen]
+    type: mc
+    focus: vorsilbe-bedeutung
+    prompt: "„Es ist kalt. Deck das Baby bitte gut zu!“ Was soll die Person tun?"
+    options:
+      - "Sie soll das Baby an den gedeckten Tisch setzen."
+      - "Sie soll eine Decke über das Baby legen."
+      - "Sie soll die Decke wieder wegnehmen."
+    correct: 1
+    translation:
+      en: "“It's cold. Deck das Baby bitte gut zu!” What is the person supposed to do?"
+      ru: "«Холодно. Deck das Baby bitte gut zu!» Что должен сделать этот человек?"
+      uk: "«Холодно. Deck das Baby bitte gut zu!» Що має зробити ця людина?"
+    explain:
+      en: "You know die Decke, the blanket, and zu means \"shut, covered\". It is cold, so the baby is to lie under a blanket. Den Tisch decken is a different expression, without zu."
+      ru: "Вы знаете die Decke — «одеяло», а zu значит «закрыто». Холодно, поэтому ребёнка нужно укрыть. Den Tisch decken, «накрыть на стол», — другое выражение, без zu."
+      uk: "Ви знаєте die Decke — «ковдра», а zu означає «закрито». Холодно, тому дитину треба вкрити. Den Tisch decken, «накрити на стіл», — інший вираз, без zu."
+      de: "„Die Decke“ kennst du, und „zu“ heißt „geschlossen“. Es ist kalt, also soll das Baby unter einer Decke liegen. „Den Tisch decken“ ist ein anderer Ausdruck, ohne „zu“."

@@ -568,6 +568,22 @@ units:
         register: "informell, natürlich"
         item_types: [audio-comprehension]
         context_sound: null
+  - unit: vorsilben-bedeutung
+    level: B1
+    artifacts:
+      - id: ls-vorsilben-bedeutung-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Timo passt eine Zeit lang auf Miras Wohnung auf. Sie zeigt ihm alles: Das Licht im Flur macht er abends an, das Fenster im Bad bleibt auf, das in der Küche macht er kurz auf und wieder zu, das Paket nimmt die Nachbarin an und Mira holt es selbst ab, der Kühlschrank bleibt an"
+        outcomes: [vorsilben-heraushoeren]
+        required_vocabulary: [Licht, Flur, Fenster, Küche, Post, Paket, Nachbarin, Kühlschrank, Schlüssel]
+        grammar_target: "trennbare Verben mit der Vorsilbe am Satzende: an-, aus-, auf-, zumachen, annehmen, abholen, aufessen, abschließen"
+        duration_seconds: { min: 85, max: 130 }
+        speakers: { min: 2, max: 2 }
+        register: "umgangssprachlich, du"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "ruhige Wohnung am Nachmittag, leises Raumgeräusch"
   - unit: gesundheit-wohlbefinden
     level: B1
     artifacts:

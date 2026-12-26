@@ -117,6 +117,7 @@ export const focusIntroducedBy: Record<string, string> = {
   'relativ-praeposition': 'leben-veraendern',
   'komparativ-attributiv': 'leben-veraendern',
   'genitiv-form': 'leben-veraendern',
+  'vorsilbe-bedeutung': 'vorsilben-bedeutung',
   'reflexiv-praeposition': 'gesundheit-wohlbefinden',
   'konjunktiv2-ratschlag': 'gesundheit-wohlbefinden',
   'lassen-verwendung': 'gesundheit-wohlbefinden',
