@@ -160,6 +160,11 @@ Findings on single files, below the material bar, live in the shared queue (`bun
 - **CON-19 · Three A2 listening sets use words above A2** (`arbeit-beruf`, `nebensaetze-plaene`,
   `infinitiv-mit-zu`). No answer depends on them. First step: settle it when the topics are
   converted (CON-10) and their recordings replaced.
+- **CON-22 · Answers that stand in the topic's own article.** The last section of
+  `bun scripts/giveaway-audit.ts` lists them, probes apart. A probe that repeats an article sentence
+  measures memory of the example, not retention of the rule. First step: write new sentences for the
+  probes on the list, with a `revision` bump, reviewed as any new item. The practice items follow
+  when their topic is next touched; a first item right after the article may be a deliberate copy.
 - **CON-17 · Formen & Muster programme.** The pattern family covers verb principal parts, plurals,
   government, collocations, Redemittel, sentence transformations, endings and prepositions. Open,
   one PR each:

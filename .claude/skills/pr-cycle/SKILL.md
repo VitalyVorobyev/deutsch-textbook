@@ -24,18 +24,16 @@ small change, and exactly **one PR is open per session**.
 ## 2. Gates, before every push
 
 ```sh
-bun run validate & bun run check & bun run lint & wait    # then
-bun test tests/ & bun run fmt:check & wait
+bun run gates
 ```
 
-Read the exit code of each one (`cmd; echo "validate $?"`), never only the last. Keep it at three at
-once: other sessions share the machine.
+It runs every check, at most three at once because other sessions share the machine, and adds the
+build, Tonwerk and engine checks when the diff calls for them. It prints each check's own exit code
+and fails if any check failed or could not run. Do not pipe it: the exit code of a pipe is that of
+its last command. Report failures with their output, and never claim a gate you did not run.
 
-Add `bun run build` when pages, components or content collections changed. Add
-`bun run tonwerk:check && bun run tonwerk:test` when `apps/tonwerk/ui` changed. Run
-`uv run ruff check . && uv run mypy && uv run pytest` in `apps/tonwerk/engine` when the engine
-changed. A change that needs a gate run must say so: report failures with their output, and never
-claim a gate you did not run.
+After material was added, run `bun run counts` first and read what it changes. A total that falls is
+a loader that lost files until you have shown otherwise.
 
 ## 3. CHANGELOG
 
@@ -77,6 +75,16 @@ owner. A finding below the material bar that you notice on the way is filed on i
   watched failure for a new rule.
 
 ## 5. Review and merge
+
+`bun run ship <branch>:<body-file> …` does sections 2, 4 and 5 for finished branches, one after the
+other. The body file starts with `# <title>`. It rebases each branch on the new `main`, runs the
+gates, opens the PR, waits for CI and the merge gate, squash-merges, and stops at the first problem.
+It works in its own worktree and leaves your local branches where they were. Everything in sections
+3 to 3b is on the branch before you call it. Run it in the background: a branch can take longer than a
+foreground command may. Use `--dry-run` when a stack is new. If it stopped halfway through a stack,
+it prints the `--stacked-on <ref>` the next call needs.
+
+By hand:
 
 - Wait for CI, then run `bun run review:gate`. It checks:
   - the PR is not a draft;

@@ -76,7 +76,10 @@ do not understand is a rule to go read**, not a rule to guess at. The full doc m
 - `bun run build` — production build (also type-checks content against schemas)
 - `bun run app:audit` — the learner app's layout in a real browser against the built `dist/` at 390 · 768 · 1440 px: overflow, sideways-scrolling tables, touch targets under 44 px, overview pages that outgrow one screen, truncated headings (report only; `--strict` exits 1; needs `bun run build` and `bunx playwright install chromium`). Not in `bun test`.
 - `bun run queue` — **run it at the start of every session.** The shared queue with the owner (`data/redaktion-queue.yaml`, [ADR 0014](docs/adrs/0014-material-governance.md)): it prints, in full, what the owner filed or replied in Redaktion, and that is the session's first work. Answer with `--answer <id> "…"`, close an entry in the PR that resolves it with `--close <id>`, file a question or a finding below the material bar with `--new`, and file the learner's in-app reports from the newest local snapshot with `--reports --profile <name>` (the plain run says when some are unfiled; [ADR 0027](docs/adrs/0027-a-learners-report-travels-with-the-snapshot.md)).
-- `bun run review:gate` — read-only merge gate: non-draft PR, green CI, no unresolved actionable threads, no outstanding change request. **It waits for no reviewer** — merge when it passes; a later review is answered in its threads.
+- `bun run gates` — every check a push needs, at most three at a time, with the build, Tonwerk and engine checks added when the diff calls for them (`--all` forces them). Agents run the checks of their role instead ([`docs/team.md`](docs/team.md#checks-by-role)).
+- `bun run ship <branch>:<body-file> …` — the lead's: rebase, gates, push, pull request, CI, merge gate and squash-merge, one branch after the other, stopping at the first problem. **Each merge deploys.** `--dry-run` touches nothing on GitHub.
+- `bun run counts` — rewrites the corpus totals the tests compare (`tests/corpus-counts.json`) after material was added. It refuses to lower one without `--allow-drop`, because a total that falls usually means the loader lost a directory.
+- `bun run review:gate [<pr>]` — read-only merge gate: non-draft PR, green CI, no unresolved actionable threads, no outstanding change request. **It waits for no reviewer** — merge when it passes; a later review is answered in its threads.
 - Content instruments, importers and app commands are in the `CLAUDE.md` of the directory they serve.
 - `bun tauri dev` / `bun tauri build` — desktop app (Tauri v2 shell in `src-tauri/`; needs Rust). Release: push a plain `vX.Y.Z` tag and `.github/workflows/release.yml` builds Windows, Linux and macOS installers. **One release per batch, never per PR**: a PR writes its CHANGELOG lines under `## [Unreleased]`, bumps no version and pushes no tag; the release PR folds them into one heading, bumps `package.json`, `tauri.conf.json` and `Cargo.toml`, and is tagged when the owner calls it. Keep the site base-path-agnostic, and call Tauri JS APIs only behind `isTauri()` (`src/lib/syncdir.ts`).
 
@@ -84,7 +87,7 @@ do not understand is a rule to go read**, not a rule to guess at. The full doc m
 
 - **The main session leads; six project agents do the work**: `course-author`, `language-editor`, `course-reviewer`, `app-engineer`, `audio-producer`, `steward` (`.claude/agents/`).
 - **As many at once as there is independent work, never two on the same files, each writer in its own worktree.** Agents commit locally; only the lead pushes, merges, and writes the changelog, ledger, queue, backlog and roadmap.
-- **Nobody reviews their own work**, and the lead reads every diff before it ships.
+- **Nobody reviews their own work.** The reviewer reads the material and then the fixes; the lead reads code, rulings and fixes in full and samples the rest.
 
 ## Rules that apply everywhere
 
