@@ -1,0 +1,313 @@
+# Grundübung on the inseparable prefixes: first the meaning is inferred, then the construction of
+# the be- verbs, then the learner builds verbs and nouns. Every bracket names the base word and
+# the sentence decides the prefix.
+#
+# Determinacy: each gap was tried with be-, ver-, er-, ent-, zer- and the separable prefixes. The
+# sentences carry a second clue where two verbs share a base (raten, halten), and the
+# instructions name the inseparable prefixes where a separable or prefixless verb would also be
+# correct German (kürzen beside verkürzen).
+topic: untrennbare-vorsilben
+role: practice
+stage: geruest
+activity: core
+title:
+  en: "Inseparable prefixes — infer, choose, build the noun"
+  ru: "Неотделяемые приставки — догадаться, выбрать, образовать существительное"
+  uk: "Невідокремлювані префікси — здогадатися, вибрати, утворити іменник"
+  de: "Untrennbare Vorsilben — erschließen, wählen, das Nomen bilden"
+items:
+  - id: match-gleicher-stamm
+    outcomes: [praefixverb-erschliessen]
+    type: match
+    focus: vorsilbe-untrennbar
+    instruction:
+      en: "Three words, two verbs each. Match every sentence with what is true afterwards."
+      ru: "Три слова, от каждого два глагола. Соедините предложение с тем, что получилось в итоге."
+      uk: "Три слова, від кожного два дієслова. Доберіть до речення те, що вийшло в підсумку."
+      de: "Drei Wörter, je zwei Verben. Ordne jedem Satz zu, was danach gilt."
+    pairs:
+      - left: "Er hat die Nachricht verschlüsselt."
+        right: "Fremde können sie nicht mehr lesen."
+      - left: "Er hat die Nachricht entschlüsselt."
+        right: "Sie ist nicht mehr geheim, man kann sie lesen."
+      - left: "Sie hat den Ast abgesägt."
+        right: "Der Ast ist nicht mehr am Baum."
+      - left: "Sie hat den Ast zersägt."
+        right: "Aus dem Ast sind viele Stücke geworden."
+      - left: "Ich habe die Suppe versalzen."
+        right: "Es ist zu viel Salz darin."
+      - left: "Ich habe die Suppe schon gesalzen."
+        right: "Es ist Salz darin, wie es sein soll."
+    explain:
+      en: "Der Schlüssel is \"the key\". Ver- changes the message so that it needs a key, ent- undoes that. After zer- there are many pieces, while ab- only separates the branch from the tree. With the soup, ver- says that something went wrong."
+      ru: "Der Schlüssel — «ключ». С ver- сообщение изменили, и теперь к нему нужен ключ, а ent- это отменяет: «зашифровать» и «расшифровать». После zer- остаётся много частей, а ab- только отделяет ветку от дерева. С супом ver- значит, что что-то пошло не так: его пересолили."
+      uk: "Der Schlüssel — «ключ». Із ver- повідомлення змінили, і тепер до нього потрібен ключ, а ent- це скасовує: «зашифрувати» і «розшифрувати». Після zer- лишається багато частин, а ab- лише відділяє гілку від дерева. Із супом ver- означає, що щось пішло не так: його пересолили."
+      de: "In beiden Verben steht der Schlüssel. Mit ver- wird die Nachricht so verändert, dass man einen Schlüssel braucht, und ent- macht das wieder rückgängig. Nach zer- gibt es viele Stücke, mit ab- kommt der Ast nur vom Baum. Bei der Suppe zeigt ver-, dass etwas schiefgegangen ist."
+
+  - id: mc-verfallen
+    outcomes: [praefixverb-erschliessen]
+    type: mc
+    focus: vorsilbe-untrennbar
+    prompt: "An der Kasse im Kino: „Tut mir leid, Ihr Gutschein ist verfallen.“ Was meint der Kassierer?"
+    options:
+      - "Der Gutschein gilt erst ab nächster Woche."
+      - "Der Gutschein gilt nicht mehr."
+      - "Der Gutschein gilt nur in einem anderen Kino."
+    correct: 1
+    translation:
+      en: "At the cinema box office: „Tut mir leid, Ihr Gutschein ist verfallen.“ What does the cashier mean?"
+      ru: "В кассе кинотеатра: „Tut mir leid, Ihr Gutschein ist verfallen.“ Что имеет в виду кассир?"
+      uk: "У касі кінотеатру: „Tut mir leid, Ihr Gutschein ist verfallen.“ Що має на увазі касир?"
+    explain:
+      en: "Fallen does not help here, but ver- does: it often says that something is gone or has come to an end. A voucher or a ticket is verfallen when its time is over."
+      ru: "Глагол fallen здесь не поможет, а ver- поможет: часто она говорит, что чего-то больше нет или что оно закончилось. Gutschein или билет ist verfallen, когда истёк срок."
+      uk: "Дієслово fallen тут не допоможе, а ver- допоможе: часто він каже, що чогось уже немає або що воно закінчилося. Gutschein або квиток ist verfallen, коли минув термін."
+      de: "Das Verb fallen hilft hier nicht, die Vorsilbe schon: Ver- zeigt oft, dass etwas weg oder zu Ende ist. Ein Gutschein oder eine Fahrkarte verfällt, wenn die Zeit vorbei ist."
+
+  - id: table-be-verben
+    outcomes: [untrennbare-verben-verwenden]
+    type: table
+    focus: vorsilbe-untrennbar
+    title: "Dasselbe mit be-"
+    instruction:
+      en: "Say it with the be- verb. Keep the noun and its number."
+      ru: "Скажите то же самое глаголом с be-. Существительное и число сохраните."
+      uk: "Скажіть те саме дієсловом із be-. Іменник і число збережіть."
+      de: "Sag es mit dem be-Verb. Behalte das Nomen und die Zahl."
+    columns: ["mit be-"]
+    rows:
+      - label: "auf den Brief antworten"
+        cells:
+          - { answer: "den Brief beantworten", given: true }
+      - label: "an der Geschichte zweifeln"
+        cells:
+          - { answer: "die Geschichte bezweifeln" }
+      - label: "den Regeln folgen"
+        cells:
+          - { answer: "die Regeln befolgen" }
+      - label: "über den Urlaub sprechen"
+        cells:
+          - { answer: "den Urlaub besprechen" }
+      - label: "auf den Turm steigen"
+        cells:
+          - { answer: "den Turm besteigen" }
+    explain:
+      en: "The be- verb needs no preposition here, and the noun is in the accusative: an der Geschichte becomes die Geschichte, den Regeln becomes die Regeln. Über den Urlaub besprechen would be a mixture of two verbs."
+      ru: "Глаголу с be- предлог здесь не нужен, а существительное стоит в винительном падеже: an der Geschichte — die Geschichte, den Regeln — die Regeln. Über den Urlaub besprechen — смесь двух глаголов."
+      uk: "Дієслову з be- прийменник тут не потрібен, а іменник стоїть у знахідному відмінку: an der Geschichte — die Geschichte, den Regeln — die Regeln. Über den Urlaub besprechen — суміш двох дієслів."
+      de: "Das be-Verb steht hier ohne Präposition, und das Nomen steht im Akkusativ: an der Geschichte wird die Geschichte, den Regeln wird die Regeln. „Über den Urlaub besprechen“ mischt zwei Verben."
+
+  - id: cloze-antworten-raten
+    outcomes: [untrennbare-verben-verwenden]
+    type: cloze
+    focus: vorsilbe-untrennbar
+    instruction:
+      en: "Which of the two verbs fits the construction? Give the Partizip II."
+      ru: "Какой из двух глаголов подходит к конструкции? Впишите Partizip II."
+      uk: "Яке з двох дієслів підходить до конструкції? Впишіть Partizip II."
+      de: "Welches von beiden Verben passt zum Satzbau? Ergänze das Partizip II."
+    text: "Der Vermieter hat noch nicht auf meine Nachricht {{geantwortet}} (antworten oder beantworten). Die Fragen vom Amt habe ich dagegen alle {{beantwortet}} (antworten oder beantworten). Eine Freundin hat mir {{geraten}} (raten oder beraten), dort anzurufen. Am Telefon hat man mich sehr freundlich {{beraten}} (raten oder beraten)."
+    translation:
+      en: "The landlord hasn't replied to my message yet. The questions from the authority, on the other hand, I have answered in full. A friend advised me to call them. On the phone they gave me advice in a very friendly way."
+      ru: "Хозяин квартиры ещё не ответил на моё сообщение. Зато на вопросы ведомства я ответил полностью. Подруга посоветовала мне туда позвонить. По телефону меня очень любезно проконсультировали."
+      uk: "Власник квартири ще не відповів на моє повідомлення. Зате на запитання відомства я відповів повністю. Подруга порадила мені туди зателефонувати. Телефоном мене дуже люб'язно проконсультували."
+    explain:
+      en: "Look at the object. Auf meine Nachricht belongs to antworten, die Fragen in the accusative to beantworten. Mir is dative, so geraten; mich is accusative, so beraten."
+      ru: "Смотрите на дополнение. Auf meine Nachricht относится к antworten, а die Fragen в винительном падеже — к beantworten. Mir — дательный падеж, значит geraten; mich — винительный, значит beraten."
+      uk: "Дивіться на додаток. Auf meine Nachricht належить до antworten, а die Fragen у знахідному відмінку — до beantworten. Mir — давальний відмінок, отже geraten; mich — знахідний, отже beraten."
+      de: "Das Objekt entscheidet. Auf meine Nachricht gehört zu antworten, die Fragen im Akkusativ gehören zu beantworten. Mir ist Dativ, also geraten. Mich ist Akkusativ, also beraten."
+
+  - id: cloze-etwas-ging-schief
+    outcomes: [untrennbare-verben-verwenden]
+    type: cloze
+    focus: vorsilbe-untrennbar
+    instruction:
+      en: "Each time somebody made a mistake. Add the verb in brackets with the right prefix, in the Partizip II."
+      ru: "Каждый раз кто-то ошибся. Впишите глагол из скобок с нужной приставкой в Partizip II."
+      uk: "Щоразу хтось помилився. Впишіть дієслово з дужок із потрібним префіксом у Partizip II."
+      de: "Jedes Mal hat jemand einen Fehler gemacht. Ergänze das Verb aus der Klammer mit der passenden Vorsilbe im Partizip II."
+    text: "„Um vier?“ — „Nein, um fünf! Du hast dich {{verhört}} (hören).“ Das Museum öffnet erst um zehn, ich habe mich auf dem Schild {{verlesen}} (lesen). Das sind ja nur achtzig Euro und nicht neunzig! Da hat sich die Bedienung {{verrechnet}} (rechnen)."
+    translation:
+      en: "“At four?” — “No, at five! You misheard.” The museum doesn't open until ten, I misread the sign. That's only eighty euros, not ninety! The waitress got the sum wrong."
+      ru: "«В четыре?» — «Нет, в пять! Ты ослышался». Музей открывается только в десять, я неправильно прочитал табличку. Тут всего восемьдесят евро, а не девяносто! Официантка обсчиталась."
+      uk: "«О четвертій?» — «Ні, о п'ятій! Ти недочув». Музей відчиняється лише о десятій, я неправильно прочитав табличку. Тут лише вісімдесят євро, а не дев'яносто! Офіціантка помилилася в підрахунках."
+    explain:
+      en: "Ver- together with sich says here that the action went wrong: heard, read or calculated incorrectly. There is no ge- in the Partizip II, because the prefix is inseparable: verhört, not vergehört."
+      ru: "Ver- вместе с sich говорит здесь, что действие не удалось: неправильно услышали, прочитали, посчитали. В Partizip II нет ge-, потому что приставка неотделяемая: verhört, а не vergehört."
+      uk: "Ver- разом із sich каже тут, що дія не вдалася: неправильно почули, прочитали, порахували. У Partizip II немає ge-, бо префікс невідокремлюваний: verhört, а не vergehört."
+      de: "Ver- zusammen mit sich zeigt hier, dass etwas falsch war: falsch gehört, gelesen, gerechnet. Im Partizip II steht kein ge-, denn die Vorsilbe ist untrennbar: verhört, nicht vergehört."
+
+  - id: cloze-aus-adjektiven
+    outcomes: [untrennbare-verben-verwenden]
+    type: cloze
+    focus: vorsilbe-untrennbar
+    instruction:
+      en: "Make a verb from the adjective, with be-, er- or ver-, and give the Partizip II. Twice you need the comparative."
+      ru: "Образуйте от прилагательного глагол с be-, er- или ver- и впишите Partizip II. Дважды нужна сравнительная степень."
+      uk: "Утворіть від прикметника дієслово з be-, er- або ver- і впишіть Partizip II. Двічі потрібен вищий ступінь."
+      de: "Bilde aus dem Adjektiv ein Verb mit be-, er- oder ver- und ergänze das Partizip II. Zweimal brauchst du den Komparativ."
+    text: "Die Pause war zu lang, deshalb hat der Lehrer sie {{verkürzt}} (kurz). Mit dem neuen Computer hat sich die Qualität leider {{verschlechtert}} (schlecht). Die Rolltreppe hat mir den Weg nach oben {{erleichtert}} (leicht). Das Baby hat geweint, aber die Musik hat es {{beruhigt}} (ruhig)."
+    translation:
+      en: "The break was too long, so the teacher shortened it. With the new computer the quality has unfortunately got worse. The escalator made the way up easier for me. The baby was crying, but the music calmed it down."
+      ru: "Перемена была слишком длинной, поэтому учитель её сократил. С новым компьютером качество, к сожалению, ухудшилось. Эскалатор облегчил мне путь наверх. Малыш плакал, но музыка его успокоила."
+      uk: "Перерва була надто довгою, тому вчитель її скоротив. З новим комп'ютером якість, на жаль, погіршилася. Ескалатор полегшив мені шлях угору. Немовля плакало, але музика його заспокоїла."
+    explain:
+      en: "All four verbs say that something becomes different, but only two are made with ver-. The comparative is in verschlechtert and erleichtert (schlechter, leichter). Verkürzt and beruhigt come from the plain adjective. So learn the prefix with the verb."
+      ru: "Все четыре глагола говорят, что что-то стало другим, но с ver- только два из них. Сравнительная степень есть в verschlechtert и erleichtert (schlechter, leichter), а verkürzt и beruhigt образованы от простого прилагательного. Приставку запоминайте вместе с глаголом."
+      uk: "Усі чотири дієслова кажуть, що щось стало іншим, але з ver- лише два з них. Вищий ступінь є у verschlechtert та erleichtert (schlechter, leichter), а verkürzt і beruhigt утворені від звичайного прикметника. Префікс запам'ятовуйте разом із дієсловом."
+      de: "Alle vier Verben sagen, dass etwas anders wird, aber nur zwei haben ver-. Der Komparativ steht in verschlechtert und erleichtert (schlechter, leichter). Verkürzt und beruhigt kommen vom einfachen Adjektiv. Lern die Vorsilbe deshalb mit dem Verb."
+
+  - id: cloze-raten-halten
+    outcomes: [untrennbare-verben-verwenden]
+    type: cloze
+    focus: vorsilbe-untrennbar
+    instruction:
+      en: "Which prefix does the sentence need: be-, ent-, er- or ver-? Write the whole verb in the right form."
+      ru: "Какая приставка нужна предложению: be-, ent-, er- или ver-? Впишите глагол целиком в нужной форме."
+      uk: "Який префікс потрібен реченню: be-, ent-, er- чи ver-? Впишіть дієслово повністю в потрібній формі."
+      de: "Welche Vorsilbe braucht der Satz: be-, ent-, er- oder ver-? Schreib das ganze Verb in der richtigen Form."
+    text: "Das ist ein Geheimnis, du darfst es niemandem {{verraten}} (raten)! Keiner hat ihr geholfen, aber beim dritten Versuch hat sie die Lösung {{erraten}} (raten). Willst du die Schuhe vielleicht umtauschen? Dann solltest du den Kassenzettel {{behalten}} (halten). Vorsicht, die Soße {{enthält}} (halten) Nüsse."
+    translation:
+      en: "It's a secret, you mustn't tell anybody! Nobody helped her, but at the third attempt she guessed the answer. Might you want to exchange the shoes? Then you should keep the receipt. Careful, there are nuts in the sauce."
+      ru: "Это секрет, никому его не выдавай! Никто ей не помогал, но с третьей попытки она угадала ответ. Может быть, ты захочешь обменять туфли? Тогда чек лучше сохрани. Осторожно, в соусе есть орехи."
+      uk: "Це таємниця, нікому її не видавай! Ніхто їй не допомагав, але з третьої спроби вона вгадала відповідь. Може, ти захочеш обміняти туфлі? Тоді чек краще збережи. Обережно, у соусі є горіхи."
+    explain:
+      en: "Two base words, four meanings. A secret is verraten, that is, told to the wrong person. An answer found by guessing is erraten, with er- for the result. You behalten what you do not give away: you go on holding it. The sauce enthält what is in it. With these two, halten helps you remember, but the prefix gives no hint."
+      ru: "Два исходных глагола, четыре значения. Тайну выдают: verraten. Верный ответ угадывают: erraten, где er- означает результат. Behalten — «оставить себе», то есть держать дальше, enthalten — «содержать». В этих двух запомнить значение помогает halten, а приставка ничего не подсказывает."
+      uk: "Два вихідні дієслова, чотири значення. Таємницю видають: verraten. Правильну відповідь угадують: erraten, де er- означає результат. Behalten — «залишити собі», тобто тримати далі, enthalten — «містити». У цих двох запам'ятати значення допомагає halten, а префікс нічого не підказує."
+      de: "Zwei Verben, vier Bedeutungen. Wer ein Geheimnis weitererzählt, verrät es. Wer rät und die richtige Lösung findet, hat sie erraten: er- zeigt das Ergebnis. Was man nicht weggibt, behält man, und was in der Soße ist, enthält sie. Bei diesen zwei hilft dir halten beim Merken, die Vorsilbe gibt aber keinen Hinweis."
+
+  - id: mc-umstellt
+    outcomes: [praefixverb-erschliessen]
+    type: mc
+    focus: trennbar-untrennbar
+    prompt: "In der Zeitung steht: „Die Polizei hat das Haus umstellt.“ Was ist passiert?"
+    options:
+      - "Die Polizisten haben im Haus Tische und Stühle an einen anderen Platz gestellt."
+      - "Die Polizisten sind in ein anderes Haus gezogen."
+      - "Die Polizisten stehen auf allen Seiten um das Haus herum."
+    correct: 2
+    translation:
+      en: "The newspaper says: „Die Polizei hat das Haus umstellt.“ What happened?"
+      ru: "В газете написано: „Die Polizei hat das Haus umstellt.“ Что произошло?"
+      uk: "У газеті написано: „Die Polizei hat das Haus umstellt.“ Що сталося?"
+    explain:
+      en: "The participle shows which verb it is. Umstellt has no ge-, so the prefix is inseparable and unstressed: standing round something on all sides. If they had moved furniture, it would say umgestellt."
+      ru: "Какой это глагол, видно по причастию. В umstellt нет ge-, значит, приставка неотделяемая и безударная: «окружить». Если бы переставили мебель, было бы umgestellt."
+      uk: "Яке це дієслово, видно з дієприкметника. В umstellt немає ge-, отже, префікс невідокремлюваний і ненаголошений: «оточити». Якби переставили меблі, було б umgestellt."
+      de: "Das Partizip zeigt, welches Verb es ist. Umstellt hat kein ge-, die Vorsilbe ist also untrennbar und unbetont: auf allen Seiten um etwas herum stehen. Wenn jemand Möbel an einen anderen Platz stellt, heißt es umgestellt."
+
+  - id: cloze-umziehen-ueberweisen
+    outcomes: [untrennbare-verben-verwenden]
+    type: cloze
+    focus: trennbar-untrennbar
+    instruction:
+      en: "Say each verb aloud: which part is stressed? Then fill in the Partizip II, and in the last gap the infinitive with zu."
+      ru: "Произнесите каждый глагол вслух: где ударение? Затем впишите Partizip II, а в последний пропуск — инфинитив с zu."
+      uk: "Вимовте кожне дієслово вголос: де наголос? Потім впишіть Partizip II, а в останній пропуск — інфінітив із zu."
+      de: "Sprich jedes Verb laut: Welcher Teil ist betont? Ergänze dann das Partizip II und in der letzten Lücke den Infinitiv mit zu."
+    text: "Wir sind im März {{umgezogen}} (umziehen). Die erste Miete habe ich gestern {{überwiesen}} (überweisen). Auf dem Rückweg von der Bank bin ich am Dom {{umgestiegen}} (umsteigen). Zu Hause habe ich angefangen, die Wörter für die Prüfung {{zu wiederholen}} (wiederholen)."
+    translation:
+      en: "We moved in March. I transferred the first rent yesterday. On the way back from the bank I changed at the cathedral. At home I began to go over the words for the exam."
+      ru: "Мы переехали в марте. Первую плату за квартиру я перевёл вчера. На обратном пути из банка я сделал пересадку у собора. Дома я начал повторять слова к экзамену."
+      uk: "Ми переїхали в березні. Перший платіж за квартиру я переказав учора. Дорогою назад із банку я пересів біля собору. Удома я почав повторювати слова до іспиту."
+    explain:
+      en: "UMziehen and UMsteigen are stressed on the prefix, so ge- goes in between: umgezogen, umgestiegen. ÜberWEIsen and wiederHOlen are stressed on the verb. They have no ge-, and zu stands in front: überwiesen, zu wiederholen."
+      ru: "В UMziehen и UMsteigen ударение на приставке, поэтому ge- стоит в середине: umgezogen, umgestiegen. В überWEIsen и wiederHOlen ударение на глаголе. Там нет ge-, а zu стоит впереди: überwiesen, zu wiederholen."
+      uk: "В UMziehen та UMsteigen наголос на префіксі, тому ge- стоїть у середині: umgezogen, umgestiegen. В überWEIsen та wiederHOlen наголос на дієслові. Там немає ge-, а zu стоїть попереду: überwiesen, zu wiederholen."
+      de: "UMziehen und UMsteigen haben die Betonung auf der Vorsilbe, deshalb steht ge- in der Mitte: umgezogen, umgestiegen. ÜberWEIsen und wiederHOlen sind auf dem Verb betont. Sie haben kein ge-, und zu steht davor: überwiesen, zu wiederholen."
+
+  - id: table-nomen-zum-verb
+    outcomes: [nomen-zum-verb-bilden]
+    type: table
+    focus: wortbildung-nomen
+    title: "Das Nomen zum Verb"
+    instruction:
+      en: "Write the noun with its article. Do not use the infinitive as a noun (das Beobachten)."
+      ru: "Впишите существительное с артиклем. Не используйте инфинитив как существительное (das Beobachten)."
+      uk: "Впишіть іменник з артиклем. Не вживайте інфінітив як іменник (das Beobachten)."
+      de: "Schreib das Nomen mit Artikel. Nimm nicht den Infinitiv als Nomen (das Beobachten)."
+    columns: ["Nomen"]
+    rows:
+      - label: "beobachten"
+        cells:
+          - { answer: "die Beobachtung", given: true }
+      - label: "unterbrechen"
+        cells:
+          - { answer: "die Unterbrechung" }
+      - label: "versuchen"
+        cells:
+          - { answer: "der Versuch" }
+      - label: "sich verspäten"
+        cells:
+          - { answer: "die Verspätung" }
+      - label: "beginnen"
+        cells:
+          - { answer: "der Beginn" }
+      - label: "sich entschließen"
+        cells:
+          - { answer: "der Entschluss" }
+    explain:
+      en: "-ung is the most frequent ending and makes a noun with die, but it is not possible with every verb. Versuch, Beginn and Entschluss have no ending and are masculine. In Entschluss the vowel changes as well. There is also die Versuchung, but it means \"temptation\"."
+      ru: "-ung встречается чаще всего, и такие существительные женского рода, но подходит оно не каждому глаголу. Versuch, Beginn и Entschluss — без суффикса и мужского рода. В Entschluss меняется и гласная. Есть и слово die Versuchung, но это «искушение»."
+      uk: "-ung трапляється найчастіше, і такі іменники жіночого роду, але підходить він не кожному дієслову. Versuch, Beginn та Entschluss — без суфікса і чоловічого роду. В Entschluss змінюється й голосний. Є і слово die Versuchung, але це «спокуса»."
+      de: "-ung ist am häufigsten, und diese Nomen sind feminin, aber nicht jedes Verb hat ein solches Nomen. Versuch, Beginn und Entschluss haben keine Endung und sind maskulin. Bei Entschluss ändert sich auch der Vokal. Es gibt zwar auch die Versuchung, aber das ist etwas anderes: der Wunsch, etwas Verbotenes zu tun."
+
+  - id: cloze-nomen-im-brief
+    outcomes: [nomen-zum-verb-bilden]
+    type: cloze
+    focus: wortbildung-nomen
+    instruction:
+      en: "A letter to a shop. Turn the verb in brackets into a noun."
+      ru: "Письмо в магазин. Превратите глагол из скобок в существительное."
+      uk: "Лист до магазину. Перетворіть дієслово з дужок на іменник."
+      de: "Ein Brief an ein Geschäft. Mach aus dem Verb in der Klammer ein Nomen."
+    text: "Leider haben Sie auf meine {{Beschwerde}} (sich beschweren) vom 3. Mai nicht reagiert. Im {{Vergleich}} (vergleichen) zum letzten Jahr ist Ihr Service viel langsamer geworden. Ich habe {{Verständnis}} (verstehen) dafür, dass Ihnen Personal fehlt. Trotzdem brauche ich eine klare {{Anweisung}} (anweisen), was ich mit dem kaputten Gerät tun soll."
+    translation:
+      en: "Unfortunately you have not reacted to my complaint of 3 May. Compared with last year your service has become much slower. I understand that you are short of staff. All the same I need a clear instruction what to do with the broken appliance."
+      ru: "К сожалению, вы не отреагировали на мою жалобу от 3 мая. По сравнению с прошлым годом вы стали работать гораздо медленнее. Я с пониманием отношусь к тому, что вам не хватает сотрудников. Тем не менее мне нужно чёткое указание, что делать со сломанным прибором."
+      uk: "На жаль, ви не відреагували на мою скаргу від 3 травня. Порівняно з минулим роком ви стали працювати значно повільніше. Я з розумінням ставлюся до того, що вам бракує працівників. Проте мені потрібна чітка вказівка, що робити зі зламаним приладом."
+    explain:
+      en: "Of these four verbs only anweisen makes its noun with -ung. The others have their own forms: Beschwerde, Vergleich, Verständnis. Im Vergleich zu and Verständnis haben für are fixed expressions in formal letters."
+      ru: "Из этих четырёх глаголов только anweisen образует существительное с -ung. У остальных свои формы: Beschwerde, Vergleich, Verständnis. Im Vergleich zu и Verständnis haben für — готовые выражения для официальных писем."
+      uk: "Із цих чотирьох дієслів лише anweisen утворює іменник з -ung. Решта мають свої форми: Beschwerde, Vergleich, Verständnis. Im Vergleich zu та Verständnis haben für — готові вислови для офіційних листів."
+      de: "Von diesen vier Verben hat nur anweisen ein Nomen mit -ung. Die anderen haben eigene Formen: Beschwerde, Vergleich, Verständnis. Im Vergleich zu und Verständnis haben für sind feste Ausdrücke in formellen Briefen."
+
+  - id: uebersetzen-alle-fragen
+    outcomes: [untrennbare-verben-verwenden]
+    type: translate
+    focus: vorsilbe-untrennbar
+    # Mixing the two verbs adds a preposition, which key tokens cannot see.
+    focus_evidence:
+      failed: ["(?<!\\p{L})auf(?!\\p{L}).*beantwort", "begeantwortet|gebeantwortet"]
+      retained: ["(?<!\\p{L})beantwortet(?:e)?(?!\\p{L})"]
+    instruction:
+      en: "Use beantworten and the Perfekt."
+      ru: "Используйте beantworten и перфект."
+      uk: "Використайте beantworten і перфект."
+      de: "Verwende beantworten und das Perfekt."
+    prompt_en: "The doctor (a woman) answered all my questions."
+    prompt_ru: "Врач (женщина) ответила на все мои вопросы."
+    prompt_uk: "Лікарка відповіла на всі мої запитання."
+    answer: "Die Ärztin hat alle meine Fragen beantwortet."
+    accept:
+      - "Die Ärztin hat all meine Fragen beantwortet."
+      - "Die Ärztin hat meine Fragen alle beantwortet."
+      - "Die Ärztin hat alle Fragen von mir beantwortet."
+      - "Die Ärztin hat mir alle meine Fragen beantwortet."
+      - "Die Ärztin hat mir all meine Fragen beantwortet."
+      - "Die Ärztin hat mir meine Fragen alle beantwortet."
+      - "Die Ärztin hat mir alle Fragen beantwortet."
+      - "Alle meine Fragen hat die Ärztin beantwortet."
+      - "All meine Fragen hat die Ärztin beantwortet."
+      - "Meine Fragen hat die Ärztin alle beantwortet."
+      - "Alle meine Fragen hat mir die Ärztin beantwortet."
+      - "All meine Fragen hat mir die Ärztin beantwortet."
+      - "Meine Fragen hat mir die Ärztin alle beantwortet."
+      - "Alle Fragen hat mir die Ärztin beantwortet."
+    key_tokens: ["beantwortet"]
+    explain:
+      en: "Beantworten has a direct object: alle meine Fragen. A preposition would need the other verb, auf alle meine Fragen geantwortet. The participle has no ge-, because be- does not separate."
+      ru: "По-русски «ответить на вопросы», а у beantworten дополнение без предлога: alle meine Fragen. С auf нужен другой глагол: auf alle meine Fragen geantwortet. В причастии нет ge-, потому что be- не отделяется."
+      uk: "Українською «відповісти на запитання», а в beantworten додаток без прийменника: alle meine Fragen. З auf потрібне інше дієслово: auf alle meine Fragen geantwortet. У дієприкметнику немає ge-, бо be- не відокремлюється."
+      de: "Beantworten hat ein Akkusativobjekt: alle meine Fragen. Mit auf brauchst du das andere Verb: auf alle meine Fragen geantwortet. Das Partizip hat kein ge-, weil be- untrennbar ist."

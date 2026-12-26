@@ -892,6 +892,25 @@ units:
         item_types: [audio-comprehension]
         questions: 3
         context_sound: "Rand eines Fußballplatzes am Abend, leise"
+  # The window is the script's 172 words at the pace of the B2.1 scene (2.2 words a second), with
+  # room on both sides. One question depends on the stress of umfahren alone, so the recording is
+  # finished only when both stresses have been checked by ear.
+  - unit: untrennbare-vorsilben
+    level: B2
+    artifacts:
+      - id: ls-untrennbare-vorsilben-01
+        wave: 2
+        purpose: listening-outcome
+        scenario: "Am Samstagmorgen beim SV Nord: Mira und Timo bereiten eine Fahrradstrecke für das Kinderfest vor. Das Schild für den Eingang ist zerbrochen, dafür druckt der Trainer ein Plakat; die Kleinen fahren zwei Runden, die Großen drei; die roten Hütchen sollen die Kinder umfahren (Betonung auf fahr), die gelben umfahren (Betonung auf um); am Ende bekommt jedes Kind ein Eis"
+        outcomes: [vorsilbe-an-betonung-erkennen]
+        required_vocabulary: [Schild, zerbrechen, Plakat, Strecke, Runde, überfordern, Hütchen, umfahren, belohnen, versprechen]
+        grammar_target: "umFAHren und UMfahren in einem Satz, nur durch die Betonung unterschieden; Verben mit untrennbarer Vorsilbe im Gespräch: zerbrochen, überfordert, erklären, belohnen, bekommen, versprochen"
+        duration_seconds: { min: 70, max: 105 }
+        speakers: { min: 2, max: 2 }
+        register: "informell, du, zwei Vereinskollegen bei der Vorbereitung"
+        item_types: [audio-comprehension]
+        questions: 4
+        context_sound: "Rand eines Sportplatzes am Vormittag, leise"
   # Written in the task shape like the unit before it: the one recording is the scene its task
   # set (beziehungen-generationen-aufgabe) is built on. The window is the script's 232 words at
   # the pace of the B2.1 scene (2.2 words a second) with room on both sides.

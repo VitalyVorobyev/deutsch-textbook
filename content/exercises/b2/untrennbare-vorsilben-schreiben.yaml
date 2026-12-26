@@ -1,0 +1,117 @@
+# Writing task at the exam's length: a semi-formal message of at least 100 words with four points
+# to cover. The learner reports what went wrong because of a badly translated manual, asks for a
+# replacement and makes a suggestion. Untagged and ungraded: free writing cannot be verified, so it
+# never feeds the weakness signal.
+topic: untrennbare-vorsilben
+role: practice
+stage: transfer
+activity: task
+skill: schreiben
+title:
+  en: "Writing — a message to a manufacturer about a manual nobody can follow"
+  ru: "Письмо — сообщение производителю о непонятной инструкции"
+  uk: "Письмо — повідомлення виробникові про незрозумілу інструкцію"
+  de: "Schreiben — eine Nachricht an den Hersteller über eine unverständliche Anleitung"
+items:
+  - id: schreiben-anleitung
+    outcomes: [untrennbare-verben-verwenden, nomen-zum-verb-bilden]
+    type: write
+    instruction:
+      en: "Write a message of at least 100 words. Remember the greeting and the closing, and choose a sensible order for the points."
+      ru: "Напишите сообщение, не меньше 100 слов. Не забудьте обращение и прощальную формулу и сами выберите подходящий порядок пунктов."
+      uk: "Напишіть повідомлення, щонайменше 100 слів. Не забудьте про звертання й прощальну формулу та самі оберіть доречний порядок пунктів."
+      de: "Schreib eine Nachricht mit mindestens 100 Wörtern. Denk an Anrede und Gruß und wähl selbst eine passende Reihenfolge für die Punkte."
+    prompt:
+      en: "You ordered a shelf online and put it together yourself. The manual has been translated so badly that you misunderstood one step, and a part of the shelf broke. Write to the manufacturer's customer service."
+      ru: "Вы заказали в интернете стеллаж и собирали его сами. Инструкция переведена так плохо, что один шаг вы поняли неправильно, и часть стеллажа сломалась. Напишите в службу поддержки производителя."
+      uk: "Ви замовили в інтернеті стелаж і складали його самі. Інструкцію перекладено так погано, що один крок ви зрозуміли неправильно, і частина стелажа зламалася. Напишіть у службу підтримки виробника."
+      de: "Du hast online ein Regal bestellt und selbst aufgebaut. Die Anleitung ist so schlecht übersetzt, dass du einen Schritt falsch verstanden hast, und dabei ist ein Teil zerbrochen. Schreib an den Kundendienst des Herstellers."
+    goal:
+      en: "Customer service knows what happened and what you expect."
+      ru: "Служба поддержки знает, что случилось и чего вы ждёте."
+      uk: "Служба підтримки знає, що сталося і чого ви очікуєте."
+      de: "Der Kundendienst weiß, was passiert ist und was du erwartest."
+    requirements:
+      - en: "Say what you ordered and what you like about it."
+        ru: "Напишите, что вы заказали и что вам в этом нравится."
+        uk: "Напишіть, що ви замовили і що вам у цьому подобається."
+        de: "Schreib, was du bestellt hast und was dir daran gefällt."
+      - en: "Explain what you misunderstood in the manual and what happened then."
+        ru: "Объясните, что вы неправильно поняли в инструкции и что произошло."
+        uk: "Поясніть, що ви неправильно зрозуміли в інструкції і що сталося."
+        de: "Erklär, was du in der Anleitung falsch verstanden hast und was dann passiert ist."
+      - en: "Ask for a replacement for the broken part."
+        ru: "Попросите заменить сломанную часть."
+        uk: "Попросіть замінити зламану частину."
+        de: "Bitte um Ersatz für das kaputte Teil."
+      - en: "Suggest how the manual could be improved."
+        ru: "Предложите, как улучшить инструкцию."
+        uk: "Запропонуйте, як поліпшити інструкцію."
+        de: "Mach einen Vorschlag, wie man die Anleitung verbessern könnte."
+    min_words: 100
+    model_answer: |-
+      Sehr geehrte Damen und Herren,
+
+      vor zwei Wochen habe ich in Ihrem Online-Shop das Regal „Fjord“ bestellt. Das Holz gefällt mir sehr gut, und auch die Farbe passt genau in mein Wohnzimmer. Beim Aufbau hatte ich aber große Schwierigkeiten.
+
+      Ihre Anleitung ist offenbar schlecht übersetzt. In Schritt 4 steht: „Das lange Brett verkehrt einlegen.“ Ich habe das so verstanden, dass ich das Brett umdrehen soll. Das war wohl ein Missverständnis, denn kurz darauf ist das Brett zerbrochen.
+
+      Ich bitte Sie deshalb, mir das Brett kostenlos zu ersetzen. Ein Foto finden Sie im Anhang.
+
+      Außerdem habe ich noch eine Empfehlung: Lassen Sie den Text überprüfen, und ergänzen Sie zu jedem Schritt ein Bild. Das würde vielen Kunden den Aufbau erleichtern.
+
+      Vielen Dank für Ihr Verständnis!
+
+      Mit freundlichen Grüßen
+      Pavel Ivanov
+    model_translation:
+      en: |-
+        Dear Sir or Madam,
+
+        Two weeks ago I ordered the shelf "Fjord" from your online shop. I like the wood very much, and the colour is just right for my living room too. But I had great difficulty putting it together.
+
+        Your manual has evidently been translated badly. Step 4 says: "Insert the long board the wrong way round." I took this to mean that I should turn the board over. That was probably a misunderstanding, because shortly afterwards the board broke.
+
+        I therefore ask you to replace the board free of charge. You will find a photo attached.
+
+        I also have a recommendation: have the text checked and add a picture for every step. That would make assembly easier for many customers.
+
+        Thank you for your understanding.
+
+        Kind regards
+        Pavel Ivanov
+      ru: |-
+        Здравствуйте!
+
+        Две недели назад я заказал в вашем интернет-магазине стеллаж «Fjord». Дерево мне очень нравится, и цвет хорошо подходит к моей гостиной. Но со сборкой возникли большие трудности.
+
+        Ваша инструкция, судя по всему, плохо переведена. В пункте 4 сказано: «Длинную доску вставить неправильно». Я понял это так, что доску нужно перевернуть. Видимо, это было недоразумение, потому что вскоре доска сломалась.
+
+        Поэтому прошу вас бесплатно заменить доску. Фотография в приложении.
+
+        Кроме того, у меня есть рекомендация: пусть кто-нибудь проверит текст и добавит к каждому шагу картинку. Многим покупателям так было бы легче собирать стеллаж.
+
+        Благодарю за понимание!
+
+        С уважением
+        Павел Иванов
+      uk: |-
+        Добрий день!
+
+        Два тижні тому я замовив у вашому інтернет-магазині стелаж «Fjord». Дерево мені дуже подобається, і колір добре пасує до моєї вітальні. Але зі складанням виникли великі труднощі.
+
+        Вашу інструкцію, схоже, погано перекладено. У пункті 4 сказано: «Довгу дошку вставити неправильно». Я зрозумів це так, що дошку треба перевернути. Мабуть, це було непорозуміння, бо невдовзі дошка зламалася.
+
+        Тому прошу вас безкоштовно замінити дошку. Фотографія в додатку.
+
+        Крім того, маю рекомендацію: нехай хтось перевірить текст і додасть до кожного кроку малюнок. Багатьом покупцям так було б легше складати стелаж.
+
+        Дякую за розуміння!
+
+        З повагою
+        Павло Іванов
+    explain:
+      en: "The model names the faulty sentence in the manual, so the reader can find it. The prefix verbs say what happened and what is wanted: übersetzt, zerbrochen, ersetzen, erleichtern. The nouns make the tone more formal: ein Missverständnis, eine Empfehlung, Ihr Verständnis. The request comes without a reproach: Ich bitte Sie deshalb, … zu …"
+      ru: "В образце процитирована ошибочная фраза из инструкции, и получатель легко её найдёт. Глаголы с приставками говорят, что произошло и чего вы хотите: übersetzt, zerbrochen, ersetzen, erleichtern. Существительные делают тон официальнее: ein Missverständnis, eine Empfehlung, Ihr Verständnis. Просьба звучит без упрёка: Ich bitte Sie deshalb, … zu …"
+      uk: "У зразку процитовано помилкове речення з інструкції, і адресат легко його знайде. Дієслова з префіксами кажуть, що сталося і чого ви хочете: übersetzt, zerbrochen, ersetzen, erleichtern. Іменники роблять тон офіційнішим: ein Missverständnis, eine Empfehlung, Ihr Verständnis. Прохання звучить без докору: Ich bitte Sie deshalb, … zu …"
+      de: "Das Muster zitiert den falschen Satz aus der Anleitung, so findet ihn der Kundendienst sofort. Die Verben mit Vorsilbe sagen, was passiert ist und was du möchtest: übersetzt, zerbrochen, ersetzen, erleichtern. Mit den Nomen klingt es formeller: ein Missverständnis, eine Empfehlung, Ihr Verständnis. Die Bitte kommt ohne Vorwurf: Ich bitte Sie deshalb, … zu …"

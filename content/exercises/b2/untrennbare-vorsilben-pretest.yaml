@@ -1,0 +1,67 @@
+# Pretest: three guesses before the article, one per competence of the topic — the meaning of an
+# unknown ver- verb, the construction of a be- verb, the noun that belongs to a verb. Diagnostic
+# generation only: untagged, never weakness evidence.
+topic: untrennbare-vorsilben
+role: pretest
+title:
+  en: "Before you read — three guesses"
+  ru: "Перед чтением — три догадки"
+  uk: "Перед читанням — три здогади"
+  de: "Vor dem Lesen — dreimal raten"
+items:
+  - id: pre-mc-verwaehlt
+    outcomes: [praefixverb-erschliessen]
+    type: mc
+    prompt: "Am Telefon: „Entschuldigung, ich habe mich verwählt.“ Was ist passiert?"
+    options:
+      - "Die Person hat dieselbe Nummer noch einmal gewählt."
+      - "Die Person hat die falsche Nummer gewählt."
+      - "Die Person hat zu früh aufgelegt."
+    correct: 1
+    translation:
+      en: "On the phone: „Entschuldigung, ich habe mich verwählt.“ What happened?"
+      ru: "По телефону: „Entschuldigung, ich habe mich verwählt.“ Что произошло?"
+      uk: "Телефоном: „Entschuldigung, ich habe mich verwählt.“ Що сталося?"
+    explain:
+      en: "Eine Nummer wählen is \"to dial a number\". Ver- together with sich often says that something went wrong: a wrong number. The apology points the same way."
+      ru: "Eine Nummer wählen — «набирать номер». Ver- вместе с sich часто говорит, что что-то пошло не так: номер набран неверно. На это указывает и извинение."
+      uk: "Eine Nummer wählen — «набирати номер». Ver- разом із sich часто каже, що щось пішло не так: номер набрано неправильно. На це вказує і вибачення."
+      de: "Man wählt eine Nummer. Ver- zusammen mit sich zeigt oft, dass etwas falsch war: die falsche Nummer. Dazu passt auch die Entschuldigung."
+
+  - id: pre-cloze-beraten
+    outcomes: [untrennbare-verben-verwenden]
+    type: cloze
+    instruction:
+      en: "Which article does beraten need? Compare the two sentences."
+      ru: "Какой артикль нужен при beraten? Сравните два предложения."
+      uk: "Який артикль потрібен при beraten? Порівняйте два речення."
+      de: "Welchen Artikel braucht beraten? Vergleich die beiden Sätze."
+    text: "Der Verkäufer hat dem Kunden zu einem kleinen Sofa geraten. Vorher hat er {{den|diesen}} Kunden eine Stunde lang beraten."
+    translation:
+      en: "The salesman advised the customer to buy a small sofa. Before that he had talked him through the options for an hour."
+      ru: "Продавец посоветовал покупателю небольшой диван. До этого он целый час его консультировал."
+      uk: "Продавець порадив покупцеві невеликий диван. Перед тим він цілу годину його консультував."
+    explain:
+      en: "Raten has a dative, dem Kunden. Beraten has a direct object in the accusative, den Kunden. That is common with be-."
+      ru: "При raten стоит дательный падеж: dem Kunden. При beraten — прямое дополнение в винительном: den Kunden. С be- так бывает часто."
+      uk: "При raten стоїть давальний відмінок: dem Kunden. При beraten — прямий додаток у знахідному: den Kunden. З be- так буває часто."
+      de: "Raten steht mit Dativ: dem Kunden. Beraten steht mit Akkusativ: den Kunden. Das ist bei be- oft so."
+
+  - id: pre-cloze-erlebnis
+    outcomes: [nomen-zum-verb-bilden]
+    type: cloze
+    instruction:
+      en: "Which noun belongs to the verb in brackets?"
+      ru: "Какое существительное относится к глаголу в скобках?"
+      uk: "Який іменник належить до дієслова в дужках?"
+      de: "Welches Nomen gehört zu dem Verb in der Klammer?"
+    text: "Der Flug im Ballon war ein tolles {{Erlebnis}} (erleben)."
+    translation:
+      en: "The balloon flight was a great experience."
+      ru: "Полёт на воздушном шаре был потрясающим впечатлением."
+      uk: "Політ на повітряній кулі був чудовим враженням."
+    explain:
+      en: "Not every verb makes its noun with -ung. The noun for erleben is das Erlebnis, something special that you have experienced."
+      ru: "Не каждый глагол образует существительное с -ung. К erleben относится das Erlebnis — «яркое событие, впечатление»."
+      uk: "Не кожне дієслово утворює іменник з -ung. До erleben належить das Erlebnis — «яскрава подія, враження»."
+      de: "Nicht jedes Verb hat ein Nomen mit -ung. Zu erleben gehört das Erlebnis: etwas Besonderes, was man erlebt hat."

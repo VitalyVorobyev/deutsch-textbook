@@ -600,7 +600,7 @@ describe('cards: recognition | both', () => {
     // and switching a shipped entry to recognition makes exactly this number go up by one.
     // Which entries ship as recognition, and why, is the two-tier policy in
     // docs/curriculum/a2-b1.md.
-    expect(cards).toBe(entries * 2 - 1574);
+    expect(cards).toBe(entries * 2 - 1576);
   });
 
   test('a recognition entry builds the DE→meaning card alone, with a stable id', () => {

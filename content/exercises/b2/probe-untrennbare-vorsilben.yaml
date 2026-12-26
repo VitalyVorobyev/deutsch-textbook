@@ -1,0 +1,92 @@
+# Delayed probe family 1 of 2 — ONE competence: choosing the inseparable prefix a sentence needs
+# and giving the whole Partizip II. Three parallel cloze variants with two gaps each: one be- verb
+# with a direct object, one ver- verb for something that went wrong.
+#
+# The instruction limits the prefixes to the five, because überwacht (beside bewacht) would be
+# correct as well. Every base verb is new against the topic's practice items.
+#
+# focus_evidence: the prefix decides. A right prefix with a wrong participle (gebedient) is a miss
+# of the form, which trennbar-untrennbar owns, and says nothing against this competence.
+#
+# arming: the practice items in which the learner builds such a verb.
+topic: untrennbare-vorsilben
+role: probe
+title:
+  en: "Delayed check — which prefix?"
+  ru: "Отложенная проверка — какая приставка?"
+  uk: "Відкладена перевірка — який префікс?"
+  de: "Späte Kontrolle — welche Vorsilbe?"
+arming:
+  - b2/untrennbare-vorsilben::table-be-verben
+  - b2/untrennbare-vorsilben::cloze-etwas-ging-schief
+  - b2/untrennbare-vorsilben::cloze-raten-halten
+  - b2/untrennbare-vorsilben-produktion::cloze-die-glastuer
+items:
+  - id: variant-a
+    outcomes: [untrennbare-verben-verwenden]
+    type: cloze
+    focus: vorsilbe-untrennbar
+    focus_evidence:
+      retained: ["(?<!\\p{L})bedien", "(?<!\\p{L})verzähl"]
+      failed: ["(?<!\\p{L})(?:ver|er|ent|zer)dien", "(?<!\\p{L})(?:be|er|ent|zer)zähl"]
+    instruction:
+      en: "Add be-, ver-, er-, ent- or zer- to the verb in brackets and give the Partizip II."
+      ru: "Добавьте к глаголу в скобках be-, ver-, er-, ent- или zer- и впишите Partizip II."
+      uk: "Додайте до дієслова в дужках be-, ver-, er-, ent- або zer- і впишіть Partizip II."
+      de: "Ergänze beim Verb in der Klammer be-, ver-, er-, ent- oder zer- und nimm das Partizip II."
+    text: "Der Kellner hat zuerst die Gäste am Fenster {{bedient}} (dienen). An unserem Tisch waren wir zu siebt, er hat aber nur sechs Gläser gebracht. Wahrscheinlich hat er sich {{verzählt}} (zählen)."
+    translation:
+      en: "The waiter served the guests by the window first. There were seven of us at our table, but he brought only six glasses. He probably miscounted."
+      ru: "Официант сначала обслужил гостей у окна. За нашим столом нас было семеро, но он принёс только шесть стаканов. Наверное, обсчитался."
+      uk: "Офіціант спершу обслужив гостей біля вікна. За нашим столом нас було семеро, але він приніс лише шість склянок. Мабуть, помилився, рахуючи."
+    explain:
+      en: "Dienen has a dative, bedienen a direct object: die Gäste. One glass too few is a mistake in counting, so ver- with sich: sich verzählen."
+      ru: "У dienen дополнение в дательном падеже, у bedienen — прямое: die Gäste. На один стакан меньше — ошибка в счёте, поэтому ver- с sich: sich verzählen."
+      uk: "У dienen додаток у давальному відмінку, у bedienen — прямий: die Gäste. На одну склянку менше — помилка в лічбі, тому ver- із sich: sich verzählen."
+      de: "Dienen steht mit Dativ, bedienen mit Akkusativ: die Gäste. Ein Glas zu wenig ist ein Fehler beim Zählen, also ver- mit sich: sich verzählen."
+
+  - id: variant-b
+    outcomes: [untrennbare-verben-verwenden]
+    type: cloze
+    focus: vorsilbe-untrennbar
+    focus_evidence:
+      retained: ["(?<!\\p{L})bewach", "(?<!\\p{L})verleg"]
+      failed: ["(?<!\\p{L})(?:ver|er|ent|zer)wach", "(?<!\\p{L})(?:be|er|ent|zer)leg"]
+    instruction:
+      en: "Add be-, ver-, er-, ent- or zer- to the verb in brackets and give the Partizip II."
+      ru: "Добавьте к глаголу в скобках be-, ver-, er-, ent- или zer- и впишите Partizip II."
+      uk: "Додайте до дієслова в дужках be-, ver-, er-, ent- або zer- і впишіть Partizip II."
+      de: "Ergänze beim Verb in der Klammer be-, ver-, er-, ent- oder zer- und nimm das Partizip II."
+    text: "Ein großer Hund hat die ganze Nacht das Lager {{bewacht}} (wachen). Trotzdem kam am Morgen niemand hinein, denn der Chef hatte den Schlüssel {{verlegt}} (legen) und wusste nicht mehr, wo er war."
+    translation:
+      en: "A big dog guarded the warehouse all night. All the same nobody could get in in the morning, because the boss had mislaid the key and no longer knew where it was."
+      ru: "Большая собака всю ночь охраняла склад. И всё же утром никто не смог войти: начальник куда-то положил ключ и не помнил куда."
+      uk: "Великий собака всю ніч охороняв склад. І все ж уранці ніхто не зміг увійти: начальник кудись поклав ключ і не пам'ятав куди."
+    explain:
+      en: "The warehouse is a direct object: das Lager bewachen. Erwachen would mean \"to wake up\". Verlegen says here that the key was put in the wrong place."
+      ru: "Склад — прямое дополнение: das Lager bewachen. Erwachen значило бы «проснуться». Verlegen говорит здесь, что ключ положили не туда."
+      uk: "Склад — прямий додаток: das Lager bewachen. Erwachen означало б «прокинутися». Verlegen каже тут, що ключ поклали не туди."
+      de: "Das Lager ist ein Akkusativobjekt: das Lager bewachen. Erwachen hieße „wach werden“. Verlegen zeigt hier, dass der Schlüssel am falschen Platz liegt."
+
+  - id: variant-c
+    outcomes: [untrennbare-verben-verwenden]
+    type: cloze
+    focus: vorsilbe-untrennbar
+    focus_evidence:
+      retained: ["(?<!\\p{L})besuch", "(?<!\\p{L})verspiel"]
+      failed: ["(?<!\\p{L})(?:ver|er|ent|zer)such", "(?<!\\p{L})(?:be|er|ent|zer)spiel"]
+    instruction:
+      en: "Add be-, ver-, er-, ent- or zer- to the verb in brackets and give the Partizip II."
+      ru: "Добавьте к глаголу в скобках be-, ver-, er-, ent- или zer- и впишите Partizip II."
+      uk: "Додайте до дієслова в дужках be-, ver-, er-, ent- або zer- і впишіть Partizip II."
+      de: "Ergänze beim Verb in der Klammer be-, ver-, er-, ent- oder zer- und nimm das Partizip II."
+    text: "Über dreihundert Leute haben gestern das Konzert {{besucht}} (suchen). Am Anfang hat sich die Pianistin zweimal {{verspielt}} (spielen), aber danach war es wunderbar."
+    translation:
+      en: "Over three hundred people attended the concert yesterday. At the beginning the pianist played a wrong note twice, but after that it was wonderful."
+      ru: "Вчера на концерт пришло больше трёхсот человек. В начале пианистка дважды сбилась, но потом всё было чудесно."
+      uk: "Учора на концерт прийшло понад триста людей. На початку піаністка двічі збилася, але потім усе було чудово."
+    explain:
+      en: "The people went to the concert: das Konzert besuchen. Versuchen would mean \"to try\". A wrong note at the piano is sich verspielen, like every ver- with sich for a mistake."
+      ru: "Люди пришли на концерт: das Konzert besuchen. Versuchen значило бы «попробовать». Неверная нота за роялем — sich verspielen: снова ver- с sich, когда говорят об ошибке."
+      uk: "Люди прийшли на концерт: das Konzert besuchen. Versuchen означало б «спробувати». Хибна нота за роялем — sich verspielen: знову ver- із sich, коли йдеться про помилку."
+      de: "Die Leute waren im Konzert: das Konzert besuchen. Versuchen hieße „probieren“. Ein falscher Ton am Klavier ist sich verspielen: wieder ver- mit sich für einen Fehler."

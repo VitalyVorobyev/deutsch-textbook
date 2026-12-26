@@ -6,7 +6,6 @@ import { getCheckpoints } from '../lib/content';
 import { getCurriculum } from '@da/content/curriculum';
 import { goetheCoverage, hasManifest, ukHalfCoverage } from '@da/content/coverage';
 import { grammarCoverage } from '@da/content/grammar-coverage';
-import { contractedB2Units } from '@da/content/unit-contract';
 import { withBase } from '../lib/url';
 
 const REPO = 'https://github.com/VitalyVorobyev/deutsch-textbook';
@@ -62,9 +61,10 @@ const checkpointA1 = checkpoints.find((c) => c.level === 'A1');
 const checkpointA2 = checkpoints.find((c) => c.level === 'A2');
 const checkpointB1 = checkpoints.find((c) => c.level === 'B1');
 const checkpointB2 = checkpoints.find((c) => c.level === 'B2');
-// B2: the units its contract names. A count and no percentage, because no official B2 word list
-// exists to measure against (ADR 0024).
-const plannedB2 = contractedB2Units();
+// B2: a count and no percentage, because no official B2 word list exists to measure against
+// (ADR 0024). `tests/about-levels.test.ts` holds "all units": what is live is what the contract
+// document names.
+const publishedB2 = units.filter((u) => u.level === 'B2').length;
 
 const principles = [
   {
@@ -480,25 +480,22 @@ const principles = [
         </h3>
         <p class="mt-2 max-w-prose text-sm text-stone-700 dark:text-stone-300">
           <span class="lang-en">
-            All {plannedB2.length} planned units are published, each built like a B1 unit.
+            All {publishedB2} units are published, each built like a B1 unit.
             {checkpointB2 && ` A cumulative B2 checkpoint has ${checkpointB2.items.length} items.`}
             {' '}There is no official word list for B2, so you will find no percentage here.
           </span>
           <span class="lang-ru">
-            Опубликованы все запланированные уроки, всего {plannedB2.length}. Каждый устроен так же,
-            как урок B1.
+            Опубликованы все уроки, всего {publishedB2}. Каждый устроен так же, как урок B1.
             {checkpointB2 && ` Есть и контрольный тест B2 из ${checkpointB2.items.length} заданий.`}
             {' '}Официального списка слов для B2 не существует, поэтому процентов здесь нет.
           </span>
           <span class="lang-uk">
-            Опубліковано всі заплановані уроки, усього {plannedB2.length}. Кожен побудований так само,
-            як урок B1.
+            Опубліковано всі уроки, усього {publishedB2}. Кожен побудований так само, як урок B1.
             {checkpointB2 && ` Є й контрольний тест B2 з ${checkpointB2.items.length} завдань.`}
             {' '}Офіційного списку слів для B2 не існує, тому відсотків тут немає.
           </span>
           <span class="lang-de">
-            Alle {plannedB2.length} geplanten Einheiten sind veröffentlicht, jede aufgebaut wie eine
-            B1-Einheit.
+            Alle {publishedB2} Einheiten sind veröffentlicht, jede aufgebaut wie eine B1-Einheit.
             {checkpointB2 && ` Der kumulative B2-Checkpoint hat ${checkpointB2.items.length} Aufgaben.`}
             {' '}Eine offizielle Wortliste für B2 gibt es nicht, deshalb steht hier kein Prozentwert.
           </span>

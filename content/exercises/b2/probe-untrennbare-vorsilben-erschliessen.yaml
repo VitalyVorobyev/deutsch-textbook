@@ -1,0 +1,76 @@
+# Delayed probe family 2 of 2 — ONE competence: inferring an unknown verb from its prefix, the word
+# behind the prefix and the sentence. The three verbs entsperren, vertauschen and zerkochen stand
+# nowhere else in the topic. In each variant one distractor is what the base verb alone would say
+# (gesperrt, getauscht, gekocht), so that the sentence cannot be solved without the prefix.
+#
+# arming: the practice items that ask for the meaning of such a verb.
+topic: untrennbare-vorsilben
+role: probe
+title:
+  en: "Delayed check — what does this verb mean?"
+  ru: "Отложенная проверка — что значит этот глагол?"
+  uk: "Відкладена перевірка — що означає це дієслово?"
+  de: "Späte Kontrolle — was bedeutet dieses Verb?"
+arming:
+  - b2/untrennbare-vorsilben::match-gleicher-stamm
+  - b2/untrennbare-vorsilben::mc-verfallen
+items:
+  - id: variant-a
+    outcomes: [praefixverb-erschliessen]
+    type: mc
+    focus: vorsilbe-untrennbar
+    prompt: "„Die Bank hat meine Karte heute entsperrt.“ Was gilt jetzt?"
+    options:
+      - "Die Person kann mit der Karte nicht mehr bezahlen."
+      - "Die Person kann mit der Karte wieder bezahlen."
+      - "Die Person bekommt bald eine neue Karte."
+    correct: 1
+    translation:
+      en: "„Die Bank hat meine Karte heute entsperrt.“ What is true now?"
+      ru: "„Die Bank hat meine Karte heute entsperrt.“ Что теперь верно?"
+      uk: "„Die Bank hat meine Karte heute entsperrt.“ Що тепер правильно?"
+    explain:
+      en: "If a card is gesperrt, you cannot pay with it. Ent- often says that something is removed, and here it is the block. So the card works again."
+      ru: "Если карта gesperrt, платить ею нельзя. Ent- часто говорит, что что-то снимают, и здесь сняли блокировку. Значит, карта снова работает."
+      uk: "Якщо картка gesperrt, платити нею не можна. Ent- часто каже, що щось знімають, і тут зняли блокування. Отже, картка знову працює."
+      de: "Ist eine Karte gesperrt, kann man damit nicht bezahlen. Ent- zeigt oft, dass etwas wegkommt, und hier ist die Sperre weg. Die Karte funktioniert also wieder."
+
+  - id: variant-b
+    outcomes: [praefixverb-erschliessen]
+    type: mc
+    focus: vorsilbe-untrennbar
+    prompt: "„Im Restaurant haben wir unsere Jacken vertauscht.“ Was ist passiert?"
+    options:
+      - "Jeder hat aus Versehen die Jacke des anderen mitgenommen."
+      - "Jedem hat die Jacke des anderen besser gefallen, deshalb haben sie getauscht."
+      - "Sie haben die Jacken im Restaurant vergessen."
+    correct: 0
+    translation:
+      en: "„Im Restaurant haben wir unsere Jacken vertauscht.“ What happened?"
+      ru: "„Im Restaurant haben wir unsere Jacken vertauscht.“ Что произошло?"
+      uk: "„Im Restaurant haben wir unsere Jacken vertauscht.“ Що сталося?"
+    explain:
+      en: "Tauschen is \"to swap\", and people do that on purpose. Ver- often says that something went wrong, here even without sich: nobody wanted the swap."
+      ru: "Tauschen — «меняться», и это делают намеренно. Ver- часто говорит, что что-то пошло не так, здесь даже без sich: меняться никто не хотел, куртки перепутали."
+      uk: "Tauschen — «мінятися», і це роблять навмисно. Ver- часто каже, що щось пішло не так, тут навіть без sich: мінятися ніхто не хотів, куртки переплутали."
+      de: "Wer tauscht, macht das mit Absicht. Ver- zeigt oft, dass etwas schiefgegangen ist, hier sogar ohne sich: Niemand wollte die andere Jacke haben."
+
+  - id: variant-c
+    outcomes: [praefixverb-erschliessen]
+    type: mc
+    focus: vorsilbe-untrennbar
+    prompt: "„Die Kartoffeln sind leider zerkocht.“ Wie sind die Kartoffeln?"
+    options:
+      - "Sie sind fertig, aber schon wieder kalt."
+      - "Sie sind noch ein bisschen hart."
+      - "Sie sind so weich, dass sie auseinanderfallen."
+    correct: 2
+    translation:
+      en: "„Die Kartoffeln sind leider zerkocht.“ What are the potatoes like?"
+      ru: "„Die Kartoffeln sind leider zerkocht.“ Какая получилась картошка?"
+      uk: "„Die Kartoffeln sind leider zerkocht.“ Якою вийшла картопля?"
+    explain:
+      en: "Zer- means \"into pieces\". So the potatoes have been cooking so long that they are falling apart. Leider would fit all three answers, only the prefix decides."
+      ru: "Zer- значит «на части»: картошка варилась так долго, что разваливается. Слово leider подошло бы ко всем трём ответам, решает только приставка."
+      uk: "Zer- означає «на частини»: картопля варилася так довго, що розвалюється. Слово leider пасувало б до всіх трьох відповідей, вирішує лише префікс."
+      de: "Zer- bedeutet „in Teile“. Die Kartoffeln haben also so lange gekocht, dass sie auseinanderfallen. Leider würde zu allen drei Antworten passen, nur die Vorsilbe entscheidet."
