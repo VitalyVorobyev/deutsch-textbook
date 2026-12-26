@@ -39,7 +39,7 @@ test('the B2 card is there, says all units are published, and types no figure by
   const typed = card!
     .replace(/class="[^"]*"/g, '')
     .replace(/<\/?\w+[^>]*>/g, ' ')
-    .replace(/\b[AB][12]\b|checkpointB2|plannedB2/g, '')
+    .replace(/\b[AB][12]\b|checkpointB2|publishedB2/g, '')
     .match(/\d+/g);
   expect(typed).toBeNull();
 });

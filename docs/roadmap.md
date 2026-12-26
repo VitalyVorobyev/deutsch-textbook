@@ -24,7 +24,7 @@ listed in [`data/CLAUDE.md`](../data/CLAUDE.md) and [`content/CLAUDE.md`](../con
 `themen.ts`, `handlungen.ts`). Every B1 topic has had its topic-quality pass, and every B1 article
 reads German-first with an English translation of the German text and its explanations in English,
 Russian and Ukrainian; the German text itself is not translated into Russian or Ukrainian. B2's
-thirteen units and its checkpoint are authored. Shipping the catalogue was never a claim that a
+thirteen contracted units, one topic beyond them and its checkpoint are authored. Shipping the catalogue was never a claim that a
 competence was retained.
 
 **B2 was opened by the owner's ruling, not by the retention gate.** When it was, `translate`

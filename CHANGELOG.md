@@ -16,6 +16,10 @@ GitHub Release notes.
 - New B1 topic *Was Vorsilben bedeuten*: what *auf-, zu-, an-, aus-, ab-* and *ein-* tell you about
   a verb, when they mislead you, and how to choose the right one. With an article, exercises, a
   reading, a listening scene, and a writing and a speaking task. It follows *Leben verändern*.
+- New B2 topic *Untrennbare Vorsilben*: what *ver-, be-, er-, ent-* and *zer-* tell you about a verb
+  and when they do not, why you say *eine Frage beantworten* without *auf*, how stress separates the
+  two verbs *umfahren*, and how to get from a verb to its noun (*verstehen*, *das Verständnis*). With
+  22 new words. It follows *Sprache & Verständigung*.
 - Heute names the first topic you have not mastered yet, with what is still missing for
   “Mastered”, beside the suggested next topic.
 - Twelve new word networks under Referenz: the families of *stellen, geben, halten, machen, ziehen*
