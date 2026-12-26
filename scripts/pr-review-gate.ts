@@ -1,12 +1,14 @@
 /**
- * Read-only merge gate for the current pull request: not a draft, CI green, no unresolved review
- * thread and no outstanding change request.
+ * Read-only merge gate for a pull request, by number or the current branch's: not a draft, CI green,
+ * no unresolved review thread and no outstanding change request.
  *
  * It does NOT wait for any reviewer: a review that never arrives would hold green PRs for no
  * evidence. A review that does arrive still binds through its threads.
  *
  * It intentionally uses thread-aware GraphQL data: `gh pr view` flattens review
  * comments and cannot tell whether an inline thread was resolved.
+ *
+ *   bun run review:gate [<number>]
  */
 import { execFileSync } from 'node:child_process';
 
@@ -165,7 +167,8 @@ function fetchReviewStatus(
   };
 }
 
-export function runPullRequestGate(): void {
+/** What the gate judges, read from GitHub. Without a number: the current branch's pull request. */
+export function fetchPullRequest(number?: number): PullRequestGateInput & { url: string } {
   const repository = ghJson<{ nameWithOwner: string }>([
     'repo',
     'view',
@@ -181,15 +184,34 @@ export function runPullRequestGate(): void {
     isDraft: boolean;
     headRefOid: string;
     statusCheckRollup: PullRequestGateInput['statusCheckRollup'];
-  }>(['pr', 'view', '--json', 'number,url,isDraft,headRefOid,statusCheckRollup']);
-  const input: PullRequestGateInput = {
+  }>([
+    'pr',
+    'view',
+    ...(number === undefined ? [] : [String(number)]),
+    '--json',
+    'number,url,isDraft,headRefOid,statusCheckRollup',
+  ]);
+  return {
+    url: pr.url,
     isDraft: pr.isDraft,
     headRefOid: pr.headRefOid,
     statusCheckRollup: pr.statusCheckRollup,
     ...fetchReviewStatus(owner, repo, pr.number),
     threads: fetchThreads(owner, repo, pr.number),
   };
-  const problems = pullRequestGateProblems(input);
+}
+
+/** The pull request number on the command line, or undefined for the current branch's. */
+export function parseGateArgs(args: readonly string[]): number | undefined {
+  if (!args.length) return undefined;
+  if (args.length > 1 || !/^[1-9]\d*$/.test(args[0]!))
+    throw new Error(`Expected one pull request number, got: ${args.join(' ')}`);
+  return Number(args[0]);
+}
+
+export function runPullRequestGate(number?: number): void {
+  const pr = fetchPullRequest(number);
+  const problems = pullRequestGateProblems(pr);
   if (problems.length) {
     console.error(`PR review gate failed for ${pr.url}:`);
     for (const problem of problems) console.error(`- ${problem}`);
@@ -199,4 +221,4 @@ export function runPullRequestGate(): void {
   console.log(`PR review gate passed for ${pr.url} at ${pr.headRefOid.slice(0, 12)}.`);
 }
 
-if (import.meta.main) runPullRequestGate();
+if (import.meta.main) runPullRequestGate(parseGateArgs(process.argv.slice(2)));

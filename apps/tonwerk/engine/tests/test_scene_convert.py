@@ -1,7 +1,7 @@
 """Conversion, measured against the real corpus.
 
 The two totality tests are the point of the file. A fixture proves the mechanism; only the
-corpus gives the shapes that were actually authored — 25 of the 40 published dialogues carry a
+corpus gives the shapes that were actually authored — most published dialogues carry a
 different seed on every line of one speaker, which no invented example would have contained.
 """
 
@@ -37,9 +37,11 @@ REPO = Path(__file__).resolve().parents[4]
 
 PUBLISHED = published_dialogue_ids(REPO)
 READINGS = load_reading_sources(REPO)
+# The totals `bun run counts` writes for the whole repository.
+COUNTS = json.loads((REPO / "tests" / "corpus-counts.json").read_text())
 
 
-# The corpus is converted once and the 40 parametrized cases read the result — the conversion
+# The corpus is converted once and the parametrized cases read the result — the conversion
 # is the subject of the test, not something each case needs its own copy of.
 @cache
 def dialogues() -> dict[str, tuple[Scene, object]]:
@@ -54,10 +56,14 @@ def narration_catalogs() -> tuple[list[NarrationProfile], list[CharacterDefiniti
 
 
 def test_the_corpus_is_the_size_this_suite_thinks_it_is() -> None:
-    """If either number moves, the totality tests below stopped covering what they claim."""
+    """The totality tests cover what the loaders return, so a loader that loses a file goes unseen.
 
-    assert len(PUBLISHED) == 40
-    assert len(READINGS) == 105
+    Added material: run `bun run counts`. It refuses a lower total unless told that material was
+    removed on purpose.
+    """
+
+    assert len(PUBLISHED) == COUNTS["convertibleDialogues"]
+    assert len(READINGS) == COUNTS["readings"]
 
 
 @pytest.mark.parametrize("artifact_id", PUBLISHED)

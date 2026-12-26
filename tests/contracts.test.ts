@@ -8,6 +8,7 @@ import { attemptScore, verifiedOnly } from '../src/lib/scoring';
 import { isValidSnapshot, sanitizeAttempts, type Attempt } from '../src/lib/store';
 import { parseProgressSnapshot } from '../src/lib/snapshot-schema';
 import { buildDeck, directionFamily } from '../src/lib/srs';
+import counts from './corpus-counts.json';
 
 /**
  * The real content files under content/<dir>, parsed — the same source the validator reads.
@@ -67,16 +68,16 @@ describe('scoring and curriculum contracts', () => {
     }
   });
 
-  // The length assertion is a tripwire, not a fact worth preserving: it makes any
-  // insertion into the A2 spine a deliberate, reviewed act rather than a silent one.
-  // Update it together with the unit you added. What the test actually protects is
+  // The length assertion is a tripwire, not a fact worth preserving: an insertion into the A2
+  // spine shows as a changed line in `tests/corpus-counts.json`, never silently. Run
+  // `bun run counts` together with the unit you added. What the test actually protects is
   // the learner-led module's neighbours and its frozen outcome ids.
   test('the learner-led module keeps its required position in the A2 spine', () => {
     const curriculum = getCurriculum();
     const a2 = curriculum.spine.filter(
       (id) => curriculum.nodes.find((node) => node.id === id)?.level === 'A2',
     );
-    expect(a2).toHaveLength(25);
+    expect(a2).toHaveLength(counts.a2SpineTopics);
     const position = a2.indexOf('verben-mit-praepositionen');
     expect(a2[position - 1]).toBe('gesundheit-arzttermin');
     expect(a2[position + 1]).toBe('arbeit-beruf');
@@ -594,8 +595,11 @@ describe('cards: recognition | both', () => {
     }
     // If this ever fails, an existing entry was switched to recognition-only and a learner
     // lost the FSRS history of its x-de card. A new deck may lower the ratio: update the
-    // number in the same change that ships it, deliberately. Which entries ship as
-    // recognition, and why, is the two-tier policy in docs/curriculum/a2-b1.md.
+    // number in the same change that ships it, deliberately. It is a hand edit and not one of
+    // the totals `bun run counts` writes, because that command accepts every total that goes up,
+    // and switching a shipped entry to recognition makes exactly this number go up by one.
+    // Which entries ship as recognition, and why, is the two-tier policy in
+    // docs/curriculum/a2-b1.md.
     expect(cards).toBe(entries * 2 - 1574);
   });
 

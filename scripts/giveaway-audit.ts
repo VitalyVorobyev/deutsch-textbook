@@ -9,13 +9,22 @@
  * a copy as a retrieval. This lists the candidates; it decides nothing, because a repeated word
  * is often legitimate (a model sentence before the gap, a contrast pair), so every hit is read.
  *
- *   bun scripts/giveaway-audit.ts [--level a1|a2|b1]
+ * The last section looks one page further back: items whose expected German sentence stands word for
+ * word in the article of their own topic (`scripts/article-copies.ts`). An example the learner has
+ * just read is a weak question, but right after the article it can be a deliberate first step, so
+ * these are candidates too. Probes are listed apart: a delayed check answerable from a remembered
+ * example measures the memory. Pretests come before the article, and checkpoints have no topic, so
+ * neither is compared.
+ *
+ *   bun scripts/giveaway-audit.ts [--level a1|a2|b1|b2]
  *
  * Read-only. Exits 0 whatever it finds.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import YAML from 'yaml';
+import { contentGraph } from '@da/content/graph';
+import { articleCopy, articleSentences } from './article-copies';
 
 type Texts = Record<string, string | undefined> | string | undefined;
 interface Item {
@@ -138,3 +147,43 @@ for (const [rule, list] of byRule) {
   for (const hit of list) console.log(`- \`${hit.file}:${hit.id}\` — ${hit.detail}`);
   console.log('');
 }
+
+const graph = contentGraph(root);
+const articles = new Map<string, Set<string>>();
+const sentencesOf = (topic: string, file: string): Set<string> => {
+  const known = articles.get(topic) ?? articleSentences(readFileSync(join(root, file), 'utf8'));
+  articles.set(topic, known);
+  return known;
+};
+const copies = { teaching: [] as string[], probe: [] as string[] };
+const perLevel = new Map<string, { items: number; whole: number; part: number; probes: number }>();
+for (const set of graph.sets.values()) {
+  const { topic, role, activity, retired, items } = set.data;
+  const owner = topic === undefined ? undefined : graph.topics.get(topic);
+  if (!owner || retired || (role !== 'practice' && role !== 'drill' && role !== 'probe')) continue;
+  if (level && set.level.toLowerCase() !== level) continue;
+  const count = perLevel.get(set.level) ?? { items: 0, whole: 0, part: 0, probes: 0 };
+  perLevel.set(set.level, count);
+  for (const item of items) {
+    if (role !== 'probe') count.items += 1;
+    const copy = articleCopy(item, sentencesOf(owner.id, owner.article));
+    if (!copy) continue;
+    const whole = copy.found.length === copy.asked;
+    const line = `- \`${set.id}:${item.id}\` (${role === 'probe' ? '' : `${activity}, `}${item.type}, ${copy.found.length} of ${copy.asked}) — ${copy.found.map((sentence) => `“${sentence}”`).join(' ')}`;
+    if (role === 'probe') count.probes += 1;
+    else if (whole) count.whole += 1;
+    else count.part += 1;
+    copies[role === 'probe' ? 'probe' : 'teaching'].push(line);
+  }
+}
+console.log('## Answers that stand in the topic’s own article\n');
+console.log(
+  'Whole: every sentence asked for is there. Part: some of them. Each is read before anything changes.\n',
+);
+console.log('| Level | Items | Whole | Part | Probes |\n| --- | --- | --- | --- | --- |');
+for (const [name, count] of [...perLevel].toSorted())
+  console.log(`| ${name} | ${count.items} | ${count.whole} | ${count.part} | ${count.probes} |`);
+console.log(`\n### Practice, application and task items (${copies.teaching.length})\n`);
+console.log(copies.teaching.join('\n'));
+console.log(`\n### Probes (${copies.probe.length})\n`);
+console.log(copies.probe.join('\n'));

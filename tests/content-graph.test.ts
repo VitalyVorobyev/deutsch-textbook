@@ -1,15 +1,19 @@
 /**
  * The content graph (`packages/content/src/graph.ts`) — one pass over the corpus, replacing eight.
  *
- * These are **tripwires on the shipping tree**, not fixtures: the counts are what the corpus holds
- * today, measured, and they exist so that a change to the loader that silently drops a directory
- * (a glob that stops matching, a level dir nobody thought of, a schema rename) fails loudly here
- * rather than showing up as a coverage figure that quietly got better. That failure mode is the
- * repo's history: `i18n-content.test.ts` guards its own glob with `expect(seen).toBeGreaterThan(50)`
- * for exactly this reason, and it caught a silently-empty glob during the workspace split.
+ * The totals are **tripwires on the shipping tree**, not fixtures: `tests/corpus-counts.json` holds
+ * what the corpus gave when somebody last ran `bun run counts`, and they exist so that a change to
+ * the loader that silently drops a directory (a glob that stops matching, a level dir nobody thought
+ * of, a schema rename) fails loudly here rather than showing up as a coverage figure that quietly
+ * got better. That failure mode is the repo's history: `i18n-content.test.ts` guards its own glob
+ * with `expect(seen).toBeGreaterThan(50)` for exactly this reason, and it caught a silently-empty
+ * glob during the workspace split.
  *
- * So when one of these numbers changes, the question is never "which number do I edit" but "did I
- * add content, or did I break the loader". Adding content: update the number in the same commit.
+ * So when one of these totals is wrong, the question is never "which number do I edit" but "did I
+ * add content, or did I break the loader". Adding content: run `bun run counts` in the same commit
+ * and read the changes it prints. It refuses to lower a total, because that is what a broken loader
+ * looks like; `--allow-drop` is for material that was removed on purpose. A number written in this
+ * file states a decision, with its reason beside it, and stays a hand edit.
  */
 import { describe, expect, test } from 'bun:test';
 import { LEARNING_ACTIVITIES, LEVELS } from '@da/schema';
@@ -18,6 +22,7 @@ import { graphPayload } from '@da/content/payload';
 import { problems, topicProfile } from '@da/content/profile';
 import { LESSON_STAGES, TOUCHES, type ElementKind, type LessonStage } from '@da/content/elements';
 import { formatItemRef, parseItemRef, sameItem } from '@da/content/refs';
+import counts from './corpus-counts.json';
 
 const graph = contentGraph();
 
@@ -26,21 +31,21 @@ describe('content graph', () => {
     // A note means a file did not match its schema. `bun run validate` is the gate; this asserts
     // the graph agrees with it, because the graph deliberately does not throw on a bad file.
     expect(graph.notes).toEqual([]);
-    expect(graph.topics.size).toBe(71);
-    expect(graph.sets.size).toBe(755);
-    expect(graph.readings.size).toBe(105);
-    expect(graph.vocab.size).toBe(143);
-    expect(graph.listening.size).toBe(236);
-    expect(graph.documents.size).toBe(27);
-    expect(graph.discovery.size).toBe(16);
-    expect(graph.wortfelder.size).toBe(2);
-    expect(graph.wortnetze.size).toBe(10);
-    expect(graph.muster.size).toBe(6);
-    expect(graph.units.length).toBe(71);
-    expect(graph.outcomes.size).toBe(281);
+    expect(graph.topics.size).toBe(counts.topics);
+    expect(graph.sets.size).toBe(counts.sets);
+    expect(graph.readings.size).toBe(counts.readings);
+    expect(graph.vocab.size).toBe(counts.vocab);
+    expect(graph.listening.size).toBe(counts.listening);
+    expect(graph.documents.size).toBe(counts.documents);
+    expect(graph.discovery.size).toBe(counts.discovery);
+    expect(graph.wortfelder.size).toBe(counts.wortfelder);
+    expect(graph.wortnetze.size).toBe(counts.wortnetze);
+    expect(graph.muster.size).toBe(counts.muster);
+    expect(graph.units.length).toBe(counts.units);
+    expect(graph.outcomes.size).toBe(counts.outcomes);
     // The source-led A2 slices that close the DTZ tail are inventory rows of their own, not
     // aliases on broader existing structures.
-    expect(graph.inventory.length).toBe(145);
+    expect(graph.inventory.length).toBe(counts.grammarPoints);
     expect(graph.grammarTracks).toHaveLength(10);
     expect(
       graph.inventory.every((point) =>
@@ -111,31 +116,11 @@ describe('content graph', () => {
     const ids = graph.elements.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
 
-    const counts = new Map<ElementKind, number>();
+    const byKind = new Map<ElementKind, number>();
     for (const element of graph.elements)
-      counts.set(element.kind, (counts.get(element.kind) ?? 0) + 1);
-    expect(Object.fromEntries([...counts].sort())).toEqual({
-      artikel: 71,
-      checkpoint: 4,
-      dokument: 27,
-      drill: 31,
-      einstufung: 3,
-      entdecken: 26,
-      hoertext: 236,
-      'lesetext-extensiv': 23,
-      'lesetext-intensiv': 82,
-      'lid-lektion': 12,
-      muster: 6,
-      praxis: 403,
-      pretest: 71,
-      probe: 221,
-      pruefungspraxis: 20,
-      referenz: 11,
-      wortfeld: 2,
-      wortnetz: 10,
-      wortschatz: 143,
-    });
-    expect(graph.elements.length).toBe(1402);
+      byKind.set(element.kind, (byKind.get(element.kind) ?? 0) + 1);
+    expect(Object.fromEntries([...byKind].sort())).toEqual(counts.elementKinds);
+    expect(graph.elements.length).toBe(counts.elements);
     // Every Hörtext the plan names is published: none is planned any more.
     expect(graph.elements.filter((e) => e.planned).length).toBe(0);
   });
@@ -146,12 +131,12 @@ describe('content graph', () => {
       byStage.set(element.stage, (byStage.get(element.stage) ?? 0) + 1);
     for (const stage of byStage.keys()) expect(LESSON_STAGES).toContain(stage);
 
-    expect(byStage.get('transfer')).toBe(324);
-    expect(byStage.get('geruest')).toBe(92);
-    expect(byStage.get('nachpruefung')).toBe(225);
+    expect(byStage.get('transfer')).toBe(counts.elementStages.transfer);
+    expect(byStage.get('geruest')).toBe(counts.elementStages.geruest);
+    expect(byStage.get('nachpruefung')).toBe(counts.elementStages.nachpruefung);
 
     const teaching = graph.elements.filter((element) => element.activity);
-    expect(teaching).toHaveLength(434);
+    expect(teaching).toHaveLength(counts.teachingSets);
     expect(
       Object.fromEntries(
         LEARNING_ACTIVITIES.map((activity) => [
@@ -159,7 +144,7 @@ describe('content graph', () => {
           teaching.filter((element) => element.activity === activity).length,
         ]),
       ),
-    ).toEqual({ core: 71, extension: 28, application: 84, task: 220, remediation: 31 });
+    ).toEqual(counts.activities);
     expect(
       [...graph.topics.keys()].filter(
         (topic) =>
@@ -182,12 +167,13 @@ describe('content graph', () => {
     expect(silent).toEqual([]);
   });
 
-  test('82 decks belong to no topic — the Wortliste completion decks', () => {
+  test('the decks that belong to no topic are the Wortliste completion decks', () => {
     // Listing one of these in a topic's `vocab:` would flip its fresh-card gate and bury hundreds
-    // of words behind that topic (CLAUDE.md). The count is here so a stray `vocab:` entry shows up.
+    // of words behind that topic (CLAUDE.md). A stray `vocab:` entry shows up as a drop in
+    // `decksWithoutTopic`, which `bun run counts` will not write without `--allow-drop`.
     const unowned = [...graph.vocab.keys()].filter((id) => !graph.deckOwners.has(id));
-    expect(unowned.length).toBe(82);
-    expect(graph.deckOwners.size).toBe(61);
+    expect(unowned.length).toBe(counts.decksWithoutTopic);
+    expect(graph.deckOwners.size).toBe(counts.decksWithTopic);
   });
 
   test('memoisation returns the same object, and can be bypassed', () => {

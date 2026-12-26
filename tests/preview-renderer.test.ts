@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { contentGraph } from '@da/content/graph';
 import { languageCoverage, renderSource } from '@da/content/preview';
+import counts from './corpus-counts.json';
 
 describe('safe editorial article preview', () => {
   test('renders one requested half and normal Markdown without leaking sibling languages', () => {
@@ -85,9 +86,13 @@ describe('safe editorial article preview', () => {
       const coverage = languageCoverage(topic.id, topic.article, text);
       for (const entry of coverage.languages) totals[entry.language][entry.status] += 1;
     }
-    expect(totals.en).toEqual({ complete: 71, partial: 0, unsupported: 0 });
-    expect(totals.ru).toEqual({ complete: 71, partial: 0, unsupported: 0 });
-    expect(totals.uk).toEqual({ complete: 71, partial: 0, unsupported: 0 });
-    expect(totals.de).toEqual({ complete: 33, partial: 0, unsupported: 38 });
+    expect(totals.en).toEqual({ complete: counts.topics, partial: 0, unsupported: 0 });
+    expect(totals.ru).toEqual({ complete: counts.topics, partial: 0, unsupported: 0 });
+    expect(totals.uk).toEqual({ complete: counts.topics, partial: 0, unsupported: 0 });
+    expect(totals.de).toEqual({
+      complete: counts.germanArticles,
+      partial: 0,
+      unsupported: counts.topics - counts.germanArticles,
+    });
   });
 });

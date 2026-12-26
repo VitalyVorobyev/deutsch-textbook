@@ -1,5 +1,9 @@
 import { describe, expect, test } from 'bun:test';
-import { pullRequestGateProblems, type PullRequestGateInput } from '../scripts/pr-review-gate';
+import {
+  parseGateArgs,
+  pullRequestGateProblems,
+  type PullRequestGateInput,
+} from '../scripts/pr-review-gate';
 
 const passing: PullRequestGateInput = {
   isDraft: false,
@@ -63,5 +67,13 @@ describe('pull-request review gate', () => {
         reviewDecision: 'CHANGES_REQUESTED',
       }),
     ).toContain('pull request has outstanding requested changes');
+  });
+
+  // A number that is not one must never fall back to the current branch's pull request.
+  test('takes one pull request number, or none for the current branch', () => {
+    expect(parseGateArgs([])).toBeUndefined();
+    expect(parseGateArgs(['469'])).toBe(469);
+    for (const bad of [['#469'], ['0'], ['main'], ['1', '2']])
+      expect(() => parseGateArgs(bad)).toThrow('Expected one pull request number');
   });
 });

@@ -1,18 +1,18 @@
 import { describe, expect, test } from 'bun:test';
 import { listeningCollectionArtifactSchema } from '@da/schema';
 import { deriveStatus, inventory } from '../scripts/listening-inventory';
+import counts from './corpus-counts.json';
 
 describe('listening production inventory', () => {
-  // The count moves with the spine, in the commit that ships the unit — same rule as the
-  // grammar ratchet. A unit's artifact may be planned rather than recorded: the plan entry is
-  // what `validate` requires of a live unit, and the recording follows through Tonwerk. A unit
-  // that owns no listening outcome plans a `purpose: model-input` artifact, which carries the
-  // genre's spoken form and claims no listening evidence — the honest shape when the unit never
-  // asked for any.
+  // The count moves with the spine: run `bun run counts` in the commit that ships the unit. A
+  // unit's artifact may be planned rather than recorded: the plan entry is what `validate`
+  // requires of a live unit, and the recording follows through Tonwerk. A unit that owns no
+  // listening outcome plans a `purpose: model-input` artifact, which carries the genre's spoken
+  // form and claims no listening evidence — the honest shape when the unit never asked for any.
   test('covers every live Atlas unit exactly once', () => {
     const rows = inventory(import.meta.dir + '/..').filter((row) => row.unit);
-    expect(rows).toHaveLength(71);
-    expect(new Set(rows.map((row) => row.unit)).size).toBe(71);
+    expect(rows).toHaveLength(counts.units);
+    expect(new Set(rows.map((row) => row.unit)).size).toBe(counts.units);
     expect(rows.filter((row) => row.wave === 1)).toHaveLength(12);
   });
 
@@ -22,10 +22,11 @@ describe('listening production inventory', () => {
     const collected = inventory(import.meta.dir + '/..').filter((row) => row.collection);
     expect(collected.every((row) => row.unit === null)).toBe(true);
     const rows = collected.filter((row) => row.collection!.startsWith('pruefung-'));
-    expect(rows).toHaveLength(52);
-    expect(
-      Object.values(Object.groupBy(rows, (row) => row.collection!)).map((g) => g!.length),
-    ).toEqual([12, 12, 12, 8, 8]);
+    expect(rows).toHaveLength(counts.examRecordings);
+    for (const [collection, recordings] of Object.entries(
+      Object.groupBy(rows, (row) => row.collection!),
+    ))
+      expect(recordings, collection).toHaveLength(collection.startsWith('pruefung-a2-') ? 12 : 8);
   });
 
   test('only an exam recording asks more than six questions, and at most eight', () => {
@@ -108,6 +109,8 @@ describe('listening production inventory', () => {
     const rows = inventory(import.meta.dir + '/..').filter((row) =>
       row.collection?.startsWith('pruefung-a2-'),
     );
-    expect(rows.filter((row) => row.status === 'published')).toHaveLength(36);
+    expect(rows.filter((row) => row.status === 'published')).toHaveLength(
+      counts.a2ExamRecordingsPublished,
+    );
   });
 });
