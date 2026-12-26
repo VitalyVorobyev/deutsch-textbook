@@ -392,7 +392,9 @@ consistency against the same slices and reports the soundscape by comparing the 
 reverb of speech, no event), and a bed 15 dB or more under the level its scene asks for fails the
 report: the scene would read as having a room nobody can hear. A render that makes other bytes
 from an unchanged scene (an engine change) sends a checked, approved or exported scene back to
-`audio_generated`, because its QA report and approval describe a master that is gone. The transcript thresholds are `qa.check_units`. When the pinned
+`audio_generated`, because its QA report and approval describe a master that is gone. The transcript thresholds are
+`qa.check_units`. A line with a `synthesis_text` is right when Whisper writes either that text or
+the shown one: each transcript is held to the closer of the two, and `judged_against` names it. When the pinned
 WavLM weights are absent the report says `"speaker_qa": "weights-missing"`; an omitted field would
 read exactly like a report that passed identity. Whisper is MLX and macOS-local, so in CI the verb
 fails fast with a readable message and the unit tests inject `transcribe_fn`.

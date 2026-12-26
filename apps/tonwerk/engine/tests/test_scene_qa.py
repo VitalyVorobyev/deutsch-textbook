@@ -14,9 +14,11 @@ import numpy as np
 import pytest
 import soundfile as sf
 
+from listening_studio.domain import QAReport
 from listening_studio.graph.nodes import QA_RATE
 from listening_studio.graph.scene_qa import WEIGHTS_MISSING, scene_qa
 from listening_studio.qa import check_units
+from listening_studio.scene.model import SceneBrief, Utterance
 from test_graph_render import cafe_scene, render, tone_in_store
 
 
@@ -207,6 +209,144 @@ def test_a_number_dropped_from_a_window_fails_the_second_look() -> None:
     )
     assert report.passed is False and report.windowed is not None
     assert report.windowed[0].missing_protected == ["9"]
+
+
+# -- a helper spelling given only to the synthesis -------------------------------
+
+SHOWN = "Die roten sollen sie umfahren, und die gelben sollen sie umfahren."
+HELPER = "Die roten sollen sie umfaahren, und die gelben sollen sie úmfahren."
+
+
+def helped(tmp_path: Path, shown: str = SHOWN, helper: str = HELPER, vocabulary=("umfahren",)):  # type: ignore[no-untyped-def]
+    """The café scene with `line-1` shown as one text and synthesised from another."""
+
+    reference = tone_in_store(tmp_path)
+    plain = cafe_scene(reference)
+    scene = cafe_scene(
+        reference,
+        script=[
+            Utterance(id="line-1", role="Mara", display_text=shown, synthesis_text=helper),
+            *plain.script[1:],
+        ],
+        brief=SceneBrief(level="A2", scenario="s", topic="t", vocabulary=list(vocabulary)),
+    )
+    return scene, render(scene, tmp_path)
+
+
+def judged(scene, result, line_1: str, whole: str | None = None, window: str | None = None, **others: str):  # type: ignore[no-untyped-def]
+    """The QA report when `line-1` is heard as `line_1`, in its slice, the whole file and its
+    window alike unless `whole` replaces the whole transcript or `window` that line's window."""
+
+    heard = {u.id: u.display_text for u in scene.script} | {"line-1": line_1}
+    heard |= {key.replace("_", "-"): text for key, text in others.items()}
+
+    def transcribe(path: Path) -> str:
+        if path.name == "qa.wav":
+            return " ".join(heard.values()) if whole is None else whole
+        if path.name == "window-line-1.wav" and window is not None:
+            return window
+        return heard[path.stem.removeprefix("window-")]
+
+    return scene_qa(scene, result.directory, transcribe_fn=transcribe, speaker_qa=False)
+
+
+def test_a_helped_line_heard_as_the_shown_text_passes(tmp_path: Path) -> None:
+    """The helper worked: Whisper wrote the real words, not the spelling that produced them."""
+
+    report = judged(*helped(tmp_path), SHOWN)
+    assert report["passed"] is True, report["transcripts"]["failures"]
+    assert report["transcripts"]["full_wer"] == 0.0
+    line = report["transcripts"]["lines"][0]
+    assert (line["wer"], line["expected"], line["judged_against"]) == (0.0, SHOWN, "display")
+
+
+@pytest.mark.parametrize(
+    ("shown", "helper", "heard"),
+    [
+        (SHOWN, HELPER, HELPER),
+        ("Das macht 5 €/kg.", "Das macht fünf Euro pro Kilo.", "Das macht 5 Euro pro Kilo."),
+    ],
+)
+def test_a_helped_line_heard_as_the_synthesis_text_passes(
+    tmp_path: Path, shown: str, helper: str, heard: str
+) -> None:
+    report = judged(*helped(tmp_path, shown, helper), heard)
+    assert report["passed"] is True, report["transcripts"]["failures"]
+    assert report["transcripts"]["full_wer"] == 0.0
+    line = report["transcripts"]["lines"][0]
+    assert (line["wer"], line["expected"], line["judged_against"]) == (0.0, helper, "synthesis")
+
+
+@pytest.mark.parametrize(
+    "heard",
+    [
+        "Die gelben sollen sie umfahren, und die roten sollen sie umfahren.",
+        "Die roten sollen sie überfahren, und die gelben sollen sie überfahren.",
+        "Die roten sollen sie umfahren, und die gelben.",
+        "",
+    ],
+)
+def test_a_helped_line_with_wrong_or_missing_words_fails(tmp_path: Path, heard: str) -> None:
+    report = judged(*helped(tmp_path), heard)
+    assert report["passed"] is False
+    assert report["transcripts"]["lines"][0]["passed"] is False
+
+
+def test_a_transcript_equally_far_from_both_texts_is_held_to_the_shown_one(tmp_path: Path) -> None:
+    """Only the shown text holds the protected word, so only it can report the word as missing."""
+
+    rendered = helped(tmp_path, "Wir umfahren die Stadt.", "Wir umfaahren die Stadt.")
+    line = judged(*rendered, "Wir umfallen die Stadt.")["transcripts"]["lines"][0]
+    assert line["passed"] is False and line["missing_protected"] == ["umfahren"]
+
+
+def test_a_line_without_a_helper_is_judged_as_before(tmp_path: Path) -> None:
+    rendered = helped(tmp_path)
+    plain = judged(*rendered, SHOWN)["transcripts"]["lines"][1]
+    assert set(plain) == {
+        "line_id", "expected", "transcript", "wer", "passed", "missing_protected"
+    }
+    report = judged(*rendered, SHOWN, line_2="Gern. Mit Zucker und Sahne?")
+    assert report["passed"] is False
+    assert [row["passed"] for row in report["transcripts"]["lines"]] == [True, False, True]
+
+
+@pytest.mark.parametrize(("line", "whole"), [(HELPER, SHOWN), (SHOWN, HELPER)])
+def test_the_whole_file_may_spell_a_helped_line_the_other_way(
+    tmp_path: Path, line: str, whole: str
+) -> None:
+    """The slice and the whole file are two passes, and each may write either text."""
+
+    scene, result = helped(tmp_path)
+    rest = " ".join(u.display_text for u in scene.script[1:])
+    report = judged(scene, result, line, whole=f"{whole} {rest}")
+    assert report["passed"] is True, report["transcripts"]["failures"]
+    assert report["transcripts"]["full_wer"] == 0.0
+    # Neither text says this, so the whole file fails although every slice was right.
+    wrong = whole.replace("roten", "blauen").replace("gelben", "grünen")
+    report = judged(scene, result, line, whole=f"{wrong} {rest}")
+    assert report["passed"] is False
+    assert all(row["passed"] for row in report["transcripts"]["lines"])
+
+
+def test_the_second_look_judges_a_helped_line_against_either_text(tmp_path: Path) -> None:
+    scene, result = helped(tmp_path)
+    short = f"{SHOWN} {scene.script[1].display_text}"
+    report = judged(scene, result, HELPER, whole=short, window=SHOWN)
+    assert report["passed"] is True, report["transcripts"]["failures"]
+    window = report["transcripts"]["windowed"][0]
+    assert (window["expected"], window["judged_against"]) == (SHOWN, "display")
+    wrong = "Die roten sollen sie überfahren, und die gelben sollen sie überfahren."
+    report = judged(scene, result, HELPER, whole=short, window=wrong)
+    assert report["passed"] is False
+    assert "line-1: not heard in the finished file" in report["transcripts"]["failures"]
+
+
+def test_a_stored_report_without_the_judged_text_still_loads() -> None:
+    line = {"line_id": "a", "expected": "Ja.", "transcript": "Ja.", "wer": 0.0, "passed": True}
+    stored = {"full_transcript": "Ja.", "full_wer": 0.0, "lines": [line], "failures": [],
+              "warnings": [], "passed": True}
+    assert QAReport.model_validate(stored).lines[0].judged_against is None
 
 
 def test_the_soundscape_counts_beds_and_events_off_the_scene(rendered) -> None:  # type: ignore[no-untyped-def]

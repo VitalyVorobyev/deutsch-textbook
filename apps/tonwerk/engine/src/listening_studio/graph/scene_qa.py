@@ -214,7 +214,11 @@ def scene_qa(
         raise ValueError(f"{directory} holds no qa.wav; re-render the scene")
 
     timing = render.get("timing") or []
-    expected = [(scene.utterance(row["utterance_id"]).id, scene.utterance(row["utterance_id"]).spoken_text()) for row in timing]
+    utterances = [scene.utterance(row["utterance_id"]) for row in timing]
+    expected = [(utterance.id, utterance.spoken_text()) for utterance in utterances]
+    shown = {
+        utterance.id: utterance.display_text for utterance in utterances if utterance.synthesis_text
+    }
 
     with tempfile.TemporaryDirectory(prefix="scene-qa-") as raw:
         work = Path(raw)
@@ -234,6 +238,7 @@ def scene_qa(
         report: QAReport = check_units(
             expected,
             transcripts,
+            shown=shown,
             vocabulary=scene.brief.vocabulary if scene.brief else (),
             grammar_target=scene.brief.grammar_target if scene.brief else None,
             full_transcript=full_transcript,
@@ -250,9 +255,9 @@ def scene_qa(
         "passed": report.passed and not soundscape.bed_missing,
         "scene_sha256": render.get("scene_sha256"),
         "variant": render.get("variant"),
-        "transcripts": report.model_dump(
-            mode="json", exclude={"windowed"} if report.windowed is None else None
-        ),
+        # Only what applies is written: no `windowed` without a second look, no `judged_against`
+        # on a line that has one text.
+        "transcripts": report.model_dump(mode="json", exclude_none=True),
         "speaker_qa": identity,
         "soundscape": soundscape.model_dump(mode="json"),
         "timing": timing,

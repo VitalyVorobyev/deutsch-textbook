@@ -76,6 +76,9 @@ class LineQA(BaseModel):
     wer: float
     passed: bool
     missing_protected: list[str] = Field(default_factory=list)
+    #: Which text `expected` is, for a line whose synthesis was given a helper spelling of the
+    #: shown text. None for every other line, and in reports stored before the field existed.
+    judged_against: Literal["display", "synthesis"] | None = None
 
 
 class WindowQA(LineQA):

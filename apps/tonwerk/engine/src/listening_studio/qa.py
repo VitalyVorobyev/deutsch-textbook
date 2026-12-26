@@ -36,6 +36,12 @@ def words_only_left_out(expected: str, heard: str) -> bool:
     return all(word in rest for word in normalized_words(heard))
 
 
+def closest_text(texts: Sequence[str], heard: str) -> str:
+    """The one of `texts` that `heard` differs from least; the earlier one on a tie."""
+
+    return min(texts, key=lambda text: word_error_rate(text, heard))
+
+
 def check_line(unit_id: str, want: str, actual: str, protected: set[str]) -> LineQA:
     """The threshold one line is held to."""
 
@@ -69,6 +75,7 @@ def check_units(
     expected: Sequence[tuple[str, str]],
     transcripts: Mapping[str, str],
     *,
+    shown: Mapping[str, str] | None = None,
     vocabulary: Sequence[str] = (),
     grammar_target: str | None = None,
     full_transcript: str | None = None,
@@ -76,7 +83,11 @@ def check_units(
 ) -> QAReport:
     """Score one transcript per unit of speech, plus one for the whole recording.
 
-    A "unit" is one utterance of a scene: its id and the text it was asked to say.
+    A "unit" is one utterance of a scene: its id and the text it was asked to say. `shown` gives
+    the text the learner reads for the units whose synthesis was given a helper spelling of it.
+    Whisper may write either, so such a unit is judged against the one its transcript is closer
+    to: always one whole text, never a mixture, and under the same limits. A tie goes to the
+    shown text, whose words are the ones the vocabulary and the grammar target name.
 
     Whisper sometimes returns only the first of two near-identical sentences for a whole file.
     So when every line has passed and the whole-file transcript is the script with words left
@@ -84,6 +95,17 @@ def check_units(
     whole-file check passes only if every window passes. A word added or changed in the
     whole-file transcript fails without that second look.
     """
+
+    units: list[tuple[str, tuple[str, ...]]] = []
+    for unit_id, want in expected:
+        display = (shown or {}).get(unit_id, want)
+        units.append((unit_id, (want,) if display == want else (display, want)))
+
+    def judge(unit_id: str, texts: tuple[str, ...], heard: str) -> LineQA:
+        line = check_line(unit_id, closest_text(texts, heard), heard, protected)
+        if len(texts) > 1:
+            line.judged_against = "display" if line.expected == texts[0] else "synthesis"
+        return line
 
     lines: list[LineQA] = []
     failures: list[str] = []
@@ -93,18 +115,19 @@ def check_units(
     protected = {word.casefold() for phrase in vocabulary for word in normalized_words(phrase)}
     if grammar_target:
         protected.update(normalized_words(grammar_target))
-    for unit_id, want in expected:
+    for unit_id, texts in units:
         actual = transcripts.get(unit_id, "")
-        line = check_line(unit_id, want, actual, protected)
-        if "".join(normalized_words(want)) != "".join(normalized_words(actual)):
-            in_differing_lines.update(normalized_words(want))
+        line = judge(unit_id, texts, actual)
+        if "".join(normalized_words(line.expected)) != "".join(normalized_words(actual)):
+            in_differing_lines.update(word for text in texts for word in normalized_words(text))
         if not line.passed:
             failures.append(f"{unit_id}: transcription mismatch")
         lines.append(line)
-    expected_full = " ".join(want for _, want in expected)
     protected.update(
         word
-        for word in normalized_words(expected_full)
+        for _, texts in units
+        for text in texts
+        for word in normalized_words(text)
         if word.isdigit() or word in ALWAYS_PROTECTED
     )
     # Only a caller with no whole-file pass gets the lines joined; a pass that heard nothing
@@ -114,6 +137,14 @@ def check_units(
         if full_transcript is not None
         else " ".join(transcripts.get(unit_id, "") for unit_id, _ in expected)
     )
+    # The whole file is a transcription of its own and may write a helped line the other way than
+    # the line's slice did, so each such line is chosen again, with the rest of the script fixed.
+    script = [line.expected for line in lines]
+    for index, (_, texts) in enumerate(units):
+        if len(texts) > 1:
+            whole = [" ".join([*script[:index], text, *script[index + 1 :]]) for text in texts]
+            script[index] = texts[whole.index(closest_text(whole, actual_full))]
+    expected_full = " ".join(script)
     full_wer = word_error_rate(expected_full, actual_full)
     if full_wer > FULL_WER_LIMIT:
         failures.append(f"full WER {full_wer:.1%} exceeds {FULL_WER_LIMIT:.0%}")
@@ -135,10 +166,10 @@ def check_units(
     ):
         heard = windows()
         windowed = []
-        for unit_id, want in expected:
+        for unit_id, texts in units:
             transcript, start_ms, end_ms = heard.get(unit_id, ("", 0, 0))
             # `protected` now also holds the numbers and negations the whole-file check guards.
-            line = check_line(unit_id, want, transcript, protected)
+            line = judge(unit_id, texts, transcript)
             windowed.append(WindowQA(**line.model_dump(), start_ms=start_ms, end_ms=end_ms))
         unheard = [window.line_id for window in windowed if not window.passed]
         if unheard:
