@@ -1,6 +1,6 @@
 /**
- * Read-only merge gate for a pull request, by number or the current branch's: not a draft, CI green, no unresolved review
- * thread and no outstanding change request.
+ * Read-only merge gate for a pull request, by number or the current branch's: not a draft, CI green,
+ * no unresolved review thread and no outstanding change request.
  *
  * It does NOT wait for any reviewer: a review that never arrives would hold green PRs for no
  * evidence. A review that does arrive still binds through its threads.

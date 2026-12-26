@@ -14,6 +14,8 @@ GitHub Release notes.
 ### Changed
 
 - Security updates of the libraries behind the desktop apps.
+- Tooling only: checking, shipping and recounting the course now run from three commands. Nothing
+  changes for learners.
 
 ## [0.8.0] — 2026-12-23
 

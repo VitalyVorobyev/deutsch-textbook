@@ -98,7 +98,7 @@ jobs:
           run=true
           if [ -n "$BASE" ]; then
             changed=$(git diff --name-only "$BASE...HEAD")
-            grep -qE '^(\.github/|apps/tonwerk/|content/(characters|listening)/|packages/schema/|scripts/|data/(audio-provenance/|prompts/|acoustic|listening|speaker|sound))' <<< "$changed" || run=false
+            grep -qE '^(\.github/|apps/tonwerk/|content/(characters|listening)/|packages/schema/|scripts/|tests/corpus-counts\.json$|data/(audio-provenance/|prompts/|acoustic|listening|speaker|sound))' <<< "$changed" || run=false
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
 
