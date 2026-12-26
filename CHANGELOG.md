@@ -13,6 +13,9 @@ GitHub Release notes.
 
 ### Added
 
+- New B1 topic *Was Vorsilben bedeuten*: what *auf-, zu-, an-, aus-, ab-* and *ein-* tell you about
+  a verb, when they mislead you, and how to choose the right one. With an article, exercises, a
+  reading, a listening scene, and a writing and a speaking task. It follows *Leben verändern*.
 - Heute names the first topic you have not mastered yet, with what is still missing for
   “Mastered”, beside the suggested next topic.
 - Twelve new word networks under Referenz: the families of *stellen, geben, halten, machen, ziehen*
