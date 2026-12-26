@@ -408,15 +408,19 @@ the installed app, the footer does not offer to install it.
 ## Reference and discovery extensions
 
 Reference pages are read-only projections of canonical content. Wortfelder organize words by
-topic; Wortnetze organize them by family or meaning contrast. A Wortnetz relation states both its
-type and its basis:
+topic; Wortnetze organize them by base verb (`family`), by `prefix` or by meaning contrast. A
+Wortnetz relation states both its type and its basis. Between two related words the type is a claim
+the learner reads: `formation` when the meaning follows from the parts (*mitnehmen*), `family` when
+it does not and the word is learned as a whole (*annehmen*). The basis:
 
 - `current-meaning` for a synchronically useful relation;
 - `historical` for an etymological claim, requiring an authoring source note;
 - `mnemonic` for a visibly labelled memory bridge that must not be taught as a productive prefix
   rule.
 
-The flashcard back may show at most two compact relations from the same canonical network data.
+The flashcard back may show at most two compact relations from the same canonical network data. A
+`family` or `formation` relation explains the word it leads to, so that word's card shows it first
+(`wortnetzContexts`, `src/lib/srs.ts`).
 Adding such context must not change card ids, SRS scheduling or snapshot state.
 
 ## Change boundaries

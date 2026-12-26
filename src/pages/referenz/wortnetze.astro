@@ -1,13 +1,29 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Chrome from '../../components/Chrome.astro';
+import { relationLabelKey } from '../../lib/srs';
 import { withBase } from '../../lib/url';
 import { shownHeadwordIndex } from '@da/schema/headword';
 
 const entries = await getCollection('wortnetze');
-const networks = entries
-  .map((entry) => entry.data)
-  .sort((a, b) => a.level.localeCompare(b.level) || a.title_de.localeCompare(b.title_de, 'de'));
+
+type Network = (typeof entries)[number]['data'];
+
+// The page lists one kind after the other, in this order, below the jump links in the same order.
+const KINDS: Record<Network['kind'], { label: string; plural: string }> = {
+  prefix: { label: 'Vorsilbe', plural: 'Vorsilben' },
+  family: { label: 'Wortfamilie', plural: 'Wortfamilien' },
+  'meaning-contrast': { label: 'Bedeutungskontrast', plural: 'Bedeutungskontraste' },
+};
+const groups = Object.entries(KINDS).map(([kind, { plural }]) => ({
+  title: plural,
+  networks: entries
+    .map((entry) => entry.data)
+    .filter((network) => network.kind === kind)
+    .sort((a, b) => a.level.localeCompare(b.level) || a.title_de.localeCompare(b.title_de, 'de')),
+}));
+const networks = groups.flatMap((group) => group.networks);
 
 // A card member names its entry by the raw key; print it as the card shows it (`sich gewöhnen`).
 const shown = shownHeadwordIndex((await getCollection('vocab')).map((v) => v.data));
@@ -23,19 +39,26 @@ const memberDe = (member: (typeof networks)[number]['members'][number]) =>
   <header>
     <h1 class="text-3xl font-bold">Wortnetze</h1>
     <p class="mt-2 max-w-3xl text-stone-500">
-      <span class="lang-en">Word families and close meanings, organised around structure, usage and contrast. A memory bridge is a recall aid, never a promise that a prefix lets you calculate the meaning.</span>
-      <span class="lang-ru">Семьи слов и близкие значения через структуру, употребление и контраст. Мостик для памяти помогает вспомнить слово, но не обещает, что значение можно вычислить по приставке.</span>
-      <span class="lang-uk">Родини слів і близькі значення через структуру, уживання та контраст. Місток для пам'яті допомагає згадати слово, але не обіцяє, що значення можна обчислити за префіксом.</span>
-      <span class="lang-de">Wortfamilien und Wörter mit ähnlicher Bedeutung, geordnet nach Bau, Gebrauch und Kontrast. Eine Merkbrücke ist eine Hilfe zum Erinnern — kein Versprechen, dass sich die Bedeutung aus einer Vorsilbe berechnen lässt.</span>
+      <span class="lang-en">What prefixes often mean, word families, and words with similar meanings. A memory aid helps you remember a word. It does not mean that you can work out other words from the prefix.</span>
+      <span class="lang-ru">Что часто значат приставки, семьи слов и слова с близким значением. Подсказка для памяти помогает запомнить слово, но это не значит, что по приставке можно угадать и другие слова.</span>
+      <span class="lang-uk">Що часто означають префікси, родини слів і слова з близьким значенням. Підказка для пам'яті допомагає запам'ятати слово, але це не означає, що за префіксом можна вгадати й інші слова.</span>
+      <span class="lang-de">Was Vorsilben oft bedeuten, Wortfamilien und Wörter mit ähnlicher Bedeutung. Eine Merkbrücke hilft dir beim Merken eines Wortes. Das heißt aber nicht, dass du an der Vorsilbe auch andere Wörter erraten kannst.</span>
     </p>
   </header>
 
-  <div class="mt-8 flex flex-wrap gap-2">
-    {networks.map((network) => (
-      <a href={`#${network.id}`} class="inline-flex min-h-11 items-center rounded-full border border-stone-200 px-3 py-1.5 text-sm sm:min-h-0 hover:border-amber-500 dark:border-stone-700">
-        <span class="mr-1 text-xs font-bold text-amber-700">{network.level}</span>
-        {network.title_de}
-      </a>
+  <div class="mt-8 space-y-5">
+    {groups.map((group) => (
+      <div>
+        <p lang="de" class="mb-2 text-sm font-semibold text-stone-500">{group.title}</p>
+        <div class="flex flex-wrap gap-2">
+          {group.networks.map((network) => (
+            <a href={`#${network.id}`} class="inline-flex min-h-11 items-center rounded-full border border-stone-200 px-3 py-1.5 text-sm sm:min-h-0 hover:border-amber-500 dark:border-stone-700">
+              <span class="mr-1 text-xs font-bold text-amber-700">{network.level}</span>
+              {network.title_de}
+            </a>
+          ))}
+        </div>
+      </div>
     ))}
   </div>
 
@@ -46,7 +69,7 @@ const memberDe = (member: (typeof networks)[number]['members'][number]) =>
         <div class="flex flex-wrap items-center gap-2">
           <span class="rounded bg-amber-100 px-2 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">{network.level}</span>
           <span class="rounded bg-stone-100 px-2 py-1 text-xs uppercase tracking-wide text-stone-500 dark:bg-stone-800">
-            {network.kind === 'family' ? 'Wortfamilie' : 'Bedeutungskontrast'}
+            {KINDS[network.kind].label}
           </span>
         </div>
         <h2 class="mt-3 text-2xl font-bold">{network.title_de}</h2>
@@ -110,7 +133,7 @@ const memberDe = (member: (typeof networks)[number]['members'][number]) =>
                       ? 'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300'
                       : 'bg-stone-100 text-stone-500 dark:bg-stone-800',
                   ]}>
-                    {relation.basis === 'mnemonic' ? 'Merkbrücke' : relation.type}
+                    <Chrome k={relationLabelKey(relation.type, relation.basis)} />
                   </span>
                 </div>
                 <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">

@@ -6,6 +6,7 @@ import {
   type CardDef,
   type CardFamily,
   type Grade,
+  relationLabelKey,
 } from '../../lib/srs';
 import type { ReviewGate } from '../../lib/decks';
 import { planCardRun } from '../../lib/karten';
@@ -426,7 +427,7 @@ export default function FlashcardSession({
           {card.context.slice(0, 2).map((context, index) => (
             <div key={`${context.type}-${index}`} className="text-sm">
               <span className="mr-2 rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-stone-500 dark:bg-stone-700 dark:text-stone-300">
-                {context.type}
+                {t(relationLabelKey(context.type, context.basis), uiLang)}
               </span>
               <strong lang="de">{context.de}</strong>
               {/* Destructured, never pick(lang, context): the context record's `de`
