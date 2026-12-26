@@ -29,7 +29,8 @@ For a unit:
    and vocab deck; recording scripts; then the core Grundübung (8–15 items), the application set,
    any extension or remediation set, the pretest, the probe families, the atlas slot and the focus
    tags. The items come after the article, so that none repeats a sentence from it. It ends with
-   `bun run counts`. Brief it to **report** any German claim in its sources it finds false or too
+   `bun run counts`; a new deck with recognition-only entries also changes the card number in
+   `tests/contracts.test.ts`, by hand and on purpose. Brief it to **report** any German claim in its sources it finds false or too
    absolute, and not to fix it silently.
 2. **`course-reviewer` reads all of it**, scripts first. The author applies the findings, and the
    reviewer reads the fixes.

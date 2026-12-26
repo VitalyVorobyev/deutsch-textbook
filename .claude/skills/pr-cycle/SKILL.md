@@ -80,7 +80,9 @@ owner. A finding below the material bar that you notice on the way is filed on i
 other. The body file starts with `# <title>`. It rebases each branch on the new `main`, runs the
 gates, opens the PR, waits for CI and the merge gate, squash-merges, and stops at the first problem.
 It works in its own worktree and leaves your local branches where they were. Everything in sections
-3 to 3b is on the branch before you call it. Use `--dry-run` when a stack is new.
+3 to 3b is on the branch before you call it. Run it in the background: a branch can take longer than a
+foreground command may. Use `--dry-run` when a stack is new. If it stopped halfway through a stack,
+it prints the `--stacked-on <ref>` the next call needs.
 
 By hand:
 
