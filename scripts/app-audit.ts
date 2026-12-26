@@ -233,7 +233,10 @@ function buildSeed(): Seed {
     const level = (s.level ?? s.setId.split('/')[0] ?? '').toLowerCase();
     if (level !== 'a1' && level !== 'a2') continue;
     if (s.topicId) topics[s.topicId] = { readAt: now - (3 + (a % 20)) * DAY };
-    for (const item of s.items.slice(0, 3)) {
+    // The first topic is worked through and, at three answers in four, not mastered: Heute then
+    // names it beside the next topic, which is the taller state of that card.
+    const items = s.topicId === 'erste-schritte' ? s.items : s.items.slice(0, 3);
+    for (const item of items) {
       attempts.push({
         setId: s.setId,
         itemId: item.id,

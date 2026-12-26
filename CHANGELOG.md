@@ -11,6 +11,11 @@ GitHub Release notes.
 
 ## [Unreleased]
 
+### Added
+
+- Heute names the first topic you have not mastered yet, with what is still missing for
+  “Mastered”, beside the suggested next topic.
+
 ### Changed
 
 - Security updates of the libraries behind the desktop apps.

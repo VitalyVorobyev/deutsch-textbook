@@ -18,9 +18,10 @@ import {
   type TopicRollup,
 } from '../../lib/mastery';
 import { pick } from '../../lib/prefs';
-import { t, type StringKey } from '../../lib/strings';
+import { t } from '../../lib/strings';
 import { useExplainLang, useUiLang } from '../hooks';
 import { HelpTip } from '../Tip';
+import { REQ_KEYS, reqValue } from './mastery-reqs';
 import { PlacedMark, SelfAssessedMark, TierBadge } from './TierBadge';
 
 interface Props {
@@ -30,13 +31,6 @@ interface Props {
   readingIds: string[];
   pretestId?: string;
 }
-
-const REQ_KEYS: Record<MasteryReq, StringKey> = {
-  attempts: 'mastery.reqAttempts',
-  accuracy: 'mastery.reqAccuracy',
-  days: 'mastery.reqDays',
-  cards: 'mastery.reqCards',
-};
 
 /** Explanation-language strings — one hoisted record per file (docs/adrs/0005-explanation-languages.md). */
 const UI = {
@@ -57,12 +51,6 @@ const UI = {
   },
   auto: { en: 'auto', ru: 'авто', uk: 'авто', de: 'auto' },
 } as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
-
-function reqValue(g: MasteryGap): string {
-  if (g.req === 'accuracy') return `${g.have} / ${g.need} %`;
-  if (g.req === 'cards') return `${g.have}`;
-  return `${g.have}/${g.need}`;
-}
 
 /** Why this requirement is not met yet — the teaching moment behind the gate. */
 const REQ_HINT: Record<MasteryReq, { en: string; ru: string; uk: string; de: string }> = {

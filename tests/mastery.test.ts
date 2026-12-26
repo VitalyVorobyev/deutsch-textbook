@@ -4,6 +4,7 @@ import {
   goalRoute,
   lessonCompleted,
   masteryGaps,
+  firstOpenTopic,
   nextTopicFor,
   pathDone,
   recommendedForGoal,
@@ -250,6 +251,54 @@ describe('measured mastery', () => {
     expect(recommendedForGoal('goal', ['basis', 'words', 'grammar', 'goal'], nodes, ctx)?.id).toBe(
       'basis',
     );
+  });
+
+  describe('firstOpenTopic', () => {
+    const first = { ...node, primaryPractice: { setId: 'a1/basis', itemIds: ['one'] } };
+    const second = { ...node, id: 'next', path: '/topics/a1/next', exerciseSets: ['a1/next'] };
+    const spine = ['basis', 'next'];
+    const nodes = [first, second];
+    const day = (d: number, n = 0) => new Date(2026, 0, d, 10, n).getTime();
+    const practised: Attempt[] = [{ ...attempt('a1/basis', day(1)), itemId: 'one' }];
+    const masteredLog = [1, 1, 1, 1, 2].map((d, n) => attempt('a1/basis', day(d, n)));
+
+    test('a worked-through topic that is not mastered is still open, though the path moved on', () => {
+      const ctx: TopicContext = { attempts: practised, cards: {}, topics: {} };
+      expect(nextTopicFor(spine, nodes, ctx)?.id).toBe('next');
+      expect(firstOpenTopic(spine, nodes, ctx)?.id).toBe('basis');
+    });
+
+    test('a mastered topic is closed, and open again once reopened', () => {
+      const closed: TopicContext = { attempts: masteredLog, cards: {}, topics: {} };
+      expect(topicTier(first, closed)).toBe('mastered');
+      expect(firstOpenTopic(spine, nodes, closed)?.id).toBe('next');
+      const reopened: TopicContext = {
+        ...closed,
+        topics: { basis: { manual: 'reopened', manualAt: day(3) } },
+      };
+      expect(firstOpenTopic(spine, nodes, reopened)?.id).toBe('basis');
+    });
+
+    test('a self-rating and a passed entry test close a topic; reopening outranks the test', () => {
+      const placement = { level: 'A1', at: day(1) } as never;
+      const at = (basis: TopicContext['topics'][string]): TopicContext => ({
+        attempts: practised,
+        cards: {},
+        topics: { basis },
+      });
+      expect(firstOpenTopic(spine, nodes, at({ manual: 'learned' }))?.id).toBe('next');
+      expect(firstOpenTopic(spine, nodes, at({ placement }))?.id).toBe('next');
+      expect(firstOpenTopic(spine, nodes, at({ placement, manual: 'reopened' }))?.id).toBe('basis');
+    });
+
+    test('nothing open answers undefined', () => {
+      const ctx: TopicContext = {
+        attempts: [],
+        cards: {},
+        topics: { basis: { manual: 'learned' }, next: { manual: 'learned' } },
+      };
+      expect(firstOpenTopic(spine, nodes, ctx)).toBeUndefined();
+    });
   });
 
   test('nextTopicFor follows the goal route first, then the spine', () => {

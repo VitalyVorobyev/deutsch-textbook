@@ -361,3 +361,27 @@ export function nextTopicFor(
   const toGoal = goal?.topicId ? recommendedForGoal(goal.topicId, spine, nodes, ctx) : undefined;
   return toGoal ?? recommendedNext(spine, nodes, ctx);
 }
+
+/**
+ * The first topic in spine order that is still open: not mastered, the same "Offen" the Themen
+ * filter shows. It asks a different question than `nextTopicFor`, which moves on once a lesson has
+ * been worked through; a topic practised long ago and never brought to "Gemeistert" is behind the
+ * path and still open here. Two decisions of the learner close a topic without a measurement —
+ * `learned` and a passed entry test — and are respected, unless the topic was reopened since.
+ */
+export function firstOpenTopic(
+  spine: string[],
+  nodes: TopicNode[],
+  ctx: TopicContext,
+): TopicNode | undefined {
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  for (const id of spine) {
+    const node = byId.get(id);
+    if (!node) continue;
+    const { tier, manual, placement } = topicCompletion(node, ctx);
+    if (tier === 'mastered' || manual === 'learned') continue;
+    if (placement && manual !== 'reopened') continue;
+    return node;
+  }
+  return undefined;
+}
