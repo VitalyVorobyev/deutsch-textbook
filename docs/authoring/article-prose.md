@@ -110,8 +110,8 @@ what "independently authored from the German" exists to prevent.
 
 **How to run it — what the skills cannot know about this repo:**
 
-- Reviewer and editor are separate invocations, and the reviewer that verifies a revision is a fresh
-  context, never the editor grading itself. Subagents run one at a time.
+- Reviewer and editor are separate agents, and the editor never verifies its own revision. The
+  reviewer who filed the findings reads the fixes ([`docs/team.md`](../team.md)).
 - **The factual specification is the German material** — the `<De>` half (in a German-first B1 article, the body), the example sentences,
   the tables. **Never hand the sibling half over as the reference**: halves are independent by
   design and may diverge, so "matches the EN" is not meaning preservation. Give the EN half as

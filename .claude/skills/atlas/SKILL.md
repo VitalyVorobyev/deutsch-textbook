@@ -20,11 +20,12 @@ Run these, then show the result as a short status, at most eight lines:
 
 1. `bun run queue` — what the owner filed or answered. That is the session's first work. If it
    says reports from the app are not filed, run the `--reports --profile <name>` command it names
-   (after a pull, step 2) and read the entries it files: they are his, from inside the app.
-2. `source setenv.sh && bun run progress:audit --profile vitaly --pull` into a scratchpad file.
-   Read from it only: the grading-rulings line, the three "N/M readable competences at ≥80%"
-   lines, the translate score, and the top of *Focus signals*. If renderings await review, say
-   how many; ruling them is yours to do (`progress-review` skill), not his.
+   (after a pull, if there was one) and read the entries it files: they come from inside the app.
+2. `bun run progress:audit --profile vitaly` into a scratchpad file. It reads the snapshot on this
+   machine, so **say the snapshot's date** with every figure. Do not fetch from the cloud here:
+   `--pull` waits until the owner asks for it (*Lernstand*, below). Read from it only: the
+   grading-rulings line, the three "N/M readable competences at ≥80%" lines, the translate score,
+   and the top of *Focus signals*. If renderings await review, say how many; ruling them is yours to do (`progress-review` skill), not his.
 3. `git status --short | head` and `gh pr list` — unfinished work from an earlier session.
 4. The *Now* horizon of `docs/roadmap.md` — the step that is next.
 5. `df -h /System/Volumes/Data` — under 40 GB free, say so and start the `disk-keeper` agent; it
@@ -39,7 +40,7 @@ Ask one question with `AskUserQuestion`, the recommended option first. The stand
 | **Weiter im Plan** | Take the next step of the roadmap's *Now* horizon and work it through the `pr-cycle` skill. The work goes to the agents of `docs/team.md`; every decision, every ruling on German and the final read stay with you. |
 | **Redaktion** | Section 3. |
 | **Tonwerk** | Section 4. |
-| **Lernstand** | Walk him through the audit in plain words: what improved, what does not stick, what the next study sessions should be. No tables unless he asks. |
+| **Lernstand** (say in the option: fetches the newest progress from the cloud) | `source setenv.sh && bun run progress:audit --profile vitaly --pull`. If the fetch is refused, say so and use the local snapshot with its date. Then walk him through the audit in plain words: what improved, what does not stick, what the next study sessions should be. No tables unless he asks. |
 
 Add a fifth, situational option when the status shows one: an open PR to merge, an answer of his
 waiting in the queue, a release he asked for.

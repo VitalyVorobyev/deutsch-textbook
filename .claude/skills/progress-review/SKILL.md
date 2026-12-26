@@ -18,8 +18,9 @@ this skill is the procedure that gets you to them with clean inputs.
 
 `progress/<profile>/*.json` files run 300 KB+; Reading one wholesale blows the context for nothing.
 
-- Always: `bun run progress:audit --profile <slug> --pull` (this repo's historical folder is
-  `vitaly`). **Sync is not local any more**, so the newest evidence lives in the learner's cloud
+- When the owner asked for the current state: `bun run progress:audit --profile <slug> --pull`
+  (this repo's historical folder is `vitaly`). Otherwise leave `--pull` out and give the snapshot's
+  date with every figure. **Sync is not local any more**, so the newest evidence lives in the learner's cloud
   snapshot: `--pull` fetches it from R2 first and audits nothing if that fetch fails. Needs
   `source setenv.sh`; without it the command prints its own guidance and exits non-zero. Auditing a
   file that is three weeks old does not look stale — it looks like an audit.
