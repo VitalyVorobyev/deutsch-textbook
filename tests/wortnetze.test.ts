@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { wortnetzSchema, type Wortnetz } from '@da/schema';
-import { wortnetzContexts } from '../src/lib/srs';
+import { relationLabelKey, wortnetzContexts } from '../src/lib/srs';
 import { wortnetzCardRefProblems } from '../src/lib/wortnetze';
 
 function text() {
@@ -84,6 +84,10 @@ describe('wortnetz schema', () => {
     }
   });
 
+  test('accepts a network of one prefix', () => {
+    expect(wortnetzSchema.parse(network({ kind: 'prefix' })).kind).toBe('prefix');
+  });
+
   test('rejects a missing Ukrainian half', () => {
     const value = network() as MutableTestNetwork;
     delete value.members[1]!.gloss!.uk;
@@ -121,5 +125,68 @@ describe('wortnetz catalog integration', () => {
     expect(contexts['handlungen::benutzen']).toEqual([
       expect.objectContaining({ type: 'meaning-contrast', de: 'verwenden' }),
     ]);
+  });
+
+  describe('a family relation explains the derived word, so its card shows it too', () => {
+    const card = (id: string, de = id) => ({
+      kind: 'card',
+      id,
+      status: 'productive',
+      ref: { deck: 'verben', de },
+      usage: text(),
+      collocations: [],
+      example: { ...example(), de: `Beispiel ${de}.` },
+    });
+    const relation = (from: string, to: string, type: string, basis = 'current-meaning') => ({
+      from,
+      to,
+      type,
+      basis,
+      explanation: { ...text(), en: `${from} > ${to}` },
+    });
+    const family = (relations: unknown[]) =>
+      wortnetzSchema.parse(
+        network({
+          kind: 'family',
+          members: [card('nehmen'), card('abnehmen'), card('zunehmen')],
+          relations,
+        }),
+      ) as Wortnetz;
+
+    test('both ends carry a family relation, each naming the other word', () => {
+      const contexts = wortnetzContexts([family([relation('nehmen', 'abnehmen', 'family')])]);
+      expect(contexts['verben::nehmen']?.map((c) => c.de)).toEqual(['abnehmen']);
+      expect(contexts['verben::abnehmen']).toEqual([
+        expect.objectContaining({
+          type: 'family',
+          de: 'nehmen',
+          en: 'nehmen > abnehmen',
+          exampleDe: 'Beispiel nehmen.',
+        }),
+      ]);
+    });
+
+    test('the relation that explains the card comes before the ones it only starts', () => {
+      const contexts = wortnetzContexts([
+        family([
+          relation('abnehmen', 'zunehmen', 'meaning-contrast'),
+          relation('nehmen', 'abnehmen', 'formation'),
+        ]),
+      ]);
+      expect(contexts['verben::abnehmen']?.map((c) => c.de)).toEqual(['nehmen', 'zunehmen']);
+    });
+
+    test('a meaning contrast stays on the card it starts from', () => {
+      const contexts = wortnetzContexts([
+        family([relation('abnehmen', 'zunehmen', 'meaning-contrast')]),
+      ]);
+      expect(Object.keys(contexts)).toEqual(['verben::abnehmen']);
+    });
+
+    test('the label says how far the parts explain the word', () => {
+      expect(relationLabelKey('formation')).toBe('relation.formation');
+      expect(relationLabelKey('formation', 'mnemonic')).toBe('relation.mnemonic');
+      expect(relationLabelKey('family')).toBe('relation.family');
+    });
   });
 });

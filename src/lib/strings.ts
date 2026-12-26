@@ -760,6 +760,41 @@ export const STRINGS = {
 
   // Chrome residue: components that never had a language ternary, and
   // static .astro page furniture.
+  // A relation between two words on a card's answer side and on Referenz › Wortnetze: the chip
+  // says how far the parts explain the word (relationLabelKey, src/lib/srs.ts).
+  'relation.formation': {
+    de: 'durchsichtig',
+    en: 'clear from its parts',
+    ru: 'понятно из частей',
+    uk: 'зрозуміло з частин',
+  },
+  'relation.family': {
+    de: 'als Ganzes lernen',
+    en: 'learn as a whole',
+    ru: 'учить целиком',
+    uk: 'учити як одне ціле',
+  },
+  'relation.mnemonic': {
+    de: 'Merkbrücke',
+    en: 'memory aid',
+    ru: 'подсказка для памяти',
+    uk: 'підказка для пам’яті',
+  },
+  'relation.meaning-contrast': {
+    de: 'Bedeutungskontrast',
+    en: 'difference in meaning',
+    ru: 'разница в значении',
+    uk: 'різниця в значенні',
+  },
+  'relation.contrast': { de: 'Kontrast', en: 'contrast', ru: 'различие', uk: 'відмінність' },
+  'relation.collocation': {
+    de: 'Kollokation',
+    en: 'collocation',
+    ru: 'сочетание слов',
+    uk: 'сполучення слів',
+  },
+  'relation.register': { de: 'Register', en: 'register', ru: 'стиль речи', uk: 'стиль мовлення' },
+
   // Tier badge on a single topic — singular forms; topics.status* above are
   // the OverviewTable filter labels and deliberately plural.
   'tier.untouched': { de: 'Neu', en: 'New', ru: 'Новая', uk: 'Нова' },

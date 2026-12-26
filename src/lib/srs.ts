@@ -6,6 +6,7 @@ import { shuffle } from './shuffle';
 import { localDateString } from './local-date';
 import type { StoredCard } from './store';
 import { rektionShapes, type PatternShape } from './pattern-pacing';
+import type { StringKey } from './strings';
 
 export { Rating } from 'ts-fsrs';
 export type { Grade };
@@ -157,6 +158,8 @@ export interface CardDef {
 
 export interface LexicalContext {
   type: 'collocation' | 'contrast' | 'meaning-contrast' | 'family' | 'formation' | 'register';
+  /** Wortnetz relations only: what the explanation rests on */
+  basis?: Wortnetz['relations'][number]['basis'];
   /** the related German word/phrase — content, not an explanation half */
   de: string;
   en: string;
@@ -196,42 +199,61 @@ export function wordFieldContexts(fields: WordField[]): LexicalContextMap {
   return contexts;
 }
 
+/** The chip in front of a relation: how far the parts explain the word. A `mnemonic` basis outranks
+    the type, because the learner must not take a memory aid for the reason. */
+export function relationLabelKey(
+  type: LexicalContext['type'],
+  basis?: LexicalContext['basis'],
+): StringKey {
+  return basis === 'mnemonic' ? 'relation.mnemonic' : `relation.${type}`;
+}
+
 /** Cross-topic network relations shown on an existing card's answer side.
     Receptive members remain context only: this function never builds cards.
+    A `family` or `formation` relation explains the word it leads *to*, so that card shows it as
+    well, and first: a card face has room for two (`FlashcardSession`), and the learner who has
+    just missed `abnehmen` needs the line about `abnehmen`. A contrast stays where it starts.
     `shown` (`shownHeadwordIndex`) prints a card target as the learner reads it —
     `sich gewöhnen`, not the key `gewöhnen`. */
 export function wortnetzContexts(
   networks: Wortnetz[],
   shown: ReadonlyMap<string, string> = new Map(),
 ): LexicalContextMap {
-  const contexts: LexicalContextMap = {};
+  type Member = Wortnetz['members'][number];
+  type Relation = Wortnetz['relations'][number];
+  const explaining: LexicalContextMap = {};
+  const starting: LexicalContextMap = {};
+  const add = (into: LexicalContextMap, on: Member, other: Member, relation: Relation) => {
+    if (on.kind !== 'card') return;
+    (into[lexicalKey(on.ref.deck, on.ref.de)] ??= []).push({
+      type: relation.type,
+      basis: relation.basis,
+      de:
+        other.kind === 'card'
+          ? (shown.get(lexicalKey(other.ref.deck, other.ref.de)) ?? other.ref.de)
+          : other.de,
+      en: relation.explanation.en,
+      ru: relation.explanation.ru,
+      uk: relation.explanation.uk,
+      explanationDe: relation.explanation.de,
+      exampleDe: other.example.de,
+      exampleEn: other.example.en,
+      exampleRu: other.example.ru,
+      exampleUk: other.example.uk,
+    });
+  };
   for (const network of networks) {
     const members = new Map(network.members.map((member) => [member.id, member]));
     for (const relation of network.relations) {
       const source = members.get(relation.from);
       const target = members.get(relation.to);
-      if (!source || source.kind !== 'card' || !target) continue;
-      const key = lexicalKey(source.ref.deck, source.ref.de);
-      const targetDe =
-        target.kind === 'card'
-          ? (shown.get(lexicalKey(target.ref.deck, target.ref.de)) ?? target.ref.de)
-          : target.de;
-      const entry: LexicalContext = {
-        type: relation.type,
-        de: targetDe,
-        en: relation.explanation.en,
-        ru: relation.explanation.ru,
-        uk: relation.explanation.uk,
-        explanationDe: relation.explanation.de,
-        exampleDe: target.example.de,
-        exampleEn: target.example.en,
-        exampleRu: target.example.ru,
-        exampleUk: target.example.uk,
-      };
-      (contexts[key] ??= []).push(entry);
+      if (!source || !target) continue;
+      add(starting, source, target, relation);
+      if (relation.type === 'family' || relation.type === 'formation')
+        add(explaining, target, source, relation);
     }
   }
-  return contexts;
+  return mergeLexicalContexts(explaining, starting);
 }
 
 export function mergeLexicalContexts(...maps: LexicalContextMap[]): LexicalContextMap {

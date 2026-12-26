@@ -1695,6 +1695,8 @@ const wortnetzRelationSchema = z
   .object({
     from: slug,
     to: slug,
+    /** `formation` — the meaning follows from the parts (*mitnehmen*, *die Verwendung*); `family` —
+        it does not, and the word is learned as a whole (*annehmen*). The learner reads this label. */
     type: z.enum(['family', 'formation', 'meaning-contrast', 'register', 'collocation']),
     basis: z.enum(['current-meaning', 'historical', 'mnemonic']),
     explanation: bilingualSchema.extend({ uk: z.string().min(1) }),
@@ -1713,7 +1715,8 @@ const wortnetzRelationSchema = z
 export const wortnetzSchema = z
   .object({
     id: slug,
-    kind: z.enum(['family', 'meaning-contrast']),
+    /** `family` — one base verb; `prefix` — one prefix; `meaning-contrast` — close meanings */
+    kind: z.enum(['family', 'prefix', 'meaning-contrast']),
     level: levelSchema,
     title_de: z.string().min(1),
     title: bilingualSchema.extend({ uk: z.string().min(1) }),
