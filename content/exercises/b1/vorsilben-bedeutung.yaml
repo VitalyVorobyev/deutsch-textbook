@@ -134,16 +134,16 @@ items:
       ru: "Впишите приставку."
       uk: "Впишіть префікс."
       de: "Ergänze die Vorsilbe."
-    text: "In der Innenstadt finde ich nie einen Platz. Deshalb stelle ich das Auto immer hinter dem Supermarkt {{ab}}."
+    text: "In der Innenstadt finde ich nie einen Platz. Deshalb stelle ich das Auto immer hinter dem Supermarkt {{ab|hin}}."
     translation:
       en: "I never find a space in the city centre. That's why I always park the car behind the supermarket."
       ru: "В центре я никогда не нахожу места. Поэтому я всегда ставлю машину за супермаркетом."
       uk: "У центрі я ніколи не знаходжу місця. Тому я завжди ставлю машину за супермаркетом."
     explain:
-      en: "Abstellen means to put something down somewhere and leave it there: a car, a bike, a heavy bag. Anstellen would mean \"to employ\" or \"to switch on\", and neither fits a car behind a supermarket."
-      ru: "Abstellen — поставить что-то и оставить там: машину, велосипед, тяжёлую сумку. Anstellen — это «принять на работу» или «включить», к машине за супермаркетом ни то, ни другое не подходит."
-      uk: "Abstellen — поставити щось і залишити там: машину, велосипед, важку сумку. Anstellen — це «взяти на роботу» або «увімкнути», до машини за супермаркетом ні те, ні те не підходить."
-      de: "Man stellt etwas ab, wenn man es an einen Ort stellt und dort lässt: ein Auto, ein Fahrrad, eine schwere Tasche. „Anstellen“ heißt „jemandem Arbeit geben“ oder „einschalten“. Beides passt hier nicht."
+      en: "Abstellen means to put something down somewhere and leave it there: a car, a bike, a heavy bag. Anstellen would mean \"to employ\" or \"to switch on\", and neither fits a car behind a supermarket. In conversation people also say hinstellen."
+      ru: "Abstellen — поставить что-то и оставить там: машину, велосипед, тяжёлую сумку. Anstellen — это «принять на работу» или «включить», к машине за супермаркетом ни то, ни другое не подходит. В разговоре говорят и hinstellen."
+      uk: "Abstellen — поставити щось і залишити там: машину, велосипед, важку сумку. Anstellen — це «взяти на роботу» або «увімкнути», до машини за супермаркетом ні те, ні те не підходить. У розмові кажуть і hinstellen."
+      de: "Man stellt etwas ab, wenn man es an einen Ort stellt und dort lässt: ein Auto, ein Fahrrad, eine schwere Tasche. „Anstellen“ heißt „jemandem Arbeit geben“ oder „einschalten“. Beides passt hier nicht. Im Gespräch sagt man auch „hinstellen“."
 
   - id: luecke-nummer-aufschreiben
     outcomes: [vorsilben-waehlen]
@@ -266,13 +266,13 @@ items:
     type: translate
     focus: vorsilbe-bedeutung
     focus_evidence:
-      failed: ["^(?=.*(?:fällt|fallen))(?!.*(?<!\\p{L})aus(?:fallen)?(?!\\p{L}))"]
-      retained: ["(?<!\\p{L})aus(?:fallen)?(?!\\p{L})"]
+      failed: ["^(?=.*(?<!\\p{L})(?:fällt|fallen))(?!.*(?<!\\p{L})(?:aus(?:fallen)?|weg)(?!\\p{L}))"]
+      retained: ["(?<!\\p{L})(?:aus(?:fallen)?|weg)(?!\\p{L})"]
     instruction:
-      en: "Translate into German. Use fallen with a prefix."
-      ru: "Переведите на немецкий. Используйте fallen с приставкой."
-      uk: "Перекладіть німецькою. Використайте fallen із префіксом."
-      de: "Übersetze. Verwende „fallen“ mit einer Vorsilbe."
+      en: "Translate into German. Use fallen with a separable prefix."
+      ru: "Переведите на немецкий. Используйте fallen с отделяемой приставкой."
+      uk: "Перекладіть німецькою. Використайте fallen із відокремлюваним префіксом."
+      de: "Übersetze. Verwende „fallen“ mit einer trennbaren Vorsilbe."
     prompt_en: "The German course is cancelled tomorrow."
     prompt_ru: "Завтра курса немецкого не будет."
     prompt_uk: "Завтра курсу німецької не буде."
@@ -281,9 +281,14 @@ items:
       - "Morgen fällt der Deutschkurs aus."
       - "Der Deutschunterricht fällt morgen aus."
       - "Morgen fällt der Deutschunterricht aus."
+      # Wegfallen is said of a lesson that does not take place, too.
+      - "Der Deutschkurs fällt morgen weg."
+      - "Morgen fällt der Deutschkurs weg."
+      - "Der Deutschunterricht fällt morgen weg."
+      - "Morgen fällt der Deutschunterricht weg."
       - "Der Deutschkurs wird morgen ausfallen."
       - "Morgen wird der Deutschkurs ausfallen."
-    key_tokens: ["aus", "ausfallen"]
+    key_tokens: ["aus", "ausfallen", "weg"]
     explain:
       en: "Ausfallen says that something planned does not take place: a course, a train, a concert. Absagen is close in meaning, but a person does it: Die Lehrerin sagt den Kurs ab. With fallen the course itself is the subject."
       ru: "Ausfallen говорят, когда запланированное не состоится: курс, поезд, концерт. Absagen близко по смыслу, но это делает человек: Die Lehrerin sagt den Kurs ab. С fallen подлежащее — сам курс."
@@ -310,6 +315,11 @@ items:
       - "Sie nimmt dieses Angebot an."
       - "Das Angebot nimmt sie an."
       - "Dieses Angebot nimmt sie an."
+      # «Предложение» and «пропозиція» are Angebot and Vorschlag alike.
+      - "Sie nimmt den Vorschlag an."
+      - "Sie nimmt diesen Vorschlag an."
+      - "Den Vorschlag nimmt sie an."
+      - "Diesen Vorschlag nimmt sie an."
     key_tokens: ["an"]
     explain:
       en: "Annehmen is \"to accept\": you take what somebody holds out to you. Sie nimmt das Angebot ab is not possible here. The opposite is ablehnen, with a different verb."
