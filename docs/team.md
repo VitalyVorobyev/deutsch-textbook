@@ -7,6 +7,8 @@ plans, decides, briefs the agents and ships. The agents are defined in
 They run as Claude Code *subagents*, not as the separate *agent teams* feature. A teammate there
 works in the main checkout whatever its definition says about worktrees, and does not get the
 skills its definition preloads. A subagent keeps its context, so a follow-up goes to the same one.
+A session reads the definitions when it starts: after changing one, start a new session before you
+rely on it.
 
 ## Roles
 
