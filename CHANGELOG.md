@@ -33,6 +33,8 @@ GitHub Release notes.
   there is a memory aid, or the word has to be learned as a whole.
 - The word networks page lists prefixes, families and similar meanings separately.
 - Security updates of the libraries behind the desktop apps.
+- Tooling only: the audio studio's automatic check accepts a recording that matches the text on
+  screen when a line uses a helper spelling.
 - Tooling only: checking, shipping and recounting the course now run from three commands. Nothing
   changes for learners.
 
