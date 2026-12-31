@@ -11,6 +11,21 @@ GitHub Release notes.
 
 ## [Unreleased]
 
+### Changed
+
+- About 40 exercises are fairer: they accept more correct German sentences, or say which word or form
+  they want. Several explanations and word cards are clearer, after reports sent from the app.
+- When a translation is wrong only because of a word beside the point you are practising, the
+  feedback now says that the practised part is right.
+- Typing a German word with a similar translation on a card (*schicken* for *senden*) now says so and
+  lets you try again, without counting a mistake. After checking, the card also shows other accepted
+  answers.
+- After a wrong answer, a pattern card prints the right answer on its own line, and the cards that ask
+  you to rebuild a sentence say what to do.
+- Five document pictures (the job advertisement, the registration form, the train cancellation, the
+  receipt and the flat listing) are redrawn with much larger text.
+- Tooling only: the progress audit can list every rejected typed answer that nobody has reviewed.
+
 ## [0.9.0] — 2026-12-31
 
 ### Added

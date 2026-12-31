@@ -2,7 +2,7 @@
 # Redaktion and by `bun run queue`; `waiting` says whose turn it is, and a resolved entry is
 # deleted.
 version: 1
-last_id: q-0084
+last_id: q-0085
 entries:
   - id: q-0009
     type: finding
@@ -58,6 +58,15 @@ entries:
         at: 2026-12-31
         text: "No: «цифра» is die Ziffer, one sign from 0 to 9. Zahl is «число», so the card stays as it is."
     report: 5ef3513a-5950-43a2-960c-2cfec57ceeba
+  - id: q-0085
+    type: finding
+    target:
+      file: content/vocab/essen-lebensmittel-b1.yaml
+    waiting: claude
+    thread:
+      - from: claude
+        at: 2026-12-31
+        text: The Soße card accepts Sauce without an article, and the card now prints it as another accepted answer. Check how accepted nouns are listed on other cards and show die Sauce.
 reports_filed:
   - 08f084ee-b23c-48aa-a4da-b32551994e0a
   - 1517fac2-197f-4c64-b1db-13a082d97480
