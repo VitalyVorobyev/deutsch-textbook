@@ -7,10 +7,10 @@ title:
 
 # The cumulative B1 test. It SAMPLES the level rather than re-teaching it: 28 tasks — the
 # same size as the A1 checkpoint, six more than the A2 one — of which 23 carry a focus tag,
-# and those 23 tags reach 23 of the 33 manifest points in `data/grammar-inventory.yaml`'s B1
-# section (70%). Every one of the fourteen contracted B1 topics is reached by at least one item.
+# and those 23 tags reach 23 of the 34 manifest points in `data/grammar-inventory.yaml`'s B1
+# section (68%). Every one of the fourteen contracted B1 topics is reached by at least one item.
 #
-# That 70% is denser than either model — A1 reaches 12 of 22 (55%), A2 only 9 of 30 (30%) —
+# That 68% is denser than either model — A1 reaches 12 of 22 (55%), A2 only 9 of 30 (30%) —
 # and the gap is not ambition. Much of what the A2 checkpoint re-tests is A1 machinery the
 # level builds on (6 of its 17 tags are A1-introduced, and several more belong to points
 # filed at A1), so its own manifest is thinly sampled by design. B1's machinery is almost
@@ -24,7 +24,7 @@ title:
 #     const p=P.filter(x=>x.standard_level==="B1");
 #     console.log(p.filter(x=>(x.focus??[]).some(f=>t.has(f))).length+"/"+p.length)'
 # `bun scripts/grammar-coverage.ts B1` deliberately does NOT count this file, because
-# testing a structure is not teaching it — the level stays at 33/33 on its practice sets
+# testing a structure is not teaching it — the level stays at 34/34 on its practice sets
 # alone, and shipping this checkpoint moves that number by zero.
 #
 # Anchored to `informationen-vermitteln`, the last B1 topic in the spine, so every focus tag
