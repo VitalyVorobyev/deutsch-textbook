@@ -196,15 +196,22 @@ items:
       - "Er beschwerte sich über den Lärm."
       - "Über den Lärm hat er sich beschwert."
       - "Er hat sich über den Krach beschwert."
+      - "Über den Krach hat er sich beschwert."
+      # The Russian and Ukrainian prompts leave the article open.
+      - "Er hat sich über Lärm beschwert."
       # Wegen names the reason as well and is standard German with this verb.
       - "Er hat sich wegen des Lärms beschwert."
       - "Er beschwerte sich wegen des Lärms."
+      - "Wegen des Lärms hat er sich beschwert."
     key_tokens: ["über", "wegen"]
+    # Only a missing über or wegen is the error of the tag; wegen dem Lärm is a question of case.
+    focus_evidence:
+      failed: ["^(?!.*(?<!\\p{L})(?:über|wegen)(?!\\p{L}))"]
     explain:
-      en: "The noise is what annoys him: über, as with sich ärgern. Wegen des Lärms, “because of the noise”, is correct too, but über is more usual."
-      ru: "Шум — причина недовольства: über, как и у sich ärgern. По-русски «жаловаться **на**», но auf здесь не подходит. Wegen des Lärms, «из-за шума», тоже правильно."
-      uk: "Шум — причина невдоволення: über, як і в sich ärgern. Українською «скаржитися **на**», але auf тут не підходить. Wegen des Lärms, «через шум», теж правильно."
-      de: "Der Lärm ist der Grund für den Ärger: „über“, wie bei „sich ärgern“. „Wegen des Lärms“ ist auch richtig."
+      en: "The noise is what annoys him: über, as with sich ärgern. Wegen des Lärms, “because of the noise”, is correct too, but über is more usual. In conversation you also hear wegen dem Lärm."
+      ru: "Шум — причина недовольства: über, как и у sich ärgern. По-русски «жаловаться **на**», но auf здесь не подходит. Wegen des Lärms, «из-за шума», тоже правильно, а в разговоре можно услышать и wegen dem Lärm."
+      uk: "Шум — причина невдоволення: über, як і в sich ärgern. Українською «скаржитися **на**», але auf тут не підходить. Wegen des Lärms, «через шум», теж правильно, а в розмові можна почути й wegen dem Lärm."
+      de: "Der Lärm ist der Grund für den Ärger: „über“, wie bei „sich ärgern“. „Wegen des Lärms“ ist auch richtig. Im Gespräch hört man auch „wegen dem Lärm“."
 
   - id: uebersetzen-hausaufgaben
     outcomes: [praeposition-waehlen]
@@ -223,12 +230,19 @@ items:
       - "Frage die Lehrerin nach den Hausaufgaben."
       - "Frag die Lehrerin nach der Hausaufgabe."
       - "Frage die Lehrerin nach der Hausaufgabe."
-    key_tokens: ["nach"]
+      - "Frag die Lehrerin wegen der Hausaufgaben."
+      - "Frage die Lehrerin wegen der Hausaufgaben."
+      - "Frag die Lehrerin wegen der Hausaufgabe."
+      - "Frage die Lehrerin wegen der Hausaufgabe."
+    key_tokens: ["nach", "wegen"]
+    # Only a missing nach or wegen is the error of the tag; the case after wegen is not.
+    focus_evidence:
+      failed: ["^(?!.*(?<!\\p{L})(?:nach|wegen)(?!\\p{L}))"]
     explain:
-      en: "Your friend wants to know something, so it is fragen nach. It is tempting to say über for “about”, but über goes with speaking and thinking about a topic."
-      ru: "Нужно что-то узнать, поэтому fragen nach. По-русски «о», и хочется сказать über, но über нужно при sprechen и nachdenken."
-      uk: "Треба щось дізнатися, тому fragen nach. Українською «про», і хочеться сказати über, але über потрібне при sprechen і nachdenken."
-      de: "Dein Freund will etwas wissen: „fragen nach“. „Über“ nennt das Thema bei „sprechen“ und „nachdenken“, nicht bei „fragen“."
+      en: "Your friend wants to know something, so it is fragen nach. It is tempting to say über for “about”, but über goes with speaking and thinking about a topic. Wegen der Hausaufgaben is also possible."
+      ru: "Нужно что-то узнать, поэтому fragen nach. По-русски «о», и хочется сказать über, но über нужно при sprechen и nachdenken. Можно сказать и wegen der Hausaufgaben."
+      uk: "Треба щось дізнатися, тому fragen nach. Українською «про», і хочеться сказати über, але über потрібне при sprechen і nachdenken. Можна сказати й wegen der Hausaufgaben."
+      de: "Dein Freund will etwas wissen: „fragen nach“. „Über“ nennt das Thema bei „sprechen“ und „nachdenken“, nicht bei „fragen“. Möglich ist auch „wegen der Hausaufgaben“."
 
   - id: uebersetzen-brief-miete
     outcomes: [praeposition-waehlen]
@@ -245,6 +259,7 @@ items:
     answer: "In seinem Brief geht es um die Miete."
     accept:
       - "Es geht in seinem Brief um die Miete."
+      - "Um die Miete geht es in seinem Brief."
     key_tokens: ["es", "um"]
     explain:
       en: "Um names the matter: es geht um. Es is the subject, so the letter needs in: in seinem Brief. English says “the letter is about”, but Sein Brief geht um die Miete is not correct in standard German."
