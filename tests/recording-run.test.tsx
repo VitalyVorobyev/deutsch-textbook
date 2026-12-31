@@ -99,6 +99,7 @@ const PLAY = '▶ Anhören';
 const transcriptLine = (text: string) => screen.queryByText(text);
 const playThrough = () => {
   fireEvent.click(screen.getByRole('button', { name: PLAY }));
+  fireEvent.play(document.querySelector('audio')!);
   fireEvent.ended(document.querySelector('audio')!);
 };
 /** True when `a` comes before `b` in document order. */

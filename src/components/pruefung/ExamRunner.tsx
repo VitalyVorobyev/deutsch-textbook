@@ -319,31 +319,47 @@ export default function ExamRunner({ set, module, mode, onFinish }: Props) {
     if (!audio || audioBroken || playState === 'ended') return;
     if (playState === 'playing') {
       audio.pause();
-      setPlayState('paused');
       return;
     }
     // No `currentTime` reset anywhere: "Abspielen" starts the recording once, and resuming
     // after a pause continues where it stopped. That is the whole no-replay rule.
-    audio.play().then(
-      () => setPlayState('playing'),
-      () => setAudioBroken(true),
-    );
+    audio.play().catch(playFailed);
+  }
+
+  /** Pressing Pause before the first sound rejects the play as aborted; the file is fine. */
+  function playFailed(reason: unknown) {
+    if ((reason as Error | undefined)?.name !== 'AbortError') setAudioBroken(true);
+  }
+
+  /**
+   * The element's own events set the play state, so a media key or the system's controls show on
+   * the button like a click does. In Prüfungsmodus a finished recording stays finished: a key
+   * that starts it again would be the replay the exam withholds.
+   */
+  function onPlay() {
+    const audio = audioRef.current;
+    if (mode === 'pruefung' && playState === 'ended' && audio) {
+      audio.pause();
+      audio.currentTime = 0;
+      return;
+    }
+    setPlayState('playing');
+  }
+
+  /** `pause` also fires just before `ended`, where it is the end and not a pause. */
+  function onPause() {
+    if (playState === 'playing') setPlayState(audioRef.current?.ended ? 'ended' : 'paused');
   }
 
   /**
    * Üben only (the render site enforces it): seek to a cue and play from there. Setting
-   * `currentTime` on a finished element and playing again is what restarts it, so the state
-   * goes straight to 'playing' — leaving it 'ended' would keep every control settled while
-   * the recording ran.
+   * `currentTime` on a finished element and playing again is what restarts it.
    */
   function jumpToCue(at: number) {
     const audio = audioRef.current;
     if (!audio || audioBroken) return;
     audio.currentTime = at;
-    audio.play().then(
-      () => setPlayState('playing'),
-      () => setAudioBroken(true),
-    );
+    audio.play().catch(playFailed);
   }
 
   function submit() {
@@ -385,6 +401,8 @@ export default function ExamRunner({ set, module, mode, onFinish }: Props) {
             src={withBase(module.audio)}
             controls={mode === 'ueben'}
             className={mode === 'ueben' ? 'w-full' : undefined}
+            onPlay={onPlay}
+            onPause={onPause}
             onEnded={() => setPlayState('ended')}
             onError={() => setAudioBroken(true)}
           />

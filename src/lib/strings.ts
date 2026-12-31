@@ -110,6 +110,14 @@ export const STRINGS = {
   'action.again': { de: 'Nochmal', en: 'Again', ru: 'Ещё раз', uk: 'Ще раз' },
   'action.skip': { de: 'Überspringen →', en: 'Skip →', ru: 'Пропустить →', uk: 'Пропустити →' },
   'action.play': { de: '▶ Anhören', en: '▶ Listen', ru: '▶ Прослушать', uk: '▶ Прослухати' },
+  // U+FE0E asks for the plain sign: without it Chromium draws a coloured emoji beside the plain ▶.
+  'action.pause': {
+    de: '⏸\uFE0E Pause',
+    en: '⏸\uFE0E Pause',
+    ru: '⏸\uFE0E Пауза',
+    uk: '⏸\uFE0E Пауза',
+  },
+  'action.resume': { de: '▶ Weiter', en: '▶ Resume', ru: '▶ Продолжить', uk: '▶ Продовжити' },
   'action.playSlow': { de: '🐢 Langsam', en: '🐢 Slow', ru: '🐢 Медленно', uk: '🐢 Повільно' },
   'action.cancel': { de: 'Abbrechen', en: 'Cancel', ru: 'Отмена', uk: 'Скасувати' },
 

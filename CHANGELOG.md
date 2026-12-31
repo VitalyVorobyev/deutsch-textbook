@@ -32,11 +32,20 @@ GitHub Release notes.
   *nehmen* or *geben*. A label in your language says whether the meaning is clear from the parts,
   there is a memory aid, or the word has to be learned as a whole.
 - The word networks page lists prefixes, families and similar meanings separately.
+- Listening tasks can be paused and resumed, with the button or with a media key, and the button always
+  shows which. Going on after a pause does not use up a play.
+- The browser voice that reads a whole text can be paused too.
+- Fortschritt: the two top cards are equally tall, and pointing at a day no longer makes the card
+  grow.
 - Security updates of the libraries behind the desktop apps.
 - Tooling only: the audio studio's automatic check accepts a recording that matches the text on
   screen when a line uses a helper spelling.
 - Tooling only: checking, shipping and recounting the course now run from three commands. Nothing
   changes for learners.
+
+### Fixed
+
+- Answering while a recording is still playing no longer cuts it off and locks the player.
 
 ## [0.8.0] — 2026-12-23
 

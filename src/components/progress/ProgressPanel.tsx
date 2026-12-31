@@ -144,31 +144,34 @@ export default function ProgressPanel({
         </section>
       )}
 
-      {/* Side by side on a wide window, so the page is read without scrolling. */}
-      <div className="grid items-start gap-5 lg:grid-cols-2">
+      {/* Side by side on a wide window, so the page is read without scrolling, and equally tall.
+          An opened breakdown makes the vocabulary card many screens long; then each card keeps
+          its own height, or the activity card would be a tall empty box beside it. */}
+      <div className="grid gap-5 has-[details[open]]:items-start lg:grid-cols-2">
         {/* One activity card: the stat tiles and the calendar answer the same
             "how am I doing" question, and splitting them buried the calendar at
             the bottom of the page. */}
         {data && (
           <section className="rounded-lg border border-stone-200 bg-white p-6 dark:border-stone-700 dark:bg-stone-800">
-            <dl className="grid grid-cols-3 gap-3 text-center sm:gap-4">
+            {/* The numbers sit at the bottom of their cells: one line, even when a label wraps. */}
+            <dl className="grid grid-cols-3 gap-3 text-center *:flex *:flex-col sm:gap-4">
               <div>
                 <dt className="text-xs uppercase tracking-wide text-stone-400">
                   {pick(lang, UI.answers)}
                 </dt>
-                <dd className="mt-1 text-2xl font-bold">{data.attempts.length}</dd>
+                <dd className="mt-auto pt-1 text-2xl font-bold">{data.attempts.length}</dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-wide text-stone-400">
                   {pick(lang, UI.accuracy)}
                 </dt>
-                <dd className="mt-1 text-2xl font-bold">{accuracy}%</dd>
+                <dd className="mt-auto pt-1 text-2xl font-bold">{accuracy}%</dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-wide text-stone-400">
                   {pick(lang, UI.cardsStarted)}
                 </dt>
-                <dd className="mt-1 text-2xl font-bold">
+                <dd className="mt-auto pt-1 text-2xl font-bold">
                   {/* vocabulary cards: a Formen card is a pattern card (ADR 0029) */}
                   {Object.keys(data.cards).filter((id) => cardIdFamily(id) === 'vocab').length}
                 </dd>

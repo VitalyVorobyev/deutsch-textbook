@@ -10,7 +10,7 @@ import { ItemView } from '../exercises/ExerciseSet';
 import type { ItemResult } from '../exercises/shared';
 import SpeakerButton from '../SpeakerButton';
 import { bundlesAudio, readingAudioUrl } from '../../lib/audio';
-import { speakGermanSequence } from '../../lib/speech';
+import { speakGermanSequence, type SpeechSequence } from '../../lib/speech';
 import { withBase } from '../../lib/url';
 
 interface Props {
@@ -80,15 +80,16 @@ export default function ReadingText({ readingId, reading, narration, scene }: Pr
   const [openGlosses, setOpenGlosses] = useState<ReadonlySet<string>>(new Set());
   const [audioFailed, setAudioFailed] = useState(false);
   const [activeParagraph, setActiveParagraph] = useState<number | null>(null);
-  const [fallbackPlaying, setFallbackPlaying] = useState(false);
+  /** The browser voice reading the whole text; a reviewed narration has the element's controls. */
+  const [speaking, setSpeaking] = useState<'idle' | 'playing' | 'paused'>('idle');
   const audioRef = useRef<HTMLAudioElement>(null);
-  const cancelSpeech = useRef<() => void>(() => {});
+  const speech = useRef<SpeechSequence | null>(null);
   const narrationUrl =
     narration && bundlesAudio(import.meta.env.PUBLIC_ATLAS_AUDIO_BUNDLE) && !audioFailed
       ? withBase(readingAudioUrl(narration.level, readingId.split('/').at(-1)!))
       : undefined;
 
-  useEffect(() => () => cancelSpeech.current(), []);
+  useEffect(() => () => speech.current?.cancel(), []);
 
   function paragraphText(index: number): string {
     return paragraphs[index]!.map((segment) =>
@@ -101,11 +102,20 @@ export default function ReadingText({ readingId, reading, narration, scene }: Pr
       void audioRef.current.play();
       return;
     }
-    setFallbackPlaying(true);
-    cancelSpeech.current = speakGermanSequence(
+    if (speaking === 'playing') {
+      speech.current?.pause();
+      setSpeaking('paused');
+      return;
+    }
+    setSpeaking('playing');
+    if (speaking === 'paused') {
+      speech.current?.resume();
+      return;
+    }
+    speech.current = speakGermanSequence(
       paragraphs.map((_, index) => paragraphText(index)),
       {},
-      () => setFallbackPlaying(false),
+      () => setSpeaking('idle'),
     );
   }
 
@@ -222,10 +232,11 @@ export default function ReadingText({ readingId, reading, narration, scene }: Pr
         <button
           type="button"
           onClick={playAll}
-          disabled={fallbackPlaying}
-          className="min-h-11 rounded-md bg-stone-800 px-4 sm:min-h-10 text-sm font-semibold text-white disabled:opacity-50 dark:bg-stone-200 dark:text-stone-900"
+          className="min-h-11 rounded-md bg-stone-800 px-4 sm:min-h-10 text-sm font-semibold text-white dark:bg-stone-200 dark:text-stone-900"
         >
-          {fallbackPlaying ? '…' : '▶ Gesamten Text anhören'}
+          {speaking === 'idle'
+            ? '▶ Gesamten Text anhören'
+            : t(speaking === 'playing' ? 'action.pause' : 'action.resume', uiLang)}
         </button>
         {narration ? (
           <span className="text-xs text-stone-500">{narration.style_id} · geprüfte Aufnahme</span>

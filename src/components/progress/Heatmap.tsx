@@ -47,11 +47,11 @@ const UI = {
 } as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 /** The day a square stands for, in the reader's language: "Mon, 3 November 2026". */
-function heatmapDateLabel(date: string, lang: ExplainLang): string {
+function heatmapDateLabel(date: string, lang: ExplainLang, month: 'long' | 'short'): string {
   return parseLocalDate(date).toLocaleDateString(EXPLAIN_LOCALE[lang], {
     weekday: 'short',
     day: 'numeric',
-    month: 'long',
+    month,
     year: 'numeric',
   });
 }
@@ -112,12 +112,12 @@ export function Heatmap({
   const cells = useRef(new Map<string, HTMLDivElement>());
   const tabStop = focused && past.includes(focused) ? focused : past[past.length - 1];
 
-  const label = (date: string) => {
+  const label = (date: string, month: 'long' | 'short' = 'long') => {
     const day = map.get(date);
     const counts = pick(lang, UI.dayCounts)
       .replace('{exercises}', String(day?.attempts ?? 0))
       .replace('{cards}', String(Math.max(day?.reviewed ?? 0, day?.cardReviews ?? 0)));
-    return `${heatmapDateLabel(date, lang)}: ${counts}`;
+    return `${heatmapDateLabel(date, lang, month)}: ${counts}`;
   };
 
   function move(e: KeyboardEvent<HTMLDivElement>, date: string) {
@@ -186,15 +186,17 @@ export function Heatmap({
           ))}
         </div>
       </div>
-      <div className="mt-1 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+      <div className="mt-1 flex flex-col gap-1">
+        {/* One line, there before a day is pointed at: the card keeps its height. The short month
+            is what lets the longest day fit a phone. */}
         <p
           aria-hidden="true"
-          className="min-h-4 min-w-0 text-xs text-stone-500 tabular-nums dark:text-stone-400"
+          className="h-4 truncate text-xs text-stone-500 tabular-nums dark:text-stone-400"
         >
-          {shown ? label(shown) : ''}
+          {shown ? label(shown, 'short') : ''}
         </p>
         {pages > 1 && (
-          <div className="flex shrink-0 items-center justify-between gap-1 text-xs text-stone-500 dark:text-stone-400">
+          <div className="flex items-center justify-between gap-1 text-xs text-stone-500 sm:self-end dark:text-stone-400">
             <button
               type="button"
               aria-label={pick(lang, UI.older)}

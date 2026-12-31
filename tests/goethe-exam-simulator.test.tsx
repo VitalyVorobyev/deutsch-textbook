@@ -210,10 +210,11 @@ afterAll(() => {
 });
 
 const openDemoSet = async (module: RegExp, mode: RegExp) => {
-  render(<GoetheExamSimulator />);
+  const view = render(<GoetheExamSimulator />);
   fireEvent.click(await screen.findByText('Demo Satz'));
   fireEvent.click(await screen.findByRole('button', { name: module }));
   fireEvent.click(await screen.findByRole('button', { name: mode }));
+  return view;
 };
 
 describe('absence', () => {
@@ -377,11 +378,59 @@ describe('Prüfungsmodus', () => {
     expect(screen.queryByRole('button', { name: 'Teil 1' })).toBeNull();
     expect(screen.queryByRole('group', { name: 'Sprungmarken' })).toBeNull();
 
+    const audio = container.querySelector('audio')!;
     fireEvent.click(screen.getByRole('button', { name: 'Abspielen' }));
-    const pause = await screen.findByRole('button', { name: 'Pause' });
-    fireEvent.click(pause);
+    fireEvent.play(audio);
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+    fireEvent.pause(audio);
     expect(screen.getByText(/Pause angehalten/)).toBeTruthy();
     // resuming continues; there is no control anywhere that starts the recording over
+    expect(screen.getByRole('button', { name: 'Fortsetzen' })).toBeTruthy();
+  });
+
+  test('a media key shows on the button, and cannot replay a finished recording', async () => {
+    serveManifest(true);
+    let pauses = 0;
+    HTMLMediaElement.prototype.pause = () => {
+      pauses++;
+    };
+    const { container } = await openDemoSet(/Hören · 20 Min/, /Prüfungsmodus · 20 Min/);
+    const audio = container.querySelector('audio')!;
+
+    fireEvent.play(audio);
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy();
+    fireEvent.pause(audio);
+    expect(screen.getByRole('button', { name: 'Fortsetzen' })).toBeTruthy();
+    fireEvent.play(audio);
+
+    // The end of playback as browsers report it: `pause` first, with `ended` already true.
+    Object.defineProperty(audio, 'ended', { value: true, configurable: true });
+    fireEvent.pause(audio);
+    expect(screen.getByRole('button', { name: 'Aufnahme beendet' })).toBeTruthy();
+    fireEvent.ended(audio);
+    Object.defineProperty(audio, 'ended', { value: false, configurable: true });
+    expect(pauses).toBe(0);
+
+    fireEvent.play(audio);
+    expect(pauses).toBe(1);
+    fireEvent.pause(audio);
+    expect(screen.getByRole('button', { name: 'Aufnahme beendet' })).toBeTruthy();
+  });
+
+  test('pausing before the first sound is not a broken recording', async () => {
+    serveManifest(true);
+    let refuse: (reason: Error) => void = () => {};
+    HTMLMediaElement.prototype.play = () =>
+      new Promise((_, reject) => {
+        refuse = reject;
+      });
+    const { container } = await openDemoSet(/Hören · 20 Min/, /Prüfungsmodus · 20 Min/);
+    const audio = container.querySelector('audio')!;
+    fireEvent.click(screen.getByRole('button', { name: 'Abspielen' }));
+    fireEvent.play(audio);
+    await act(async () => refuse(new DOMException('interrupted by pause()', 'AbortError')));
+    fireEvent.pause(audio);
+    expect(screen.queryByText(/lässt sich auf diesem Gerät nicht abspielen/)).toBeNull();
     expect(screen.getByRole('button', { name: 'Fortsetzen' })).toBeTruthy();
   });
 
