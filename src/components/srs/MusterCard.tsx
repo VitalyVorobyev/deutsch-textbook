@@ -6,10 +6,10 @@
  * meaning in the learner's languages — the frame, not a bare gloss, selects the answer. It never
  * shows the citation form or its gloss before the answer. An Umformung card shows its source German
  * above the frame and a Deklination card its phrase in the nominative; the gap of both is several
- * words long and is an input on a line of its own at the card's full width. Deklination and
- * Präposition cards say in one line what to type. The answer side shows the whole sentence with the
- * filling marked, the verdict, what was typed when it was wrong, the other correct fillings, then
- * the citation form with its gloss and the entry's note.
+ * words long and is an input on a line of its own at the card's full width. Umformung, Deklination
+ * and Präposition cards say what to type. The answer side shows the whole sentence with the filling
+ * marked, the verdict, the right filling and what was typed when it was wrong, the other correct
+ * fillings, then the citation form with its gloss and the entry's note.
  *
  * Like `FormenCard`, the component owns its input and verdict, never the schedule: it reports one
  * FSRS grade and its verdict through `onGrade`. Which frame it shows is the caller's
@@ -45,6 +45,7 @@ const KIND_LABEL: Record<MusterKind, string> = {
 
 /** What to type, for the kinds whose frame does not say it by itself. */
 const KIND_TASK: Partial<Record<MusterKind, StringKey>> = {
+  umformung: 'flashcards.taskUmformung',
   deklination: 'flashcards.taskDeklination',
   praeposition: 'flashcards.taskPraeposition',
 };
@@ -275,6 +276,11 @@ export default function MusterCard({ card, frameIndex, onGrade }: Props) {
         </p>
         {result && (
           <>
+            {!correct && (
+              <p data-right-filling className="mt-2 text-lg">
+                {t('flashcards.rightFilling', uiLang)} <strong lang="de">{result.filling}</strong>
+              </p>
+            )}
             {!correct && given !== '' && (
               <p className="mt-1 text-sm text-stone-400">
                 {t('flashcards.yourInput', uiLang)}{' '}

@@ -84,6 +84,22 @@ describe('MusterCard', () => {
     expect(onGrade).toHaveBeenCalledWith(Rating.Again, { kind: 'wrong' });
   });
 
+  test('wrong: the right filling has its own line, before the other right ones', () => {
+    const frame = { ...wartenAuf.muster!.frames[0]!, accept: ['auf unseren'] };
+    const card = { ...wartenAuf, muster: { ...wartenAuf.muster!, frames: [frame] } };
+    const { container } = render(<MusterCard card={card} frameIndex={0} onGrade={() => {}} />);
+    answer('auf dem');
+    const line = container.querySelector('[data-right-filling]')!;
+    expect(line.textContent).toBe('Richtig: auf den');
+    const also = screen.getByText('auf unseren').parentElement!;
+    expect(also.textContent).toBe('Auch richtig: auf unseren');
+    expect(line.compareDocumentPosition(also) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    cleanup();
+    const right = render(<MusterCard card={card} frameIndex={0} onGrade={() => {}} />);
+    answer('auf den');
+    expect(right.container.querySelector('[data-right-filling]')).toBeNull();
+  });
+
   test('a determiner twin is right, shown as "Auch richtig" beside the authored filling', () => {
     const onGrade = mock(() => {});
     const { container } = render(<MusterCard card={wartenAuf} frameIndex={0} onGrade={onGrade} />);
@@ -141,7 +157,7 @@ describe('MusterCard', () => {
     );
   });
 
-  test('umformung keeps its closing punctuation beside the gap; a Rektion card has no task line', () => {
+  test('umformung says its task and keeps its closing punctuation beside the gap; a Rektion card has no task line', () => {
     const clause = formCard('umformung', {
       from: 'Ich bin krank. Ich bleibe zu Hause.',
       de: 'Ich bleibe zu Hause, weil ___.',
@@ -149,8 +165,11 @@ describe('MusterCard', () => {
       en: 'I am staying at home because I am ill.',
       ru: 'Я остаюсь дома, потому что болею.',
     });
-    render(<MusterCard card={clause} frameIndex={0} onGrade={() => {}} />);
+    const { container } = render(<MusterCard card={clause} frameIndex={0} onGrade={() => {}} />);
     expect(screen.getByRole('textbox').parentElement!.textContent).toBe('.');
+    expect(container.textContent).toContain(
+      'Sag den oberen Text anders: Beende den Satz darunter.',
+    );
     cleanup();
     render(<MusterCard card={wartenAuf} frameIndex={0} onGrade={() => {}} />);
     expect(screen.getByRole('textbox').hasAttribute('aria-describedby')).toBe(false);

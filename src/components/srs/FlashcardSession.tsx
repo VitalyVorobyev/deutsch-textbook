@@ -25,7 +25,10 @@ import { cardMeaning, getDailyNewCardsFor, pick, retireCardInputMode } from '../
 import { cardPresentation } from '../../lib/card-presentation';
 import { WORD_ANCHOR, withBase } from '../../lib/url';
 import { t, type StringKey } from '../../lib/strings';
+import { fetchCorpus } from '../../lib/corpus-client';
+import { nearSynonym } from '../../lib/near-synonyms';
 import {
+  alsoCorrect,
   checkCardAnswer,
   diffExpected,
   GERMAN_INPUT_KEYS,
@@ -62,11 +65,22 @@ const UI = {
     de: 'Keine Karten fällig.',
   },
   remaining: { en: 'Remaining', ru: 'Осталось', uk: 'Залишилося', de: 'Noch übrig' },
+  nearSynonym: {
+    de: '„{word}“ hat eine ähnliche Übersetzung, aber hier ist ein anderes Wort gesucht.',
+    en: '“{word}” has a similar translation, but this card asks for a different word.',
+    ru: '«{word}» переводится похоже, но здесь нужно другое слово.',
+    uk: '«{word}» перекладається схоже, але тут потрібне інше слово.',
+  },
   reveal: { en: 'Reveal', ru: 'Показать', uk: 'Показати', de: 'Antwort zeigen' },
 } as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
 interface Props {
+  /** the cards this session plans from; with a `queue`, every card the page has. A typed word is
+      looked up here when it is wrong for its own card (`nearSynonym`) */
   cards: CardDef[];
+  /** the shared cards file (`corpusUrl('cards')`), for a page whose `cards` are one deck: fetched
+      at the first keystroke, for that lookup alone */
+  allCardsUrl?: string;
   /** when set, never-graded cards are limited to eligible decks (due cards
       always pass) — the per-deck page omits it, studying a deck is an opt-in */
   gate?: ReviewGate;
@@ -109,6 +123,7 @@ function verdictHint(v: AnswerVerdict, canonical: string, given: string): string
 
 export default function FlashcardSession({
   cards,
+  allCardsUrl,
   gate,
   queue: presetQueue,
   onFinished,
@@ -124,6 +139,9 @@ export default function FlashcardSession({
   const [revealed, setRevealed] = useState(false);
   const [typed, setTyped] = useState('');
   const [verdict, setVerdict] = useState<AnswerVerdict | null>(null);
+  // The near-synonym typed last on this showing; the card stays open and nothing is graded.
+  const [near, setNear] = useState<string | null>(null);
+  const allCards = useRef<CardDef[] | null>(null);
   const [stats, setStats] = useState<SessionStats>({ reviewed: 0, again: 0 });
   const inputRef = useRef<HTMLInputElement>(null);
   // timeStamp of the keydown that submitted the answer — the same native event
@@ -365,6 +383,7 @@ export default function FlashcardSession({
     setRevealed(false);
     setTyped('');
     setVerdict(null);
+    setNear(null);
     void gradeCardDurably(card.id, g, ts).then((written) => {
       // Adopt the state actually written (it may sit on top of a merged, newer
       // card) so a same-session regrade builds on truth. null = stalled: the
@@ -375,7 +394,29 @@ export default function FlashcardSession({
 
   function check() {
     if (!card) return;
-    setVerdict(checkCardAnswer(typed, card));
+    const result = checkCardAnswer(typed, card);
+    if (result.kind === 'wrong' && nearSynonym(typed, card, allCards.current ?? cards, lang)) {
+      // The text stays, selected: typing replaces it, and another Enter asks the same again. An
+      // emptied field would turn that Enter into giving up.
+      setNear(normalizeTyped(typed));
+      inputRef.current?.focus();
+      inputRef.current?.select();
+      return;
+    }
+    setNear(null);
+    setVerdict(result);
+  }
+
+  function type(value: string) {
+    setTyped(value);
+    if (!allCardsUrl || allCards.current) return;
+    // Until it arrives, and if it never does, the lookup has the deck's own cards.
+    fetchCorpus<CardDef[]>(allCardsUrl).then(
+      (all) => {
+        allCards.current = all;
+      },
+      () => {},
+    );
   }
 
   function insertChar(ch: string) {
@@ -383,7 +424,7 @@ export default function FlashcardSession({
     if (!el) return;
     const start = el.selectionStart ?? el.value.length;
     const end = el.selectionEnd ?? start;
-    setTyped(el.value.slice(0, start) + ch + el.value.slice(end));
+    type(el.value.slice(0, start) + ch + el.value.slice(end));
     requestAnimationFrame(() => {
       el.focus();
       el.setSelectionRange(start + 1, start + 1);
@@ -392,6 +433,8 @@ export default function FlashcardSession({
 
   const givenNorm = normalizeTyped(typed);
   const hint = verdict ? verdictHint(verdict, answerDe, givenNorm) : null;
+  const alternates = alsoCorrect(card);
+  const [beforeNear, afterNear] = pick(lang, UI.nearSynonym).split('{word}');
 
   // Back side only: on an x-de card the Lautschrift on the front would give the answer away.
   const backDetails = (
@@ -542,7 +585,7 @@ export default function FlashcardSession({
                   lang="de"
                   type="text"
                   value={typed}
-                  onChange={(e) => setTyped(e.target.value)}
+                  onChange={(e) => type(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault();
@@ -607,6 +650,13 @@ export default function FlashcardSession({
             {/* Mounted with the question: a live region that arrives with its text is not
                 announced. It says the verdict and the answer; the rest is read on request. */}
             <div role="status">
+              {near !== null && (
+                <p className="mt-4 text-center text-sm font-medium text-amber-700 dark:text-amber-400">
+                  {beforeNear}
+                  <span lang="de">{near}</span>
+                  {afterNear}
+                </p>
+              )}
               {typing && verdict && (
                 <>
                   <p
@@ -658,6 +708,12 @@ export default function FlashcardSession({
                     className="mt-2 text-sm font-medium text-amber-700 dark:text-amber-400"
                   >
                     {hint}
+                  </p>
+                )}
+                {alternates.length > 0 && (
+                  <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+                    {t('flashcards.alsoCorrect', uiLang)}{' '}
+                    <span lang="de">{alternates.join(' · ')}</span>
                   </p>
                 )}
               </>

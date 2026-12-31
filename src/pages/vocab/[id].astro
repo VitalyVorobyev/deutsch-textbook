@@ -5,6 +5,7 @@ import Chrome from '../../components/Chrome.astro';
 import { VocabWordTable } from '../../components/vocab/VocabMastery';
 import FlashcardSession from '../../components/srs/FlashcardSession';
 import { buildDeck, directionFamily, wordFieldContexts } from '../../lib/srs';
+import { corpusUrl } from '../../lib/corpus-payload';
 import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -19,6 +20,8 @@ const fields = await getCollection('wortfelder');
 const cards = buildDeck(data.id, data.entries, wordFieldContexts(fields.map((field) => field.data))).filter(
   (card) => directionFamily(card.dir) === 'vocab',
 );
+// The session looks a wrong answer up in the other decks too; it fetches them, the page names the file.
+const allCardsUrl = await corpusUrl('cards');
 ---
 
 <Base title={data.title_de}>
@@ -39,7 +42,7 @@ const cards = buildDeck(data.id, data.entries, wordFieldContexts(fields.map((fie
     </p>
   </header>
 
-  <FlashcardSession client:only="react" cards={cards} />
+  <FlashcardSession client:only="react" cards={cards} allCardsUrl={allCardsUrl} />
 
   <section class="mt-12">
     <h2 class="mb-4 text-2xl font-bold"><Chrome k="vocab.allWords" /></h2>
