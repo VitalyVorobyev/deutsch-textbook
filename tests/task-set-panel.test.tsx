@@ -97,6 +97,7 @@ afterEach(() => {
 /** Play the whole take once and let it end. */
 function playThrough() {
   fireEvent.click(screen.getByRole('button', { name: PLAY }));
+  fireEvent.play(document.querySelector('audio')!);
   fireEvent.ended(document.querySelector('audio')!);
 }
 
@@ -128,12 +129,13 @@ describe('a task set', () => {
     cleanup();
     render(<ExerciseSet setId="a2/wohnen-aufgabe" set={set} recording={script} />);
     fireEvent.click(screen.getByRole('button', { name: PLAY }));
+    const audio = document.querySelector('audio')!;
+    fireEvent.play(audio);
     expect(screen.getByText('1 / 2')).toBeTruthy();
-    const audio = document.querySelector('audio');
     fireEvent.click(screen.getByRole('button', { name: START }));
     // The same player, still playing: the item mounted beside it, not in place of it.
     expect(document.querySelector('audio')).toBe(audio);
-    expect(screen.getByRole('button', { name: '…' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '⏸\uFE0E Pause' })).toBeTruthy();
     expect(screen.getByText('1 / 2')).toBeTruthy();
   });
 

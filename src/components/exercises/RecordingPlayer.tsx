@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import type { ListeningCue } from '@da/schema';
-import { speakGermanSequence, ttsAvailable } from '../../lib/speech';
+import { speakGermanSequence, ttsAvailable, type SpeechSequence } from '../../lib/speech';
 import {
   bundlesAudio,
   listeningAudioUrl,
@@ -47,6 +48,13 @@ const UI = {
  */
 export const SLOW_RATE = 0.75;
 
+/** What the one button does next, by what the recording is doing now. */
+const PLAY_LABEL = {
+  idle: 'action.play',
+  playing: 'action.pause',
+  paused: 'action.resume',
+} as const;
+
 /** Browser-TTS rate when a script names none — the `audioSourceSchema` default. */
 const DEFAULT_TTS_RATE = 0.9;
 
@@ -90,6 +98,9 @@ export function usePlayBudgets(): {
   };
 }
 
+/** `paused` is a stop somewhere inside; a recording that ran to its end is `idle` again. */
+type Playback = 'idle' | 'playing' | 'paused';
+
 interface Props {
   script: RecordingScript;
   /** plays allowed before `revealed`; after it, listening is free */
@@ -126,17 +137,20 @@ export function RecordingPlayer({ script, maxReplays, revealed, lang, budget, ch
   const [ownPlays, setOwnPlays] = useState(0);
   const plays = budget?.plays ?? ownPlays;
   const setPlays = budget?.setPlays ?? setOwnPlays;
-  const [playing, setPlaying] = useState(false);
+  const [playback, setPlaybackState] = useState<Playback>('idle');
+  /** The same value for the media events, which can arrive before the render that follows one. */
+  const playbackRef = useRef<Playback>('idle');
   const [recordingFailed, setRecordingFailed] = useState(false);
   const [cues, setCues] = useState<readonly ListeningCue[] | null>(null);
-  const [seekableUrl, setSeekableUrl] = useState<string | null>(null);
+  /** The take read into memory, and whether the element plays from it yet. */
+  const [blobUrl, setBlobUrl] = useState<string | null>(null);
+  const [blobAdopted, setBlobAdopted] = useState(false);
   const [slow, setSlow] = useState(false);
   const [activeTurn, setActiveTurn] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const cancelRef = useRef<() => void>(() => {});
+  const speechRef = useRef<SpeechSequence | null>(null);
   /** Where a single-turn replay stops, in ms of the recording; null plays to the end. */
   const stopAtRef = useRef<number | null>(null);
-  const frameRef = useRef(0);
   /** The cues as the follow loop reads them: it runs across renders, so it reads a ref. */
   const cuesRef = useRef<readonly ListeningCue[] | null>(null);
   const turns = script.turns;
@@ -150,13 +164,19 @@ export function RecordingPlayer({ script, maxReplays, revealed, lang, budget, ch
   const recordingUrl = recordingFailed ? undefined : configuredUrl;
   const audioAvailable = recordingUrl !== undefined || ttsAvailable();
 
-  useEffect(
-    () => () => {
-      cancelRef.current();
-      cancelAnimationFrame(frameRef.current);
-    },
-    [],
-  );
+  function setPlayback(next: Playback) {
+    playbackRef.current = next;
+    setPlaybackState(next);
+  }
+
+  /** The recording is over: at its end, at the end of a single turn, or because it failed. */
+  function finishPlayback() {
+    stopAtRef.current = null;
+    setPlayback('idle');
+    setActiveTurn(null);
+  }
+
+  useEffect(() => () => speechRef.current?.cancel(), []);
 
   // The cues are wanted only once the task is answered, and only for a recording: before the
   // answer nothing about the task may change, and browser TTS speaks a turn without them.
@@ -180,7 +200,7 @@ export function RecordingPlayer({ script, maxReplays, revealed, lang, budget, ch
           .catch(() => null);
         if (audio && !controller.signal.aborted) {
           local = URL.createObjectURL(audio);
-          setSeekableUrl(local);
+          setBlobUrl(local);
         }
         cuesRef.current = body.cues;
         setCues(body.cues);
@@ -189,80 +209,139 @@ export function RecordingPlayer({ script, maxReplays, revealed, lang, budget, ch
     return () => {
       controller.abort();
       if (local) URL.revokeObjectURL(local);
+      setBlobUrl(null);
+      setBlobAdopted(false);
     };
   }, [cueUrl, recordingUrl, turns.length]);
+
+  // A changed source silences a playing element without a `pause` event and forgets the position
+  // of a paused one, so the blob waits until the recording is idle.
+  useEffect(() => {
+    if (blobUrl && playback === 'idle' && audioRef.current?.paused) setBlobAdopted(true);
+  }, [blobUrl, playback]);
+
+  // Track the recording's position while it is heard after the answer: highlight the turn, and
+  // end a one-turn replay.
+  useEffect(() => {
+    if (!revealed || playback !== 'playing') return;
+    let frame = requestAnimationFrame(function follow() {
+      const audio = audioRef.current;
+      if (!audio) return;
+      const ms = audio.currentTime * 1000;
+      if (stopAtRef.current !== null && ms >= stopAtRef.current) {
+        // Idle first: the `pause` event this causes arrives later and must not read as a pause.
+        finishPlayback();
+        audio.pause();
+        return;
+      }
+      if (cuesRef.current) setActiveTurn(turnAt(cuesRef.current, ms));
+      frame = requestAnimationFrame(follow);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [revealed, playback]);
 
   /** Before the answer a play is counted against the budget; after it, listening is free. */
   const capped = !revealed && plays >= maxReplays;
   const ttsRate = (script.rate ?? DEFAULT_TTS_RATE) * (revealed && slow ? SLOW_RATE : 1);
 
-  function stopFollowing() {
-    cancelAnimationFrame(frameRef.current);
-    stopAtRef.current = null;
-    setActiveTurn(null);
-  }
-
-  /** Track the recording's position: highlight the turn being heard, and end a one-turn replay. */
-  function follow() {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const ms = audio.currentTime * 1000;
-    if (stopAtRef.current !== null && ms >= stopAtRef.current) {
-      audio.pause();
-      setPlaying(false);
-      stopFollowing();
-      return;
-    }
-    if (cuesRef.current) setActiveTurn(turnAt(cuesRef.current, ms));
-    frameRef.current = requestAnimationFrame(follow);
-  }
-
-  function startRecording(fromMs: number, stopAt: number | null) {
+  /** Ask the element to play. Its `play` event, not this call, moves the player's state. */
+  function runRecording() {
     const audio = audioRef.current;
     if (!audio) return;
     audio.playbackRate = revealed && slow ? SLOW_RATE : 1;
     audio.preservesPitch = true;
-    audio.currentTime = fromMs / 1000;
-    stopAtRef.current = stopAt;
-    void Promise.resolve(audio.play()).catch(() => setPlaying(false));
-    if (revealed) {
-      cancelAnimationFrame(frameRef.current);
-      frameRef.current = requestAnimationFrame(follow);
-    }
+    // A refused play fires no `play` event, an interrupted one fires `pause`, a failed load
+    // `error`: the state is right without the promise.
+    void Promise.resolve(audio.play()).catch(() => undefined);
   }
 
-  function play() {
-    if (!audioAvailable || playing || capped) return;
-    if (!revealed) setPlays((n) => n + 1);
-    setPlaying(true);
-    if (recordingUrl) {
-      startRecording(0, null);
-    } else {
-      cancelRef.current = speakGermanSequence(
-        turns.map((turn) => turn.text),
-        { rate: ttsRate },
-        () => setPlaying(false),
-      );
+  function startRecording(fromMs: number, stopAt: number | null) {
+    if (!audioRef.current) return;
+    audioRef.current.currentTime = fromMs / 1000;
+    stopAtRef.current = stopAt;
+    runRecording();
+  }
+
+  /**
+   * The element started, whoever asked it to: this player, a media key or the system's controls.
+   * From idle that is a new play; from a pause it is the same one going on.
+   */
+  function onPlay() {
+    if (playbackRef.current === 'idle' && !revealed) {
+      if (capped) {
+        const audio = audioRef.current;
+        if (!audio) return;
+        audio.pause();
+        audio.currentTime = 0;
+        return;
+      }
+      setPlays((n) => n + 1);
+    }
+    setPlayback('playing');
+  }
+
+  /**
+   * `pause` also fires after this player's own stop, when it is idle already, and just before
+   * `ended`: there it is the end, not a pause to go on from.
+   */
+  function onPause() {
+    if (playbackRef.current !== 'playing') return;
+    if (audioRef.current?.ended) finishPlayback();
+    else setPlayback('paused');
+  }
+
+  function speak(texts: readonly string[]) {
+    speechRef.current?.cancel();
+    setPlayback('playing');
+    speechRef.current = speakGermanSequence(texts, { rate: ttsRate }, finishPlayback);
+  }
+
+  /** The one button: start from the beginning, pause, or go on where it stopped. */
+  function toggle() {
+    if (playback === 'playing') {
+      if (recordingUrl) {
+        audioRef.current?.pause();
+      } else {
+        speechRef.current?.pause();
+        setPlayback('paused');
+      }
+    } else if (playback === 'paused') {
+      if (recordingUrl) {
+        runRecording();
+      } else {
+        speechRef.current?.resume();
+        setPlayback('playing');
+      }
+    } else if (audioAvailable && !capped) {
+      if (recordingUrl) {
+        startRecording(0, null);
+      } else {
+        if (!revealed) setPlays((n) => n + 1);
+        speak(turns.map((turn) => turn.text));
+      }
     }
   }
 
   /** One line, alone — after the answer only, and never counted. */
   function replayTurn(index: number) {
-    if (!revealed || playing) return;
-    const cue = cues?.[index];
-    if (recordingUrl) {
-      if (!cue) return;
-      setPlaying(true);
+    if (!revealed || playback === 'playing') return;
+    if (!recordingUrl) {
+      speak([turns[index]!.text]);
       setActiveTurn(index);
-      startRecording(cue.start_ms, cue.end_ms);
       return;
     }
-    setPlaying(true);
+    const cue = cues?.[index];
+    if (!cue) return;
+    // From a pause the blob may still be waiting. The paused position is given up here, so it is
+    // adopted now, before the seek that needs it.
+    if (blobUrl && !blobAdopted) {
+      flushSync(() => {
+        setPlayback('idle');
+        setBlobAdopted(true);
+      });
+    }
     setActiveTurn(index);
-    cancelRef.current = speakGermanSequence([turns[index]!.text], { rate: ttsRate }, () => {
-      setPlaying(false);
-      setActiveTurn(null);
-    });
+    startRecording(cue.start_ms, cue.end_ms);
   }
 
   /** A line can be replayed alone when its voice can: a cued recording, or browser TTS. */
@@ -282,7 +361,7 @@ export function RecordingPlayer({ script, maxReplays, revealed, lang, budget, ch
             type="button"
             lang="de"
             aria-current={activeTurn === i ? 'true' : undefined}
-            disabled={playing && activeTurn !== i}
+            disabled={playback === 'playing' && activeTurn !== i}
             onClick={() => replayTurn(i)}
             className={`block w-full rounded px-2 py-1 text-left ${activeTurn === i ? 'bg-amber-100 dark:bg-amber-900/40' : 'hover:bg-stone-100 dark:hover:bg-stone-800'}`}
           >
@@ -306,15 +385,15 @@ export function RecordingPlayer({ script, maxReplays, revealed, lang, budget, ch
       {recordingUrl && (
         <audio
           ref={audioRef}
-          src={seekableUrl ?? recordingUrl}
-          onEnded={() => {
-            setPlaying(false);
-            stopFollowing();
-          }}
+          src={blobUrl && blobAdopted ? blobUrl : recordingUrl}
+          onPlay={onPlay}
+          onPause={onPause}
+          onEnded={finishPlayback}
           onError={() => {
-            // Give this replay back: the learner heard nothing, so it did not cost one.
-            setPlaying(false);
-            setPlays((n) => Math.max(0, n - 1));
+            // Give this play back: the learner heard nothing, so it did not cost one. A file that
+            // fails before anyone pressed play has cost none.
+            if (!revealed && playbackRef.current !== 'idle') setPlays((n) => Math.max(0, n - 1));
+            finishPlayback();
             setRecordingFailed(true);
           }}
         />
@@ -323,11 +402,11 @@ export function RecordingPlayer({ script, maxReplays, revealed, lang, budget, ch
         <div className="mb-4 flex items-center gap-3">
           <button
             type="button"
-            onClick={play}
-            disabled={playing || capped}
+            onClick={toggle}
+            disabled={playback === 'idle' && capped}
             className="min-h-11 rounded-md bg-stone-800 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40 dark:bg-stone-200 dark:text-stone-900 sm:min-h-0"
           >
-            {playing ? '…' : t('action.play', uiLang)}
+            {t(PLAY_LABEL[playback], uiLang)}
           </button>
           {revealed ? (
             <label className="flex items-center gap-2 text-sm text-stone-600 dark:text-stone-300">
