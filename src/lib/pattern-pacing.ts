@@ -38,7 +38,9 @@ export const PATTERN_FOCUS = {
   // preposition and case.
   rektionVerb: ['verb-praeposition', 'verb-kasus'],
   // The same at B1, where the frame inventory and the case each preposition brings is its own tag.
-  rektionVerbB1: ['verb-praeposition-b1', 'verb-kasus'],
+  // The notes on these cards say what the preposition means there, so the tag for choosing it by
+  // meaning (`praeposition-bedeutung`: *kämpfen um* / *für* / *gegen*) pulls them too.
+  rektionVerbB1: ['verb-praeposition-b1', 'praeposition-bedeutung', 'verb-kasus'],
   // A reflexive frame (*sich freuen auf*) is learned as one item with its *sich*.
   rektionReflexiv: ['reflexiv-praeposition'],
   // A bare-case object in the accusative (*jemanden fragen*): the case is the whole question.

@@ -126,6 +126,7 @@ export const focusIntroducedBy: Record<string, string> = {
   'adjektiv-nomen': 'arbeit-bewerbung',
   'nomen-verb-verbindung': 'arbeit-bewerbung',
   'verb-praeposition-b1': 'meinung-medien',
+  'praeposition-bedeutung': 'praepositionen-bedeutung',
   'da-weil': 'meinung-medien',
   'zweiteilige-konnektoren': 'meinung-medien',
   'passiv-bildung': 'konsum-umwelt',

@@ -303,6 +303,33 @@ items:
     key_tokens: ["Da", "ist"]
     explain: { en: 'Da gives a reason that both sides already know, and it usually opens the sentence. The verb goes to the end of the da-clause: Da das Thema bekannt ist. The main clause then begins with its verb: erkläre ich.', ru: 'Da вводит уже известную причину и обычно стоит в начале предложения, как «поскольку». Глагол уходит в конец придаточного: Da das Thema bekannt ist. Главная часть после него начинается с глагола: erkläre ich.', uk: 'Da вводить уже відому причину і зазвичай стоїть на початку речення, як «оскільки». Дієслово йде в кінець підрядного речення: Da das Thema bekannt ist. Головна частина після нього починається з дієслова: erkläre ich.', de: "„Da“ nennt einen Grund, den beide Seiten schon kennen, und steht meistens am Anfang. Im Nebensatz steht das Verb am Ende: „Da das Thema bekannt ist“. Der Hauptsatz beginnt dann mit dem Verb: „erkläre ich“. „Weil“ hat dieselbe Wortstellung, nennt aber oft einen neuen Grund." }
 
+  # --- praepositionen-bedeutung ---
+  - id: praepositionen-nummer-bitten
+    outcomes: [praeposition-waehlen]
+    type: translate
+    focus: praeposition-bedeutung
+    instruction: { en: "Use bitten, in the Perfekt.", ru: "Используйте bitten, в Perfekt.", uk: "Використайте bitten, у Perfekt.", de: "Verwende „bitten“, im Perfekt." }
+    prompt_en: "He asked me for my number."
+    prompt_ru: "Он попросил у меня мой номер."
+    prompt_uk: "Він попросив у мене мій номер."
+    answer: "Er hat mich um meine Nummer gebeten."
+    accept: ["Er bat mich um meine Nummer.", "Er hat mich um meine Telefonnummer gebeten.", "Er bat mich um meine Telefonnummer.", "Er hat mich um meine Handynummer gebeten.", "Er bat mich um meine Handynummer.", "Um meine Nummer hat er mich gebeten."]
+    key_tokens: ["um"]
+    explain: { en: 'He wants to get the number: bitten um. Um names what somebody wants to have. If he only wanted information, it would be fragen nach.', ru: 'Он хочет получить номер: bitten um. Um называет то, что человек хочет иметь. Если нужна только информация, говорят fragen nach.', uk: 'Він хоче отримати номер: bitten um. Um називає те, що людина хоче мати. Якщо потрібна лише інформація, кажуть fragen nach.', de: "Er will die Nummer bekommen: „bitten um“. „Um“ nennt, was jemand haben möchte. Wer nur etwas wissen will, „fragt nach“ etwas." }
+
+  - id: praepositionen-plaedieren
+    outcomes: [praeposition-erschliessen]
+    type: mc
+    focus: praeposition-bedeutung
+    prompt: "„Der Arzt plädiert für eine Operation.“ Was ist richtig?"
+    options:
+      - "Er findet eine Operation gefährlich."
+      - "Er findet eine Operation richtig."
+      - "Er hat gerade eine Operation gemacht."
+    correct: 1
+    translation: { en: "“The doctor plädiert für an operation.” Which is right?", ru: "«Врач plädiert für операцию». Что верно?", uk: "«Лікар plädiert für операцію». Що правильно?" }
+    explain: { en: 'You can guess the verb from für: the doctor supports the operation, as in für einen Plan stimmen. A danger would be vor: vor einer Operation warnen.', ru: 'О значении можно догадаться по für: врач поддерживает операцию, как в für einen Plan stimmen. Опасность была бы с vor: vor einer Operation warnen.', uk: 'Про значення можна здогадатися за für: лікар підтримує операцію, як у für einen Plan stimmen. Небезпека була б з vor: vor einer Operation warnen.', de: "„Für“ hilft dir: Der Arzt ist dafür, so wie bei „für einen Plan stimmen“. Bei einer Gefahr stünde „vor“: „vor einer Operation warnen“." }
+
   # --- konsum-umwelt ---
   - id: konsum-passiv-uebersetzen
     outcomes: [passiv-beschreiben]
