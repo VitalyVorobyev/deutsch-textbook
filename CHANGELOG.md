@@ -11,6 +11,8 @@ GitHub Release notes.
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-31
+
 ### Added
 
 - New B1 topic *Was Vorsilben bedeuten*: what *auf-, zu-, an-, aus-, ab-* and *ein-* tell you about
@@ -1785,6 +1787,7 @@ The A1 release. Version 0.1.0 shipped the desktop shell; almost the entire cours
 - FSRS flashcards with typed production, Lautschrift (IPA) and tap-to-hear audio.
 - Progress snapshots: export, and a non-destructive merge on import.
 
+[0.9.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.9.0
 [0.8.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.8.0
 [0.7.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.7.0
 [0.4.0]: https://github.com/VitalyVorobyev/deutsch-textbook/releases/tag/v0.4.0
