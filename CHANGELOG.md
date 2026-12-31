@@ -13,6 +13,11 @@ GitHub Release notes.
 
 ### Added
 
+- New B1 topic *Was die Präposition verrät*: what the preposition after a verb tends to mean, how to
+  choose between *um*, *für* and *gegen* or *auf* and *über*, and how to guess an unknown verb and
+  check the guess. With practice, a conversation at the bakery, a reading, writing and speaking, and
+  delayed checks. Mistakes here also bring back the matching pattern cards for verbs with a
+  preposition.
 - 20 new pattern cards for common combinations of verb and preposition, among them *hoffen auf*,
   *fragen nach*, *es geht um*, *arbeiten an* and *rechnen mit*. They are also in Referenz under Rektion.
 
