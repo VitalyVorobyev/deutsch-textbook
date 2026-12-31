@@ -554,7 +554,7 @@ export default function SessionFlow({ cards, sets, spine, nodes, deckLevels, doo
             <>
               <FlashcardSession
                 key={rounds.plan}
-                cards={plan.queue}
+                cards={cards}
                 queue={plan.queue}
                 onFinished={finishReview}
               />

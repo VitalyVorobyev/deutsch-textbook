@@ -84,6 +84,16 @@ export function checkCardAnswer(given: string, card: CardAnswerFields): AnswerVe
   return checkTypedAnswer(given, articledForm(card.de, card.gender), card.pos, card.accept);
 }
 
+/** "Auch richtig" on a vocabulary card: its accepted words, without the shown answer itself and
+    without the key it stands for (a noun without its article, a reflexive verb without `sich`). */
+export function alsoCorrect(card: CardAnswerFields): string[] {
+  const shown = normalizeTyped(shownAnswer(card));
+  return (card.accept ?? []).filter((alt) => {
+    const form = normalizeTyped(alt);
+    return form !== shown && form !== normalizeTyped(card.de) && `sich ${form}` !== shown;
+  });
+}
+
 /** Split a noun headword like "der Apfel" into article + noun, or null. */
 export function splitArticle(de: string): { article: string; noun: string } | null {
   const m = /^(der|die|das) (.+)$/.exec(de);

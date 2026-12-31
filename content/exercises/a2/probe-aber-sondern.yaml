@@ -18,6 +18,7 @@ items:
     key_tokens: ["nicht", "sondern", "Bahnhof"]
     explain: {en: 'You deny the café and name the right place instead: nicht im Café, sondern am Bahnhof. For such a correction after nicht German uses sondern, not aber.', ru: 'Кафе отрицается, и вместо него называется другое место: nicht im Café, sondern am Bahnhof. Русскому «не …, а …» соответствует sondern, а не aber.', uk: 'Кафе заперечується, і замість нього називається інше місце: nicht im Café, sondern am Bahnhof. Українському «не …, а …» відповідає sondern, а не aber.'}
   - id: variant-b
+    revision: 2
     outcomes: [einladen-zusagen-absagen]
     type: translate
     focus: aber-sondern
@@ -26,7 +27,13 @@ items:
     prompt_ru: "Нина придёт позже, но принесёт торт."
     prompt_uk: "Ніна прийде пізніше, але принесе торт."
     answer: "Nina kommt später, aber sie bringt einen Kuchen mit."
-    key_tokens: ["aber", "Kuchen", "mit"]
+    # Without mit the sentence is still correct; the contrast is what the tag grades.
+    accept:
+      - "Nina kommt später, aber sie bringt einen Kuchen."
+      - "Nina kommt später, bringt aber einen Kuchen mit."
+      - "Nina kommt später, sie bringt aber einen Kuchen mit."
+      - "Nina kommt später, aber bringt einen Kuchen mit."
+    key_tokens: ["aber"]
     explain: {en: 'Both things are true: Nina is coming later, and she is bringing a cake. Nothing is denied and corrected, so you need aber. Sondern is only possible after a negation.', ru: 'Верно и то и другое: Нина придёт позже и принесёт торт. Здесь ничего не отрицается и не исправляется, поэтому aber. Sondern возможно только после отрицания.', uk: 'Правда і те, і те: Ніна прийде пізніше і принесе торт. Тут нічого не заперечується і не виправляється, тому aber. Sondern можливе лише після заперечення.'}
   - id: variant-c
     outcomes: [einladen-zusagen-absagen]

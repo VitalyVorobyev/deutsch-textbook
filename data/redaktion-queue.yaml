@@ -2,7 +2,7 @@
 # Redaktion and by `bun run queue`; `waiting` says whose turn it is, and a resolved entry is
 # deleted.
 version: 1
-last_id: q-0059
+last_id: q-0085
 entries:
   - id: q-0009
     type: finding
@@ -25,18 +25,85 @@ entries:
       - from: claude
         at: 2026-12-12
         text: "iPad (Safari, landscape, dark): in /pruefung/a2 Übungssatz 1 Lesen the document card is cut off right under its title — no description, no image, no bottom border. Not reproduced in Playwright WebKit at 1180×820 (figure 759 px, fully painted). Suspect: the lg:sticky wrapper around DocumentStimulus after the mount-time scrollIntoView in UebungsSaetze. Needs the device: does it repaint after a scroll or rotation, and is it the home-screen app or a Safari tab?"
+  - id: q-0061
+    type: finding
+    target:
+      file: content/exercises/b1/drill-relativ-praeposition.yaml
+      item: uebersetzen-job-interessieren
+    waiting: owner
+    thread:
+      - from: owner
+        at: 2026-12-20
+        text: |-
+          is “ schon” really required here?
+
+          [app report · item b1/drill-relativ-praeposition:uebersetzen-job-interessieren (revision 1) · given: Das ist der Job, für den ich mich lange interessiere · on /session · lang ru · 2026-12-20]
+      - from: claude
+        at: 2026-12-31
+        text: "Yes, schon is needed: your interest still goes on, and lange alone does not say that. Seit Langem works without schon. The explanation now says this, and both forms are accepted."
+    report: 5486f9f2-a4c6-4ada-92d4-75325cdee19f
+  - id: q-0071
+    type: finding
+    target:
+      file: content/vocab/erste-schritte.yaml
+    waiting: owner
+    thread:
+      - from: owner
+        at: 2026-12-26
+        text: |-
+          would “цифра” be more precise translation?
+
+          [app report · remark · card erste-schritte::Zahl::x-de · given: die Zahl · on /ueben/karten/woerter · lang ru · 2026-12-26]
+      - from: claude
+        at: 2026-12-31
+        text: "No: «цифра» is die Ziffer, one sign from 0 to 9. Zahl is «число», so the card stays as it is."
+    report: 5ef3513a-5950-43a2-960c-2cfec57ceeba
+  - id: q-0085
+    type: finding
+    target:
+      file: content/vocab/essen-lebensmittel-b1.yaml
+    waiting: claude
+    thread:
+      - from: claude
+        at: 2026-12-31
+        text: The Soße card accepts Sauce without an article, and the card now prints it as another accepted answer. Check how accepted nouns are listed on other cards and show die Sauce.
 reports_filed:
   - 08f084ee-b23c-48aa-a4da-b32551994e0a
+  - 1517fac2-197f-4c64-b1db-13a082d97480
+  - 249d8613-b9de-4146-8027-e164dc519942
   - 2c76553a-2f5a-40b0-ad17-5c655bccc9e4
+  - 35b8da66-86ad-448a-b21c-f9efbea0805c
   - 413dc920-fa20-4d7e-bcf3-f0b7b5012cbd
+  - 432b0f78-0e4b-4e7a-b2bb-9087dc34be82
+  - 460836d4-cfe1-4632-8685-902f93958f85
   - 4a6d0e5c-cfd9-42c9-9e00-70fde437efce
   - 53083011-3462-49ed-8269-4639457437a6
+  - 5486f9f2-a4c6-4ada-92d4-75325cdee19f
   - 5a4f25e5-2cef-4bcf-bfab-b76ae376f9c6
+  - 5ebae48b-3635-46e3-843a-847c70768e8a
+  - 5ef3513a-5950-43a2-960c-2cfec57ceeba
+  - 6c2a3db4-ff52-4406-aac4-8d33e04f5de3
   - 6d33db8a-012e-4fc7-9f5f-59f4366d7bf4
+  - 6db11fd4-8320-4b81-b52e-fbcf892c9eb0
   - 7459bf00-e4ae-4186-a185-c4b957af363e
+  - 7cd3ce79-80f3-4db0-b7a5-8276b7dec57a
+  - 7ed47cd3-39ec-4c0b-99b1-ddf5e3e25d75
+  - 7f935c3c-7418-450e-8e3b-4bcfaf0bf0ed
   - 8059e828-4443-4d81-9178-053b27dd9ff1
+  - 8634b128-908d-4da0-a290-906c53ebd8be
+  - 8947e689-09a9-4b53-8411-0c39fbadcec1
+  - 8b31fbed-da7d-4f4d-bd45-aa924a2873f4
+  - 8c3f6289-281f-4f5d-8348-90d6f129d5b8
   - 951ee1da-a37b-4db2-be59-44fcaea03de2
   - a35de3d4-477d-4673-88f7-02a1adf13378
+  - b499daf5-9830-4d75-9228-94d20dd5e7c9
   - ba179165-7c46-4dd2-9d06-2df806eb7b68
+  - dcb93eaf-a08d-4e71-ba37-7e14571e83be
+  - dcfc5ece-b36d-4e83-b150-16758815dc90
+  - dd9db9b6-7ea9-482e-a9d6-a55f4cecacb5
   - e8f42ee4-f395-434e-a06d-02ca8726bcb3
+  - eab5632a-2307-42e8-a2cd-38c838d38bff
+  - ef0dd9ef-aef9-461d-b99f-43e5084bc624
   - f48f5e79-ff25-43a3-84e4-fdf4f4e4af5d
+  - f4b09f9a-c29e-4dd3-ad5c-527631a87880
+  - fcd39920-61b9-48d9-8340-11b28745a394

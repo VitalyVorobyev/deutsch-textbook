@@ -22,6 +22,7 @@ items:
     key_tokens: ["Welcher", "Termin", "passt"]
     explain: {en: 'Der Termin is the subject of passen, so it is in the nominative: der → welcher Termin. The person is in the dative: Ihnen.', ru: 'Der Termin — подлежащее при passen, поэтому Nominativ: der → welcher Termin. Человек стоит в Dativ: Ihnen.', uk: 'Der Termin — підмет при passen, тому Nominativ: der → welcher Termin. Людина стоїть у Dativ: Ihnen.'}
   - id: variant-b
+    revision: 2
     outcomes: [produkt-mit-welch-bestimmen]
     type: translate
     focus: interrogativartikel
@@ -30,7 +31,10 @@ items:
     prompt_ru: "Какие документы мне нужны?"
     prompt_uk: "Які документи мені потрібні?"
     answer: "Welche Dokumente brauche ich?"
-    key_tokens: ["Welche", "Dokumente", "brauche"]
+    # «документы» / «документи» are Unterlagen as much as Dokumente.
+    accept:
+      - "Welche Unterlagen brauche ich?"
+    key_tokens: ["Welche", "brauche"]
     explain: {en: 'Brauchen needs the accusative. In the plural it looks like the nominative: die Dokumente → welche Dokumente. The subject is ich.', ru: 'После brauchen стоит Akkusativ. Во множественном числе он совпадает с Nominativ: die Dokumente → welche Dokumente. Подлежащее здесь ich.', uk: 'Після brauchen стоїть Akkusativ. У множині він збігається з Nominativ: die Dokumente → welche Dokumente. Підмет тут ich.'}
   - id: variant-c
     outcomes: [produkt-mit-welch-bestimmen]

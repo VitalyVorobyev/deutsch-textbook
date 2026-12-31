@@ -12,10 +12,11 @@ arming:
   - a2/wohnen-umzug-richtungsadverbien-transfer::translate-balkon-hinauf
 items:
   - id: variant-a
+    revision: 2
     outcomes: [wo-wohin-position]
     type: translate
     focus: richtungsadverb-her-hin
-    instruction: {en: "The doctor is waiting inside the consulting room. Translate her request.", ru: "Врач ждёт в кабинете. Переведите её просьбу.", uk: "Лікарка чекає в кабінеті. Перекладіть її прохання."}
+    instruction: {en: "The doctor is waiting inside the consulting room. Translate her request. Use the full form with her- or hin-, not the short one.", ru: "Врач ждёт в кабинете. Переведите её просьбу. Напишите полную форму с her- или hin-, а не краткую.", uk: "Лікарка чекає в кабінеті. Перекладіть її прохання. Напишіть повну форму з her- або hin-, а не коротку."}
     prompt_en: "Please come in."
     prompt_ru: "Пожалуйста, войдите сюда."
     prompt_uk: "Будь ласка, зайдіть сюди."
@@ -24,26 +25,35 @@ items:
     key_tokens: ["kommen", "herein"]
     explain: {en: 'The doctor is in the room, and the patient should come in to her. Movement towards the speaker is her-, and "in" is -ein: herein.', ru: 'Врач находится в кабинете и приглашает пациента к себе. Движение к говорящему обозначает her-, внутрь — -ein: herein.', uk: 'Лікарка перебуває в кабінеті й запрошує пацієнта до себе. Рух до мовця позначає her-, усередину — -ein: herein.'}
   - id: variant-b
+    revision: 2
     outcomes: [wo-wohin-position]
     type: translate
     focus: richtungsadverb-her-hin
-    instruction: {en: "You remain upstairs and send the empty boxes downstairs. Translate.", ru: "Вы остаётесь наверху и отправляете пустые коробки вниз. Переведите.", uk: "Ви лишаєтеся нагорі й відправляєте порожні коробки вниз. Перекладіть."}
+    instruction: {en: "You remain upstairs and send the empty boxes downstairs. Translate. Use the full form with her- or hin-, not the short one.", ru: "Вы остаётесь наверху и отправляете пустые коробки вниз. Переведите. Напишите полную форму с her- или hin-, а не краткую.", uk: "Ви лишаєтеся нагорі й відправляєте порожні коробки вниз. Перекладіть. Напишіть повну форму з her- або hin-, а не коротку."}
     prompt_en: "Carry the empty boxes downstairs."
     prompt_ru: "Отнесите пустые коробки вниз."
     prompt_uk: "Віднесіть порожні коробки вниз."
     answer: "Tragt die leeren Kartons hinunter."
-    accept: ["Tragen Sie die leeren Kartons hinunter."]
-    key_tokens: ["Kartons", "hinunter"]
+    accept:
+      - "Tragen Sie die leeren Kartons hinunter."
+      - "Tragt die leeren Kisten hinunter."
+      - "Tragen Sie die leeren Kisten hinunter."
+      - "Bringt die leeren Kartons hinunter."
+      - "Bringen Sie die leeren Kartons hinunter."
+      - "Bringt die leeren Kisten hinunter."
+      - "Bringen Sie die leeren Kisten hinunter."
+    key_tokens: ["hinunter"]
     explain: {en: 'You stay upstairs, and the boxes go down, away from you. Movement away from the speaker is hin-, and "down" is -unter: hinunter.', ru: 'Вы остаётесь наверху, а коробки несут вниз, от вас. Движение от говорящего обозначает hin-, вниз — -unter: hinunter.', uk: 'Ви залишаєтеся нагорі, а коробки несуть униз, від вас. Рух від мовця позначає hin-, униз — -unter: hinunter.'}
   - id: variant-c
+    revision: 2
     outcomes: [wo-wohin-position]
     type: translate
     focus: richtungsadverb-her-hin
-    instruction: {en: "You stand in the courtyard and call to a child at the open window above. Translate.", ru: "Вы стоите во дворе и зовёте ребёнка у открытого окна наверху. Переведите.", uk: "Ви стоїте у дворі й кличете дитину біля відчиненого вікна нагорі. Перекладіть."}
+    instruction: {en: "You stand in the courtyard and call to a child at the open window above. Translate. Use the full form with her- or hin-, not the short one.", ru: "Вы стоите во дворе и зовёте ребёнка у открытого окна наверху. Переведите. Напишите полную форму с her- или hin-, а не краткую.", uk: "Ви стоїте у дворі й кличете дитину біля відчиненого вікна нагорі. Перекладіть. Напишіть повну форму з her- або hin-, а не коротку."}
     prompt_en: "Please come down here to me."
     prompt_ru: "Пожалуйста, спустись сюда ко мне."
     prompt_uk: "Будь ласка, спустися сюди до мене."
     answer: "Komm bitte zu mir herunter."
-    accept: ["Bitte komm zu mir herunter."]
+    accept: ["Bitte komm zu mir herunter.", "Komm bitte herunter zu mir."]
     key_tokens: ["komm", "herunter"]
     explain: {en: 'You are standing below, and the child should come down to you. Movement towards the speaker is her-, and "down" is -unter: herunter.', ru: 'Вы стоите внизу, а ребёнок должен спуститься к вам. Движение к говорящему обозначает her-, вниз — -unter: herunter.', uk: 'Ви стоїте внизу, а дитина має спуститися до вас. Рух до мовця позначає her-, униз — -unter: herunter.'}

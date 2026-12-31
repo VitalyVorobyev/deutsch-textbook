@@ -253,16 +253,25 @@ export function pickSecond(
 }
 
 /**
- * Compose a flashcard meaning side without repeating the same clarification in
- * both visible languages. Full English remains the standalone/fallback prompt;
+ * The halves of a flashcard's meaning side, English first, without repeating the same
+ * clarification in both visible languages. Full English remains the standalone/fallback prompt;
  * compact English is used only when a selected RU/UK half is actually present.
  */
-export function cardMeaning(
-  lang: ExplainLang,
-  text: { en: string; enCompact?: string; ru: string; uk?: string },
-): string {
+export function meaningHalves(lang: ExplainLang, text: MeaningText): string[] {
   const second = pickSecond(lang, { ru: text.ru, uk: text.uk });
-  return second ? `${text.enCompact ?? text.en} · ${second}` : text.en;
+  return second ? [text.enCompact ?? text.en, second] : [text.en];
+}
+
+/** A flashcard's meaning side as one line. */
+export function cardMeaning(lang: ExplainLang, text: MeaningText): string {
+  return meaningHalves(lang, text).join(' · ');
+}
+
+interface MeaningText {
+  en: string;
+  enCompact?: string;
+  ru: string;
+  uk?: string;
 }
 
 /**

@@ -85,6 +85,7 @@ items:
       de: "Nach „sich freuen auf“ steht der Akkusativ, und „die Reise“ ist feminin: „auf die“. Bei „die“ allein fehlt die Präposition, und im Deutschen kann sie nicht am Satzende stehen. „Auf der“ ist der falsche Kasus, nämlich der Dativ."
 
   - id: uebersetzen-job-interessieren
+    revision: 2
     outcomes: [relativsatz-praezisieren]
     type: translate
     focus: relativ-praeposition
@@ -98,15 +99,20 @@ items:
     prompt_uk: "Це та робота, якою я давно цікавлюся."
     answer: "Das ist der Job, für den ich mich schon lange interessiere."
     accept:
-      # schon lange and seit Langem both carry 'for a long time'.
+      # schon lange and seit Langem both say 'for a long time' of something that goes on;
+      # lange without schon does not.
       - "Das ist der Job, für den ich mich seit Langem interessiere."
       - "Das ist der Job, für den ich mich seit langem interessiere."
+      - "Das ist der Job, für den ich mich schon seit Langem interessiere."
+      - "Das ist der Job, für den ich mich schon seit langem interessiere."
+      - "Das ist der Job, für den ich mich seit langer Zeit interessiere."
+      - "Das ist der Job, für den ich mich schon seit langer Zeit interessiere."
     key_tokens: ["für", "den"]
     explain:
-      en: 'The verb is sich interessieren für. Für is always followed by the Akkusativ, and der Job is masculine: für den. The preposition comes at the beginning of the relative clause, and interessiere at the end.'
-      ru: 'Глагол sich interessieren употребляется с für. После für всегда Akkusativ, а der Job — мужского рода: für den. По-русски «которой интересуюсь» предлога нет, в немецком он обязателен и стоит в начале придаточного.'
-      uk: 'Дієслово sich interessieren вживається з für. Після für завжди Akkusativ, а der Job — чоловічого роду: für den. В українському «якою цікавлюся» прийменника немає, у німецькій він обов''язковий і стоїть на початку підрядного речення.'
-      de: "Das Verb heißt „sich interessieren für“. Nach „für“ steht immer der Akkusativ, und „der Job“ ist maskulin: „für den“. Die Präposition steht am Anfang des Relativsatzes und „interessiere“ am Ende."
+      en: 'The verb is sich interessieren für. Für is always followed by the Akkusativ, and der Job is masculine: für den. The preposition comes at the beginning of the relative clause, and interessiere at the end. Your interest still goes on, so German needs schon lange or seit Langem; lange alone is not enough.'
+      ru: 'Глагол sich interessieren употребляется с für. После für всегда Akkusativ, а der Job — мужского рода: für den. По-русски «которой интересуюсь» предлога нет, в немецком он обязателен и стоит в начале придаточного. Интерес продолжается до сих пор, поэтому нужно schon lange или seit Langem; одного lange здесь мало.'
+      uk: 'Дієслово sich interessieren вживається з für. Після für завжди Akkusativ, а der Job — чоловічого роду: für den. В українському «якою цікавлюся» прийменника немає, у німецькій він обов''язковий і стоїть на початку підрядного речення. Інтерес триває досі, тому потрібне schon lange або seit Langem; самого lange тут замало.'
+      de: "Das Verb heißt „sich interessieren für“. Nach „für“ steht immer der Akkusativ, und „der Job“ ist maskulin: „für den“. Die Präposition steht am Anfang des Relativsatzes und „interessiere“ am Ende. Das Interesse dauert noch an, deshalb braucht der Satz „schon lange“ oder „seit Langem“; „lange“ allein reicht nicht."
 
   - id: uebersetzen-freund-warten
     outcomes: [relativsatz-praezisieren]

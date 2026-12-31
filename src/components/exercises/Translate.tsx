@@ -17,6 +17,7 @@ import { pick } from '../../lib/prefs';
 import { t } from '../../lib/strings';
 import { useUiLang } from '../hooks';
 import { evaluateFocusEvidence } from '../../lib/evidence';
+import { showsTrainedPointHeld } from '../../lib/trained-point';
 import { ActionRow, Feedback, Instruction, type ItemProps } from './shared';
 
 type TranslateItem = z.infer<typeof translateItemSchema>;
@@ -46,6 +47,12 @@ const UI = {
     ru: 'Вы написали: ',
     uk: 'Ви написали: ',
     de: 'Du hast geschrieben: ',
+  },
+  trainedPointHeld: {
+    en: 'What you are practising here is right. The mistake is in the marked words.',
+    ru: 'То, что вы здесь тренируете, написано верно. Ошибка в выделенных словах.',
+    uk: 'Те, що ви тут тренуєте, написано правильно. Помилка у виділених словах.',
+    de: 'Was du hier übst, ist richtig. Der Fehler steckt in den markierten Wörtern.',
   },
 } as const satisfies Record<string, { en: string; ru: string; uk: string; de: string }>;
 
@@ -262,6 +269,12 @@ export function Translate({
         onNext={onNext}
         nextLabel={nextLabel}
       />
+      {/* Neither the red of the miss nor the green of a pass: the answer stays wrong. */}
+      {checked && showsTrainedPointHeld(value, item) && (
+        <p className="mt-4 border-l-4 border-amber-500 pl-3 text-sm font-medium">
+          {pick(lang, UI.trainedPointHeld)}
+        </p>
+      )}
       {checked && (
         <Feedback
           correct={isCorrect}

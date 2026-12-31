@@ -271,6 +271,13 @@ export const STRINGS = {
     ru: 'Вставьте предлог и артикль, если он есть.',
     uk: 'Вставте прийменник і артикль, якщо він є.',
   },
+  'flashcards.taskUmformung': {
+    de: 'Sag den oberen Text anders: Beende den Satz darunter. Schreib nur, was fehlt.',
+    en: 'Say the upper text in a different way: finish the sentence below it. Type only the missing part.',
+    ru: 'Скажите верхнюю фразу по-другому: закончите предложение под ней. Впишите только то, чего не хватает.',
+    uk: 'Скажіть верхню фразу інакше: закінчіть речення під нею. Впишіть лише те, чого бракує.',
+  },
+  'flashcards.rightFilling': { de: 'Richtig:', en: 'Correct:', ru: 'Верно:', uk: 'Правильно:' },
   'flashcards.alsoCorrect': {
     de: 'Auch richtig:',
     en: 'Also correct:',

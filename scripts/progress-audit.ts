@@ -13,6 +13,7 @@
  *   bun run progress:audit --profile vitaly --item a2/perfekt-haben-sein:uebersetzen-pizza
  *   bun run progress:audit --profile vitaly --project 2026-08-02
  *   bun run progress:audit --profile vitaly --lapses
+ *   bun run progress:audit --profile vitaly --rejections --since 2026-07-01
  *
  * A snapshot holding Leben-in-Deutschland answers (v8, ADR 0009) gets one more section at the
  * end. That trainer keeps its own store key, so nothing above it counts a LiD answer.
@@ -21,7 +22,15 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import YAML from 'yaml';
-import { fillCloze, normalizeTranslation } from '@da/grading/cloze';
+import {
+  answerMatches,
+  clozeGapHeads,
+  clozeGaps,
+  dictationMatches,
+  fillCloze,
+  normalizeTranslation,
+  parseCloze,
+} from '@da/grading/cloze';
 import { evaluateFocusEvidence } from '@da/grading/evidence';
 import {
   closestTranslationCandidate,
@@ -47,6 +56,7 @@ import {
 } from '../src/lib/probes';
 import type { Attempt } from '../src/lib/store';
 import { cardIdFamily } from '../src/lib/srs';
+import { acceptedCellAnswers, type TableCellLike } from '../src/lib/table';
 
 const DAY = 86_400_000;
 const RECENT_DAYS = 30;
@@ -139,8 +149,15 @@ export interface ExerciseItem {
   prompt_uk?: string;
   answer?: string;
   accept?: string[];
-  /** a cloze item's gapped text */
+  /** a cloze item's gapped text, or the sentence a `listen` item speaks */
   text?: string;
+  instruction?: AuthoredHalves;
+  /** shown under a cloze while it is answered; under a dictation only once it is checked */
+  translation?: AuthoredHalves;
+  /** a table's own heading, column headers and rows */
+  title?: string;
+  columns?: string[];
+  rows?: Array<{ label: string; cells: TableCellLike[] }>;
   focus?: string;
   key_tokens?: string[];
   /** As written in the YAML: an omitted list is absent here, not the schema's `[]`. */
@@ -162,6 +179,11 @@ export interface PromptHalves {
   en?: string;
   ru?: string;
   uk?: string;
+}
+
+/** An instruction or translation, which may also have a German-medium half. */
+export interface AuthoredHalves extends PromptHalves {
+  de?: string;
 }
 
 /**
@@ -215,6 +237,57 @@ export interface GradingCandidate {
   keyTokens: string[];
   focus?: string;
   rejected: RejectedRendering[];
+}
+
+/** The item types whose answer is typed German and logged whole in `given`. */
+export const REJECTION_TYPES = ['translate', 'cloze', 'table', 'listen'] as const;
+export type RejectionType = (typeof REJECTION_TYPES)[number];
+
+/** One gap or cell of a multi-part answer that today's grader rejects. */
+export interface FailedPart {
+  part: string;
+  given: string;
+  /** the authored forms of that part */
+  expected: string[];
+}
+
+/** One distinct answer (`normalizeTranslation`) the learner typed and the grader rejected. */
+export interface UnreviewedRejection {
+  given: string;
+  count: number;
+  latestAt: string;
+  /**
+   * Older item revisions among the attempts, ascending. When `regraded` is false every attempt
+   * answered one of them, so nothing here says what today's item would make of the answer.
+   */
+  oldRevisions: number[];
+  regraded: boolean;
+  /** which parts failed; absent for a one-part item and for an answer that is not regraded */
+  failedParts?: FailedPart[];
+  /** the parts logged with the latest attempt, where it carries them */
+  loggedParts?: { correct: number; total: number };
+}
+
+export interface UnreviewedItem {
+  ref: string;
+  item: CatalogItem;
+  rejected: UnreviewedRejection[];
+}
+
+/**
+ * Rejected typed answers with no ruling that the grading-review queue never shows. Report only:
+ * nothing else in the audit reads it.
+ */
+export interface UnreviewedRejections {
+  /** lower bound on the attempts counted, ISO date */
+  since?: string;
+  byType: Array<{ type: RejectionType; distinct: number; attempts: number }>;
+  /** distinct answers left out because today's grader accepts them, whatever the queue holds */
+  acceptedToday: number;
+  /** attempts left out because no item of that type has their id any more */
+  unresolved: number;
+  /** present only when asked for (`--rejections`): the list is far longer than the rest */
+  items?: UnreviewedItem[];
 }
 
 export interface ItemDetail {
@@ -318,6 +391,7 @@ export interface ProgressAudit {
     /** decisions matching no logged rendering (content or normalization moved on) */
     orphaned: number;
   };
+  unreviewedRejections: UnreviewedRejections;
   focusSignals: FocusSignal[];
   feedback: AuditSnapshot['feedback'];
   /** present only when the snapshot holds LiD answers */
@@ -389,6 +463,11 @@ export interface AuditOptions {
    * question that actually matters: can the gate be read when it is due?
    */
   projectTo?: number;
+  /**
+   * List the answers of `unreviewedRejections`, not only their counts. `since` (epoch ms) leaves
+   * earlier attempts out of that report, and of nothing else.
+   */
+  rejections?: { since?: number };
 }
 
 const itemRef = (setId: string, itemId: string) => `${setId}:${itemId}`;
@@ -834,6 +913,147 @@ function gradingReview(
     matchable.has(decisionKey(decision.item, decision.given)),
   ).length;
   return { candidates, excluded, refocused, ruled, undecided, orphaned: decisions.length - ruled };
+}
+
+/**
+ * A cloze or table answer's parts as today's item grades them — the calls `Cloze.tsx` and
+ * `TableFill.tsx` make, on the parts they logged joined by ` / `. `undefined` when the logged
+ * answer does not split into the item's parts, so it cannot be told which one failed.
+ */
+function gradeParts(
+  item: CatalogItem,
+  given: string,
+): Array<FailedPart & { ok: boolean }> | undefined {
+  const typed = given.split(' / ');
+  const parts: Array<{ part: string; expected: string[]; ok: (answer: string) => boolean }> = [];
+  if (item.type === 'cloze' && item.text) {
+    const heads = clozeGapHeads(item.text);
+    clozeGaps(item.text).forEach((answers, gap) =>
+      parts.push({
+        part: `gap ${gap + 1}`,
+        expected: answers,
+        ok: (answer) => answerMatches(answer, answers, { sentenceHead: heads[gap] }),
+      }),
+    );
+  } else if (item.type === 'table') {
+    for (const row of item.rows ?? [])
+      row.cells.forEach((cell, c) => {
+        if (cell.given) return;
+        parts.push({
+          part: `${row.label} · ${item.columns?.[c] ?? c + 1}`,
+          expected: [cell.answer, ...(cell.accept ?? [])],
+          ok: (answer) => answerMatches(answer, acceptedCellAnswers(row.cells, c, row.label)),
+        });
+      });
+  }
+  if (!parts.length || parts.length !== typed.length) return undefined;
+  return parts.map(({ part, expected, ok }, index) => ({
+    part,
+    given: typed[index]!,
+    expected,
+    ok: ok(typed[index]!),
+  }));
+}
+
+function acceptedToday(item: CatalogItem, given: string): boolean {
+  if (item.type === 'translate')
+    return !!item.answer && gradeTranslation(given, currentSpec(item)).kind !== 'wrong';
+  if (item.type === 'listen')
+    return !!item.text && dictationMatches(given, [item.text, ...(item.accept ?? [])]);
+  return gradeParts(item, given)?.every((part) => part.ok) ?? false;
+}
+
+/**
+ * The rejected answers nobody has ruled on and `gradingReview` never queues: every `cloze`,
+ * `table` and `listen` miss, a first-time `translate` rendering charged to the item's own focus,
+ * and any answer to an older revision. Reads the queue's result and changes nothing in it.
+ */
+function unreviewedRejections(
+  attempts: AuditAttempt[],
+  catalog: Map<string, CatalogItem>,
+  decisions: GradingDecision[],
+  queue: GradingCandidate[],
+  list: AuditOptions['rejections'],
+): UnreviewedRejections {
+  const since = list?.since;
+  const settled = new Set(decisions.map((decision) => decisionKey(decision.item, decision.given)));
+  const queued = new Set(
+    queue.flatMap(({ ref, rejected }) => rejected.map((row) => decisionKey(ref, row.given))),
+  );
+  const types: readonly string[] = REJECTION_TYPES;
+  let unresolved = 0;
+  const groups = new Map<string, { ref: string; item: CatalogItem; attempts: AuditAttempt[] }>();
+  for (const attempt of attempts) {
+    if (attempt.correct || !types.includes(attempt.itemType)) continue;
+    if (!isVerifiedEvidence(attempt) || isPretestAttempt(attempt)) continue;
+    if (since !== undefined && attempt.ts < since) continue;
+    const ref = itemRef(attempt.setId, attempt.itemId);
+    const item = catalog.get(ref);
+    if (item?.type !== attempt.itemType) {
+      unresolved += 1;
+      continue;
+    }
+    const key = decisionKey(ref, attempt.given);
+    if (settled.has(key)) continue;
+    const group = groups.get(key) ?? { ref, item, attempts: [] };
+    group.attempts.push(attempt);
+    groups.set(key, group);
+  }
+
+  let accepted = 0;
+  const items = new Map<string, UnreviewedItem>();
+  for (const [key, { ref, item, attempts: rows }] of groups) {
+    // Attempts arrive in time order. An answer given to both an old and the current revision is
+    // read through its current attempts: those answered today's question.
+    const current = rows.filter((row) => !revisionKnownMismatch(row, item));
+    const latest = (current.length ? current : rows).at(-1)!;
+    if (current.length && acceptedToday(item, latest.given)) {
+      accepted += 1;
+      continue;
+    }
+    if (queued.has(key)) continue;
+    const old = rows.filter((row) => revisionKnownMismatch(row, item));
+    const parts = current.length ? gradeParts(item, latest.given) : undefined;
+    const entry = items.get(ref) ?? { ref, item, rejected: [] };
+    entry.rejected.push({
+      given: latest.given,
+      count: rows.length,
+      latestAt: iso(rows.at(-1)!.ts),
+      oldRevisions: [...new Set(old.map((row) => row.itemRevision!))].sort((a, b) => a - b),
+      regraded: current.length > 0,
+      ...(parts
+        ? { failedParts: parts.filter((part) => !part.ok).map(({ ok: _ok, ...part }) => part) }
+        : {}),
+      ...(latest.correctParts !== undefined && latest.totalParts !== undefined
+        ? { loggedParts: { correct: latest.correctParts, total: latest.totalParts } }
+        : {}),
+    });
+    items.set(ref, entry);
+  }
+
+  const listed = [...items.values()];
+  for (const entry of listed)
+    entry.rejected.sort(
+      (a, b) => b.latestAt.localeCompare(a.latestAt) || a.given.localeCompare(b.given),
+    );
+  listed.sort(
+    (a, b) =>
+      b.rejected[0]!.latestAt.localeCompare(a.rejected[0]!.latestAt) || a.ref.localeCompare(b.ref),
+  );
+  return {
+    ...(since === undefined ? {} : { since: iso(since).slice(0, 10) }),
+    byType: REJECTION_TYPES.map((type) => {
+      const own = listed.filter(({ item }) => item.type === type).flatMap((row) => row.rejected);
+      return {
+        type,
+        distinct: own.length,
+        attempts: own.reduce((sum, row) => sum + row.count, 0),
+      };
+    }),
+    acceptedToday: accepted,
+    unresolved,
+    ...(list ? { items: listed } : {}),
+  };
 }
 
 function focusSignals(
@@ -1625,6 +1845,13 @@ export function buildAudit(snapshot: AuditSnapshot, options: AuditOptions): Prog
       undecided: review.undecided,
       orphaned: review.orphaned,
     },
+    unreviewedRejections: unreviewedRejections(
+      attempts,
+      options.catalog,
+      options.decisions ?? [],
+      review.candidates,
+      options.rejections,
+    ),
     // An item missing from the catalog resolves to `undefined`, not 1 — unknown is never a
     // mismatch, and `?? 1` here would retire every pre-`revision` attempt on a deleted item.
     focusSignals: focusSignals(
@@ -1666,12 +1893,14 @@ const md = (value: unknown) =>
  * label, so an unlabelled prompt can never be mistaken for "the prompt".
  */
 const promptLines = (prompts: PromptHalves): string[] => {
-  const present = (['en', 'ru', 'uk'] as const)
-    .map((lang) => [lang, prompts[lang]] as const)
-    .filter(([, text]) => text);
-  if (!present.length) return ['Prompt: —'];
-  return present.map(([lang, text]) => `Prompt (${lang}): ${md(text)}`);
+  const lines = halfLines('Prompt', prompts);
+  return lines.length ? lines : ['Prompt: —'];
 };
+
+const halfLines = (label: string, halves: AuthoredHalves = {}): string[] =>
+  (['en', 'ru', 'uk', 'de'] as const)
+    .filter((lang) => halves[lang])
+    .map((lang) => `${label} (${lang}): ${md(halves[lang])}`);
 
 function performanceTable(rows: PerformanceRow[]): string[] {
   return [
@@ -1913,6 +2142,116 @@ function lapseReviewSection(
   ];
 }
 
+/** The one line the default report spends on them. */
+function rejectionLine(report: UnreviewedRejections): string {
+  return (
+    `Unruled rejections outside the review queue${report.since ? ` since ${report.since}` : ''}: ` +
+    `${report.byType.reduce((sum, row) => sum + row.distinct, 0)} distinct answer(s) — ` +
+    `${report.byType.map((row) => `${row.type} ${row.distinct}`).join(', ')}; ` +
+    `${report.acceptedToday} more accepted by today's grader. \`--rejections\` lists them.`
+  );
+}
+
+/** What the learner had on screen, or heard, before answering, and the key it was graded with. */
+function rejectionTask(item: CatalogItem): string[] {
+  const forms = (accepted: readonly string[]) => accepted.map(md).join(' / ');
+  const accepted = `Accepted: ${item.accept?.length ? forms(item.accept) : '—'}`;
+  const instruction = halfLines('Instruction', item.instruction);
+  switch (item.type) {
+    case 'cloze':
+      return [
+        ...instruction,
+        `Text: ${md(
+          parseCloze(item.text ?? '')
+            .map((part) => (part.type === 'text' ? part.value : '___'))
+            .join(''),
+        )}`,
+        ...halfLines('Translation', item.translation),
+        ...clozeGaps(item.text ?? '').map((answers, gap) => `Gap ${gap + 1}: ${forms(answers)}`),
+      ];
+    case 'table':
+      return [
+        ...instruction,
+        ...(item.title ? [`Title: ${md(item.title)}`] : []),
+        `Columns: ${forms(item.columns ?? [])}`,
+        // Asked cells are bold, with every authored form; the others were filled in on the page.
+        ...(item.rows ?? []).map(
+          (row) =>
+            `Row ${md(row.label)}: ` +
+            row.cells
+              .map((cell) =>
+                cell.given
+                  ? md(cell.answer)
+                  : `**${forms([cell.answer, ...(cell.accept ?? [])])}**`,
+              )
+              .join(' · '),
+        ),
+      ];
+    case 'listen':
+      return [...instruction, 'Prompt: the answer, spoken', `Answer: ${md(item.text)}`, accepted];
+    default:
+      return [
+        ...instruction,
+        ...promptLines(promptHalves(item)),
+        `Answer: ${md(item.answer)}`,
+        accepted,
+      ];
+  }
+}
+
+function rejectionRow(row: UnreviewedRejection, item: CatalogItem): string {
+  const logged = row.loggedParts
+    ? `; ${row.loggedParts.correct} of ${row.loggedParts.total} parts were right when logged`
+    : '';
+  const failed = row.failedParts
+    ? row.failedParts
+        .map(({ part, given, expected }) => `${part}: ${given} (key: ${expected.join(' / ')})`)
+        .join('; ')
+    : item.type === 'cloze' || item.type === 'table'
+      ? `unknown${logged}`
+      : '—';
+  const now = `the item is now at revision ${item.revision ?? 1}`;
+  const revision = !row.oldRevisions.length
+    ? '—'
+    : row.regraded
+      ? `also given to revision ${row.oldRevisions.join(', ')}; ${now}`
+      : `**changed**: answered revision ${row.oldRevisions.join(', ')}, ${now}; not regraded`;
+  return `| ${md(row.given)} | ${row.count} | ${row.latestAt} | ${md(failed)} | ${revision} |`;
+}
+
+/** The full list, printed only behind `--rejections`: like the lapse rows, it is a work-list. */
+function rejectionSection(report: UnreviewedRejections): string[] {
+  if (!report.items) return [];
+  return [
+    '## Rejected answers outside the review queue',
+    '',
+    'Every distinct typed answer that was rejected, has no ruling in `data/grading-decisions.yaml` ' +
+      'and is not in the queue above, newest first. Most are real errors; being listed says only ' +
+      'that nobody has looked. Pretests and unverified evidence are left out' +
+      (report.since ? `, as is every attempt before ${report.since}.` : '.'),
+    '',
+    '| Type | Distinct answers | Attempts |',
+    '| --- | ---: | ---: |',
+    ...report.byType.map((row) => `| ${row.type} | ${row.distinct} | ${row.attempts} |`),
+    '',
+    `Not listed: ${report.acceptedToday} distinct answer(s) today's grader accepts, and ` +
+      `${report.unresolved} attempt(s) whose item no longer exists.`,
+    '',
+    ...report.items.flatMap(({ ref, item, rejected }) => [
+      `### \`${ref}\` — ${item.type}`,
+      '',
+      ...rejectionTask(item),
+      `Focus / key tokens: ${md(item.focus ?? '—')} / ` +
+        `${(item.key_tokens ?? []).map(md).join(', ') || '—'}`,
+      '',
+      '| Rejected answer | Count | Latest | Failed part | Revision |',
+      '| --- | ---: | --- | --- | --- |',
+      ...rejected.map((row) => rejectionRow(row, item)),
+      '',
+    ]),
+  ];
+}
+
 /** Formen cards apart from vocabulary: they are card evidence of a different skill (ADR 0029). */
 function formenSection(formen: FormenSummary): string[] {
   if (!formen.graded) return ['Formen cards: none graded yet.', ''];
@@ -1978,6 +2317,7 @@ export function renderMarkdown(audit: ProgressAudit, showLapses = false): string
       (audit.gradingDecisions.orphaned
         ? `; ${audit.gradingDecisions.orphaned} ruling(s) match no logged rendering (orphaned).`
         : '.'),
+    rejectionLine(audit.unreviewedRejections),
     `Revision metadata: ${audit.counts.revisionKnown}/${audit.counts.attempts} attempts known; ` +
       `${audit.counts.revisionMismatch} known mismatch(es) preserved without regrading.`,
     `Open writing: ${audit.counts.writingRevisions} structured revision(s), ` +
@@ -2071,6 +2411,7 @@ export function renderMarkdown(audit: ProgressAudit, showLapses = false): string
       '',
     );
   }
+  out.push(...rejectionSection(audit.unreviewedRejections));
   out.push(
     '## Focus signals',
     '',
@@ -2131,6 +2472,8 @@ interface CliArgs {
   project?: string;
   json: boolean;
   lapses: boolean;
+  rejections: boolean;
+  since?: string;
   pull: boolean;
 }
 
@@ -2149,6 +2492,8 @@ function cliArgs(argv: string[]): CliArgs {
     project: value('--project'),
     json: argv.includes('--json'),
     lapses: argv.includes('--lapses'),
+    rejections: argv.includes('--rejections'),
+    since: value('--since'),
     pull: argv.includes('--pull'),
   };
 }
@@ -2183,34 +2528,39 @@ function pullFirst(profile: string | undefined): void {
 }
 
 /**
- * `--project` date → end-of-day epoch ms, rejecting a date that does not exist.
+ * `--project` or `--since` date → epoch ms at `time` that day (UTC), rejecting a date that does
+ * not exist.
  *
  * `Date.parse` alone is not enough, and the failure is silent rather than loud:
  * `2026-02-30T23:59:59Z` does not throw, it **rolls over** to 2026-03-02, and
  * `2026-02-29` in a non-leap year rolls to 2026-03-01 (measured, not assumed — the ISO
  * branch of the spec should return NaN, but V8's fallback parser normalizes instead). The
- * whole section is a projection *to a named date*, so a typo would publish reachability
- * figures for a horizon nobody asked about.
+ * readability section is a projection *to a named date* and the rejection list starts *at* one,
+ * so a typo would publish figures for a date nobody asked about.
  *
  * The round-trip is the check: reformat what was parsed and require it to equal the input.
  */
-function parseProjectDate(value: string): number {
+function parseDate(flag: string, value: string, time: string): number {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) throw new Error(`Invalid --project "${value}"; expected YYYY-MM-DD`);
-  const ts = Date.parse(`${value}T23:59:59Z`);
-  if (!Number.isFinite(ts)) throw new Error(`Invalid --project "${value}"; expected YYYY-MM-DD`);
+  if (!match) throw new Error(`Invalid ${flag} "${value}"; expected YYYY-MM-DD`);
+  const ts = Date.parse(`${value}T${time}Z`);
+  if (!Number.isFinite(ts)) throw new Error(`Invalid ${flag} "${value}"; expected YYYY-MM-DD`);
   if (iso(ts).slice(0, 10) !== value)
     throw new Error(
-      `Invalid --project "${value}": no such date (it would roll over to ${iso(ts).slice(0, 10)})`,
+      `Invalid ${flag} "${value}": no such date (it would roll over to ${iso(ts).slice(0, 10)})`,
     );
   return ts;
 }
 
 export function run(argv = process.argv.slice(2), root = process.cwd()): string {
   const args = cliArgs(argv);
+  // Alone it would change the default report's count while every other figure ignored it.
+  if (args.since !== undefined && !args.rejections)
+    throw new Error('--since bounds the --rejections list; pass both.');
   const snapshotPath = resolveSnapshotPath(root, args.profile, args.snapshot);
   const snapshot = readSnapshot(snapshotPath);
-  const projectTo = args.project === undefined ? undefined : parseProjectDate(args.project);
+  const projectTo =
+    args.project === undefined ? undefined : parseDate('--project', args.project, '23:59:59');
   const audit = buildAudit(snapshot, {
     snapshotPath: relative(root, snapshotPath) || snapshotPath,
     catalog: loadExerciseCatalog(root),
@@ -2220,6 +2570,12 @@ export function run(argv = process.argv.slice(2), root = process.cwd()): string 
     itemRef: args.item,
     musterKinds: loadMusterKinds(root),
     projectTo,
+    rejections: args.rejections
+      ? {
+          since:
+            args.since === undefined ? undefined : parseDate('--since', args.since, '00:00:00'),
+        }
+      : undefined,
   });
   return args.json ? `${JSON.stringify(audit, null, 2)}\n` : renderMarkdown(audit, args.lapses);
 }

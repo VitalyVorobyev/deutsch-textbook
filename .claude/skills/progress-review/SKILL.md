@@ -28,6 +28,7 @@ this skill is the procedure that gets you to them with clean inputs.
   `--date`). It refuses to shrink an existing file and parks the smaller state in a sibling
   `*.conflict-*.json`; investigate that rather than deleting it.
 - `--item <set-id>:<item-id>` for focused evidence on one item — prompts, answers, every attempt.
+- `--rejections [--since <YYYY-MM-DD>]` for every rejected typed answer (`translate`, `cloze`, `table`, `listen`) that has no ruling and never enters the queue, grouped by item, newest first.
 - `--json` only when piping into another tool, never for reading.
 
 ## 2. Triage instrument-first

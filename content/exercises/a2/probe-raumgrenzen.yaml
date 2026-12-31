@@ -11,15 +11,22 @@ arming:
   - a2/wohnen-umzug-raumgrenzen-transfer::translate-bahnhof-herum
 items:
   - id: variant-a
+    revision: 2
     outcomes: [wohnung-beschreiben]
     type: translate
     focus: raumgrenze-pfad
-    instruction: {en: "Translate into German.", ru: "Переведите на немецкий.", uk: "Перекладіть німецькою."}
+    instruction: {en: "Translate into German. Use the genitive.", ru: "Переведите на немецкий. Используйте Genitiv.", uk: "Перекладіть німецькою. Використайте Genitiv."}
     prompt_en: "The campsite is outside the village."
     prompt_ru: "Кемпинг находится за пределами деревни."
     prompt_uk: "Кемпінг розташований за межами села."
     answer: "Der Campingplatz liegt außerhalb des Dorfes."
-    key_tokens: ["Campingplatz", "außerhalb", "des", "Dorfes"]
+    accept:
+      - "Der Campingplatz liegt außerhalb des Dorfs."
+      - "Der Campingplatz befindet sich außerhalb des Dorfes."
+      - "Der Campingplatz befindet sich außerhalb des Dorfs."
+      - "Der Campingplatz ist außerhalb des Dorfes."
+      - "Der Campingplatz ist außerhalb des Dorfs."
+    key_tokens: ["außerhalb", "des", "Dorfes", "Dorfs"]
     explain: {en: 'außerhalb ("outside") is followed by the genitive. Das Dorf is neuter: außerhalb des Dorfes.', ru: 'После außerhalb («за пределами») стоит Genitiv. Das Dorf — средний род: außerhalb des Dorfes.', uk: 'Після außerhalb («за межами») стоїть Genitiv. Das Dorf — середній рід: außerhalb des Dorfes.'}
   - id: variant-b
     outcomes: [wohnung-beschreiben]

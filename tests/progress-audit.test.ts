@@ -1553,3 +1553,325 @@ describe('Leben in Deutschland section', () => {
     ).toThrow('LiD');
   });
 });
+
+describe('unreviewed rejections (--rejections)', () => {
+  const items: CatalogItem[] = [
+    {
+      setId: 'a2/x',
+      id: 'satz',
+      type: 'translate',
+      revision: 2,
+      instruction: { en: 'Use the Perfekt.', ru: 'Используйте Perfekt.' },
+      prompt_en: 'We swam in the lake.',
+      prompt_ru: 'Мы купались в озере.',
+      answer: 'Wir sind im See geschwommen.',
+      accept: ['Im See sind wir geschwommen.'],
+      key_tokens: ['sind', 'geschwommen'],
+      focus: 'haben-sein',
+    },
+    {
+      setId: 'a2/x',
+      id: 'luecke',
+      type: 'cloze',
+      instruction: { en: 'Fill in both gaps.', ru: 'Заполните оба пропуска.' },
+      text: '{{Wenn}} es regnet, nehme ich {{den|einen}} Bus.',
+      translation: {
+        en: 'When it rains I take the bus.',
+        ru: 'Когда идёт дождь, я еду автобусом.',
+      },
+      focus: 'als-wenn',
+    },
+    {
+      setId: 'a2/x',
+      id: 'tabelle',
+      type: 'table',
+      title: 'Imperativ',
+      columns: ['du', 'ihr'],
+      rows: [
+        { label: 'gehen', cells: [{ answer: 'geh', accept: ['gehe'] }, { answer: 'geht' }] },
+        { label: 'kommen', cells: [{ answer: 'komm', given: true }, { answer: 'kommt' }] },
+      ],
+    },
+    {
+      setId: 'a2/x',
+      id: 'diktat',
+      type: 'listen',
+      text: 'Der Zug hält hier.',
+      translation: { en: 'The train stops here.', ru: 'Поезд останавливается здесь.' },
+    },
+  ];
+  const wrong = (
+    itemId: string,
+    itemType: string,
+    given: string,
+    over: Partial<AuditAttempt> = {},
+  ): AuditAttempt => ({
+    setId: 'a2/x',
+    itemId,
+    itemType,
+    correct: false,
+    given,
+    ts: ts(10),
+    itemRevision: itemId === 'satz' ? 2 : 1,
+    ...over,
+  });
+  const audited = (
+    attempts: AuditAttempt[],
+    options: Partial<Parameters<typeof buildAudit>[1]> = {},
+  ) =>
+    buildAudit(snapshot({ attempts }), {
+      snapshotPath: 'snapshot.json',
+      catalog: catalog(...items),
+      now: ts(13),
+      rejections: {},
+      ...options,
+    });
+  const listed = (audit: ReturnType<typeof buildAudit>) =>
+    audit.unreviewedRejections.items!.flatMap(({ ref, rejected }) =>
+      rejected.map((row) => `${ref.split(':')[1]}: ${row.given}`),
+    );
+  const count = (audit: ReturnType<typeof buildAudit>, type: string) =>
+    audit.unreviewedRejections.byType.find((row) => row.type === type)!;
+
+  // Charged to the item's own focus and given once: the one translate miss with no queue reason.
+  const FIRST_TIME = 'Wir haben im See geschwommen.';
+
+  test('lists all four typed types, including the translate miss the queue skips', () => {
+    const audit = audited([
+      wrong('satz', 'translate', FIRST_TIME),
+      wrong('luecke', 'cloze', 'Als / den'),
+      wrong('tabelle', 'table', 'gehst / geht / kommt'),
+      wrong('diktat', 'listen', 'Der Zug helt hier'),
+      wrong('satz', 'order', 'typed nowhere'),
+    ]);
+    expect(audit.gradingCandidates).toEqual([]);
+    expect(listed(audit).sort()).toEqual([
+      'diktat: Der Zug helt hier',
+      'luecke: Als / den',
+      'satz: Wir haben im See geschwommen.',
+      'tabelle: gehst / geht / kommt',
+    ]);
+  });
+
+  test('leaves a rendering the review queue already shows to the queue', () => {
+    const audit = audited([
+      wrong('satz', 'translate', FIRST_TIME),
+      wrong('satz', 'translate', FIRST_TIME, { ts: ts(11) }),
+    ]);
+    expect(audit.gradingCandidates[0]?.rejected[0]?.count).toBe(2);
+    expect(listed(audit)).toEqual([]);
+  });
+
+  test('groups one answer whatever its spacing and closing full stop, newest item first', () => {
+    const audit = audited([
+      wrong('diktat', 'listen', 'Der Zug helt hier', { ts: ts(8) }),
+      wrong('diktat', 'listen', 'Der  Zug helt hier.', { ts: ts(9) }),
+      wrong('luecke', 'cloze', 'Als / den'),
+    ]);
+    expect(listed(audit)).toEqual(['luecke: Als / den', 'diktat: Der  Zug helt hier.']);
+    expect(audit.unreviewedRejections.items![1]!.rejected[0]).toMatchObject({
+      count: 2,
+      latestAt: new Date(ts(9)).toISOString(),
+    });
+    expect(count(audit, 'listen')).toEqual({ type: 'listen', distinct: 1, attempts: 2 });
+  });
+
+  test('drops an answer already ruled, whatever the ruling and the item type', () => {
+    const attempts = [
+      wrong('satz', 'translate', FIRST_TIME),
+      wrong('luecke', 'cloze', 'Als / den'),
+      wrong('luecke', 'cloze', 'Wenn / dem'),
+    ];
+    const audit = audited(attempts, {
+      decisions: [
+        {
+          item: 'a2/x:satz',
+          given: 'Wir haben im See geschwommen',
+          decision: 'confirm',
+          note: 'schwimmen with sein',
+          decidedAt: '2026-07-11',
+        },
+        {
+          item: 'a2/x:luecke',
+          given: 'Als / den',
+          decision: 'constrain',
+          note: 'an invented ruling',
+          decidedAt: '2026-07-11',
+        },
+      ],
+    });
+    expect(listed(audit)).toEqual(['luecke: Wenn / dem']);
+  });
+
+  test("counts apart what today's grader accepts, by the rule of each type", () => {
+    const audit = audited([
+      // An accepted word order, a sentence-head capital, an authored cell form, no punctuation.
+      wrong('satz', 'translate', 'Im See sind wir geschwommen'),
+      wrong('luecke', 'cloze', 'wenn / einen'),
+      wrong('tabelle', 'table', 'gehe / geht / kommt'),
+      wrong('diktat', 'listen', 'Der Zug hält hier'),
+      wrong('diktat', 'listen', 'der Zug hält hier'),
+    ]);
+    expect(audit.unreviewedRejections.acceptedToday).toBe(4);
+    expect(listed(audit)).toEqual(['diktat: der Zug hält hier']);
+  });
+
+  test('leaves out pretests, unverified evidence and correct answers, and counts lost items', () => {
+    const audit = audited(
+      [
+        wrong('luecke', 'cloze', 'Als / den', { setId: 'a2/x-pretest' }),
+        wrong('luecke', 'cloze', 'Als / dem', { evidence: 'practice' }),
+        wrong('luecke', 'cloze', 'Wenn / den', { correct: true }),
+        wrong('geloescht', 'cloze', 'Als / das'),
+      ],
+      { catalog: catalog(...items, { ...items[1]!, setId: 'a2/x-pretest' }) },
+    );
+    expect(listed(audit)).toEqual([]);
+    expect(audit.unreviewedRejections.acceptedToday).toBe(0);
+    expect(audit.unreviewedRejections.unresolved).toBe(1);
+  });
+
+  test('marks an answer to a changed revision and never regrades it', () => {
+    const audit = audited([
+      // Today's item accepts this one; revision 1 did not, and only its reader can say why.
+      wrong('satz', 'translate', 'Im See sind wir geschwommen.', { itemRevision: 1 }),
+      wrong('luecke', 'cloze', 'Als / den', { itemRevision: 3, correctParts: 1, totalParts: 2 }),
+    ]);
+    expect(audit.unreviewedRejections.acceptedToday).toBe(0);
+    const rows = audit.unreviewedRejections.items!.flatMap((item) => item.rejected);
+    expect(rows.map((row) => [row.regraded, row.oldRevisions, row.failedParts])).toEqual([
+      [false, [3], undefined],
+      [false, [1], undefined],
+    ]);
+    const report = renderMarkdown(audit);
+    expect(report).toContain('answered revision 1, the item is now at revision 2; not regraded');
+    expect(report).toContain('unknown; 1 of 2 parts were right when logged');
+  });
+
+  test('reads an answer to both an old and the current revision through the current one', () => {
+    const audit = audited([
+      wrong('luecke', 'cloze', 'Als / den', { ts: ts(9) }),
+      // The later attempt is the old one: its logged parts belong to another question.
+      wrong('luecke', 'cloze', 'Als / den', {
+        itemRevision: 3,
+        ts: ts(11),
+        correctParts: 0,
+        totalParts: 2,
+      }),
+    ]);
+    expect(audit.unreviewedRejections.items![0]!.rejected).toEqual([
+      {
+        given: 'Als / den',
+        count: 2,
+        latestAt: new Date(ts(11)).toISOString(),
+        oldRevisions: [3],
+        regraded: true,
+        failedParts: [{ part: 'gap 1', given: 'Als', expected: ['Wenn'] }],
+      },
+    ]);
+  });
+
+  test('names the failed cell, and says unknown when the answer does not split into the parts', () => {
+    const audit = audited([
+      wrong('tabelle', 'table', 'geh / gehst / kommt', { ts: ts(11) }),
+      wrong('tabelle', 'table', 'geh, gehst, kommt'),
+    ]);
+    const [cells, unsplit] = audit.unreviewedRejections.items![0]!.rejected;
+    expect(cells!.failedParts).toEqual([
+      { part: 'gehen · ihr', given: 'gehst', expected: ['geht'] },
+    ]);
+    expect(unsplit!.failedParts).toBeUndefined();
+  });
+
+  test('prints what the learner saw and the key, and not what appeared only afterwards', () => {
+    const report = renderMarkdown(
+      audited([
+        wrong('satz', 'translate', FIRST_TIME),
+        wrong('luecke', 'cloze', 'Als / den'),
+        wrong('tabelle', 'table', 'gehst / geht / kommt'),
+        wrong('diktat', 'listen', 'Der Zug helt hier'),
+      ]),
+    );
+    for (const line of [
+      'Instruction (ru): Используйте Perfekt.',
+      'Prompt (en): We swam in the lake.',
+      'Prompt (ru): Мы купались в озере.',
+      'Answer: Wir sind im See geschwommen.',
+      'Accepted: Im See sind wir geschwommen.',
+      'Text: ___ es regnet, nehme ich ___ Bus.',
+      'Translation (ru): Когда идёт дождь, я еду автобусом.',
+      'Gap 2: den / einen',
+      'Row gehen: **geh / gehe** · **geht**',
+      'Row kommen: komm · **kommt**',
+      'Answer: Der Zug hält hier.',
+    ])
+      expect(report).toContain(`\n${line}\n`);
+    expect(report).toContain('gap 1: Als (key: Wenn)');
+    // A dictation shows its translation only once it is checked.
+    expect(report).not.toContain('The train stops here.');
+  });
+
+  test('since bounds this report and nothing else', () => {
+    const attempts = [
+      wrong('luecke', 'cloze', 'Als / den', { ts: ts(8), focus: 'als-wenn' }),
+      wrong('luecke', 'cloze', 'Als / dem', { ts: ts(12), focus: 'als-wenn' }),
+    ];
+    const { unreviewedRejections: all, ...rest } = audited(attempts);
+    const { unreviewedRejections: recent, ...restSince } = audited(attempts, {
+      rejections: { since: ts(9) },
+    });
+    expect(all.byType.find((row) => row.type === 'cloze')!.distinct).toBe(2);
+    expect(recent.items!.flatMap((item) => item.rejected.map((row) => row.given))).toEqual([
+      'Als / dem',
+    ]);
+    expect(rest.focusSignals[0]!.attempts).toBe(2);
+    expect(restSince).toEqual(rest);
+  });
+
+  test('the default report spends one line on them, split by type', () => {
+    const audit = audited(
+      [wrong('satz', 'translate', FIRST_TIME), wrong('luecke', 'cloze', 'Als / den')],
+      { rejections: undefined },
+    );
+    expect(audit.unreviewedRejections.items).toBeUndefined();
+    const report = renderMarkdown(audit);
+    expect(report).toContain(
+      'Unruled rejections outside the review queue: 2 distinct answer(s) — ' +
+        'translate 1, cloze 1, table 0, listen 0; 0 more accepted',
+    );
+    expect(report).not.toContain('Als / den');
+  });
+
+  test('the flags reach the report, and --since is refused alone or with an impossible date', () => {
+    const root = tempRoot();
+    mkdirSync(join(root, 'progress', 'p'), { recursive: true });
+    mkdirSync(join(root, 'content', 'exercises', 'a2'), { recursive: true });
+    mkdirSync(join(root, 'content', 'reading'), { recursive: true });
+    writeFileSync(
+      join(root, 'content', 'exercises', 'a2', 'x.yaml'),
+      JSON.stringify({ topic: 'x', items: [items[1]] }),
+    );
+    writeFileSync(
+      join(root, 'progress', 'p', '2026-07-13.json'),
+      JSON.stringify(
+        snapshot({
+          attempts: [
+            // Midnight UTC on the named day is inside the bound; the second before is not.
+            wrong('luecke', 'cloze', 'Als / den', { ts: Date.UTC(2026, 6, 9) }),
+            wrong('luecke', 'cloze', 'Als / dem', { ts: Date.UTC(2026, 6, 9) - 1000 }),
+          ],
+        }),
+      ),
+    );
+    const flags = (...extra: string[]) => run(['--profile', 'p', ...extra], root);
+    expect(flags()).not.toContain('Als / den');
+    expect(flags('--rejections')).toContain('Als / dem');
+    const since = flags('--rejections', '--since', '2026-07-09');
+    expect(since).toContain('Als / den');
+    expect(since).not.toContain('Als / dem');
+    expect(() => flags('--since', '2026-07-09')).toThrow('pass both');
+    expect(() => flags('--rejections', '--since', '2026-02-30')).toThrow(
+      'Invalid --since "2026-02-30": no such date',
+    );
+  });
+});

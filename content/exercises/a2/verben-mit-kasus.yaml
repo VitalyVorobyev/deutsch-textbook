@@ -127,7 +127,7 @@ items:
       uk: 'Після sich freuen auf завжди стоїть Akkusativ: das Wochenende → auf das Wochenende. Auf dem — це Dativ. Auf den — теж Akkusativ, але чоловічого роду.'
 
   - id: uebersetzen-bahnhof-zug
-    revision: 2
+    revision: 3
     outcomes: [verbchunk-nennen]
     type: translate
     focus: verb-kasus
@@ -147,6 +147,8 @@ items:
       # the verdict on an item whose competence is the warten-auf chunk.
       - "Ich warte am Bahnhof auf den Zug."
       - "Am Bahnhof warte ich auf den Zug."
+      - "Ich warte auf den Zug auf dem Bahnhof."
+      - "Ich warte auf den Zug am Bahnhof."
     # Only the chunk's article is pinned: the place phrase is not fixed by the prompts, so a
     # dative slip there belongs to wo-wohin, not to verb-kasus.
     key_tokens: ["den"]

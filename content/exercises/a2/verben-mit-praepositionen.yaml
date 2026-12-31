@@ -169,11 +169,12 @@ items:
     correct: 0
     explain: { en: 'The sentence needs a word for "before that": vorher. Davon and darüber go with verbs that need von or über, and kaufen needs neither. You may also read zuvor in formal texts. It means the same, but in conversation say vorher.', ru: 'Здесь нужно слово «до этого»: vorher. Davon и darüber употребляются с глаголами, которые требуют von или über, а kaufen — не такой глагол. В официальных текстах встречается и zuvor. Значение то же, но в разговоре говорите vorher.', uk: 'Тут потрібне слово «перед тим»: vorher. Davon і darüber вживаються з дієсловами, які вимагають von або über, а kaufen — не таке дієслово. В офіційних текстах трапляється і zuvor. Значення те саме, але в розмові кажіть vorher.' }
   - id: cloze-zeitfolge
+    revision: 2
     type: cloze
     outcomes: [da-wort-sache]
     focus: da-wo-woerter
     # Three gaps, two kinds of word: the item earns its `da-wort-sache` outcome because the
     # learner must decide *which* slot takes a da-word and which take a time word.
     instruction: { en: "One gap needs a da-word, two need a time word.", ru: 'В один пропуск нужно da-слово, в два других — слова, которые указывают на время.', uk: 'В один пропуск потрібне da-слово, у два інші — слова, які вказують на час.' }
-    text: "Am Sonntag gehen wir ins Konzert. Ich freue mich schon {{darauf}}. {{Vorher}} essen wir zusammen. {{Danach}} fahren wir nach Hause."
+    text: "Am Sonntag gehen wir ins Konzert. Ich freue mich schon {{darauf}}. {{Vorher|Zuvor|Zuerst|Davor}} essen wir zusammen. {{Danach|Dann}} fahren wir nach Hause."
     explain: { en: 'Sich freuen needs auf, so "to it" about the concert is darauf. Vorher ("before that") and danach ("after that") say in what order things happen.', ru: 'Sich freuen требует предлога auf, поэтому о концерте говорят darauf. Vorher («до этого») и danach («после этого») показывают порядок событий.', uk: 'Sich freuen вимагає прийменника auf, тому про концерт кажуть darauf. Vorher («перед тим») і danach («після того») показують порядок подій.' }
