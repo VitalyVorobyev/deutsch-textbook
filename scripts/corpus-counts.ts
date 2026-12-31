@@ -22,7 +22,8 @@ import { contentGraph } from '@da/content/graph';
 import { languageCoverage } from '@da/content/preview';
 import { inventory } from './listening-inventory';
 
-export const COUNTS_FILE = join('tests', 'corpus-counts.json');
+/** With `/` on every system: `ship` compares it with the paths git prints. */
+export const COUNTS_FILE = 'tests/corpus-counts.json';
 
 export type Counts = { [name: string]: number | Record<string, number> };
 
