@@ -13,17 +13,18 @@ items:
     outcomes: [praeteritum-erzaehlen]
     type: translate
     focus: temporal-nebensatz
-    revision: 2
+    revision: 3
     instruction:
-      en: 'Translate into German as a written story (Präteritum). Use bis.'
-      ru: 'Переведите на немецкий как письменный рассказ (Präteritum). Используйте bis.'
-      uk: 'Перекладіть німецькою як письмову розповідь (Präteritum). Використайте bis.'
-      de: "Übersetze als geschriebene Erzählung (Präteritum). Schließe den Zeitraum mit bis ab."
+      en: 'Translate into German as a written story (Präteritum). Use bis and aufhören.'
+      ru: 'Переведите на немецкий как письменный рассказ (Präteritum). Используйте bis и aufhören.'
+      uk: 'Перекладіть німецькою як письмову розповідь (Präteritum). Використайте bis і aufhören.'
+      de: "Übersetze als geschriebene Erzählung (Präteritum). Verwende bis und aufhören."
     prompt_en: "We stayed in the café until the rain stopped."
     prompt_ru: "Мы оставались в кафе, пока дождь не закончился."
     prompt_uk: "Ми залишалися в кафе, поки дощ не скінчився."
     answer: "Wir blieben im Café, bis der Regen aufhörte."
-    # Every accepted rendering keeps the graded aufhörte at the wall — a variant with a
+    # The instruction names aufhören, because bis der Regen endete is just as correct. Every
+    # accepted rendering keeps the graded aufhörte at the end — a variant with a
     # different predicate (bis der Regen vorbei war) would leave the verb-final error
     # unattributable, because the pinned token would not occur in the closest rendering.
     accept:

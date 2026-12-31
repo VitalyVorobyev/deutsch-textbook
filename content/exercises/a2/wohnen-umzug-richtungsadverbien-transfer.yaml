@@ -18,6 +18,7 @@ items:
     key_tokens: ["bringen", "Paket", "herauf"]
     explain: {en: 'You are upstairs, and the parcel should come up to you. Movement towards the speaker is her-, and "up" is -auf: herauf.', ru: 'Вы наверху, и посылку должны принести к вам. Движение к говорящему обозначает her-, вверх — -auf: herauf.', uk: 'Ви нагорі, і посилку мають принести до вас. Рух до мовця позначає her-, угору — -auf: herauf.'}
   - id: translate-gleis-hinueber
+    revision: 2
     outcomes: [wo-wohin-position]
     type: translate
     focus: richtungsadverb-her-hin
@@ -26,8 +27,11 @@ items:
     prompt_ru: "Перейдите вон туда, на третью платформу."
     prompt_uk: "Перейдіть он туди, на третю платформу."
     answer: "Gehen Sie zum Gleis drei hinüber."
-    accept: ["Gehen Sie hinüber zum Gleis drei."]
-    key_tokens: ["Gehen", "Gleis", "hinüber"]
+    accept:
+      - "Gehen Sie hinüber zum Gleis drei."
+      - "Gehen Sie zu Gleis drei hinüber."
+      - "Gehen Sie hinüber zu Gleis drei."
+    key_tokens: ["hinüber"]
     explain: {en: 'The traveller goes away from you to the other side. Movement away from the speaker is hin-, and "across" is -über: hinüber.', ru: 'Пассажир идёт от вас на другую сторону. Движение от говорящего обозначает hin-, на другую сторону — -über: hinüber.', uk: 'Пасажир іде від вас на інший бік. Рух від мовця позначає hin-, на інший бік — -über: hinüber.'}
   - id: translate-werkzeug-herunter
     outcomes: [wo-wohin-position]
@@ -42,6 +46,7 @@ items:
     key_tokens: ["Bringen", "Werkzeug", "herunter"]
     explain: {en: 'You are in the basement, and the tools should come down to you. Movement towards the speaker is her-, and "down" is -unter: herunter.', ru: 'Вы в подвале, и инструменты должны принести вниз к вам. Движение к говорящему обозначает her-, вниз — -unter: herunter.', uk: 'Ви в підвалі, і інструменти мають принести вниз до вас. Рух до мовця позначає her-, униз — -unter: herunter.'}
   - id: translate-balkon-hinauf
+    revision: 2
     outcomes: [wo-wohin-position]
     type: translate
     focus: richtungsadverb-her-hin
@@ -50,8 +55,11 @@ items:
     prompt_ru: "Пожалуйста, поднимитесь туда, на балкон."
     prompt_uk: "Будь ласка, підніміться туди, на балкон."
     answer: "Gehen Sie bitte zum Balkon hinauf."
-    accept: ["Bitte gehen Sie zum Balkon hinauf."]
-    key_tokens: ["Gehen", "Balkon", "hinauf"]
+    accept:
+      - "Bitte gehen Sie zum Balkon hinauf."
+      - "Gehen Sie bitte auf den Balkon hinauf."
+      - "Bitte gehen Sie auf den Balkon hinauf."
+    key_tokens: ["hinauf"]
     explain: {en: 'You stay downstairs, and the visitor goes up, away from you: hinauf. You would say herauf if you were already up on the balcony yourself.', ru: 'Вы остаётесь внизу, а посетитель поднимается, то есть удаляется от вас: hinauf. Herauf вы сказали бы, если бы сами уже стояли на балконе.', uk: 'Ви залишаєтеся внизу, а відвідувач піднімається, тобто віддаляється від вас: hinauf. Herauf ви сказали б, якби самі вже стояли на балконі.'}
   - id: write-umzug-richtung
     outcomes: [wo-wohin-position]

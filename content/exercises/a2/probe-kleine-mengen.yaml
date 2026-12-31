@@ -25,6 +25,7 @@ items:
     revision: 2
     explain: {en: 'Leider and nur show that the speaker would like more guests, so you need wenige. You can count guests, so the plural ending -e is necessary: wenige Gäste. Nur ein paar Gäste is also correct; without nur it would not say that the number is too small.', ru: 'Leider и nur показывают, что гостей хотелось бы больше, поэтому wenige. Гостей можно посчитать, поэтому нужно окончание множественного числа -e: wenige Gäste. Можно и nur ein paar Gäste, но без nur сожаления о малом числе не будет слышно.', uk: 'Leider і nur показують, що гостей хотілося б більше, тому wenige. Гостей можна порахувати, тому потрібне закінчення множини -e: wenige Gäste. Можна й nur ein paar Gäste, але без nur не буде зрозуміло, що їх замало.'}
   - id: variant-b
+    revision: 2
     outcomes: [produkte-vergleichen]
     type: translate
     focus: wenig-ein-paar
@@ -33,7 +34,10 @@ items:
     prompt_ru: "Нам нужно несколько тарелок для балкона."
     prompt_uk: "Нам потрібно кілька тарілок для балкона."
     answer: "Wir brauchen ein paar Teller für den Balkon."
-    key_tokens: ["brauchen", "ein", "paar", "Teller", "Balkon"]
+    # einige says the same neutral small number.
+    accept:
+      - "Wir brauchen einige Teller für den Balkon."
+    key_tokens: ["ein", "paar", "einige"]
     explain: {en: '"A few" is neutral here: some plates, not too few. That is ein paar, written with a small p. Ein Paar with a capital P would be a pair.', ru: '«Несколько» здесь нейтрально, никто не говорит, что тарелок мало. Это ein paar, со строчной буквы. Ein Paar с заглавной — это пара.', uk: '«Кілька» тут нейтральне, ніхто не каже, що тарілок мало. Це ein paar, з малої літери. Ein Paar з великої — це пара.'}
   - id: variant-c
     outcomes: [produkte-vergleichen]

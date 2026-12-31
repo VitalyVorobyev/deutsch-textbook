@@ -48,6 +48,7 @@ items:
     key_tokens: ["Prüfung", "zwischen", "zweiten", "und", "vierten", "Juni"]
     explain: {en: '"Between … and …" is zwischen … und. In a time expression zwischen is followed by the dative, and this applies to both dates: dem zweiten und dem vierten Juni.', ru: '«Между … и …» по-немецки zwischen … und. Когда речь о времени, после zwischen стоит Dativ, и это касается обеих дат: dem zweiten und dem vierten Juni.', uk: '«Між … і …» німецькою zwischen … und. Коли йдеться про час, після zwischen стоїть Dativ, і це стосується обох дат: dem zweiten und dem vierten Juni.'}
   - id: variant-c
+    revision: 2
     outcomes: [zeitraum-nennen]
     type: translate
     focus: zeitgrenzen-mit-zwischen
@@ -56,6 +57,9 @@ items:
     prompt_ru: "С переездом всё изменилось."
     prompt_uk: "Із переїздом усе змінилося."
     answer: "Mit dem Umzug änderte sich alles."
-    accept: ["Mit dem Umzug hat sich alles geändert."]
+    accept:
+      - "Mit dem Umzug hat sich alles geändert."
+      - "Alles änderte sich mit dem Umzug."
+      - "Alles hat sich mit dem Umzug geändert."
     key_tokens: ["Mit", "dem", "Umzug", "alles"]
     explain: {en: 'Mit can also name the event with which something new begins: mit dem Umzug, "with the move". Mit is always followed by the dative, so der Umzug becomes dem Umzug.', ru: 'Mit может называть событие, с которого начинается что-то новое: mit dem Umzug, «с переездом». После mit всегда стоит Dativ, поэтому der Umzug превращается в dem Umzug.', uk: 'Mit може називати подію, з якої починається щось нове: mit dem Umzug, «із переїздом». Після mit завжди стоїть Dativ, тому der Umzug перетворюється на dem Umzug.'}

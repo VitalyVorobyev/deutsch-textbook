@@ -34,6 +34,7 @@ items:
     key_tokens: ["noch", "ein", "paar", "Fragen"]
     explain: {en: '"A few" is neutral here: you have some questions, and you do not say that this is little. That is ein paar. It never changes its form.', ru: '«Несколько» здесь нейтрально: вопросы есть, и никто не говорит, что их мало. Это ein paar. Форма этого выражения не меняется.', uk: '«Кілька» тут нейтральне: запитання є, і ніхто не каже, що їх мало. Це ein paar. Форма цього вислову не змінюється.'}
   - id: translate-wohnungen
+    revision: 2
     outcomes: [produkte-vergleichen]
     type: translate
     focus: wenig-ein-paar
@@ -42,8 +43,12 @@ items:
     prompt_ru: "Здесь лишь немногие квартиры доступны по цене."
     prompt_uk: "Тут лише небагато квартир доступні за ціною."
     answer: "Nur wenige Wohnungen hier sind bezahlbar."
-    accept: ["Hier sind nur wenige Wohnungen bezahlbar."]
-    key_tokens: ["nur", "wenige", "Wohnungen", "bezahlbar"]
+    # günstig is an everyday way to say affordable, and the adjective is not what the tag grades.
+    accept:
+      - "Hier sind nur wenige Wohnungen bezahlbar."
+      - "Nur wenige Wohnungen hier sind günstig."
+      - "Hier sind nur wenige Wohnungen günstig."
+    key_tokens: ["nur", "wenige", "Wohnungen"]
     explain: {en: 'The speaker would like more affordable flats, so you need nur wenige. Wohnungen is plural, and wenige has the plural ending -e.', ru: 'Говорящий недоволен: доступных квартир мало. Поэтому nur wenige. Wohnungen — множественное число, поэтому у wenige есть окончание -e.', uk: 'Мовець незадоволений: доступних квартир мало. Тому nur wenige. Wohnungen — множина, тому у wenige є закінчення -e.'}
   - id: translate-platz
     outcomes: [produkte-vergleichen]
