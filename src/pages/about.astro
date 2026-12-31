@@ -36,10 +36,8 @@ const grammarA2 = grammarCoverage('A2');
 const grammarB1 = grammarCoverage('B1');
 // The Ukrainian-half figure, same earned-claims rule: measured from the content
 // files at build time, never hand-written — and a shortfall would be stated as one.
-// The paragraph below also says the half covers every file, which is a claim rather
-// than a count: `tests/i18n-content.test.ts` holds it true with a corpus ratchet, so
-// a new ru-bearing file without its uk half fails the gate instead of quietly making
-// this page's prose wrong.
+// The paragraph below prints both numbers; `tests/i18n-content.test.ts` separately fails a
+// new ru-bearing file that arrives without its uk half.
 const ukCoverage = ukHalfCoverage();
 
 const levels = ['A1', 'A2', 'B1'] as const;
