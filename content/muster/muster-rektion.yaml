@@ -954,9 +954,9 @@ entries:
     ru: "писать (кому)"
     uk: "писати (кому)"
     note:
-      en: 'An + Akkusativ is the person or office the letter goes to: einen Brief an die Bank schreiben. If you only name a person, the dative without a preposition is usual: Ich schreibe dir morgen.'
-      ru: 'An + Akkusativ — человек или учреждение, куда идёт письмо: einen Brief an die Bank schreiben. Если назван только человек, обычно говорят с Dativ без предлога: Ich schreibe dir morgen.'
-      uk: 'An + Akkusativ — людина або установа, куди йде лист: einen Brief an die Bank schreiben. Якщо названо лише людину, зазвичай кажуть із Dativ без прийменника: Ich schreibe dir morgen.'
+      en: 'An + Akkusativ is the person or office the letter goes to: einen Brief an die Bank schreiben. A person can also be in the dative without a preposition, before the letter: Ich schreibe dem Chef einen Brief.'
+      ru: 'An + Akkusativ — человек или учреждение, куда идёт письмо: einen Brief an die Bank schreiben. Человека можно назвать и в Dativ без предлога, но тогда он стоит перед словом «письмо»: Ich schreibe dem Chef einen Brief.'
+      uk: 'An + Akkusativ — людина або установа, куди йде лист: einen Brief an die Bank schreiben. Людину можна назвати й у Dativ без прийменника, але тоді вона стоїть перед словом «лист»: Ich schreibe dem Chef einen Brief.'
     frames:
       - de: "Ich habe gestern einen langen Brief ___ Vermieter geschrieben."
         answer: "an den"
@@ -1008,12 +1008,13 @@ entries:
     ru: "страдать (болезнью)"
     uk: "страждати на (хворобу)"
     note:
-      en: 'An + Dativ is the illness somebody has: an Asthma leiden. Something that makes life hard, such as noise or stress, is unter + Dativ: unter dem Stress leiden.'
-      ru: 'An + Dativ — болезнь, которая есть у человека: an Asthma leiden. То, что мешает жить, например шум или стресс, — unter + Dativ: unter dem Stress leiden.'
-      uk: 'An + Dativ — хвороба, яку має людина: an Asthma leiden. Те, що заважає жити, наприклад шум або стрес, — unter + Dativ: unter dem Stress leiden.'
+      en: 'An + Dativ is the illness somebody has: an Asthma leiden. Unter + Dativ is what makes life hard, such as noise, stress or years of pain: unter dem Stress leiden.'
+      ru: 'An + Dativ — болезнь, которая есть у человека: an Asthma leiden. Unter + Dativ — то, что мучает или мешает жить, например шум, стресс или постоянная боль: unter dem Stress leiden.'
+      uk: 'An + Dativ — хвороба, яку має людина: an Asthma leiden. Unter + Dativ — те, що мучить або заважає жити, наприклад шум, стрес чи постійний біль: unter dem Stress leiden.'
     frames:
       - de: "Viele Menschen leiden ___ Diabetes und wissen es nicht."
         answer: "an"
+        accept: ["unter"]
         en: "Many people have diabetes and don't know it."
         ru: "Многие люди больны диабетом и не знают об этом."
         uk: "Багато людей хворіють на діабет і не знають про це."
@@ -1037,8 +1038,8 @@ entries:
     uk: "ідеться про"
     note:
       en: 'Um + Akkusativ is what a film, a talk or a quarrel is about: Es geht um die Miete. With handeln it is von + Dativ, and a book or film is the subject: Der Film handelt von einer Familie.'
-      ru: 'Um + Akkusativ — то, о чём идёт речь в фильме, разговоре или споре: Es geht um die Miete. С handeln говорят von + Dativ: Der Film handelt von einer Familie.'
-      uk: 'Um + Akkusativ — те, про що йдеться у фільмі, розмові чи суперечці: Es geht um die Miete. З handeln кажуть von + Dativ: Der Film handelt von einer Familie.'
+      ru: 'Um + Akkusativ — то, о чём идёт речь в фильме, разговоре или споре: Es geht um die Miete. Если подлежащее — сама книга или сам фильм, говорят handeln von + Dativ: Der Film handelt von einer Familie.'
+      uk: 'Um + Akkusativ — те, про що йдеться у фільмі, розмові чи суперечці: Es geht um die Miete. Якщо підмет — сама книжка або сам фільм, кажуть handeln von + Dativ: Der Film handelt von einer Familie.'
     frames:
       - de: "In dem Roman geht es ___ Arzt, der in ein kleines Dorf zieht."
         answer: "um einen"
@@ -1128,7 +1129,7 @@ entries:
         answer: "an den"
         en: "As a child I still believed in Father Christmas."
         ru: "В детстве я ещё верил в Деда Мороза."
-        uk: "У дитинстві я ще вірив у Діда Мороза."
+        uk: "У дитинстві я ще вірив у Святого Миколая."
       - de: "Du schaffst die Prüfung bestimmt. Glaub doch mal ___!"
         answer: "an dich"
         accept: ["an dich selbst"]
@@ -1182,12 +1183,12 @@ entries:
       - de: "Der Film handelt ___ Mann, der eines Morgens seinen Namen vergessen hat."
         answer: "von einem"
         accept: ["über einen"]
-        en: "The film is about a man who has forgotten his name one morning."
+        en: "The film is about a man who can't remember his name one morning."
         ru: "Фильм о мужчине, который однажды утром забыл своё имя."
         uk: "Фільм про чоловіка, який одного ранку забув своє ім'я."
       - de: "Ihr erstes Buch handelte ___ Leben auf einer kleinen Insel."
         answer: "vom"
-        accept: ["über das"]
+        accept: ["über das", "übers"]
         en: "Her first book was about life on a small island."
         ru: "Её первая книга была о жизни на маленьком острове."
         uk: "Її перша книжка була про життя на маленькому острові."
@@ -1766,7 +1767,7 @@ entries:
     note:
       en: 'Über + Akkusativ is what causes the feeling, as in sich über den Lärm ärgern: Ich wundere mich über den Preis.'
       ru: 'По-русски «удивляться чему-то» — без предлога, а по-немецки über + Akkusativ, как и в sich über den Lärm ärgern: Ich wundere mich über den Preis.'
-      uk: 'Українською «дивуватися чомусь» — без прийменника, а німецькою über + Akkusativ, як і в sich über den Lärm ärgern: Ich wundere mich über den Preis.'
+      uk: 'Über + Akkusativ — те, що викликає почуття, як і в sich über den Lärm ärgern: Ich wundere mich über den Preis.'
     frames:
       - de: "Ich wundere mich ___ schnelle Antwort der Behörde."
         answer: "über die"
@@ -2201,8 +2202,8 @@ entries:
     uk: "боротися з, проти"
     note:
       en: 'Gegen + Akkusativ is the opponent or what you want to stop, as in gegen den Krieg protestieren. What you want to win or keep is um + Akkusativ, and what you support is für + Akkusativ.'
-      ru: 'Gegen + Akkusativ — противник или то, что вы хотите остановить, как и в gegen den Krieg protestieren. Что хотят получить или сохранить — um + Akkusativ, что поддерживают — für + Akkusativ.'
-      uk: 'Gegen + Akkusativ — суперник або те, що ви хочете зупинити, як і в gegen den Krieg protestieren. Що хочуть здобути чи зберегти — um + Akkusativ, що підтримують — für + Akkusativ.'
+      ru: '«Бороться с чем-то» — обычно gegen + Akkusativ: gegen eine Krankheit kämpfen. Что хотят получить или сохранить — um + Akkusativ, что поддерживают — für + Akkusativ.'
+      uk: '«Боротися з чимось» — зазвичай gegen + Akkusativ: gegen eine Krankheit kämpfen. Що хочуть здобути чи зберегти — um + Akkusativ, що підтримують — für + Akkusativ.'
     frames:
       - de: "Die Ärzte kämpfen ___ seltene Krankheit."
         answer: "gegen eine"
@@ -3541,9 +3542,9 @@ entries:
     ru: "помогать (кому)"
     uk: "допомагати (кому)"
     note:
-      en: 'The person is in the dative without a preposition: Ich helfe dir. What you help with is bei + Dativ: Ich helfe dir beim Umzug.'
-      ru: 'Как и в русском «помогать кому», человек стоит в Dativ: Ich helfe dir. Но «помогать с чем-то» — не mit, а bei + Dativ: Ich helfe dir beim Umzug.'
-      uk: 'Як і в українському «допомагати кому», людина стоїть у Dativ: Ich helfe dir. Але «допомагати з чимось» — не mit, а bei + Dativ: Ich helfe dir beim Umzug.'
+      en: 'The person is in the dative without a preposition: Ich helfe dir. The activity you help with is bei + Dativ: Ich helfe dir beim Umzug.'
+      ru: 'Как и в русском «помогать кому», человек стоит в Dativ: Ich helfe dir. Дело, в котором вы помогаете, — bei + Dativ: Ich helfe dir beim Umzug.'
+      uk: 'Як і в українському «допомагати кому», людина стоїть у Dativ: Ich helfe dir. Справа, у якій ви допомагаєте, — bei + Dativ: Ich helfe dir beim Umzug.'
     frames:
       - de: "Kannst du ___ kurz helfen?"
         answer: "mir"
