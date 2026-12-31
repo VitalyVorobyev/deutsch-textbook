@@ -525,3 +525,87 @@ export function gradeTranslation(given: string, spec: TranslationSpec): Translat
 
   return absentGraded || misplacedGraded ? { kind: 'wrong', focus: spec.focus } : { kind: 'wrong' };
 }
+
+/**
+ * What kind of point a tag trains, by what could disturb it: a place in the sentence; the choice or
+ * form of a verb or connector; anything else — a case, an ending, a preposition.
+ */
+export type TrainedPoint = 'order' | 'verb' | 'form';
+
+/** A pronoun that may be the subject: with another one the verb needs another ending. */
+const SUBJECT_PRONOUN = new Set(['ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr']);
+
+const foldUmlauts = (w: string) =>
+  w.toLowerCase().replace(/[äöü]/g, (c) => ({ ä: 'a', ö: 'o', ü: 'u' })[c]!);
+
+/**
+ * `typed` is `expected` with one letter wrong inside the word, and cannot be another form of it: the
+ * ending is untouched, and the difference is more than an umlaut (*mussten* / *müssten*, *Bruder* /
+ * *Brüder*). Short words are left out, because one letter there makes another word (*wenn*, *wann*).
+ */
+const isMisspelling = (typed: string, expected: string): boolean =>
+  expected.length >= 5 &&
+  isOneEdit(typed, expected) &&
+  typed.slice(-2) === expected.slice(-2) &&
+  foldUmlauts(typed) !== foldUmlauts(expected);
+
+/**
+ * After a `wrong` answer: is the point the item trains certainly right, so that the learner may be
+ * told so? Feedback only. It decides no verdict, no attribution and no evidence.
+ *
+ * A verdict without `focus` is not enough. It says that no *pinned* word diverged, and an item
+ * seldom pins everything its tag is about: *würde mich gefreut* keeps the pinned *würde*, *aus den
+ * Schwimmbad* the pinned *aus*. A false "that part is right" confirms the very mistake, so whatever
+ * cannot be shown to be harmless stays silent.
+ *
+ * The answer must have the words of the closest accepted rendering one for one — nothing missing,
+ * added or moved — with a pinned word among them, every pinned word in its place, and no more than
+ * three words wrong, under half of the sentence. Each wrong word must then be a misspelling
+ * (`isMisspelling`) or a swap that cannot touch the trained point:
+ *
+ * - `order`: one article or pronoun for another, one noun for another. A conjunction, a verb or a
+ *   preposition may bring an order of its own (*denn* for *weil*).
+ * - `verb`: one article or object pronoun for another; a noun as under `form`.
+ * - `form`: a different noun, more than two words from every pinned one. Closer, the pinned form may
+ *   depend on it (*den Birne* for *den Apfel*).
+ */
+export function trainedPointHeld(
+  given: string,
+  spec: TranslationSpec,
+  trains: TrainedPoint,
+): boolean {
+  if (!spec.focus) return false;
+  const verdict = gradeTranslation(given, spec);
+  if (verdict.kind !== 'wrong' || verdict.focus) return false;
+
+  const headed = capitalizeSentenceHeads(given);
+  const closest = closestTranslationCandidate(headed, spec);
+  const want = tokenize(closest);
+  const typed = tokenize(respellLike(headed, closest));
+  if (want.length !== typed.length) return false;
+
+  const pinned = gradedTokenPositions(closest, spec);
+  const wrong = want.flatMap((word, i) => (word === typed[i] ? [] : [i]));
+  if (pinned.length === 0 || wrong.some((i) => pinned.includes(i))) return false;
+  if (wrong.length > 3 || wrong.length * 2 >= want.length) return false;
+  // A word that only moved is an error of order, whatever the tag.
+  if (wrong.some((i) => wrong.some((j) => typed[i] === want[j]))) return false;
+
+  const heads = sentenceInitialIndices(closest);
+  return wrong.every((i) => {
+    const a = typed[i]!;
+    const b = want[i]!;
+    if (isFunctionWordSwap(a, b)) {
+      const mayBeSubject = [a, b].some((w) => SUBJECT_PRONOUN.has(w.toLowerCase()));
+      return trains === 'order' || (trains === 'verb' && !mayBeSubject);
+    }
+    if (isClosedClass(a) || isClosedClass(b)) return false;
+    if (isMisspelling(a, b)) return true;
+    // Inside a sentence the capital marks a noun.
+    if (heads.has(i) || !/^\p{Lu}/u.test(a) || !/^\p{Lu}/u.test(b)) return false;
+    if (trains === 'order') return true;
+    // Three letters shared at the start: perhaps the same noun in another form.
+    const sameStem = foldUmlauts(a).slice(0, 3) === foldUmlauts(b).slice(0, 3);
+    return !sameStem && pinned.every((p) => Math.abs(p - i) > 2);
+  });
+}
