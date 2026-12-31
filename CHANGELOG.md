@@ -11,6 +11,11 @@ GitHub Release notes.
 
 ## [Unreleased]
 
+### Added
+
+- 20 new pattern cards for common combinations of verb and preposition, among them *hoffen auf*,
+  *fragen nach*, *es geht um*, *arbeiten an* and *rechnen mit*. They are also in Referenz under Rektion.
+
 ### Changed
 
 - About 40 exercises are fairer: they accept more correct German sentences, or say which word or form
@@ -22,6 +27,8 @@ GitHub Release notes.
   answers.
 - After a wrong answer, a pattern card prints the right answer on its own line, and the cards that ask
   you to rebuild a sentence say what to do.
+- After you answer a pattern card for a verb with a preposition, it now explains the preposition: what
+  *für*, *um*, *auf* or *über* often means after a verb, or how a similar verb differs.
 - Five document pictures (the job advertisement, the registration form, the train cancellation, the
   receipt and the flat listing) are redrawn with much larger text.
 - Tooling only: the progress audit can list every rejected typed answer that nobody has reviewed.

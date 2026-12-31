@@ -54,6 +54,9 @@ const TEXT_LIMIT = 256 * 1024;
 // One row per material file, so it grows with the course. A review changes single lines of it, and
 // history stores only those.
 const LEDGER_LIMIT = 512 * 1024;
+// A card's id begins with its deck's id, so a Muster deck cannot be split without resetting the
+// learner's history of the cards that move.
+const MUSTER_LIMIT = 512 * 1024;
 
 test('no tracked file is larger than its kind allows', () => {
   const files = execSync('git ls-files -co --exclude-standard', { encoding: 'utf8' })
@@ -75,7 +78,9 @@ test('no tracked file is larger than its kind allows', () => {
         ? MEDIA_LIMIT
         : f === 'data/review-ledger.yaml'
           ? LEDGER_LIMIT
-          : TEXT_LIMIT;
+          : f.startsWith('content/muster/')
+            ? MUSTER_LIMIT
+            : TEXT_LIMIT;
     return size > limit ? [`${f}: ${size} bytes, limit ${limit}`] : [];
   });
 
