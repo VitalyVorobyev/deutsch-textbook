@@ -1,0 +1,101 @@
+# Delayed probe family: ONE competence — choosing the case of an object by the idea of the
+# lesson, for verbs the lesson names. Three translate variants: a goal after an, an activity
+# after an, and a person without a preposition.
+# The instruction names the verb, its preposition and the noun with its article, because only
+# the case is measured here. focus_evidence reads the case from the ending of any article word,
+# so another possessive in the right case is not charged: a wrong ending fails, a right ending
+# with a slip elsewhere is retained, and an ending of another gender is left unknown. Every noun
+# is masculine, so the accusative and the dative never look the same.
+topic: kasus-bedeutung
+role: probe
+title:
+  en: "Delayed check — the case after verbs from the lesson"
+  ru: "Отложенная проверка — падеж после глаголов из урока"
+  uk: "Відкладена перевірка — відмінок після дієслів з уроку"
+  de: "Kontrolle mit Abstand — der Kasus nach Verben aus dem Kapitel"
+arming:
+  - b1/kasus-bedeutung::luecke-hausmeister
+  - b1/kasus-bedeutung::luecke-kochkurs
+  - b1/kasus-bedeutung::luecke-kindheit
+  - b1/kasus-bedeutung::luecke-mantel
+  - b1/kasus-bedeutung::uebersetzen-erster-lehrer
+  - b1/kasus-bedeutung::uebersetzen-vater-zuhoeren
+items:
+  - id: variant-a
+    outcomes: [kasus-nach-praeposition-waehlen, kasus-der-person-waehlen]
+    type: translate
+    focus: kasus-bedeutung
+    instruction:
+      en: "Translate into German. Use denken an and der Hund."
+      ru: "Переведите на немецкий. Используйте denken an и der Hund."
+      uk: "Перекладіть німецькою. Використайте denken an і der Hund."
+      de: "Übersetze. Verwende „denken an“ und „der Hund“."
+    prompt_en: "I often think of our dog."
+    prompt_ru: "Я часто думаю о нашей собаке."
+    prompt_uk: "Я часто думаю про нашого собаку."
+    answer: "Ich denke oft an unseren Hund."
+    accept:
+      - "Ich denke häufig an unseren Hund."
+      - "Oft denke ich an unseren Hund."
+      - "An unseren Hund denke ich oft."
+    key_tokens: ["unseren"]
+    focus_evidence:
+      failed: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:em|er)?|dem|der|am)(?!\\p{L})"]
+      retained: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)en|den)(?!\\p{L})"]
+    explain:
+      en: "The thoughts go to the dog, so an has the accusative here: an unseren Hund."
+      ru: "Мысли направлены к собаке, поэтому после an стоит Akkusativ: an unseren Hund."
+      uk: "Думки спрямовані до собаки, тому після an стоїть Akkusativ: an unseren Hund."
+      de: "Die Gedanken gehen zu dem Hund. Deshalb steht nach „an“ der Akkusativ: „an unseren Hund“."
+
+  - id: variant-b
+    outcomes: [kasus-nach-praeposition-waehlen, kasus-der-person-waehlen]
+    type: translate
+    focus: kasus-bedeutung
+    instruction:
+      en: "Translate into German. Use teilnehmen an and der Kurs."
+      ru: "Переведите на немецкий. Используйте teilnehmen an и der Kurs."
+      uk: "Перекладіть німецькою. Використайте teilnehmen an і der Kurs."
+      de: "Übersetze. Verwende „teilnehmen an“ und „der Kurs“."
+    prompt_en: "We are taking part in his course."
+    prompt_ru: "Мы участвуем в его курсе."
+    prompt_uk: "Ми беремо участь у його курсі."
+    answer: "Wir nehmen an seinem Kurs teil."
+    accept:
+      - "An seinem Kurs nehmen wir teil."
+      - "Wir nehmen gerade an seinem Kurs teil."
+      - "Wir nehmen teil an seinem Kurs."
+    key_tokens: ["seinem"]
+    focus_evidence:
+      failed: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:en|e|es)?|den|die|das|ans)(?!\\p{L})"]
+      retained: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)em|dem|am)(?!\\p{L})"]
+    explain:
+      en: "You are already part of the course, so an has the dative here: an seinem Kurs."
+      ru: "Вы уже участвуете в курсе, поэтому после an стоит Dativ: an seinem Kurs."
+      uk: "Ви вже берете участь у курсі, тому після an стоїть Dativ: an seinem Kurs."
+      de: "Ihr seid schon dabei. Deshalb steht nach „an“ der Dativ: „an seinem Kurs“."
+
+  - id: variant-c
+    outcomes: [kasus-nach-praeposition-waehlen, kasus-der-person-waehlen]
+    type: translate
+    focus: kasus-bedeutung
+    instruction:
+      en: "Translate into German. Use danken (without a preposition) and der Bruder."
+      ru: "Переведите на немецкий. Используйте danken (без предлога) и der Bruder."
+      uk: "Перекладіть німецькою. Використайте danken (без прийменника) і der Bruder."
+      de: "Übersetze. Verwende „danken“ (ohne Präposition) und „der Bruder“."
+    prompt_en: "We thank your brother. (you: a friend)"
+    prompt_ru: "Мы благодарим твоего брата."
+    prompt_uk: "Ми дякуємо твоєму братові."
+    answer: "Wir danken deinem Bruder."
+    accept:
+      - "Deinem Bruder danken wir."
+    key_tokens: ["deinem"]
+    focus_evidence:
+      failed: ["(?<!\\p{L})(?<!für )(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:en|e|es)?|den|die|das)(?!\\p{L})"]
+      retained: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)em|dem)(?!\\p{L})"]
+    explain:
+      en: "The brother receives your thanks, and with danken that person is in the dative: deinem Bruder."
+      ru: "Брат получает благодарность, и при danken этот человек стоит в Dativ: deinem Bruder. По-русски благодарят «кого?»."
+      uk: "Брат отримує подяку, і при danken ця людина стоїть у Dativ: deinem Bruder. Українською теж дякують «кому?»."
+      de: "Der Bruder bekommt euren Dank. Bei „danken“ steht diese Person im Dativ: „deinem Bruder“."
