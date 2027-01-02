@@ -39,14 +39,20 @@ export const PATTERN_FOCUS = {
   rektionVerb: ['verb-praeposition', 'verb-kasus'],
   // The same at B1, where the frame inventory and the case each preposition brings is its own tag.
   // The notes on these cards say what the preposition means there, so the tag for choosing it by
-  // meaning (`praeposition-bedeutung`: *kämpfen um* / *für* / *gegen*) pulls them too.
-  rektionVerbB1: ['verb-praeposition-b1', 'praeposition-bedeutung', 'verb-kasus'],
+  // meaning (`praeposition-bedeutung`: *kämpfen um* / *für* / *gegen*) pulls them too, and so does the tag for
+  // choosing the case by its idea (`kasus-bedeutung`: *an jemanden denken* / *an etwas arbeiten*).
+  rektionVerbB1: [
+    'verb-praeposition-b1',
+    'praeposition-bedeutung',
+    'kasus-bedeutung',
+    'verb-kasus',
+  ],
   // A reflexive frame (*sich freuen auf*) is learned as one item with its *sich*.
   rektionReflexiv: ['reflexiv-praeposition'],
   // A bare-case object in the accusative (*jemanden fragen*): the case is the whole question.
-  rektionKasus: ['verb-kasus'],
+  rektionKasus: ['verb-kasus', 'kasus-bedeutung'],
   // A bare dative object (*jemandem helfen*): the case, and membership of the dative verb list.
-  rektionDativ: ['verb-kasus', 'verben-mit-dativ'],
+  rektionDativ: ['verb-kasus', 'verben-mit-dativ', 'kasus-bedeutung'],
   // A noun frame (*Angst vor*): the preposition a noun brings.
   rektionNomen: ['nomen-praeposition'],
   // A frame whose preposition always takes the accusative: the gap is graded with its case.
