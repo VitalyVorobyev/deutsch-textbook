@@ -48,10 +48,10 @@ The evidence, labelled by strength (full catalogue: the `learning-science` skill
 7. **`## Kurz gesagt` is an advance organizer**: ≤ ~100 words per half, ≤ 5 sentences — the schema
    the article will fill in, not a summary of its details. A **target, not a gate**; the files that
    exceed it are a backlog line (P18-2).
-8. **A rule with a true reason gets its reason**, with how far it reaches and a counterexample. The
-   basic place of the German verb is the end, so *nicht* stands before *ins Kino*; but *Ich kaufe das
-   Auto nicht*. Where there is no reason, the article says so plainly. An invented reason or a folk
-   etymology is worse than none.
+8. **A rule with a true reason gets its reason**, with how far it reaches and a counterexample
+   where there is one. The basic place of the German verb is the end, and *ins Kino* belongs closely
+   to the verb, so *nicht* stands before *ins Kino*; but *Ich kaufe das Auto nicht*. Where there is no
+   reason, the article says so plainly. An invented reason or a folk etymology is worse than none.
 
 ## Links back
 
