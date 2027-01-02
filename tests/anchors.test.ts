@@ -25,7 +25,8 @@ describe('inventory anchors', () => {
       expect(handlungCoverage(level).dangling).toEqual([]);
       expect(themaCoverage(level).dangling).toEqual([]);
     }
-  });
+    // The first test here to read the whole corpus, which outlasts the default 5 s on a busy machine.
+  }, 30_000);
 
   /**
    * Ratchets on measured reality, the `grammar-depth.test.ts` pattern: today's figures pinned so

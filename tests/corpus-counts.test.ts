@@ -6,7 +6,8 @@ import counts from './corpus-counts.json';
 describe('corpus counts', () => {
   test('the file is what the corpus gives', () => {
     expect(compareCounts(counts, corpusCounts(join(import.meta.dir, '..')))).toEqual([]);
-  });
+    // It parses the whole corpus when no earlier test file has, which outlasts the default 5 s in CI.
+  }, 30_000);
 
   test('a total that goes up is written, and every change is printed old → new', () => {
     const changes = compareCounts(
