@@ -28,6 +28,9 @@ GitHub Release notes.
 
 ### Changed
 
+- Older lessons, explanations and cards now say why a case is used where there is a reason (*warten auf
+  den Bus*: your attention goes to the bus; *ich helfe dir*: you receive help), and say so plainly where
+  there is none. The card for *die Soße* now also accepts *die Sauce* and *die Saucen*.
 - About 40 exercises are fairer: they accept more correct German sentences, or say which word or form
   they want. Several explanations and word cards are clearer, after reports sent from the app.
 - When a translation is wrong only because of a word beside the point you are practising, the

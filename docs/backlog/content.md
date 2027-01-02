@@ -165,6 +165,20 @@ Findings on single files, below the material bar, live in the shared queue (`bun
   measures memory of the example, not retention of the rule. First step: write new sentences for the
   probes on the list, with a `revision` bump, reviewed as any new item. The practice items follow
   when their topic is next touched; a first item right after the article may be a deliberate copy.
+- **CON-23 · Rules that still stand without their reason.** The owner learns best from a reason with its
+  limit (rule 8 in [`article-prose.md`](../authoring/article-prose.md)). Two readings of every A1–B2
+  article found these sound candidates; check each against Duden or IDS grammis before writing. Strongest
+  first: *werden* as becoming and *sein* as the state reached, which also orders *in Kraft setzen /
+  treten / sein* and *zur Verfügung stellen / stehen* (`b1/konsum-umwelt`, `b1/arbeit-bewerbung`,
+  `b2/arbeitswelt`); Präteritum for a told world, Perfekt for looking back from now
+  (`b1/erfahrungen-erzaehlen`); *nicht* cancels the duty in *muss nicht* and the permission in *darf
+  nicht* (`a2/arbeit-beruf`, `b1/regeln-verantwortung`); *sodass* grew out of *so …, dass*, so its clause
+  is always second (`b1/regeln-verantwortung`); many genitive prepositions contain a noun
+  (`b1/reisen-probleme`); *er kann* has no *-t* because most modals are old past forms
+  (`a2/modalverben`); *Sie ist Ärztin* classifies, so it has no article (`a1/artikel-genus`). No simple
+  reason exists for gender beyond the endings, *um/am/im* with times, or *es sei denn*: leave those as
+  they are. First step: read the probes of `kasus-bedeutung` once its lesson has been worked; they show
+  whether reasons help the learner enough to go on.
 - **CON-17 · Formen & Muster programme.** The pattern family covers verb principal parts, plurals,
   government, collocations, Redemittel, sentence transformations, endings and prepositions. Open,
   one PR each:
