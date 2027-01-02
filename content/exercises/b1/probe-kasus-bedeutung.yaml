@@ -2,8 +2,9 @@
 # lesson, for verbs the lesson names. Three translate variants: a goal after an, an activity
 # after an, and a person without a preposition.
 # The instruction names the verb, its preposition and the noun with its article, because only
-# the case is measured here. focus_evidence reads the case from the ending of any article word,
-# so another possessive in the right case is not charged: a wrong ending fails, a right ending
+# the case is measured here. focus_evidence reads the case from the ending of the article word:
+# after a preposition in the two variants with an, anywhere in the one with danken. So another
+# possessive in the right case is not charged: a wrong ending fails, a right ending
 # with a slip elsewhere is retained, and an ending of another gender is left unknown. Every noun
 # is masculine, so the accusative and the dative never look the same.
 topic: kasus-bedeutung
@@ -40,7 +41,7 @@ items:
       - "An unseren Hund denke ich oft."
     key_tokens: ["unseren"]
     focus_evidence:
-      failed: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:em|er)?|dem|der|am)(?!\\p{L})"]
+      failed: ["(?:(?<=(?<!\\p{L})(?:an|am|in|auf|über) )(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:em|er)?|dem|der)|(?<!\\p{L})am)(?!\\p{L})"]
       retained: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)en|den)(?!\\p{L})"]
     explain:
       en: "The thoughts go to the dog, so an has the accusative here: an unseren Hund."
@@ -67,7 +68,7 @@ items:
       - "Wir nehmen teil an seinem Kurs."
     key_tokens: ["seinem"]
     focus_evidence:
-      failed: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:en|e|es)?|den|die|das|ans)(?!\\p{L})"]
+      failed: ["(?:(?<=(?<!\\p{L})(?:an|am|in|auf|über) )(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:en|e|es)?|den|die|das)|(?<!\\p{L})ans)(?!\\p{L})"]
       retained: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)em|dem|am)(?!\\p{L})"]
     explain:
       en: "You are already part of the course, so an has the dative here: an seinem Kurs."

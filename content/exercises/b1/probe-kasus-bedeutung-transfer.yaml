@@ -1,6 +1,8 @@
 # Delayed probe family: ONE competence — choosing the case by the idea for verbs the lesson does
 # not name. reagieren auf, sich beteiligen an and verzeihen are course vocabulary and appear
-# neither in the article nor in this topic's practice, so the case has to be worked out.
+# neither in the article nor in this topic's practice. The first two stand with their case in the
+# tables of praepositionen-bedeutung and on Rektion cards, and the word entry of verzeihen names the
+# dative, so a right answer may be remembered instead of worked out.
 # The instruction names the verb, its preposition and the noun with its article, and
 # focus_evidence reads only the ending that shows the case, as in the first family.
 topic: kasus-bedeutung
@@ -36,7 +38,7 @@ items:
       - "Er reagiert auf meinen Brief nicht."
     key_tokens: ["meinen"]
     focus_evidence:
-      failed: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:em|er)?|dem|der|am)(?!\\p{L})"]
+      failed: ["(?:(?<=(?<!\\p{L})(?:an|am|in|auf|über) )(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:em|er)?|dem|der)|(?<!\\p{L})am)(?!\\p{L})"]
       retained: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)en|den)(?!\\p{L})"]
     explain:
       en: "No place is named here. Somebody's reaction is aimed at the letter, as with antworten auf: accusative, auf meinen Brief."
@@ -62,7 +64,7 @@ items:
       - "Viele Nachbarinnen und Nachbarn beteiligen sich an unserem Flohmarkt."
     key_tokens: ["unserem"]
     focus_evidence:
-      failed: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:en|e|es)?|den|die|das|ans)(?!\\p{L})"]
+      failed: ["(?:(?<=(?<!\\p{L})(?:an|am|in|auf|über) )(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:en|e|es)?|den|die|das)|(?<!\\p{L})ans)(?!\\p{L})"]
       retained: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)em|dem|am)(?!\\p{L})"]
     explain:
       en: "The neighbours are part of the flea market and busy with it, as with teilnehmen an: dative, an unserem Flohmarkt."
