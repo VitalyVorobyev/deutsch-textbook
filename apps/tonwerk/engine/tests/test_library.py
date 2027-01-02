@@ -224,12 +224,14 @@ def test_a_scene_in_work_keeps_its_tree_and_what_it_was_made_from(
 
 def test_a_published_scene_with_another_master_is_still_in_work(studio: Studio) -> None:
     studio.publish()
-    manifest = studio.directory / "render.json"
-    manifest.write_text(
-        manifest.read_text().replace(str(studio.result.master_sha256), "a" * 64)
-    )
-    assert studio.reap()["bytes"] == 0
-    assert (studio.directory / "dry.wav").exists()
+    provenance = next(studio.repo.rglob("*.json"))
+    published = json.loads(provenance.read_text())
+    provenance.write_text(json.dumps(published | {"master_audio_sha256": "a" * 64}))
+    files = {path for path in studio.root.rglob("*.wav")}
+    report = studio.reap()
+    # Counted in files too: a clone that goes frees no bytes, so bytes alone could hide a loss.
+    assert report["bytes"] == 0 and not any(row["items"] for row in report["parts"])
+    assert {path for path in studio.root.rglob("*.wav")} == files
 
 
 def test_a_newer_draft_does_not_protect_the_published_take_under_it(studio: Studio) -> None:
