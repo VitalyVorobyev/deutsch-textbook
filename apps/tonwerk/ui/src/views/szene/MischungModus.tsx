@@ -240,6 +240,7 @@ export function MischungModus({
             entwurf={entwurf}
             setEntwurf={setEntwurf}
             bearbeitbar={bearbeitbar}
+            spurenDa={stand.artifacts.every((stueck) => stueck.kind !== 'stem' || stueck.on_disk)}
           />
         ) : (
           <Zustand
@@ -386,6 +387,11 @@ function Bericht({ qa }: { qa: QaReport | null }): React.JSX.Element {
   );
 }
 
+const AUFGERAEUMT =
+  'Diese Aufnahme ist fertig, und ihre einzelnen Spuren sind aufgeräumt. Der nächste Render ' +
+  'stellt sie aus den vorhandenen Sprachaufnahmen wieder her. Wurde ffmpeg seither ' +
+  'aktualisiert, muss die Szene danach neu geprüft und veröffentlicht werden.';
+
 /**
  * What the render wrote, and every piece of it playable.
  *
@@ -408,17 +414,19 @@ function Stuecke({
   variante: string;
 }): React.JSX.Element {
   const stuecke = stand?.artifacts ?? [];
+  const aufgeraeumt = stuecke.some((stueck) => !stueck.on_disk);
   return (
     <Platte
       titel="Renderstücke"
       zaehler={`${zahl(stuecke.length)}`}
-      erklaerung="Was dieser Lauf geschrieben hat. Jede Datei, die der Renderbericht nennt, lässt sich einzeln hören — eine Stimme ohne Bett klingt anders als dieselbe Stimme darunter."
+      erklaerung="Was dieser Lauf geschrieben hat. Jede Datei, die noch da ist, lässt sich einzeln hören — eine Stimme ohne Bett klingt anders als dieselbe Stimme darunter."
       randlos
     >
       {stuecke.length === 0 ? (
         <Zustand art="leer" text="Kein Render dieser Bytes." />
       ) : (
         <div className="tabelle-rahmen">
+          {aufgeraeumt ? <p className="hinweis">{AUFGERAEUMT}</p> : null}
           <table className="tabelle">
             <thead>
               <tr>
@@ -441,7 +449,9 @@ function Stuecke({
                     {kurzSha(stueck.sha256)}
                   </td>
                   <td>
-                    {/\.(wav|flac|mp3)$/i.test(stueck.path) ? (
+                    {!stueck.on_disk ? (
+                      <span className="entfernt">aufgeräumt</span>
+                    ) : /\.(wav|flac|mp3)$/i.test(stueck.path) ? (
                       <Spieler
                         kompakt
                         pfad={`/api/scenes/${encodeURIComponent(slug)}/renders/${encodeURIComponent(variante)}/artifact/${stueck.path.split('/').map(encodeURIComponent).join('/')}`}

@@ -758,6 +758,22 @@ def test_a_scene_that_passed_automatic_qa_publishes_without_an_approval(tmp_path
     assert stored is not None and stored[0].stage == Stage.EXPORTED
 
 
+def test_a_publish_leaves_the_master_and_the_mp3_and_no_working_copy(tmp_path: Path) -> None:
+    http, store, _repo, scene = checked_fixture(tmp_path)
+    directory = store.root / "renders" / scene.sha256() / "natural"
+    takes = len(list((store.root / "assets").glob("*.wav")))
+    answer = http.post(f"/api/scenes/{scene.slug}/publish", json={}, headers=AUTH)
+    assert answer.status_code == 200 and answer.json()["freed_bytes"] > 0, answer.text
+    assert sorted(path.name for path in directory.iterdir()) == [
+        "master.wav",
+        "publish.mp3",
+        "render.json",
+    ]
+    # One take per line is what is left of the assets.
+    left = [path for path in (store.root / "assets").iterdir() if path.suffix != ".json"]
+    assert len(left) == len(scene.script) < takes
+
+
 def test_test_audio_cleared_by_qa_alone_is_refused(tmp_path: Path) -> None:
     """The approval endpoint refuses fake audio; without a person, the publisher has to."""
 

@@ -1,15 +1,16 @@
-"""`/api/library` — what the studio holds on disk, and the render reaper (`library.py`)."""
+"""`/api/library` — what the studio holds on disk, and its clean-up (`library.py`)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from ..library import DEFAULT_KEEP, disk_usage, reap_renders
+from ..library import DEFAULT_KEEP, disk_usage, reap
 from ..storage import Store
+from ..store_lock import StoreBusy
 
 
 class ReapRequest(BaseModel):
@@ -24,7 +25,10 @@ def router(store: Store, repo: Path) -> APIRouter:
         return disk_usage(store, repo, max(1, keep))
 
     @api.post("/reap")
-    def reap(request: ReapRequest) -> dict[str, Any]:
-        return reap_renders(store, repo, request.keep)
+    def clean_up(request: ReapRequest) -> dict[str, Any]:
+        try:
+            return reap(store, repo, request.keep)
+        except StoreBusy as error:
+            raise HTTPException(409, str(error)) from error
 
     return api

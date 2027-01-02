@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { ApiContext } from '../useEngine';
 import { bibliothekFixture, charactersFixture, registryFixture, stubApi } from '../test/fixtures';
@@ -91,6 +91,42 @@ describe('Übersicht', () => {
 });
 
 describe('Bibliothek', () => {
+  test('the disk panel names every category, and cleans up only after a yes', async () => {
+    const reap = vi.fn(async () => ({ keep: 2, bytes: 0, parts: [] }));
+    const frage = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValue(true);
+    mount(<Bibliothek />, {
+      ...bibliothek(),
+      reap: reap as never,
+      disk: async () =>
+        ({
+          root: '/studio',
+          areas: { assets: 18e9, renders: 1e9, cache: 0, replaced: 0 },
+          renders: 269,
+          keep: 2,
+          reapable: {
+            bytes: 10.5e9,
+            parts: [
+              { part: 'old-renders', items: 8, bytes: 9e8 },
+              { part: 'finished-renders', items: 142, bytes: 9.6e9 },
+              { part: 'working-assets', items: 0, bytes: 0 },
+              { part: 'leftovers', items: 0, bytes: 0 },
+            ],
+          },
+          irreplaceable: [{ scene_sha256: '2d2a9bddca96aaaa', reason: 'no revision' }],
+        }) as never,
+    });
+    expect(await screen.findByText(/Fertige Renders.*: 142 Stück, 9.600 MB/)).toBeTruthy();
+    expect(screen.getByText(/Renders älterer Revisionen: 8 Stück, 900 MB/)).toBeTruthy();
+    expect(screen.getByText(/1 Render bleibt.*2d2a9bd/)).toBeTruthy();
+
+    const knopf = screen.getByRole('button', { name: 'Speicher aufräumen' });
+    fireEvent.click(knopf);
+    expect(reap).not.toHaveBeenCalled();
+    fireEvent.click(knopf);
+    await waitFor(() => expect(reap).toHaveBeenCalledWith(2));
+    frage.mockRestore();
+  });
+
   const bibliothek = () => stubApi({ registry: async () => bibliothekFixture as never });
 
   test('renders each row with a German status label over the engine’s English word', async () => {

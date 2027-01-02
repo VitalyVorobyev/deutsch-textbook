@@ -23,8 +23,9 @@ import typer
 
 from ..catalogs import load_character_catalog, load_narration_catalog
 from ..domain import Stage
-from ..library import DEFAULT_KEEP, disk_usage, reap_renders
+from ..library import DEFAULT_KEEP, Report, disk_usage, reap, tidy_published
 from ..storage import Store
+from ..store_lock import StoreBusy
 from .checks import catalog_warnings
 from .convert import dialogue_scene, reading_scene
 from .exercise import ExerciseAttachment
@@ -453,6 +454,8 @@ def qa_command(
         # ImportError traceback out of a verb an agent is calling.
         typer.echo(f"scene qa needs the local ASR runtime: {error}", err=True)
         raise typer.Exit(1) from error
+    except ValueError as error:
+        raise typer.BadParameter(str(error)) from error
     store.record_scene_qa(project.id, variant, report)
     manifest = json.loads((directory / "render.json").read_text())
     payload = {
@@ -678,6 +681,7 @@ def publish_command(
         "written": [str(path) for path in written],
         "stage": str(Stage.EXPORTED),
         "backup": str(backup) if backup else None,
+        "freed_bytes": tidy_published(store, root, [plan.slug]),
     }
     if json_output:
         _emit(payload)
@@ -755,7 +759,7 @@ def publish_checked_command(
         published.append(
             _plan_payload(plan, dry_run=False) | {"written": [str(path) for path in written]}
         )
-    payload = {
+    payload: dict[str, Any] = {
         "task": "scene.publish-checked",
         "level": wanted,
         "dry_run": dry_run,
@@ -763,6 +767,8 @@ def publish_checked_command(
         "refused": refused,
         "summary": {"published": len(published), "refused": len(refused)},
     }
+    if published and not dry_run:
+        payload["freed_bytes"] = tidy_published(store, root, [row["slug"] for row in published])
     if json_output:
         _emit(payload)
         return
@@ -865,29 +871,32 @@ def reap_command(
     yes: bool = typer.Option(False, "--yes", help="Remove; without it, only report."),
     json_output: bool = typer.Option(False, "--json"),
 ) -> None:
-    """Report what the studio holds on disk, and with --yes remove the renders it can remake.
+    """Report what the studio holds on disk, and with --yes remove what it can make again.
 
-    Kept: each project's newest `--keep` revisions, every signed revision, and every revision a
-    provenance manifest in `--repo` says was published. See `library.py`.
+    Sizes are blocks on disk: a file that shares its blocks with one that stays frees nothing and
+    counts as nothing. Takes, generated sounds, and the master and MP3 of every signed or published
+    revision always stay. See `library.py`.
     """
 
     store = Store()
     usage = disk_usage(store, repo.resolve(), keep)
-    result = reap_renders(store, repo.resolve(), keep) if yes else None
+    try:
+        result = reap(store, repo.resolve(), keep) if yes else None
+    except StoreBusy as error:
+        raise typer.BadParameter(str(error)) from error
     if json_output:
         _emit({"task": "scene.reap", "usage": usage, "reaped": result})
         return
-    areas = cast(dict[str, int], usage["areas"])
-    for area, size in areas.items():
+    for area, size in cast(dict[str, int], usage["areas"]).items():
         typer.echo(f"{area:<9} {size / 1e6:9.1f} MB")
-    reapable = cast(dict[str, int], usage["reapable"])
-    if result is None:
-        typer.echo(
-            f"{reapable['renders']} of {usage['renders']} renders can go "
-            f"({reapable['bytes'] / 1e6:.1f} MB); repeat with --yes to remove them"
-        )
-    else:
-        typer.echo(f"Removed {len(cast(list[str], result['removed']))} renders")
+    report = cast(Report, usage["reapable"] if result is None else result)
+    typer.echo("Can go:" if result is None else "Removed:")
+    for part in report["parts"]:
+        typer.echo(f"  {part['part']:<17} {part['items']:6}  {part['bytes'] / 1e6:9.1f} MB")
+    for row in cast(list[dict[str, str]], usage["irreplaceable"]):
+        typer.echo(f"Stays, cannot be made again: {row['scene_sha256'][:12]} · {row['reason']}")
+    total = f"{report['bytes'] / 1e6:.1f} MB"
+    typer.echo(f"{total} in all; repeat with --yes to remove" if result is None else f"{total} freed")
 
 
 @app.command("schema")

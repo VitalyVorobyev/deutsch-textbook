@@ -112,6 +112,30 @@ describe('the Zeitleiste in Mischung', () => {
     expect(await screen.findByText('spielt: line-2')).toBeTruthy();
   });
 
+  test('once the stems are cleaned up, a piece plays in the master and the view says why', async () => {
+    const objectUrl = vi.fn(async () => 'blob:tonwerk/stub');
+    const aufgeraeumt = structuredClone(sceneDetailFixture) as {
+      renders: { artifacts: { kind: string; on_disk?: boolean }[] }[];
+    };
+    for (const stueck of aufgeraeumt.renders.flatMap((lauf) => lauf.artifacts))
+      stueck.on_disk = stueck.kind === 'master';
+    mischung({ scene: async () => aufgeraeumt as never, objectUrl: objectUrl as never });
+
+    fireEvent.click(await screen.findByRole('button', { name: 'line-2 im Master hören' }));
+    await waitFor(() =>
+      expect(objectUrl).toHaveBeenCalledWith(
+        '/api/scenes/ls-wohnen-01/renders/natural/master',
+        expect.anything(),
+      ),
+    );
+    expect(objectUrl).not.toHaveBeenCalledWith(
+      expect.stringContaining('/stems/'),
+      expect.anything(),
+    );
+    expect(screen.getByText(/ihre einzelnen Spuren sind aufgeräumt/)).toBeTruthy();
+    expect(screen.getAllByText('aufgeräumt')).toHaveLength(1);
+  });
+
   test('the transport plays the master from where the playhead stands', async () => {
     const objectUrl = vi.fn(async () => 'blob:tonwerk/stub');
     mischung({ peaks: async () => peaksFixture, objectUrl: objectUrl as never });
@@ -220,7 +244,7 @@ describe('editing timing on the Zeitleiste', () => {
     fireEvent.keyDown(await screen.findByRole('button', { name: 'line-2 einzeln hören' }), {
       key: 'ArrowRight',
     });
-    expect(await screen.findByText(/Für line-2 gibt es noch keine Aufnahme/)).toBeTruthy();
+    expect(await screen.findByText(/Für line-2 liegt keine fertige Aufnahme/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Entwurf hören/ })).toBeNull();
   });
 });

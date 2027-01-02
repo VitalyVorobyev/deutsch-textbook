@@ -108,6 +108,8 @@ export function isOneEdit(a: string, b: string): boolean {
  * Open-class words (nouns, adjectives, adverbs, and verbs whose *form* an item
  * grades) are not listed here: those rely on the item's own `keyTokens`, because
  * whether the exact form matters is a property of the item, not of the word.
+ *
+ * Here any word of the list for any other is a choice. `PARADIGMS` adds the forms of one word.
  */
 const CLOSED_CLASS = new Set([
   // definite / indefinite / negative determiners
@@ -183,9 +185,50 @@ const CLOSED_CLASS = new Set([
 
 const isClosedClass = (token: string) => CLOSED_CLASS.has(bare(token).toLowerCase());
 
+const decline = (stem: string) => ['e', 'en', 'em', 'er', 'es'].map((ending) => stem + ending);
+
+/**
+ * The forms of one determiner or pronoun. Their endings are the case or the gender, so `unserer`
+ * for `unseren` is a choice like `den` for `dem`. Two different words (`dies` for `die`, `wer` for
+ * `wir`) are not: there one wrong letter is more likely a slip, unless `CLOSED_CLASS` has both.
+ *
+ * *all* without an ending is left out: *all meine Freunde* is as right as *alle meine Freunde*.
+ * So is *eins*, which is the numeral.
+ */
+const PARADIGMS: readonly (readonly string[])[] = [
+  ...['ein', 'kein', 'mein', 'dein', 'sein', 'ihr', 'unser', 'welch', 'solch', 'manch'].map(
+    (stem) => [stem, ...decline(stem)],
+  ),
+  ['euer', ...decline('eur')],
+  ...['dies', 'jed', 'jen', 'all'].map(decline),
+  ['denen', 'deren', 'derer', 'dessen'],
+  ['wer', 'wen', 'wem', 'wessen'],
+  ...['jemand', 'niemand'].map((word) => [word, `${word}en`, `${word}em`, `${word}es`]),
+];
+
+/** Second spellings of one form, all standard: right German, so never a choice against the first. */
+const FULL_FORM = new Map<string, string>([
+  ...decline('').flatMap((ending): [string, string][] => [
+    [`unsr${ending}`, `unser${ending}`],
+    [`euer${ending}`, `eur${ending}`],
+  ]),
+  ['unsern', 'unseren'],
+  ['unserm', 'unserem'],
+  ['euern', 'euren'],
+  ['euerm', 'eurem'],
+  ['dies', 'dieses'],
+  ...['kein', 'mein', 'dein', 'sein'].map((stem): [string, string] => [`${stem}s`, `${stem}es`]),
+]);
+
 /** The learner swapped one real German function word for another — a graded choice. */
-const isFunctionWordSwap = (typed: string, expected: string) =>
-  isClosedClass(expected) && isClosedClass(typed);
+function isFunctionWordSwap(typed: string, expected: string): boolean {
+  if (isClosedClass(expected) && isClosedClass(typed)) return true;
+  const [a, b] = [typed, expected].map((token) => {
+    const word = bare(token).toLowerCase();
+    return FULL_FORM.get(word) ?? word;
+  }) as [string, string];
+  return a !== b && PARADIGMS.some((forms) => forms.includes(a) && forms.includes(b));
+}
 
 /**
  * Was a wrong dictation a spelling slip rather than the confusion the item is tagged with?

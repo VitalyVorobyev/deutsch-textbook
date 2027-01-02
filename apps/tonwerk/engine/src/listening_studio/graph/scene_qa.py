@@ -210,8 +210,9 @@ def scene_qa(
         raise ValueError(f"{directory} holds no render.json; render the scene before QA")
     render: dict[str, Any] = json.loads(manifest_path.read_text())
     qa_wav = directory / "qa.wav"
-    if not qa_wav.exists():
-        raise ValueError(f"{directory} holds no qa.wav; re-render the scene")
+    for needed in (qa_wav, directory / "dry.wav"):
+        if not needed.exists():
+            raise ValueError(f"{directory} holds no {needed.name}; re-render the scene")
 
     timing = render.get("timing") or []
     utterances = [scene.utterance(row["utterance_id"]) for row in timing]

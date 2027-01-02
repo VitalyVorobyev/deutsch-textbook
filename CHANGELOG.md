@@ -46,7 +46,12 @@ GitHub Release notes.
   matching exercises say the same.
 - Five document pictures (the job advertisement, the registration form, the train cancellation, the
   receipt and the flat listing) are redrawn with much larger text.
+- In translation exercises, a wrong ending on words like *unser*, *mein*, *dieser* or *jeder*
+  (*unserer Hund* for *unseren Hund*) is no longer accepted as a typing slip. Real typos are still
+  forgiven.
 - Tooling only: the progress audit can list every rejected typed answer that nobody has reviewed.
+- Tonwerk only: the clean-up now removes everything it can compute again, shows how much space that
+  really gives back, and runs by itself after each publication. Recordings, masters and MP3s always stay.
 
 ## [0.9.0] — 2026-12-31
 

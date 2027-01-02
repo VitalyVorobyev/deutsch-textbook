@@ -82,6 +82,10 @@ character records
 - **TON-11 · The asset store never lets go of a take no kept render uses**, and `scene reap` cannot
   remove one. First step: list the takes that no render manifest, scene or evaluation names, with
   their size, before writing any deletion.
+- **TON-16 · Generated room beds can end in a loud knock, and no check hears it.** Two 45 s beds for
+  `ls-kasus-bedeutung-01` had a peak of -11 dBFS in the last second, which came back each time the bed
+  looped; automatic QA passed the scene. First step: measure the last second of every bed a published
+  scene uses against the rest of the bed, and list the scenes that stand out.
 - **TON-12 · ADR 0013 says speaker and pace QA gate publishing; the code only reports them**
   (`graph/scene_qa.py`). Speaker similarity separates men from women and little else (CON-10), so the
   code may be right. Decide it with a new ADR or a gate.
