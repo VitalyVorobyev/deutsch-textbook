@@ -24,6 +24,7 @@
  *                narrow by nature), at 390 and 768; inline links inside running prose excluded; one repeated component is one finding with a count
  *   one-screen   at 1440×760 the overview pages (Heute, Karten, Referenz, Fortschritt) must not
  *                scroll; long content pages are exempt
+ *   cramped      a table whose neighbouring cells have less than 8 px between their contents
  *   clipped      a heading, button or link whose ellipsis really truncates
  *   covered      a fixed or sticky bar that sits on top of the last content at the bottom of a phone
  *   console      console errors, failed requests, HTTP errors
@@ -108,6 +109,7 @@ type FindingType =
   | 'scroll-sticky'
   | 'touch'
   | 'one-screen'
+  | 'cramped'
   | 'clipped'
   | 'covered'
   | 'console';
@@ -315,6 +317,7 @@ interface RawMeasure {
   offenders: { sel: string; text: string; right: number }[];
   scrollers: { sel: string; sw: number; cw: number; sticky: boolean }[];
   targets: { sel: string; text: string; w: number; h: number }[];
+  cramped: { sel: string; text: string; gap: number }[];
   clipped: { sel: string; text: string }[];
   covers: { sel: string; height: number; overlap: number }[];
   empty: string | null;
@@ -364,6 +367,28 @@ async function measure(page: Page): Promise<RawMeasure> {
     const scrollers: RawMeasure['scrollers'] = [];
     const targets: RawMeasure['targets'] = [];
     const clipped: RawMeasure['clipped'] = [];
+
+    // Room between neighbouring cells of a table laid out as columns. A row of a stacked table on a
+    // phone is a block and has no neighbours; nor has a row laid out as a grid, whose gap is its own.
+    const cramped: RawMeasure['cramped'] = [];
+    for (const table of document.querySelectorAll('table')) {
+      if (!visible(table)) continue;
+      let gap = Infinity;
+      for (const row of table.rows) {
+        if (getComputedStyle(row).display !== 'table-row') continue;
+        for (let i = 1; i < row.cells.length; i++) {
+          const left = getComputedStyle(row.cells[i - 1]!);
+          const right = getComputedStyle(row.cells[i]!);
+          const spacing =
+            left.borderCollapse === 'separate' ? parseFloat(left.borderSpacing) || 0 : 0;
+          gap = Math.min(
+            gap,
+            parseFloat(left.paddingRight) + parseFloat(right.paddingLeft) + spacing,
+          );
+        }
+      }
+      if (gap < 8) cramped.push({ sel: label(table), text: textOf(table), gap });
+    }
 
     for (const el of document.body.querySelectorAll('*')) {
       const cs = getComputedStyle(el);
@@ -478,6 +503,7 @@ async function measure(page: Page): Promise<RawMeasure> {
       offenders,
       scrollers,
       targets,
+      cramped,
       clipped,
       covers,
       empty,
@@ -545,6 +571,15 @@ function record(
   }
   if (vp.name === '1440' && def.oneScreen && m.docHeight > vp.height + 1) {
     add('one-screen', label, v, `document ${m.docHeight}px tall, window ${vp.height}px`);
+  }
+  for (const g of group(m.cramped, (c) => c.sel)) {
+    add(
+      'cramped',
+      label,
+      v,
+      `${g.first.sel} "${g.first.text}" has ${g.first.gap} px between columns`,
+      g.n,
+    );
   }
   for (const g of group(m.clipped, (c) => c.sel)) {
     add('clipped', label, v, `${g.first.sel} "${g.first.text}" truncated by ellipsis`, g.n);
@@ -673,6 +708,7 @@ function printReport(): void {
     'scroll-sticky',
     'touch',
     'one-screen',
+    'cramped',
     'clipped',
     'covered',
     'console',

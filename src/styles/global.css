@@ -136,6 +136,47 @@ body {
   overflow-x: auto;
 }
 
+/* The look of a table in Referenz: a frame, a shaded header row, left-aligned columns with room
+   around them, a line between rows. `.ref-table` goes on the wrapper, which is also what scrolls.
+   Inside an article the same component follows the article's own tables instead; the typography
+   plugin styles no row heading, so that cell gets the padding of its neighbours here. */
+@layer components {
+  .ref-table {
+    overflow-x: auto;
+  }
+  .ref-table:not(.article-prose *) {
+    @apply rounded-xl border border-stone-200 dark:border-stone-700;
+    table {
+      @apply border-collapse;
+    }
+    thead {
+      @apply bg-stone-50 dark:bg-stone-800;
+    }
+    th,
+    td {
+      @apply px-2 py-2 text-left align-top sm:px-4;
+    }
+    th {
+      @apply font-semibold;
+    }
+    tbody tr {
+      @apply border-t border-stone-200 dark:border-stone-700;
+    }
+  }
+  /* Five columns of short forms: narrower gutters, so that it fits a phone without scrolling. */
+  .ref-table-wide:not(.article-prose *) :is(th, td) {
+    @apply px-1.5 sm:px-3;
+  }
+  h2 + .ref-table {
+    margin-top: 1rem;
+  }
+  .article-prose .ref-table tbody th {
+    padding: 0.5714286em 0.5714286em 0.5714286em 0;
+    text-align: start;
+    vertical-align: baseline;
+  }
+}
+
 /* A record table (a header row of plain labels, one record per row) reads as a stack of cards on a
    phone instead of scrolling sideways: the header row goes, and each cell carries its column's
    label (`labelStackTables`, src/lib/stack-table.ts). Without script the table keeps its normal
@@ -186,6 +227,9 @@ table.stack-table {
 }
 [data-theme='dark'] .stack-table tr {
   border-color: var(--color-stone-700);
+}
+[data-theme='dark'] .stack-table [data-label]::before {
+  color: var(--color-stone-400);
 }
 
 /* A grid the learner has to read two-dimensionally keeps its horizontal scroll, and says so: a
