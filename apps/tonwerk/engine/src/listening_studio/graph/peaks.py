@@ -8,7 +8,11 @@ flat line two pixels high beside the speech.
 The numbers are a picture of bytes that already exist, so they are computed from the stem files
 the render wrote and cached beside them (`peaks-<resolution>ms.json`). A render directory is keyed
 by scene sha and variant and never rewritten with other audio, so the cache cannot go stale; the
-reaper removes it with its tree.
+clean-up (`library.py`) removes it with its tree.
+
+A published render keeps its master and loses its stems, so an entry whose stem is gone has no
+track here and the editor draws its span without a waveform. That answer is not cached: the next
+render brings the stems back.
 """
 
 from __future__ import annotations
@@ -66,9 +70,13 @@ def render_peaks(directory: Path, *, resolution_ms: int) -> dict[str, Any]:
     manifest = json.loads((directory / "render.json").read_text())
     declared = {row["path"] for row in manifest.get("artifacts", [])}
     tracks = []
+    complete = True
     for row in manifest.get("timeline", []):
         stem = f"stems/{row['entry_id']}.wav"
         if stem not in declared:
+            continue
+        if not (directory / stem).is_file():
+            complete = False
             continue
         tracks.append(
             {
@@ -93,6 +101,8 @@ def render_peaks(directory: Path, *, resolution_ms: int) -> dict[str, Any]:
         "master": peak_levels(directory / "master.wav", resolution_ms=resolution_ms),
         "tracks": tracks,
     }
+    if not complete:
+        return result
     # Written whole or not at all: two tabs asking at once must not leave half a file behind.
     with tempfile.NamedTemporaryFile(
         "w", dir=directory, prefix=".peaks-", suffix=".json", delete=False

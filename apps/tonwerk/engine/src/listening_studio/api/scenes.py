@@ -81,6 +81,9 @@ def render_availability(store: Store, scene: Scene) -> list[dict[str, Any]]:
     only account of the mix that is not a plan — and without them a client can say a variant is
     rendered and nothing about what it sounds like. Absent before a render, and never invented:
     the authored `at_ms` is a request, not a time.
+
+    Each artifact also says whether its file is still `on_disk`: a clean-up (`library.py`) leaves a
+    published render its master and its MP3, and its stems come back with the next render.
     """
 
     found: list[dict[str, Any]] = []
@@ -115,7 +118,10 @@ def render_availability(store: Store, scene: Scene) -> list[dict[str, Any]]:
                 master_sha256=master["sha256"] if master else None,
                 timing=manifest.get("timing", []),
                 timeline=manifest.get("timeline", []),
-                artifacts=manifest.get("artifacts", []),
+                artifacts=[
+                    artifact | {"on_disk": (directory / str(artifact.get("path"))).is_file()}
+                    for artifact in manifest.get("artifacts", [])
+                ],
             )
         found.append(row)
     return found

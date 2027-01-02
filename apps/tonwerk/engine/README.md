@@ -60,7 +60,7 @@ Model weights are never downloaded implicitly. `models list` prints `models.lock
 | `scene validate` · `create` · `from-dialogue` · `from-reading` · `show` | the scene document |
 | `scene render` · `qa` · `regenerate-corpus` | audio and its automatic QA |
 | `scene publish` · `publish-checked` · `delete` · `schema` | the repository side |
-| `scene archive` · `fork` · `reap` | the library: hide a project, copy one into a new draft, report and remove old renders (`reap` without `--yes` only reports) |
+| `scene archive` · `fork` · `reap` | the library: hide a project, copy one into a new draft, report and remove what can be made again ([below](#cleaning-up); `reap` without `--yes` only reports) |
 
 Every verb that takes `--json` prints exactly one JSON document on stdout. The whole verb runs
 under `scene.cli.json_verb`, which sends library output to stderr: the pinned Qwen adapter prints
@@ -90,7 +90,7 @@ The thresholds are constants in `pace.py`.
 | `qa.py` · `speaker_qa.py` · `soundscape.py` | transcript thresholds and the pinned Whisper; WavLM identity; the bed-level measurement |
 | `domain.py` | the shared vocabulary: the stage machine, bilingual text, single-choice questions, the QA report and the WER comparison |
 | `storage.py` | the SQLite store and its Alembic migrations |
-| `library.py` | what the studio holds on disk, and the render reaper |
+| `library.py` · `disk.py` · `store_lock.py` | what the studio holds on disk, and its clean-up; how many bytes files that share blocks really take; the lock that keeps a clean-up and a render apart |
 | `evaluation.py` | the voice evaluation runner and its blind listening page |
 | `api/` · `web.py` | the JSON API, one module per concern, and the app factory |
 | `catalogs.py` · `sources.py` | the character and narration catalogs; imported and generated sounds |
@@ -208,6 +208,40 @@ The stage machine is `draft → validated → audio_generated → automatically_
 [human_approved →] exported`, in `storage.STAGE_TRANSITIONS`: a checked scene is exported
 directly, or after an optional approval.
 
+### Cleaning up
+
+What a model made or a person brought in is never removed: takes, generated sounds, impulse
+responses, `voices/`, `sources/`, `replaced/`, `evaluations/` and the database. What ffmpeg computes
+from them is most of the disk, because every line's `track` is as long as its scene. `scene reap`
+(`library.py`, also the Bibliothek's disk panel) reports it in four categories, and `--yes` removes
+it:
+
+| Category | What goes |
+| --- | --- |
+| `old-renders` | the tree of a revision that is not one of its project's newest `--keep` (2), not signed and not published |
+| `finished-renders` | `stems/`, `dry.wav` and `qa.wav` of a signed or published render; `master.wav`, `publish.mp3`, `render.json` and the cached peaks stay |
+| `working-assets` | the audio of the sidecar kinds `track`, `loudnorm`, `pace`, `mix` and `encode`, unless a render that stays whole was made from it |
+| `leftovers` | a `scene-render-*` folder that a crashed render left more than a day ago |
+
+- **A scene in work is not touched**: the newest revision of a project that is not exported, and a
+  published scene whose master is no longer the published one.
+- **The kinds are an allowlist.** A file of another kind, or with no sidecar, stays.
+- **Nothing goes that could not be made again.** A tree that no revision hashes to, or whose take
+  is missing, stays as it is and is listed with the reason.
+- **A render and a clean-up never overlap.** A render holds `render.lock`, and `reap` refuses while
+  one does, or while a work folder was written to within the last hour.
+- **Every publish ends with the second and third category for its own project** (`tidy_published`).
+  Until then the editor plays the stems and QA reads `dry.wav` and `qa.wav`.
+- **The sizes are what the disk gets back.** A render tree is made of APFS clones of assets, so the
+  sum of the file sizes counts a recording twice and deleting one copy frees nothing. `disk.py` asks
+  the file system which files share their blocks.
+
+Rendering a cleaned scene brings everything back from its takes and calls no model. With the same
+ffmpeg and LAME the bytes are the same. After an ffmpeg update the samples of every WAV are the same
+and the hashes are not, because the WAV header names the version: the scene goes back to
+`audio_generated` and needs QA and a new publish. To listen to the published recording, play its master; render again
+only to work on the scene.
+
 ## The JSON API
 
 `src/listening_studio/api/` is the whole surface, one module per concern. `web.py` registers, in
@@ -302,9 +336,8 @@ Layout, under the studio work directory: `renders/<scene-sha256>/<variant>/` hol
 `stems/<entry-id>.wav`, `master.wav`, `dry.wav`, `qa.wav`, `publish.mp3` and `render.json`. The
 manifest carries every node hash and impl version, every asset sha and its provenance, the
 `models.lock.json` rows for the engines that ran, the ffmpeg version, and the **timing table** — one
-`{utterance_id, start_ms, end_ms}` per turn, which is the cue source for publishing. Stems and
-masters are kept per scene sha until `scene reap` (or the Bibliothek's disk panel) removes the
-trees of older revisions.
+`{utterance_id, start_ms, end_ms}` per turn, which is the cue source for publishing. A published
+render keeps its master, MP3 and manifest, and loses the rest ([Cleaning up](#cleaning-up)).
 
 Formats: the working master is stereo 48 kHz `pcm_s24le`. Two derivatives are always produced:
 `qa.wav` (mono 16 kHz, the only format Whisper and WavLM are given) and `publish.mp3` (stereo

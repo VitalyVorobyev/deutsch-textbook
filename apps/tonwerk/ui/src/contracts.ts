@@ -277,24 +277,36 @@ export const sceneForkSchema = z.looseObject({
 export type SceneFork = z.infer<typeof sceneForkSchema>;
 
 /**
- * What the studio holds on disk, per tree, and what the render reaper could remove.
+ * One category of the clean-up: how many things would go, and the room that really frees. A file
+ * that shares its blocks with one that stays counts as nothing.
+ */
+export const diskPartSchema = z.looseObject({
+  part: z.string(),
+  items: z.number(),
+  bytes: z.number(),
+});
+
+/**
+ * What the studio holds on disk, per tree, and what its clean-up could remove.
  *
- * `renders` is the tree that grows with editing; `assets` and `cache` make a re-render cheap and
- * are never reaped; `replaced` holds published bytes a republish backed up.
+ * Blocks a render shares with the asset it was cloned from are counted once, under `assets`.
+ * `replaced` holds published bytes a republish backed up and is never cleaned. `irreplaceable`
+ * lists the renders that stay because nothing could make them again.
  */
 export const diskSchema = z.looseObject({
   root: z.string(),
   areas: z.record(z.string(), z.number()),
   renders: z.number(),
   keep: z.number(),
-  reapable: z.looseObject({ renders: z.number(), bytes: z.number() }),
+  reapable: z.looseObject({ bytes: z.number(), parts: z.array(diskPartSchema) }),
+  irreplaceable: z.array(z.looseObject({ scene_sha256: z.string(), reason: z.string() })),
 });
 export type Disk = z.infer<typeof diskSchema>;
 
 export const reapSchema = z.looseObject({
   keep: z.number(),
-  removed: z.array(z.string()),
   bytes: z.number(),
+  parts: z.array(diskPartSchema),
 });
 export type Reap = z.infer<typeof reapSchema>;
 
@@ -322,11 +334,15 @@ export const spanSchema = z.looseObject({
 });
 export type Span = z.infer<typeof spanSchema>;
 
-/** One file a render wrote: the master, the dry mix, the QA cut, a per-entry stem. */
+/**
+ * One file a render wrote: the master, the dry mix, the QA cut, a per-entry stem. A published
+ * render keeps its master and its MP3; the others are no longer `on_disk` after a clean-up.
+ */
 export const artifactSchema = z.looseObject({
   path: z.string(),
   sha256: z.string(),
   kind: z.string(),
+  on_disk: z.boolean().default(true),
 });
 export type Artifact = z.infer<typeof artifactSchema>;
 

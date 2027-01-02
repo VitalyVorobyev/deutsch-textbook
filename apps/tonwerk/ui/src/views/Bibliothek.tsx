@@ -13,7 +13,7 @@
  * Two operations live here because they are about the library rather than one scene: **forking**
  * (a new draft from a take's head revision) and **archiving** a studio scene out of sight. Neither
  * deletes anything. The disk panel is the third: it shows what the studio holds and offers to
- * remove the renders it can make again.
+ * remove what it can make again.
  */
 import { FELD, WAHL } from '../components/steuerung';
 import { Button } from '@vitavision/ui';
@@ -422,10 +422,18 @@ function Aufgaben({ row }: { row: RegistryRow }): React.JSX.Element {
 /**
  * What the studio holds on disk, and the one button that frees any of it.
  *
- * Only renders are removed, and only those of revisions nobody can still need: a project's newest
- * two, every signed revision and every published one stay. Synthesised lines live in `assets` and
- * are kept, which is why a removed render costs a mix and not a synthesis to make again.
+ * What goes is what ffmpeg can compute again: the renders of old revisions, the stems of finished
+ * ones, and the files in between. Synthesised lines, generated sounds, masters and MP3s stay, which
+ * is why a removed render costs a mix and not a synthesis to make again. The rule is the engine's
+ * (`library.py`); this panel only names its categories.
  */
+const TEILE: Record<string, string> = {
+  'old-renders': 'Renders älterer Revisionen',
+  'finished-renders': 'Fertige Renders, nur ihre Spuren',
+  'working-assets': 'Zwischenstände von Spuren und Mischungen',
+  leftovers: 'Reste abgebrochener Renders',
+};
+
 function Speicher(): React.JSX.Element {
   const api = useApi();
   const [stand, setStand] = useState(0);
@@ -436,7 +444,7 @@ function Speicher(): React.JSX.Element {
 
   async function aufraeumen(): Promise<void> {
     if (!data) return;
-    const frage = `${zahl(data.reapable.renders)} Renders (${megabyte(data.reapable.bytes)}) entfernen? Sie lassen sich aus ihren Revisionen neu rendern.`;
+    const frage = `${megabyte(data.reapable.bytes)} freigeben? Was entfernt wird, lässt sich ohne neue Sprachaufnahme wieder rendern.`;
     if (!window.confirm(frage)) return;
     setLaeuft(true);
     setProblem(null);
@@ -454,7 +462,7 @@ function Speicher(): React.JSX.Element {
     <Platte
       titel="Speicher"
       zaehler={data ? megabyte(Object.values(data.areas).reduce((a, b) => a + b, 0)) : undefined}
-      erklaerung="Was das Studio neben der Datenbank hält. Entfernt werden nur Renders älterer Revisionen: die zwei neuesten jedes Projekts, jede unterschriebene und jede veröffentlichte bleiben."
+      erklaerung="Was das Studio neben der Datenbank hält. Entfernt wird nur, was sich neu berechnen lässt. Immer bleiben jede Sprachaufnahme und jeder erzeugte Klang, Master und MP3 jeder unterschriebenen, jeder veröffentlichten und der zwei neuesten Revisionen eines Projekts, und alles an einer Szene, die noch in Arbeit ist."
     >
       {error ? <p className="hinweis hinweis-alarm">{fehlerText(error)}</p> : null}
       {problem ? <p className="hinweis hinweis-alarm">{fehlerText(problem)}</p> : null}
@@ -469,16 +477,30 @@ function Speicher(): React.JSX.Element {
             ))}
           </dl>
           <p className="leise">
-            {zahl(data.renders)} Renders, davon {zahl(data.reapable.renders)} entbehrlich (
-            {megabyte(data.reapable.bytes)}).
+            {zahl(data.renders)} Renders. Entbehrlich sind {megabyte(data.reapable.bytes)}:
           </p>
+          <ul className="leise">
+            {data.reapable.parts.map((teil) => (
+              <li key={teil.part}>
+                {TEILE[teil.part] ?? teil.part}: {zahl(teil.items)} Stück, {megabyte(teil.bytes)}
+              </li>
+            ))}
+          </ul>
+          {data.irreplaceable.length > 0 ? (
+            <p className="leise">
+              {zahl(data.irreplaceable.length)}{' '}
+              {data.irreplaceable.length === 1 ? 'Render bleibt' : 'Renders bleiben'}, weil die
+              Revision oder eine Sprachaufnahme dazu fehlt:{' '}
+              {data.irreplaceable.map((render) => kurzSha(render.scene_sha256)).join(', ')}.
+            </p>
+          ) : null}
           <div>
             <Button
               size="sm"
-              disabled={laeuft || data.reapable.renders === 0}
+              disabled={laeuft || data.reapable.parts.every((teil) => teil.items === 0)}
               onClick={() => void aufraeumen()}
             >
-              {laeuft ? 'Räumt auf …' : 'Alte Renders entfernen'}
+              {laeuft ? 'Räumt auf …' : 'Speicher aufräumen'}
             </Button>
           </div>
         </div>

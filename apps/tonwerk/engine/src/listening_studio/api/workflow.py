@@ -37,6 +37,7 @@ from ..graph.assets import sha256_file as sha256
 from ..graph.peaks import RESOLUTION_MAX_MS, RESOLUTION_MIN_MS, render_peaks
 from ..graph.render import designed_digests, plan_scene, render_scene
 from ..graph.scene_qa import scene_qa
+from ..library import tidy_published
 from ..scene.model import Scene
 from ..scene.publish import (
     PUBLISHED_VARIANT,
@@ -484,7 +485,11 @@ def router(
             raise HTTPException(404, f"{path} is not an artifact of this render")
         target = directory / path
         if not target.is_file():
-            raise HTTPException(404, f"{path} is declared by this render but is not on disk")
+            raise HTTPException(
+                404,
+                f"{path} is declared by this render but is not on disk; a clean-up removes the "
+                "working copies of a published render, and re-rendering the scene brings them back",
+            )
         return FileResponse(
             target,
             media_type=MEDIA_TYPES.get(target.suffix.lower(), "application/octet-stream"),
@@ -666,6 +671,7 @@ def router(
         answer["written"] = [str(path) for path in written]
         answer["stage"] = str(Stage.EXPORTED)
         answer["backup"] = str(backup) if backup else None
+        answer["freed_bytes"] = tidy_published(store, repo, [plan.slug])
         return answer
 
     @api.post("/scenes/{slug}/decline")

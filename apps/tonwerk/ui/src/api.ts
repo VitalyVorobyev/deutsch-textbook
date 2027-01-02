@@ -203,7 +203,7 @@ export interface Api {
   forkScene(slug: string, newSlug: string): Promise<SceneFork>;
   /** The studio's trees on disk, with what keeping the newest `keep` revisions would free. */
   disk(keep: number, signal?: AbortSignal): Promise<Disk>;
-  /** Remove the render trees `disk` counts as reapable. */
+  /** Remove everything `disk` lists as reapable. A 409 while a render is in progress. */
   reap(keep: number): Promise<Reap>;
 
   /** Stored voice references, plus the consent rules a new one is held to. */

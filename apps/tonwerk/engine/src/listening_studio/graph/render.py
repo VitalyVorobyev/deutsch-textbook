@@ -75,6 +75,7 @@ from ..scene.model import (
     SpeechEntry,
     Utterance,
 )
+from ..store_lock import writing_nodes
 from .assets import AssetStore, place_copy, sha256_file
 from .nodes import (
     NO_SOUND_ENGINE,
@@ -313,7 +314,10 @@ def generate_sound(
     assets = AssetStore(store_dir)
     cache = NodeCache(store_dir)
     node = sound_gen_node(request, engine)
-    with tempfile.TemporaryDirectory(prefix="sound-gen-", dir=store_dir) as raw:
+    with (
+        writing_nodes(store_dir),
+        tempfile.TemporaryDirectory(prefix="sound-gen-", dir=store_dir) as raw,
+    ):
         return evaluate_or_reuse(
             node,
             partial(_sound, engine, request),
@@ -902,7 +906,12 @@ def render_scene(
     previous_master = _manifest_master(directory / "render.json")
     runs: list[NodeRun] = []
 
-    with tempfile.TemporaryDirectory(prefix="scene-render-", dir=store_dir) as raw:
+    # Held until the manifest is written: the manifest is what tells a clean-up which assets this
+    # render still needs, and it copies their sidecars.
+    with (
+        writing_nodes(store_dir),
+        tempfile.TemporaryDirectory(prefix="scene-render-", dir=store_dir) as raw,
+    ):
         work = Path(raw)
 
         done: dict[str, str] = {}
@@ -1008,24 +1017,24 @@ def render_scene(
             assets, directory, stems=stems, master=master, dry=dry, qa=qa, publish=publish
         )
 
-    result = RenderResult(
-        scene_slug=scene.slug,
-        scene_sha256=scene_sha,
-        variant=variant,
-        directory=directory,
-        manifest_path=directory / "render.json",
-        artifacts=artifacts,
-        timing=timing,
-        timeline=timeline,
-        nodes=runs,
-        duration_ms=scene_end,
-        acoustics=acoustics,
-        ir_assets={acoustics.room_id: ir_asset} if ir_asset and acoustics.room_id else {},
-        voices=cast_voices,
-        designed_voices=cast_designed,
-        previous_master_sha256=previous_master,
-    )
-    _write_manifest(result, scene, assets, engines, sound_engine)
+        result = RenderResult(
+            scene_slug=scene.slug,
+            scene_sha256=scene_sha,
+            variant=variant,
+            directory=directory,
+            manifest_path=directory / "render.json",
+            artifacts=artifacts,
+            timing=timing,
+            timeline=timeline,
+            nodes=runs,
+            duration_ms=scene_end,
+            acoustics=acoustics,
+            ir_assets={acoustics.room_id: ir_asset} if ir_asset and acoustics.room_id else {},
+            voices=cast_voices,
+            designed_voices=cast_designed,
+            previous_master_sha256=previous_master,
+        )
+        _write_manifest(result, scene, assets, engines, sound_engine)
     return result
 
 
@@ -1399,9 +1408,8 @@ def _publish_artifacts(
 ) -> list[Artifact]:
     """Copy the render's outputs out of the content-addressed store under readable names.
 
-    Stems and masters are kept per scene sha **forever**: nothing in this module deletes a
-    render, because a published artifact's stems are the only way to re-mix it without re-running
-    a model whose weights may have moved on.
+    Nothing in this module deletes a render. `library.py` does, and only what this one can make
+    again from the takes: a take is never removed, because the model behind it may have moved on.
     """
 
     (directory / "stems").mkdir(parents=True, exist_ok=True)

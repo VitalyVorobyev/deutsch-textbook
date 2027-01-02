@@ -215,6 +215,7 @@ export function Zeitleiste({
   entwurf,
   setEntwurf,
   bearbeitbar = false,
+  spurenDa = true,
 }: {
   api: Api;
   slug: string;
@@ -232,6 +233,8 @@ export function Zeitleiste({
   entwurf?: Scene;
   setEntwurf?(next: Scene): void;
   bearbeitbar?: boolean;
+  /** False once a clean-up removed a finished render's stems: a piece then plays in the master. */
+  spurenDa?: boolean;
 }): React.JSX.Element {
   const gespeichert = original ?? entwurf;
   const aktuell = entwurf ?? original;
@@ -415,15 +418,19 @@ export function Zeitleiste({
             : transport.quelle
               ? `spielt: ${transport.quelle.name}`
               : bearbeiten
-                ? 'Klick spielt ab dort oder ein Stück allein; Ziehen verschiebt es.'
-                : 'Klick auf die Skala spielt den Master ab dort, Klick auf ein Stück nur dieses.'}
+                ? spurenDa
+                  ? 'Klick spielt ab dort oder ein Stück allein; Ziehen verschiebt es.'
+                  : 'Klick spielt den Master ab dort; Ziehen verschiebt ein Stück. Einzeln hören geht nach dem nächsten Render.'
+                : spurenDa
+                  ? 'Klick auf die Skala spielt den Master ab dort, Klick auf ein Stück nur dieses.'
+                  : 'Klick spielt den Master ab dort. Einzeln hören geht nach dem nächsten Render.'}
         </span>
       </div>
       {planStand.art !== 'gleich' ? (
         <PlanZeile
           stand={planStand}
           vorschau={vorschau}
-          kannVorschau={!!plan && vorschauMoeglich()}
+          kannVorschau={spurenDa && !!plan && vorschauMoeglich()}
           nurZeit={!!gespeichert && !!aktuell && nurZeitGeaendert(gespeichert, aktuell)}
           starten={vorschauStarten}
         />
@@ -495,6 +502,7 @@ export function Zeitleiste({
                     durchgefallen={urteile.get(span.entry_id) === false}
                     gewaehlt={auswahl === span.entry_id}
                     bearbeiten={bearbeiten}
+                    einzeln={spurenDa}
                     blenden={
                       eintrag?.type === 'ambience'
                         ? { ein: eintrag.fade_in_ms, aus: eintrag.fade_out_ms }
@@ -507,7 +515,7 @@ export function Zeitleiste({
                       }
                       setAuswahl(span.entry_id);
                       vorschau.anhalten();
-                      transport.spielen(stem(span));
+                      transport.spielen(spurenDa ? stem(span) : master(span.start_ms));
                     }}
                     greifen={(event, griff) => greifen(event, span.entry_id, griff)}
                     schieben={(dMs) => {
@@ -580,7 +588,7 @@ function PlanZeile({
   else if (stand.art === 'fehler') text = `Kein Plan für den Entwurf: ${fehlerText(stand.fehler)}`;
   else if (stand.art === 'fertig' && !stand.plan.complete)
     text =
-      `Für ${stand.plan.missing.join(', ')} gibt es noch keine Aufnahme dieser Fassung. ` +
+      `Für ${stand.plan.missing.join(', ')} liegt keine fertige Aufnahme dieser Fassung vor. ` +
       'Wo alles liegt, zeigt erst der nächste Render.';
   else
     text =
@@ -727,6 +735,7 @@ function Stueck({
   durchgefallen,
   gewaehlt,
   bearbeiten,
+  einzeln,
   blenden,
   hoeren,
   greifen,
@@ -743,6 +752,8 @@ function Stueck({
   durchgefallen: boolean;
   gewaehlt: boolean;
   bearbeiten: boolean;
+  /** Whether a press plays this piece alone, or the master from where it starts. */
+  einzeln: boolean;
   blenden: { ein: number; aus: number } | null;
   hoeren(): void;
   greifen(event: React.PointerEvent<SVGElement>, griff: Griff): void;
@@ -761,13 +772,13 @@ function Stueck({
   const titel =
     `${span.entry_id} · ${dauer(lage.start_ms)} – ${dauer(lage.end_ms)}` +
     (verschoben ? ` (gerendert ${dauer(span.start_ms)} – ${dauer(span.end_ms)})` : '') +
-    (bearbeiten ? ' · Klick hört, Ziehen verschiebt' : ' · einzeln hören');
+    (bearbeiten ? ' · Klick hört, Ziehen verschiebt' : einzeln ? ' · einzeln hören' : ' · hören');
   return (
     <g
       className={`zeitleiste-stueck${bearbeiten ? ' zeitleiste-stueck-beweglich' : ''}`}
       role="button"
       tabIndex={0}
-      aria-label={`${span.entry_id} einzeln hören`}
+      aria-label={`${span.entry_id} ${einzeln ? 'einzeln' : 'im Master'} hören`}
       aria-pressed={gewaehlt}
       onClick={(event) => {
         // The plate's own click plays the master; a click on a piece means this piece.

@@ -120,9 +120,15 @@ instructions.
 - **Archivieren** puts a studio scene out of the default view and out of the Prüfung queue.
   Nothing is deleted; *Archiv zeigen* brings it back. Planned rows cannot be archived, because a
   plan entry is work still owed.
-- **Speicher** shows what the studio holds on disk. *Alte Renders entfernen* removes the renders of
-  older revisions. It keeps each project's two newest, every signed revision and every published
-  one; the removed ones can be rendered again from their revision.
+- **Speicher** shows what the studio holds on disk and how much of it *Speicher aufräumen* would
+  really free. It removes only what can be computed again: the renders of older revisions, the
+  separate tracks of finished recordings, and files in between. What stays: every spoken take,
+  every generated sound, the master and MP3 of signed and published recordings and of each
+  project's two newest revisions, and everything about a scene still in work. Publishing a scene
+  clears its tracks by itself. While something renders, the clean-up refuses.
+- After a clean-up a published scene still plays whole in the editor, but its lines no longer play
+  one by one and the timeline has no waveforms. *Rendern* brings them back without speaking anything
+  again. If ffmpeg was updated in the meantime, the scene then needs a new check and a new publish.
 
 ## Walkthrough: narrate a Lesetext
 
