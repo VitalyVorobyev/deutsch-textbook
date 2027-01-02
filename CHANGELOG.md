@@ -13,6 +13,11 @@ GitHub Release notes.
 
 ### Added
 
+- New B1 topic *Warum dieser Kasus?*: why you say *auf den Bus warten* although nobody moves, but *an
+  einem Text arbeiten*; why it is *ich antworte dir* but *ich frage dich*; and why *zum Arzt* has the
+  dative although it is a direction. It also says where the reasons stop, and gives you five steps for a
+  new verb. With three drawings, practice, a conversation in the sports club, a reading, writing and
+  speaking, and delayed checks. It follows *Was die Präposition verrät*.
 - New B1 topic *Was die Präposition verrät*: what the preposition after a verb tends to mean, how to
   choose between *um*, *für* and *gegen* or *auf* and *über*, and how to guess an unknown verb and
   check the guess. With practice, a conversation at the bakery, a reading, writing and speaking, and

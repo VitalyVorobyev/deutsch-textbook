@@ -1,0 +1,83 @@
+# An intensive reading with two verbs the learner has probably not met and that stay without a
+# gloss, because the case after them is the clue: tüfteln an + Dativ and lauschen + Dativ. The
+# second question turns on fehlen, where the person is in the dative. The third explanation
+# says where guessing ends: anhören means nearly the same as lauschen and has the accusative.
+topic: kasus-bedeutung
+kind: intensive
+title_de: "Fünf Töne"
+text:
+  - >-
+    Über mir wohnt ein Musiker. [[Den ganzen Winter lang::all winter long::всю зиму::усю зиму]]
+    tüftelte er jeden Abend an einem Lied. Immer wieder hörte ich
+    [[dieselben fünf Töne::the same five notes::одни и те же пять нот::ті самі п'ять нот]],
+    manchmal bis elf Uhr. Irgendwann klopfte ich an seine Tür und
+    [[beschwerte mich::complained::пожаловался::поскаржився]].
+  - >-
+    Im März war es plötzlich still. Das Klavier gehörte nämlich seiner Schwester, und die
+    brauchte es jetzt selbst. Endlich Ruhe, dachte ich. Aber schon nach drei Tagen fehlte mir
+    etwas. Im Treppenhaus merkte ich, dass es
+    [[den anderen genauso ging::it was the same for the others::с другими было то же самое::з іншими було те саме]].
+  - >-
+    Also schrieben wir alle zusammen an die Schwester. Ihre Antwort kam schnell:
+    „[[Holt es ab::come and pick it up::забирайте его::забирайте його]]! Ich spiele ja doch nie.“
+    Seit gestern steht das Klavier wieder oben. Das Lied ist
+    [[noch lange nicht fertig::far from finished::ещё далеко не готово::ще далеко не готова]].
+    Aber abends [[mache ich das Radio aus::I turn off the radio::я выключаю радио::я вимикаю радіо]]
+    und lausche meinen fünf Tönen.
+questions:
+  - id: frage-tuefteln
+    outcomes: [kasus-verstehen]
+    type: mc
+    prompt: "Was machte der Musiker im Winter jeden Abend?"
+    options:
+      - "Er dachte an ein Lied, das er früher oft gehört hatte."
+      - "Er arbeitete lange und genau an einem eigenen Lied."
+      - "Er schickte seine Lieder an andere Musiker."
+    correct: 1
+    translation:
+      en: "What did the musician do every evening in winter?"
+      ru: "Что делал музыкант зимой каждый вечер?"
+      uk: "Що робив музикант узимку щовечора?"
+    explain:
+      en: "An einem Lied is the dative, as with arbeiten an: he is busy with the song. For thoughts or a letter that go somewhere it would be an ein Lied. Tüfteln means “to work on something tricky for a long time”."
+      ru: "An einem Lied — это Dativ, как при arbeiten an: он занят песней. Если бы туда шли мысли или письмо, стояло бы an ein Lied. Tüfteln — «долго и тщательно над чем-то возиться»."
+      uk: "An einem Lied — це Dativ, як при arbeiten an: він зайнятий піснею. Якби туди йшли думки або лист, стояло б an ein Lied. Tüfteln — «довго й ретельно над чимось морочитися»."
+      de: "„An einem Lied“ ist Dativ, wie bei „arbeiten an“: Er ist damit beschäftigt. Wenn Gedanken oder ein Brief dorthin gehen, heißt es „an ein Lied“. „Tüfteln“ bedeutet: lange und genau an etwas Schwierigem arbeiten."
+
+  - id: frage-fehlen
+    outcomes: [kasus-verstehen]
+    type: mc
+    prompt: "„Schon nach drei Tagen fehlte mir etwas.“ Was ist gemeint?"
+    options:
+      - "Ich wollte die Musik wieder hören."
+      - "Ich konnte meinen Schlüssel nicht finden."
+      - "Ich wurde krank und lag im Bett."
+    correct: 0
+    translation:
+      en: "“Schon nach drei Tagen fehlte mir etwas.” What is meant?"
+      ru: "«Schon nach drei Tagen fehlte mir etwas». Что имеется в виду?"
+      uk: "«Schon nach drei Tagen fehlte mir etwas». Що мається на увазі?"
+    explain:
+      en: "Mir is the person who feels that something is not there. The sentence before it tells you what: it is quiet, there is no piano any more. Something is missing to this person, in other words, he or she misses it."
+      ru: "Mir — это тот, кому чего-то не хватает. Чего именно, видно из предыдущих предложений: стало тихо, пианино больше нет."
+      uk: "Mir — це той, кому чогось бракує. Чого саме, видно з попередніх речень: стало тихо, піаніно більше немає."
+      de: "„Mir“ ist die Person, die merkt: Etwas ist nicht mehr da. Was das ist, steht in den Sätzen davor: Es ist still, und das Klavier ist weg."
+
+  - id: frage-lauschen
+    outcomes: [kasus-verstehen]
+    type: mc
+    prompt: "„Abends lausche ich meinen fünf Tönen.“ Was macht die Person?"
+    options:
+      - "Sie spielt die Töne auf dem Klavier."
+      - "Sie ärgert sich wieder über die Töne."
+      - "Sie hört den Tönen aufmerksam zu."
+    correct: 2
+    translation:
+      en: "“Abends lausche ich meinen fünf Tönen.” What is the person doing?"
+      ru: "«Abends lausche ich meinen fünf Tönen». Что делает этот человек?"
+      uk: "«Abends lausche ich meinen fünf Tönen». Що робить ця людина?"
+    explain:
+      en: "The radio is off, and meinen fünf Tönen is the dative, as with zuhören: the notes receive attention. Such a guess still needs the dictionary, because sich etwas anhören means nearly the same and has the accusative."
+      ru: "Радио выключено, а meinen fünf Tönen — это Dativ, как при zuhören: звуки слушают внимательно. Но такую догадку нужно проверить по словарю: sich etwas anhören значит почти то же самое, а требует Akkusativ."
+      uk: "Радіо вимкнено, а meinen fünf Tönen — це Dativ, як при zuhören: звуки слухають уважно. Але такий здогад треба перевірити за словником: sich etwas anhören означає майже те саме, а вимагає Akkusativ."
+      de: "Das Radio ist aus, und „meinen fünf Tönen“ ist Dativ, wie bei „zuhören“: Die Töne bekommen Aufmerksamkeit. Prüf so etwas trotzdem im Wörterbuch. „Sich etwas anhören“ bedeutet fast dasselbe und steht mit Akkusativ."

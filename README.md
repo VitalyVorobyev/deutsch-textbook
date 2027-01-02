@@ -26,10 +26,10 @@ mastered, and the next topic to learn.*
 
 - **A fully authored course from A1 to B1, and fourteen B2 units** — thirteen A1 and twenty-five A2
   units, each with a diagnostic pretest, a full article, a graded reading,
-  exercises, and its own vocabulary; twenty-two B1 units are live — the fourteen of
-  the frozen contract plus eight that close gaps around it (six for the DTZ Themen and
+  exercises, and its own vocabulary; twenty-three B1 units are live — the fourteen of
+  the frozen contract plus nine that close gaps around it (six for the DTZ Themen and
   Sprachhandlungen denominators, one on what verb prefixes mean, one on what the preposition after a
-  verb tells you) — with an end-of-level checkpoint and an entry placement test. B2 is complete with the thirteen units of its contract, plus one on
+  verb tells you, one on the reasons behind the case) — with an end-of-level checkpoint and an entry placement test. B2 is complete with the thirteen units of its contract, plus one on
   inseparable prefixes and the nouns made from their verbs, and has its own checkpoint. Every level from
   A1 to B2 has exam-format practice. Every headword of the Goethe-Institut's A1, A2 and B1
   Wortlisten is covered (B2 has no official list), and the Über page reports how far each level goes

@@ -1,0 +1,98 @@
+# Delayed probe family: ONE competence — choosing the case by the idea for verbs the lesson does
+# not name. reagieren auf, sich beteiligen an and verzeihen are course vocabulary and appear
+# neither in the article nor in this topic's practice. The first two stand with their case in the
+# tables of praepositionen-bedeutung and on Rektion cards, and the word entry of verzeihen names the
+# dative, so a right answer may be remembered instead of worked out.
+# The instruction names the verb, its preposition and the noun with its article, and
+# focus_evidence reads only the ending that shows the case, as in the first family.
+topic: kasus-bedeutung
+role: probe
+title:
+  en: "Delayed check — the case after other verbs"
+  ru: "Отложенная проверка — падеж после других глаголов"
+  uk: "Відкладена перевірка — відмінок після інших дієслів"
+  de: "Kontrolle mit Abstand — der Kasus nach anderen Verben"
+arming:
+  - b1/kasus-bedeutung-produktion::paar-katze
+  - b1/kasus-bedeutung-produktion::paar-buchladen
+  - b1/kasus-bedeutung-produktion::paar-schrank
+  - b1/kasus-bedeutung-produktion::uebersetzen-nachbarin
+  - b1/kasus-bedeutung-produktion::uebersetzen-lebenslauf
+  - b1/kasus-bedeutung-produktion::uebersetzen-termin-chef
+items:
+  - id: variant-a
+    outcomes: [kasus-nach-praeposition-waehlen, kasus-der-person-waehlen]
+    type: translate
+    focus: kasus-bedeutung
+    instruction:
+      en: "Translate into German. Use reagieren auf and der Brief."
+      ru: "Переведите на немецкий. Используйте reagieren auf и der Brief."
+      uk: "Перекладіть німецькою. Використайте reagieren auf і der Brief."
+      de: "Übersetze. Verwende „reagieren auf“ und „der Brief“."
+    prompt_en: "He is not reacting to my letter."
+    prompt_ru: "Он не реагирует на моё письмо."
+    prompt_uk: "Він не реагує на мій лист."
+    answer: "Er reagiert nicht auf meinen Brief."
+    accept:
+      - "Auf meinen Brief reagiert er nicht."
+      - "Er reagiert auf meinen Brief nicht."
+    key_tokens: ["meinen"]
+    focus_evidence:
+      failed: ["(?:(?<=(?<!\\p{L})(?:an|am|in|auf|über) )(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:em|er)?|dem|der)|(?<!\\p{L})am)(?!\\p{L})"]
+      retained: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)en|den)(?!\\p{L})"]
+    explain:
+      en: "No place is named here. Somebody's reaction is aimed at the letter, as with antworten auf: accusative, auf meinen Brief."
+      ru: "Места здесь нет. Реакция направлена на письмо, как и при antworten auf: Akkusativ, auf meinen Brief. По-русски тоже «на письмо»."
+      uk: "Місця тут немає. Реакція спрямована на лист, як і при antworten auf: Akkusativ, auf meinen Brief. Українською теж «на лист»."
+      de: "Hier gibt es keinen Ort. Die Reaktion geht zu dem Brief, wie bei „antworten auf“. Deshalb steht der Akkusativ: „auf meinen Brief“."
+
+  - id: variant-b
+    outcomes: [kasus-nach-praeposition-waehlen, kasus-der-person-waehlen]
+    type: translate
+    focus: kasus-bedeutung
+    instruction:
+      en: "Translate into German. Use sich beteiligen an and der Flohmarkt."
+      ru: "Переведите на немецкий. Используйте sich beteiligen an и der Flohmarkt."
+      uk: "Перекладіть німецькою. Використайте sich beteiligen an і der Flohmarkt."
+      de: "Übersetze. Verwende „sich beteiligen an“ und „der Flohmarkt“."
+    prompt_en: "Many neighbours are taking part in our flea market."
+    prompt_ru: "Многие соседи участвуют в нашей барахолке."
+    prompt_uk: "Багато сусідів долучаються до нашого блошиного ринку."
+    answer: "Viele Nachbarn beteiligen sich an unserem Flohmarkt."
+    accept:
+      - "An unserem Flohmarkt beteiligen sich viele Nachbarn."
+      - "Viele Nachbarinnen und Nachbarn beteiligen sich an unserem Flohmarkt."
+    key_tokens: ["unserem"]
+    focus_evidence:
+      failed: ["(?:(?<=(?<!\\p{L})(?:an|am|in|auf|über) )(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:en|e|es)?|den|die|das)|(?<!\\p{L})ans)(?!\\p{L})"]
+      retained: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)em|dem|am)(?!\\p{L})"]
+    explain:
+      en: "The neighbours are part of the flea market and busy with it, as with teilnehmen an: dative, an unserem Flohmarkt."
+      ru: "Соседи участвуют в барахолке, они заняты этим делом, как при teilnehmen an: Dativ, an unserem Flohmarkt."
+      uk: "Сусіди — учасники блошиного ринку, вони зайняті цією справою, як при teilnehmen an: Dativ, an unserem Flohmarkt."
+      de: "Die Nachbarn sind dabei und machen mit, wie bei „teilnehmen an“. Deshalb steht der Dativ: „an unserem Flohmarkt“."
+
+  - id: variant-c
+    outcomes: [kasus-nach-praeposition-waehlen, kasus-der-person-waehlen]
+    type: translate
+    focus: kasus-bedeutung
+    instruction:
+      en: "Translate into German. Use verzeihen (without a preposition) and der Bruder."
+      ru: "Переведите на немецкий. Используйте verzeihen (без предлога) и der Bruder."
+      uk: "Перекладіть німецькою. Використайте verzeihen (без прийменника) і der Bruder."
+      de: "Übersetze. Verwende „verzeihen“ (ohne Präposition) und „der Bruder“."
+    prompt_en: "I forgive my brother."
+    prompt_ru: "Я прощаю своего брата."
+    prompt_uk: "Я пробачаю своєму братові."
+    answer: "Ich verzeihe meinem Bruder."
+    accept:
+      - "Meinem Bruder verzeihe ich."
+    key_tokens: ["meinem"]
+    focus_evidence:
+      failed: ["(?<!\\p{L})(?<!für )(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)(?:en|e|es)?|den|die|das)(?!\\p{L})"]
+      retained: ["(?<!\\p{L})(?:(?:mein|dein|sein|ihr|eue?r|unse?r|k?ein|dies|jed)em|dem)(?!\\p{L})"]
+    explain:
+      en: "Your brother receives your forgiveness, so the person is in the dative, as with danken: meinem Bruder."
+      ru: "Брат получает прощение, поэтому он стоит в Dativ, как при danken: meinem Bruder. По-русски прощают «кого?»."
+      uk: "Брат отримує пробачення, тому він стоїть у Dativ, як при danken: meinem Bruder. Українською теж пробачають «кому?»."
+      de: "Der Bruder bekommt etwas von dir: Du verzeihst ihm. Deshalb steht er im Dativ, wie bei „danken“: „meinem Bruder“."

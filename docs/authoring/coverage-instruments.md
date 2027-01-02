@@ -43,12 +43,12 @@ where this course authors production; coverage measures against `production`, so
 later than its production level reports `late` instead of passing.
 
 A1 reports **30/30 covered, 0 late, 0 missing**; A2 **48/48**.
-**B1 has a real 34-point manifest, at 34/34 (100%) with the contracted units B1.1–B1.14 shipped**
-(32 points) **and two topics beyond the contract, `vorsilben-bedeutung` and
-`praepositionen-bedeutung`** (one point each).
+**B1 has a real 35-point manifest, at 35/35 (100%) with the contracted units B1.1–B1.14 shipped**
+(32 points) **and three topics beyond the contract, `vorsilben-bedeutung`,
+`praepositionen-bedeutung` and `kasus-bedeutung`** (one point each).
 That internal 100% means every row
 we wrote is taught, not that the catalogue is complete. The focus allowlist is complete
-(37 of the 37 tags the B1 points name are registered), and the external anchor below is reported
+(38 of the 38 tags the B1 points name are registered), and the external anchor below is reported
 separately.
 
 **Changing the denominator means changing the exact number in `tests/grammar-coverage.test.ts` in

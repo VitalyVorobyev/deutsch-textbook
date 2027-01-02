@@ -330,6 +330,33 @@ items:
     translation: { en: "“The doctor plädiert für an operation.” Which is right?", ru: "«Врач plädiert für операцию». Что верно?", uk: "«Лікар plädiert für операцію». Що правильно?" }
     explain: { en: 'You can guess the verb from für: the doctor supports the operation, as in für einen Plan stimmen. A danger would be vor: vor einer Operation warnen.', ru: 'О значении можно догадаться по für: врач поддерживает операцию, как в für einen Plan stimmen. Опасность была бы с vor: vor einer Operation warnen.', uk: 'Про значення можна здогадатися за für: лікар підтримує операцію, як у für einen Plan stimmen. Небезпека була б з vor: vor einer Operation warnen.', de: "„Für“ hilft dir: Der Arzt ist dafür, so wie bei „für einen Plan stimmen“. Bei einer Gefahr stünde „vor“: „vor einer Operation warnen“." }
 
+  # --- kasus-bedeutung ---
+  - id: kasus-sohn-denken
+    outcomes: [kasus-nach-praeposition-waehlen]
+    type: translate
+    focus: kasus-bedeutung
+    instruction: { en: "Use denken an.", ru: "Используйте denken an.", uk: "Використайте denken an.", de: "Verwende „denken an“." }
+    prompt_en: "She often thinks of her son."
+    prompt_ru: "Она часто думает о своём сыне."
+    prompt_uk: "Вона часто думає про свого сина."
+    answer: "Sie denkt oft an ihren Sohn."
+    accept: ["Sie denkt häufig an ihren Sohn.", "Oft denkt sie an ihren Sohn.", "An ihren Sohn denkt sie oft."]
+    key_tokens: ["ihren"]
+    explain: { en: 'Her thoughts go to the son, so an has the accusative here: an ihren Sohn.', ru: 'Мысли направлены к сыну, поэтому после an стоит Akkusativ: an ihren Sohn.', uk: 'Думки спрямовані до сина, тому після an стоїть Akkusativ: an ihren Sohn.', de: "Ihre Gedanken gehen zu dem Sohn. Deshalb steht nach „an“ der Akkusativ: „an ihren Sohn“." }
+
+  - id: kasus-mann-fehlen
+    outcomes: [kasus-verstehen]
+    type: mc
+    focus: kasus-bedeutung
+    prompt: "„Dem alten Mann fehlt seine Frau.“ Was ist richtig?"
+    options:
+      - "Der Mann ist weg, und die Frau ist traurig."
+      - "Die Frau ist weg, und der Mann ist traurig."
+      - "Der Mann hat nie eine Frau gehabt."
+    correct: 1
+    translation: { en: "“Dem alten Mann fehlt seine Frau.” Which is right?", ru: "«Dem alten Mann fehlt seine Frau». Что верно?", uk: "«Dem alten Mann fehlt seine Frau». Що правильно?" }
+    explain: { en: 'Dem alten Mann is the dative: he is the person who feels that somebody is not there. His wife is the subject of the sentence.', ru: 'Dem alten Mann — Dativ: это ему не хватает жены. Подлежащее в предложении — seine Frau.', uk: 'Dem alten Mann — Dativ: це йому бракує дружини. Підмет у реченні — seine Frau.', de: "„Dem alten Mann“ ist Dativ: Für ihn ist es schlimm, dass jemand nicht da ist. „Seine Frau“ ist das Subjekt." }
+
   # --- konsum-umwelt ---
   - id: konsum-passiv-uebersetzen
     outcomes: [passiv-beschreiben]

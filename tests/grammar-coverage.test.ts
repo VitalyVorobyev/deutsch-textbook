@@ -88,11 +88,11 @@ describe('grammar coverage', () => {
   // needs angaben-reihenfolge AND pronomen-stellung — and genre units (B1.11–B1.13) own no point
   // and move nothing. The denominator moves when the manifest is wrong: a point whose tag covers
   // only some of its frames is split, never left covered.
-  test('B1 reports exactly what has shipped — units 1–14, vorsilben-bedeutung and praepositionen-bedeutung cover all thirty-four points', () => {
+  test('B1 reports exactly what has shipped — units 1–14 and the three bedeutung topics cover all thirty-five points', () => {
     const coverage = grammarCoverage('B1');
     expect(coverage.total).toBeGreaterThanOrEqual(30);
     // Raised in the same commit that ships a unit, never ahead of content.
-    expect(coverage.covered).toBe(34);
+    expect(coverage.covered).toBe(35);
     expect(coverage.late).toBe(0);
     expect(coverage.percent).toBe(100);
     const covered = coverage.points
@@ -107,6 +107,7 @@ describe('grammar coverage', () => {
       'indefinitpronomen-erweitert',
       'indirekte-rede',
       'infinitivsatz-ohne-statt',
+      'kasus-bedeutung',
       'kausalsatz-da',
       'komparativ-attributiv',
       'konditionalsatz-falls',
@@ -138,7 +139,7 @@ describe('grammar coverage', () => {
     // Nothing is left missing, and the assertion stays rather than being deleted: it is
     // what would notice a point being ADDED to the inventory without the content to pay
     // for it, which is how a level stops being complete without anybody editing a number.
-    expect(coverage.points.filter((p) => p.status === 'missing')).toHaveLength(coverage.total - 34);
+    expect(coverage.points.filter((p) => p.status === 'missing')).toHaveLength(coverage.total - 35);
   });
 
   test('a shipped structure counts as covered, and every taught point resolves a level', () => {

@@ -1,0 +1,287 @@
+---
+import LearningFigure from './LearningFigure.astro';
+
+interface Props {
+  view: 'ziel' | 'dabei' | 'person';
+}
+
+const { view } = Astro.props;
+---
+
+{
+  view === 'ziel' ? (
+    <LearningFigure id="kasusbild-ziel" title="Wo ist sie, und worauf wartet sie?" sourceClass="simulated">
+      <div slot="visual" class="kasus-visual" aria-hidden="true">
+        <div class="scene">
+          <svg viewBox="0 22 460 166" role="presentation">
+            {/* rails, and the train that has not reached the platform yet */}
+            <path class="thin" d="M0 146H460M0 152H460" />
+            <path class="body" d="M460 72h-90c-22 0-36 14-36 36v30h126" />
+            <path class="soft" d="M342 106c2-13 11-22 25-22v22zM382 84h26v22h-26zM420 84h26v22h-26z" />
+            <path class="line" d="M334 120h126" />
+            <circle class="body" cx="362" cy="140" r="7" />
+            <circle class="body" cx="386" cy="140" r="7" />
+            <circle class="body" cx="440" cy="140" r="7" />
+            {/* platform with its clock */}
+            <path class="soft" d="M0 160h262l14 10H0" />
+            <path class="body" d="M0 170h276v14H0" />
+            <path class="line" d="M34 164V62" />
+            <circle class="body" cx="34" cy="46" r="16" />
+            <path class="line" d="M34 46V36M34 46l7 4" />
+            {/* the place where she stands */}
+            <ellipse class="place" cx="112" cy="165" rx="36" ry="8" />
+            <path class="line" d="M105 126v38h7M118 126v38h7" />
+            <path class="body" d="M97 128l3-34c1-10 6-14 12-14s11 4 12 14l3 34z" />
+            <path class="line" d="M112 92l5 20 13 4" />
+            <circle class="body" cx="113" cy="62" r="14" />
+            <path class="hair" d="M123 51c-9-9-26-5-26 11 0 8 1 13-3 17 9 1 13-4 13-12 0-7 6-11 16-16z" />
+            <circle class="dot" cx="120" cy="62" r="1.8" />
+            {/* her attention */}
+            <path class="aim" d="M136 64L312 91" />
+            <path class="aim-head" d="M301 80l15 12-18 7" />
+          </svg>
+        </div>
+        <div class="labels">
+          <p class="label">
+            <span class="question">Wo?</span>
+            <strong class="dative">auf dem Bahnsteig</strong>
+            <small>Ort · Dativ</small>
+          </p>
+          <p class="label">
+            <span class="question">Worauf?</span>
+            <strong class="accusative">auf den Zug</strong>
+            <small>Ziel · Akkusativ</small>
+          </p>
+        </div>
+        <p class="sentence">
+          Sie wartet <b class="dative">auf dem Bahnsteig</b> <b class="accusative">auf den Zug</b>.
+        </p>
+      </div>
+      <p slot="caption" lang="de">
+        Die Frau bleibt auf dem Bahnsteig stehen, aber ihre Aufmerksamkeit ist auf den Zug
+        gerichtet. Zweimal <strong>auf</strong>: einmal für den Ort, einmal für das, worauf sie wartet.
+      </p>
+      <div slot="description">
+        <p class="lang-en">A woman is standing on a station platform. A ring around her feet marks the place where she is: auf dem Bahnsteig, dative, answering Wo? A dashed line with an arrowhead runs from her eyes to a train that has not arrived yet. This is what she is waiting for: auf den Zug, accusative, answering Worauf? She is not going anywhere herself; only her attention is directed at the train. The sentence below the picture is Sie wartet auf dem Bahnsteig auf den Zug.</p>
+        <p class="lang-ru">На платформе стоит женщина. Кольцо у её ног отмечает место, где она находится: auf dem Bahnsteig, дательный падеж, вопрос Wo? Она смотрит на поезд, который ещё не подошёл, и её взгляд показан пунктирной линией со стрелкой. Поезд — это то, чего она ждёт: auf den Zug, винительный падеж, вопрос Worauf? Сама женщина никуда не идёт, на поезд направлено только её внимание. Под рисунком написано предложение: Sie wartet auf dem Bahnsteig auf den Zug.</p>
+        <p class="lang-uk">Жінка стоїть на пероні й дивиться в бік поїзда, який ще не прибув. Місце, де вона стоїть, позначене кільцем біля ніг: auf dem Bahnsteig, давальний відмінок, питання Wo? Від її очей до поїзда проведено пунктирну лінію зі стрілкою. Саме на нього вона чекає: auf den Zug, знахідний відмінок, питання Worauf? Жінка залишається на місці, до поїзда звернена лише її увага. Речення під малюнком: Sie wartet auf dem Bahnsteig auf den Zug.</p>
+        <p class="lang-de">Eine Frau steht auf einem Bahnsteig. Ein Ring um ihre Füße zeigt den Ort, an dem sie ist: auf dem Bahnsteig, Dativ, Frage Wo? Von ihren Augen führt eine gestrichelte Linie mit Pfeilspitze zu einem Zug, der noch nicht da ist. Auf ihn wartet sie: auf den Zug, Akkusativ, Frage Worauf? Die Frau selbst geht nirgendwohin, nur ihre Aufmerksamkeit ist auf den Zug gerichtet. Unter dem Bild steht der Satz: Sie wartet auf dem Bahnsteig auf den Zug.</p>
+      </div>
+    </LearningFigure>
+  ) : view === 'dabei' ? (
+    <LearningFigure id="kasusbild-dabei" title="An etwas denken, an etwas arbeiten" sourceClass="simulated">
+      <div slot="visual" class="kasus-visual panels" aria-hidden="true">
+        <section class="panel">
+          <span class="question">nur in Gedanken</span>
+          <svg viewBox="0 0 300 170" role="presentation">
+            {/* a park bench: he is somewhere else */}
+            <path class="line" d="M6 156h126" />
+            <path class="line" d="M24 156v-52" />
+            <path class="soft" d="M24 108c-16 0-22-14-14-25-5-14 6-25 16-23 12-5 24 6 20 18 8 12 0 30-22 30z" />
+            <path class="line" d="M54 84v44h48M60 128v28M98 128v28" />
+            <path class="line" d="M78 124h28v30h9" />
+            <path class="body" d="M64 127l2-32c1-9 6-13 12-13s11 5 11 14l1 31z" />
+            <path class="line" d="M78 94l6 20 16 6" />
+            <circle class="body" cx="80" cy="64" r="14" />
+            <path class="hair" d="M66 62c0-15 22-19 27-6-8 3-16 2-19 0 0 5-3 8-8 6z" />
+            <circle class="dot" cx="87" cy="65" r="1.8" />
+            {/* the work, in another place */}
+            <path class="line" d="M182 156h112" />
+            <path class="line" d="M196 156v-42M280 156v-42" />
+            <path class="body" d="M188 108h100v7H188z" />
+            <path class="body" d="M214 106V78h18l5 6h29v22z" />
+            <path class="line" d="M222 92h34" />
+            <path class="aim" d="M100 50C138 18 200 18 231 60" />
+            <path class="aim-head" d="M219 56l14 10 3-17" />
+          </svg>
+          <p class="sentence">Er denkt <b class="accusative">an das Projekt</b>.</p>
+          <small>Ziel der Gedanken · Akkusativ</small>
+        </section>
+        <section class="panel">
+          <span class="question">selbst dabei</span>
+          <svg viewBox="0 0 300 170" role="presentation">
+            {/* the same desk, and now he sits at it */}
+            <ellipse class="place" cx="206" cy="156" rx="88" ry="10" />
+            <path class="line" d="M196 156v-42M280 156v-42" />
+            <path class="line" d="M128 84v44h42M132 128v28M166 128v28" />
+            <path class="line" d="M152 124h32v30h9" />
+            <path class="body" d="M138 127l2-32c1-9 6-13 12-13s11 5 11 14l1 31z" />
+            <path class="body" d="M188 108h100v7H188z" />
+            <path class="body" d="M218 106l-4-20h28l4 20zM246 106l4-20h28l-4 20z" />
+            <path class="line" d="M256 93h14M255 99h13" />
+            <path class="line" d="M154 94l16 14 32-7M199 106l9-20" />
+            <circle class="body" cx="156" cy="64" r="14" />
+            <path class="hair" d="M142 62c0-15 22-19 27-6-8 3-16 2-19 0 0 5-3 8-8 6z" />
+            <circle class="dot" cx="163" cy="67" r="1.8" />
+          </svg>
+          <p class="sentence">Er arbeitet <b class="dative">an dem Projekt</b>.</p>
+          <small>mitten in der Arbeit · Dativ</small>
+        </section>
+      </div>
+      <p slot="caption" lang="de">
+        Man kann es sich so vorstellen: Beim Denken sind nur die Gedanken auf das Projekt gerichtet,
+        bei der Arbeit ist er selbst dabei. Meistens sagt man kurz: Er arbeitet
+        <strong>am</strong> Projekt (am = an dem).
+      </p>
+      <div slot="description">
+        <p class="lang-en">Two pictures show the same man and the same project with the same preposition, an. On the left he is sitting on a park bench, and the project folder is on a desk somewhere else. A dashed line with an arrowhead leads from his head to the folder, because only his thoughts are on it: Er denkt an das Projekt, accusative. On the right he is sitting at that desk with the folder open and a pen in his hand. One ring surrounds him and the desk, because he is busy with the work itself: Er arbeitet an dem Projekt, dative. In everyday German an dem is usually shortened to am.</p>
+        <p class="lang-ru">На двух рисунках один и тот же человек, один и тот же проект и один и тот же предлог an. Слева человек сидит на скамейке в парке, а папка с проектом лежит на столе совсем в другом месте. От его головы к папке проведена пунктирная линия со стрелкой: он о проекте только думает. Er denkt an das Projekt, винительный падеж. Справа он уже сидит за этим столом, папка раскрыта, в руке ручка. Человек и стол обведены одним кольцом: он занят самой работой. Er arbeitet an dem Projekt, дательный падеж. Обычно вместо an dem говорят коротко: am.</p>
+        <p class="lang-uk">Ліворуч чоловік сидить на лавці в парку, а тека з проєктом лежить на столі в іншому місці. Пунктирна лінія зі стрілкою веде від його голови до теки, бо з проєктом зараз лише його думки: Er denkt an das Projekt, знахідний відмінок. Праворуч той самий чоловік сидить за столом перед розгорнутою текою й тримає ручку. Одне кільце охоплює і його, і стіл, бо він сам працює над проєктом: Er arbeitet an dem Projekt, давальний відмінок. Прийменник в обох реченнях той самий — an, а замість an dem зазвичай кажуть am.</p>
+        <p class="lang-de">Zwei Bilder zeigen denselben Mann und dasselbe Projekt, beide Male mit der Präposition an. Links sitzt er auf einer Parkbank, und die Projektmappe liegt an einem anderen Ort auf einem Schreibtisch. Eine gestrichelte Linie mit Pfeilspitze führt von seinem Kopf zur Mappe, denn nur seine Gedanken sind dort: Er denkt an das Projekt, Akkusativ. Rechts sitzt er selbst an diesem Schreibtisch, die Mappe ist offen, und er hat einen Stift in der Hand. Ein Ring umgibt ihn und den Tisch, denn er ist mit der Arbeit beschäftigt: Er arbeitet an dem Projekt, Dativ. Meistens sagt man am statt an dem.</p>
+      </div>
+    </LearningFigure>
+  ) : (
+    <LearningFigure id="kasusbild-person" title="Wem hilft sie? Wem gefällt die Jacke?" sourceClass="simulated">
+      <div slot="visual" class="kasus-visual panels" aria-hidden="true">
+        <section class="panel">
+          <svg viewBox="0 22 300 148" role="presentation">
+            {/* the sister explains the homework her brother is sitting over */}
+            <path class="line" d="M57 118v38h7M70 118v38h7" />
+            <path class="body" d="M47 122l5-34c1-10 6-14 12-14s11 4 12 14l5 34z" />
+            <path class="line" d="M66 86l16 12 18-8" />
+            <circle class="body" cx="65" cy="56" r="14" />
+            <path class="hair" d="M75 45c-9-9-26-5-26 11 0 8 1 13-3 17 9 1 13-4 13-12 0-7 6-11 16-16z" />
+            <circle class="dot" cx="72" cy="56" r="1.8" />
+            <path class="flow" d="M112 78h52" />
+            <path class="flow" d="M153 67l13 11-13 11" />
+            <ellipse class="place" cx="212" cy="156" rx="42" ry="9" />
+            <path class="line" d="M186 84v44h40M190 128v28M222 128v28" />
+            <path class="line" d="M210 124h28v30h9" />
+            <path class="body" d="M196 127l2-32c1-9 6-13 12-13s11 5 11 14l1 31z" />
+            <path class="line" d="M286 156v-42" />
+            <path class="body" d="M240 108h54v7h-54z" />
+            <path class="body" d="M250 107l5-9h30l-3 9z" />
+            <path class="line" d="M211 94l16 14 28-5" />
+            <circle class="body" cx="213" cy="64" r="14" />
+            <path class="hair" d="M199 62c0-15 22-19 27-6-8 3-16 2-19 0 0 5-3 8-8 6z" />
+            <circle class="dot" cx="220" cy="67" r="1.8" />
+          </svg>
+          <div class="labels">
+            <p class="label">
+              <span class="question">Wer?</span>
+              <strong>sie</strong>
+              <small>Subjekt · Nominativ</small>
+            </p>
+            <p class="label">
+              <span class="question">Wem?</span>
+              <strong class="dative">ihrem Bruder</strong>
+              <small>Person · Dativ</small>
+            </p>
+          </div>
+          <p class="sentence">Sie hilft <b class="dative">ihrem Bruder</b>.</p>
+        </section>
+        <section class="panel">
+          <svg viewBox="0 22 300 148" role="presentation">
+            {/* the jacket on its rail */}
+            <path class="line" d="M24 34h92M30 34v122M110 34v122M20 156h20M100 156h20" />
+            <path class="line" d="M65 31a5 5 0 1 1 5 6v11" />
+            <path class="body" d="M62 48h16l16 9 9 50-13 3-5-27v43H55V83l-5 27-13-3 9-50z" />
+            <path class="line" d="M62 48l8 14 8-14M70 62v64M58 104h7M75 104h7" />
+            <path class="flow" d="M122 78h52" />
+            <path class="flow" d="M163 67l13 11-13 11" />
+            <ellipse class="place" cx="218" cy="157" rx="36" ry="9" />
+            <path class="line" d="M211 120v36h-7M225 120v36h-7" />
+            <path class="body" d="M203 122l3-34c1-10 6-14 12-14s11 4 12 14l3 34z" />
+            <path class="line" d="M209 88l-5 18 8 9M227 88l5 18-8 9" />
+            <circle class="body" cx="217" cy="56" r="14" />
+            <path class="hair" d="M231 54c0-15-22-19-27-6 8 3 16 2 19 0 0 5 3 8 8 6z" />
+            <circle class="dot" cx="209" cy="56" r="1.8" />
+            <path class="line" d="M208 62.5c2 2.5 5 2.5 7 .5" />
+          </svg>
+          <div class="labels">
+            <p class="label">
+              <span class="question">Was?</span>
+              <strong>die Jacke</strong>
+              <small>Subjekt · Nominativ</small>
+            </p>
+            <p class="label">
+              <span class="question">Wem?</span>
+              <strong class="dative">ihm</strong>
+              <small>Person · Dativ</small>
+            </p>
+          </div>
+          <p class="sentence">Die Jacke gefällt <b class="dative">ihm</b>.</p>
+        </section>
+      </div>
+      <p slot="caption" lang="de">
+        In beiden Bildern kommt bei einer Person etwas an, die Hilfe oder der gute Eindruck, und
+        diese Person steht im <strong>Dativ</strong>. Bei <strong>gefallen</strong> ist die Sache das Subjekt.
+      </p>
+      <div slot="description">
+        <p class="lang-en">In both pictures an arrow points to a person on the right, and a ring on the floor marks that person. On the left a sister is helping her brother, who is sitting over his homework. The arrow goes from her to him: Sie hilft ihrem Bruder. Sie is the subject, and ihrem Bruder, the one who gets the help, is in the dative. On the right a man is smiling at a jacket on a clothes rail. Here the arrow goes from the jacket to him: Die Jacke gefällt ihm. The jacket is the subject, and ihm, the person who likes it, is in the dative. English turns this around and makes the person the subject: he likes the jacket.</p>
+        <p class="lang-ru">На обоих рисунках стрелка указывает на человека справа, а кольцо на полу выделяет его. Слева сестра помогает брату, который сидит над домашним заданием, и стрелка идёт от неё к нему: Sie hilft ihrem Bruder. Подлежащее здесь sie, а ihrem Bruder стоит в дательном падеже: это тот, кому помогают. Справа мужчина с улыбкой смотрит на куртку, которая висит на вешалке. Стрелка идёт от куртки к нему: Die Jacke gefällt ihm. Подлежащее — куртка, а ihm стоит в дательном падеже: это тот, кому она нравится. По-русски эти предложения построены так же: «она помогает брату», «куртка ему нравится».</p>
+        <p class="lang-uk">Ліворуч сестра допомагає братові, який сидить над домашнім завданням. Стрілка спрямована від неї до нього: Sie hilft ihrem Bruder. Підмет тут sie, а брат, якому допомагають, стоїть у давальному відмінку: ihrem Bruder. Праворуч на вішалці висить куртка, і чоловік дивиться на неї з усмішкою. Стрілка спрямована від куртки до нього: Die Jacke gefällt ihm. Підмет — куртка, а чоловік, якому вона подобається, стоїть у давальному відмінку: ihm. На обох малюнках цю людину позначено кільцем на підлозі. Українською відмінок той самий: «допомагає братові», «куртка йому подобається».</p>
+        <p class="lang-de">In beiden Bildern zeigt ein Pfeil auf die Person rechts, und ein Ring am Boden markiert sie. Links hilft eine Schwester ihrem Bruder, der an seinen Hausaufgaben sitzt. Der Pfeil führt von ihr zu ihm: Sie hilft ihrem Bruder. Sie ist das Subjekt, und ihrem Bruder steht im Dativ, denn er bekommt die Hilfe. Rechts hängt eine Jacke an einer Kleiderstange, und ein Mann sieht sie lächelnd an. Hier führt der Pfeil von der Jacke zu ihm: Die Jacke gefällt ihm. Die Jacke ist das Subjekt, und die Person, die sie schön findet, steht im Dativ: ihm.</p>
+      </div>
+    </LearningFigure>
+  )
+}
+
+<style>
+  .kasus-visual {
+    --ink: #44403c;
+    --muted: #57534e;
+    --paper: #fff;
+    --shade: #d6d3d1;
+    --dative: #075985;
+    --accusative: #9a3412;
+    padding: 1.25rem;
+    color: #292524;
+  }
+  .kasus-visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.5;
+  }
+  /* `max-width` undoes the reading measure, which would push centred lines to the left. */
+  .kasus-visual p { max-width: none; margin: 0; }
+  .scene, .labels { max-width: 36rem; margin-inline: auto; }
+  .body { fill: var(--paper); }
+  .soft { fill: var(--shade); }
+  .thin { stroke-width: 1.5; }
+  .hair, .dot { fill: var(--ink); stroke: none; }
+  .place { stroke: var(--dative); stroke-width: 3.5; }
+  .aim, .aim-head { stroke: var(--accusative); stroke-width: 3.5; }
+  .aim { stroke-dasharray: 9 8; }
+  .flow { stroke: var(--muted); stroke-width: 3.5; }
+  .labels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .6rem; }
+  .label { min-width: 0; text-align: center; line-height: 1.35; }
+  .label strong { display: block; }
+  .kasus-visual small { display: block; margin-top: .15rem; color: var(--muted); font-size: .8rem; line-height: 1.35; }
+  .question { display: block; color: var(--muted); font-size: .8rem; font-weight: 800; letter-spacing: .03em; }
+  .dative { color: var(--dative); }
+  .accusative { color: var(--accusative); }
+  .sentence { text-align: center; font-size: 1.05rem; line-height: 1.5; }
+  /* A phrase stays on one line: the sentence breaks between its phrases. */
+  .sentence b { white-space: nowrap; }
+  .labels + .sentence { margin-top: .9rem; }
+  .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .panel {
+    min-width: 0;
+    border: 1px solid #d6d3d1;
+    border-radius: .8rem;
+    background: rgb(255 255 255 / .94);
+    padding: .9rem;
+    text-align: center;
+  }
+  .panel svg { max-width: 22rem; margin: .4rem auto .6rem; }
+  :global([data-theme='dark']) .kasus-visual {
+    --ink: #d6d3d1;
+    --muted: #d6d3d1;
+    --paper: #292524;
+    --shade: #57534e;
+    --dative: #7dd3fc;
+    --accusative: #fdba74;
+    color: #f5f5f4;
+  }
+  :global([data-theme='dark']) .panel { border-color: #57534e; background: rgb(41 37 36 / .94); }
+  @media (max-width: 640px) {
+    .kasus-visual { padding: .8rem; }
+    .panels { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
