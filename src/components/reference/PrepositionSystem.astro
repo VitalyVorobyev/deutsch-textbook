@@ -32,7 +32,7 @@ const data = praepositionenReferenceSchema.parse(entry.data);
 ---
 
 {view === 'place-types' && (
-  <div class="overflow-x-auto">
+  <div class="ref-table">
     <table class="stack-table w-full min-w-[48rem] text-sm">
       <thead>
         <tr>
@@ -46,16 +46,16 @@ const data = praepositionenReferenceSchema.parse(entry.data);
       <tbody>
         {data.place_types.map((row) => (
           <tr>
-            <th class="text-left align-top">
+            <th>
               <span lang="de">{row.label}</span>
-              <span class="block text-xs font-normal text-stone-500 lang-en">{row.meaning.en}</span>
-              <span class="block text-xs font-normal text-stone-500 lang-ru">{row.meaning.ru}</span>
-              {row.meaning.uk && <span class="block text-xs font-normal text-stone-500 lang-uk">{row.meaning.uk}</span>}
+              <span class="block text-xs font-normal text-stone-500 dark:text-stone-400 lang-en">{row.meaning.en}</span>
+              <span class="block text-xs font-normal text-stone-500 dark:text-stone-400 lang-ru">{row.meaning.ru}</span>
+              {row.meaning.uk && <span class="block text-xs font-normal text-stone-500 dark:text-stone-400 lang-uk">{row.meaning.uk}</span>}
             </th>
-            <td lang="de" class="align-top font-semibold">{row.wohin}</td>
-            <td lang="de" class="align-top font-semibold">{row.wo}</td>
-            <td lang="de" class="align-top font-semibold">{row.woher}</td>
-            <td lang="de" class="align-top">{row.triple}</td>
+            <td lang="de" class="font-semibold">{row.wohin}</td>
+            <td lang="de" class="whitespace-nowrap font-semibold">{row.wo}</td>
+            <td lang="de" class="whitespace-nowrap font-semibold">{row.woher}</td>
+            <td lang="de">{row.triple}</td>
           </tr>
         ))}
       </tbody>
@@ -66,24 +66,24 @@ const data = praepositionenReferenceSchema.parse(entry.data);
 {view === 'wechsel' && (
   <div>
     <p lang="de" class="text-sm">{data.two_way.forms.join(' · ')}</p>
-    <div class="mt-4 overflow-x-auto">
+    <div class="ref-table mt-4">
       <table class="stack-table w-full text-sm">
         <thead><tr><th>Frage</th><th>Kasus</th><th>Bedeutung</th><th>Beispiel</th></tr></thead>
         <tbody>
           {data.two_way.test.map((row) => (
             <tr>
-              <th lang="de" class="text-left align-top text-amber-800 dark:text-amber-300">{row.question}</th>
-              <td class="align-top font-semibold">{row.case}</td>
-              <td class="align-top">
+              <th lang="de" class="text-amber-800 dark:text-amber-300">{row.question}</th>
+              <td class="font-semibold">{row.case}</td>
+              <td>
                 <span class="lang-en">{row.meaning.en}</span>
                 <span class="lang-ru">{row.meaning.ru}</span>
                 {row.meaning.uk && <span class="lang-uk">{row.meaning.uk}</span>}
               </td>
-              <td class="align-top">
+              <td>
                 <span lang="de" class="block">{row.example.de}</span>
-                <span class="block text-xs text-stone-500 lang-en">{row.example.en}</span>
-                <span class="block text-xs text-stone-500 lang-ru">{row.example.ru}</span>
-                {row.example.uk && <span class="block text-xs text-stone-500 lang-uk">{row.example.uk}</span>}
+                <span class="block text-xs text-stone-500 dark:text-stone-400 lang-en">{row.example.en}</span>
+                <span class="block text-xs text-stone-500 dark:text-stone-400 lang-ru">{row.example.ru}</span>
+                {row.example.uk && <span class="block text-xs text-stone-500 dark:text-stone-400 lang-uk">{row.example.uk}</span>}
               </td>
             </tr>
           ))}
@@ -99,19 +99,19 @@ const data = praepositionenReferenceSchema.parse(entry.data);
 )}
 
 {view === 'zu-bei-von' && (
-  <div class="overflow-x-auto">
+  <div class="ref-table">
     <table class="stack-table w-full text-sm">
       <thead><tr><th>Frage</th><th>Präposition</th><th>Beispiel</th></tr></thead>
       <tbody>
         {data.zu_bei_von.map((row) => (
           <tr>
-            <th lang="de" class="text-left align-top text-amber-800 dark:text-amber-300">{row.question}</th>
-            <td lang="de" class="align-top font-semibold">{row.form}</td>
-            <td class="align-top">
+            <th lang="de" class="text-amber-800 dark:text-amber-300">{row.question}</th>
+            <td lang="de" class="font-semibold">{row.form}</td>
+            <td>
               <span lang="de" class="block">{row.example.de}</span>
-              <span class="block text-xs text-stone-500 lang-en">{row.example.en}</span>
-              <span class="block text-xs text-stone-500 lang-ru">{row.example.ru}</span>
-              {row.example.uk && <span class="block text-xs text-stone-500 lang-uk">{row.example.uk}</span>}
+              <span class="block text-xs text-stone-500 dark:text-stone-400 lang-en">{row.example.en}</span>
+              <span class="block text-xs text-stone-500 dark:text-stone-400 lang-ru">{row.example.ru}</span>
+              {row.example.uk && <span class="block text-xs text-stone-500 dark:text-stone-400 lang-uk">{row.example.uk}</span>}
             </td>
           </tr>
         ))}
@@ -121,19 +121,19 @@ const data = praepositionenReferenceSchema.parse(entry.data);
 )}
 
 {view === 'aus-von' && (
-  <div class="overflow-x-auto">
+  <div class="ref-table">
     <table class="stack-table w-full text-sm">
       <thead><tr><th>Präposition</th><th>Gebrauch</th><th>Beispiele</th></tr></thead>
       <tbody>
         {data.aus_von.map((row) => (
           <tr>
-            <th lang="de" class="text-left align-top font-semibold text-amber-800 dark:text-amber-300">{row.form}</th>
-            <td class="align-top">
+            <th lang="de" class="font-semibold text-amber-800 dark:text-amber-300">{row.form}</th>
+            <td>
               <span class="lang-en">{row.use.en}</span>
               <span class="lang-ru">{row.use.ru}</span>
               {row.use.uk && <span class="lang-uk">{row.use.uk}</span>}
             </td>
-            <td lang="de" class="align-top">{row.examples.join(' · ')}</td>
+            <td lang="de">{row.examples.join(' · ')}</td>
           </tr>
         ))}
       </tbody>
@@ -142,13 +142,13 @@ const data = praepositionenReferenceSchema.parse(entry.data);
 )}
 
 {view === 'contractions' && (
-  <div class="overflow-x-auto">
-    <table class="stack-table w-full text-sm">
+  <div class="ref-table">
+    <table class="w-full text-sm">
       <thead><tr><th>Lang</th><th>Kurz</th><th>Kasus</th><th>Beispiel</th></tr></thead>
       <tbody>
         {data.contractions.map((row) => (
           <tr>
-            <th lang="de" class="text-left font-normal text-stone-500">{row.long}</th>
+            <th lang="de" class="whitespace-nowrap font-normal text-stone-500 dark:text-stone-400">{row.long}</th>
             <td lang="de" class="font-semibold text-amber-800 dark:text-amber-300">{row.short}</td>
             <td>{row.case}</td>
             <td lang="de">{row.example}</td>
@@ -160,24 +160,24 @@ const data = praepositionenReferenceSchema.parse(entry.data);
 )}
 
 {view === 'temporal' && (
-  <div class="overflow-x-auto">
+  <div class="ref-table">
     <table class="stack-table w-full min-w-[42rem] text-sm">
       <thead><tr><th>Präposition</th><th>Kasus</th><th>Gebrauch</th><th>Beispiel</th></tr></thead>
       <tbody>
         {data.temporal.map((row) => (
           <tr>
-            <th lang="de" class="text-left align-top font-semibold text-amber-800 dark:text-amber-300">{row.form}</th>
-            <td class="align-top">{row.case}</td>
-            <td class="align-top">
+            <th lang="de" class="font-semibold text-amber-800 dark:text-amber-300">{row.form}</th>
+            <td>{row.case}</td>
+            <td>
               <span class="lang-en">{row.use.en}</span>
               <span class="lang-ru">{row.use.ru}</span>
               {row.use.uk && <span class="lang-uk">{row.use.uk}</span>}
             </td>
-            <td class="align-top">
+            <td>
               <span lang="de" class="block">{row.example.de}</span>
-              <span class="block text-xs text-stone-500 lang-en">{row.example.en}</span>
-              <span class="block text-xs text-stone-500 lang-ru">{row.example.ru}</span>
-              {row.example.uk && <span class="block text-xs text-stone-500 lang-uk">{row.example.uk}</span>}
+              <span class="block text-xs text-stone-500 dark:text-stone-400 lang-en">{row.example.en}</span>
+              <span class="block text-xs text-stone-500 dark:text-stone-400 lang-ru">{row.example.ru}</span>
+              {row.example.uk && <span class="block text-xs text-stone-500 dark:text-stone-400 lang-uk">{row.example.uk}</span>}
             </td>
           </tr>
         ))}
@@ -187,24 +187,24 @@ const data = praepositionenReferenceSchema.parse(entry.data);
 )}
 
 {view === 'genitiv' && (
-  <div class="overflow-x-auto">
+  <div class="ref-table">
     <table class="stack-table w-full min-w-[42rem] text-sm">
       <thead><tr><th>Präposition</th><th>Stufe</th><th>Bedeutung</th><th>Beispiel</th></tr></thead>
       <tbody>
         {data.genitive.map((row) => (
           <tr>
-            <th lang="de" class="text-left align-top font-semibold text-amber-800 dark:text-amber-300">{row.form}</th>
-            <td class="align-top text-xs text-stone-500">{row.level}</td>
-            <td class="align-top">
+            <th lang="de" class="font-semibold text-amber-800 dark:text-amber-300">{row.form}</th>
+            <td class="text-xs text-stone-500 dark:text-stone-400">{row.level}</td>
+            <td>
               <span class="lang-en">{row.meaning.en}</span>
               <span class="lang-ru">{row.meaning.ru}</span>
               {row.meaning.uk && <span class="lang-uk">{row.meaning.uk}</span>}
             </td>
-            <td class="align-top">
+            <td>
               <span lang="de" class="block">{row.example.de}</span>
-              <span class="block text-xs text-stone-500 lang-en">{row.example.en}</span>
-              <span class="block text-xs text-stone-500 lang-ru">{row.example.ru}</span>
-              {row.example.uk && <span class="block text-xs text-stone-500 lang-uk">{row.example.uk}</span>}
+              <span class="block text-xs text-stone-500 dark:text-stone-400 lang-en">{row.example.en}</span>
+              <span class="block text-xs text-stone-500 dark:text-stone-400 lang-ru">{row.example.ru}</span>
+              {row.example.uk && <span class="block text-xs text-stone-500 dark:text-stone-400 lang-uk">{row.example.uk}</span>}
               {row.note && (
                 <span class="mt-1 block text-xs text-amber-800 dark:text-amber-300">
                   <span class="lang-en">{row.note.en}</span>
@@ -221,21 +221,21 @@ const data = praepositionenReferenceSchema.parse(entry.data);
 )}
 
 {view === 'verben' && (
-  <div class="overflow-x-auto">
+  <div class="ref-table">
     <table class="stack-table w-full min-w-[42rem] text-sm">
       <thead><tr><th>Verb</th><th>Rektion</th><th>Frage</th><th>Stufe</th><th>Beispiel</th></tr></thead>
       <tbody>
         {data.verb_government.map((row) => (
           <tr>
-            <th lang="de" class="text-left align-top">{row.verb}</th>
-            <td lang="de" class="align-top font-semibold text-amber-800 dark:text-amber-300">{row.frame}</td>
-            <td lang="de" class="align-top">{row.question}</td>
-            <td class="align-top text-xs text-stone-500">{row.level}</td>
-            <td class="align-top">
+            <th lang="de">{row.verb}</th>
+            <td lang="de" class="font-semibold text-amber-800 dark:text-amber-300">{row.frame}</td>
+            <td lang="de">{row.question}</td>
+            <td class="text-xs text-stone-500 dark:text-stone-400">{row.level}</td>
+            <td>
               <span lang="de" class="block">{row.example.de}</span>
-              <span class="block text-xs text-stone-500 lang-en">{row.example.en}</span>
-              <span class="block text-xs text-stone-500 lang-ru">{row.example.ru}</span>
-              {row.example.uk && <span class="block text-xs text-stone-500 lang-uk">{row.example.uk}</span>}
+              <span class="block text-xs text-stone-500 dark:text-stone-400 lang-en">{row.example.en}</span>
+              <span class="block text-xs text-stone-500 dark:text-stone-400 lang-ru">{row.example.ru}</span>
+              {row.example.uk && <span class="block text-xs text-stone-500 dark:text-stone-400 lang-uk">{row.example.uk}</span>}
             </td>
           </tr>
         ))}

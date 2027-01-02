@@ -52,6 +52,10 @@ GitHub Release notes.
 - In translation exercises, a wrong ending on words like *unser*, *mein*, *dieser* or *jeder*
   (*unserer Hund* for *unseren Hund*) is no longer accepted as a typing slip. Real typos are still
   forgiven.
+- The tables under Referenz on *Kasus & Präpositionen*, *Präpositionen* and *Da- & Wo-Wörter* are easier
+  to read: space between the columns, a line between the rows and headings above their columns. On a
+  phone, each two-way preposition shows its two sentences at full width, and the short forms (*ins*,
+  *am*, *zum*) fit on one screen. In dark mode, the translations in these tables are easier to read.
 - Tooling only: the progress audit can list every rejected typed answer that nobody has reviewed.
 - Tonwerk only: the clean-up now removes everything it can compute again, shows how much space that
   really gives back, and runs by itself after each publication. Recordings, masters and MP3s always stay.
