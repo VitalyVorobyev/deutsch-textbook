@@ -287,6 +287,58 @@ describe('rule 2 — a real error is only blamed on the tag it is about', () => 
     }
   });
 
+  test.each([
+    ['Wir suchen unserer Hund', 'Wir suchen unseren Hund.'],
+    ['Wir gehen mit unserer Hund', 'Wir gehen mit unserem Hund.'],
+    ['Wir gehen mit unseren Hund', 'Wir gehen mit unserem Hund.'],
+    ['Wir suchen unsern Katze', 'Wir suchen unsere Katze.'],
+    ['Das Auto seiner Bruders', 'Das Auto seines Bruders.'],
+    ['Das Auto ihren Bruders', 'Das Auto ihres Bruders.'],
+    ['Ist das eure Hund', 'Ist das euer Hund?'],
+    ['Ich kenne dieser Mann', 'Ich kenne diesen Mann.'],
+    ['In welchen Stadt wohnst du', 'In welcher Stadt wohnst du?'],
+    ['Wen hilfst du', 'Wem hilfst du?'],
+    ['Sie hilft jemanden', 'Sie hilft jemandem.'],
+    ['Jede Kind bekommt ein Buch', 'Jedes Kind bekommt ein Buch.'],
+    ['Dann sind allen gekommen', 'Dann sind alle gekommen.'],
+  ])('an ending that is another case or gender is refused: %s', (typed, answer) => {
+    expect(gradeTranslation(typed, { answer, focus: 'kasus' })).toEqual({
+      kind: 'wrong',
+      focus: 'kasus',
+    });
+  });
+
+  test.each([
+    ['Wir suchen unseren Hnd', 'Wir suchen unseren Hund.'],
+    ['Wir suhen unseren Hund', 'Wir suchen unseren Hund.'],
+    ['Wir suchen unsseren Hund', 'Wir suchen unseren Hund.'],
+    ['Wir gehen eins Kino', 'Wir gehen ins Kino.'],
+    ['All meine Freunde kommen', 'Alle meine Freunde kommen.'],
+  ])('a slip beside or inside a possessive stays forgiven: %s', (typed, answer) => {
+    expect(gradeTranslation(typed, { answer, focus: 'kasus' }).kind).toBe('spelling');
+  });
+
+  test.each([
+    ['Dies Sonne scheint', 'Die Sonne scheint.'],
+    ['Heute kann sich kommen', 'Heute kann ich kommen.'],
+    ['Wer Kurs beginnt', 'Der Kurs beginnt.'],
+    ['Morgen gehen wer ins Kino', 'Morgen gehen wir ins Kino.'],
+    ['Ich lese jene Zeitung', 'Ich lese jede Zeitung.'],
+    ['Das ist das Auto meines Freundes', 'Das ist das Auto eines Freundes.'],
+  ])('another word one letter away stays a slip: %s', (typed, answer) => {
+    expect(gradeTranslation(typed, { answer, focus: 'kasus' }).kind).toBe('spelling');
+  });
+
+  test.each([
+    ['Wir gehen mit unserm Hund', 'Wir gehen mit unserem Hund.'],
+    ['Wir suchen unsern Hund', 'Wir suchen unseren Hund.'],
+    ['Ist das euere Katze', 'Ist das eure Katze?'],
+    ['Ich sehe keins', 'Ich sehe keines.'],
+    ['Wir mögen Diese Stadt', 'Wir mögen diese Stadt.'],
+  ])('another spelling with the right ending is not a wrong one: %s', (typed, answer) => {
+    expect(gradeTranslation(typed, { answer, focus: 'kasus' }).kind).toBe('spelling');
+  });
+
   test('an untagged item stays untagged', () => {
     const verdict = gradeTranslation('Main Vater ist Ingineer', {
       answer: 'Mein Vater ist Ingenieur.',
@@ -463,6 +515,10 @@ describe('a dictation typo is not evidence about the grammar the dictation drill
 
   test('a closed-class swap is a choice, so the tag still fires', () => {
     expect(dictationSlip('Ich bringe dir einem Kuchen mit.', heard)).toBe(false);
+  });
+
+  test('a wrong possessive ending is a choice too', () => {
+    expect(dictationSlip('Wir suchen unserer Hund.', 'Wir suchen unseren Hund.')).toBe(false);
   });
 
   test('a misplaced separable prefix is attributed, not forgiven', () => {
