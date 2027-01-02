@@ -34,6 +34,11 @@ GitHub Release notes.
   you to rebuild a sentence say what to do.
 - After you answer a pattern card for a verb with a preposition, it now explains the preposition: what
   *für*, *um*, *auf* or *über* often means after a verb, or how a similar verb differs.
+- Fifteen lessons now give the reason behind a rule, and say where the reason stops. They explain why
+  the German verb stands at the end and where *nicht* goes (A1, A2 and B1), when the Perfekt takes *sein*
+  and when *ge-* is missing (A2), what the uses of *lassen* have in common, how to remember the
+  Konjunktiv II, and why a modal verb can express a guess (B1 and B2). The explanations of the
+  matching exercises say the same.
 - Five document pictures (the job advertisement, the registration form, the train cancellation, the
   receipt and the flat listing) are redrawn with much larger text.
 - Tooling only: the progress audit can list every rejected typed answer that nobody has reviewed.

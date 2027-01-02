@@ -24,7 +24,9 @@ For each item read instruction, prompt, answer, `accept`, `explain` and `focus` 
 **Read recording scripts first**, and say for each whether it may be recorded now.
 
 For prose: is each half natural in its own language, and is each claim about Russian, Ukrainian or
-English true? For recordings: do the questions match the script, with a distractor for each?
+English true? For each reason an article gives: is it true, does the text say how far it reaches, and
+does it name a counterexample where there is one? An invented reason is a material finding. For
+recordings: do the questions match the script, with a distractor for each?
 
 **Material** means it changes what the learner sees, does or is measured on. Report material
 findings first, each with file, line, the evidence and the smallest fix. List the rest in one line
